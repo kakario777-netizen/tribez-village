@@ -40,7 +40,7 @@ for i, L in enumerate(LOOKS):
         a = anim or L['work']
         if anim and L.get('tool'):
             hide.append(L['tool'])          # 걸을 때는 도끼를 넣어 둠
-        part = dict(url=f'{CH}/{L["model"]}.glb', tex=tex, rotY=1.2, hide=hide, anim=a, t=t, mode=1, texScale=0.4, amp=0.45, bump=0.3, cells={'1,0': 5, '0,0': 6})
+        part = dict(url=f'{CH}/{L["model"]}.glb', tex=tex, rotY=1.2, hide=hide, anim=a, t=t, mode=1, texScale=0.4, amp=0.8, bump=0.25, cells={'1,0': 5, '0,0': 6})
         spec = dict(w=W * SS, h=H * SS, ppu=PPU * SS, ax=W * SS // 2, ay=(H - GROUND) * SS, parts=[part],
                     shadowOpacity=0.28, shadowSize=3, light=dict(dir=[-3, 10, 3]))
         jobs.append(dict(out=f'{TMP}/v{i}_{name}.png', spec=spec, final=os.path.join(OUT, f'villager_{i}_{name}.png')))

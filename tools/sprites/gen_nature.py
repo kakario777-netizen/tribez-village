@@ -31,25 +31,36 @@ def trunk(c, w, h, col=(124, 82, 44)):
 
 
 def crown(c, cx, cy, r, col, lobes, seed, outline=True):
+    """원작풍 잎 뭉치: 빛 받는 작은 공 여러 개를 뒤→앞으로 쌓음"""
     rnd = random.Random(seed)
-    # 아래·뒤 그늘 덩어리
-    for i in range(lobes):
-        a = math.pi * 2 * i / lobes + rnd.uniform(-0.3, 0.3)
-        rr = r * rnd.uniform(0.5, 0.62)
-        c.blob(cx + math.cos(a) * r * 0.5, cy + math.sin(a) * r * 0.42 + r * 0.08, rr, shade(col, 0.72), light=False, outline=outline)
-    c.blob(cx, cy, r * 0.82, col, light=True, outline=False)
-    # 앞쪽 밝은 덩어리들
-    for i in range(lobes // 2 + 1):
-        a = math.pi * (0.9 + i * 0.35)
-        rr = r * rnd.uniform(0.32, 0.42)
-        c.blob(cx + math.cos(a) * r * 0.4, cy + math.sin(a) * r * 0.35, rr, shade(col, 1.08), light=True, outline=False)
-    # 잎 결
+    clumps = []
+    for i in range(lobes * 3):
+        a = rnd.uniform(0, math.pi * 2)
+        dist = r * math.sqrt(rnd.uniform(0.05, 1.0)) * 0.62
+        x = cx + math.cos(a) * dist
+        y = cy + math.sin(a) * dist * 0.85
+        rr = r * rnd.uniform(0.34, 0.5)
+        clumps.append((y + (x - cx) * -0.15, x, y, rr))
+    clumps.sort()
+    # 울퉁불퉁한 실루엣 테두리 (덩어리마다 조금 크게 어둡게)
+    for depth, x, y, rr in clumps:
+        e = rr * 1.07 + 0.8
+        c.ellipse((c.gx + (x - e) * K, c.gy + (y - e) * K, c.gx + (x + e) * K, c.gy + (y + e) * K), shade(col, 0.38), outline=False)
+    # 아래쪽 그늘 덩어리
+    c.ellipse((c.gx + (cx - r * 0.75) * K, c.gy + (cy - r * 0.2) * K, c.gx + (cx + r * 0.75) * K, c.gy + (cy + r * 0.75) * K), shade(col, 0.55), outline=False)
+    for depth, x, y, rr in clumps:
+        t = (y - (cy - r)) / (2 * r)
+        cc = shade(col, 0.82 + (1 - t) * 0.28 + rnd.uniform(-0.05, 0.05))
+        c.sphere((c.gx + (x - rr) * K, c.gy + (y - rr) * K, c.gx + (x + rr) * K, c.gy + (y + rr) * K), cc, amb=0.5, dif=0.7, spec=0.12)
+    # 잎 결 (작은 밝은 잎 조각)
     lay = c.layer()
     d = ImageDraw.Draw(lay)
-    for _ in range(int(r * 4)):
-        a = rnd.uniform(0, math.pi * 2); dist = rnd.uniform(0, r * 0.8)
+    for _ in range(int(r * 6)):
+        a = rnd.uniform(0, math.pi * 2); dist = rnd.uniform(0, r * 0.85)
         x = c.gx + (cx + math.cos(a) * dist) * K; y = c.gy + (cy + math.sin(a) * dist * 0.85) * K
-        d.arc((x - 2.2 * K, y - 1.6 * K, x + 2.2 * K, y + 1.6 * K), 200, 340, fill=rgb(shade(col, rnd.choice([0.7, 1.25]))), width=int(0.7 * K))
+        up = math.sin(a) < 0.2
+        cl = shade(col, 1.35 if up else 0.7)
+        d.ellipse((x - 1.4 * K, y - 0.9 * K, x + 1.4 * K, y + 0.9 * K), fill=rgb(cl, 150))
     c.comp(lay)
 
 
@@ -63,8 +74,7 @@ def round_tree(name, col, s=1.0, fruit=None, seed=1):
         for _ in range(9):
             a = rnd.uniform(0, math.pi * 2); dd = rnd.uniform(4, 22) * s
             x, y = math.cos(a) * dd, -52 * s + math.sin(a) * dd * 0.8
-            c.ellipse((c.gx + (x - 3) * K, c.gy + (y - 3) * K, c.gx + (x + 3) * K, c.gy + (y + 3) * K), fruit, ow=0.7)
-            c.ellipse((c.gx + (x - 1.6) * K, c.gy + (y - 2.2) * K, c.gx + (x - 0.2) * K, c.gy + (y - 0.8) * K), (255, 220, 220), outline=False)
+            c.sphere((c.gx + (x - 3.2) * K, c.gy + (y - 3.2) * K, c.gx + (x + 3.2) * K, c.gy + (y + 3.2) * K), fruit, spec=0.4)
     c.save(os.path.join(OUT, name + '.png'))
 
 
@@ -126,16 +136,12 @@ def stump(name):
 def bush(name, berries=None, seed=3, col=(78, 150, 46)):
     c = Free(W1, 50, 4)
     ground_shadow(c, 18, 6)
-    c.blob(-9, -10, 10, shade(col, 0.85))
-    c.blob(9, -10, 10, shade(col, 0.82))
-    c.blob(0, -18, 12, col)
-    c.blob(-4, -9, 8, shade(col, 1.05))
+    crown(c, 0, -14, 17, col, 5, seed)
     if berries:
         rnd = random.Random(seed)
         for _ in range(12):
             x = rnd.uniform(-15, 15); y = rnd.uniform(-26, -5)
-            c.ellipse((c.gx + (x - 2.4) * K, c.gy + (y - 2.4) * K, c.gx + (x + 2.4) * K, c.gy + (y + 2.4) * K), berries, ow=0.6)
-            c.ellipse((c.gx + (x - 1.2) * K, c.gy + (y - 1.8) * K, c.gx + (x - 0.2) * K, c.gy + (y - 0.8) * K), (230, 230, 255), outline=False)
+            c.sphere((c.gx + (x - 2.6) * K, c.gy + (y - 2.6) * K, c.gx + (x + 2.6) * K, c.gy + (y + 2.6) * K), berries, spec=0.45)
     c.save(os.path.join(OUT, name + '.png'))
 
 
@@ -154,11 +160,12 @@ def grass(name, seed=4):
 
 
 def boulder(c, x, y, r, col=(150, 146, 138)):
-    box = (c.gx + (x - r) * K, c.gy + (y - r * 1.2) * K, c.gx + (x + r) * K, c.gy + (y + r * 0.25) * K)
-    c.ellipse(box, shade(col, 0.72), ow=1.1)
-    c.ellipse((box[0] + r * 0.12 * K, box[1], box[2] - r * 0.22 * K, box[3] - r * 0.3 * K), col, outline=False)
-    c.ellipse((box[0] + r * 0.32 * K, box[1] + r * 0.14 * K, box[0] + r * 1.0 * K, box[1] + r * 0.62 * K), shade(col, 1.2), outline=False)
-    c.line([c.P(x - r * 0.2, y - r * 0.8), c.P(x + r * 0.1, y - r * 0.45), c.P(x - r * 0.05, y - r * 0.2)], shade(col, 0.55), 0.9)
+    box = (c.gx + (x - r) * K, c.gy + (y - r * 1.25) * K, c.gx + (x + r) * K, c.gy + (y + r * 0.2) * K)
+    c.ellipse(box, shade(col, 0.5), outline=True, ow=0.9)
+    inset = 0.6 * K
+    c.sphere((box[0] + inset, box[1] + inset, box[2] - inset, box[3] - inset), col, amb=0.5, dif=0.7, spec=0.15)
+    c.line([c.P(x - r * 0.25, y - r * 0.85), c.P(x + r * 0.05, y - r * 0.5), c.P(x - r * 0.1, y - r * 0.2)], shade(col, 0.5), 0.9, 200)
+    c.line([c.P(x + r * 0.35, y - r * 0.4), c.P(x + r * 0.6, y - r * 0.25)], shade(col, 0.55), 0.7, 180)
 
 
 def stone(name):
@@ -178,7 +185,26 @@ def big_stone(name):
     c.save(os.path.join(OUT, name + '.png'))
 
 
+def terrain_rock(idx, seed):
+    """바위 언덕용 갈색 바위 (terrain/rock_N) — 지형에 박혀 있는 느낌"""
+    c = Free(60, 54, 6)
+    rnd = random.Random(seed)
+    cols = [(178, 140, 96), (166, 132, 92), (186, 152, 106), (158, 140, 118)]
+    ground_shadow(c, 26, 7, 2)
+    parts = sorted([(rnd.uniform(-12, 12), rnd.uniform(-4, 3), rnd.uniform(9, 15)) for _ in range(3)], key=lambda t: t[1])
+    for (x, y, r) in parts:
+        boulder(c, x, y, r, cols[rnd.randrange(len(cols))])
+    if rnd.random() < 0.45:
+        # 바위틈 풀
+        for k in range(5):
+            x = rnd.uniform(-16, 16)
+            c.poly([c.P(x - 1.5, 2), c.P(x + 1.5, 2), c.P(x + rnd.uniform(-2, 2), -rnd.uniform(5, 9))], (96, 166, 52), ow=0.4)
+    c.save(os.path.join(os.path.dirname(OUT), 'terrain', f'rock_{idx}.png'))
+
+
 if __name__ == '__main__':
+    for k in range(1, 7):
+        terrain_rock(k, 100 + k)
     round_tree('tree_1', (132, 196, 44), 1.0, seed=1)
     round_tree('tree_2', (104, 176, 50), 1.08, seed=2)
     pine('tree_3', seed=3)

@@ -63,7 +63,7 @@ def hut(level):
     c.shadow(0.3, 0.3, 1.8, 1.8, 40)
     c.ground(0.12, 0.12, 1.88, 1.88, DIRT)
     r = 0.6 + level * 0.03
-    wall = 15 + level * 2
+    wall = 19 + level * 2
     if level >= 2:
         # 뒤쪽 울타리 말뚝
         for i in range(6):
@@ -79,7 +79,7 @@ def hut(level):
     # 문 (앞쪽)
     px, py = c.p(1 + r * 0.55, 1 + r * 0.75, 0)
     c.poly([(px - 6 * K, py), (px + 6 * K, py), (px + 6 * K, py - wall * 0.75 * K), (px, py - wall * 0.95 * K), (px - 6 * K, py - wall * 0.75 * K)], (70, 42, 22))
-    c.cone(1, 1, r * 1.35, wall, 34 + level * 3, THATCH)
+    c.cone(1, 1, r * 1.2, wall, 34 + level * 3, THATCH)
     if level >= 2:
         for i in range(6):
             a = math.pi * (0.05 + i * 0.16)

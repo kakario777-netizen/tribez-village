@@ -3,6 +3,8 @@ package com.kakario.tribevillage
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
+import android.graphics.Shader
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.DashPathEffect
@@ -59,6 +61,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private val TW = 64f
     private val TH = 32f
     private val OY = 70f
+    private val TS = 1.5f      // 지형 그림 해상도 배율 (확대해도 덜 흐리게)
     private val n get() = Data.mapSize
     private val OX get() = n * TW / 2f
 
@@ -277,18 +280,43 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     // =====================================================
     private fun renderTerrain() {
         computeSeaDist()
-        val bmp = Bitmap.createBitmap((n * TW).toInt(), (n * TH + OY + 30).toInt(), Bitmap.Config.RGB_565)
+        val bmp = Bitmap.createBitmap((n * TW * TS).toInt(), ((n * TH + OY + 30) * TS).toInt(), Bitmap.Config.RGB_565)
         val c = Canvas(bmp)
+        c.scale(TS, TS)
         c.drawColor(Color.rgb(40, 150, 190))
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL_AND_STROKE; strokeWidth = 2.5f }
+        // 질감 그림 (assets/sprites/terrain) — 있으면 색 대신 질감으로 칠함
+        val texMatrix = Matrix().apply { setScale(1f / TS, 1f / TS) }
+        val shaders = HashMap<Char, BitmapShader?>()
+        fun shaderFor(tt: Char): BitmapShader? = shaders.getOrPut(tt) {
+            val name = when (tt) {
+                Terrain.GRASS, Terrain.ROCK -> "grass"; Terrain.FLOWER -> "flower"; Terrain.FOREST -> "forest"
+                Terrain.SAND -> "sand"; Terrain.WATER, Terrain.BRIDGE -> "water"; Terrain.SEA -> "sea"; Terrain.PATH -> "path"
+                else -> null
+            }
+            name?.let { Sprites.get("terrain/$it") }?.let { b ->
+                BitmapShader(b, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT).apply { setLocalMatrix(texMatrix) }
+            }
+        }
         val order = (0 until n * n).sortedBy { (it % n) + (it / n) }
         fun t(x: Int, y: Int) = Data.tile(x, y)
 
-        // 1) 바닥색
+        // 1) 바닥색 (질감 + 위치마다 살짝 다른 색조)
         for (i in order) {
             val x = i % n; val y = i / n
-            p.color = tileColor(t(x, y), x, y)
-            tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+            val tt = t(x, y)
+            val sh = shaderFor(tt)
+            if (sh != null) {
+                p.shader = sh; p.color = Color.WHITE
+                tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+                p.shader = null
+                p.color = tileColor(tt, x, y); p.alpha = if (tt == Terrain.SEA) 150 else 55
+                tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+                p.alpha = 255
+            } else {
+                p.color = tileColor(tt, x, y)
+                tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+            }
         }
         // 2) 경계 부드럽게 (길·다리·물은 또렷하게 둠)
         p.style = Paint.Style.FILL
@@ -296,12 +324,23 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             val x = i % n; val y = i / n
             val tt = t(x, y)
             if (tt == Terrain.PATH || tt == Terrain.BRIDGE) continue
-            p.color = tileColor(tt, x, y); p.alpha = 110
             val cx = bx(x + 0.5f, y + 0.5f); val cy = by(x + 0.5f, y + 0.5f)
             val r = 0.55f + hash(x, y, 3) * 0.2f
-            c.drawOval(RectF(cx - TW * r, cy - TH * r, cx + TW * r, cy + TH * r), p)
+            val oval = RectF(cx - TW * r, cy - TH * r, cx + TW * r, cy + TH * r)
+            val sh = shaderFor(tt)
+            if (sh != null) {
+                p.shader = sh; p.color = Color.WHITE; p.alpha = 130
+                c.drawOval(oval, p)
+                p.shader = null
+                p.color = tileColor(tt, x, y); p.alpha = if (tt == Terrain.SEA) 90 else 35
+                c.drawOval(oval, p)
+            } else {
+                p.color = tileColor(tt, x, y); p.alpha = 110
+                c.drawOval(oval, p)
+            }
         }
         p.alpha = 255
+        val textured = shaderFor(Terrain.GRASS) != null
         // 3) 잔무늬
         val rnd = Random(77)
         for (i in order) {
@@ -310,7 +349,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             val cx = bx(x + 0.5f, y + 0.5f); val cy = by(x + 0.5f, y + 0.5f)
             fun spot() = Pair(cx + (rnd.nextFloat() - 0.5f) * TW * 0.75f, cy + (rnd.nextFloat() - 0.5f) * TH * 0.75f)
             when (tt) {
-                Terrain.GRASS, Terrain.FOREST, Terrain.FLOWER, Terrain.ROCK -> {
+                Terrain.GRASS, Terrain.FOREST, Terrain.FLOWER, Terrain.ROCK -> if (!textured) {
                     // 원작 풀밭의 작은 흰 꽃·풀잎
                     p.style = Paint.Style.FILL
                     repeat(if (tt == Terrain.FLOWER) 7 else 3) {
@@ -329,7 +368,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                     p.style = Paint.Style.FILL
                 }
                 Terrain.PATH -> drawCobbles(c, x, y, rnd)
-                Terrain.SAND -> repeat(3) {
+                Terrain.SAND -> if (!textured) repeat(3) {
                     val (px, py) = spot()
                     p.color = Color.rgb(244, 230, 182)
                     c.drawCircle(px, py, 1.4f, p)
@@ -340,7 +379,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                     c.drawArc(RectF(cx - 20, cy - 6, cx + 20, cy + 6), 200f, 140f, false, p)
                     p.style = Paint.Style.FILL
                 }
-                Terrain.WATER -> {
+                Terrain.WATER -> if (!textured) {
                     p.color = Color.argb(110, 210, 245, 255)
                     p.style = Paint.Style.STROKE; p.strokeWidth = 1.6f
                     val (px, py) = spot()
@@ -455,6 +494,13 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
 
     /** 원작의 갈색 바위 덩어리 */
     private fun drawBoulder(c: Canvas, cx: Float, cy: Float, size: Float, h: Float) {
+        val variant = 1 + (h * 5.99f).toInt()
+        Sprites.get("terrain/rock_$variant")?.let { sp ->
+            val w = size * 2.6f
+            val hh = w * sp.height / sp.width
+            c.drawBitmap(sp, null, RectF(cx - w / 2, cy + size * 0.35f - hh, cx + w / 2, cy + size * 0.35f), Paint(Paint.FILTER_BITMAP_FLAG))
+            return
+        }
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         val base = mix(Color.rgb(176, 138, 92), Color.rgb(150, 140, 120), h)
         p.color = Color.argb(70, 0, 0, 0)
@@ -489,7 +535,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         canvas.drawColor(Color.rgb(40, 150, 190))
         terrain?.let {
             val m = Matrix()
-            m.setScale(scale, scale)
+            m.setScale(scale / TS, scale / TS)
             m.postTranslate(camX, camY)
             canvas.drawBitmap(it, m, bmpPaint)
         }

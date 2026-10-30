@@ -8,12 +8,13 @@
 import math
 import random
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
+import numpy as np
 
 R = 3      # 출력 배율: 게임 기본 1px → 3px (확대해도 선명)
 SS = 3     # 슈퍼샘플링 배율 (그린 뒤 줄여서 부드럽게)
 K = R * SS
 
-OUTLINE = (58, 34, 16, 255)
+OUTLINE = (56, 32, 14, 215)   # 원작처럼 너무 진하지 않은 갈색 외곽선
 
 
 def rgb(c, a=255):
@@ -99,8 +100,62 @@ class Canvas:
         lay = lay.filter(ImageFilter.GaussianBlur(blur * K))
         self.comp(lay)
 
-    def save(self, path):
+    # ---------- 입체 구 (잎 뭉치·바위·열매) ----------
+    def sphere(self, box, col, amb=0.58, dif=0.62, spec=0.22, light=(-0.55, -0.7, 0.45), rim=True, a=255):
+        """왼쪽 위에서 빛 받는 둥근 덩어리 (가장자리 부드럽게)"""
+        x0, y0, x1, y1 = [int(v) for v in box]
+        w, h = max(2, x1 - x0), max(2, y1 - y0)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        nx = (xx + 0.5 - w / 2) / (w / 2)
+        ny = (yy + 0.5 - h / 2) / (h / 2)
+        d2 = nx * nx + ny * ny
+        inside = np.clip((1.0 - d2) * (min(w, h) / 6.0), 0, 1)
+        nz = np.sqrt(np.clip(1 - d2, 0, 1))
+        L = np.array(light, dtype=np.float32); L /= np.linalg.norm(L)
+        ndl = np.clip(nx * L[0] + ny * L[1] + nz * L[2], 0, 1)
+        Hh = L + np.array([0, 0, 1], dtype=np.float32); Hh /= np.linalg.norm(Hh)
+        sp = np.clip(nx * Hh[0] + ny * Hh[1] + nz * Hh[2], 0, 1) ** 14
+        f = amb + dif * ndl
+        if rim:
+            f -= 0.18 * np.clip(d2 - 0.75, 0, 1) * 4 * (ny > 0)
+        rgbv = np.stack([np.clip(col[i] * f + 255 * spec * sp, 0, 255) for i in range(3)], -1)
+        arr = np.dstack([rgbv, inside * a]).astype(np.uint8)
+        patch = Image.fromarray(arr, 'RGBA')
+        lay = self.layer()
+        lay.paste(patch, (x0, y0))
+        self.comp(lay)
+
+    # ---------- 마무리 (원작 같은 그림 질감) ----------
+    def finish(self):
+        """잔결 노이즈 + 실루엣 안쪽 테두리 그늘 + 바닥 쪽 약한 그늘 + 채도 살짝"""
+        arr = np.asarray(self.img).astype(np.float32)
+        a = arr[..., 3] / 255.0
+        h, w = a.shape
+        rng = np.random.default_rng(7)
+        n = rng.normal(0, 1, (h // 2 + 1, w // 2 + 1)).astype(np.float32)
+        n = np.asarray(Image.fromarray(((n * 40) + 128).clip(0, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR)
+                       .filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)
+        n = (n - 128) / 128.0
+        rgbv = arr[..., :3] * (1 + n[..., None] * 0.07)
+        # 실루엣 안쪽 테두리 그늘
+        alpha_img = Image.fromarray((a * 255).astype(np.uint8))
+        inner = np.asarray(alpha_img.filter(ImageFilter.GaussianBlur(2.2 * K))).astype(np.float32) / 255.0
+        edge = np.clip((a - inner) * 2.2, 0, 1)
+        rgbv *= (1 - edge[..., None] * 0.18)
+        # 아래쪽(바닥 가까이) 은은한 그늘
+        ys = np.linspace(0, 1, h, dtype=np.float32)[:, None]
+        rgbv *= (1 - np.clip((ys - 0.8) * 0.5, 0, 0.1))[..., None]
+        # 채도 조금 올리기
+        g = rgbv.mean(-1, keepdims=True)
+        rgbv = g + (rgbv - g) * 1.12
+        arr[..., :3] = np.clip(rgbv, 0, 255)
+        self.img = Image.fromarray(arr.astype(np.uint8), 'RGBA')
+
+    def save(self, path, finish=True):
+        if finish:
+            self.finish()
         out = self.img.resize((int(self.wb * R), int(self.hb * R)), Image.LANCZOS)
+        out = out.filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=2))
         out.save(path)
         return out
 
@@ -202,6 +257,22 @@ class Iso(Canvas):
                 y += 4 * K; row += 1
         return f
 
+    def fringe(self, pts, col, depth=4.0, seed=1):
+        """초가 끝의 들쭉날쭉한 짚 술 (pts 를 따라 아래로 늘어뜨림)"""
+        rr = random.Random(seed)
+        lay = self.layer()
+        d = ImageDraw.Draw(lay)
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            n = int(math.hypot(bx - ax, by - ay) / (1.6 * K)) + 1
+            for i in range(n):
+                t = i / n
+                x = ax + (bx - ax) * t; y = ay + (by - ay) * t
+                l = rr.uniform(0.5, 1.0) * depth * K
+                c = shade(col, rr.uniform(0.62, 1.05))
+                d.polygon([(x - 1.0 * K, y - 1 * K), (x + 1.0 * K, y - 1 * K), (x + rr.uniform(-0.6, 0.6) * K, y + l)], fill=rgb(c))
+        self.comp(lay)
+        self.line(pts, shade(col, 0.55), 0.9, 140)
+
     def pyramid(self, x0, y0, x1, y1, z, h, col, o=0.15, tex=True, stripes=None):
         ax, ay = (x0 + x1) / 2, (y0 + y1) / 2
         apex = self.p(ax, ay, z + h)
@@ -215,8 +286,10 @@ class Iso(Canvas):
         else:
             self.gpoly([L, B, apex], shade(col, 0.95), shade(col, 1.12), tex=self.thatch(col) if tex else None)
             self.gpoly([B, Rr, apex], shade(col, 0.68), shade(col, 0.85), tex=self.thatch(shade(col, 0.78)) if tex else None)
-        # 처마 끝 그늘
-        self.line([L, B, Rr], shade(col, 0.55), 1.4)
+        if tex and not stripes:
+            self.fringe([L, B, Rr], col, 4.5, int(x0 * 10 + y0))
+        else:
+            self.line([L, B, Rr], shade(col, 0.55), 1.4)
 
     def _striped(self, tri, c1, c2, f):
         a, b, apex = tri
@@ -239,7 +312,10 @@ class Iso(Canvas):
         self.gpoly([self.p(fx0, y1 + o, z), self.p(fx1, y1 + o, z), self.p(fx1, ym, z + h), self.p(fx0, ym, z + h)],
                    shade(col, 1.12), shade(col, 0.9), tex=texf)
         self.line([self.p(fx0, ym, z + h), self.p(fx1, ym, z + h)], shade(col, 0.5), 2.0)
-        self.line([self.p(fx0, y1 + o, z), self.p(fx1, y1 + o, z)], shade(col, 0.5), 1.4)
+        if plank:
+            self.line([self.p(fx0, y1 + o, z), self.p(fx1, y1 + o, z)], shade(col, 0.5), 1.4)
+        else:
+            self.fringe([self.p(fx0, y1 + o, z), self.p(fx1, y1 + o, z)], col, 5.0, int(x0 * 7))
 
     # ---------- 둥근 것 ----------
     def iso_ellipse_box(self, cx, cy, r, z):
@@ -302,6 +378,11 @@ class Iso(Canvas):
         od.arc(b, 0, 180, fill=OUTLINE, width=int(1.3 * K))
         od.line([(b[0], mid), apex, (b[2], mid)], fill=OUTLINE, width=int(1.3 * K), joint='curve')
         self.comp(out)
+        arc = []
+        for i in range(25):
+            t = math.pi * i / 24
+            arc.append(((b[0] + b[2]) / 2 + math.cos(t) * (b[2] - b[0]) / 2, mid + math.sin(t) * (b[3] - b[1]) / 2))
+        self.fringe(arc, col, 5.0, int(cx * 10))
 
 
 class Free(Canvas):

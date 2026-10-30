@@ -1,0 +1,931 @@
+extends CanvasLayer
+## 화면 위 UI (원작 배치): 레벨 별·경험치·행복도·일꾼, 자원 알약, 퀘스트 줄, 하단 메뉴, 망치(상점),
+## 건물·딜·상점·퀘스트·레벨업·설정 창, 안내 말풍선, 알림
+## 예전 안드로이드판 MainActivity.kt 를 옮김
+
+const K = preload("res://scripts/ui_kit.gd")
+
+var island                        # main.gd (섬 화면)
+var root: Control
+var theme_: Theme
+var star: StarBadge
+var xp_bar: Bar
+var happy_bar: Bar
+var workers_lbl: Label
+var pills: Dictionary = {}
+var quest_col: VBoxContainer
+var zoom_btn: Button
+var speed_btn: Button
+var build_bar: PanelContainer
+var advisor: Control
+var adv_face: Label
+var adv_name: Label
+var adv_text: Label
+var toast: PanelContainer
+var toast_lbl: Label
+var toast_until := 0.0
+var dialog_layer: Control
+var quest_sig := "-"
+var advisor_queue: Array = []
+var hud_timer := 0.0
+
+
+# ---------------------------------------------------------------- 그림 조각
+class StarBadge extends Control:
+	var level := 1
+	func _draw() -> void:
+		var c := size / 2.0
+		var r: float = min(size.x, size.y) * 0.5
+		var pts := PackedVector2Array()
+		for i in 10:
+			var a := -PI / 2.0 + i * PI / 5.0
+			var rr := r if i % 2 == 0 else r * 0.52
+			pts.append(c + Vector2(cos(a), sin(a)) * rr)
+		var outer := PackedVector2Array()
+		for p in pts:
+			outer.append(c + (p - c) * 1.08)
+		draw_colored_polygon(outer, Color8(120, 70, 10))
+		draw_colored_polygon(pts, Color8(255, 196, 40))
+		var inner := PackedVector2Array()
+		for p in pts:
+			inner.append(c + (p - c) * 0.72 + Vector2(0, -2))
+		draw_colored_polygon(inner, Color8(255, 226, 110))
+		var f := get_theme_default_font()
+		var s := str(level)
+		var fs := int(r * 0.78)
+		draw_string_outline(f, Vector2(0, c.y + fs * 0.36), s, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, 6, Color8(110, 60, 6))
+		draw_string(f, Vector2(0, c.y + fs * 0.36), s, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color.WHITE)
+
+
+class Bar extends Control:
+	var fraction := 0.0
+	var text := ""
+	var icon := ""
+	var col := Color8(150, 226, 70)
+	var col2 := Color8(60, 150, 30)
+	func _draw() -> void:
+		var bg := StyleBoxFlat.new()
+		bg.bg_color = Color8(52, 32, 16, 230)
+		bg.border_color = Color8(30, 18, 8)
+		bg.set_border_width_all(2)
+		bg.set_corner_radius_all(int(size.y / 2))
+		draw_style_box(bg, Rect2(Vector2.ZERO, size))
+		var f := clampf(fraction, 0.0, 1.0)
+		if f > 0.02:
+			var fg := StyleBoxFlat.new()
+			fg.bg_color = col
+			fg.border_color = col2
+			fg.set_border_width_all(2)
+			fg.set_corner_radius_all(int(size.y / 2) - 2)
+			draw_style_box(fg, Rect2(Vector2(3, 3), Vector2((size.x - 6) * f, size.y - 6)))
+		var font := get_theme_default_font()
+		var fs := int(size.y * 0.66)
+		var t := (icon + " " if icon != "" else "") + text
+		draw_string_outline(font, Vector2(0, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, 4, Color(0, 0, 0, 0.8))
+		draw_string(font, Vector2(0, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color.WHITE)
+
+
+# ---------------------------------------------------------------- 만들기
+func _ready() -> void:
+	layer = 5
+	theme_ = Theme.new()
+	theme_.default_font = load("res://assets/fonts/Jua-Regular.ttf")
+	theme_.default_font_size = 20
+	root = Control.new()
+	root.theme = theme_
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_apply_safe_area()
+	_build_top_left()
+	_build_top_right()
+	_build_quest_column()
+	_build_bottom_left()
+	_build_bottom_right()
+	_build_build_bar()
+	_build_advisor()
+	_build_toast()
+	dialog_layer = Control.new()
+	dialog_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dialog_layer)
+	dialog_layer.theme = theme_
+	dialog_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Game.message.connect(show_msg)
+	Game.quest_done.connect(func(qid): quest_done_dialog(Data.quest_by_id[qid]))
+	Game.level_up.connect(level_up_dialog)
+	Game.world_reset.connect(_on_world_reset)
+	update_hud()
+
+
+func _apply_safe_area() -> void:
+	var safe := DisplayServer.get_display_safe_area()
+	var win := DisplayServer.window_get_size()
+	var vis := root.get_viewport().get_visible_rect().size
+	if safe.size.x <= 0 or win.x <= 0 or vis.y <= 0:
+		return
+	var f := float(win.y) / vis.y
+	root.offset_left = safe.position.x / f
+	root.offset_top = safe.position.y / f
+	root.offset_right = -(win.x - safe.end.x) / f
+	root.offset_bottom = -(win.y - safe.end.y) / f
+
+
+func _corner(c: Control, preset: int, margin: int, grow_h: int, grow_v: int) -> void:
+	root.add_child(c)
+	c.grow_horizontal = grow_h
+	c.grow_vertical = grow_v
+	c.set_anchors_and_offsets_preset(preset, Control.PRESET_MODE_MINSIZE, margin)
+
+
+func _build_top_left() -> void:
+	var box := K.hbox(0)
+	star = StarBadge.new()
+	star.custom_minimum_size = Vector2(78, 78)
+	star.mouse_filter = Control.MOUSE_FILTER_STOP
+	star.gui_input.connect(func(e): _click(e, func(): show_msg("레벨 %d · 경험치 %d" % [Game.level, Game.xp])))
+	box.add_child(star)
+	var bars := K.vbox(3)
+	xp_bar = Bar.new()
+	xp_bar.custom_minimum_size = Vector2(190, 24)
+	bars.add_child(xp_bar)
+	happy_bar = Bar.new()
+	happy_bar.custom_minimum_size = Vector2(210, 26)
+	happy_bar.icon = "😊"
+	happy_bar.col = Color8(255, 222, 90)
+	happy_bar.col2 = Color8(226, 150, 20)
+	happy_bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d · 새 집은 (주민 + 늘어날 주민) 이상 필요" % Game.happiness())))
+	bars.add_child(happy_bar)
+	var wp := PanelContainer.new()
+	wp.add_theme_stylebox_override("panel", K.box(Color8(98, 62, 34), K.PILL_EDGE, 16, 2, 10))
+	workers_lbl = K.shadow_label("👷 1/1", 19)
+	wp.add_child(workers_lbl)
+	wp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	wp.mouse_filter = Control.MOUSE_FILTER_STOP
+	wp.gui_input.connect(func(e): _click(e, func(): show_msg("주민 %d명 중 %d명 작업 중" % [Game.population(), Game.busy_workers()])))
+	bars.add_child(wp)
+	box.add_child(bars)
+	_corner(box, Control.PRESET_TOP_LEFT, 8, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_END)
+
+
+func _click(e: InputEvent, cb: Callable) -> void:
+	if _is_click(e):
+		cb.call()
+
+
+## 두 동작을 차례로 하는 콜백
+func _seq(a: Callable, b: Callable) -> Callable:
+	return func():
+		a.call()
+		b.call()
+
+
+func _buy(q: Dictionary, i: int) -> void:
+	if Game.buy_step(q, i):
+		close_dialog()
+
+
+func _cycle_zoom() -> void:
+	zoom_btn.text = "%d%%" % island.cycle_zoom()
+
+
+func _set_speed(sp: int) -> void:
+	Game.speed = sp
+	settings_dialog()
+
+
+func _on_world_reset() -> void:
+	quest_sig = "-"
+	advisor_queue.clear()
+
+
+func _is_click(e: InputEvent) -> bool:
+	return (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed)
+
+
+func _build_top_right() -> void:
+	var row := K.hbox(8)
+	for spec in [["gems", "💎"], ["gold", "🪙"], ["food", "🍉"], ["wood", "🪵"]]:
+		var k: String = spec[0]
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", K.box(Color8(98, 62, 34), K.PILL_EDGE, 18, 2, 8))
+		var h := K.hbox(6)
+		var l := K.shadow_label(spec[1] + " 0", 20)
+		h.add_child(l)
+		var plus := K.button("+", "green", 18, func():
+			if k == "gems" or k == "gold":
+				not_impl("보석 상점")
+			else:
+				show_msg("창고 용량 %d · 창고를 짓거나 올리면 늘어나요" % Game.capacity()))
+		plus.custom_minimum_size = Vector2(30, 30)
+		h.add_child(plus)
+		p.add_child(h)
+		row.add_child(p)
+		pills[k] = l
+	_corner(row, Control.PRESET_TOP_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
+
+
+func _build_quest_column() -> void:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	quest_col = K.vbox(8)
+	sc.add_child(quest_col)
+	root.add_child(sc)
+	sc.anchor_left = 0; sc.anchor_right = 0; sc.anchor_top = 0; sc.anchor_bottom = 1
+	sc.offset_left = 10; sc.offset_right = 86; sc.offset_top = 130; sc.offset_bottom = -96
+
+
+func _build_bottom_left() -> void:
+	var row := K.hbox(8)
+	row.add_child(K.square("📜", 62, quest_book))
+	row.add_child(K.square("🗺️", 62, island_dialog))
+	row.add_child(K.square("👥", 62, func(): not_impl("이웃")))
+	row.add_child(K.square("🎒", 62, func(): not_impl("가방(보관함)")))
+	row.add_child(K.square("🏆", 62, func(): not_impl("업적")))
+	_corner(row, Control.PRESET_BOTTOM_LEFT, 10, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_BEGIN)
+
+
+func _build_bottom_right() -> void:
+	var row := K.hbox(8)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	var small := K.hbox(6)
+	small.size_flags_vertical = Control.SIZE_SHRINK_END
+	zoom_btn = K.square("100%", 54, _cycle_zoom, 17)
+	speed_btn = K.square("x10", 54, settings_dialog, 18)
+	small.add_child(zoom_btn)
+	small.add_child(speed_btn)
+	small.add_child(K.square("🛠️", 54, progress_dialog))
+	small.add_child(K.square("⚙️", 54, settings_dialog))
+	row.add_child(small)
+	var hammer := Button.new()
+	hammer.text = "🔨"
+	hammer.custom_minimum_size = Vector2(88, 88)
+	hammer.add_theme_font_size_override("font_size", 44)
+	var hn := K.box(Color8(255, 196, 80), Color8(120, 60, 10), 20, 4, 6)
+	var hp := K.box(Color8(214, 132, 30), Color8(120, 60, 10), 20, 4, 6)
+	hammer.add_theme_stylebox_override("normal", hn)
+	hammer.add_theme_stylebox_override("hover", hn)
+	hammer.add_theme_stylebox_override("focus", hn)
+	hammer.add_theme_stylebox_override("pressed", hp)
+	hammer.focus_mode = Control.FOCUS_NONE
+	hammer.pressed.connect(func(): open_store("house"))
+	row.add_child(hammer)
+	_corner(row, Control.PRESET_BOTTOM_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_BEGIN)
+
+
+func _build_build_bar() -> void:
+	build_bar = PanelContainer.new()
+	build_bar.add_theme_stylebox_override("panel", K.parchment(18))
+	var h := K.hbox(10)
+	h.add_child(K.label("끌거나 탭해서 옮기세요", 19))
+	h.add_child(K.button("✔ 짓기", "green", 20, func(): island.confirm_ghost()))
+	h.add_child(K.button("✖", "orange", 20, func(): island.cancel_ghost()))
+	build_bar.add_child(h)
+	build_bar.visible = false
+	root.add_child(build_bar)
+	build_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	build_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	build_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 110)
+
+
+## 원작 왼쪽 아래 오로라 안내 말풍선
+func _build_advisor() -> void:
+	var h := K.hbox(6)
+	h.alignment = BoxContainer.ALIGNMENT_END
+	var face_col := K.vbox(-10)
+	var face := PanelContainer.new()
+	var fs := K.box(Color8(80, 150, 170), K.GOLD, 48, 4, 4)
+	face.add_theme_stylebox_override("panel", fs)
+	face.custom_minimum_size = Vector2(96, 96)
+	adv_face = K.label("👧", 54, Color.WHITE)
+	adv_face.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	adv_face.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	face.add_child(adv_face)
+	face_col.add_child(face)
+	var np := PanelContainer.new()
+	np.add_theme_stylebox_override("panel", K.box(K.PARCH, K.PARCH_EDGE, 10, 2, 8))
+	np.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	adv_name = K.label("오로라", 17)
+	np.add_child(adv_name)
+	face_col.add_child(np)
+	h.add_child(face_col)
+	var bubble := PanelContainer.new()
+	bubble.add_theme_stylebox_override("panel", K.parchment(16))
+	var bv := K.vbox(4)
+	adv_text = K.label("", 19, K.INK, true)
+	adv_text.custom_minimum_size = Vector2(380, 0)
+	bv.add_child(adv_text)
+	var more := K.label("탭해서 계속", 15, Color8(30, 110, 130))
+	more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	bv.add_child(more)
+	bubble.add_child(bv)
+	bubble.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	h.add_child(bubble)
+	advisor = h
+	advisor.visible = false
+	advisor.mouse_filter = Control.MOUSE_FILTER_STOP
+	advisor.gui_input.connect(func(e): _click(e, next_advisor))
+	for c in [face, bubble, np]:
+		c.mouse_filter = Control.MOUSE_FILTER_PASS
+	_corner(advisor, Control.PRESET_BOTTOM_LEFT, 0, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_BEGIN)
+	advisor.offset_left = 12
+	advisor.offset_bottom = -86
+
+
+func _build_toast() -> void:
+	toast = PanelContainer.new()
+	toast.add_theme_stylebox_override("panel", K.box(Color(0.27, 0.17, 0.09, 0.9), K.GOLD, 16, 2, 14))
+	toast_lbl = K.shadow_label("", 20)
+	toast.add_child(toast_lbl)
+	toast.visible = false
+	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(toast)
+	toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 96)
+
+
+# ---------------------------------------------------------------- 갱신
+func _process(delta: float) -> void:
+	if toast.visible and Time.get_ticks_msec() / 1000.0 > toast_until:
+		toast.visible = false
+	hud_timer += delta
+	if hud_timer > 0.1:
+		hud_timer = 0.0
+		update_hud()
+	build_bar.visible = not island.ghost.is_empty()
+
+
+func update_hud() -> void:
+	star.level = Game.level
+	star.queue_redraw()
+	var cur := Game.xp_for_cur()
+	var nx := Game.xp_for_next()
+	if nx > 0:
+		xp_bar.fraction = float(Game.xp - cur) / max(1, nx - cur)
+		xp_bar.text = "%d / %d" % [Game.xp, nx]
+	else:
+		xp_bar.fraction = 1.0
+		xp_bar.text = str(Game.xp)
+	xp_bar.queue_redraw()
+	var need := Game.population() + 1
+	happy_bar.fraction = float(Game.happiness()) / max(1, need)
+	happy_bar.text = "%d / %d" % [Game.happiness(), need]
+	happy_bar.queue_redraw()
+	workers_lbl.text = "👷 %d / %d" % [Game.free_workers(), Game.population()]
+	pills["gems"].text = "💎 %d" % Game.gems
+	pills["gold"].text = "🪙 %s" % Data.fmt_num(Game.gold)
+	pills["food"].text = "🍉 %d/%d" % [Game.food, Game.capacity()]
+	pills["wood"].text = "🪵 %d/%d" % [Game.wood, Game.capacity()]
+	speed_btn.text = "x%d" % Game.speed
+	var sig := ",".join(PackedStringArray(Game.quest_order))
+	if sig != quest_sig:
+		quest_sig = sig
+		_rebuild_quest_column()
+		for qid in Game.quest_order:
+			if not (qid in Game.seen_quests):
+				Game.seen_quests.append(qid)
+				advisor_queue.append(Data.quest_by_id[qid])
+		if not advisor.visible and not advisor_queue.is_empty() and dialog_layer.get_child_count() == 0:
+			next_advisor()
+
+
+func _quest_icon(q: Dictionary) -> String:
+	var s: Dictionary = q["steps"][0]
+	var t: String = str(s["target"]).split("|")[0]
+	if Data.building_defs.has(t):
+		return Data.building_defs[t]["emoji"]
+	if Data.obstacle_defs.has(t):
+		return Data.obstacle_defs[t]["emoji"]
+	return "📜" if q["implemented"] else "🚧"
+
+
+func _rebuild_quest_column() -> void:
+	for c in quest_col.get_children():
+		c.queue_free()
+	for qid in Game.quest_order:
+		var q: Dictionary = Data.quest_by_id[qid]
+		var b := K.square(_quest_icon(q), 66, func(): quest_dialog(q))
+		if not q["implemented"]:
+			b.modulate = Color(0.8, 0.8, 0.8)
+		quest_col.add_child(b)
+
+
+func show_msg(s: String) -> void:
+	toast_lbl.text = s
+	toast.visible = true
+	toast.reset_size()
+	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 96)
+	toast_until = Time.get_ticks_msec() / 1000.0 + 2.2
+
+
+func advisor_open() -> bool:
+	return advisor.visible
+
+
+func next_advisor() -> void:
+	if advisor_queue.is_empty():
+		advisor.visible = false
+		return
+	var q: Dictionary = advisor_queue.pop_front()
+	var g: Dictionary = Data.givers.get(q["giver"], {})
+	adv_face.text = g.get("emoji", "👧")
+	adv_name.text = g.get("name", "오로라")
+	adv_text.text = "%s\n\n📜 %s" % [q["desc"], q["title"]]
+	advisor.visible = true
+
+
+# ---------------------------------------------------------------- 섬에서 탭
+func on_building_tap(b: Dictionary) -> void:
+	if b["state"] == "ready":
+		Game.collect(b)
+	elif Game.tax_ready(b):
+		Game.collect_tax(b)
+	else:
+		building_dialog(b)
+
+
+func on_obstacle_tap(o: Dictionary) -> void:
+	var d := Game.odef(o)
+	if not Game.is_unlocked(int(o["x"]), int(o["y"])):
+		expansion_dialog(Game.territory_at(int(o["x"]), int(o["y"])))
+		return
+	if not d["implemented"]:
+		not_impl("%s 치우기 (돌 자원과 함께 구현 예정)" % d["name"])
+		return
+	if d["cost"].is_empty() and int(d["workers"]) <= 1:
+		Game.work_obstacle(o)
+		return
+	var dlg := open_dialog("%s %s" % [d["emoji"], d["name"]])
+	dlg.add_child(K.label("⏱️ %s   👷 %d   비용 %s" % [Data.fmt_time(d["time"]), int(d["workers"]), Data.fmt_res(d["cost"])], 20))
+	dlg.add_child(K.label("얻는 것: " + Data.fmt_res(d["reward"]), 21))
+	if d["est"]:
+		dlg.add_child(K.label("※ 추정 수치", 16, Color.GRAY))
+	dlg.add_child(_action(d["action"], Game.obstacle_block(o), "teal", _seq(func(): Game.work_obstacle(o), close_dialog)))
+
+
+# ---------------------------------------------------------------- 창 공통
+## 가운데 창을 열고 내용 상자(VBox)를 돌려줌
+func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) -> VBoxContainer:
+	close_dialog()
+	var vs := root.get_viewport().get_visible_rect().size
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	dialog_layer.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.gui_input.connect(func(e): _click(e, close_dialog))
+	var cc := CenterContainer.new()
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dim.add_child(cc)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var w: float = clamp(vs.x * width_frac, 420.0, vs.x - 40.0)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", K.blue_panel() if blue else K.parchment())
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.custom_minimum_size = Vector2(w, 0)
+	var v := K.vbox(8)
+	var tl := K.label(title, 28, K.GOLD if blue else K.INK)
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if blue:
+		tl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
+		tl.add_theme_constant_override("outline_size", 6)
+	v.add_child(tl)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(w - 40, 120)
+	var body := K.vbox(10)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(body)
+	v.add_child(sc)
+	panel.add_child(v)
+	cc.add_child(panel)
+	var close := Button.new()
+	close.text = "✕"
+	close.custom_minimum_size = Vector2(48, 48)
+	close.add_theme_font_size_override("font_size", 24)
+	var cs := K.box(Color8(40, 160, 156), K.GOLD, 24, 3, 2)
+	close.add_theme_stylebox_override("normal", cs)
+	close.add_theme_stylebox_override("hover", cs)
+	close.add_theme_stylebox_override("pressed", cs)
+	close.focus_mode = Control.FOCUS_NONE
+	close.pressed.connect(close_dialog)
+	panel.add_child(close)
+	close.size_flags_horizontal = Control.SIZE_SHRINK_END
+	close.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_fit(sc, body, vs.y * 0.66)
+	return body
+
+
+func _fit(sc: ScrollContainer, body: Control, max_h: float) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_instance_valid(sc) and is_instance_valid(body):
+		sc.custom_minimum_size.y = min(body.size.y + 4, max_h)
+
+
+func close_dialog() -> void:
+	for c in dialog_layer.get_children():
+		c.queue_free()
+		dialog_layer.remove_child(c)
+	if not advisor.visible and not advisor_queue.is_empty():
+		next_advisor()
+
+
+func _section(t: String) -> Label:
+	return K.label(t, 23, Color8(150, 92, 30))
+
+
+## 막힌 이유가 있으면 회색 버튼 + 이유, 없으면 누를 수 있는 버튼
+func _action(t: String, block: String, kind: String, cb: Callable, size: int = 20) -> Control:
+	if block == "":
+		return K.button(t, kind, size, cb)
+	var v := K.vbox(2)
+	v.add_child(K.button(t, "gray", size, func(): show_msg(block)))
+	var l := K.label("⛔ " + block, 15, K.RED_TXT, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(l)
+	return v
+
+
+# ---------------------------------------------------------------- 건물 창
+func building_dialog(b: Dictionary) -> void:
+	var d := Game.bdef(b)
+	var lv := int(b["level"])
+	var body := open_dialog("%s %s%s" % [d["emoji"], d["name"], (" · %d레벨" % lv) if lv > 0 else ""], 0.7)
+	if d["note"] != "":
+		body.add_child(K.label(d["note"], 17, Color8(120, 90, 60), true))
+	if b["state"] in ["construct", "upgrade", "deal"]:
+		var what := "건설 중" if b["state"] == "construct" else ("업그레이드 중" if b["state"] == "upgrade" else "%s 진행 중" % Game.current_deal(b).get("name", "작업"))
+		var row := K.hbox(10)
+		var l := K.label("⏱️ %s · %s 남음" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 21, Color8(150, 80, 10))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(l)
+		row.add_child(K.button("즉시 완료 💎%d" % Game.speed_up_cost(b), "orange", 19, _seq(func(): Game.speed_up(b), close_dialog)))
+		body.add_child(row)
+	var info := PackedStringArray()
+	if lv >= 1:
+		var l: Dictionary = d["levels"][lv - 1]
+		if int(d["levels"][0]["villagers"]) > 0: info.append("👷 주민 +%d" % int(d["levels"][0]["villagers"]))
+		if int(l["capacity"]) > 0: info.append("📦 저장 용량 %d" % int(l["capacity"]))
+		if int(l["happiness"]) > 0: info.append("😊 행복도 +%d" % int(l["happiness"]))
+		if d["tax"].size() > 0:
+			var t: Dictionary = d["tax"][lv - 1]
+			info.append("🪙 세금 %s / %s" % [Data.fmt_res(t["reward"]), Data.fmt_time(t["time"])])
+			if b["state"] == "idle":
+				info.append("다음 세금 %s" % Data.fmt_time(float(b["taxAt"]) - Game.clock))
+	if info.size() > 0:
+		body.add_child(K.label("    ".join(info), 18, K.INK, true))
+	# 딜 카드 (원작처럼 가로로)
+	if d["deals"].size() > 0 and lv >= 1:
+		body.add_child(_section("거래 주문" if d["category"] == "trade" else "생산 주문"))
+		var sc := ScrollContainer.new()
+		sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.custom_minimum_size = Vector2(0, 250)
+		var cards := K.hbox(10)
+		for deal in d["deals"]:
+			cards.add_child(_deal_card(b, deal))
+		sc.add_child(cards)
+		body.add_child(sc)
+	# 업그레이드
+	if lv >= 1 and lv < d["levels"].size():
+		var l2: Dictionary = d["levels"][lv]
+		body.add_child(_section("업그레이드 → %d레벨" % (lv + 1)))
+		var row2 := K.hbox(10)
+		var desc := "⏱️ %s  👷%d\n비용 %s\n보상 %s" % [Data.fmt_time(l2["time"]), int(l2["workers"]), Data.fmt_res(l2["cost"]), Data.fmt_res(l2["reward"])]
+		if int(l2["capacity"]) > 0:
+			desc += "  📦%d" % int(l2["capacity"])
+		var dl := K.label(desc, 18, K.INK, true)
+		row2.add_child(dl)
+		row2.add_child(_action("업그레이드", Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog)))
+		body.add_child(row2)
+	elif lv >= d["levels"].size() and lv > 0:
+		body.add_child(K.label("최대 레벨이에요", 17, Color.GRAY))
+	var foot := K.hbox(8)
+	foot.add_child(K.button("↔️ 이동", "gray", 17, func(): not_impl("건물 이동")))
+	foot.add_child(K.button("👑 엘리트", "gray", 17, func(): not_impl("엘리트·익스클루시브")))
+	body.add_child(foot)
+
+
+func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
+	var block := Game.deal_block(b, deal)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220), K.PARCH_EDGE, 12, 2, 10))
+	p.custom_minimum_size = Vector2(176, 0)
+	if block != "":
+		p.modulate = Color(1, 1, 1, 0.8)
+	var v := K.vbox(3)
+	for spec in [[deal["emoji"], 34, K.INK], [deal["name"], 20, K.INK], ["⏱️ " + Data.fmt_time(deal["time"]), 17, K.INK],
+			["%s 👷%d" % [Data.fmt_res(deal["cost"]), int(deal["workers"])], 17, K.INK], ["→ " + Data.fmt_res(deal["reward"]), 17, K.GREEN_TXT]]:
+		var l := K.label(str(spec[0]), int(spec[1]), spec[2])
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+	v.add_child(_action("시작", block, "teal", _seq(func(): Game.start_deal(b, deal), close_dialog), 18))
+	p.add_child(v)
+	return p
+
+
+# ---------------------------------------------------------------- 상점 (원작처럼 아래쪽 카드 패널)
+const STORE_TABS := [["house", "🏠 집"], ["production", "🌱 생산"], ["trade", "🍹 교역"], ["social", "😊 사회"],
+	["storage", "📦 창고"], ["decor", "🌷 장식"], ["special", "✨ 특별"]]
+
+
+func open_store(tab: String) -> void:
+	close_dialog()
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.25)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	dialog_layer.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.gui_input.connect(func(e): _click(e, close_dialog))
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", K.box(K.PARCH, K.PARCH_EDGE, 20, 4, 12))
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var v := K.vbox(8)
+	var top := K.hbox(6)
+	var tsc := ScrollContainer.new()
+	tsc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tsc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tsc.custom_minimum_size = Vector2(0, 54)
+	var tabs := K.hbox(6)
+	for t in STORE_TABS:
+		var id: String = t[0]
+		tabs.add_child(K.button(t[1], "orange" if id == tab else "brown", 18, func(): open_store(id)))
+	tsc.add_child(tabs)
+	top.add_child(tsc)
+	top.add_child(K.button("✕", "teal", 20, close_dialog))
+	v.add_child(top)
+	var sc := ScrollContainer.new()
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(0, 300)
+	var cards := K.hbox(10)
+	var list: Array = []
+	for d in Data.buildings:
+		if d["category"] == tab and d["buildable"]:
+			list.append(d)
+	if tab == "special" or list.is_empty():
+		var l := K.label("🚧 구현 안됨", 24, Color8(170, 80, 30))
+		l.custom_minimum_size = Vector2(300, 200)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		cards.add_child(l)
+	for d in list:
+		cards.add_child(_store_card(d))
+	sc.add_child(cards)
+	v.add_child(sc)
+	panel.add_child(v)
+	dim.add_child(panel)
+	panel.anchor_left = 0; panel.anchor_right = 1; panel.anchor_top = 1; panel.anchor_bottom = 1
+	panel.offset_left = 10; panel.offset_right = -10; panel.offset_bottom = -8
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_top = -400
+
+
+func _store_card(d: Dictionary) -> Control:
+	var block := Game.build_block(d)
+	var l: Dictionary = d["levels"][0]
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", K.box(Color8(255, 248, 226), K.PARCH_EDGE, 12, 2, 10))
+	p.custom_minimum_size = Vector2(186, 0)
+	var v := K.vbox(3)
+	var nm := K.label(d["name"], 20)
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(nm)
+	var pic := TextureRect.new()
+	pic.custom_minimum_size = Vector2(160, 110)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.texture = Spr.building(d["id"], 1)
+	if pic.texture == null:
+		var em := K.label(d["emoji"], 52)
+		em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		em.custom_minimum_size = Vector2(160, 110)
+		v.add_child(em)
+	else:
+		v.add_child(pic)
+	var mc := Game.max_count(d)
+	if mc >= 0:
+		var cl := K.label("%d/%d" % [Game.count(d["id"]), mc], 16, Color8(110, 80, 50))
+		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(cl)
+	if not d["implemented"]:
+		var u := K.label("🚧 구현 안됨", 17, Color8(170, 80, 30))
+		u.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(u)
+	else:
+		var c := K.label(Data.fmt_res(l["cost"]), 17)
+		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(c)
+		var ex := "⏱️%s 👷%d" % [Data.fmt_time(l["time"]), int(l["workers"])]
+		if int(l["villagers"]) > 0: ex += " 주민+%d" % int(l["villagers"])
+		if int(l["happiness"]) > 0: ex += " 😊+%d" % int(l["happiness"])
+		var e := K.label(ex, 15, Color8(110, 80, 50))
+		e.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(e)
+	v.add_child(_action("짓기", block, "green", _seq(close_dialog, func(): island.start_ghost(d)), 18))
+	p.add_child(v)
+	return p
+
+
+# ---------------------------------------------------------------- 퀘스트 (원작의 파란 창)
+func quest_dialog(q: Dictionary) -> void:
+	var body := open_dialog(q["title"], 0.66, true)
+	var g: Dictionary = Data.givers.get(q["giver"], {})
+	var head := K.hbox(12)
+	var face := PanelContainer.new()
+	face.add_theme_stylebox_override("panel", K.box(Color8(80, 150, 170), K.GOLD, 44, 3, 4))
+	face.custom_minimum_size = Vector2(88, 88)
+	var fl := K.label(g.get("emoji", "👧"), 48, Color.WHITE)
+	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	face.add_child(fl)
+	head.add_child(face)
+	var bubble := PanelContainer.new()
+	bubble.add_theme_stylebox_override("panel", K.parchment(14))
+	bubble.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bubble.add_child(K.label(q["desc"], 19, K.INK, true))
+	head.add_child(bubble)
+	body.add_child(head)
+	for i in q["steps"].size():
+		var s: Dictionary = q["steps"][i]
+		var pr := Game.step_progress(q, i)
+		var ok := pr >= int(s["count"])
+		var row := PanelContainer.new()
+		row.add_theme_stylebox_override("panel", K.box(K.BLUE_ROW, Color8(70, 120, 160), 10, 2, 10))
+		var h := K.hbox(10)
+		var tl := K.label(s["text"], 20, Color8(150, 230, 110) if ok else Color.WHITE, true)
+		h.add_child(tl)
+		if ok:
+			h.add_child(K.label("✔", 30, Color8(140, 230, 90)))
+		else:
+			h.add_child(K.label("%d/%d" % [pr, int(s["count"])], 21, Color.WHITE))
+			var bv := K.vbox(4)
+			if q["implemented"] and s["type"] != "upgrade":
+				bv.add_child(K.button("구매 💎%d" % Game.step_gem_cost(q, i), "orange", 17, func(): _buy(q, i)))
+			if q["implemented"]:
+				bv.add_child(K.button("찾기", "green", 17, func(): _find(s)))
+			h.add_child(bv)
+		row.add_child(h)
+		body.add_child(row)
+	var rw := K.hbox(10)
+	rw.add_child(K.label("보상:", 20, K.GOLD))
+	rw.add_child(K.label(Data.fmt_res(q["reward"]), 21, Color.WHITE))
+	body.add_child(rw)
+	if not q["implemented"]:
+		body.add_child(K.label("🚧 필요한 기능이 아직 구현 안됨", 18, Color8(255, 200, 120)))
+		body.add_child(K.button("건너뛰기 (보상 없음)", "orange", 19, _seq(func(): Game.complete_quest(q, false), close_dialog)))
+	var cr := CenterContainer.new()
+	cr.add_child(K.button("닫기", "teal", 20, close_dialog))
+	body.add_child(cr)
+
+
+## 퀘스트 '찾기': 관련 건물·장애물로 카메라 이동, 짓기 걸음이면 상점 열기
+func _find(s: Dictionary) -> void:
+	close_dialog()
+	var targets := str(s["target"]).split("|")
+	match s["type"]:
+		"build":
+			if Data.building_defs.has(s["target"]):
+				open_store(Data.building_defs[s["target"]]["category"])
+		"clear", "gather":
+			var best: Dictionary = {}
+			var bd := 1e9
+			var sa := Data.start_area
+			for o in Game.obstacles.values():
+				if o["type"] in targets and Game.is_unlocked(int(o["x"]), int(o["y"])):
+					var dd: float = abs(int(o["x"]) - (sa.position.x + 12)) + abs(int(o["y"]) - (sa.position.y + 12))
+					if dd < bd:
+						bd = dd; best = o
+			if not best.is_empty():
+				island.center_on(int(best["x"]) + 0.5, int(best["y"]) + 0.5)
+				show_msg("%s 여기를 탭하세요" % Game.odef(best)["emoji"])
+			else:
+				show_msg("근처에 대상이 없어요")
+		_:
+			for b in Game.buildings:
+				if b["type"] == s["target"]:
+					var d := Game.bdef(b)
+					island.center_on(int(b["x"]) + d["w"] / 2.0, int(b["y"]) + d["h"] / 2.0)
+					building_dialog(b)
+					return
+			if Data.building_defs.has(s["target"]):
+				open_store(Data.building_defs[s["target"]]["category"])
+
+
+func quest_book() -> void:
+	var body := open_dialog("📜 퀘스트")
+	for qid in Game.quest_order:
+		var q: Dictionary = Data.quest_by_id[qid]
+		body.add_child(K.button("%s  %s" % [_quest_icon(q), q["title"]], "teal" if q["implemented"] else "gray", 20, func(): quest_dialog(q)))
+	body.add_child(K.label("완료한 퀘스트 %d개" % Game.done_quests.size(), 17, Color.GRAY))
+
+
+func quest_done_dialog(q: Dictionary) -> void:
+	var body := open_dialog("퀘스트 완료!", 0.46, true)
+	var t := K.label("🎉 " + q["title"], 24, Color.WHITE)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(t)
+	var r := K.label("보상  " + Data.fmt_res(q["reward"]), 22, K.GOLD)
+	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(r)
+	var cr := CenterContainer.new()
+	cr.add_child(K.button("받기", "green", 22, close_dialog))
+	body.add_child(cr)
+
+
+func level_up_dialog(lv: int) -> void:
+	var body := open_dialog("새 레벨!", 0.46, true)
+	var cs := CenterContainer.new()
+	var st := StarBadge.new()
+	st.level = lv
+	st.custom_minimum_size = Vector2(120, 120)
+	cs.add_child(st)
+	body.add_child(cs)
+	var names := PackedStringArray()
+	for d in Data.buildings:
+		if int(d["reqLevel"]) == lv and d["buildable"]:
+			names.append("%s %s%s" % [d["emoji"], d["name"], "" if d["implemented"] else "🚧"])
+	if names.size() > 0:
+		var a := K.label("새로 열린 건물", 18, K.GOLD)
+		a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(a)
+		var b := K.label("   ".join(names), 20, Color.WHITE, true)
+		b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(b)
+	var deals := PackedStringArray()
+	for d in Data.buildings:
+		for dl in d["deals"]:
+			if int(dl["reqLevel"]) == lv:
+				deals.append("%s %s: %s" % [dl["emoji"], d["name"], dl["name"]])
+	if deals.size() > 0:
+		var c := K.label("\n".join(deals), 19, Color.WHITE, true)
+		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(c)
+	var cr := CenterContainer.new()
+	cr.add_child(K.button("좋아요", "green", 22, close_dialog))
+	body.add_child(cr)
+
+
+# ---------------------------------------------------------------- 기타 창
+func island_dialog() -> void:
+	var body := open_dialog("🗺️ 섬 지도")
+	for isl in Data.islands:
+		var here: bool = isl.get("id", "") == "ancients"
+		body.add_child(_action("%s %s%s" % ["📍" if here else "🏝️", isl.get("name", ""), "  (지금 섬)" if here else ""],
+			"" if isl.get("implemented", false) else "구현 안됨", "teal" if here else "brown", close_dialog))
+
+
+func expansion_dialog(t: Dictionary) -> void:
+	var body := open_dialog("🗺️ 영토 확장")
+	if not t.is_empty():
+		body.add_child(K.label("🪧 %s  (%s)" % [t["name"], t["size"]], 24))
+		body.add_child(K.label("🪙 %s   👷 %d   ⏱️ %s\n또는 💎 %d" % [Data.fmt_num(t["gold"]), int(t["workers"]), Data.fmt_time(t["time"]), int(t["gems"])], 20))
+	else:
+		body.add_child(K.label("☁️ 아직 구름에 가려진 땅이에요", 22))
+	body.add_child(_action("탐험하기", "영토 확장은 아직 구현 안됨", "green", func(): pass))
+
+
+func progress_dialog() -> void:
+	var body := open_dialog("🛠️ 개발 현황")
+	for f in Data.features:
+		var ok: bool = f.get("implemented", false)
+		body.add_child(K.label("%s %s %s" % ["✅" if ok else "🚧", f.get("emoji", ""), f.get("name", "")], 19, Color8(50, 110, 30) if ok else Color8(140, 120, 100)))
+	body.add_child(_section("자원"))
+	var parts := PackedStringArray()
+	for r in Data.resources:
+		parts.append("%s%s%s" % [r["emoji"], r["name"], "" if r["implemented"] else "🚧"])
+	body.add_child(K.label("  ".join(parts), 18, K.INK, true))
+	body.add_child(K.label("고도(Godot 4.3)판 · 예전 안드로이드판은 legacy-android 브랜치", 15, Color.GRAY, true))
+
+
+func settings_dialog() -> void:
+	var body := open_dialog("⚙️ 설정")
+	body.add_child(_section("시간 배속 (테스트용)"))
+	var row := K.hbox(8)
+	for s in Game.SPEEDS:
+		var sp: int = s
+		row.add_child(K.button("x%d" % sp, "orange" if Game.speed == sp else "brown", 20, func(): _set_speed(sp)))
+	body.add_child(row)
+	body.add_child(_section("테스트 도구"))
+	body.add_child(K.button("🪙+500  🍉+100  🪵+100", "teal", 20, _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog)))
+	body.add_child(K.button("💎 +20", "teal", 20, _seq(func(): Game.give({"gems": 20}), close_dialog)))
+	body.add_child(K.button("⭐ 다음 레벨까지 경험치", "teal", 20, func():
+		var nx := Game.xp_for_next()
+		if nx > 0:
+			Game.give({"xp": nx - Game.xp})
+		close_dialog()))
+	body.add_child(_section("저장"))
+	body.add_child(K.button("🗑️ 새 게임 (진행 삭제)", "orange", 20, _confirm_new_game))
+
+
+func _confirm_new_game() -> void:
+	var body := open_dialog("정말 처음부터 시작할까요?", 0.42)
+	var row := K.hbox(12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(K.button("새 게임", "orange", 21, _seq(close_dialog, Game.reset_game)))
+	row.add_child(K.button("취소", "teal", 21, close_dialog))
+	body.add_child(row)
+
+
+func not_impl(name_: String) -> void:
+	var body := open_dialog("🚧 구현 안됨", 0.46)
+	body.add_child(K.label("%s 기능은 아직 구현 안됨\n원작 데이터를 쌓아가며 차례로 추가할 예정이에요." % name_, 20, K.INK, true))

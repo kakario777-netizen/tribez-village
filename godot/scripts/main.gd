@@ -1,28 +1,58 @@
 extends Node2D
-## 1단계: 섬 화면 (바닥·바닥장식·나무와 건물·구름·멀리보기) + 카메라(끌기·두 손가락 확대·휠)
+## 섬 화면: 바닥(셰이더)·바닥 장식·나무와 건물·주민·진행바/말풍선·건설 미리보기·구름·멀리보기
+## 입력: 끌기(이동), 두 손가락(확대), 탭(건물·장애물·땅), 미리보기 끌어 옮기기
 
 const CHUNK := 24                 # 물체를 묶는 칸 단위 (화면 밖 묶음은 숨김)
 const OVERVIEW_ZOOM := 0.42       # 이보다 멀리 보면 숲 미니 그림으로 바꿈
 const SPRITE_RES := 4.25          # 그림이 기본 크기의 4배 해상도 → 실제 화면 배율이 이보다 크면 흐려지니 확대 제한
+const ZOOMS := [0.2, 0.6, 1.0, 1.6]
+const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+const TAP_SLOP := 14.0
 
 var cam: Camera2D
 var terrain: Polygon2D
+var terrain_mat: ShaderMaterial
 var decal_layer: Node2D
 var objects_layer: Node2D
 var overview: Sprite2D
+var overlay: Overlay
 var clouds_layer: Node2D
 var clouds: Array = []
 var chunks: Dictionary = {}       # Vector2i → Node2D
-var info: Label
+var b_sprites: Dictionary = {}    # uid → Sprite2D
+var o_sprites: Dictionary = {}
+var walkers: Array = []
+var hud: Node
+var font: Font
+
 var touches: Dictionary = {}
 var pinch_dist := 0.0
+var press_pos := Vector2.ZERO
+var press_moved := false
+var multi := false
+var dragging_ghost := false
+var grab := Vector2i.ZERO
+var mouse_down := false
+
+var ghost: Dictionary = {}        # 짓는 중인 건물 정의 (비어 있으면 미리보기 없음)
+var ghost_pos := Vector2i.ZERO
+
 var zoom_min := 0.12
 var zoom_max := 2.4
 var shot_path := ""
 var shot_zoom := ""
+var shot_ui := ""
 var autoquit := -1
 var frame := 0
 var last_view := Rect2()
+var areas_sig := ""
+var save_timer := 0.0
+
+
+class Overlay extends Node2D:
+	var host
+	func _draw() -> void:
+		host.draw_overlay(self)
 
 
 func _ready() -> void:
@@ -33,13 +63,29 @@ func _ready() -> void:
 			autoquit = int(a.substr(11))
 		elif a.begins_with("--zoom="):
 			shot_zoom = a.substr(7)
+		elif a.begins_with("--ui="):
+			shot_ui = a.substr(5)
+	font = load("res://assets/fonts/Jua-Regular.ttf")
 	_build_terrain()
 	_build_decals()
-	_build_objects()
+	objects_layer = Node2D.new()
+	objects_layer.y_sort_enabled = true
+	add_child(objects_layer)
 	_build_overview()
+	overlay = Overlay.new()
+	overlay.host = self
+	overlay.z_index = 10
+	add_child(overlay)
 	_build_clouds()
 	_build_camera()
-	_build_hud()
+	_rebuild_objects()
+	Game.building_added.connect(_on_building_added)
+	Game.obstacle_removed.connect(_on_obstacle_removed)
+	Game.obstacle_changed.connect(_on_obstacle_changed)
+	Game.world_reset.connect(_on_world_reset)
+	hud = load("res://scripts/hud.gd").new()
+	hud.island = self
+	add_child(hud)
 	_update_zoom_limits()
 	get_viewport().size_changed.connect(_update_zoom_limits)
 	if shot_zoom == "far":
@@ -48,34 +94,48 @@ func _ready() -> void:
 		_set_zoom(2.0)
 
 
-# ---------------------------------------------------------------- 바닥
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		Game.save_game()
+
+
+# ================================================================ 바닥
 func _build_terrain() -> void:
 	terrain = Polygon2D.new()
 	var w := Data.n * Data.TW
 	var h := Data.n * Data.TH + Data.oy + 30.0
 	var m := 8000.0
 	terrain.polygon = PackedVector2Array([Vector2(-m, -m), Vector2(w + m, -m), Vector2(w + m, h + m), Vector2(-m, h + m)])
-	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/terrain.gdshader")
+	terrain_mat = ShaderMaterial.new()
+	terrain_mat.shader = load("res://shaders/terrain.gdshader")
 	for k in ["splat_a", "splat_b", "splat_c", "noise"]:
 		var pname: String = "tex_noise" if k == "noise" else k
-		mat.set_shader_parameter(pname, load("res://assets/bake/%s.png" % k))
+		terrain_mat.set_shader_parameter(pname, load("res://assets/bake/%s.png" % k))
 	for k in ["grass", "flower", "forest", "sand", "water", "sea", "path"]:
-		mat.set_shader_parameter("tex_" + k, Spr.tex("terrain/" + k))
-	mat.set_shader_parameter("tex_macro", Spr.tex("terrain/grass_macro"))
-	mat.set_shader_parameter("map_n", float(Data.n))
-	mat.set_shader_parameter("ox", Data.ox)
-	mat.set_shader_parameter("oy", Data.oy)
-	# 열린 땅 표시 (지금은 시작 영토만)
+		terrain_mat.set_shader_parameter("tex_" + k, Spr.tex("terrain/" + k))
+	terrain_mat.set_shader_parameter("tex_macro", Spr.tex("terrain/grass_macro"))
+	terrain_mat.set_shader_parameter("map_n", float(Data.n))
+	terrain_mat.set_shader_parameter("ox", Data.ox)
+	terrain_mat.set_shader_parameter("oy", Data.oy)
+	terrain.material = terrain_mat
+	add_child(terrain)
+	_refresh_unlocked()
+
+
+## 열린 땅 표시를 다시 만듦 (영토가 늘어나면)
+func _refresh_unlocked() -> void:
+	var sig := str(Game.areas)
+	if sig == areas_sig:
+		return
+	areas_sig = sig
 	var img := Image.create(Data.n, Data.n, false, Image.FORMAT_L8)
 	img.fill(Color(0, 0, 0))
-	img.fill_rect(Data.start_area, Color(1, 1, 1))
-	mat.set_shader_parameter("unlocked", ImageTexture.create_from_image(img))
-	terrain.material = mat
-	add_child(terrain)
+	for a in Game.areas:
+		img.fill_rect(a, Color(1, 1, 1))
+	terrain_mat.set_shader_parameter("unlocked", ImageTexture.create_from_image(img))
 
 
-# ---------------------------------------------------------------- 바닥 장식 (그림마다 한 번에 그리기)
+# ================================================================ 바닥 장식 (그림마다 한 번에 그리기)
 func _quad_mesh() -> ArrayMesh:
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
@@ -109,7 +169,7 @@ func _build_decals() -> void:
 		decal_layer.add_child(mmi)
 
 
-# ---------------------------------------------------------------- 나무·돌·건물 (앞뒤 순서는 y 정렬)
+# ================================================================ 나무·돌·건물 (앞뒤 순서는 y 정렬)
 func _chunk_for(x: int, y: int) -> Node2D:
 	var k := Vector2i(x / CHUNK, y / CHUNK)
 	if not chunks.has(k):
@@ -120,42 +180,117 @@ func _chunk_for(x: int, y: int) -> Node2D:
 	return chunks[k]
 
 
-func _add_sprite(parent: Node2D, t: Texture2D, anchor: Vector2, width: float) -> Sprite2D:
-	var s := Sprite2D.new()
+func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> void:
 	s.texture = t
 	s.centered = false
 	s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 	var k := width / float(t.get_width())
 	s.scale = Vector2(k, k)
 	s.position = anchor
-	parent.add_child(s)
-	return s
 
 
-func _build_objects() -> void:
-	objects_layer = Node2D.new()
-	objects_layer.y_sort_enabled = true
-	add_child(objects_layer)
-	for b in Data.objects.get("buildings", []):
-		var id: String = b[0]
-		var x := int(b[1])
-		var y := int(b[2])
-		var sz := Data.size_of(Data.building_defs, id)
-		var t := Spr.building(id, int(b[3]))
-		if t == null:
+func building_tex(b: Dictionary) -> Texture2D:
+	var id: String = b["type"]
+	if b["state"] == "construct":
+		var c := Spr.building(id, 1, true)
+		if c != null:
+			return c
+	if id == "patch":
+		var crop: String = b["dealId"]
+		if crop == "" or not (b["state"] in ["deal", "ready"]):
+			return Spr.tex("buildings/patch_empty")
+		var p := 1.0
+		if b["state"] == "deal":
+			p = (Game.clock - float(b["jobStart"])) / max(0.001, float(b["jobEnd"]) - float(b["jobStart"]))
+		var stage := 1 if p < 0.34 else (2 if p < 0.67 else 3)
+		var pt := Spr.tex("buildings/patch_%s_%d" % [crop, stage])
+		return pt if pt != null else Spr.tex("buildings/patch_empty")
+	return Spr.building(id, max(1, int(b["level"])))
+
+
+func _make_building(b: Dictionary) -> void:
+	var t := building_tex(b)
+	if t == null:
+		return
+	var d := Game.bdef(b)
+	var x := int(b["x"]); var y := int(b["y"])
+	var w := int(d["w"]); var h := int(d["h"])
+	var s := Sprite2D.new()
+	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
+	s.set_meta("tex", t)
+	_chunk_for(x, y).add_child(s)
+	b_sprites[int(b["uid"])] = s
+
+
+func _make_obstacle(o: Dictionary) -> void:
+	var d := Game.odef(o)
+	var t := Spr.obstacle(o["type"], int(o["uid"]), o["state"] == "regrow")
+	if t == null:
+		return
+	var x := int(o["x"]); var y := int(o["y"])
+	var cx := x + int(d["w"]) / 2.0
+	var cy := y + int(d["h"]) / 2.0
+	var s := Sprite2D.new()
+	_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
+	_chunk_for(x, y).add_child(s)
+	o_sprites[int(o["uid"])] = s
+
+
+func _rebuild_objects() -> void:
+	for c in chunks.values():
+		c.queue_free()
+	chunks.clear(); b_sprites.clear(); o_sprites.clear()
+	for w in walkers:
+		w["sprite"].queue_free()
+	walkers.clear()
+	for b in Game.buildings:
+		_make_building(b)
+	for o in Game.obstacles.values():
+		_make_obstacle(o)
+	last_view = Rect2()
+
+
+func _on_building_added(uid: int) -> void:
+	var b := Game.building_by_uid(uid)
+	if not b.is_empty():
+		_make_building(b)
+
+
+func _on_obstacle_removed(uid: int) -> void:
+	if o_sprites.has(uid):
+		o_sprites[uid].queue_free()
+		o_sprites.erase(uid)
+
+
+func _on_obstacle_changed(uid: int) -> void:
+	if not Game.obstacles.has(uid) or not o_sprites.has(uid):
+		return
+	var o: Dictionary = Game.obstacles[uid]
+	var t := Spr.obstacle(o["type"], uid, o["state"] == "regrow")
+	if t != null:
+		o_sprites[uid].texture = t
+
+
+func _on_world_reset() -> void:
+	cancel_ghost()
+	_rebuild_objects()
+	_refresh_unlocked()
+	center_on_main()
+
+
+func _sync_buildings() -> void:
+	for b in Game.buildings:
+		var uid := int(b["uid"])
+		if not b_sprites.has(uid):
 			continue
-		_add_sprite(_chunk_for(x, y), t, Vector2(Data.bx(x + sz.x, y + sz.y), Data.by(x + sz.x, y + sz.y)), (sz.x + sz.y) * 32.0)
-	for o in Data.objects.get("obstacles", []):
-		var id: String = o[0]
-		var x := int(o[1])
-		var y := int(o[2])
-		var sz := Data.size_of(Data.obstacle_defs, id)
-		var t := Spr.obstacle(id, int(o[3]))
-		if t == null:
-			continue
-		var cx := x + sz.x / 2.0
-		var cy := y + sz.y / 2.0
-		_add_sprite(_chunk_for(x, y), t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (sz.x + sz.y) * 32.0 * 1.1)
+		var s: Sprite2D = b_sprites[uid]
+		var t := building_tex(b)
+		if t != null and s.get_meta("tex") != t:
+			var d := Game.bdef(b)
+			var x := int(b["x"]); var y := int(b["y"])
+			var w := int(d["w"]); var h := int(d["h"])
+			_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
+			s.set_meta("tex", t)
 
 
 func _build_overview() -> void:
@@ -167,7 +302,7 @@ func _build_overview() -> void:
 	add_child(overview)
 
 
-# ---------------------------------------------------------------- 구름 (섬 바깥 바다 위, 흐릿하게)
+# ================================================================ 구름 (섬 바깥 바다 위, 흐릿하게)
 func _build_clouds() -> void:
 	clouds_layer = Node2D.new()
 	clouds_layer.z_index = 20
@@ -186,16 +321,336 @@ func _build_clouds() -> void:
 		clouds.append([s, float(c[0]), float(c[1])])
 
 
-# ---------------------------------------------------------------- 카메라·입력
+# ================================================================ 주민 (한가하면 산책, 일이 생기면 그 자리로 가서 일함)
+func _new_walker(x: float, y: float, seed: int) -> Dictionary:
+	var s := Sprite2D.new()
+	s.centered = false
+	objects_layer.add_child(s)
+	return {"x": x, "y": y, "seed": seed, "path": [], "wait": randf() * 2.0, "job": -1, "at_job": false,
+		"left": false, "phase": 0.0, "speed": 0.9 + randf() * 0.4, "sprite": s}
+
+
+func _blocked(x: int, y: int, except: int) -> bool:
+	var b := Game.building_at(x, y)
+	if not b.is_empty() and int(b["uid"]) != except:
+		return true
+	var o := Game.obstacle_at(x, y)
+	return not o.is_empty() and int(o["uid"]) != except
+
+
+## 너비 우선 길찾기: goal(x,y) 를 만족하는 가장 가까운 칸까지
+func _find_path(sx: int, sy: int, goal: Callable, except: int) -> Array:
+	var nn := Data.n
+	if sx < 0 or sy < 0 or sx >= nn or sy >= nn:
+		return []
+	var prev := {}
+	var start := sy * nn + sx
+	prev[start] = -1
+	var q: Array = [start]
+	var head := 0
+	var found := -1
+	while head < q.size() and head < 4000:
+		var v: int = q[head]
+		head += 1
+		var x := v % nn
+		var y := v / nn
+		if goal.call(x, y):
+			found = v
+			break
+		for d in DIRS:
+			var nx: int = x + d.x
+			var ny: int = y + d.y
+			if nx < 0 or ny < 0 or nx >= nn or ny >= nn:
+				continue
+			var id := ny * nn + nx
+			if prev.has(id):
+				continue
+			if not Data.walkable(Data.tile(nx, ny)):
+				continue
+			if not goal.call(nx, ny) and _blocked(nx, ny, except):
+				continue
+			prev[id] = v
+			q.append(id)
+	if found < 0:
+		return []
+	var out: Array = []
+	var cur := found
+	while cur >= 0:
+		out.push_front(Vector2i(cur % nn, cur / nn))
+		cur = prev[cur]
+	return out
+
+
+func _active_jobs() -> Array:
+	var out: Array = []
+	for b in Game.buildings:
+		if b["state"] in ["construct", "upgrade", "deal"] and int(b["jobWorkers"]) > 0:
+			var d := Game.bdef(b)
+			out.append({"uid": int(b["uid"]), "need": int(b["jobWorkers"]), "x": int(b["x"]), "y": int(b["y"]), "w": int(d["w"]), "h": int(d["h"])})
+	for o in Game.obstacles.values():
+		if o["state"] == "work" and int(o["jobWorkers"]) > 0:
+			var d := Game.odef(o)
+			out.append({"uid": int(o["uid"]), "need": int(o["jobWorkers"]), "x": int(o["x"]), "y": int(o["y"]), "w": int(d["w"]), "h": int(d["h"])})
+	return out
+
+
+func _near(j: Dictionary, x: int, y: int) -> bool:
+	var inside: bool = x >= j["x"] and x < j["x"] + j["w"] and y >= j["y"] and y < j["y"] + j["h"]
+	return x >= j["x"] - 1 and x <= j["x"] + j["w"] and y >= j["y"] - 1 and y <= j["y"] + j["h"] and not inside
+
+
+func _update_walkers(dt: float) -> void:
+	if Game.areas.is_empty():
+		return
+	var area: Rect2i = Game.areas[0]
+	var want: int = clamp(Game.population(), 0, 60)
+	var mx := area.position.x + 2.5
+	var my := area.position.y + 4.5
+	for b in Game.buildings:
+		if b["type"] == "main":
+			mx = int(b["x"]) + 2.5; my = int(b["y"]) + 4.5
+	while walkers.size() < want:
+		walkers.append(_new_walker(mx, my, walkers.size() * 7 + 3))
+	while walkers.size() > want:
+		var w: Dictionary = walkers.pop_back()
+		w["sprite"].queue_free()
+	# 일 배정
+	var jobs := _active_jobs()
+	var ids := {}
+	for j in jobs:
+		ids[j["uid"]] = true
+	for w in walkers:
+		if int(w["job"]) >= 0 and not ids.has(int(w["job"])):
+			w["job"] = -1; w["at_job"] = false; w["path"] = []; w["wait"] = 0.5
+	for j in jobs:
+		var have := 0
+		for w in walkers:
+			if int(w["job"]) == int(j["uid"]):
+				have += 1
+		while have < int(j["need"]):
+			var best: Dictionary = {}
+			var bd := 1e9
+			for w in walkers:
+				if int(w["job"]) < 0:
+					var dd: float = abs(float(w["x"]) - j["x"]) + abs(float(w["y"]) - j["y"])
+					if dd < bd:
+						bd = dd; best = w
+			if best.is_empty():
+				break
+			best["job"] = j["uid"]; best["at_job"] = false
+			var jj: Dictionary = j
+			best["path"] = _find_path(int(best["x"]), int(best["y"]), func(gx, gy): return _near(jj, gx, gy), int(j["uid"]))
+			if best["path"].is_empty():
+				best["x"] = j["x"] + j["w"] + 0.5; best["y"] = j["y"] + j["h"] * 0.5; best["at_job"] = true
+			have += 1
+	# 걷기
+	for w in walkers:
+		var path: Array = w["path"]
+		if not path.is_empty():
+			var nx: float = path[0].x + 0.5
+			var ny: float = path[0].y + 0.5
+			var dx: float = nx - w["x"]
+			var dy: float = ny - w["y"]
+			var dist := sqrt(dx * dx + dy * dy)
+			var spd: float = w["speed"] * (1.6 if int(w["job"]) >= 0 else 1.0)
+			if dist < 0.04:
+				path.pop_front()
+				if path.is_empty() and int(w["job"]) >= 0:
+					w["at_job"] = true
+			else:
+				var step: float = min(dist, spd * dt)
+				w["x"] = w["x"] + dx / dist * step
+				w["y"] = w["y"] + dy / dist * step
+				w["left"] = (dx - dy) < 0
+				w["phase"] = fmod(w["phase"] + dt * 9.0, TAU)
+			continue
+		if int(w["job"]) >= 0:
+			continue
+		if w["wait"] > 0:
+			w["wait"] = w["wait"] - dt
+			continue
+		for k in 25:
+			var tx := randi_range(area.position.x, area.end.x - 1)
+			var ty := randi_range(area.position.y, area.end.y - 1)
+			if not Data.walkable(Data.tile(tx, ty)):
+				continue
+			if not Game.building_at(tx, ty).is_empty() or not Game.obstacle_at(tx, ty).is_empty():
+				continue
+			var p := _find_path(int(w["x"]), int(w["y"]), func(gx, gy): return gx == tx and gy == ty, -1)
+			if not p.is_empty() and p.size() <= 40:
+				w["path"] = p
+				break
+		w["wait"] = 1.5 + randf() * 4.0
+	# 그림
+	var now := Time.get_ticks_msec() / 1000.0
+	for w in walkers:
+		var s: Sprite2D = w["sprite"]
+		var look: int = int(w["seed"]) % 4
+		var fr := "idle"
+		if w["at_job"]:
+			fr = "work%d" % (int(now * 3.0) % 2)
+		elif not w["path"].is_empty():
+			fr = "walk%d" % (int(floor(w["phase"] / (PI / 2.0))) & 3)
+		var t := Spr.tex("people/villager_%d_%s" % [look, fr])
+		if t == null:
+			continue
+		s.texture = t
+		var k := 36.0 / float(t.get_height())
+		s.scale = Vector2(k, k)
+		s.flip_h = w["left"]
+		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+		s.position = Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]) + 3.0)
+
+
+# ================================================================ 진행바·말풍선·미리보기 (매 프레임 다시 그림)
+func _top_of(x: float, y: float, w: float, h: float) -> Vector2:
+	return Vector2(Data.bx(x + w / 2.0, y + h / 2.0), Data.by(x + w / 2.0, y + h / 2.0) - (30.0 + 18.0 * min(w, h)))
+
+
+func draw_overlay(c: CanvasItem) -> void:
+	var view := _view_rect().grow(120)
+	var now := Time.get_ticks_msec() / 1000.0
+	for b in Game.buildings:
+		var d := Game.bdef(b)
+		var top := _top_of(int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"]))
+		if not view.has_point(top):
+			continue
+		match b["state"]:
+			"construct", "upgrade", "deal":
+				_draw_progress(c, top, float(b["jobStart"]), float(b["jobEnd"]))
+			"ready":
+				var dl := Game.current_deal(b)
+				_draw_bubble(c, top, dl.get("emoji", "✅"), now)
+			_:
+				if Game.tax_ready(b):
+					_draw_bubble(c, top, "🪙", now)
+	for o in Game.obstacles.values():
+		if o["state"] != "work":
+			continue
+		var d := Game.odef(o)
+		var cx := int(o["x"]) + int(d["w"]) / 2.0
+		var cy := int(o["y"]) + int(d["h"]) / 2.0
+		var p := Vector2(Data.bx(cx, cy), Data.by(cx, cy) - 44.0 * int(d["w"]))
+		if view.has_point(p):
+			_draw_progress(c, p, float(o["jobStart"]), float(o["jobEnd"]))
+	if not ghost.is_empty():
+		_draw_ghost(c)
+
+
+func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
+	var p: float = clamp((Game.clock - start) / max(0.001, end - start), 0.0, 1.0)
+	var bw := 54.0
+	var bh := 9.0
+	var r := Rect2(at.x - bw / 2, at.y - bh, bw, bh)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.12, 0.08, 0.05)
+	sb.border_color = Color(0.27, 0.16, 0.08)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(5)
+	c.draw_style_box(sb, r.grow(1))
+	if p > 0.02:
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color(0.47, 0.8, 0.24)
+		fill.set_corner_radius_all(4)
+		c.draw_style_box(fill, Rect2(r.position, Vector2(bw * p, bh)))
+	var label := Data.fmt_time(end - Game.clock)
+	c.draw_string_outline(font, Vector2(at.x - 40, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, 3, Color(0.2, 0.12, 0.04))
+	c.draw_string(font, Vector2(at.x - 40, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, Color.WHITE)
+
+
+## 원작처럼 흰 네모 말풍선 (위아래로 살짝 흔들림)
+func _draw_bubble(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
+	var bob := sin(now * 4.0) * 2.5
+	var s := 28.0
+	var r := Rect2(at.x - s / 2, at.y - s - 8 + bob, s, s)
+	var sh := StyleBoxFlat.new()
+	sh.bg_color = Color(0, 0, 0, 0.25)
+	sh.set_corner_radius_all(7)
+	c.draw_style_box(sh, Rect2(r.position + Vector2(2, 3), r.size))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color.WHITE
+	sb.border_color = Color(0.8, 0.7, 0.5)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(7)
+	c.draw_style_box(sb, r)
+	c.draw_colored_polygon(PackedVector2Array([Vector2(at.x - 5, r.end.y - 1), Vector2(at.x + 5, r.end.y - 1), Vector2(at.x, r.end.y + 6)]), Color.WHITE)
+	c.draw_string(font, Vector2(r.position.x, r.position.y + s * 0.74), icon, HORIZONTAL_ALIGNMENT_CENTER, s, 18)
+
+
+func _draw_ghost(c: CanvasItem) -> void:
+	var x := float(ghost_pos.x); var y := float(ghost_pos.y)
+	var w := float(ghost["w"]); var h := float(ghost["h"])
+	var ok := Game.can_place(ghost, ghost_pos.x, ghost_pos.y)
+	var pts := PackedVector2Array([Vector2(Data.bx(x, y), Data.by(x, y)), Vector2(Data.bx(x + w, y), Data.by(x + w, y)),
+		Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), Vector2(Data.bx(x, y + h), Data.by(x, y + h))])
+	c.draw_colored_polygon(pts, Color(0.3, 0.9, 0.3, 0.45) if ok else Color(0.95, 0.25, 0.25, 0.45))
+	var line := pts.duplicate()
+	line.append(pts[0])
+	c.draw_polyline(line, Color(0.16, 0.63, 0.16) if ok else Color(0.75, 0.12, 0.12), 2.5)
+	var t := Spr.building(ghost["id"], 1)
+	if t != null:
+		var fw := (w + h) * 32.0
+		var fh := fw * t.get_height() / float(t.get_width())
+		var bxp := Data.bx(x + w, y + h)
+		var byp := Data.by(x + w, y + h)
+		c.draw_texture_rect(t, Rect2(bxp - fw / 2, byp - fh, fw, fh), false, Color(1, 1, 1, 0.72))
+	c.draw_string(font, Vector2(Data.bx(x + w / 2, y + h / 2) - 30, Data.by(x + w, y + h) + 22), "✥", HORIZONTAL_ALIGNMENT_CENTER, 60, 22, Color.WHITE)
+
+
+# ================================================================ 건설 모드
+func start_ghost(def: Dictionary) -> void:
+	ghost = def
+	var center := tile_at_screen(get_viewport().get_visible_rect().size / 2.0)
+	ghost_pos = center
+	for r in 17:
+		var found := false
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if Game.can_place(def, center.x + dx, center.y + dy):
+					ghost_pos = Vector2i(center.x + dx, center.y + dy)
+					found = true
+					break
+			if found:
+				break
+		if found:
+			break
+
+
+func confirm_ghost() -> bool:
+	if ghost.is_empty():
+		return false
+	if Game.build(ghost, ghost_pos.x, ghost_pos.y):
+		cancel_ghost()
+		return true
+	return false
+
+
+func cancel_ghost() -> void:
+	ghost = {}
+	dragging_ghost = false
+
+
+# ================================================================ 카메라
 func _build_camera() -> void:
 	cam = Camera2D.new()
-	var sa := Data.start_area
-	var cx := sa.position.x + sa.size.x / 2.0
-	var cy := sa.position.y + sa.size.y / 2.0
-	cam.position = Vector2(Data.bx(cx, cy), Data.by(cx, cy))
 	cam.zoom = Vector2(1, 1)
 	add_child(cam)
 	cam.make_current()
+	center_on_main()
+
+
+func center_on(tx: float, ty: float) -> void:
+	cam.position = Vector2(Data.bx(tx, ty), Data.by(tx, ty))
+	_clamp_camera()
+
+
+func center_on_main() -> void:
+	for b in Game.buildings:
+		if b["type"] == "main":
+			center_on(int(b["x"]) + 2.0, int(b["y"]) + 2.0)
+			return
+	var sa := Data.start_area
+	center_on(sa.position.x + sa.size.x / 2.0, sa.position.y + sa.size.y / 2.0)
 
 
 func _screen_factor() -> float:
@@ -207,7 +662,6 @@ func _screen_factor() -> float:
 
 
 func _update_zoom_limits() -> void:
-	# 실제 화면 픽셀 기준 배율이 그림 해상도(4.25배)를 넘지 않게
 	zoom_max = min(2.4, SPRITE_RES / max(0.5, _screen_factor()))
 	_set_zoom(cam.zoom.x)
 
@@ -216,13 +670,37 @@ func _set_zoom(z: float) -> void:
 	cam.zoom = Vector2.ONE * clamp(z, zoom_min, zoom_max)
 
 
-func _zoom_at(z: float, screen_pt: Vector2) -> void:
-	var vs := get_viewport().get_visible_rect().size
-	var before := cam.position + (screen_pt - vs / 2.0) / cam.zoom.x
+func zoom_at(z: float, screen_pt: Vector2) -> void:
+	var before := screen_to_world(screen_pt)
 	_set_zoom(z)
-	var after := cam.position + (screen_pt - vs / 2.0) / cam.zoom.x
+	var after := screen_to_world(screen_pt)
 	cam.position += before - after
 	_clamp_camera()
+
+
+func cycle_zoom() -> int:
+	var cur := -1
+	for i in ZOOMS.size():
+		if abs(ZOOMS[i] - cam.zoom.x) < 0.05:
+			cur = i
+	var nz: float = ZOOMS[(1 if cur < 0 else cur + 1) % ZOOMS.size()]
+	zoom_at(nz, get_viewport().get_visible_rect().size / 2.0)
+	return int(round(cam.zoom.x * 100))
+
+
+func screen_to_world(p: Vector2) -> Vector2:
+	var vs := get_viewport().get_visible_rect().size
+	return cam.position + (p - vs / 2.0) / cam.zoom.x
+
+
+func tile_at_screen(p: Vector2) -> Vector2i:
+	var t := Data.to_tile(screen_to_world(p))
+	return Vector2i(int(floor(t.x)), int(floor(t.y)))
+
+
+func _view_rect() -> Rect2:
+	var vs := get_viewport().get_visible_rect().size
+	return Rect2(cam.position - vs / 2.0 / cam.zoom.x, vs / cam.zoom.x)
 
 
 func _clamp_camera() -> void:
@@ -231,123 +709,146 @@ func _clamp_camera() -> void:
 	cam.position = Vector2(clamp(cam.position.x, 0.0, w), clamp(cam.position.y, 0.0, h))
 
 
+# ================================================================ 입력
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
 		if e.pressed:
 			touches[e.index] = e.position
+			if touches.size() == 1:
+				_press(e.position)
+			else:
+				multi = true
+				dragging_ghost = false
 		else:
 			touches.erase(e.index)
+			if touches.is_empty():
+				_release(e.position)
 		pinch_dist = 0.0
 	elif e is InputEventScreenDrag:
 		touches[e.index] = e.position
 		if touches.size() == 1:
-			cam.position -= e.relative / cam.zoom.x
-			_clamp_camera()
+			_drag(e.position, e.relative)
 		elif touches.size() >= 2:
 			var pts: Array = touches.values()
 			var a: Vector2 = pts[0]
 			var b: Vector2 = pts[1]
 			var d := a.distance_to(b)
 			if pinch_dist > 0.0:
-				_zoom_at(cam.zoom.x * d / pinch_dist, (a + b) / 2.0)
+				zoom_at(cam.zoom.x * d / pinch_dist, (a + b) / 2.0)
 			pinch_dist = d
-	elif e is InputEventMouseButton and e.pressed:
-		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
-			_zoom_at(cam.zoom.x * 1.12, e.position)
-		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			_zoom_at(cam.zoom.x / 1.12, e.position)
-	elif e is InputEventMouseMotion and (e.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
-		cam.position -= e.relative / cam.zoom.x
+	elif e is InputEventMouseButton:
+		if e.button_index == MOUSE_BUTTON_WHEEL_UP and e.pressed:
+			zoom_at(cam.zoom.x * 1.12, e.position)
+		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN and e.pressed:
+			zoom_at(cam.zoom.x / 1.12, e.position)
+		elif e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				mouse_down = true
+				_press(e.position)
+			else:
+				mouse_down = false
+				_release(e.position)
+	elif e is InputEventMouseMotion and mouse_down:
+		_drag(e.position, e.relative)
+
+
+func _press(p: Vector2) -> void:
+	press_pos = p
+	press_moved = false
+	multi = false
+	dragging_ghost = false
+	if not ghost.is_empty():
+		var t := tile_at_screen(p)
+		if t.x >= ghost_pos.x - 1 and t.x <= ghost_pos.x + int(ghost["w"]) and t.y >= ghost_pos.y - 1 and t.y <= ghost_pos.y + int(ghost["h"]):
+			dragging_ghost = true
+			grab = t - ghost_pos
+
+
+func _drag(p: Vector2, rel: Vector2) -> void:
+	if p.distance_to(press_pos) > TAP_SLOP:
+		press_moved = true
+	if dragging_ghost:
+		ghost_pos = tile_at_screen(p) - grab
+	else:
+		cam.position -= rel / cam.zoom.x
 		_clamp_camera()
 
 
-# ---------------------------------------------------------------- 화면 위 글자·버튼 (1단계는 최소한만)
-func _pill() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.31, 0.19, 0.1, 0.88)
-	sb.border_color = Color(0.94, 0.78, 0.38)
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(18)
-	sb.content_margin_left = 16
-	sb.content_margin_right = 16
-	sb.content_margin_top = 6
-	sb.content_margin_bottom = 6
-	return sb
+func _release(p: Vector2) -> void:
+	if not press_moved and not multi:
+		_tap(p)
+	dragging_ghost = false
 
 
-func _build_hud() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	var root := Control.new()
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(root)
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_apply_safe_area(root)
-	var title := PanelContainer.new()
-	title.add_theme_stylebox_override("panel", _pill())
-	title.position = Vector2(14, 14)
-	var tl := Label.new()
-	tl.text = "트라이브 빌리지 · 고도 1단계 (섬 화면)"
-	tl.add_theme_font_size_override("font_size", 22)
-	tl.add_theme_color_override("font_color", Color(1, 0.96, 0.85))
-	title.add_child(tl)
-	root.add_child(title)
-	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", _pill())
-	info = Label.new()
-	info.text = "확대 100%  ·  60 fps"
-	info.add_theme_font_size_override("font_size", 20)
-	info.add_theme_color_override("font_color", Color(1, 0.96, 0.85))
-	box.add_child(info)
-	root.add_child(box)
-	box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	box.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 14)
-	var btns := VBoxContainer.new()
-	btns.add_theme_constant_override("separation", 12)
-	for spec in [["+", 1.25], ["−", 0.8]]:
-		var b := Button.new()
-		b.text = spec[0]
-		b.custom_minimum_size = Vector2(76, 76)
-		b.add_theme_font_size_override("font_size", 40)
-		var st := _pill()
-		st.bg_color = Color(0.2, 0.5, 0.52, 0.92)
-		st.set_corner_radius_all(16)
-		b.add_theme_stylebox_override("normal", st)
-		b.add_theme_stylebox_override("hover", st)
-		b.add_theme_stylebox_override("pressed", st)
-		var f: float = spec[1]
-		b.pressed.connect(func(): _zoom_at(cam.zoom.x * f, get_viewport().get_visible_rect().size / 2.0))
-		btns.add_child(b)
-	root.add_child(btns)
-	btns.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	btns.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	btns.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 22)
-
-
-## 카메라 구멍·둥근 모서리를 피해 글자·버튼을 안쪽으로
-func _apply_safe_area(root: Control) -> void:
-	var safe := DisplayServer.get_display_safe_area()
-	var win := DisplayServer.window_get_size()
-	if safe.size.x <= 0 or win.x <= 0:
+func _tap(p: Vector2) -> void:
+	if hud.advisor_open():
+		hud.next_advisor()
 		return
-	var f := _screen_factor()
-	root.offset_left = safe.position.x / f
-	root.offset_top = safe.position.y / f
-	root.offset_right = -(win.x - safe.end.x) / f
-	root.offset_bottom = -(win.y - safe.end.y) / f
+	var t := tile_at_screen(p)
+	if not ghost.is_empty():
+		ghost_pos = Vector2i(t.x - int(ghost["w"]) / 2, t.y - int(ghost["h"]) / 2)
+		return
+	# 그려진 모양 기준으로 먼저 (나무 윗부분을 눌러도 나무가 선택되게)
+	var wp := screen_to_world(p)
+	var best_y := -1e9
+	var best_b: Dictionary = {}
+	var best_o: Dictionary = {}
+	for b in Game.buildings:
+		var s: Sprite2D = b_sprites.get(int(b["uid"]))
+		if s != null and _sprite_rect(s).has_point(wp) and s.position.y > best_y:
+			best_y = s.position.y; best_b = b; best_o = {}
+	var seen := {}
+	for dy in range(-1, 6):
+		for dx in range(-1, 6):
+			var o := Game.obstacle_at(t.x + dx, t.y + dy)
+			if o.is_empty() or seen.has(o["uid"]):
+				continue
+			seen[o["uid"]] = true
+			if not Game.is_unlocked(int(o["x"]), int(o["y"])):
+				continue
+			var s: Sprite2D = o_sprites.get(int(o["uid"]))
+			if s != null and _sprite_rect(s).has_point(wp) and s.position.y > best_y:
+				best_y = s.position.y; best_o = o; best_b = {}
+	if not best_b.is_empty():
+		hud.on_building_tap(best_b); return
+	if not best_o.is_empty():
+		hud.on_obstacle_tap(best_o); return
+	var b2 := Game.building_at(t.x, t.y)
+	if not b2.is_empty():
+		hud.on_building_tap(b2); return
+	var o2 := Game.obstacle_at(t.x, t.y)
+	if not o2.is_empty():
+		hud.on_obstacle_tap(o2); return
+	if t.x >= 0 and t.y >= 0 and t.x < Data.n and t.y < Data.n and not Game.is_unlocked(t.x, t.y) and Data.tile(t.x, t.y) != "~":
+		hud.expansion_dialog(Game.territory_at(t.x, t.y))
 
 
-# ---------------------------------------------------------------- 매 프레임
+func _sprite_rect(s: Sprite2D) -> Rect2:
+	var sz := s.texture.get_size() * s.scale
+	var r := Rect2(s.position + s.offset * s.scale, sz)
+	# 투명한 가장자리는 조금 덜어냄
+	return r.grow_individual(-sz.x * 0.12, -sz.y * 0.05, -sz.x * 0.12, 0)
+
+
+# ================================================================ 매 프레임
 func _process(delta: float) -> void:
 	frame += 1
-	var vs := get_viewport().get_visible_rect().size
+	Game.advance(delta)
+	save_timer += delta
+	if save_timer > 10.0:
+		save_timer = 0.0
+		Game.save_game()
+	_refresh_unlocked()
+	_sync_buildings()
 	var z := cam.zoom.x
 	var far := z < OVERVIEW_ZOOM
 	overview.visible = far
 	objects_layer.visible = not far
 	decal_layer.visible = not far
+	if not far:
+		_update_walkers(min(delta, 0.2))
 	# 화면에 보이는 묶음만 켬 (그림은 위로 솟으니 아래쪽 여유를 더 둠)
-	var view := Rect2(cam.position - vs / 2.0 / z, vs / z).grow_individual(200, 120, 200, 420)
+	var view := _view_rect().grow_individual(200, 120, 200, 420)
 	if not far and view != last_view:
 		last_view = view
 		var t0 := Data.to_tile(view.position)
@@ -363,14 +864,15 @@ func _process(delta: float) -> void:
 			var x0 := float(k.x * CHUNK)
 			var y0 := float(k.y * CHUNK)
 			c.visible = x0 + CHUNK >= mnx and x0 <= mxx and y0 + CHUNK >= mny and y0 <= mxy
-	# 구름은 천천히 흔들리며 떠다님
 	var tm := Time.get_ticks_msec() / 1000.0
 	for c in clouds:
 		var s: Sprite2D = c[0]
 		var drift := sin(tm * 0.12 + float(c[1]) * 0.3) * 0.6
 		s.position = Vector2(Data.bx(c[1] + drift, c[2]), Data.by(c[1] + drift, c[2]) - 20.0)
-	if info != null and frame % 10 == 0:
-		info.text = "확대 %d%%  ·  %d fps" % [int(round(z * 100)), Engine.get_frames_per_second()]
+	overlay.visible = not far
+	overlay.queue_redraw()
+	if shot_ui != "" and frame == 40:
+		_shot_ui()
 	if shot_path != "" and frame == 150:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(shot_path)
@@ -379,3 +881,27 @@ func _process(delta: float) -> void:
 	if autoquit > 0 and frame >= autoquit:
 		print("AUTOQUIT_OK")
 		get_tree().quit()
+
+
+## 빌드 서버 화면 확인용: 창을 미리 열어 둠
+func _shot_ui() -> void:
+	hud.advisor.visible = false
+	match shot_ui:
+		"store":
+			hud.open_store("house")
+		"building":
+			for b in Game.buildings:
+				if b["type"] == "main":
+					hud.building_dialog(b)
+		"quest":
+			if not Game.quest_order.is_empty():
+				hud.quest_dialog(Data.quest_by_id[Game.quest_order[0]])
+		"work":
+			Game.give({"gold": 2000, "food": 300, "wood": 300})
+			var n := 0
+			for o in Game.obstacles.values():
+				if Game.is_unlocked(int(o["x"]), int(o["y"])) and n < 3:
+					if Game.work_obstacle(o):
+						n += 1
+			var hut: Dictionary = Data.building_defs["hut"]
+			start_ghost(hut)

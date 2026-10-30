@@ -67,11 +67,14 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          apt-get update -qq >/dev/null && apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils >/dev/null 2>&1 || true
+          apt-get update -qq >/dev/null && apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils fonts-noto-color-emoji fontconfig >/dev/null 2>&1 || true
           cd godot
           timeout 240 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/shot.png 2>&1 | tail -15
           for z in far near; do
             timeout 240 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/shot_$z.png --zoom=$z 2>&1 | tail -3
+          done
+          for u in store building quest work; do
+            timeout 240 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/shot_$u.png --ui=$u 2>&1 | grep -E "ERROR|SCRIPT|SHOT" | head -5
           done
           ls -la $GITHUB_WORKSPACE/shot*.png
           rm -rf /tmp/s && mkdir /tmp/s && cp $GITHUB_WORKSPACE/shot*.png /tmp/s/ && cd /tmp/s

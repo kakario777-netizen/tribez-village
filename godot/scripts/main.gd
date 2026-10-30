@@ -10,6 +10,7 @@ const DEFAULT_ZOOM := 0.85         # 원작 기본 확대 수준
 const NORMAL_MAX := 1.25          # 설정에서 "최대 확대"를 켜면 더 크게
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const TAP_SLOP := 14.0
+const USE_PUFFS := false          # 덩어리 구름은 플레이를 가려서 끔 (뿌연 안개만)
 
 var cam: Camera2D
 var terrain: Polygon2D
@@ -22,6 +23,7 @@ var fog: Polygon2D
 var fog_mat: ShaderMaterial
 var puff_layer: Node2D
 var unlocked_tex: ImageTexture
+var fog_mask_tex: ImageTexture
 var sign_territories: Array = []   # 탐험 가능한(맞닿은) 영토 (영토가 바뀔 때만 다시 계산)
 var clouds_layer: Node2D
 var clouds: Array = []
@@ -144,8 +146,14 @@ func _refresh_unlocked() -> void:
 		img.fill_rect(a, Color(1, 1, 1))
 	unlocked_tex = ImageTexture.create_from_image(img)
 	terrain_mat.set_shader_parameter("unlocked", unlocked_tex)
+	# 흐린 마스크: 경계에서 잠긴 땅 안쪽으로 몇 칸에 걸쳐 안개가 서서히 짙어지게
+	var blur := img.duplicate()
+	blur.resize(Data.n / 4, Data.n / 4, Image.INTERPOLATE_LANCZOS)
+	blur.resize(Data.n, Data.n, Image.INTERPOLATE_CUBIC)
+	fog_mask_tex = ImageTexture.create_from_image(blur)
 	if fog_mat != null:
 		fog_mat.set_shader_parameter("unlocked", unlocked_tex)
+		fog_mat.set_shader_parameter("soft", fog_mask_tex)
 		_build_puffs()
 
 
@@ -331,6 +339,7 @@ func _build_fog() -> void:
 	fog_mat = ShaderMaterial.new()
 	fog_mat.shader = load("res://shaders/fog.gdshader")
 	fog_mat.set_shader_parameter("unlocked", unlocked_tex)
+	fog_mat.set_shader_parameter("soft", fog_mask_tex)
 	fog_mat.set_shader_parameter("tex_noise", load("res://assets/bake/noise.png"))
 	fog_mat.set_shader_parameter("map_n", float(Data.n))
 	fog_mat.set_shader_parameter("ox", Data.ox)
@@ -372,6 +381,8 @@ func _build_puffs() -> void:
 			sign_territories.append(t)
 	for c in puff_layer.get_children():
 		c.queue_free()
+	if not USE_PUFFS:
+		return
 	var per_tex: Array = []
 	for i in 8:
 		per_tex.append([])
@@ -438,7 +449,7 @@ func _build_clouds() -> void:
 		var w := 60.0 * float(c[2]) * 3.6
 		var k := w / float(t.get_width())
 		s.scale = Vector2(k, k)
-		s.modulate = Color(1, 1, 1, 0.6)
+		s.modulate = Color(1, 1, 1, 0.4)
 		clouds_layer.add_child(s)
 		clouds.append([s, float(c[0]), float(c[1])])
 
@@ -691,20 +702,23 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 		if not view.grow(200).has_point(p):
 			continue
 		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
-		var name_: String = t["name"]
-		var fs := 18
-		var tw := font.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		c.draw_rect(Rect2(p.x - 3, p.y - 46, 6, 46), Color8(110, 70, 34))
+		var label := "탐험 중" if exploring else "확장"
+		var fs := 22
+		var tw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color8(196, 146, 84)
-		sb.border_color = Color8(96, 60, 26)
+		sb.bg_color = Color8(240, 228, 196)
+		sb.border_color = Color8(150, 128, 92)
 		sb.set_border_width_all(3)
-		sb.set_corner_radius_all(6)
-		sb.shadow_color = Color(0, 0, 0, 0.3)
-		sb.shadow_size = 3
-		var r := Rect2(p.x - tw / 2 - 14, p.y - 82, tw + 28, 38)
+		sb.set_corner_radius_all(8)
+		sb.shadow_color = Color(0, 0, 0, 0.25)
+		sb.shadow_size = 5
+		sb.shadow_offset = Vector2(0, 3)
+		var r := Rect2(p.x - tw / 2 - 26, p.y - 72, tw + 52, 46)
 		c.draw_style_box(sb, r)
-		c.draw_string(font, Vector2(r.position.x, r.position.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, fs, Color8(60, 34, 12))
+		c.draw_string(font, Vector2(r.position.x, r.position.y + 31), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, fs, Color8(70, 52, 30))
+		var name_: String = t["name"]
+		c.draw_string_outline(font, Vector2(p.x - 120, r.end.y + 20), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, 4, Color(1, 1, 1, 0.85))
+		c.draw_string(font, Vector2(p.x - 120, r.end.y + 20), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, Color8(80, 70, 56))
 		if exploring:
 			_draw_progress(c, Vector2(p.x, p.y - 92), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
 
@@ -1074,7 +1088,7 @@ func _process(delta: float) -> void:
 				var cr := Rect2i(int(x0), int(y0), CHUNK, CHUNK)
 				var under_fog := true
 				for a in Game.areas:
-					if a.grow(4).intersects(cr):
+					if a.grow(9).intersects(cr):
 						under_fog = false
 						break
 				vis = not under_fog

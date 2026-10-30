@@ -1,4 +1,4 @@
-"""기본 건물 스프라이트 생성 → app/src/main/assets/sprites/buildings/
+"""기본 건물 스프라이트 생성 → godot/assets/sprites/buildings/
 python3 tools/sprites/gen_buildings.py
 """
 import math
@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from painter import Iso, shade, OUTLINE, K  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites/buildings')
+OUT = os.path.join(os.path.dirname(__file__), '../../godot/assets/sprites/buildings')
 os.makedirs(OUT, exist_ok=True)
 
 DIRT = (190, 156, 104)

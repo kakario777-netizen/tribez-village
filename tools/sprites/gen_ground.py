@@ -6,7 +6,7 @@ import math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites/terrain')
+OUT = os.path.join(os.path.dirname(__file__), '../../godot/assets/sprites/terrain')
 S = 1024
 
 

@@ -1,6 +1,6 @@
 """고대인의 섬 큰 지도 생성기 (384x384 격자, 땅은 화면 기준 직사각형)
- → app/src/main/assets/data/map_ancients.txt
- → app/src/main/assets/data/territories_ancients.json  (확장 영토 목록)
+ → godot/data/map_ancients.txt
+ → godot/data/territories_ancients.json  (확장 영토 목록)
 
 원작처럼 화면(가로로 긴 직사각형)을 땅이 꽉 채우고, 바다는 가장자리에만 얇게.
 아이소 격자는 마름모지만 땅은 화면 기준 직사각형 영역에만 만들어서 모서리까지 땅이 참.
@@ -202,7 +202,7 @@ for y in range(START[1] + 8, START[1] + 18):
         if G[y][x] not in ',*f':
             G[y][x] = ','
 
-with open('app/src/main/assets/data/map_ancients.txt', 'w') as fp:
+with open('godot/data/map_ancients.txt', 'w') as fp:
     fp.write('\n'.join(''.join(r) for r in G) + '\n')
 
 # =====================================================
@@ -279,6 +279,6 @@ for i, r in enumerate(rects):
 
 json.dump({"_note": "make_map.py 가 만든 확장 영토. est=true 는 비용 추정값(원작 수치로 교체 예정)",
            "startArea": list(START), "territories": terr},
-          open('app/src/main/assets/data/territories_ancients.json', 'w'), ensure_ascii=False, indent=1)
+          open('godot/data/territories_ancients.json', 'w'), ensure_ascii=False, indent=1)
 land = sum(1 for y in range(N) for x in range(N) if G[y][x] != '~')
 print(f"map {N}x{N}, land {land} tiles ({land / (N * N):.0%}), territories {len(terr)}")

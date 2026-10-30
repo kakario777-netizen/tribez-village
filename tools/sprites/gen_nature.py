@@ -1,4 +1,4 @@
-"""나무·덤불·돌 스프라이트 → app/src/main/assets/sprites/obstacles/
+"""나무·덤불·돌 스프라이트 → godot/assets/sprites/obstacles/
 같은 종류 여러 장은 <id>_1, <id>_2 ... (게임이 섞어 씀)
 python3 tools/sprites/gen_nature.py
 """
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from painter import Free, shade, OUTLINE, K, rgb  # noqa: E402
 from PIL import ImageDraw  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites/obstacles')
+OUT = os.path.join(os.path.dirname(__file__), '../../godot/assets/sprites/obstacles')
 os.makedirs(OUT, exist_ok=True)
 
 W1 = 70     # 1x1 장애물 그림 폭 (게임: 타일폭 64 x 1.1)

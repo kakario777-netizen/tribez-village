@@ -1,4 +1,4 @@
-"""이음매 없는(타일링) 지형 질감 → app/src/main/assets/sprites/terrain/
+"""이음매 없는(타일링) 지형 질감 → godot/assets/sprites/terrain/
 grass, flower, forest, sand, water, sea, path
 python3 tools/sprites/gen_terrain.py
 """
@@ -9,7 +9,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites/terrain')
+OUT = os.path.join(os.path.dirname(__file__), '../../godot/assets/sprites/terrain')
 os.makedirs(OUT, exist_ok=True)
 S = 512      # 게임 지형 2배 해상도 기준: 질감 1px = 지형 그림 1px
 

@@ -1,5 +1,5 @@
 """주민 캐릭터 — KayKit Adventurers(CC0, Kay Lousberg) 3D 모델을 다시 칠하고 원작 시점으로 렌더
-결과: app/src/main/assets/sprites/people/villager_<0~3>_<walk0~3|idle|work0~1>.png (112x144, 오른쪽 아래를 봄)
+결과: godot/assets/sprites/people/villager_<0~3>_<walk0~3|idle|work0~1>.png (112x144, 오른쪽 아래를 봄)
 python3 tools/render3d/gen_people3d.py <KayKit 저장소들이 있는 폴더>
 """
 import json, os, subprocess, sys
@@ -9,7 +9,7 @@ from recolor import recolor
 from post import finish
 
 ROOT = os.path.abspath(sys.argv[1])            # 서버 루트 (assets/ 가 들어 있는 폴더)
-OUT = os.path.join(HERE, '../../app/src/main/assets/sprites/people')
+OUT = os.path.join(HERE, '../../godot/assets/sprites/people')
 TMP = os.path.join(ROOT, 'render_tmp'); os.makedirs(TMP, exist_ok=True)
 CH = '/assets/KayKit-Character-Pack-Adventures-1.0/addons/kaykit_character_pack_adventures/Characters/gltf'
 SKIN = (246, 188, 146)

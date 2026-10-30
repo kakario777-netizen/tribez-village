@@ -1,4 +1,4 @@
-"""주민 캐릭터 프레임 → app/src/main/assets/sprites/people/
+"""주민 캐릭터 프레임 → godot/assets/sprites/people/
 villager_<모습>_walk<0~3>.png, _idle.png, _work<0~1>.png  (오른쪽을 보는 그림, 왼쪽은 게임에서 뒤집음)
 모습: 0 수염 사내, 1 머리띠 사내, 2 긴머리 여인, 3 꽁지머리 여인
 python3 tools/sprites/gen_people.py
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from painter import Free, shade, OUTLINE, K, rgb  # noqa: E402
 from PIL import ImageDraw  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites/people')
+OUT = os.path.join(os.path.dirname(__file__), '../../godot/assets/sprites/people')
 os.makedirs(OUT, exist_ok=True)
 
 LOOKS = [

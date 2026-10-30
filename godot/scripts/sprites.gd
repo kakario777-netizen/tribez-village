@@ -1,0 +1,43 @@
+extends Node
+## 그림 불러오기 (한 번 읽은 건 기억). 자동 로드 이름: Spr
+
+var _cache: Dictionary = {}
+var _variants: Dictionary = {}
+
+
+func tex(path: String) -> Texture2D:
+	if _cache.has(path):
+		return _cache[path]
+	var full := "res://assets/sprites/%s.png" % path
+	var t: Texture2D = null
+	if ResourceLoader.exists(full):
+		t = load(full) as Texture2D
+	_cache[path] = t
+	return t
+
+
+func building(id: String, level: int, constructing: bool = false) -> Texture2D:
+	if constructing:
+		return tex("buildings/%s_build" % id)
+	var t := tex("buildings/%s_%d" % [id, level])
+	if t == null:
+		t = tex("buildings/" + id)
+	return t
+
+
+## 같은 종류 여러 장(<id>_1, <id>_2 …) 중 uid 로 골라 섞어 씀 (예전 안드로이드판과 같은 규칙)
+func obstacle(id: String, uid: int, regrow: bool = false) -> Texture2D:
+	if regrow:
+		var e := tex("obstacles/%s_empty" % id)
+		if e != null:
+			return e
+	if not _variants.has(id):
+		var vs: Array = []
+		for i in range(1, 21):
+			if ResourceLoader.exists("res://assets/sprites/obstacles/%s_%d.png" % [id, i]):
+				vs.append(i)
+		_variants[id] = vs
+	var v: Array = _variants[id]
+	if v.size() > 0:
+		return tex("obstacles/%s_%d" % [id, v[posmod(uid * 7 + 3, v.size())]])
+	return tex("obstacles/" + id)

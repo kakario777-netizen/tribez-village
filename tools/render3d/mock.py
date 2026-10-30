@@ -1,7 +1,7 @@
 """게임 화면 비율 그대로 새 그림들을 배치해 본 확인용 장면"""
 import os, sys
 from PIL import Image, ImageDraw
-SPR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/sprites/')
+SPR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../godot/assets/sprites/')
 OUT = sys.argv[1]
 K = 2.0
 N = 16

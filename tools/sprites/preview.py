@@ -3,7 +3,7 @@ import os
 import sys
 from PIL import Image
 
-SP = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites')
+SP = os.path.join(os.path.dirname(__file__), '../../godot/assets/sprites')
 
 
 def sheet(names, out, cols=6, cell=420, bg=(124, 190, 70)):

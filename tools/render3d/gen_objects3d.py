@@ -1,6 +1,6 @@
 """건물·나무·돌·바위·구름 — KayKit(CC0, Kay Lousberg) 3D 모델을 조합·재채색해서 원작 시점으로 렌더
 python3 tools/render3d/gen_objects3d.py <KayKit 저장소들이 들어 있는 assets/ 의 부모 폴더>
-결과는 app/src/main/assets/sprites/ (buildings/, obstacles/, terrain/rock_N, cloud_N)
+결과는 godot/assets/sprites/ (buildings/, obstacles/, terrain/rock_N, cloud_N)
 """
 import glob, json, os, subprocess, sys
 import numpy as np
@@ -13,7 +13,7 @@ from post import finish
 
 ROOT = os.path.abspath(sys.argv[1])
 ONLY = sys.argv[2] if len(sys.argv) > 2 else ''
-SPR = os.path.join(HERE, '../../app/src/main/assets/sprites')
+SPR = os.path.join(HERE, '../../godot/assets/sprites')
 TMP = os.path.join(ROOT, 'render_tmp'); os.makedirs(TMP, exist_ok=True)
 
 INDEX = {}

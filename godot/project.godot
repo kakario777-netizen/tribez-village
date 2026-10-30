@@ -1,0 +1,52 @@
+; 트라이브 빌리지 — 고도 4 프로젝트
+config_version=5
+
+[application]
+
+config/name="트라이브 빌리지"
+config/description="The Tribez 재현 (싱글·테스트)"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.png"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/vsync/vsync_mode=1
+
+[gui]
+
+theme/custom_font="res://assets/fonts/Jua-Regular.ttf"
+theme/default_font_antialiasing=1
+
+[importer_defaults]
+
+texture={
+"mipmaps/generate": true,
+"compress/mode": 0,
+"process/fix_alpha_border": true
+}
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=false
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=3
+textures/vram_compression/import_etc2_astc=true
+2d/snap/snap_2d_transforms_to_pixel=false
+environment/defaults/default_clear_color=Color(0.157, 0.588, 0.745, 1)
+anti_aliasing/quality/msaa_2d=0
+
+[autoload]
+
+Data="*res://scripts/data.gd"
+Spr="*res://scripts/sprites.gd"

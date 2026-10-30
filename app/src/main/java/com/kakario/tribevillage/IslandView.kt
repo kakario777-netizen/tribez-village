@@ -516,7 +516,6 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         items.forEach { it.draw() }
 
         ghost?.let { drawGhost(canvas, it) }
-        drawSigns(canvas)
         drawClouds(canvas)
     }
 
@@ -1146,12 +1145,11 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             }
             if (w.job >= 0) continue
             if (w.wait > 0) { w.wait -= dt; continue }
-            // 한가: 열린 영토 안, 주로 길 위로 산책
+            // 한가: 열린 영토 안에서 산책
             for (k in 0 until 25) {
                 val tx = Random.nextInt(area.x0, area.x1); val ty = Random.nextInt(area.y0, area.y1)
                 val tile = Data.tile(tx, ty)
                 if (!Terrain.walkable(tile)) continue
-                if (tile != Terrain.PATH && Random.nextFloat() < 0.6f) continue
                 if (game.buildingAt(tx, ty) != null || game.obstacleAt(tx, ty) != null) continue
                 val p = findPath(w.x.toInt(), w.y.toInt(), { gx, gy -> gx == tx && gy == ty }, -1)
                 if (p != null && p.size <= 40) { w.path = p; break }

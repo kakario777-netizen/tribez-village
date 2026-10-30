@@ -33,25 +33,23 @@ for ty in range(N):
     for tx in range(N):
         f = vn(tx * 0.09 + 3, ty * 0.09, 7) * 0.6 + vn(tx * 0.27, ty * 0.27, 8) * 0.3 + vn(tx * 0.8, ty * 0.8, 9) * 0.1
         k = max(0, min(1, (f - 0.5) * 1.8 + 0.5))
-        col = tuple(int(a + (b - a) * k) for a, b in zip((22, 52, 18), (150, 180, 60)))
+        col = tuple(int(a + (b - a) * k) for a, b in zip((44, 112, 30), (140, 186, 60)))
         cx, cy = sx(tx + 0.5, ty + 0.5), sy(tx + 0.5, ty + 0.5)
-        od.ellipse((cx - 32 * K * 0.7, cy - 16 * K * 0.7, cx + 32 * K * 0.7, cy + 16 * K * 0.7), fill=col + (70,))
-ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(10 * K))
+        od.ellipse((cx - 32 * K * 0.7, cy - 16 * K * 0.7, cx + 32 * K * 0.7, cy + 16 * K * 0.7), fill=col + (60,))
+ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(5 * K))
 mm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); mm.paste(ov, (0, 0), mask); im.alpha_composite(mm)
 DEC = SPR + 'terrain/decal_'
 for ty in range(N):
     for tx in range(N):
-        for k in range(2):
-            if rnd.random() > 0.62: continue
-            pk = rnd.random()
-            name = ('tuft_%d' % (1 + int(pk * 97) % 6)) if pk < 0.58 else ('clover_%d' % (1 + int(pk * 31) % 2)) if pk < 0.72 else ('flowers_%d' % (1 + int(pk * 30) % 3)) if pk < 0.84 else ('fern_%d' % (1 + int(pk * 20) % 2)) if pk < 0.95 else 'pebbles_1'
-            sp = Image.open(DEC + name + '.png')
-            big = name[:4] in ('tuft', 'clov', 'fern')
-            w = (sp.width / 4 * (0.26 + rnd.random() * 0.18) if big else 30) * K
-            h = w * sp.height / sp.width
-            ox, oy = 0.15 + rnd.random() * 0.7, 0.15 + rnd.random() * 0.7
-            gx, gy = sx(tx + ox, ty + oy), sy(tx + ox, ty + oy)
-            im.alpha_composite(sp.resize((max(1, int(w)), max(1, int(h))), Image.LANCZOS), (int(gx - w / 2), int(gy + 3.5 * K - h)))
+        if rnd.random() > 0.075: continue
+        pk = rnd.random()
+        name = ('tuft_%d' % (1 + int(pk * 97) % 6)) if pk < 0.38 else ('stone_%d' % (1 + int(pk * 53) % 4)) if pk < 0.62 else ('flowers_%d' % (1 + int(pk * 30) % 3)) if pk < 0.86 else ('clover_%d' % (1 + int(pk * 31) % 2))
+        sp = Image.open(DEC + name + '.png')
+        w = (sp.width / 4 * (0.45 + rnd.random() * 0.25) if name[:4] in ('tuft', 'clov') else (18 + rnd.random() * 12) if name.startswith('stone') else 30) * K
+        h = w * sp.height / sp.width
+        ox, oy = 0.15 + rnd.random() * 0.7, 0.15 + rnd.random() * 0.7
+        gx, gy = sx(tx + ox, ty + oy), sy(tx + ox, ty + oy)
+        im.alpha_composite(sp.resize((max(1, int(w)), max(1, int(h))), Image.LANCZOS), (int(gx - w / 2), int(gy + 3.5 * K - h)))
 items = []
 def bld(name, x, y, n):
     items.append((x + y + 2 * n, 'b', name, x, y, n))

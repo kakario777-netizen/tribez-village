@@ -254,7 +254,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private fun meadow(x: Int, y: Int, shade: Float): Int {
         val f = (vnoise(x * 0.09f, y * 0.09f, 7) * 0.6f + vnoise(x * 0.27f, y * 0.27f, 8) * 0.3f + vnoise(x * 0.8f, y * 0.8f, 9) * 0.1f)
         val k = ((f - 0.5f) * 1.8f + 0.5f - shade).coerceIn(0f, 1f)
-        return mix(Color.rgb(22, 52, 18), Color.rgb(150, 180, 60), k)
+        return mix(Color.rgb(44, 112, 30), Color.rgb(140, 186, 60), k)
     }
 
     private fun tileColor(t: Char, x: Int, y: Int): Int {
@@ -370,7 +370,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 p.shader = sh; p.color = Color.WHITE
                 tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.shader = null
-                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else 78
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else 60
                 tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.alpha = 255
             } else {
@@ -394,7 +394,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 p.shader = sh; p.color = Color.WHITE; p.alpha = 130
                 c.drawOval(oval, p)
                 p.shader = null
-                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else 60
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else 50
                 c.drawOval(oval, p)
             } else {
                 p.color = col; p.alpha = 110
@@ -409,28 +409,31 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 val x = tx(i); val y = ty(i)
                 if (x !in 0 until n || y !in 0 until n) continue
                 val tt = t(x, y)
-                // 원작처럼 바닥을 풀포기·클로버·고사리로 촘촘히 덮음 (칸마다 0~2개)
-                for (k in 0 until 2) {
+                // 빈 땅은 매끈하게, 사이사이 돌멩이·풀포기·꽃만 드문드문 (상호작용 없는 장식)
+                for (k in 0 until 1) {
                     val roll = hash(x, y, 31 + k * 7)
                     val pick = hash(x, y, 32 + k * 7)
                     val name = when (tt) {
-                        Terrain.GRASS -> if (roll < 0.62f) when {
-                            pick < 0.58f -> "tuft_${1 + (pick * 97).toInt() % 6}"
-                            pick < 0.72f -> "clover_${1 + (pick * 31).toInt() % 2}"
-                            pick < 0.84f -> "flowers_${1 + (pick * 30).toInt() % 3}"
-                            pick < 0.95f -> "fern_${1 + (pick * 20).toInt() % 2}"
-                            else -> "pebbles_${1 + (pick * 10).toInt() % 2}"
+                        Terrain.GRASS -> if (roll < 0.075f) when {
+                            pick < 0.38f -> "tuft_${1 + (pick * 97).toInt() % 6}"
+                            pick < 0.62f -> "stone_${1 + (pick * 53).toInt() % 4}"
+                            pick < 0.86f -> "flowers_${1 + (pick * 30).toInt() % 3}"
+                            else -> "clover_${1 + (pick * 31).toInt() % 2}"
                         } else null
-                        Terrain.FLOWER -> if (roll < 0.7f) (if (pick < 0.5f) "flowers_${1 + (pick * 30).toInt() % 3}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
-                        Terrain.FOREST -> if (roll < 0.75f) (if (pick < 0.45f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.55f) "mushroom_1" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
-                        Terrain.SAND -> if (k == 0 && roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
+                        Terrain.FLOWER -> if (roll < 0.3f) (if (pick < 0.7f) "flowers_${1 + (pick * 30).toInt() % 3}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
+                        Terrain.FOREST -> if (roll < 0.28f) (if (pick < 0.45f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.6f) "mushroom_1" else if (pick < 0.75f) "stone_${1 + (pick * 53).toInt() % 4}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
+                        Terrain.SAND -> if (roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
                         else -> null
                     } ?: continue
                     val sp = Sprites.get("terrain/decal_$name") ?: continue
                     val ox = 0.15f + hash(x, y, 33 + k * 7) * 0.7f; val oy = 0.15f + hash(x, y, 34 + k * 7) * 0.7f
                     val gx = bx(x + ox, y + oy); val gy = by(x + ox, y + oy)
                     val big = name.startsWith("tuft") || name.startsWith("clover") || name.startsWith("fern")
-                    val w = if (big) sp.width / 4f * (0.26f + hash(x, y, 35 + k * 7) * 0.18f) else 30f
+                    val w = when {
+                        big -> sp.width / 4f * (0.45f + hash(x, y, 35 + k * 7) * 0.25f)
+                        name.startsWith("stone") -> 18f + hash(x, y, 36) * 12f
+                        else -> 30f
+                    }
                     val h = w * sp.height / sp.width
                     c.drawBitmap(sp, null, RectF(gx - w / 2, gy + 3.5f - h, gx + w / 2, gy + 3.5f), bp)
                 }

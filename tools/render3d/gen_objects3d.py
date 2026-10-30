@@ -207,6 +207,13 @@ obstacle('big_stone.png', 2, [P('rock_single_E', 1.5, tint=[1.08, 0.98, 0.86])])
 # 바위 언덕용 바위 (갈색으로)
 for i, n in enumerate(['rock_single_A', 'rock_single_B', 'rock_single_C', 'rock_single_D', 'rock_single_E', 'mountain_A'], 1):
     free(f'terrain/rock_{i}.png', (320, 320), [P(n, 1.0, tint=[1.12, 0.95, 0.78])])
+# 바닥 장식 돌멩이 (상호작용 없음)
+W_ = [1.3, 1.22, 1.08]
+for i, parts in enumerate([[P('rock_single_A', 0.5, tint=W_)],
+                           [P('rock_single_A', 0.42, tint=W_, rot=1.3), P('rock_single_B', 0.24, (0.32, 0.18), tint=W_)],
+                           [P('rock_single_B', 0.4, tint=W_), P('rock_single_A', 0.22, (-0.3, 0.2), tint=W_, rot=2.0)],
+                           [P('rock_single_E', 0.55, tint=W_, scale=1.0)]], 1):
+    free(f'terrain/decal_stone_{i}.png', (220, 170), parts)
 # 구름
 for i, (n, rot) in enumerate([('cloud_big', 0), ('cloud_small', 0), ('cloud_big', 2.2)], 1):
     free(f'cloud_{i}.png', (512, 340), [P(n, 1.0, rot=rot)], shadow=False, light=dict(dir=[-2, 10, 4], hemi=1.6))

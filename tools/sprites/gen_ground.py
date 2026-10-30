@@ -77,22 +77,36 @@ def blades(img, n, seed, base_cols, light, dark, lmin=7, lmax=16, wmin=1.6, wmax
     img.alpha_composite(lay)
 
 
-def ground(seed, stops, n_blades, light, dark, extra=None, name='grass'):
-    t = fbm(seed)
-    # 큰 얼룩(밝은 풀밭·짙은 풀밭)과 잔얼룩을 섞음
-    t = np.clip(t * 0.8 + fbm(seed + 50, ((20, 1.0), (60, 0.5))) * 0.35 - 0.08, 0, 1)
+def fuzz(img, n, seed, k=2):
+    """솜털처럼 아주 옅은 짧은 결 (바닥색에서 살짝만 밝게/어둡게)"""
+    rnd = random.Random(seed)
+    base = np.asarray(img).astype(np.float32)
+    lay = Image.new('RGBA', (S * k, S * k), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for _ in range(n):
+        x, y = rnd.random() * S, rnd.random() * S
+        bc = base[int(y), int(x), :3]
+        f = rnd.choice([0.84, 0.88, 1.12, 1.18])
+        col = tuple(int(min(255, c * f)) for c in bc)
+        L = rnd.uniform(2.5, 5.0) * k; a = -math.pi / 2 + rnd.uniform(-0.7, 0.7)
+        for ox in (-S * k, 0, S * k):
+            for oy in (-S * k, 0, S * k):
+                px, py = x * k + ox, y * k + oy
+                if -12 < px < S * k + 12 and -12 < py < S * k + 12:
+                    d.line([(px, py), (px + math.cos(a) * L, py + math.sin(a) * L)], fill=col + (200,), width=k)
+    lay = lay.resize((S, S), Image.LANCZOS)
+    img.alpha_composite(lay)
+
+
+def ground(seed, stops, n_fuzz, extra=None, name='grass'):
+    """원작처럼 매끈한 바닥: 부드럽고 불규칙한 색 얼룩 + 옅은 솜털 결"""
+    t = fbm(seed, ((3, 1.0), (7, 0.8), (15, 0.45), (34, 0.2)))
+    t = np.clip(t * 0.85 + fbm(seed + 50, ((9, 1.0), (22, 0.4))) * 0.25 - 0.05, 0, 1)
     cols = palette_map(t, stops)
     img = Image.fromarray(cols.astype(np.uint8), 'RGB').convert('RGBA')
-    # 바닥 그늘 얼룩 (풀 사이 틈)
-    gaps = fbm(seed + 9, ((24, 1.0), (70, 0.6)))
-    sh = np.clip((gaps - 0.55) * 2.5, 0, 1)[..., None]
-    arr = np.asarray(img).astype(np.float32)
-    arr[..., :3] *= (1 - sh * 0.35)
-    img = Image.fromarray(arr.astype(np.uint8), 'RGBA')
-    blades(img, n_blades, seed + 1, cols, light, dark)
+    fuzz(img, n_fuzz, seed + 1)
     if extra:
         extra(img, cols)
-    img = img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+    img = img.filter(ImageFilter.GaussianBlur(0.4))
     img.convert('RGB').save(os.path.join(OUT, name + '.png'))
 
 
@@ -133,7 +147,7 @@ def leaves(img, cols, n=900, seed=8):
 DK = 3   # 장식 그림 해상도 배율
 
 
-def tuft(seed, w=64, h=46, n=26, dark=(30, 66, 22), light=(128, 172, 56), spread=0.9, lmin=0.55):
+def tuft(seed, w=64, h=46, n=26, dark=(36, 92, 26), light=(140, 190, 60), spread=0.9, lmin=0.55):
     rnd = random.Random(seed)
     W, H = w * DK, h * DK
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -209,17 +223,17 @@ def fern(seed, w=70, h=54):
 
 
 if __name__ == '__main__':
-    G = [(0.0, (34, 74, 28)), (0.35, (58, 110, 38)), (0.7, (92, 146, 46)), (1.0, (150, 176, 62))]
-    ground(11, G, 26000, light=(170, 200, 70), dark=(36, 80, 28), name='grass')
-    ground(12, G, 24000, light=(170, 200, 70), dark=(36, 80, 28), extra=flowers, name='flower')
-    F = [(0.0, (26, 52, 22), ), (0.5, (44, 82, 30)), (1.0, (80, 112, 40))]
-    ground(13, F, 18000, light=(110, 150, 54), dark=(28, 60, 22), extra=leaves, name='forest')
-    tuft(1).save(os.path.join(OUT, 'decal_tuft_1.png'))
-    tuft(2, n=18, light=(120, 166, 52)).save(os.path.join(OUT, 'decal_tuft_2.png'))
-    tuft(3, w=80, h=58, n=40).save(os.path.join(OUT, 'decal_tuft_3.png'))
-    tuft(4, w=50, h=40, n=16, dark=(34, 70, 24), light=(120, 160, 56)).save(os.path.join(OUT, 'decal_tuft_4.png'))
-    tuft(5, w=90, h=70, n=50, spread=0.7, lmin=0.4).save(os.path.join(OUT, 'decal_tuft_5.png'))
-    tuft(6, w=70, h=50, n=30, dark=(40, 76, 26), light=(150, 178, 70)).save(os.path.join(OUT, 'decal_tuft_6.png'))
+    G = [(0.0, (46, 112, 30)), (0.3, (66, 140, 38)), (0.62, (92, 162, 48)), (0.85, (122, 178, 58)), (1.0, (150, 190, 70))]
+    ground(11, G, 16000, name='grass')
+    ground(12, G, 16000, extra=lambda im, c: flowers(im, c, n=160), name='flower')
+    F = [(0.0, (40, 96, 32)), (0.5, (56, 116, 38)), (1.0, (82, 136, 46))]
+    ground(13, F, 9000, extra=leaves, name='forest')
+    tuft(1, w=44, h=34, n=20).save(os.path.join(OUT, 'decal_tuft_1.png'))
+    tuft(2, w=40, h=30, n=16, light=(120, 166, 52)).save(os.path.join(OUT, 'decal_tuft_2.png'))
+    tuft(3, w=54, h=40, n=28).save(os.path.join(OUT, 'decal_tuft_3.png'))
+    tuft(4, w=36, h=28, n=12, dark=(34, 90, 24), light=(110, 160, 50)).save(os.path.join(OUT, 'decal_tuft_4.png'))
+    tuft(5, w=60, h=46, n=34, spread=0.7, lmin=0.45).save(os.path.join(OUT, 'decal_tuft_5.png'))
+    tuft(6, w=46, h=34, n=20, dark=(44, 96, 30), light=(150, 186, 70)).save(os.path.join(OUT, 'decal_tuft_6.png'))
     clover(1).save(os.path.join(OUT, 'decal_clover_1.png'))
     clover(2).save(os.path.join(OUT, 'decal_clover_2.png'))
     fern(1).save(os.path.join(OUT, 'decal_fern_1.png'))

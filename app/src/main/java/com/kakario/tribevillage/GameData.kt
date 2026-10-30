@@ -4,7 +4,7 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** 원작 위키 기반 정적 데이터 (assets/data/*.json) */
+/** 원작 위키 기반 정적 데이터 (assets/data 폴더의 json) */
 
 typealias Res = Map<String, Int>
 

@@ -1,6 +1,6 @@
 """게임 화면 비율 그대로 새 그림들을 배치해 본 확인용 장면"""
 import os, sys
-from PIL import Image
+from PIL import Image, ImageDraw
 SPR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/sprites/')
 OUT = sys.argv[1]
 K = 2.0
@@ -16,9 +16,42 @@ for yy in range(0, H, grass.height):
     for xx in range(0, W, grass.width):
         tex.paste(grass, (xx, yy))
 mask = Image.new('L', (W, H), 0)
-from PIL import ImageDraw
 ImageDraw.Draw(mask).polygon([(sx(0, 0), sy(0, 0)), (sx(N, 0), sy(N, 0)), (sx(N, N), sy(N, N)), (sx(0, N), sy(0, N))], fill=255)
 im.paste(tex, (0, 0), mask)
+# 게임과 같은 넓은 풀밭 얼룩 + 촘촘한 풀포기
+import random, math
+rnd = random.Random(3)
+def vn(x, y, s):
+    import math
+    i, j = math.floor(x), math.floor(y); fx, fy = x - i, y - j
+    h = lambda a, b: random.Random(a * 73856093 ^ b * 19349663 ^ s * 83492791).random()
+    ux, uy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a = h(i, j) + (h(i + 1, j) - h(i, j)) * ux; b = h(i, j + 1) + (h(i + 1, j + 1) - h(i, j + 1)) * ux
+    return a + (b - a) * uy
+ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+for ty in range(N):
+    for tx in range(N):
+        f = vn(tx * 0.09 + 3, ty * 0.09, 7) * 0.6 + vn(tx * 0.27, ty * 0.27, 8) * 0.3 + vn(tx * 0.8, ty * 0.8, 9) * 0.1
+        k = max(0, min(1, (f - 0.5) * 1.8 + 0.5))
+        col = tuple(int(a + (b - a) * k) for a, b in zip((22, 52, 18), (150, 180, 60)))
+        cx, cy = sx(tx + 0.5, ty + 0.5), sy(tx + 0.5, ty + 0.5)
+        od.ellipse((cx - 32 * K * 0.7, cy - 16 * K * 0.7, cx + 32 * K * 0.7, cy + 16 * K * 0.7), fill=col + (70,))
+ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(10 * K))
+mm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); mm.paste(ov, (0, 0), mask); im.alpha_composite(mm)
+DEC = SPR + 'terrain/decal_'
+for ty in range(N):
+    for tx in range(N):
+        for k in range(2):
+            if rnd.random() > 0.62: continue
+            pk = rnd.random()
+            name = ('tuft_%d' % (1 + int(pk * 97) % 6)) if pk < 0.58 else ('clover_%d' % (1 + int(pk * 31) % 2)) if pk < 0.72 else ('flowers_%d' % (1 + int(pk * 30) % 3)) if pk < 0.84 else ('fern_%d' % (1 + int(pk * 20) % 2)) if pk < 0.95 else 'pebbles_1'
+            sp = Image.open(DEC + name + '.png')
+            big = name[:4] in ('tuft', 'clov', 'fern')
+            w = (sp.width / 4 * (0.26 + rnd.random() * 0.18) if big else 30) * K
+            h = w * sp.height / sp.width
+            ox, oy = 0.15 + rnd.random() * 0.7, 0.15 + rnd.random() * 0.7
+            gx, gy = sx(tx + ox, ty + oy), sy(tx + ox, ty + oy)
+            im.alpha_composite(sp.resize((max(1, int(w)), max(1, int(h))), Image.LANCZOS), (int(gx - w / 2), int(gy + 3.5 * K - h)))
 items = []
 def bld(name, x, y, n):
     items.append((x + y + 2 * n, 'b', name, x, y, n))

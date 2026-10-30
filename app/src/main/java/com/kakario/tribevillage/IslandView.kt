@@ -250,6 +250,13 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         seaDist = d
     }
 
+    /** 원작처럼 넓게 번지는 짙은 풀밭 ↔ 햇살 받은 풀밭 얼룩 (질감 위에 반투명으로 얹음) */
+    private fun meadow(x: Int, y: Int, shade: Float): Int {
+        val f = (vnoise(x * 0.09f, y * 0.09f, 7) * 0.6f + vnoise(x * 0.27f, y * 0.27f, 8) * 0.3f + vnoise(x * 0.8f, y * 0.8f, 9) * 0.1f)
+        val k = ((f - 0.5f) * 1.8f + 0.5f - shade).coerceIn(0f, 1f)
+        return mix(Color.rgb(22, 52, 18), Color.rgb(150, 180, 60), k)
+    }
+
     private fun tileColor(t: Char, x: Int, y: Int): Int {
         val v = vnoise(x * 0.3f, y * 0.3f, 1) - 0.5f
         val v2 = vnoise(x * 0.9f, y * 0.9f, 2) - 0.5f
@@ -260,12 +267,11 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 mix(Color.rgb(110, 212, 222), Color.rgb(40, 150, 190), (d - 1) / 5f)
             }
             Terrain.SAND -> mul(Color.rgb(232, 212, 150), 1f + v * 0.06f)
-            Terrain.GRASS -> mul(Color.rgb(118, 190, 62), f)
-            Terrain.FLOWER -> mul(Color.rgb(126, 196, 70), f)
-            Terrain.FOREST -> mul(Color.rgb(90, 156, 54), f)
+            Terrain.GRASS, Terrain.FLOWER -> meadow(x, y, 0f)
+            Terrain.FOREST -> meadow(x, y, 0.35f)
             Terrain.PATH -> mul(Color.rgb(160, 156, 140), 1f + v * 0.06f)
             Terrain.BRIDGE -> Color.rgb(84, 186, 206)
-            Terrain.ROCK -> mul(Color.rgb(118, 176, 66), f)
+            Terrain.ROCK -> meadow(x, y, 0.15f)
             Terrain.WATER -> Color.rgb(84, 186, 206)
             else -> Color.rgb(118, 190, 62)
         }
@@ -364,7 +370,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 p.shader = sh; p.color = Color.WHITE
                 tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.shader = null
-                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else 55
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else 78
                 tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.alpha = 255
             } else {
@@ -388,7 +394,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 p.shader = sh; p.color = Color.WHITE; p.alpha = 130
                 c.drawOval(oval, p)
                 p.shader = null
-                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else 35
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else 60
                 c.drawOval(oval, p)
             } else {
                 p.color = col; p.alpha = 110
@@ -403,20 +409,31 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 val x = tx(i); val y = ty(i)
                 if (x !in 0 until n || y !in 0 until n) continue
                 val tt = t(x, y)
-                val roll = hash(x, y, 31)
-                val pick = hash(x, y, 32)
-                val name = when (tt) {
-                    Terrain.GRASS -> if (roll < 0.16f) (if (pick < 0.45f) "tuft_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.8f) "flowers_${1 + (pick * 30).toInt() % 3}" else "pebbles_${1 + (pick * 10).toInt() % 2}") else null
-                    Terrain.FLOWER -> if (roll < 0.4f) "flowers_${1 + (pick * 30).toInt() % 3}" else null
-                    Terrain.FOREST -> if (roll < 0.3f) (if (pick < 0.45f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.7f) "mushroom_1" else "tuft_${1 + (pick * 20).toInt() % 2}") else null
-                    Terrain.SAND -> if (roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
-                    else -> null
-                } ?: continue
-                val sp = Sprites.get("terrain/decal_$name") ?: continue
-                val ox = 0.25f + hash(x, y, 33) * 0.5f; val oy = 0.25f + hash(x, y, 34) * 0.5f
-                val gx = bx(x + ox, y + oy); val gy = by(x + ox, y + oy)
-                val w = 30f; val h = w * sp.height / sp.width
-                c.drawBitmap(sp, null, RectF(gx - w / 2, gy + 3.5f - h, gx + w / 2, gy + 3.5f), bp)
+                // 원작처럼 바닥을 풀포기·클로버·고사리로 촘촘히 덮음 (칸마다 0~2개)
+                for (k in 0 until 2) {
+                    val roll = hash(x, y, 31 + k * 7)
+                    val pick = hash(x, y, 32 + k * 7)
+                    val name = when (tt) {
+                        Terrain.GRASS -> if (roll < 0.62f) when {
+                            pick < 0.58f -> "tuft_${1 + (pick * 97).toInt() % 6}"
+                            pick < 0.72f -> "clover_${1 + (pick * 31).toInt() % 2}"
+                            pick < 0.84f -> "flowers_${1 + (pick * 30).toInt() % 3}"
+                            pick < 0.95f -> "fern_${1 + (pick * 20).toInt() % 2}"
+                            else -> "pebbles_${1 + (pick * 10).toInt() % 2}"
+                        } else null
+                        Terrain.FLOWER -> if (roll < 0.7f) (if (pick < 0.5f) "flowers_${1 + (pick * 30).toInt() % 3}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
+                        Terrain.FOREST -> if (roll < 0.75f) (if (pick < 0.45f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.55f) "mushroom_1" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
+                        Terrain.SAND -> if (k == 0 && roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
+                        else -> null
+                    } ?: continue
+                    val sp = Sprites.get("terrain/decal_$name") ?: continue
+                    val ox = 0.15f + hash(x, y, 33 + k * 7) * 0.7f; val oy = 0.15f + hash(x, y, 34 + k * 7) * 0.7f
+                    val gx = bx(x + ox, y + oy); val gy = by(x + ox, y + oy)
+                    val big = name.startsWith("tuft") || name.startsWith("clover") || name.startsWith("fern")
+                    val w = if (big) sp.width / 4f * (0.26f + hash(x, y, 35 + k * 7) * 0.18f) else 30f
+                    val h = w * sp.height / sp.width
+                    c.drawBitmap(sp, null, RectF(gx - w / 2, gy + 3.5f - h, gx + w / 2, gy + 3.5f), bp)
+                }
             }
         }
         // 3) 잔무늬 (파도 거품·돌길·다리)

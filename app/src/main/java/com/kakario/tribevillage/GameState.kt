@@ -97,7 +97,8 @@ class GameState {
     fun count(type: String) = buildings.count { it.type == type }
 
     fun maxCount(def: BuildingDef): Int? {
-        def.maxByMain?.let { return it.getOrElse(mainLevel - 1) { it.last() } }
+        val byMain = def.maxByMain
+        if (byMain != null && byMain.isNotEmpty()) return byMain.getOrElse(mainLevel - 1) { byMain.last() }
         return def.max
     }
 

@@ -63,24 +63,6 @@ jobs:
           msg=$(sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g' errs.txt)
           echo "::error title=Build errors::${msg}"
 
-      - name: Screenshot (software GPU)
-        continue-on-error: true
-        shell: bash
-        run: |
-          apt-get update -qq >/dev/null && apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils fonts-noto-color-emoji fontconfig >/dev/null 2>&1 || true
-          cd godot
-          timeout 240 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/shot.png 2>&1 | tail -15
-          for z in far near; do
-            timeout 240 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/shot_$z.png --zoom=$z 2>&1 | tail -3
-          done
-          for u in store building quest work; do
-            timeout 240 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/shot_$u.png --ui=$u 2>&1 | grep -E "ERROR|SCRIPT|SHOT" | head -5
-          done
-          ls -la $GITHUB_WORKSPACE/shot*.png
-          rm -rf /tmp/s && mkdir /tmp/s && cp $GITHUB_WORKSPACE/shot*.png /tmp/s/ && cd /tmp/s
-          git init -q && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm "shot ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:ci-shots
-
       - name: Publish to "latest" release
         uses: softprops/action-gh-release@v2
         with:
@@ -90,3 +72,19 @@ jobs:
           prerelease: true
           make_latest: false
           files: build/tribe-village-test.apk
+
+      - name: Screenshot (software GPU, parallel)
+        continue-on-error: true
+        shell: bash
+        run: |
+          apt-get update -qq >/dev/null && apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 fonts-noto-color-emoji fontconfig >/dev/null 2>&1 || true
+          cd godot
+          run() { timeout 150 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/$1.png $2 > /tmp/$1.log 2>&1; }
+          run shot "" & run shot_far --zoom=far & run shot_near --zoom=near &
+          run shot_store --ui=store & run shot_building --ui=building & run shot_quest --ui=quest & run shot_work --ui=work &
+          wait
+          grep -h -E "SCRIPT ERROR|ERROR:" /tmp/shot*.log | head -10 || true
+          ls -la $GITHUB_WORKSPACE/shot*.png
+          rm -rf /tmp/s && mkdir /tmp/s && cp $GITHUB_WORKSPACE/shot*.png /tmp/s/ && cd /tmp/s
+          git init -q && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm "shot ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:ci-shots

@@ -871,9 +871,9 @@ func _process(delta: float) -> void:
 		s.position = Vector2(Data.bx(c[1] + drift, c[2]), Data.by(c[1] + drift, c[2]) - 20.0)
 	overlay.visible = not far
 	overlay.queue_redraw()
-	if shot_ui != "" and frame == 40:
+	if shot_ui != "" and frame == 20:
 		_shot_ui()
-	if shot_path != "" and frame == 150:
+	if shot_path != "" and frame == 60:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(shot_path)
 		print("SHOT_SAVED ", shot_path)

@@ -1,4 +1,4 @@
-"""고대인의 섬 큰 지도 생성기 (224x224 격자, 땅은 화면 기준 직사각형)
+"""고대인의 섬 큰 지도 생성기 (384x384 격자, 땅은 화면 기준 직사각형)
  → app/src/main/assets/data/map_ancients.txt
  → app/src/main/assets/data/territories_ancients.json  (확장 영토 목록)
 
@@ -14,10 +14,10 @@ import json
 import math
 import random
 
-N = 224
+N = 384
 A = N // 2                         # 화면 직사각형 반폭 (d = x - y 범위 -A..A)
 S0, S1 = N // 2, N * 3 // 2        # 화면 위·아래 (s = x + y 범위)
-START = (38, 100, 62, 124)         # 시작 영토 x0,y0,x1,y1 (원작처럼 화면 왼쪽 위)
+START = (65, 180, 89, 204)         # 시작 영토 x0,y0,x1,y1 (원작처럼 화면 왼쪽 위)
 
 
 def uv_to_xy(u, v):
@@ -127,12 +127,12 @@ for y in range(N):
             G[y][x] = '^'
 
 # 5) 바위 언덕 덩어리 (땅을 자연스럽게 나눔)
-for k in range(90):
+for k in range(260):
     for _ in range(80):
         cx, cy = uv_to_xy(rnd.uniform(0.04, 0.96), rnd.uniform(0.06, 0.95))
         if inb(int(cx), int(cy)) and not in_start(int(cx), int(cy), 4) and G[int(cy)][int(cx)] in ',*f':
             break
-    blob(cx, cy, rnd.uniform(1.4, 4.4), '^')
+    blob(cx, cy, rnd.uniform(1.6, 5.5), '^')
 
 # 6) 물: 시작 영토 연못(위쪽 능선에서 떨어지는 폭포), 큰 호수들
 pcx, pcy = START[0] + 4, START[1] + 3.5
@@ -143,7 +143,8 @@ for _ in range(30):        # 폭포 줄기를 화면 위쪽(x,y 둘 다 감소 �
     if not inb(int(fx), int(fy)) or G[int(fy)][int(fx)] == '~':
         break
     G[int(fy)][int(fx)] = 'w'
-lakes_uv = [(0.48, 0.42, 9.0), (0.78, 0.7, 7.0), (0.3, 0.78, 5.5), (0.72, 0.25, 6.0), (0.55, 0.88, 4.5), (0.12, 0.55, 4.0)]
+lakes_uv = [(0.48, 0.42, 14.0), (0.78, 0.7, 11.0), (0.3, 0.78, 9.0), (0.72, 0.25, 9.0), (0.55, 0.88, 7.0), (0.12, 0.55, 6.5),
+            (0.9, 0.45, 6.0), (0.25, 0.35, 5.0), (0.62, 0.62, 5.5), (0.4, 0.95, 5.0)]
 lakes = []
 for (u, v, r) in lakes_uv:
     cx, cy = uv_to_xy(u, v)
@@ -180,6 +181,10 @@ rv([(0.8, 0.73), (0.88, 0.88), (0.93, 1.02)], 2)
 rv([(0.55, 0.9), (0.6, 1.02)], 1)
 rv([(0.12, 0.58), (0.1, 0.75), (-0.02, 0.85)], 1)
 rv([(0.7, 0.0), (0.72, 0.14), (0.72, 0.22)], 1)
+rv([(0.78, 0.7), (0.9, 0.5), (0.9, 0.45)], 1)
+rv([(0.25, 0.35), (0.3, 0.2), (0.32, 0.0)], 1)
+rv([(0.62, 0.62), (0.55, 0.75), (0.4, 0.95)], 1)
+rv([(0.9, 0.45), (1.02, 0.4)], 2)
 
 # 강가 모래 둔치
 out = []
@@ -256,10 +261,11 @@ for i, r in enumerate(rects):
         name, gold, workers, time, gems = orig[i]
         est = False
     else:
-        while True:
-            name = rnd.choice(A) + " " + rnd.choice(B)
-            if name not in used:
-                break
+        name = rnd.choice(A) + " " + rnd.choice(B)
+        k = 2
+        base = name
+        while name in used:          # 이름 조합이 모자라면 번호를 붙임
+            name = f"{base} {k}"; k += 1
         f = (d / 20.0)
         gold = int(round(5000 * (1 + f) ** 1.9 / 500.0)) * 500
         workers = min(9, 2 + int(f * 1.3))

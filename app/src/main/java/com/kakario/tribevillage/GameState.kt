@@ -33,7 +33,7 @@ class GameState {
     companion object {
         val MAP get() = Data.mapSize
         val SPEEDS = listOf(1, 10, 60, 600)
-        const val SAVE_VERSION = 5
+        const val SAVE_VERSION = 6
     }
 
     // ---- 자원 ----
@@ -152,13 +152,32 @@ class GameState {
         placeObs("big_tree", 2); placeObs("tree", 34); placeObs("apple_tree", 5); placeObs("stump", 7)
         placeObs("berry_bush", 5); placeObs("bush", 9); placeObs("grass", 10)
         placeObs("stone", 6); placeObs("big_stone", 2)
-        // 잠긴 땅: 숲바닥은 빽빽하게, 풀밭은 듬성듬성 (지형 따라 자연스럽게)
+        touch()
+        addScenery()
+
+        refreshQuests()
+    }
+
+    /**
+     * 잠긴 땅의 숲·바위 (배경). 항상 같은 씨앗으로 다시 만들 수 있어서 저장하지 않음.
+     * 열린 땅에는 만들지 않음 (그쪽은 저장된 것을 씀). uid 는 1,000,000 부터.
+     */
+    fun addScenery() {
+        val n = MAP
+        val used = BooleanArray(n * n)
+        for (b in buildings) for (j in b.y - 1 until b.y + b.def.h + 1) for (i in b.x - 1 until b.x + b.def.w + 1)
+            if (i in 0 until n && j in 0 until n) used[j * n + i] = true
+        for (o in obstacles) for (j in o.y until o.y + o.def.h) for (i in o.x until o.x + o.def.w)
+            if (i in 0 until n && j in 0 until n) used[j * n + i] = true
+        val rnd = Random(777)
+        var k = 0
         for (y in 0 until n) for (x in 0 until n) {
-            if (start.contains(x, y)) continue
             val t = Data.tile(x, y)
             val p = when (t) { Terrain.FOREST -> 0.55f; Terrain.GRASS -> 0.13f; Terrain.FLOWER -> 0.05f; else -> 0f }
-            if (p <= 0f || rnd.nextFloat() >= p) continue
-            val r = rnd.nextFloat()
+            if (p <= 0f) continue
+            val roll = rnd.nextFloat(); val r = rnd.nextFloat()
+            val uid = 1_000_000 + k++
+            if (roll >= p) continue
             val type = when {
                 r < 0.03f -> "big_tree"
                 r < 0.06f -> "stone"
@@ -167,11 +186,16 @@ class GameState {
                 r < 0.17f -> "apple_tree"
                 else -> "tree"
             }
-            tryPlace(type, x, y, false)
+            val d = Data.obstacle(type)
+            if (x + d.w > n || y + d.h > n) continue
+            var ok = true
+            for (j in y until y + d.h) for (i in x until x + d.w)
+                if (used[j * n + i] || !Terrain.buildable(Data.tile(i, j)) || isUnlocked(i, j)) ok = false
+            if (!ok) continue
+            for (j in y until y + d.h) for (i in x until x + d.w) used[j * n + i] = true
+            obstacles += ObstacleInst(uid, type, x, y)
         }
         touch()
-
-        refreshQuests()
     }
 
     // =====================================================
@@ -579,7 +603,7 @@ class GameState {
             }
         })
         o.put("obstacles", JSONArray().apply {
-            obstacles.forEach { ob ->
+            obstacles.filter { isUnlocked(it.x, it.y) }.forEach { ob ->
                 put(JSONObject().apply {
                     put("uid", ob.uid); put("type", ob.type); put("x", ob.x); put("y", ob.y)
                     put("state", ob.state); put("jobStart", ob.jobStart); put("jobEnd", ob.jobEnd)
@@ -630,6 +654,8 @@ class GameState {
                 }
             }
         }
+        touch()
+        addScenery()
         activeQuests.clear()
         o.getJSONObject("active").let { a ->
             val keys = a.keys()

@@ -1,0 +1,24 @@
+{
+  "start": {"gold": 800, "food": 80, "wood": 0, "gems": 10, "_note": "위키: 금 800(500이라는 제보도 있음), 음식 80, 보석 10, 일꾼 1, 창고 150"},
+  "islands": [
+    {"id": "ancients",  "name": "고대인의 섬",   "nameEn": "Island of the Ancients", "implemented": true,
+     "territories": [
+       {"name": "비행기 지역",   "size": "14x30", "gold": 10000, "workers": 3, "time": "9:00:00",  "gems": 100},
+       {"name": "어두운 숲",     "size": "10x12", "gold": 5500,  "workers": 2, "time": "3:00:00",  "gems": 70},
+       {"name": "호랑이 지역",   "size": "10x25", "gold": 10000, "workers": 5, "time": "21:00:00", "gems": 90},
+       {"name": "머로드 숲",     "size": "10x12", "gold": 7500,  "workers": 2, "time": "6:00:00",  "gems": 80},
+       {"name": "신성한 숲",     "size": "9x11",  "gold": 30000, "workers": 4, "time": "15:00:00", "gems": 120},
+       {"name": "은둔자의 오두막", "size": "10x11", "gold": 30000, "workers": 0, "time": "0:00",   "gems": 130},
+       {"name": "뗏목 지역",     "size": "15x18", "gold": 15000, "workers": 0, "time": "0:00",     "gems": 110},
+       {"name": "사냥터",        "size": "9x13",  "gold": 45000, "workers": 5, "time": "24:00:00", "gems": 130}
+     ]},
+    {"id": "marble_fjord",    "name": "대리석 피오르",  "nameEn": "Marble Fjord",     "implemented": false},
+    {"id": "mystery_shore",   "name": "신비의 해안",    "nameEn": "Mystery Shore",    "implemented": false},
+    {"id": "ancestors_atoll", "name": "조상의 환초",    "nameEn": "Ancestors' Atoll", "implemented": false},
+    {"id": "murlod_island",   "name": "머로드 섬",      "nameEn": "Murlod Island",    "implemented": false},
+    {"id": "alien_shore",     "name": "외계인 해안",    "nameEn": "Alien Shore",      "implemented": false},
+    {"id": "piedmont_lands",  "name": "산기슭 땅",      "nameEn": "Piedmont Lands",   "implemented": false},
+    {"id": "farmers_bay",     "name": "농부의 만",      "nameEn": "Farmer's Bay",     "implemented": false},
+    {"id": "fishermans_cove", "name": "어부의 만",      "nameEn": "Fisherman's Cove", "implemented": false}
+  ]
+}

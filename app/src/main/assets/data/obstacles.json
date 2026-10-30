@@ -1,0 +1,14 @@
+{
+  "_note": "est=true 는 위키에 수치가 없어 임시로 넣은 추정값. 원작 수치 확인되면 교체.",
+  "list": [
+    {"id": "tree",       "name": "나무",         "emoji": "🌲", "size": [1, 1], "action": "베기",   "time": "0:10", "cost": {}, "workers": 1, "reward": {"wood": 10, "xp": 2}, "est": true, "implemented": true},
+    {"id": "apple_tree", "name": "사과나무",     "emoji": "🍎", "size": [1, 1], "action": "베기",   "time": "0:20", "cost": {}, "workers": 1, "reward": {"wood": 10, "food": 5, "xp": 2}, "est": true, "implemented": true},
+    {"id": "big_tree",   "name": "큰 나무",      "emoji": "🌳", "size": [2, 2], "action": "베기",   "time": "5:00", "cost": {"gold": 50}, "workers": 2, "reward": {"wood": 40, "xp": 10}, "est": true, "implemented": true},
+    {"id": "stump",      "name": "그루터기",     "emoji": "🪵", "size": [1, 1], "action": "뽑기",   "time": "0:10", "cost": {}, "workers": 1, "reward": {"wood": 3, "xp": 1}, "est": true, "implemented": true},
+    {"id": "bush",       "name": "덤불",         "emoji": "🌿", "size": [1, 1], "action": "치우기", "time": "0:10", "cost": {}, "workers": 1, "reward": {"gold": 2, "xp": 1}, "est": true, "implemented": true},
+    {"id": "grass",      "name": "풀",           "emoji": "🌾", "size": [1, 1], "action": "뽑기",   "time": "0:05", "cost": {}, "workers": 1, "reward": {"xp": 1}, "est": true, "implemented": true},
+    {"id": "berry_bush", "name": "산딸기 덤불",  "emoji": "🫐", "size": [1, 1], "action": "따기",   "time": "0:05", "cost": {}, "workers": 1, "reward": {"food": 10, "xp": 1}, "regrow": "10:00", "persistent": true, "est": true, "implemented": true},
+    {"id": "stone",      "name": "돌무더기",     "emoji": "🪨", "size": [1, 1], "action": "치우기", "time": "1:00", "cost": {}, "workers": 1, "reward": {"xp": 5}, "est": true, "implemented": false},
+    {"id": "big_stone",  "name": "큰 돌무더기",  "emoji": "⛰️", "size": [2, 2], "action": "치우기", "time": "5:00", "cost": {}, "workers": 2, "reward": {"xp": 20}, "est": true, "implemented": false}
+  ]
+}

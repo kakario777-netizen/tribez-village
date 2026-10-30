@@ -31,8 +31,9 @@ data class Area(val x0: Int, val y0: Int, val x1: Int, val y1: Int) {
 
 class GameState {
     companion object {
-        const val MAP = 40
+        val MAP get() = Data.mapSize
         val SPEEDS = listOf(1, 10, 60, 600)
+        const val SAVE_VERSION = 2
     }
 
     // ---- 자원 ----
@@ -116,7 +117,7 @@ class GameState {
         gems = Data.start["gems"] ?: 10
         xp = 0; level = 1
 
-        areas += Area(12, 12, 28, 28)                     // 시작 영토 16x16
+        areas += (Data.islands.first().startArea ?: Area(8, 8, 24, 24))   // 시작 영토 16x16
 
         val main = BuildingInst(nextUid++, "main", 18, 18).apply { level = 1 }
         buildings += main
@@ -133,6 +134,7 @@ class GameState {
                 val x = rnd.nextInt(area.x0, area.x1 - d.w + 1)
                 val y = rnd.nextInt(area.y0, area.y1 - d.h + 1)
                 if (interactiveArea != isUnlockedRect(x, y, d.w, d.h)) continue
+                if (!terrainOk(x, y, d.w, d.h)) continue
                 if (!isFree(x, y, d.w, d.h, margin = true)) continue
                 obstacles += ObstacleInst(nextUid++, type, x, y)
                 placed++
@@ -149,7 +151,8 @@ class GameState {
         placeObs("stone", 4, start, true)
         placeObs("big_stone", 1, start, true)
         // 잠긴 영토는 숲으로 채움(배경)
-        placeObs("tree", 260, Area(0, 0, MAP, MAP), false)
+        placeObs("tree", 330, Area(0, 0, MAP, MAP), false)
+        placeObs("big_tree", 25, Area(0, 0, MAP, MAP), false)
 
         refreshQuests()
     }
@@ -181,8 +184,31 @@ class GameState {
         return true
     }
 
+    fun terrainOk(x: Int, y: Int, w: Int, h: Int): Boolean {
+        for (i in x until x + w) for (j in y until y + h) if (!Terrain.buildable(Data.tile(i, j))) return false
+        return true
+    }
+
     fun canPlace(def: BuildingDef, x: Int, y: Int) =
-        isUnlockedRect(x, y, def.w, def.h) && isFree(x, y, def.w, def.h)
+        isUnlockedRect(x, y, def.w, def.h) && terrainOk(x, y, def.w, def.h) && isFree(x, y, def.w, def.h)
+
+    /** 탭한 타일이 속한 잠긴 영토 */
+    fun territoryAt(x: Int, y: Int): Territory? =
+        Data.islands.first().territories.firstOrNull { it.area?.contains(x, y) == true }
+
+    /** 퀘스트 걸음 보석 구매 비용 (추정: 남은 개수당 3) */
+    fun stepGemCost(q: QuestDef, i: Int): Int = (q.steps[i].count - stepProgress(q, i)).coerceAtLeast(0) * 3
+
+    fun buyStep(q: QuestDef, i: Int): Boolean {
+        val s = q.steps[i]
+        if (s.type == "upgrade") { onMessage("업그레이드 걸음은 구매할 수 없어요"); return false }
+        val c = stepGemCost(q, i)
+        if (gems < c) { onMessage("💎 보석이 부족해요"); return false }
+        gems -= c
+        activeQuests[q.id]?.let { it[i] = s.count }
+        checkQuests()
+        return true
+    }
 
     fun buildingAt(x: Int, y: Int) = buildings.lastOrNull { x in it.x until it.x + it.def.w && y in it.y until it.y + it.def.h }
     fun obstacleAt(x: Int, y: Int) = obstacles.lastOrNull { x in it.x until it.x + it.def.w && y in it.y until it.y + it.def.h }
@@ -495,7 +521,7 @@ class GameState {
     // =====================================================
     fun toJson(): String {
         val o = JSONObject()
-        o.put("v", 1)
+        o.put("v", SAVE_VERSION)
         o.put("gold", gold); o.put("gems", gems); o.put("food", food); o.put("wood", wood)
         o.put("xp", xp); o.put("level", level)
         o.put("clock", clock); o.put("speed", speed); o.put("nextUid", nextUid)
@@ -528,6 +554,7 @@ class GameState {
 
     fun fromJson(s: String): Boolean = try {
         val o = JSONObject(s)
+        if (o.optInt("v", 1) != SAVE_VERSION) throw IllegalStateException("old save")
         gold = o.getInt("gold"); gems = o.getInt("gems"); food = o.getInt("food"); wood = o.getInt("wood")
         xp = o.getInt("xp"); level = o.getInt("level")
         clock = o.getDouble("clock"); speed = o.optInt("speed", 10); nextUid = o.getInt("nextUid")

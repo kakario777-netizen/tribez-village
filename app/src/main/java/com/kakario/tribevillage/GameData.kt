@@ -52,18 +52,30 @@ data class QuestStep(
 
 data class QuestDef(
     val id: String, val title: String, val after: List<String>,
-    val steps: List<QuestStep>, val reward: Res, val implemented: Boolean
+    val steps: List<QuestStep>, val reward: Res, val implemented: Boolean,
+    val giver: String, val desc: String
 )
+
+data class Giver(val name: String, val emoji: String)
 
 data class Territory(
     val name: String, val size: String, val gold: Int, val workers: Int,
-    val time: Long, val gems: Int
+    val time: Long, val gems: Int, val area: Area?
 )
 
 data class IslandDef(
     val id: String, val name: String, val nameEn: String,
-    val implemented: Boolean, val territories: List<Territory>
+    val implemented: Boolean, val territories: List<Territory>,
+    val mapFile: String?, val startArea: Area?
 )
+
+/** 지형 타일 */
+object Terrain {
+    const val SEA = '~'; const val SAND = '.'; const val GRASS = ','; const val FLOWER = '*'
+    const val FOREST = 'f'; const val PATH = '='; const val ROCK = '^'; const val WATER = 'w'
+    fun buildable(c: Char) = c == GRASS || c == FLOWER || c == FOREST
+    fun walkable(c: Char) = c == GRASS || c == FLOWER || c == FOREST || c == PATH || c == SAND
+}
 
 data class FeatureDef(val id: String, val name: String, val emoji: String, val implemented: Boolean)
 
@@ -76,6 +88,13 @@ object Data {
     lateinit var features: List<FeatureDef>
     lateinit var xpStart: List<Int>
     lateinit var start: Res
+    lateinit var givers: Map<String, Giver>
+    /** 첫 섬 지형 [y][x] */
+    lateinit var map: List<String>
+    val mapSize get() = map.size
+
+    fun tile(x: Int, y: Int): Char =
+        if (y < 0 || y >= map.size || x < 0 || x >= map[y].length) Terrain.SEA else map[y][x]
 
     private var loaded = false
 
@@ -159,9 +178,21 @@ object Data {
                     )
                 },
                 reward = res(q.optJSONObject("reward")),
-                implemented = q.optBoolean("implemented", true)
+                implemented = q.optBoolean("implemented", true),
+                giver = q.optString("giver", "aurora"), desc = q.optString("desc", "")
             )
         }
+        val gv = JSONObject(read("quests.json")).optJSONObject("givers")
+        val gm = HashMap<String, Giver>()
+        if (gv != null) {
+            val ks = gv.keys()
+            while (ks.hasNext()) {
+                val k = ks.next()
+                val o = gv.getJSONObject(k)
+                gm[k] = Giver(o.getString("name"), o.getString("emoji"))
+            }
+        }
+        givers = gm
 
         val isl = JSONObject(read("islands.json"))
         start = res(isl.optJSONObject("start"))
@@ -171,10 +202,13 @@ object Data {
                 implemented = i.optBoolean("implemented", false),
                 territories = i.optJSONArray("territories")?.objects()?.map { t ->
                     Territory(t.getString("name"), t.optString("size"), t.optInt("gold"), t.optInt("workers"),
-                        parseTime(t.optString("time", "0:00")), t.optInt("gems"))
-                } ?: emptyList()
+                        parseTime(t.optString("time", "0:00")), t.optInt("gems"), area(t.optJSONArray("area")))
+                } ?: emptyList(),
+                mapFile = if (i.has("map")) i.getString("map") else null,
+                startArea = area(i.optJSONArray("startArea"))
             )
         }
+        map = read(islands.first().mapFile ?: "map_ancients.txt").lines().filter { it.isNotBlank() }
 
         features = JSONArray(read("features.json")).objects().map {
             FeatureDef(it.getString("id"), it.getString("name"), it.getString("emoji"), it.optBoolean("implemented"))
@@ -199,6 +233,9 @@ object Data {
         }
         return m
     }
+
+    private fun area(a: JSONArray?): Area? =
+        if (a == null || a.length() < 4) null else Area(a.getInt(0), a.getInt(1), a.getInt(2), a.getInt(3))
 
     private fun parseColor(s: String): Int = try {
         android.graphics.Color.parseColor(s)

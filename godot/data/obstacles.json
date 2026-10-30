@@ -9,6 +9,6 @@
     {"id": "grass",      "name": "풀",           "emoji": "🌾", "size": [1, 1], "action": "뽑기",   "time": "0:05", "cost": {}, "workers": 1, "reward": {"xp": 1}, "est": true, "implemented": true},
     {"id": "berry_bush", "name": "산딸기 덤불",  "emoji": "🫐", "size": [1, 1], "action": "따기",   "time": "0:05", "cost": {}, "workers": 1, "reward": {"food": 10, "xp": 1}, "regrow": "10:00", "persistent": true, "est": true, "implemented": true},
     {"id": "stone",      "name": "돌무더기",     "emoji": "🪨", "size": [1, 1], "action": "치우기", "time": "1:00", "cost": {}, "workers": 1, "reward": {"xp": 5}, "est": true, "implemented": false},
-    {"id": "big_stone",  "name": "큰 돌무더기",  "emoji": "⛰️", "size": [2, 2], "action": "치우기", "time": "5:00", "cost": {}, "workers": 2, "reward": {"xp": 20}, "est": true, "implemented": false}
+    {"id": "big_stone",  "name": "큰 돌무더기",  "emoji": "⛰", "size": [2, 2], "action": "치우기", "time": "5:00", "cost": {}, "workers": 2, "reward": {"xp": 20}, "est": true, "implemented": false}
   ]
 }

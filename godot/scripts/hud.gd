@@ -239,7 +239,7 @@ func _build_quest_column() -> void:
 func _build_bottom_left() -> void:
 	var row := K.hbox(8)
 	row.add_child(K.square("📜", 62, quest_book))
-	row.add_child(K.square("🗺️", 62, island_dialog))
+	row.add_child(K.square("🗺", 62, island_dialog))
 	row.add_child(K.square("👥", 62, func(): not_impl("이웃")))
 	row.add_child(K.square("🎒", 62, func(): not_impl("가방(보관함)")))
 	row.add_child(K.square("🏆", 62, func(): not_impl("업적")))
@@ -255,8 +255,8 @@ func _build_bottom_right() -> void:
 	speed_btn = K.square("x10", 54, settings_dialog, 18)
 	small.add_child(zoom_btn)
 	small.add_child(speed_btn)
-	small.add_child(K.square("🛠️", 54, progress_dialog))
-	small.add_child(K.square("⚙️", 54, settings_dialog))
+	small.add_child(K.square("🛠", 54, progress_dialog))
+	small.add_child(K.square("⚙", 54, settings_dialog))
 	row.add_child(small)
 	var hammer := Button.new()
 	hammer.text = "🔨"
@@ -457,7 +457,7 @@ func on_obstacle_tap(o: Dictionary) -> void:
 		Game.work_obstacle(o)
 		return
 	var dlg := open_dialog("%s %s" % [d["emoji"], d["name"]])
-	dlg.add_child(K.label("⏱️ %s   👷 %d   비용 %s" % [Data.fmt_time(d["time"]), int(d["workers"]), Data.fmt_res(d["cost"])], 20))
+	dlg.add_child(K.label("⏱ %s   👷 %d   비용 %s" % [Data.fmt_time(d["time"]), int(d["workers"]), Data.fmt_res(d["cost"])], 20))
 	dlg.add_child(K.label("얻는 것: " + Data.fmt_res(d["reward"]), 21))
 	if d["est"]:
 		dlg.add_child(K.label("※ 추정 수치", 16, Color.GRAY))
@@ -558,7 +558,7 @@ func building_dialog(b: Dictionary) -> void:
 	if b["state"] in ["construct", "upgrade", "deal"]:
 		var what := "건설 중" if b["state"] == "construct" else ("업그레이드 중" if b["state"] == "upgrade" else "%s 진행 중" % Game.current_deal(b).get("name", "작업"))
 		var row := K.hbox(10)
-		var l := K.label("⏱️ %s · %s 남음" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 21, Color8(150, 80, 10))
+		var l := K.label("⏱ %s · %s 남음" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 21, Color8(150, 80, 10))
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
 		row.add_child(K.button("즉시 완료 💎%d" % Game.speed_up_cost(b), "orange", 19, _seq(func(): Game.speed_up(b), close_dialog)))
@@ -592,7 +592,7 @@ func building_dialog(b: Dictionary) -> void:
 		var l2: Dictionary = d["levels"][lv]
 		body.add_child(_section("업그레이드 → %d레벨" % (lv + 1)))
 		var row2 := K.hbox(10)
-		var desc := "⏱️ %s  👷%d\n비용 %s\n보상 %s" % [Data.fmt_time(l2["time"]), int(l2["workers"]), Data.fmt_res(l2["cost"]), Data.fmt_res(l2["reward"])]
+		var desc := "⏱ %s  👷%d\n비용 %s\n보상 %s" % [Data.fmt_time(l2["time"]), int(l2["workers"]), Data.fmt_res(l2["cost"]), Data.fmt_res(l2["reward"])]
 		if int(l2["capacity"]) > 0:
 			desc += "  📦%d" % int(l2["capacity"])
 		var dl := K.label(desc, 18, K.INK, true)
@@ -602,7 +602,7 @@ func building_dialog(b: Dictionary) -> void:
 	elif lv >= d["levels"].size() and lv > 0:
 		body.add_child(K.label("최대 레벨이에요", 17, Color.GRAY))
 	var foot := K.hbox(8)
-	foot.add_child(K.button("↔️ 이동", "gray", 17, func(): not_impl("건물 이동")))
+	foot.add_child(K.button("↔ 이동", "gray", 17, func(): not_impl("건물 이동")))
 	foot.add_child(K.button("👑 엘리트", "gray", 17, func(): not_impl("엘리트·익스클루시브")))
 	body.add_child(foot)
 
@@ -615,7 +615,7 @@ func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
 	if block != "":
 		p.modulate = Color(1, 1, 1, 0.8)
 	var v := K.vbox(3)
-	for spec in [[deal["emoji"], 34, K.INK], [deal["name"], 20, K.INK], ["⏱️ " + Data.fmt_time(deal["time"]), 17, K.INK],
+	for spec in [[deal["emoji"], 34, K.INK], [deal["name"], 20, K.INK], ["⏱ " + Data.fmt_time(deal["time"]), 17, K.INK],
 			["%s 👷%d" % [Data.fmt_res(deal["cost"]), int(deal["workers"])], 17, K.INK], ["→ " + Data.fmt_res(deal["reward"]), 17, K.GREEN_TXT]]:
 		var l := K.label(str(spec[0]), int(spec[1]), spec[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -715,7 +715,7 @@ func _store_card(d: Dictionary) -> Control:
 		var c := K.label(Data.fmt_res(l["cost"]), 17)
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(c)
-		var ex := "⏱️%s 👷%d" % [Data.fmt_time(l["time"]), int(l["workers"])]
+		var ex := "⏱%s 👷%d" % [Data.fmt_time(l["time"]), int(l["workers"])]
 		if int(l["villagers"]) > 0: ex += " 주민+%d" % int(l["villagers"])
 		if int(l["happiness"]) > 0: ex += " 😊+%d" % int(l["happiness"])
 		var e := K.label(ex, 15, Color8(110, 80, 50))
@@ -867,25 +867,25 @@ func level_up_dialog(lv: int) -> void:
 
 # ---------------------------------------------------------------- 기타 창
 func island_dialog() -> void:
-	var body := open_dialog("🗺️ 섬 지도")
+	var body := open_dialog("🗺 섬 지도")
 	for isl in Data.islands:
 		var here: bool = isl.get("id", "") == "ancients"
-		body.add_child(_action("%s %s%s" % ["📍" if here else "🏝️", isl.get("name", ""), "  (지금 섬)" if here else ""],
+		body.add_child(_action("%s %s%s" % ["📍" if here else "🏝", isl.get("name", ""), "  (지금 섬)" if here else ""],
 			"" if isl.get("implemented", false) else "구현 안됨", "teal" if here else "brown", close_dialog))
 
 
 func expansion_dialog(t: Dictionary) -> void:
-	var body := open_dialog("🗺️ 영토 확장")
+	var body := open_dialog("🗺 영토 확장")
 	if not t.is_empty():
 		body.add_child(K.label("🪧 %s  (%s)" % [t["name"], t["size"]], 24))
-		body.add_child(K.label("🪙 %s   👷 %d   ⏱️ %s\n또는 💎 %d" % [Data.fmt_num(t["gold"]), int(t["workers"]), Data.fmt_time(t["time"]), int(t["gems"])], 20))
+		body.add_child(K.label("🪙 %s   👷 %d   ⏱ %s\n또는 💎 %d" % [Data.fmt_num(t["gold"]), int(t["workers"]), Data.fmt_time(t["time"]), int(t["gems"])], 20))
 	else:
-		body.add_child(K.label("☁️ 아직 구름에 가려진 땅이에요", 22))
+		body.add_child(K.label("☁ 아직 구름에 가려진 땅이에요", 22))
 	body.add_child(_action("탐험하기", "영토 확장은 아직 구현 안됨", "green", func(): pass))
 
 
 func progress_dialog() -> void:
-	var body := open_dialog("🛠️ 개발 현황")
+	var body := open_dialog("🛠 개발 현황")
 	for f in Data.features:
 		var ok: bool = f.get("implemented", false)
 		body.add_child(K.label("%s %s %s" % ["✅" if ok else "🚧", f.get("emoji", ""), f.get("name", "")], 19, Color8(50, 110, 30) if ok else Color8(140, 120, 100)))
@@ -898,7 +898,7 @@ func progress_dialog() -> void:
 
 
 func settings_dialog() -> void:
-	var body := open_dialog("⚙️ 설정")
+	var body := open_dialog("⚙ 설정")
 	body.add_child(_section("시간 배속 (테스트용)"))
 	var row := K.hbox(8)
 	for s in Game.SPEEDS:
@@ -914,7 +914,7 @@ func settings_dialog() -> void:
 			Game.give({"xp": nx - Game.xp})
 		close_dialog()))
 	body.add_child(_section("저장"))
-	body.add_child(K.button("🗑️ 새 게임 (진행 삭제)", "orange", 20, _confirm_new_game))
+	body.add_child(K.button("🗑 새 게임 (진행 삭제)", "orange", 20, _confirm_new_game))
 
 
 func _confirm_new_game() -> void:

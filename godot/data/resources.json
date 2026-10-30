@@ -8,7 +8,7 @@
   {"id": "stone",          "name": "돌",           "emoji": "🪨", "storable": true, "implemented": false},
   {"id": "lumber",         "name": "목재",         "emoji": "🪚", "storable": true, "implemented": false},
   {"id": "cut_stone",      "name": "다듬은 돌",    "emoji": "🧱", "storable": true, "implemented": false},
-  {"id": "sun_tile",       "name": "태양 타일",    "emoji": "☀️", "storable": true, "implemented": false},
+  {"id": "sun_tile",       "name": "태양 타일",    "emoji": "☀", "storable": true, "implemented": false},
   {"id": "frozen_rainbow", "name": "얼어붙은 무지개", "emoji": "🌈", "storable": true, "implemented": false},
   {"id": "marble",         "name": "대리석",       "emoji": "⬜", "storable": true, "implemented": false},
   {"id": "sand",           "name": "모래",         "emoji": "⏳", "storable": true, "implemented": false},

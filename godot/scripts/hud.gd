@@ -225,7 +225,12 @@ func _build_top_right() -> void:
 				not_impl("보석 상점")
 			else:
 				show_msg("창고 용량 %d · 창고를 짓거나 올리면 늘어나요" % Game.capacity()))
-		plus.custom_minimum_size = Vector2(30, 30)
+		var ps := K.box(Color8(96, 190, 50), Color8(30, 90, 14), 8, 2, 2)
+		var pp := K.box(Color8(60, 140, 30), Color8(30, 90, 14), 8, 2, 2)
+		for st in ["normal", "hover", "focus"]:
+			plus.add_theme_stylebox_override(st, ps)
+		plus.add_theme_stylebox_override("pressed", pp)
+		plus.custom_minimum_size = Vector2(34, 34)
 		h.add_child(plus)
 		p.add_child(h)
 		row.add_child(p)

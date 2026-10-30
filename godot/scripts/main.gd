@@ -378,15 +378,16 @@ func _build_puffs() -> void:
 	var nn := Data.n
 	# 경계
 	for a in Game.areas:
-		var ring: Rect2i = a.grow(3)
+		var ring: Rect2i = a.grow(5)
+		var inner: Rect2i = a.grow(1)
 		for y in range(ring.position.y, ring.end.y):
 			for x in range(ring.position.x, ring.end.x):
-				if not _locked_land(x, y) or (x + y) % 2 != 0:
+				if inner.has_point(Vector2i(x, y)) or not _locked_land(x, y) or (x + y) % 2 != 0:
 					continue
 				var h := _hash01(x, y, 5)
-				if h > 0.55:
+				if h > 0.6:
 					continue
-				var sz := 150.0 + _hash01(x, y, 6) * 110.0
+				var sz := 130.0 + _hash01(x, y, 6) * 90.0
 				per_tex[int(_hash01(x, y, 7) * 8) % 8].append([x + 0.5, y + 0.5, sz])
 	# 안쪽 (6칸마다, 위치를 흔들어서)
 	var step := 6

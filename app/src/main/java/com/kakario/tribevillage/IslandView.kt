@@ -125,6 +125,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         scale = s
         camX = fx - (fx - camX) * f
         camY = fy - (fy - camY) * f
+        if (staticReady) clampCamera()
         invalidate()
     }
 
@@ -191,11 +192,15 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         return true
     }
 
+    private var landBox = RectF(0f, 0f, 1f, 1f)
+
+    /** 땅(직사각형 섬) 밖으로 너무 나가지 않게 */
     private fun clampCamera() {
-        val wpx = n * TW * scale
-        val hpx = (n * TH + OY) * scale
-        camX = camX.coerceIn(width - wpx - 150f, 150f)
-        camY = camY.coerceIn(height - hpx - 150f, 150f)
+        val b = landBox
+        val lo = width - b.right * scale; val hi = -b.left * scale
+        camX = if (lo <= hi) camX.coerceIn(lo, hi) else (lo + hi) / 2
+        val loY = height - b.bottom * scale; val hiY = -b.top * scale
+        camY = if (loY <= hiY) camY.coerceIn(loY, hiY) else (loY + hiY) / 2
     }
 
     // =====================================================
@@ -288,20 +293,21 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             val tt = Data.tile(x, y)
             if ((tt == Terrain.SEA && seaDist[y][x] in 1..3) || tt == Terrain.WATER) if (hash(x, y, 11) > 0.55f) shimmer += intArrayOf(x, y)
         }
+        // 땅이 있는 범위 (카메라를 이 안에 묶음)
+        var x0 = Float.MAX_VALUE; var y0 = Float.MAX_VALUE; var x1 = -Float.MAX_VALUE; var y1 = -Float.MAX_VALUE
+        for (y in 0 until n) for (x in 0 until n) if (Data.tile(x, y) != Terrain.SEA) {
+            val px = bx(x + 0.5f, y + 0.5f); val py = by(x + 0.5f, y + 0.5f)
+            if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py
+        }
+        landBox = RectF(x0 - 120f, y0 - 160f, x1 + 120f, y1 + 120f)
         // 구름은 섬 바깥 바다 위로만 (시야 안 가리게)
         clouds.clear()
         val cr = Random(5)
-        for (k in 0 until 60) {
-            val side = k % 4
-            val along = cr.nextFloat() * (n + 16) - 8
-            val off = -6f - cr.nextFloat() * 8f
-            val (cx, cy) = when (side) {
-                0 -> Pair(along, off)
-                1 -> Pair(n - off, along)
-                2 -> Pair(along, n - off)
-                else -> Pair(off, along)
-            }
-            clouds += floatArrayOf(cx, cy, 1.2f + cr.nextFloat() * 1.6f)
+        val far = ArrayList<IntArray>()
+        for (y in 0 until n) for (x in 0 until n) if (Data.tile(x, y) == Terrain.SEA && seaDist[y][x] in 4..9) far += intArrayOf(x, y)
+        repeat(minOf(70, far.size)) {
+            val t = far[cr.nextInt(far.size)]
+            clouds += floatArrayOf(t[0] + 0.5f, t[1] + 0.5f, 1.2f + cr.nextFloat() * 1.6f)
         }
         staticReady = true
     }

@@ -1,8 +1,9 @@
-"""고대인의 섬 큰 지도 생성기 (160x160)
+"""고대인의 섬 큰 지도 생성기 (224x224 격자, 땅은 화면 기준 직사각형)
  → app/src/main/assets/data/map_ancients.txt
  → app/src/main/assets/data/territories_ancients.json  (확장 영토 목록)
 
-원작처럼 마름모 화면을 땅이 거의 다 채우고, 바다는 가장자리에만 얇게.
+원작처럼 화면(가로로 긴 직사각형)을 땅이 꽉 채우고, 바다는 가장자리에만 얇게.
+아이소 격자는 마름모지만 땅은 화면 기준 직사각형 영역에만 만들어서 모서리까지 땅이 참.
 내부는 개척 전 자연 상태: 숲·풀밭·꽃밭, 북쪽 바위 능선과 폭포, 호수 여러 개,
 굽이치는 강, 바위 언덕 덩어리. 길·건물 없음.
 
@@ -13,8 +14,21 @@ import json
 import math
 import random
 
-N = 160
-START = (14, 30, 38, 54)          # 시작 영토 x0,y0,x1,y1 (원작처럼 화면 왼쪽 위)
+N = 224
+A = N // 2                         # 화면 직사각형 반폭 (d = x - y 범위 -A..A)
+S0, S1 = N // 2, N * 3 // 2        # 화면 위·아래 (s = x + y 범위)
+START = (38, 100, 62, 124)         # 시작 영토 x0,y0,x1,y1 (원작처럼 화면 왼쪽 위)
+
+
+def uv_to_xy(u, v):
+    """화면 기준 좌표 u(0=왼쪽..1=오른쪽), v(0=위..1=아래) → 타일 x, y"""
+    d = u * 2 * A - A
+    sv = S0 + v * (S1 - S0)
+    return (sv + d) / 2, (sv - d) / 2
+
+
+def xy_to_uv(x, y):
+    return ((x - y) + A) / (2 * A), ((x + y) - S0) / (S1 - S0)
 rnd = random.Random(2012)
 
 
@@ -53,11 +67,14 @@ def in_start(x, y, pad=0):
     return START[0] - pad <= x < START[2] + pad and START[1] - pad <= y < START[3] + pad
 
 
-# 1) 땅: 가장자리 3~9칸만 바다 (만·곶이 생기게 노이즈)
+# 1) 땅: 화면 직사각형 안쪽 (가장자리 2~6칸만 바다, 만·곶 노이즈)
 for y in range(N):
     for x in range(N):
-        edge = min(x, y, N - 1 - x, N - 1 - y)
-        limit = 4 + fbm(n1, n2, n3, x, y) * 7
+        u, v = xy_to_uv(x, y)
+        du = min(u, 1 - u) * 2 * A          # 왼·오른쪽 가장자리까지 타일 거리(대략)
+        dv = min(v, 1 - v) * (S1 - S0) / 2   # 위·아래 가장자리까지
+        edge = min(du * 0.7, dv)
+        limit = 2 + fbm(n1, n2, n3, x, y) * 5
         if edge > limit:
             G[y][x] = ','
 
@@ -98,42 +115,47 @@ def blob(cx, cy, r, ch, rough=0.35, only=',*f.', keep_start=True):
                 G[y][x] = ch
 
 
-# 4) 북쪽(위 두 가장자리) 바위 능선 — 군데군데 끊김
-for i in range(N):
-    for (x, y) in ((i, 0), (0, i)):
-        pass
+# 4) 화면 위쪽 가장자리 바위 능선 (원작처럼) + 왼쪽 위 일부 — 군데군데 끊김
 for y in range(N):
     for x in range(N):
-        if G[y][x] == '~' or in_start(x, y, 1):
+        if G[y][x] in '~.' or in_start(x, y, 1):
             continue
-        dx = x - 6 - n2(0, y) * 6
-        dy = y - 6 - n2(x, 0) * 6
-        if (dy < 3 and x > 8 and n1(x * 0.7, 3) > 0.32) or (dx < 3 and y > 8 and n1(3, y * 0.7) > 0.32):
+        u, v = xy_to_uv(x, y)
+        top = v * (S1 - S0) / 2 - 2 - n2(x * 0.5, 0) * 7
+        left = u * 2 * A * 0.7 - 2 - n2(0, y * 0.5) * 6
+        if (top < 3 and n1(u * 60, 3) > 0.3) or (left < 3 and v < 0.55 and n1(3, v * 60) > 0.35):
             G[y][x] = '^'
 
 # 5) 바위 언덕 덩어리 (땅을 자연스럽게 나눔)
-for k in range(70):
-    for _ in range(50):
-        cx, cy = rnd.uniform(12, N - 12), rnd.uniform(12, N - 12)
-        if not in_start(int(cx), int(cy), 4) and G[int(cy)][int(cx)] in ',*f':
+for k in range(90):
+    for _ in range(80):
+        cx, cy = uv_to_xy(rnd.uniform(0.04, 0.96), rnd.uniform(0.06, 0.95))
+        if inb(int(cx), int(cy)) and not in_start(int(cx), int(cy), 4) and G[int(cy)][int(cx)] in ',*f':
             break
-    blob(cx, cy, rnd.uniform(1.4, 4.2), '^')
+    blob(cx, cy, rnd.uniform(1.4, 4.4), '^')
 
-# 6) 물: 시작 영토 연못(폭포), 큰 호수들
-blob(START[0] + 4, START[1] + 3.5, 2.2, 'w', 0.15, ',*f.^', keep_start=False)
-for x in range(0, START[0] + 2):
-    if G[START[1] + 3][x] in '^,*f.':
-        G[START[1] + 3][x] = 'w'
-lakes = [(78, 70, 8.5), (122, 116, 6.5), (56, 122, 5.0), (118, 46, 5.5), (92, 136, 4.0)]
-for (cx, cy, r) in lakes:
+# 6) 물: 시작 영토 연못(위쪽 능선에서 떨어지는 폭포), 큰 호수들
+pcx, pcy = START[0] + 4, START[1] + 3.5
+blob(pcx, pcy, 2.2, 'w', 0.15, ',*f.^', keep_start=False)
+fx, fy = pcx, pcy
+for _ in range(30):        # 폭포 줄기를 화면 위쪽(x,y 둘 다 감소 방향)으로
+    fx -= 0.5; fy -= 0.5
+    if not inb(int(fx), int(fy)) or G[int(fy)][int(fx)] == '~':
+        break
+    G[int(fy)][int(fx)] = 'w'
+lakes_uv = [(0.48, 0.42, 9.0), (0.78, 0.7, 7.0), (0.3, 0.78, 5.5), (0.72, 0.25, 6.0), (0.55, 0.88, 4.5), (0.12, 0.55, 4.0)]
+lakes = []
+for (u, v, r) in lakes_uv:
+    cx, cy = uv_to_xy(u, v)
+    lakes.append((cx, cy, r))
     blob(cx, cy, r, 'w', 0.25, ',*f.^')
 
 
 def river(points, width=2):
     for (ax, ay), (bx, by) in zip(points, points[1:]):
         steps = int(max(abs(bx - ax), abs(by - ay)) * 3) + 1
-        for s in range(steps + 1):
-            t = s / steps
+        for s_ in range(steps + 1):
+            t = s_ / steps
             px = ax + (bx - ax) * t + (n2(ay + t * 30, bx) - 0.5) * 6
             py = ay + (by - ay) * t + (n2(ax, by + t * 30) - 0.5) * 6
             for kx in range(width):
@@ -143,16 +165,21 @@ def river(points, width=2):
                         G[yy][xx] = 'w'
 
 
-# 북쪽 능선 폭포 → 큰 호수, 큰 호수 → 남쪽·동쪽 바다, 호수끼리 연결
-river([(66, 4), (70, 30), (74, 50), (78, 64)], 2)
-river([(80, 78), (74, 100), (62, 116), (56, 122)], 2)
-river([(56, 126), (52, 145), (50, N)], 2)
-river([(86, 70), (104, 64), (118, 50)], 2)
-river([(122, 52), (140, 60), (N, 66)], 2)
-river([(84, 76), (104, 98), (122, 112)], 2)
-river([(126, 120), (138, 140), (150, N)], 2)
-river([(94, 134), (100, 150), (104, N)], 1)
-river([(20, 70), (30, 92), (26, 120), (8, 140)], 1)
+def rv(points, width=2):
+    river([uv_to_xy(u, v) for (u, v) in points], width)
+
+
+# 위쪽 능선 폭포 → 큰 호수 → 아래·오른쪽 바다, 호수끼리 연결 (화면 기준으로 설계)
+rv([(0.5, 0.0), (0.47, 0.2), (0.48, 0.38)], 2)
+rv([(0.5, 0.47), (0.42, 0.62), (0.31, 0.75)], 2)
+rv([(0.3, 0.82), (0.26, 0.92), (0.22, 1.02)], 2)
+rv([(0.53, 0.42), (0.63, 0.32), (0.71, 0.27)], 2)
+rv([(0.75, 0.25), (0.9, 0.2), (1.02, 0.18)], 2)
+rv([(0.52, 0.45), (0.66, 0.58), (0.77, 0.67)], 2)
+rv([(0.8, 0.73), (0.88, 0.88), (0.93, 1.02)], 2)
+rv([(0.55, 0.9), (0.6, 1.02)], 1)
+rv([(0.12, 0.58), (0.1, 0.75), (-0.02, 0.85)], 1)
+rv([(0.7, 0.0), (0.72, 0.14), (0.72, 0.22)], 1)
 
 # 강가 모래 둔치
 out = []

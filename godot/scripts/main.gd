@@ -440,6 +440,8 @@ func _build_clouds() -> void:
 	clouds_layer = Node2D.new()
 	clouds_layer.z_index = 20
 	add_child(clouds_layer)
+	if not USE_PUFFS:
+		return   # 덩어리 구름은 비누 거품처럼 보여서 끔 (뿌연 안개만 사용)
 	for c in Data.clouds:
 		var t := Spr.tex("cloud_%d" % (1 + (int(c[0]) + int(c[1])) % 3))
 		if t == null:

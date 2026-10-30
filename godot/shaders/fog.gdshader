@@ -30,7 +30,7 @@ void fragment() {
 		float n1 = texture(tex_noise, p / 1800.0 + vec2(TIME * 0.0035, TIME * 0.0015)).r;
 		float n2 = texture(tex_noise, p / 600.0 + vec2(-TIME * 0.005, TIME * 0.0025)).r;
 		float n3 = texture(tex_noise, p / 240.0 + vec2(TIME * 0.008, -TIME * 0.002)).r;
-		float wisp = n1 * 0.5 + n2 * 0.33 + n3 * 0.17;
+		float wisp = n1 * 0.58 + n2 * 0.32 + n3 * 0.10;
 		// 잠긴 땅 안쪽으로 들어갈수록 짙게 (경계 = sm 0.5 근처는 거의 투명)
 		float depth = clamp((0.5 - sm) / 0.42, 0.0, 1.0);
 		float cover = smoothstep(0.0, 1.0, depth + (wisp - 0.5) * 0.35);

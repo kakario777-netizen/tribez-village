@@ -1,7 +1,7 @@
 # 트라이브 빌리지 (가칭)
 
 옛 모바일 게임 **The Tribez**(Game Insight)를 혼자 즐기려고 최대한 비슷하게 재현하는 안드로이드 테스트 게임.
-수치와 진행은 팬 위키(tribez.fandom.com) 데이터를 기준으로 하고, 그래픽은 아직 임시 도형+이모지.
+수치와 진행은 팬 위키(tribez.fandom.com) 데이터를 기준으로 하고, 그래픽은 CC0 3D 모델을 가공해 렌더한 그림 (출처: [docs/ASSET_CREDITS.md](docs/ASSET_CREDITS.md)).
 
 ## 설치
 - GitHub → Releases → **최신 테스트 빌드** 에서 `tribe-village-test.apk` 받아 설치
@@ -50,7 +50,14 @@
 
 자세한 출처·추정값 목록은 [docs/DATA_NOTES.md](docs/DATA_NOTES.md)
 
-## 그래픽 생성기 (업데이트마다 조금씩 개선)
+## 3D 렌더 그림 (지금 쓰는 그림)
+`tools/render3d/` — KayKit CC0 모델을 다시 칠하고 조합해서 원작 시점으로 렌더
+- `gen_people3d.py` 주민 4종 × 걷기 4·쉬기·일하기 2
+- `gen_objects3d.py` 건물 전부(구현 안 된 건물 포함), 텃밭 작물, 나무 7종·사과나무·큰 나무·덤불·산딸기·풀·돌, 바위 언덕용 바위, 구름
+- `render.html`/`render.js` three.js 렌더러(크로미움 헤드리스), `recolor.py` 팔레트 재채색, `post.py` 테두리·보정, `mock.py` 확인용 장면
+- 실행: KayKit 저장소들을 `<폴더>/assets/` 에 받고, three.js 를 `<폴더>/threejs/` 에 둔 뒤 `python3 tools/render3d/gen_objects3d.py <폴더>`
+
+## 예전 그래픽 생성기 (코드로 그리던 것, 지형 질감·바닥 장식은 아직 이것)
 `tools/sprites/` 의 파이썬 스크립트가 고해상도 PNG(게임 기본 크기의 4배)를 그려서 `assets/sprites` 에 넣음
 - `gen_buildings.py` 기본 건물: 본관 1~5, 오두막·멋진 오두막·나무꾼·주점 1~4레벨, 창고 1~7, 가마솥, 식당, 건설 중
 - `gen_nature.py` 나무 5종(둥근 나무·침엽수), 사과나무, 큰 나무, 그루터기, 덤불, 산딸기(빈 것), 풀, 돌, 큰 돌

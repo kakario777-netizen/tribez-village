@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/threejs/build/three.module.js","three/addons/":"/threejs/examples/jsm/"}}</script>
+</head><body style="margin:0;background:transparent">
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+const loader = new GLTFLoader();
+const cache = {};
+async function load(url){ if(!cache[url]) cache[url] = await loader.loadAsync(url); return cache[url]; }
+const texLoader = new THREE.TextureLoader();
+const texCache = {};
+async function tex(url){ if(!texCache[url]){ const t = await texLoader.loadAsync(url); t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.magFilter=THREE.NearestFilter; t.minFilter=THREE.NearestFilter; texCache[url]=t;} return texCache[url]; }
+
+window.inspect = async (url) => {
+  const g = await load(url); const out=[];
+  g.scene.traverse(o=>out.push({name:o.name,type:o.type,mat:o.material?o.material.name:null, map:o.material&&o.material.map?true:false}));
+  const box = new THREE.Box3().setFromObject(g.scene);
+  return {nodes:out, box:[box.min.toArray(),box.max.toArray()], anims:g.animations.map(a=>a.name)};
+};
+
+// spec: {w,h,ppu,ax,ay, parts:[{url,pos,rotY,scale,hide,show,tex,tint,anim,t}], light, shadowGround}
+window.renderSpec = async (spec) => {
+  const scene = new THREE.Scene();
+  const L = spec.light || {};
+  scene.add(new THREE.HemisphereLight(L.sky||0xfff4e0, L.ground||0x6a5a3a, L.hemi??1.15));
+  const sun = new THREE.DirectionalLight(L.sun||0xfff1d6, L.sunI??2.3);
+  // 원작처럼 왼쪽 위에서 오는 빛
+  sun.position.set(...(L.dir||[-4, 10, 2]));
+  sun.castShadow = true; sun.shadow.mapSize.set(4096,4096);
+  const sc = spec.shadowSize||6; Object.assign(sun.shadow.camera,{left:-sc,right:sc,top:sc,bottom:-sc,near:0.1,far:60});
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xd8e8ff, L.fill??0.55); fill.position.set(6,4,8); scene.add(fill);
+  const mixers=[];
+  for (const p of spec.parts) {
+    const g = await load(p.url);
+    const obj = SkeletonUtils.clone(g.scene);
+    const t = p.tex ? await tex(p.tex) : null;
+    obj.traverse(o=>{
+      if(o.isMesh){
+        o.castShadow = true; o.receiveShadow = true;
+        if(p.hide && p.hide.some(h=>o.name.includes(h))) o.visible=false;
+        if(p.show && !p.show.some(h=>o.name.includes(h))) o.visible=false;
+        o.material = o.material.clone();
+        if(t && o.material.map) { o.material.map = t; }
+        if(p.tint) o.material.color.multiply(new THREE.Color(...p.tint));
+        o.material.roughness = Math.max(o.material.roughness??1, 0.75); o.material.metalness = 0;
+      }
+    });
+    if(p.hideNodes) obj.traverse(o=>{ if(p.hideNodes.some(h=>o.name===h)) o.visible=false; });
+    obj.rotation.y = p.rotY||0;
+    let s = p.scale||1;
+    if(p.fitFoot){
+      // 바닥 칸 수에 맞게 크기 맞춤 + 가운데 정렬
+      const b0=new THREE.Box3().setFromObject(obj); const sz=b0.getSize(new THREE.Vector3());
+      s = p.fitFoot/Math.max(sz.x,sz.z)*(p.scale||1);
+    }
+    obj.scale.set(s,s,s);
+    obj.position.set(0,0,0); obj.updateMatrixWorld(true);
+    if(p.fitFoot){
+      const b1=new THREE.Box3().setFromObject(obj); const c=b1.getCenter(new THREE.Vector3());
+      obj.position.set(-c.x, -b1.min.y, -c.z);
+    }
+    const pp=p.pos||[0,0,0]; obj.position.x+=pp[0]; obj.position.y+=pp[1]; obj.position.z+=pp[2];
+    if(p.anim){
+      const clip = g.animations.find(a=>a.name===p.anim);
+      const mx = new THREE.AnimationMixer(obj); const act = mx.clipAction(clip); act.play();
+      mx.setTime((p.t||0)*clip.duration); mixers.push(mx);
+    }
+    scene.add(obj);
+  }
+  for(const e of (spec.extras||[])){
+    const m=new THREE.Mesh(e.type==='box'?new THREE.BoxGeometry(...e.size):e.type==='cyl'?new THREE.CylinderGeometry(e.r1,e.r2,e.h,7):new THREE.IcosahedronGeometry(e.r,e.detail??2), new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(...e.color, THREE.SRGBColorSpace), roughness:0.55, flatShading:!!e.flat}));
+    m.position.set(...e.pos); if(e.sy) m.scale.y=e.sy; m.castShadow=true; m.receiveShadow=true; scene.add(m);
+  }
+  if(spec.shadowGround!==false){
+    const gp = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.ShadowMaterial({opacity: spec.shadowOpacity??0.32}));
+    gp.rotation.x = -Math.PI/2; gp.receiveShadow = true; scene.add(gp);
+  }
+  const W=spec.w, H=spec.h;
+  let ppu=spec.ppu, tgt=new THREE.Vector3(0,0,0);
+  if(spec.fit){
+    const box=new THREE.Box3(); scene.children.forEach(o=>{ if(o.isObject3D && (o.type==='Group'||o.type==='Object3D')) box.expandByObject(o); });
+    const sph=box.getBoundingSphere(new THREE.Sphere()); tgt=sph.center; ppu=Math.min(W,H)/(2*sph.radius*1.02);
+    spec.ax=W/2; spec.ay=H/2;
+  }
+  renderer.setSize(W,H,false);
+  // 원점이 (ax, ay) 화면 위치에 오도록 절두체를 옮김
+  const cam = new THREE.OrthographicCamera(-spec.ax/ppu, (W-spec.ax)/ppu, spec.ay/ppu, -(H-spec.ay)/ppu, 0.1, 200);
+  const el = Math.asin(0.5), az = Math.PI/4, D=50;
+  cam.position.set(tgt.x+Math.sin(az)*Math.cos(el)*D, tgt.y+Math.sin(el)*D, tgt.z+Math.cos(az)*Math.cos(el)*D);
+  cam.lookAt(tgt);
+  renderer.setClearColor(0x000000, 0);
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

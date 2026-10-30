@@ -83,8 +83,11 @@ jobs:
           run shot "" & run shot_far --zoom=far & run shot_near --zoom=near &
           run shot_store --ui=store & run shot_building --ui=building & run shot_quest --ui=quest & run shot_work --ui=work & run shot_explore --ui=explore &
           wait
-          grep -h -E "SCRIPT ERROR|ERROR:" /tmp/shot*.log | head -10 || true
-          ls -la $GITHUB_WORKSPACE/shot*.png
+          for f in /tmp/shot*.log; do echo "== $f"; grep -E "SCRIPT ERROR|ERROR|error|at: |SHOT" $f | head -8; done > /tmp/shotlog.txt 2>&1 || true
+          cat /tmp/shotlog.txt
+          msg=$(head -60 /tmp/shotlog.txt | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+          echo "::warning title=Screenshot log::${msg}"
+          ls -la $GITHUB_WORKSPACE/ | grep shot || true
           rm -rf /tmp/s && mkdir /tmp/s && cp $GITHUB_WORKSPACE/shot*.png /tmp/s/ && cd /tmp/s
           git init -q && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm "shot ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:ci-shots

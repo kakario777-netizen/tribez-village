@@ -12,127 +12,8 @@
    "name": "고대인의 섬",
    "nameEn": "Island of the Ancients",
    "implemented": true,
-   "territories": [
-    {
-     "name": "비행기 지역",
-     "size": "14x30",
-     "gold": 10000,
-     "workers": 3,
-     "time": "9:00:00",
-     "gems": 100,
-     "area": [
-      24,
-      6,
-      38,
-      18
-     ]
-    },
-    {
-     "name": "어두운 숲",
-     "size": "10x12",
-     "gold": 5500,
-     "workers": 2,
-     "time": "3:00:00",
-     "gems": 70,
-     "area": [
-      24,
-      18,
-      34,
-      24
-     ]
-    },
-    {
-     "name": "호랑이 지역",
-     "size": "10x25",
-     "gold": 10000,
-     "workers": 5,
-     "time": "21:00:00",
-     "gems": 90,
-     "area": [
-      4,
-      24,
-      14,
-      40
-     ]
-    },
-    {
-     "name": "머로드 숲",
-     "size": "10x12",
-     "gold": 7500,
-     "workers": 2,
-     "time": "6:00:00",
-     "gems": 80,
-     "area": [
-      34,
-      18,
-      44,
-      26
-     ]
-    },
-    {
-     "name": "신성한 숲",
-     "size": "9x11",
-     "gold": 30000,
-     "workers": 4,
-     "time": "15:00:00",
-     "gems": 120,
-     "area": [
-      14,
-      24,
-      24,
-      32
-     ]
-    },
-    {
-     "name": "은둔자의 오두막",
-     "size": "10x11",
-     "gold": 30000,
-     "workers": 0,
-     "time": "0:00",
-     "gems": 130,
-     "area": [
-      24,
-      24,
-      34,
-      34
-     ]
-    },
-    {
-     "name": "뗏목 지역",
-     "size": "15x18",
-     "gold": 15000,
-     "workers": 0,
-     "time": "0:00",
-     "gems": 110,
-     "area": [
-      34,
-      26,
-      44,
-      36
-     ]
-    },
-    {
-     "name": "사냥터",
-     "size": "9x13",
-     "gold": 45000,
-     "workers": 5,
-     "time": "24:00:00",
-     "gems": 130,
-     "area": [
-      14,
-      32,
-      28,
-      44
-     ]
-    }
-   ],
    "map": "map_ancients.txt",
-   "startArea": [
-    8,
-    8,
-    24,
-    24
-   ]
+   "territoriesFile": "territories_ancients.json"
   },
   {
    "id": "marble_fjord",
@@ -183,5 +64,5 @@
    "implemented": false
   }
  ],
- "_mapNote": "area = [x0,y0,x1,y1] 맵 타일 좌표(끝 제외). 원작 영토 배치를 대략 흉내낸 것"
+ "_mapNote": "고대인의 섬 지형·영토는 tools/make_map.py 가 생성 (map_ancients.txt, territories_ancients.json)"
 }

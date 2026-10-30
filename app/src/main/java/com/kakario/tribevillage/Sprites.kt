@@ -34,6 +34,7 @@ object Sprites {
         files = found
     }
 
+    @Synchronized
     fun get(name: String): Bitmap? {
         val key = "$name.png"
         if (key !in files) return null
@@ -48,6 +49,7 @@ object Sprites {
     private val variantCache = HashMap<String, List<String>>()
 
     /** 같은 종류 여러 장(<id>_1, <id>_2 ...)이 있으면 uid 로 골라 섞어 씀. regrow=true 면 <id>_empty 우선 */
+    @Synchronized
     fun obstacle(id: String, uid: Int = 0, regrow: Boolean = false): Bitmap? {
         if (regrow) get("obstacles/${id}_empty")?.let { return it }
         val vars = variantCache.getOrPut(id) {

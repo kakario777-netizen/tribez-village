@@ -60,7 +60,7 @@ data class Giver(val name: String, val emoji: String)
 
 data class Territory(
     val name: String, val size: String, val gold: Int, val workers: Int,
-    val time: Long, val gems: Int, val area: Area?
+    val time: Long, val gems: Int, val area: Area?, val est: Boolean = false, val id: String = name
 )
 
 data class IslandDef(
@@ -198,15 +198,18 @@ object Data {
         val isl = JSONObject(read("islands.json"))
         start = res(isl.optJSONObject("start"))
         islands = isl.getJSONArray("islands").objects().map { i ->
+            // 영토가 별도 파일이면 거기서 읽음 (큰 지도용, make_map.py 생성)
+            val tf = if (i.has("territoriesFile")) JSONObject(read(i.getString("territoriesFile"))) else i
             IslandDef(
                 id = i.getString("id"), name = i.getString("name"), nameEn = i.optString("nameEn"),
                 implemented = i.optBoolean("implemented", false),
-                territories = i.optJSONArray("territories")?.objects()?.map { t ->
+                territories = tf.optJSONArray("territories")?.objects()?.map { t ->
                     Territory(t.getString("name"), t.optString("size"), t.optInt("gold"), t.optInt("workers"),
-                        parseTime(t.optString("time", "0:00")), t.optInt("gems"), area(t.optJSONArray("area")))
+                        parseTime(t.optString("time", "0:00")), t.optInt("gems"), area(t.optJSONArray("area")),
+                        t.optBoolean("est", false), t.optString("id", t.getString("name")))
                 } ?: emptyList(),
                 mapFile = if (i.has("map")) i.getString("map") else null,
-                startArea = area(i.optJSONArray("startArea"))
+                startArea = area(tf.optJSONArray("startArea"))
             )
         }
         map = read(islands.first().mapFile ?: "map_ancients.txt").lines().filter { it.isNotBlank() }

@@ -33,7 +33,7 @@ class GameState {
     companion object {
         val MAP get() = Data.mapSize
         val SPEEDS = listOf(1, 10, 60, 600)
-        const val SAVE_VERSION = 4
+        const val SAVE_VERSION = 5
     }
 
     // ---- 자원 ----
@@ -117,42 +117,59 @@ class GameState {
         gems = Data.start["gems"] ?: 10
         xp = 0; level = 1
 
-        areas += (Data.islands.first().startArea ?: Area(8, 8, 24, 24))   // 시작 영토 16x16
+        val start = Data.islands.first().startArea ?: Area(8, 8, 24, 24)
+        areas += start
+        // 본관·창고는 시작 영토 가운데쯤 (make_map.py 가 그 자리를 풀밭으로 비워 둠)
+        val mx = start.x0 + 10; val my = start.y0 + 10
+        buildings += BuildingInst(nextUid++, "main", mx, my).apply { level = 1 }
+        buildings += BuildingInst(nextUid++, "warehouse", mx - 4, my + 1).apply { level = 1 }
+        touch()
 
-        val main = BuildingInst(nextUid++, "main", 18, 18).apply { level = 1 }
-        buildings += main
-        val wh = BuildingInst(nextUid++, "warehouse", 14, 19).apply { level = 1 }
-        buildings += wh
-
+        val n = MAP
+        val used = BooleanArray(n * n)
+        for (b in buildings) for (j in b.y - 1 until b.y + b.def.h + 1) for (i in b.x - 1 until b.x + b.def.w + 1)
+            if (i in 0 until n && j in 0 until n) used[j * n + i] = true
         val rnd = Random(20121)
-        fun placeObs(type: String, n: Int, area: Area, interactiveArea: Boolean) {
+        fun tryPlace(type: String, x: Int, y: Int, inside: Boolean): Boolean {
             val d = Data.obstacle(type)
-            var placed = 0
-            var tries = 0
-            while (placed < n && tries < 2000) {
+            if (x < 0 || y < 0 || x + d.w > n || y + d.h > n) return false
+            for (j in y until y + d.h) for (i in x until x + d.w) {
+                if (used[j * n + i] || !Terrain.buildable(Data.tile(i, j))) return false
+                if (start.contains(i, j) != inside) return false
+            }
+            for (j in y until y + d.h) for (i in x until x + d.w) used[j * n + i] = true
+            obstacles += ObstacleInst(nextUid++, type, x, y)
+            return true
+        }
+        fun placeObs(type: String, count: Int) {
+            var placed = 0; var tries = 0
+            while (placed < count && tries < 3000) {
                 tries++
-                val x = rnd.nextInt(area.x0, area.x1 - d.w + 1)
-                val y = rnd.nextInt(area.y0, area.y1 - d.h + 1)
-                if (interactiveArea != isUnlockedRect(x, y, d.w, d.h)) continue
-                if (!terrainOk(x, y, d.w, d.h)) continue
-                if (!isFree(x, y, d.w, d.h, margin = true)) continue
-                obstacles += ObstacleInst(nextUid++, type, x, y)
-                placed++
+                if (tryPlace(type, rnd.nextInt(start.x0, start.x1), rnd.nextInt(start.y0, start.y1), true)) placed++
             }
         }
-        val start = areas[0]
-        placeObs("big_tree", 1, start, true)
-        placeObs("tree", 14, start, true)
-        placeObs("apple_tree", 3, start, true)
-        placeObs("stump", 4, start, true)
-        placeObs("berry_bush", 3, start, true)
-        placeObs("bush", 5, start, true)
-        placeObs("grass", 6, start, true)
-        placeObs("stone", 4, start, true)
-        placeObs("big_stone", 1, start, true)
-        // 잠긴 영토는 숲으로 채움(배경)
-        placeObs("tree", 330, Area(0, 0, MAP, MAP), false)
-        placeObs("big_tree", 25, Area(0, 0, MAP, MAP), false)
+        // 시작 영토 (24x24): 원작 초반처럼 정리할 거리들
+        placeObs("big_tree", 2); placeObs("tree", 34); placeObs("apple_tree", 5); placeObs("stump", 7)
+        placeObs("berry_bush", 5); placeObs("bush", 9); placeObs("grass", 10)
+        placeObs("stone", 6); placeObs("big_stone", 2)
+        // 잠긴 땅: 숲바닥은 빽빽하게, 풀밭은 듬성듬성 (지형 따라 자연스럽게)
+        for (y in 0 until n) for (x in 0 until n) {
+            if (start.contains(x, y)) continue
+            val t = Data.tile(x, y)
+            val p = when (t) { Terrain.FOREST -> 0.55f; Terrain.GRASS -> 0.13f; Terrain.FLOWER -> 0.05f; else -> 0f }
+            if (p <= 0f || rnd.nextFloat() >= p) continue
+            val r = rnd.nextFloat()
+            val type = when {
+                r < 0.03f -> "big_tree"
+                r < 0.06f -> "stone"
+                r < 0.12f -> "bush"
+                r < 0.14f -> "berry_bush"
+                r < 0.17f -> "apple_tree"
+                else -> "tree"
+            }
+            tryPlace(type, x, y, false)
+        }
+        touch()
 
         refreshQuests()
     }
@@ -173,15 +190,32 @@ class GameState {
     fun isFree(x: Int, y: Int, w: Int, h: Int, ignoreUid: Int = -1, margin: Boolean = false): Boolean {
         if (x < 0 || y < 0 || x + w > MAP || y + h > MAP) return false
         val m = if (margin) 1 else 0
-        for (b in buildings) {
-            if (b.uid == ignoreUid) continue
-            if (overlaps(x - m, y - m, w + 2 * m, h + 2 * m, b.x, b.y, b.def.w, b.def.h)) return false
+        for (j in y - m until y + h + m) for (i in x - m until x + w + m) {
+            val b = buildingAt(i, j)
+            if (b != null && b.uid != ignoreUid) return false
         }
-        for (o in obstacles) {
-            if (o.uid == ignoreUid) continue
-            if (overlaps(x, y, w, h, o.x, o.y, o.def.w, o.def.h)) return false
+        for (j in y until y + h) for (i in x until x + w) {
+            val o = obstacleAt(i, j)
+            if (o != null && o.uid != ignoreUid) return false
         }
         return true
+    }
+
+    // ---- 위치 색인 (큰 지도에서 빠르게 찾기) ----
+    private var bGrid: Array<BuildingInst?> = arrayOfNulls(0)
+    private var oGrid: Array<ObstacleInst?> = arrayOfNulls(0)
+    private var gridDirty = true
+    fun touch() { gridDirty = true }
+
+    private fun ensureGrid() {
+        if (!gridDirty) return
+        val n = MAP
+        bGrid = arrayOfNulls(n * n); oGrid = arrayOfNulls(n * n)
+        for (b in buildings) for (j in b.y until b.y + b.def.h) for (i in b.x until b.x + b.def.w)
+            if (i in 0 until n && j in 0 until n) bGrid[j * n + i] = b
+        for (o in obstacles) for (j in o.y until o.y + o.def.h) for (i in o.x until o.x + o.def.w)
+            if (i in 0 until n && j in 0 until n) oGrid[j * n + i] = o
+        gridDirty = false
     }
 
     fun terrainOk(x: Int, y: Int, w: Int, h: Int): Boolean {
@@ -210,8 +244,14 @@ class GameState {
         return true
     }
 
-    fun buildingAt(x: Int, y: Int) = buildings.lastOrNull { x in it.x until it.x + it.def.w && y in it.y until it.y + it.def.h }
-    fun obstacleAt(x: Int, y: Int) = obstacles.lastOrNull { x in it.x until it.x + it.def.w && y in it.y until it.y + it.def.h }
+    fun buildingAt(x: Int, y: Int): BuildingInst? {
+        if (x < 0 || y < 0 || x >= MAP || y >= MAP) return null
+        ensureGrid(); return bGrid[y * MAP + x]
+    }
+    fun obstacleAt(x: Int, y: Int): ObstacleInst? {
+        if (x < 0 || y < 0 || x >= MAP || y >= MAP) return null
+        ensureGrid(); return oGrid[y * MAP + x]
+    }
 
     // =====================================================
     // 자원
@@ -278,6 +318,7 @@ class GameState {
         pay(l.cost)
         val b = BuildingInst(nextUid++, def.id, x, y)
         buildings += b
+        touch()
         if (l.time <= 0) {
             finishConstruct(b)
         } else {
@@ -457,6 +498,7 @@ class GameState {
                     event("gather", d.id)
                 } else {
                     obstacles.remove(o)
+                    touch()
                     event("clear", d.id)
                 }
             } else if (o.state == "regrow" && clock >= o.jobEnd) {
@@ -601,6 +643,7 @@ class GameState {
         }
         doneQuests.clear()
         o.getJSONArray("done").let { a -> for (i in 0 until a.length()) doneQuests += a.getString(i) }
+        touch()
         refreshQuests()
         true
     } catch (e: Exception) {

@@ -15,7 +15,9 @@ import android.graphics.RectF
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
+import android.util.LruCache
 import android.view.View
+import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
@@ -66,7 +68,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private val OX get() = n * TW / 2f
 
     private val baseScale = density * 0.55f
-    private val zooms = listOf(0.6f, 1.0f, 1.6f)
+    private val zooms = listOf(0.2f, 0.6f, 1.0f, 1.6f)
     var scale = baseScale
         private set
     private var camX = 0f
@@ -79,8 +81,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val path = Path()
 
-    private var terrain: Bitmap? = null
-    private var terrainSig = ""
+    private var terrainSig = "-"
     private val shimmer = ArrayList<IntArray>()
     private val clouds = ArrayList<FloatArray>()
     private val walkers = ArrayList<Walker>()
@@ -177,7 +178,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
 
     private val scaler = ScaleGestureDetector(ctx, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
         override fun onScale(d: ScaleGestureDetector): Boolean {
-            setScaleAround((scale * d.scaleFactor).coerceIn(baseScale * 0.45f, baseScale * 2.4f), d.focusX, d.focusY)
+            setScaleAround((scale * d.scaleFactor).coerceIn(baseScale * 0.12f, baseScale * 2.4f), d.focusX, d.focusY)
             return true
         }
     })
@@ -266,135 +267,151 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     }
 
     private fun tdiamond(c: Canvas, x: Float, y: Float, w: Float, h: Float, p: Paint, lift: Float = 0f) {
-        path.reset()
-        path.moveTo(bx(x, y), by(x, y) - lift)
-        path.lineTo(bx(x + w, y), by(x + w, y) - lift)
-        path.lineTo(bx(x + w, y + h), by(x + w, y + h) - lift)
-        path.lineTo(bx(x, y + h), by(x, y + h) - lift)
-        path.close()
-        c.drawPath(path, p)
+        val pa = Path()   // 백그라운드 스레드에서도 쓰므로 매번 새로
+        pa.moveTo(bx(x, y), by(x, y) - lift)
+        pa.lineTo(bx(x + w, y), by(x + w, y) - lift)
+        pa.lineTo(bx(x + w, y + h), by(x + w, y + h) - lift)
+        pa.lineTo(bx(x, y + h), by(x, y + h) - lift)
+        pa.close()
+        c.drawPath(pa, p)
     }
 
     // =====================================================
     // 지형 비트맵 (격자 없이 한 번 그려 둠)
     // =====================================================
-    private fun renderTerrain() {
+    // ---------- 정적 준비 (바다 거리, 물결, 구름) ----------
+    private var staticReady = false
+    private fun prepareStatic() {
         computeSeaDist()
-        val bmp = Bitmap.createBitmap((n * TW * TS).toInt(), ((n * TH + OY + 30) * TS).toInt(), Bitmap.Config.RGB_565)
-        val c = Canvas(bmp)
-        c.scale(TS, TS)
-        c.drawColor(Color.rgb(40, 150, 190))
-        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL_AND_STROKE; strokeWidth = 2.5f }
-        // 질감 그림 (assets/sprites/terrain) — 있으면 색 대신 질감으로 칠함
-        val texMatrix = Matrix().apply { setScale(1f / TS, 1f / TS) }
-        val shaders = HashMap<Char, BitmapShader?>()
-        fun shaderFor(tt: Char): BitmapShader? = shaders.getOrPut(tt) {
-            val name = when (tt) {
-                Terrain.GRASS, Terrain.ROCK -> "grass"; Terrain.FLOWER -> "flower"; Terrain.FOREST -> "forest"
-                Terrain.SAND -> "sand"; Terrain.WATER, Terrain.BRIDGE -> "water"; Terrain.SEA -> "sea"; Terrain.PATH -> "path"
-                else -> null
+        shimmer.clear()
+        for (y in 0 until n) for (x in 0 until n) {
+            val tt = Data.tile(x, y)
+            if ((tt == Terrain.SEA && seaDist[y][x] in 1..3) || tt == Terrain.WATER) if (hash(x, y, 11) > 0.55f) shimmer += intArrayOf(x, y)
+        }
+        // 구름은 섬 바깥 바다 위로만 (시야 안 가리게)
+        clouds.clear()
+        val cr = Random(5)
+        for (k in 0 until 60) {
+            val side = k % 4
+            val along = cr.nextFloat() * (n + 16) - 8
+            val off = -6f - cr.nextFloat() * 8f
+            val (cx, cy) = when (side) {
+                0 -> Pair(along, off)
+                1 -> Pair(n - off, along)
+                2 -> Pair(along, n - off)
+                else -> Pair(off, along)
             }
-            name?.let { Sprites.get("terrain/$it") }?.let { b ->
-                BitmapShader(b, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT).apply { setLocalMatrix(texMatrix) }
+            clouds += floatArrayOf(cx, cy, 1.2f + cr.nextFloat() * 1.6f)
+        }
+        staticReady = true
+    }
+
+    private fun shaderSet(texScale: Float): (Char) -> BitmapShader? {
+        val texMatrix = Matrix().apply { setScale(texScale, texScale) }
+        val shaders = HashMap<Char, BitmapShader?>()
+        return { tt ->
+            shaders.getOrPut(tt) {
+                val name = when (tt) {
+                    Terrain.GRASS, Terrain.ROCK -> "grass"; Terrain.FLOWER -> "flower"; Terrain.FOREST -> "forest"
+                    Terrain.SAND -> "sand"; Terrain.WATER, Terrain.BRIDGE -> "water"; Terrain.SEA -> "sea"; Terrain.PATH -> "path"
+                    else -> null
+                }
+                name?.let { Sprites.get("terrain/$it") }?.let { b ->
+                    BitmapShader(b, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT).apply { setLocalMatrix(texMatrix) }
+                }
             }
         }
-        val order = (0 until n * n).sortedBy { (it % n) + (it / n) }
-        fun t(x: Int, y: Int) = Data.tile(x, y)
+    }
 
-        // 1) 바닥색 (질감 + 위치마다 살짝 다른 색조)
-        for (i in order) {
-            val x = i % n; val y = i / n
+    /**
+     * 지형 한 구역 그리기 (캔버스는 기본 좌표 기준으로 맞춰져 있어야 함).
+     * 구역 [rx0,rx1)x[ry0,ry1) 에 걸치는 타일만 뒤에서 앞으로 그림. 백그라운드 스레드에서 호출됨.
+     */
+    private fun renderRegion(c: Canvas, rx0: Float, ry0: Float, rx1: Float, ry1: Float, texScale: Float, detail: Boolean, areasSnap: List<Area>) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL_AND_STROKE; strokeWidth = 2.5f }
+        val shaderFor = shaderSet(texScale)
+        fun t(x: Int, y: Int) = Data.tile(x, y)
+        fun unlocked(x: Int, y: Int) = areasSnap.any { it.contains(x, y) }
+        // 구역에 걸치는 타일 (s = x+y, d = x-y)
+        val sMin = floor((ry0 - OY - 60) / (TH / 2f)).toInt() - 1
+        val sMax = floor((ry1 - OY + 100) / (TH / 2f)).toInt() + 1
+        val dMin = floor((rx0 - OX - 70) / (TW / 2f)).toInt() - 1
+        val dMax = floor((rx1 - OX + 70) / (TW / 2f)).toInt() + 1
+        val tiles = ArrayList<Int>()
+        for (sv in sMin..sMax) for (dv in dMin..dMax) {
+            if (((sv + dv) and 1) != 0) continue
+            val x = (sv + dv) / 2; val y = (sv - dv) / 2
+            if (x < -2 || y < -2 || x >= n + 2 || y >= n + 2) continue
+            tiles += (y + 2) * (n + 4) + (x + 2)
+        }
+        val W = n + 4
+        fun tx(i: Int) = i % W - 2
+        fun ty(i: Int) = i / W - 2
+        // 1) 바닥 (질감 + 위치마다 살짝 다른 색조)
+        for (i in tiles) {
+            val x = tx(i); val y = ty(i)
             val tt = t(x, y)
             val sh = shaderFor(tt)
+            val sea = if (x in 0 until n && y in 0 until n) seaDist[y][x] else 6
+            val col = if (tt == Terrain.SEA) mix(Color.rgb(110, 212, 222), Color.rgb(40, 150, 190), (sea.coerceIn(1, 6) - 1) / 5f) else tileColorSafe(tt, x, y)
             if (sh != null) {
                 p.shader = sh; p.color = Color.WHITE
-                tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+                tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.shader = null
-                p.color = tileColor(tt, x, y); p.alpha = if (tt == Terrain.SEA) 150 else 55
-                tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else 55
+                tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.alpha = 255
             } else {
-                p.color = tileColor(tt, x, y)
-                tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+                p.color = col
+                tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
             }
         }
-        // 2) 경계 부드럽게 (길·다리·물은 또렷하게 둠)
+        // 2) 경계 부드럽게
         p.style = Paint.Style.FILL
-        for (i in order) {
-            val x = i % n; val y = i / n
+        for (i in tiles) {
+            val x = tx(i); val y = ty(i)
             val tt = t(x, y)
             if (tt == Terrain.PATH || tt == Terrain.BRIDGE) continue
+            if (tt == Terrain.SEA && (x !in 0 until n || y !in 0 until n || seaDist[y][x] > 3)) continue
             val cx = bx(x + 0.5f, y + 0.5f); val cy = by(x + 0.5f, y + 0.5f)
             val r = 0.55f + hash(x, y, 3) * 0.2f
             val oval = RectF(cx - TW * r, cy - TH * r, cx + TW * r, cy + TH * r)
             val sh = shaderFor(tt)
+            val col = if (tt == Terrain.SEA) mix(Color.rgb(110, 212, 222), Color.rgb(40, 150, 190), (seaDist[y][x].coerceIn(1, 6) - 1) / 5f) else tileColorSafe(tt, x, y)
             if (sh != null) {
                 p.shader = sh; p.color = Color.WHITE; p.alpha = 130
                 c.drawOval(oval, p)
                 p.shader = null
-                p.color = tileColor(tt, x, y); p.alpha = if (tt == Terrain.SEA) 90 else 35
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else 35
                 c.drawOval(oval, p)
             } else {
-                p.color = tileColor(tt, x, y); p.alpha = 110
+                p.color = col; p.alpha = 110
                 c.drawOval(oval, p)
             }
         }
         p.alpha = 255
-        val textured = shaderFor(Terrain.GRASS) != null
-        // 3) 잔무늬
-        val rnd = Random(77)
-        for (i in order) {
-            val x = i % n; val y = i / n
+        // 3) 잔무늬 (파도 거품·돌길·다리)
+        if (detail) for (i in tiles) {
+            val x = tx(i); val y = ty(i)
+            if (x !in 0 until n || y !in 0 until n) continue
             val tt = t(x, y)
             val cx = bx(x + 0.5f, y + 0.5f); val cy = by(x + 0.5f, y + 0.5f)
-            fun spot() = Pair(cx + (rnd.nextFloat() - 0.5f) * TW * 0.75f, cy + (rnd.nextFloat() - 0.5f) * TH * 0.75f)
             when (tt) {
-                Terrain.GRASS, Terrain.FOREST, Terrain.FLOWER, Terrain.ROCK -> if (!textured) {
-                    // 원작 풀밭의 작은 흰 꽃·풀잎
-                    p.style = Paint.Style.FILL
-                    repeat(if (tt == Terrain.FLOWER) 7 else 3) {
-                        val (px, py) = spot()
-                        p.color = if (tt == Terrain.FLOWER)
-                            listOf(Color.rgb(255, 255, 240), Color.rgb(255, 230, 90), Color.rgb(255, 150, 190))[rnd.nextInt(3)]
-                        else Color.argb(200, 240, 250, 220)
-                        c.drawCircle(px, py, 1.4f, p)
-                    }
-                    p.color = mul(tileColor(tt, x, y), 0.8f)
-                    p.style = Paint.Style.STROKE; p.strokeWidth = 1.4f
-                    repeat(3) {
-                        val (px, py) = spot()
-                        c.drawLine(px, py, px - 2f, py - 5f, p); c.drawLine(px, py, px + 2f, py - 4f, p)
-                    }
-                    p.style = Paint.Style.FILL
-                }
-                Terrain.PATH -> drawCobbles(c, x, y, rnd)
-                Terrain.SAND -> if (!textured) repeat(3) {
-                    val (px, py) = spot()
-                    p.color = Color.rgb(244, 230, 182)
-                    c.drawCircle(px, py, 1.4f, p)
-                }
+                Terrain.PATH -> drawCobbles(c, x, y, Random(x * 9973 + y))
                 Terrain.SEA -> if (seaDist[y][x] == 1) {
                     p.color = Color.argb(170, 255, 255, 255)
                     p.style = Paint.Style.STROKE; p.strokeWidth = 2.2f
                     c.drawArc(RectF(cx - 20, cy - 6, cx + 20, cy + 6), 200f, 140f, false, p)
                     p.style = Paint.Style.FILL
                 }
-                Terrain.WATER -> if (!textured) {
-                    p.color = Color.argb(110, 210, 245, 255)
-                    p.style = Paint.Style.STROKE; p.strokeWidth = 1.6f
-                    val (px, py) = spot()
-                    c.drawLine(px - 7, py, px + 7, py, p)
-                    p.style = Paint.Style.FILL
-                }
                 Terrain.BRIDGE -> drawBridge(c, x, y)
             }
         }
-        // 4) 바위 언덕 (뒤에서 앞으로 둥근 바위를 쌓음)
-        for (i in order) {
-            val x = i % n; val y = i / n
+        // 4) 바위 언덕 · 폭포
+        for (i in tiles) {
+            val x = tx(i); val y = ty(i)
             val tt = t(x, y)
-            if (tt == Terrain.WATER && (t(x - 1, y) == Terrain.ROCK || t(x + 1, y) == Terrain.ROCK)) {
-                // 폭포
+            if (tt == Terrain.WATER && (t(x - 1, y) == Terrain.ROCK || t(x + 1, y) == Terrain.ROCK || t(x, y - 1) == Terrain.ROCK)) {
                 val cx = bx(x + 0.5f, y + 0.5f); val cy = by(x + 0.5f, y + 0.5f)
                 p.color = Color.rgb(160, 225, 240)
                 c.drawRect(cx - 11, cy - 46, cx + 11, cy + 4, p)
@@ -412,39 +429,129 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 drawBoulder(c, bx(x + ox, y + oy), by(x + ox, y + oy), size, hash(x, y, 80 + k))
             }
         }
-        // 5) 잠긴 땅은 살짝 어둡게, 열린 영토 경계는 점선
-        p.color = Color.argb(45, 0, 30, 0)
-        for (y in 0 until n) for (x in 0 until n) {
-            if (t(x, y) != Terrain.SEA && !game.isUnlocked(x, y)) tdiamond(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
+        // 5) 잠긴 땅은 아주 살짝 어둡게, 열린 영토 경계는 점선
+        p.color = Color.argb(30, 0, 30, 0)
+        for (i in tiles) {
+            val x = tx(i); val y = ty(i)
+            if (x !in 0 until n || y !in 0 until n) continue
+            if (t(x, y) != Terrain.SEA && !unlocked(x, y)) tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
         }
         val dash = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE; strokeWidth = 3f; color = Color.argb(170, 255, 250, 210)
             pathEffect = DashPathEffect(floatArrayOf(14f, 9f), 0f)
         }
-        for (a in game.areas) tdiamond(c, a.x0.toFloat(), a.y0.toFloat(), (a.x1 - a.x0).toFloat(), (a.y1 - a.y0).toFloat(), dash)
+        for (a in areasSnap) tdiamondNew(c, a.x0.toFloat(), a.y0.toFloat(), (a.x1 - a.x0).toFloat(), (a.y1 - a.y0).toFloat(), dash)
+    }
 
-        terrain?.recycle()
-        terrain = bmp
+    private fun tileColorSafe(tt: Char, x: Int, y: Int): Int =
+        if (tt == Terrain.SEA) Color.rgb(40, 150, 190) else tileColor(tt, x, y)
 
-        shimmer.clear()
-        for (y in 0 until n) for (x in 0 until n) {
-            val tt = t(x, y)
-            if ((tt == Terrain.SEA && seaDist[y][x] in 1..3) || tt == Terrain.WATER) if (hash(x, y, 11) > 0.55f) shimmer += intArrayOf(x, y)
-        }
-        // 구름은 섬 바깥 바다 위로만 (시야 안 가리게)
-        clouds.clear()
-        val cr = Random(5)
-        for (k in 0 until 26) {
-            val side = k % 4
-            val along = cr.nextFloat() * (n + 12) - 6
-            val off = -5f - cr.nextFloat() * 6f
-            val (cx, cy) = when (side) {
-                0 -> Pair(along, off)
-                1 -> Pair(n - off, along)
-                2 -> Pair(along, n - off)
-                else -> Pair(off, along)
+    private fun tdiamondNew(c: Canvas, x: Float, y: Float, w: Float, h: Float, p: Paint) {
+        val pa = Path()
+        pa.moveTo(bx(x, y), by(x, y))
+        pa.lineTo(bx(x + w, y), by(x + w, y))
+        pa.lineTo(bx(x + w, y + h), by(x + w, y + h))
+        pa.lineTo(bx(x, y + h), by(x, y + h))
+        pa.close()
+        c.drawPath(pa, p)
+    }
+
+    // ---------- 지형 조각 캐시 (가까이 볼 때) + 섬 전체 미니 그림 (멀리 볼 때) ----------
+    private val CH = 640f                         // 조각 하나의 크기 (기본 px)
+    private val OVS = 0.125f                      // 멀리보기 그림 배율
+    private val worker = Executors.newSingleThreadExecutor()
+    private val ovWorker = Executors.newSingleThreadExecutor()
+    private val requested = HashSet<Long>()
+    private var genId = 0
+    private var overview: Bitmap? = null
+    private var overviewObstacles = -1
+    private var overviewAt = 0L
+    private val chunkCache = object : LruCache<Long, Bitmap>(
+        (Runtime.getRuntime().maxMemory() / 1024 / 3).toInt().coerceIn(24 * 1024, 160 * 1024)
+    ) {
+        override fun sizeOf(key: Long, value: Bitmap) = value.byteCount / 1024
+    }
+
+    private fun key(cx: Int, cy: Int) = (cx.toLong() shl 32) or (cy.toLong() and 0xffffffffL)
+
+    private fun requestChunk(cx: Int, cy: Int) {
+        val k = key(cx, cy)
+        if (k in requested) return
+        requested += k
+        val gen = genId
+        val areasSnap = ArrayList(game.areas)
+        worker.execute {
+            val bmp = Bitmap.createBitmap((CH * TS).toInt(), (CH * TS).toInt(), Bitmap.Config.RGB_565)
+            val c = Canvas(bmp)
+            c.drawColor(Color.rgb(40, 150, 190))
+            c.scale(TS, TS)
+            c.translate(-cx * CH, -cy * CH)
+            renderRegion(c, cx * CH, cy * CH, (cx + 1) * CH, (cy + 1) * CH, 1f / TS, true, areasSnap)
+            post {
+                requested.remove(k)
+                if (gen == genId) { chunkCache.put(k, bmp); invalidate() }
             }
-            clouds += floatArrayOf(cx, cy, 1.0f + cr.nextFloat() * 1.2f)
+        }
+    }
+
+    private fun requestOverview() {
+        val gen = genId
+        val areasSnap = ArrayList(game.areas)
+        val obs = game.obstacles.map { Triple(it.type, it.x + it.def.w / 2f, it.y + it.def.h / 2f) to it.uid }
+        overviewObstacles = game.obstacles.size
+        overviewAt = System.currentTimeMillis()
+        ovWorker.execute {
+            val W = n * TW; val H = n * TH + OY + 30
+            val bmp = Bitmap.createBitmap((W * OVS).toInt(), (H * OVS).toInt(), Bitmap.Config.RGB_565)
+            val c = Canvas(bmp)
+            c.drawColor(Color.rgb(40, 150, 190))
+            c.scale(OVS, OVS)
+            renderRegion(c, 0f, 0f, W, H, 1f / OVS * 0.5f, false, areasSnap)
+            // 숲도 미리 찍어 둠 (멀리 볼 때 나무 수천 그루를 매번 그리지 않게)
+            val bp = Paint(Paint.FILTER_BITMAP_FLAG)
+            for ((tr, uid) in obs.sortedBy { it.first.second + it.first.third }) {
+                val (type, x, y) = tr
+                val sp = Sprites.obstacle(type, uid) ?: continue
+                val w = (if (type == "big_tree" || type == "big_stone") 141f else 70f)
+                val h = w * sp.height / sp.width
+                val gx = bx(x, y); val gy = by(x, y)
+                c.drawBitmap(sp, null, RectF(gx - w / 2, gy + 4 - h, gx + w / 2, gy + 4), bp)
+            }
+            post {
+                if (gen == genId) { overview?.recycle(); overview = bmp; invalidate() }
+            }
+        }
+    }
+
+    private fun resetTerrain() {
+        genId++
+        chunkCache.evictAll()
+        requested.clear()
+        requestOverview()
+    }
+
+    private fun drawTerrain(canvas: Canvas, overviewMode: Boolean) {
+        canvas.drawColor(Color.rgb(40, 150, 190))
+        overview?.let {
+            val m = Matrix()
+            m.setScale(scale / OVS, scale / OVS)
+            m.postTranslate(camX, camY)
+            canvas.drawBitmap(it, m, bmpPaint)
+        }
+        if (overviewMode) return
+        val bx0 = (0 - camX) / scale; val by0 = (0 - camY) / scale
+        val bx1 = (width - camX) / scale; val by1 = (height - camY) / scale
+        val maxC = ((n * TW) / CH).toInt() + 1
+        val maxR = ((n * TH + OY + 30) / CH).toInt() + 1
+        val m = Matrix()
+        for (cy in floor(by0 / CH).toInt().coerceAtLeast(0)..floor(by1 / CH).toInt().coerceAtMost(maxR)) {
+            for (cx in floor(bx0 / CH).toInt().coerceAtLeast(0)..floor(bx1 / CH).toInt().coerceAtMost(maxC)) {
+                val b = chunkCache.get(key(cx, cy))
+                if (b == null) { requestChunk(cx, cy); continue }
+                m.setScale(scale / TS, scale / TS)
+                m.postTranslate(cx * CH * scale + camX, cy * CH * scale + camY)
+                canvas.drawBitmap(b, m, bmpPaint)
+            }
         }
     }
 
@@ -521,8 +628,12 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     // 그리기
     // =====================================================
     override fun onDraw(canvas: Canvas) {
+        if (!staticReady) prepareStatic()
         val sig = game.areas.joinToString { "${it.x0},${it.y0},${it.x1},${it.y1}" }
-        if (terrain == null || sig != terrainSig) { renderTerrain(); terrainSig = sig }
+        if (sig != terrainSig) { terrainSig = sig; resetTerrain() }
+        // 멀리보기 숲 그림은 나무가 베이면 가끔 다시 그림
+        if (game.obstacles.size != overviewObstacles && System.currentTimeMillis() - overviewAt > 8000) requestOverview()
+        val overviewMode = scale < baseScale * 0.42f
         if (!centered && width > 0) {
             game.buildings.firstOrNull { it.type == "main" }?.let { centerOn(it.x + 2f, it.y + 2f) }
             centered = true
@@ -532,17 +643,11 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         lastFrame = now
         nowSec = now / 1000.0
 
-        canvas.drawColor(Color.rgb(40, 150, 190))
-        terrain?.let {
-            val m = Matrix()
-            m.setScale(scale / TS, scale / TS)
-            m.postTranslate(camX, camY)
-            canvas.drawBitmap(it, m, bmpPaint)
-        }
+        drawTerrain(canvas, overviewMode)
 
         // 물 반짝임
         stroke.color = Color.argb(150, 255, 255, 255); stroke.strokeWidth = 1.6f * density
-        for (s in shimmer) {
+        if (!overviewMode) for (s in shimmer) {
             val ph = sin(nowSec * 1.6 + s[0] * 0.7 + s[1] * 1.3).toFloat()
             if (ph < 0.55f) continue
             val cx = sx(s[0] + 0.5f, s[1] + 0.5f); val cy = sy(s[0] + 0.5f, s[1] + 0.5f)
@@ -555,9 +660,14 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
 
         hits.clear()
         val items = ArrayList<DrawItem>()
-        for (o in game.obstacles) items += DrawItem((o.x + o.def.w + o.y + o.def.h).toFloat() - 0.02f) { drawObstacle(canvas, o) }
+        val mL = -L(160f); val mR = width + L(160f); val mT = -L(60f); val mB = height + L(260f)
+        if (!overviewMode) for (o in game.obstacles) {
+            val gx = sx(o.x + o.def.w / 2f, o.y + o.def.h / 2f); val gy = sy(o.x + o.def.w / 2f, o.y + o.def.h / 2f)
+            if (gx < mL || gx > mR || gy < mT || gy > mB) continue
+            items += DrawItem((o.x + o.def.w + o.y + o.def.h).toFloat() - 0.02f) { drawObstacle(canvas, o) }
+        }
         for (b in game.buildings) items += DrawItem((b.x + b.def.w + b.y + b.def.h).toFloat()) { drawBuilding(canvas, b) }
-        for (w in walkers) items += DrawItem(w.x + w.y + 0.6f) { drawWalker(canvas, w) }
+        if (!overviewMode) for (w in walkers) items += DrawItem(w.x + w.y + 0.6f) { drawWalker(canvas, w) }
         items.sortBy { it.key }
         items.forEach { it.draw() }
 

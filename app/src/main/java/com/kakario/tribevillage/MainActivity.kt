@@ -56,9 +56,36 @@ class MainActivity : Activity() {
     // =====================================================
     // 생명주기
     // =====================================================
+    /** 폴드 커버 화면처럼 세로가 아주 짧은 화면에서는 UI 전체를 살짝 줄여 겹치지 않게 (큰 화면은 그대로) */
+    override fun attachBaseContext(base: android.content.Context) {
+        val cfg = android.content.res.Configuration(base.resources.configuration)
+        val shortDp = minOf(cfg.screenWidthDp, cfg.screenHeightDp)
+        val k = (shortDp / 380f).coerceIn(0.72f, 1f)
+        if (k < 0.995f && shortDp > 0) {
+            cfg.densityDpi = (cfg.densityDpi * k).toInt()
+            super.attachBaseContext(base.createConfigurationContext(cfg))
+        } else super.attachBaseContext(base)
+    }
+
+    /** 화면 최고 주사율(120Hz 등)로 부드럽게 + 카메라 구멍 영역까지 화면 꽉 채움 */
+    private fun setupDisplay() {
+        val lp = window.attributes
+        if (android.os.Build.VERSION.SDK_INT >= 28)
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        try {
+            @Suppress("DEPRECATION")
+            val d = windowManager.defaultDisplay
+            val cur = d.mode
+            d.supportedModes.filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
+                .maxByOrNull { it.refreshRate }?.let { lp.preferredDisplayModeId = it.modeId }
+        } catch (e: Exception) { }
+        window.attributes = lp
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setupDisplay()
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_STABLE)
@@ -81,14 +108,24 @@ class MainActivity : Activity() {
         island.onBuildingTap = { b -> if (advisor.visibility == View.VISIBLE) nextAdvisor() else onBuildingTap(b) }
         island.onObstacleTap = { o -> if (advisor.visibility == View.VISIBLE) nextAdvisor() else onObstacleTap(o) }
         root.addView(island, FrameLayout.LayoutParams(-1, -1))
+        // UI 층: 섬 그림은 화면 끝까지, 버튼·글자는 카메라 구멍·둥근 모서리를 피해서
+        val hud = FrameLayout(this)
+        root.addView(hud, FrameLayout.LayoutParams(-1, -1))
+        hud.setOnApplyWindowInsetsListener { v, ins ->
+            if (android.os.Build.VERSION.SDK_INT >= 28) {
+                val c = ins.displayCutout
+                v.setPadding(c?.safeInsetLeft ?: 0, c?.safeInsetTop ?: 0, c?.safeInsetRight ?: 0, c?.safeInsetBottom ?: 0)
+            }
+            ins
+        }
 
-        buildTopLeft(root)
-        buildTopRight(root)
-        buildQuestColumn(root)
-        buildBottomLeft(root)
-        buildBottomRight(root)
-        buildBuildBar(root)
-        buildAdvisor(root)
+        buildTopLeft(hud)
+        buildTopRight(hud)
+        buildQuestColumn(hud)
+        buildBottomLeft(hud)
+        buildBottomRight(hud)
+        buildBuildBar(hud)
+        buildAdvisor(hud)
 
         msgView = TextView(this).apply {
             setTextColor(Color.WHITE)
@@ -99,7 +136,7 @@ class MainActivity : Activity() {
             setPadding(px(16), px(7), px(16), px(7))
             visibility = View.GONE
         }
-        root.addView(msgView, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = px(70) })
+        hud.addView(msgView, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = px(70) })
 
         setContentView(root)
         lastTick = System.currentTimeMillis()

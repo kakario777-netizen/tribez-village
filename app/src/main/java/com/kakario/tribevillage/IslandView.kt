@@ -63,7 +63,8 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private val TW = 64f
     private val TH = 32f
     private val OY = 70f
-    private val TS = 2f        // 지형 그림 해상도 배율 (확대해도 선명하게)
+    private val TS_LEVELS = floatArrayOf(1f, 2f, 3f, 4.25f)   // 지형 조각 해상도 단계 (화면 배율에 맞춰 골라 씀 → 고해상도 폰에서도 늘어나 흐려지지 않게)
+    @Volatile private var wantLevel = 0
     private val n get() = Data.mapSize
     private val OX get() = n * TW / 2f
 
@@ -78,7 +79,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1f; strokeCap = Paint.Cap.ROUND }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
-    private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
 
     private var terrainSig = "-"
@@ -120,7 +121,10 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         return (next * 100).toInt()
     }
 
-    private fun setScaleAround(s: Float, fx: Float, fy: Float) {
+    private val maxScale get() = minOf(baseScale * 2.4f, 4.25f)   // 그림이 4배 해상도라 그 이상 늘리면 흐려짐
+
+    private fun setScaleAround(s0: Float, fx: Float, fy: Float) {
+        val s = s0.coerceAtMost(maxScale)
         val f = s / scale
         scale = s
         camX = fx - (fx - camX) * f
@@ -523,9 +527,9 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     }
 
     // ---------- 지형 조각 캐시 (가까이 볼 때) + 섬 전체 미니 그림 (멀리 볼 때) ----------
-    private val CH = 640f                         // 조각 하나의 크기 (기본 px)
+    private val CH = 320f                         // 조각 하나의 크기 (기본 px)
     private val OVS = 0.125f                      // 멀리보기 그림 배율
-    private val worker = Executors.newSingleThreadExecutor()
+    private val worker = Executors.newFixedThreadPool(2)
     private val ovWorker = Executors.newSingleThreadExecutor()
     private val requested = HashSet<Long>()
     private var genId = 0
@@ -533,26 +537,28 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private var overviewObstacles = -1
     private var overviewAt = 0L
     private val chunkCache = object : LruCache<Long, Bitmap>(
-        (Runtime.getRuntime().maxMemory() / 1024 / 3).toInt().coerceIn(24 * 1024, 160 * 1024)
+        (Runtime.getRuntime().maxMemory() / 1024 / 3).toInt().coerceIn(32 * 1024, 220 * 1024)
     ) {
         override fun sizeOf(key: Long, value: Bitmap) = value.byteCount / 1024
     }
 
-    private fun key(cx: Int, cy: Int) = (cx.toLong() shl 32) or (cy.toLong() and 0xffffffffL)
+    private fun key(cx: Int, cy: Int, lv: Int) = (lv.toLong() shl 60) or ((cx.toLong() and 0x3fffffffL) shl 30) or (cy.toLong() and 0x3fffffffL)
 
-    private fun requestChunk(cx: Int, cy: Int) {
-        val k = key(cx, cy)
+    private fun requestChunk(cx: Int, cy: Int, lv: Int) {
+        val k = key(cx, cy, lv)
         if (k in requested) return
         requested += k
         val gen = genId
         val areasSnap = ArrayList(game.areas)
         worker.execute {
-            val bmp = Bitmap.createBitmap((CH * TS).toInt(), (CH * TS).toInt(), Bitmap.Config.RGB_565)
+            if (lv != wantLevel || gen != genId) { post { requested.remove(k) }; return@execute }   // 그새 확대 단계가 바뀌면 건너뜀
+            val ts = TS_LEVELS[lv]
+            val bmp = Bitmap.createBitmap((CH * ts).toInt(), (CH * ts).toInt(), Bitmap.Config.ARGB_8888)
             val c = Canvas(bmp)
             c.drawColor(Color.rgb(40, 150, 190))
-            c.scale(TS, TS)
+            c.scale(ts, ts)
             c.translate(-cx * CH, -cy * CH)
-            renderRegion(c, cx * CH, cy * CH, (cx + 1) * CH, (cy + 1) * CH, 1f / TS, true, areasSnap)
+            renderRegion(c, cx * CH, cy * CH, (cx + 1) * CH, (cy + 1) * CH, 1f / 2f, true, areasSnap)
             post {
                 requested.remove(k)
                 if (gen == genId) { chunkCache.put(k, bmp); invalidate() }
@@ -568,7 +574,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         overviewAt = System.currentTimeMillis()
         ovWorker.execute {
             val W = n * TW; val H = n * TH + OY + 30
-            val bmp = Bitmap.createBitmap((W * OVS).toInt(), (H * OVS).toInt(), Bitmap.Config.RGB_565)
+            val bmp = Bitmap.createBitmap((W * OVS).toInt(), (H * OVS).toInt(), Bitmap.Config.ARGB_8888)
             val c = Canvas(bmp)
             c.drawColor(Color.rgb(40, 150, 190))
             c.scale(OVS, OVS)
@@ -610,11 +616,23 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         val maxC = ((n * TW) / CH).toInt() + 1
         val maxR = ((n * TH + OY + 30) / CH).toInt() + 1
         val m = Matrix()
+        // 화면 배율보다 같거나 높은 해상도 단계를 고름 (없으면 최고 단계)
+        val lv = TS_LEVELS.indexOfFirst { it >= scale * 0.98f }.let { if (it < 0) TS_LEVELS.size - 1 else it }
+        wantLevel = lv
         for (cy in floor(by0 / CH).toInt().coerceAtLeast(0)..floor(by1 / CH).toInt().coerceAtMost(maxR)) {
             for (cx in floor(bx0 / CH).toInt().coerceAtLeast(0)..floor(bx1 / CH).toInt().coerceAtMost(maxC)) {
-                val b = chunkCache.get(key(cx, cy))
-                if (b == null) { requestChunk(cx, cy); continue }
-                m.setScale(scale / TS, scale / TS)
+                var b = chunkCache.get(key(cx, cy, lv))
+                var ts = TS_LEVELS[lv]
+                if (b == null) {
+                    requestChunk(cx, cy, lv)
+                    // 새 단계가 그려지기 전엔 다른 단계 그림을 임시로 늘려 씀
+                    for (o in TS_LEVELS.indices.sortedByDescending { it }) {
+                        val alt = chunkCache.get(key(cx, cy, o)) ?: continue
+                        b = alt; ts = TS_LEVELS[o]; break
+                    }
+                    if (b == null) continue
+                }
+                m.setScale(scale / ts, scale / ts)
                 m.postTranslate(cx * CH * scale + camX, cy * CH * scale + camY)
                 canvas.drawBitmap(b, m, bmpPaint)
             }

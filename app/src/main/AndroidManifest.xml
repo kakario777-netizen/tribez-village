@@ -4,6 +4,8 @@
     <application
         android:allowBackup="true"
         android:largeHeap="true"
+        android:resizeableActivity="true"
+        android:hardwareAccelerated="true"
         android:label="트라이브 빌리지"
         android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
@@ -17,5 +19,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <meta-data android:name="android.max_aspect" android:value="3.0" />
     </application>
 </manifest>

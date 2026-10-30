@@ -39,7 +39,11 @@ object Sprites {
         val key = "$name.png"
         if (key !in files) return null
         return cache.getOrPut(key) {
-            try { ctx.assets.open("sprites/$key").use { BitmapFactory.decodeStream(it) } } catch (e: Exception) { null }
+            try {
+                ctx.assets.open("sprites/$key").use {
+                    BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888; inScaled = false })
+                }?.also { b -> b.setHasMipMap(true) }   // 멀리 볼 때 줄여도 계단·자글거림 없이
+            } catch (e: Exception) { null }
         }
     }
 

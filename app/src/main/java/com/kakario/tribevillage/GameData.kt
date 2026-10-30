@@ -73,8 +73,9 @@ data class IslandDef(
 object Terrain {
     const val SEA = '~'; const val SAND = '.'; const val GRASS = ','; const val FLOWER = '*'
     const val FOREST = 'f'; const val PATH = '='; const val ROCK = '^'; const val WATER = 'w'
+    const val BRIDGE = 'b'
     fun buildable(c: Char) = c == GRASS || c == FLOWER || c == FOREST
-    fun walkable(c: Char) = c == GRASS || c == FLOWER || c == FOREST || c == PATH || c == SAND
+    fun walkable(c: Char) = c == GRASS || c == FLOWER || c == FOREST || c == PATH || c == SAND || c == BRIDGE
 }
 
 data class FeatureDef(val id: String, val name: String, val emoji: String, val implemented: Boolean)

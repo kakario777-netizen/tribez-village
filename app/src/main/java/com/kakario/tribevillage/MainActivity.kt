@@ -78,6 +78,8 @@ class MainActivity : Activity() {
         val root = FrameLayout(this)
         island = IslandView(this, game)
         island.onTileTap = { x, y -> onTileTap(x, y) }
+        island.onBuildingTap = { b -> if (advisor.visibility == View.VISIBLE) nextAdvisor() else onBuildingTap(b) }
+        island.onObstacleTap = { o -> if (advisor.visibility == View.VISIBLE) nextAdvisor() else onObstacleTap(o) }
         root.addView(island, FrameLayout.LayoutParams(-1, -1))
 
         buildTopLeft(root)
@@ -285,7 +287,7 @@ class MainActivity : Activity() {
             background = Skin.parchment(this@MainActivity, 18f)
             setPadding(px(12), px(8), px(12), px(8))
         }
-        buildBar.addView(Skin.label(this, "위치를 탭해서 옮기세요", 13f), LinearLayout.LayoutParams(-2, -2).apply { rightMargin = px(10) })
+        buildBar.addView(Skin.label(this, "끌거나 탭해서 옮기세요", 13f), LinearLayout.LayoutParams(-2, -2).apply { rightMargin = px(10) })
         buildBar.addView(Skin.button(this, "✔ 짓기", Btn.GREEN) { confirmBuild() }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = px(8) })
         buildBar.addView(Skin.button(this, "✖", Btn.ORANGE) { cancelBuild() })
         root.addView(buildBar, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = px(84) })

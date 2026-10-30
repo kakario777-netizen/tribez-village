@@ -33,7 +33,7 @@ class GameState {
     companion object {
         val MAP get() = Data.mapSize
         val SPEEDS = listOf(1, 10, 60, 600)
-        const val SAVE_VERSION = 2
+        const val SAVE_VERSION = 3
     }
 
     // ---- 자원 ----

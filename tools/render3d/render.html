@@ -31,7 +31,7 @@ function texturize(mat, opt){
   for(const k in (opt.cells||{})){ const [x,y]=k.split(',').map(Number); cells[y*8+x]=opt.cells[k]; }
   mat.onBeforeCompile = (sh)=>{
     sh.uniforms.uCells={value:cells}; sh.uniforms.uMat={value:opt.mat??-1}; sh.uniforms.uMode={value:opt.mode||0};
-    sh.uniforms.uTexScale={value:opt.texScale||1}; sh.uniforms.uBump={value:opt.bump??0.3}; sh.uniforms.uAmp={value:opt.amp??0.9}; sh.uniforms.uWood={value:opt.wood||0};
+    sh.uniforms.uTexScale={value:opt.texScale||1}; sh.uniforms.uBump={value:opt.bump??0.16}; sh.uniforms.uAmp={value:opt.amp??0.62}; sh.uniforms.uWood={value:opt.wood||0};
     sh.vertexShader = sh.vertexShader.replace('void main() {','varying vec3 vWPos; varying vec3 vWNrm;\nvoid main() {')
       .replace('#include <project_vertex>','#include <project_vertex>\n vWPos=(modelMatrix*vec4(transformed,1.0)).xyz; vWNrm=normalize(mat3(modelMatrix)*objectNormal);');
     sh.fragmentShader = sh.fragmentShader.replace('void main() {', NOISE+`

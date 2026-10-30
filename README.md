@@ -54,12 +54,13 @@
 `tools/render3d/` — KayKit CC0 모델을 다시 칠하고 조합해서 원작 시점으로 렌더
 - `gen_people3d.py` 주민 4종 × 걷기 4·쉬기·일하기 2
 - `gen_objects3d.py` 건물 전부(구현 안 된 건물 포함), 텃밭 작물, 나무 7종·사과나무·큰 나무·덤불·산딸기·풀·돌, 바위 언덕용 바위, 구름
+- 그림자는 렌더 후 흐리게 번지게 + 땅에 닿는 곳 접지 그늘, 테두리 옅게 (`post.py`)
 - `render.html`/`render.js` three.js 렌더러(크로미움 헤드리스, 재질별 질감 셰이더 포함 — 나무·초가·돌·흙·잎·머리카락·털옷), `recolor.py` 팔레트 재채색, `post.py` 테두리·보정, `mock.py` 확인용 장면
 - 실행: KayKit 저장소들을 `<폴더>/assets/` 에 받고, three.js 를 `<폴더>/threejs/` 에 둔 뒤 `python3 tools/render3d/gen_objects3d.py <폴더>`
 
 ## 바닥
 `tools/sprites/gen_ground.py` — 원작처럼 매끈한 바닥: 격자 흔적 없는 둥근 얼룩(가우시안+비틀기) + 옅은 솜털 결, 게임에서 `grass_macro` 큰 얼룩을 3.7배·23도 돌려 한 겹 더 얹어 반복 무늬를 없앰 (1024, 풀·꽃풀·숲바닥) + 풀포기 6종·클로버·고사리
-빈 땅에는 장식(돌멩이 4종 `decal_stone_*`·풀포기·꽃)만 드문드문 (상호작용 없음)
+빈 땅에는 장식(돌멩이 4종 `decal_stone_*`·풀포기·꽃)만 드문드문 (상호작용 없음), 군데군데 수북한 풀 무더기 6종 `decal_lush_*`가 무리 지어 자람
 
 ## 예전 그래픽 생성기 (코드로 그리던 것)
 `tools/sprites/` 의 파이썬 스크립트가 고해상도 PNG(게임 기본 크기의 4배)를 그려서 `assets/sprites` 에 넣음

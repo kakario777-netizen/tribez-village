@@ -37,7 +37,7 @@ STRAW, CLAY, HIDE = '/render_tmp/straw.png', '/render_tmp/clay.png', '/render_tm
 R = 4
 PPU = 64 / 2 ** 0.5 * R          # 한 칸 = 기본 64px 폭
 SS = 2
-LIGHT = dict(dir=[-4, 10, 2])
+LIGHT = dict(dir=[-3.2, 12, 0.6])
 
 
 def P(name, foot=None, pos=(0, 0), y=0, tex=STRAW, rot=0, scale=1, tint=None, hide=None):
@@ -100,7 +100,7 @@ def building(fname, n, parts, extras=()):
     W = 2 * n * 32 * R
     H = int(W * 1.5)
     spec = dict(w=W * SS, h=H * SS, ppu=PPU * SS, ax=W * SS // 2, ay=(H - n * 16 * R) * SS,
-                parts=parts, extras=list(extras), shadowSize=n * 1.6, light=LIGHT, shadowOpacity=0.3)
+                parts=parts, extras=list(extras), shadowSize=n * 1.6, light=LIGHT, shadowOpacity=0.46)
     JOBS.append(dict(spec=spec, size=(W, H), out='buildings/' + fname, crop=True))
 
 
@@ -108,7 +108,7 @@ def obstacle(fname, n, parts, extras=()):
     W = int((70 if n == 1 else 141) * R)
     H = int(W * 1.6)
     spec = dict(w=W * SS, h=H * SS, ppu=W / (1.1 * n) / 2 ** 0.5 * SS, ax=W * SS // 2, ay=(H - 4 * R) * SS,
-                parts=parts, extras=list(extras), shadowSize=n * 1.5, light=LIGHT, shadowOpacity=0.28)
+                parts=parts, extras=list(extras), shadowSize=n * 1.5, light=LIGHT, shadowOpacity=0.44)
     JOBS.append(dict(spec=spec, size=(W, H), out='obstacles/' + fname, crop=True))
 
 
@@ -228,7 +228,7 @@ subprocess.run(['node', os.path.join(HERE, 'render.js'), jf], check=True, env=di
 for j in JOBS:
     dst = os.path.join(SPR, j['out'])
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    im = finish(j['tmp'], j['size'], out=dst, ow=2 if 'cloud' not in dst else 0)
+    im = finish(j['tmp'], j['size'], out=dst, ow=1 if 'cloud' not in dst else 0)
     a = np.asarray(im.getchannel('A'))
     rows = np.where(a.max(1) > 8)[0]
     if j.get('trim'):

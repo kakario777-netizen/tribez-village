@@ -421,20 +421,24 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 val x = tx(i); val y = ty(i)
                 if (x !in 0 until n || y !in 0 until n) continue
                 val tt = t(x, y)
-                // 빈 땅은 매끈하게, 사이사이 돌멩이·풀포기·꽃만 드문드문 (상호작용 없는 장식)
-                for (k in 0 until 1) {
+                // 빈 땅은 매끈하게, 사이사이 돌멩이·풀포기·꽃 드문드문 + 군데군데 수북한 풀 무더기
+                val lushZone = vnoise(x * 0.17f + 3.3f, y * 0.17f, 21) * 0.7f + vnoise(x * 0.5f, y * 0.5f, 22) * 0.3f
+                val dense = lushZone > 0.64f
+                for (k in 0 until (if (dense) 3 else 1)) {
                     val roll = hash(x, y, 31 + k * 7)
                     val pick = hash(x, y, 32 + k * 7)
-                    val name = when (tt) {
-                        Terrain.GRASS -> if (roll < 0.075f) when {
+                    val name = when {
+                        dense && (tt == Terrain.GRASS || tt == Terrain.FLOWER) ->
+                            if (roll < 0.25f + (lushZone - 0.64f) * 3f) "lush_${1 + (pick * 61).toInt() % 6}" else null
+                        tt == Terrain.GRASS -> if (k == 0 && roll < 0.075f) when {
                             pick < 0.38f -> "tuft_${1 + (pick * 97).toInt() % 6}"
                             pick < 0.62f -> "stone_${1 + (pick * 53).toInt() % 4}"
                             pick < 0.86f -> "flowers_${1 + (pick * 30).toInt() % 3}"
                             else -> "clover_${1 + (pick * 31).toInt() % 2}"
                         } else null
-                        Terrain.FLOWER -> if (roll < 0.3f) (if (pick < 0.7f) "flowers_${1 + (pick * 30).toInt() % 3}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
-                        Terrain.FOREST -> if (roll < 0.28f) (if (pick < 0.45f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.6f) "mushroom_1" else if (pick < 0.75f) "stone_${1 + (pick * 53).toInt() % 4}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
-                        Terrain.SAND -> if (roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
+                        tt == Terrain.FLOWER -> if (roll < 0.3f) (if (pick < 0.7f) "flowers_${1 + (pick * 30).toInt() % 3}" else "tuft_${1 + (pick * 97).toInt() % 6}") else null
+                        tt == Terrain.FOREST -> if (roll < 0.3f) (if (pick < 0.35f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.45f) "mushroom_1" else if (pick < 0.55f) "stone_${1 + (pick * 53).toInt() % 4}" else "lush_${1 + (pick * 61).toInt() % 6}") else null
+                        tt == Terrain.SAND -> if (k == 0 && roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
                         else -> null
                     } ?: continue
                     val sp = Sprites.get("terrain/decal_$name") ?: continue
@@ -442,6 +446,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                     val gx = bx(x + ox, y + oy); val gy = by(x + ox, y + oy)
                     val big = name.startsWith("tuft") || name.startsWith("clover") || name.startsWith("fern")
                     val w = when {
+                        name.startsWith("lush") -> sp.width / 4f * (0.42f + hash(x, y, 37 + k) * 0.22f)
                         big -> sp.width / 4f * (0.45f + hash(x, y, 35 + k * 7) * 0.25f)
                         name.startsWith("stone") -> 18f + hash(x, y, 36) * 12f
                         else -> 30f

@@ -40,6 +40,16 @@ m2 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); m2.paste(mm, (0, 0), mask); im.alp
 DEC = SPR + 'terrain/decal_'
 for ty in range(N):
     for tx in range(N):
+        lz = vn(tx * 0.17 + 3.3, ty * 0.17, 21) * 0.7 + vn(tx * 0.5, ty * 0.5, 22) * 0.3
+        if lz > 0.6:
+            for k in range(3):
+                if rnd.random() > 0.25 + (lz - 0.6) * 3: continue
+                sp = Image.open(DEC + 'lush_%d.png' % (1 + rnd.randrange(6)))
+                w = sp.width / 4 * (0.42 + rnd.random() * 0.22) * K; h = w * sp.height / sp.width
+                ox, oy = 0.1 + rnd.random() * 0.8, 0.1 + rnd.random() * 0.8
+                gx, gy = sx(tx + ox, ty + oy), sy(tx + ox, ty + oy)
+                im.alpha_composite(sp.resize((int(w), int(h)), Image.LANCZOS), (int(gx - w / 2), int(gy + 3.5 * K - h)))
+            continue
         if rnd.random() > 0.075: continue
         pk = rnd.random()
         name = ('tuft_%d' % (1 + int(pk * 97) % 6)) if pk < 0.38 else ('stone_%d' % (1 + int(pk * 53) % 4)) if pk < 0.62 else ('flowers_%d' % (1 + int(pk * 30) % 3)) if pk < 0.86 else ('clover_%d' % (1 + int(pk * 31) % 2))

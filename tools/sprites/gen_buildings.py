@@ -399,3 +399,88 @@ if __name__ == '__main__':
     for name, cv in jobs:
         cv.save(os.path.join(OUT, name + '.png'))
         print('saved', name)
+
+
+# =====================================================
+# 텃밭: 빈 밭 + 작물별 3단계 (buildings/patch_empty, patch_<작물>_<1~3>)
+# =====================================================
+def patch(crop=None, stage=0):
+    c = Iso(2, 2, 70)
+    c.shadow(0.2, 0.2, 1.9, 1.9, 6)
+    c.ground(0.06, 0.06, 1.94, 1.94, (150, 104, 60), edge=False)
+    soil = (134, 90, 50)
+    # 밭고랑 (두둑과 고랑)
+    for k in range(6):
+        y0 = 0.18 + k * 0.28
+        c.gpoly([c.p(0.15, y0), c.p(1.85, y0), c.p(1.85, y0 + 0.16), c.p(0.15, y0 + 0.16)], shade(soil, 1.15), shade(soil, 0.95), outline=False)
+        c.line([c.p(0.15, y0 + 0.17), c.p(1.85, y0 + 0.17)], shade(soil, 0.6), 1.0, 200)
+    # 나무 울타리 (앞쪽 두 변)
+    for (a, b) in [((0.04, 1.96), (1.96, 1.96)), ((1.96, 0.04), (1.96, 1.96))]:
+        for t in range(0, 7):
+            f = t / 6
+            x = a[0] + (b[0] - a[0]) * f; y = a[1] + (b[1] - a[1]) * f
+            c.line([c.p(x, y, 0), c.p(x, y, 8)], OUTLINE[:3], 2.6)
+            c.line([c.p(x, y, 0), c.p(x, y, 8)], (156, 108, 62), 1.8)
+        for z in (3.5, 7):
+            c.line([c.p(a[0], a[1], z), c.p(b[0], b[1], z)], OUTLINE[:3], 2.2)
+            c.line([c.p(a[0], a[1], z), c.p(b[0], b[1], z)], (176, 126, 74), 1.4)
+    if crop:
+        for k in range(6):
+            for j in range(5):
+                x = 0.3 + j * 0.35; y = 0.26 + k * 0.28
+                px, py = c.p(x, y, 1)
+                s_ = [0, 0.45, 0.75, 1.0][stage]
+                if crop in ('corn', 'wheat'):
+                    h = (10 if crop == 'corn' else 8) * s_ + 2
+                    col = (96, 170, 56) if stage < 3 else ((214, 196, 90) if crop == 'wheat' else (110, 176, 60))
+                    for dx in (-1.6, 0, 1.6):
+                        c.line([(px + dx * K, py), (px + (dx * 1.4) * K, py - h * K)], OUTLINE[:3], 1.6)
+                        c.line([(px + dx * K, py), (px + (dx * 1.4) * K, py - h * K)], col, 1.0)
+                    if stage == 3 and crop == 'corn':
+                        c.ellipse((px + 0.6 * K, py - h * 0.75 * K, px + 3.0 * K, py - h * 0.35 * K), (246, 206, 70), ow=0.5)
+                    if stage == 3 and crop == 'wheat':
+                        c.ellipse((px - 1.2 * K, py - (h + 2.5) * K, px + 1.2 * K, py - (h - 1) * K), (232, 200, 100), ow=0.4)
+                else:
+                    r = 2.2 + 3.0 * s_
+                    c.ellipse((px - r * K, py - r * 0.7 * K, px + r * K, py + r * 0.25 * K), (74, 150, 48), ow=0.6)
+                    if stage >= 2:
+                        fr = 1.2 + 1.8 * (stage - 1)
+                        col = (70, 140, 60) if crop == 'watermelon' else (238, 136, 32)
+                        c.sphere((px - fr * K, py - fr * 1.3 * K, px + fr * K, py + fr * 0.5 * K), col, spec=0.25)
+                        if crop == 'watermelon':
+                            c.line([(px - fr * 0.6 * K, py - fr * 0.4 * K), (px + fr * 0.6 * K, py - fr * 0.4 * K)], (40, 90, 40), 0.7, 220)
+    return c
+
+
+def cloud(seed):
+    """부드러운 뭉게구름 (흰 뭉치 + 아래 옅은 그늘, 가장자리 흐릿) — 알파 마스크로 만들어 테두리 얼룩 없음"""
+    from painter import Free
+    from PIL import Image, ImageDraw, ImageFilter
+    import numpy as np
+    import random as _r
+    rr = _r.Random(seed)
+    cv = Free(240, 120, 10)
+    W, H = cv.img.size
+    puffs = [(rr.uniform(-75, 75), rr.uniform(-55, -30), rr.uniform(22, 36)) for _ in range(16)]
+    m_all = Image.new('L', (W, H), 0); m_top = Image.new('L', (W, H), 0)
+    da, dt = ImageDraw.Draw(m_all), ImageDraw.Draw(m_top)
+    for (x, y, r) in puffs:
+        da.ellipse((cv.gx + (x - r) * K, cv.gy + (y - r * 0.6) * K, cv.gx + (x + r) * K, cv.gy + (y + r * 0.7) * K), fill=255)
+        dt.ellipse((cv.gx + (x - r * 0.85) * K, cv.gy + (y - r * 0.85) * K, cv.gx + (x + r * 0.8) * K, cv.gy + (y + r * 0.3) * K), fill=255)
+    a = np.asarray(m_all.filter(ImageFilter.GaussianBlur(5 * K))).astype(np.float32) / 255
+    t = np.asarray(m_top.filter(ImageFilter.GaussianBlur(4 * K))).astype(np.float32) / 255
+    shadow = np.array([200, 214, 230], np.float32); white = np.array([255, 255, 255], np.float32)
+    rgbv = shadow[None, None, :] * (1 - t[..., None]) + white[None, None, :] * t[..., None]
+    alpha = np.clip(np.maximum(a * 0.95, t), 0, 1) * 235
+    cv.img = Image.fromarray(np.dstack([rgbv, alpha]).astype(np.uint8), 'RGBA')
+    return cv
+
+
+if __name__ == '__main__':
+    patch().save(os.path.join(OUT, 'patch_empty.png'))
+    for crop in ('watermelon', 'pumpkin', 'corn', 'wheat'):
+        for st in (1, 2, 3):
+            patch(crop, st).save(os.path.join(OUT, f'patch_{crop}_{st}.png'))
+    for k in range(1, 4):
+        cloud(k * 11).save(os.path.join(OUT, '..', f'cloud_{k}.png'), finish=False)
+    print('patch & clouds done')

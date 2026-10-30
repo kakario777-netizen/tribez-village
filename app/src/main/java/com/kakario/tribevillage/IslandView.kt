@@ -63,7 +63,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     private val TW = 64f
     private val TH = 32f
     private val OY = 70f
-    private val TS = 1.5f      // 지형 그림 해상도 배율 (확대해도 덜 흐리게)
+    private val TS = 2f        // 지형 그림 해상도 배율 (확대해도 선명하게)
     private val n get() = Data.mapSize
     private val OX get() = n * TW / 2f
 
@@ -396,6 +396,29 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             }
         }
         p.alpha = 255
+        // 2.5) 바닥 장식 그림 (꽃무더기·자갈·풀포기·버섯·고사리·조개)
+        if (detail) {
+            val bp = Paint(Paint.FILTER_BITMAP_FLAG)
+            for (i in tiles) {
+                val x = tx(i); val y = ty(i)
+                if (x !in 0 until n || y !in 0 until n) continue
+                val tt = t(x, y)
+                val roll = hash(x, y, 31)
+                val pick = hash(x, y, 32)
+                val name = when (tt) {
+                    Terrain.GRASS -> if (roll < 0.16f) (if (pick < 0.45f) "tuft_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.8f) "flowers_${1 + (pick * 30).toInt() % 3}" else "pebbles_${1 + (pick * 10).toInt() % 2}") else null
+                    Terrain.FLOWER -> if (roll < 0.4f) "flowers_${1 + (pick * 30).toInt() % 3}" else null
+                    Terrain.FOREST -> if (roll < 0.3f) (if (pick < 0.45f) "fern_${1 + (pick * 20).toInt() % 2}" else if (pick < 0.7f) "mushroom_1" else "tuft_${1 + (pick * 20).toInt() % 2}") else null
+                    Terrain.SAND -> if (roll < 0.1f) (if (pick < 0.6f) "pebbles_${1 + (pick * 10).toInt() % 2}" else "shell_1") else null
+                    else -> null
+                } ?: continue
+                val sp = Sprites.get("terrain/decal_$name") ?: continue
+                val ox = 0.25f + hash(x, y, 33) * 0.5f; val oy = 0.25f + hash(x, y, 34) * 0.5f
+                val gx = bx(x + ox, y + oy); val gy = by(x + ox, y + oy)
+                val w = 30f; val h = w * sp.height / sp.width
+                c.drawBitmap(sp, null, RectF(gx - w / 2, gy + 3.5f - h, gx + w / 2, gy + 3.5f), bp)
+            }
+        }
         // 3) 잔무늬 (파도 거품·돌길·다리)
         if (detail) for (i in tiles) {
             val x = tx(i); val y = ty(i)
@@ -690,7 +713,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         val w = d.w.toFloat(); val h = d.h.toFloat()
         val constructing = b.state == "construct"
 
-        val sprite = Sprites.building(d.id, b.level, constructing)
+        val sprite = if (d.id == "patch" && !constructing) patchSprite(b) else Sprites.building(d.id, b.level, constructing)
         val fw = sx(x + w, y) - sx(x, y + h)
         if (sprite != null) {
             val shp = fw * sprite.height / sprite.width
@@ -1014,6 +1037,15 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         }
     }
 
+    /** 텃밭: 심은 작물과 자란 정도에 맞는 그림 (buildings/patch_<작물>_<1~3>) */
+    private fun patchSprite(b: BuildingInst): Bitmap? {
+        val crop = b.dealId
+        if (crop == null || (b.state != "deal" && b.state != "ready")) return Sprites.get("buildings/patch_empty")
+        val p = if (b.state == "ready") 1f else ((game.clock - b.jobStart) / (b.jobEnd - b.jobStart).coerceAtLeast(0.001)).toFloat()
+        val stage = when { p < 0.34f -> 1; p < 0.67f -> 2; else -> 3 }
+        return Sprites.get("buildings/patch_${crop}_$stage") ?: Sprites.get("buildings/patch_empty")
+    }
+
     private fun drawPatch(c: Canvas, x: Float, y: Float, w: Float, h: Float, b: BuildingInst?) {
         fill.color = Color.rgb(140, 96, 56)
         path.reset()
@@ -1301,7 +1333,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                     w.x += dx / dist * step; w.y += dy / dist * step
                     // 화면 기준 왼쪽으로 가는지
                     w.faceLeft = (dx - dy) < 0
-                    w.walkPhase += dt * 9f
+                    w.walkPhase = (w.walkPhase + dt * 9f) % (Math.PI.toFloat() * 2f)
                 }
                 continue
             }
@@ -1324,14 +1356,24 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         val gx = sx(w.x, w.y); val gy = sy(w.x, w.y)
         if (gx < -30 || gx > width + 30 || gy < -40 || gy > height + 30) return
         val k = L(1f)
-        val sp = Sprites.get("villager")
-        shadowAt(c, gx, gy, k * 5.5f)
+        val moving = w.path.isNotEmpty()
+        // 그림 프레임 (people/villager_<모습>_walk0~3 / idle / work0~1)
+        val look = w.seed % 4
+        val frame = when {
+            w.atJob -> "work${((nowSec * 3.0).toLong() % 2)}"
+            moving -> "walk${(floor(w.walkPhase / (Math.PI.toFloat() / 2f)).toInt() and 3)}"
+            else -> "idle"
+        }
+        val sp = Sprites.get("people/villager_${look}_$frame") ?: Sprites.get("villager")
         if (sp != null) {
-            val hh = k * 26f; val ww = hh * sp.width / sp.height
-            c.drawBitmap(sp, null, RectF(gx - ww / 2, gy - hh, gx + ww / 2, gy), bmpPaint)
+            val hh = k * 36f; val ww = hh * sp.width / sp.height
+            val save = c.save()
+            if (w.faceLeft) c.scale(-1f, 1f, gx, gy)
+            c.drawBitmap(sp, null, RectF(gx - ww / 2, gy + k * 3f - hh, gx + ww / 2, gy + k * 3f), bmpPaint)
+            c.restoreToCount(save)
             return
         }
-        val moving = w.path.isNotEmpty()
+        shadowAt(c, gx, gy, k * 5.5f)
         val leg = if (moving) (sin(w.walkPhase.toDouble()) * 2.6).toFloat() * k else 0f
         val bob = if (moving) (abs(sin(w.walkPhase.toDouble())) * 1.2).toFloat() * k else 0f
         val dir = if (w.faceLeft) -1f else 1f
@@ -1403,6 +1445,13 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             val cx = sx(c[0] + drift, c[1]); val cy = sy(c[0] + drift, c[1]) - L(20f)
             val r = L(60f) * c[2]
             if (cx < -r * 2 || cx > width + r * 2 || cy < -r * 2 || cy > height + r * 2) continue
+            val cs = Sprites.get("cloud_${1 + (c[0].toInt() + c[1].toInt()) % 3}")
+            if (cs != null) {
+                val w = r * 3.6f; val h = w * cs.height / cs.width
+                cloudPaint.alpha = 150
+                canvas.drawBitmap(cs, null, RectF(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), cloudPaint)
+                continue
+            }
             for ((ox, oy, rr, a) in listOf(Quad(0f, 0f, 1f, 70), Quad(-0.9f, 0.25f, 0.75f, 60), Quad(0.95f, 0.2f, 0.8f, 60), Quad(0.1f, -0.35f, 0.7f, 50))) {
                 fill.color = Color.argb(a, 255, 255, 255)
                 canvas.drawCircle(cx + ox * r, cy + oy * r, r * rr, fill)
@@ -1411,6 +1460,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
     }
 
     private data class Quad(val a: Float, val b: Float, val c: Float, val d: Int)
+    private val cloudPaint = Paint(Paint.FILTER_BITMAP_FLAG)
 
     private fun drawProgress(canvas: Canvas, cx: Float, cy: Float, start: Double, end: Double) {
         val total = (end - start).coerceAtLeast(0.001)

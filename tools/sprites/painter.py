@@ -10,8 +10,8 @@ import random
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import numpy as np
 
-R = 3      # 출력 배율: 게임 기본 1px → 3px (확대해도 선명)
-SS = 3     # 슈퍼샘플링 배율 (그린 뒤 줄여서 부드럽게)
+R = 4      # 출력 배율: 게임 기본 1px → 4px (확대해도 선명)
+SS = 2     # 슈퍼샘플링 배율 (그린 뒤 줄여서 부드럽게)
 K = R * SS
 
 OUTLINE = (56, 32, 14, 215)   # 원작처럼 너무 진하지 않은 갈색 외곽선
@@ -273,7 +273,21 @@ class Iso(Canvas):
         self.comp(lay)
         self.line(pts, shade(col, 0.55), 0.9, 140)
 
+    def eave_shadow(self, x0, y0, x1, y1, z, depth=11):
+        """지붕 처마 아래 벽에 드리우는 그늘 (위가 진하고 아래로 옅어짐)"""
+        for k in range(8):
+            t = k / 8
+            za = z - depth * t; zb = z - depth * (t + 1 / 8)
+            a = int(110 * (1 - t))
+            lay = self.layer()
+            d = ImageDraw.Draw(lay)
+            d.polygon([self.p(x0, y1, za), self.p(x1, y1, za), self.p(x1, y1, zb), self.p(x0, y1, zb)], fill=(30, 18, 8, a))
+            d.polygon([self.p(x1, y0, za), self.p(x1, y1, za), self.p(x1, y1, zb), self.p(x1, y0, zb)], fill=(30, 18, 8, a))
+            self.comp(lay)
+
     def pyramid(self, x0, y0, x1, y1, z, h, col, o=0.15, tex=True, stripes=None):
+        if stripes is None and tex:
+            self.eave_shadow(x0, y0, x1, y1, z)
         ax, ay = (x0 + x1) / 2, (y0 + y1) / 2
         apex = self.p(ax, ay, z + h)
         L = self.p(x0 - o, y1 + o, z); B = self.p(x1 + o, y1 + o, z)
@@ -303,6 +317,7 @@ class Iso(Canvas):
 
     def gable(self, x0, y0, x1, y1, z, h, col, wall_col, o=0.15, tex=True, plank=False):
         """맞배지붕. 용마루는 x 방향, 앞 경사면(y1 쪽)과 오른쪽 박공"""
+        self.eave_shadow(x0, y0, x1, y1, z)
         ym = (y0 + y1) / 2
         fx0, fx1 = x0 - o, x1 + o
         # 오른쪽 박공 벽

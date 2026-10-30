@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/sprites/terrain')
 os.makedirs(OUT, exist_ok=True)
-S = 256
+S = 512      # 게임 지형 2배 해상도 기준: 질감 1px = 지형 그림 1px
 
 
 def tile_noise(cells, seed):
@@ -47,49 +47,85 @@ def shade(c, f):
     return tuple(max(0, min(255, int(v * f))) for v in c)
 
 
-def grass(name, col, seed, flowers=0, blades=900, litter=0):
-    img = base(col, 0.28, seed)
+def ss_layer():
+    """2배로 그려서 줄이는 덧그림 층 (가장자리 부드럽게)"""
+    return Image.new('RGBA', (S * 2, S * 2), (0, 0, 0, 0))
+
+
+def wrap_draw2(lay, fn):
+    d = ImageDraw.Draw(lay)
+    for ox in (-2 * S, 0, 2 * S):
+        for oy in (-2 * S, 0, 2 * S):
+            fn(d, ox, oy)
+
+
+def merge(img, lay):
+    small = lay.resize((S, S), Image.LANCZOS)
+    out = img.convert('RGBA')
+    out.alpha_composite(small)
+    return out.convert('RGB')
+
+
+def grass(name, col, seed, flowers=0, blades=7000, litter=0, clumps=60):
+    img = base(col, 0.3, seed)
     rnd = random.Random(seed)
+    lay = ss_layer()
     items = []
+    # 풀잎: 밑동 어둡고 끝이 밝은 가는 잎, 덩어리로 모여 남
+    centers = [(rnd.uniform(0, 2 * S), rnd.uniform(0, 2 * S)) for _ in range(clumps)]
     for _ in range(blades):
-        x, y = rnd.uniform(0, S), rnd.uniform(0, S)
-        l = rnd.uniform(3, 7)
-        lean = rnd.uniform(-2, 2)
-        c = shade(col, rnd.choice([0.72, 0.8, 1.18, 1.28]))
-        items.append(('b', x, y, l, lean, c))
+        if rnd.random() < 0.55:
+            cx, cy = rnd.choice(centers)
+            x, y = cx + rnd.gauss(0, 18), cy + rnd.gauss(0, 12)
+        else:
+            x, y = rnd.uniform(0, 2 * S), rnd.uniform(0, 2 * S)
+        l = rnd.uniform(6, 14); lean = rnd.uniform(-4, 4); w = rnd.uniform(1.6, 2.8)
+        items.append(('b', x % (2 * S), y % (2 * S), l, lean, w, shade(col, rnd.uniform(0.62, 0.95)), shade(col, rnd.uniform(1.15, 1.4))))
     for _ in range(litter):
-        x, y = rnd.uniform(0, S), rnd.uniform(0, S)
-        items.append(('l', x, y, rnd.uniform(1.5, 3), 0, rnd.choice([(150, 110, 60), (120, 90, 50), (170, 140, 70)])))
+        x, y = rnd.uniform(0, 2 * S), rnd.uniform(0, 2 * S)
+        items.append(('l', x, y, rnd.uniform(3, 6), rnd.uniform(0, 3.14), 0, rnd.choice([(150, 110, 60), (126, 92, 50), (176, 140, 70), (110, 130, 50)]), None))
     for _ in range(flowers):
-        x, y = rnd.uniform(0, S), rnd.uniform(0, S)
-        items.append(('f', x, y, rnd.uniform(1.4, 2.4), 0,
-                      rnd.choice([(255, 255, 245), (255, 236, 110), (255, 160, 200), (210, 170, 255)])))
+        x, y = rnd.uniform(0, 2 * S), rnd.uniform(0, 2 * S)
+        items.append(('f', x, y, rnd.uniform(2.6, 4.2), 0, 0, rnd.choice([(255, 255, 245), (255, 236, 110), (255, 160, 200), (210, 170, 255), (255, 200, 120)]), None))
+    items.sort(key=lambda t: t[2])
 
     def fn(d, ox, oy):
-        for kind, x, y, l, lean, c in items:
+        for kind, x, y, l, lean, w, c1, c2 in items:
             x += ox; y += oy
             if kind == 'b':
-                d.line([(x, y), (x + lean, y - l)], fill=c, width=1)
+                d.polygon([(x - w, y), (x + w, y), (x + lean, y - l)], fill=c1 + (255,))
+                d.line([(x + lean * 0.3, y - l * 0.3), (x + lean, y - l)], fill=c2 + (255,), width=1)
             elif kind == 'l':
-                d.ellipse((x - l, y - l * 0.6, x + l, y + l * 0.6), fill=c)
+                d.ellipse((x - l, y - l * 0.5, x + l, y + l * 0.5), fill=c1 + (255,))
+                d.line([(x - l * 0.7, y), (x + l * 0.7, y)], fill=shade(c1, 0.7) + (255,), width=1)
             else:
-                d.ellipse((x - l, y - l, x + l, y + l), fill=c)
-                d.ellipse((x - l * 0.35, y - l * 0.35, x + l * 0.35, y + l * 0.35), fill=(250, 210, 80))
-    wrap_draw(img, fn)
-    img = img.filter(ImageFilter.SMOOTH)
+                for k in range(5):
+                    a = k * 1.2566
+                    px, py = x + math.cos(a) * l * 0.8, y + math.sin(a) * l * 0.55
+                    d.ellipse((px - l * 0.55, py - l * 0.42, px + l * 0.55, py + l * 0.42), fill=c1 + (255,))
+                d.ellipse((x - l * 0.35, y - l * 0.3, x + l * 0.35, y + l * 0.3), fill=(250, 200, 70, 255))
+    wrap_draw2(lay, fn)
+    img = merge(img, lay)
     img.save(os.path.join(OUT, name + '.png'))
 
 
 def sand(name, seed):
     img = base((232, 210, 150), 0.12, seed)
+    arr = np.asarray(img).astype(np.float32)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32) / S * 2 * math.pi
+    rip = np.sin(xx * 6 + np.sin(yy * 4) * 1.5 + yy * 2) * 0.5 + 0.5      # 이음매 없는 잔물결 무늬
+    arr *= (0.94 + rip[..., None] * 0.08)
+    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     rnd = random.Random(seed)
-    pts = [(rnd.uniform(0, S), rnd.uniform(0, S), rnd.choice([(246, 232, 186), (206, 182, 122), (220, 196, 140)])) for _ in range(1600)]
+    lay = ss_layer()
+    pts = [(rnd.uniform(0, 2 * S), rnd.uniform(0, 2 * S), rnd.uniform(0.8, 2.2),
+            rnd.choice([(248, 236, 194), (200, 176, 118), (222, 198, 142), (180, 160, 130)])) for _ in range(5000)]
 
     def fn(d, ox, oy):
-        for x, y, c in pts:
-            d.point((x + ox, y + oy), fill=c)
-    wrap_draw(img, fn)
-    img.save(os.path.join(OUT, name + '.png'))
+        for x, y, r, c in pts:
+            d.ellipse((x + ox - r, y + oy - r * 0.7, x + ox + r, y + oy + r * 0.7), fill=c + (255,))
+    wrap_draw2(lay, fn)
+    merge(img, lay).save(os.path.join(OUT, name + '.png'))
 
 
 def water(name, col, seed, strength=1.0):
@@ -97,8 +133,9 @@ def water(name, col, seed, strength=1.0):
     arr = np.asarray(img).astype(np.float32)
     # 물빛 무늬 (이음매 없는 사인파 합)
     yy, xx = np.mgrid[0:S, 0:S].astype(np.float32) / S * 2 * math.pi
-    c = (np.sin(xx * 2 + np.sin(yy * 3) * 1.2) + np.sin(yy * 2 + np.sin(xx * 2) * 1.4) + np.sin((xx + yy) * 3) * 0.5)
-    c = np.clip((c - 1.2) * 0.9, 0, 1) * strength
+    c = (np.sin(xx * 3 + np.sin(yy * 4) * 1.4) + np.sin(yy * 3 + np.sin(xx * 3) * 1.6) + np.sin((xx + yy) * 5) * 0.4
+         + np.sin((xx - yy) * 4 + np.sin(xx * 2)) * 0.4)
+    c = np.clip((c - 1.3) * 0.8, 0, 1) * strength
     arr = arr + c[..., None] * np.array([70, 70, 60], np.float32)
     Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)).save(os.path.join(OUT, name + '.png'))
 
@@ -108,7 +145,7 @@ def path(name, seed):
     rnd = random.Random(seed)
     stones = []
     for gy in range(0, S, 16):
-        for gx in range(0, S, 22):
+        for gx in range(0, S, 22):  # (돌길: 512 질감에 맞춰 그대로 두 배 촘촘)
             x = gx + (8 if (gy // 16) % 2 else 0) + rnd.uniform(-2, 2)
             stones.append((x, gy + rnd.uniform(-1, 1), rnd.uniform(8, 10), shade((178, 174, 158), rnd.uniform(0.85, 1.12))))
 
@@ -120,9 +157,9 @@ def path(name, seed):
 
 
 if __name__ == '__main__':
-    grass('grass', (116, 188, 60), 1, flowers=26)
-    grass('flower', (124, 194, 66), 2, flowers=150)
-    grass('forest', (86, 152, 52), 3, flowers=6, blades=700, litter=120)
+    grass('grass', (116, 188, 60), 1, flowers=40)
+    grass('flower', (124, 194, 66), 2, flowers=420)
+    grass('forest', (86, 152, 52), 3, flowers=10, blades=5000, litter=500)
     sand('sand', 4)
     water('water', (80, 184, 206), 5, 0.55)
     water('sea', (50, 160, 196), 6, 0.45)

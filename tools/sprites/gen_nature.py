@@ -202,7 +202,64 @@ def terrain_rock(idx, seed):
     c.save(os.path.join(os.path.dirname(OUT), 'terrain', f'rock_{idx}.png'))
 
 
+def decal(name, kind, seed):
+    """바닥 장식 (꽃무더기·자갈·풀포기·버섯·고사리·조개) → terrain/decal_*"""
+    c = Free(34, 30, 4)
+    rnd = random.Random(seed)
+    if kind == 'flowers':
+        cols = rnd.sample([(255, 250, 240), (255, 220, 80), (250, 120, 170), (190, 140, 250), (255, 150, 70)], 2)
+        for _ in range(4):
+            x = rnd.uniform(-9, 9)
+            c.poly([c.P(x - 1.2, 0), c.P(x + 1.2, 0), c.P(x + rnd.uniform(-2, 2), -rnd.uniform(6, 10))], (80, 150, 50), ow=0.4)
+        for _ in range(7):
+            x, y = rnd.uniform(-10, 10), rnd.uniform(-12, -3)
+            col = rnd.choice(cols)
+            for k in range(5):
+                a = k * 1.2566
+                px, py = x + math.cos(a) * 1.6, y + math.sin(a) * 1.2
+                c.ellipse((c.gx + (px - 1.3) * K, c.gy + (py - 1.0) * K, c.gx + (px + 1.3) * K, c.gy + (py + 1.0) * K), col, ow=0.3)
+            c.ellipse((c.gx + (x - 0.8) * K, c.gy + (y - 0.7) * K, c.gx + (x + 0.8) * K, c.gy + (y + 0.7) * K), (250, 200, 60), outline=False)
+    elif kind == 'pebbles':
+        ground_shadow(c, 12, 3, 1)
+        for _ in range(5):
+            x, y, r = rnd.uniform(-10, 10), rnd.uniform(-2, 1.5), rnd.uniform(2, 4)
+            col = rnd.choice([(184, 178, 168), (196, 180, 150), (168, 164, 158)])
+            c.sphere((c.gx + (x - r) * K, c.gy + (y - r * 0.8) * K, c.gx + (x + r) * K, c.gy + (y + r * 0.4) * K), col, spec=0.2)
+    elif kind == 'tuft':
+        for _ in range(12):
+            x = rnd.uniform(-8, 8); h = rnd.uniform(7, 14); lean = rnd.uniform(-4, 4)
+            col = rnd.choice([(70, 140, 40), (96, 170, 52), (126, 196, 66)])
+            c.poly([c.P(x - 1.6, 0), c.P(x + 1.6, 0), c.P(x + lean, -h)], col, outline=False)
+            c.line([c.P(x, -1), c.P(x + lean * 0.85, -h * 0.85)], shade(col, 1.3), 0.5)
+    elif kind == 'mushroom':
+        for _ in range(3):
+            x = rnd.uniform(-8, 8); h = rnd.uniform(4, 7); r = rnd.uniform(3, 4.5)
+            c.gpoly([c.P(x - 1.0, 0), c.P(x + 1.0, 0), c.P(x + 0.8, -h), c.P(x - 0.8, -h)], (240, 230, 210), (210, 196, 170), ow=0.5)
+            c.sphere((c.gx + (x - r) * K, c.gy + (-h - r * 0.8) * K, c.gx + (x + r) * K, c.gy + (-h + r * 0.4) * K), (210, 60, 40), spec=0.3)
+            for _ in range(3):
+                px, py = x + rnd.uniform(-r * 0.5, r * 0.5), -h - rnd.uniform(0, r * 0.5)
+                c.ellipse((c.gx + (px - 0.6) * K, c.gy + (py - 0.5) * K, c.gx + (px + 0.6) * K, c.gy + (py + 0.5) * K), (255, 250, 240), outline=False)
+    elif kind == 'fern':
+        for k in range(6):
+            a = math.pi * (0.15 + k * 0.14)
+            ex, ey = math.cos(a) * -13 * (1 if k % 2 else -1) * 0.8, -math.sin(a) * 12
+            c.line([c.P(0, 0), c.P(ex, ey)], (60, 120, 40), 1.0)
+            for t in range(1, 6):
+                f = t / 6
+                px, py = ex * f, ey * f
+                c.ellipse((c.gx + (px - 2.2) * K, c.gy + (py - 0.9) * K, c.gx + (px + 2.2) * K, c.gy + (py + 0.9) * K), (78, 150, 52), ow=0.3)
+    elif kind == 'shell':
+        for _ in range(3):
+            x, y = rnd.uniform(-8, 8), rnd.uniform(-2, 1)
+            c.gpoly([c.P(x - 2.5, y), c.P(x + 2.5, y), c.P(x, y - 3.5)], (250, 230, 220), (230, 190, 180), ow=0.5)
+    c.save(os.path.join(os.path.dirname(OUT), 'terrain', f'decal_{name}.png'))
+
+
 if __name__ == '__main__':
+    for i, (nm, kind) in enumerate([('flowers_1', 'flowers'), ('flowers_2', 'flowers'), ('flowers_3', 'flowers'),
+                                    ('pebbles_1', 'pebbles'), ('pebbles_2', 'pebbles'), ('tuft_1', 'tuft'), ('tuft_2', 'tuft'),
+                                    ('mushroom_1', 'mushroom'), ('fern_1', 'fern'), ('fern_2', 'fern'), ('shell_1', 'shell')]):
+        decal(nm, kind, 300 + i)
     for k in range(1, 7):
         terrain_rock(k, 100 + k)
     round_tree('tree_1', (132, 196, 44), 1.0, seed=1)

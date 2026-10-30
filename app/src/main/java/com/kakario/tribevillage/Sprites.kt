@@ -44,7 +44,7 @@ object Sprites {
     }
 
     fun building(id: String, level: Int, constructing: Boolean): Bitmap? =
-        if (constructing) get("buildings/${id}_build") else (get("buildings/${id}_$level") ?: get("buildings/$id"))
+        if (constructing) get("buildings/${id}_build") else (get("buildings/${id}_$level") ?: get("buildings/$id") ?: get("buildings/${id}_empty"))
 
     private val variantCache = HashMap<String, List<String>>()
 

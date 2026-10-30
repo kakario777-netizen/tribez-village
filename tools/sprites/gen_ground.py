@@ -272,63 +272,55 @@ if __name__ == '__main__':
     print('ground done')
 
 
-def lush(seed, w=72, h=50, n=140, dark=(30, 84, 24), mid=(70, 140, 40), light=(168, 206, 78)):
-    """원작 같은 수북한 풀 덤불: 가운데 높고 가장자리 낮은 둥근 무더기, 아래는 짙고 끝은 밝게"""
+def lush(seed, w=72, h=50, n=34, dark=(64, 134, 42), mid=(112, 176, 56), light=(196, 224, 104)):
+    """원작처럼 가벼운 풀포기: 가늘고 긴 잎이 듬성듬성 부채꼴로 휘어 퍼짐 (사이로 바닥이 보임)"""
     rnd = random.Random(seed)
     K = 4
     W, H = w * K, h * K
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    gx, gy = W / 2, H - 7 * K
-    rx = W * 0.33
-    # 바닥 그늘 (부드럽게)
+    gx, gy = W / 2, H - 6 * K
     sh = Image.new('L', (W, H), 0)
-    ImageDraw.Draw(sh).ellipse((gx - rx * 1.05, gy - 7 * K, gx + rx * 1.05, gy + 6 * K), fill=110)
-    sh = sh.filter(ImageFilter.GaussianBlur(5 * K))
-    shadow = Image.new('RGBA', (W, H), (16, 40, 10, 0)); shadow.putalpha(sh)
+    ImageDraw.Draw(sh).ellipse((gx - W * 0.18, gy - 4 * K, gx + W * 0.18, gy + 4 * K), fill=60)
+    sh = sh.filter(ImageFilter.GaussianBlur(4 * K))
+    shadow = Image.new('RGBA', (W, H), (20, 50, 14, 0)); shadow.putalpha(sh)
     im.alpha_composite(shadow)
     lay = Image.new('RGBA', (W, H), mid + (0,)); d = ImageDraw.Draw(lay)
-    blades_ = []
+    bl = []
     for _ in range(n):
-        u = rnd.uniform(-1, 1)                        # 무더기 안 가로 위치
-        dep = rnd.uniform(-1, 1)                      # 앞뒤 (앞쪽이 나중에 그려짐)
-        bx = gx + u * rx * math.sqrt(max(0, 1 - dep * dep * 0.3))
-        by = gy + dep * 5 * K
-        hmax = (H - 12 * K) * (1 - 0.55 * u * u) * rnd.uniform(0.6, 1.0)
-        a = -math.pi / 2 + u * 0.75 + rnd.uniform(-0.25, 0.25)
-        blades_.append((dep, bx, by, hmax, a, rnd.random()))
-    blades_.sort()
-    for dep, bx, by, L, a, v in blades_:
-        front = (dep + 1) / 2
-        bend = (a + math.pi / 2) * 0.9 + rnd.uniform(-0.2, 0.2)
-        wb = rnd.uniform(2.4, 4.0) * K
-        pl, pr = [], []
-        for i in range(8):
-            t = i / 7
+        u = rnd.uniform(-1, 1)
+        bx = gx + u * W * 0.08 + rnd.uniform(-1, 1) * 2 * K      # 밑동은 한데 모임
+        a = -math.pi / 2 + u * 1.05 + rnd.uniform(-0.15, 0.15)  # 부채꼴로 퍼짐
+        L = (H - 10 * K) * (1 - 0.35 * abs(u)) * rnd.uniform(0.55, 1.0)
+        bl.append((rnd.random(), bx, a, L, u))
+    bl.sort()
+    for v, bx, a, L, u in bl:
+        bend = u * 0.9 + rnd.uniform(-0.2, 0.2)              # 바깥쪽 잎일수록 더 휘어 늘어짐
+        wb = rnd.uniform(1.4, 2.3) * K
+        pts_l, pts_r = [], []
+        for i in range(10):
+            t = i / 9
             aa = a + bend * t
-            x = bx + math.cos(a) * L * t + bend * L * t * t * 0.45
-            y = by + math.sin(a) * L * t
-            ww = wb * (1 - t) ** 0.8 * 0.5 + 0.5
+            x = bx + math.cos(a) * L * t + bend * L * t * t * 0.55
+            y = gy + math.sin(a) * L * t + abs(bend) * L * t * t * 0.35
+            ww = wb * (1 - t) ** 0.7 * 0.5 + 0.35
             nx, ny = -math.sin(aa), math.cos(aa)
-            pl.append((x + nx * ww, y + ny * ww)); pr.append((x - nx * ww, y - ny * ww))
-        # 뒤쪽·아래는 짙게, 앞쪽·밝은 잎은 연두 — 마디마다 조금씩 밝아짐 (부드러운 그라데이션)
-        tcol = 0.2 + 0.8 * (front * 0.6 + v * 0.4)
-        for i in range(7):
-            t = (i + 0.5) / 7
-            k1 = t ** 1.3
-            col = tuple(int(lerp(lerp(dark[c], mid[c], tcol), lerp(mid[c], light[c], tcol), k1)) for c in range(3))
-            d.polygon([pl[i], pl[i + 1], pr[i + 1], pr[i]], fill=col + (255,))
-    lay = lay.filter(ImageFilter.GaussianBlur(0.8 * K / 2))
-    # 밑동은 땅에 스며들게 아래쪽을 투명하게
+            pts_l.append((x + nx * ww, y + ny * ww)); pts_r.append((x - nx * ww, y - ny * ww))
+        tone = 0.35 + 0.65 * v
+        for i in range(9):
+            t = (i + 0.5) / 9
+            col = tuple(int(lerp(lerp(dark[c], mid[c], tone), lerp(mid[c], light[c], tone), t ** 1.2)) for c in range(3))
+            d.polygon([pts_l[i], pts_l[i + 1], pts_r[i + 1], pts_r[i]], fill=col + (255,))
+    lay = lay.filter(ImageFilter.GaussianBlur(0.5 * K / 2))
     al = np.asarray(lay.getchannel('A')).astype(np.float32)
     yy = np.arange(H, dtype=np.float32)[:, None]
-    fade = np.clip((gy + 4 * K - yy) / (9 * K), 0, 1)
+    fade = np.clip((gy + 3 * K - yy) / (6 * K), 0, 1)
     lay.putalpha(Image.fromarray((al * fade).astype(np.uint8)))
     im.alpha_composite(lay)
     return im.resize((w * 4, h * 4), Image.LANCZOS)
 
 
 if __name__ == '__main__':
-    for i, kw in enumerate([dict(), dict(w=60, h=42, n=110), dict(w=84, h=56, n=180), dict(w=56, h=40, n=100, light=(150, 196, 70)),
-                            dict(w=90, h=48, n=190), dict(w=66, h=52, n=150, light=(186, 214, 92))], 1):
+    for i, kw in enumerate([dict(), dict(w=60, h=44, n=26), dict(w=80, h=56, n=44), dict(w=54, h=40, n=22, light=(176, 214, 92)),
+                            dict(w=76, h=46, n=38), dict(w=64, h=54, n=30, light=(206, 228, 116))], 1):
         lush(100 + i, **kw).save(os.path.join(OUT, f'decal_lush_{i}.png'))
     print('lush done')

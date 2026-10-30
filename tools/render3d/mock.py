@@ -41,9 +41,9 @@ DEC = SPR + 'terrain/decal_'
 for ty in range(N):
     for tx in range(N):
         lz = vn(tx * 0.17 + 3.3, ty * 0.17, 21) * 0.7 + vn(tx * 0.5, ty * 0.5, 22) * 0.3
-        if lz > 0.6:
-            for k in range(3):
-                if rnd.random() > 0.25 + (lz - 0.6) * 3: continue
+        if lz > 0.64:
+            for k in range(4):
+                if rnd.random() > 0.38 + (lz - 0.64) * 3: continue
                 sp = Image.open(DEC + 'lush_%d.png' % (1 + rnd.randrange(6)))
                 w = sp.width / 4 * (0.42 + rnd.random() * 0.22) * K; h = w * sp.height / sp.width
                 ox, oy = 0.1 + rnd.random() * 0.8, 0.1 + rnd.random() * 0.8

@@ -424,12 +424,12 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 // 빈 땅은 매끈하게, 사이사이 돌멩이·풀포기·꽃 드문드문 + 군데군데 수북한 풀 무더기
                 val lushZone = vnoise(x * 0.17f + 3.3f, y * 0.17f, 21) * 0.7f + vnoise(x * 0.5f, y * 0.5f, 22) * 0.3f
                 val dense = lushZone > 0.64f
-                for (k in 0 until (if (dense) 3 else 1)) {
+                for (k in 0 until (if (dense) 4 else 1)) {
                     val roll = hash(x, y, 31 + k * 7)
                     val pick = hash(x, y, 32 + k * 7)
                     val name = when {
                         dense && (tt == Terrain.GRASS || tt == Terrain.FLOWER) ->
-                            if (roll < 0.25f + (lushZone - 0.64f) * 3f) "lush_${1 + (pick * 61).toInt() % 6}" else null
+                            if (roll < 0.38f + (lushZone - 0.64f) * 3f) "lush_${1 + (pick * 61).toInt() % 6}" else null
                         tt == Terrain.GRASS -> if (k == 0 && roll < 0.075f) when {
                             pick < 0.38f -> "tuft_${1 + (pick * 97).toInt() % 6}"
                             pick < 0.62f -> "stone_${1 + (pick * 53).toInt() % 4}"

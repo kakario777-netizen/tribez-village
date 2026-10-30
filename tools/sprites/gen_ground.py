@@ -24,6 +24,24 @@ def fbm(seed, octs=((3, 1.0), (7, 0.55), (16, 0.3), (40, 0.15))):
     return (n - n.min()) / (n.max() - n.min() + 1e-6)
 
 
+from scipy import ndimage
+
+
+def org(seed, sigma, size=S, warp=0.0, wsig=None):
+    """격자 흔적 없는 둥글고 불규칙한 얼룩 노이즈 (이음매 없음, 0..1)"""
+    rng = np.random.default_rng(seed)
+    n = ndimage.gaussian_filter(rng.random((size, size)).astype(np.float32), sigma, mode='wrap')
+    if warp:
+        ws = wsig or sigma * 1.5
+        wx = ndimage.gaussian_filter(rng.random((size, size)).astype(np.float32), ws, mode='wrap')
+        wy = ndimage.gaussian_filter(rng.random((size, size)).astype(np.float32), ws, mode='wrap')
+        wx = (wx - wx.mean()) / (wx.std() + 1e-6); wy = (wy - wy.mean()) / (wy.std() + 1e-6)
+        yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+        n = ndimage.map_coordinates(n, [yy + wy * warp, xx + wx * warp], order=1, mode='grid-wrap')
+    n = (n - n.mean()) / (n.std() + 1e-6)
+    return np.clip(0.5 + n * 0.18, 0, 1)
+
+
 def lerp(a, b, t):
     return a + (b - a) * t
 
@@ -99,8 +117,8 @@ def fuzz(img, n, seed, k=2):
 
 def ground(seed, stops, n_fuzz, extra=None, name='grass'):
     """원작처럼 매끈한 바닥: 부드럽고 불규칙한 색 얼룩 + 옅은 솜털 결"""
-    t = fbm(seed, ((3, 1.0), (7, 0.8), (15, 0.45), (34, 0.2)))
-    t = np.clip(t * 0.85 + fbm(seed + 50, ((9, 1.0), (22, 0.4))) * 0.25 - 0.05, 0, 1)
+    t = org(seed, 60, warp=30) * 0.6 + org(seed + 1, 22, warp=10) * 0.28 + org(seed + 2, 6) * 0.12
+    t = np.clip((t - 0.5) * 0.95 + 0.5, 0, 1)
     cols = palette_map(t, stops)
     img = Image.fromarray(cols.astype(np.uint8), 'RGB').convert('RGBA')
     fuzz(img, n_fuzz, seed + 1)
@@ -222,7 +240,20 @@ def fern(seed, w=70, h=54):
     return im.resize((w * 4, h * 4), Image.LANCZOS)
 
 
+def macro(seed=21, size=512):
+    """게임에서 크게·비스듬히 한 겹 더 얹는 큰 얼룩 (반복 무늬를 깨뜨림): 밝은 풀밭/짙은 풀밭만 군데군데"""
+    t = org(seed, 40, size, warp=24) * 0.85 + org(seed + 1, 14, size, warp=8) * 0.15
+    t = (t - 0.5) * 2.2 + 0.5
+    light = np.clip((t - 0.58) / 0.4, 0, 1) ** 1.5; dark = np.clip((0.42 - t) / 0.4, 0, 1) ** 1.5
+    out = np.zeros((size, size, 4), np.float32)
+    out[..., :3] = np.where(light[..., None] > dark[..., None], np.array([150, 196, 70]), np.array([38, 98, 28]))
+    out[..., 3] = 0
+    out[..., 3] = np.maximum(light, dark) * 95
+    Image.fromarray(out.astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'grass_macro.png'))
+
+
 if __name__ == '__main__':
+    macro()
     G = [(0.0, (46, 112, 30)), (0.3, (66, 140, 38)), (0.62, (92, 162, 48)), (0.85, (122, 178, 58)), (1.0, (150, 190, 70))]
     ground(11, G, 16000, name='grass')
     ground(12, G, 16000, extra=lambda im, c: flowers(im, c, n=160), name='flower')

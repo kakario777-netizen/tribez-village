@@ -28,16 +28,15 @@ def vn(x, y, s):
     ux, uy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
     a = h(i, j) + (h(i + 1, j) - h(i, j)) * ux; b = h(i, j + 1) + (h(i + 1, j + 1) - h(i, j + 1)) * ux
     return a + (b - a) * uy
-ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
-for ty in range(N):
-    for tx in range(N):
-        f = vn(tx * 0.09 + 3, ty * 0.09, 7) * 0.6 + vn(tx * 0.27, ty * 0.27, 8) * 0.3 + vn(tx * 0.8, ty * 0.8, 9) * 0.1
-        k = max(0, min(1, (f - 0.5) * 1.8 + 0.5))
-        col = tuple(int(a + (b - a) * k) for a, b in zip((44, 112, 30), (140, 186, 60)))
-        cx, cy = sx(tx + 0.5, ty + 0.5), sy(tx + 0.5, ty + 0.5)
-        od.ellipse((cx - 32 * K * 0.7, cy - 16 * K * 0.7, cx + 32 * K * 0.7, cy + 16 * K * 0.7), fill=col + (60,))
-ov = ov.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(5 * K))
-mm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); mm.paste(ov, (0, 0), mask); im.alpha_composite(mm)
+import numpy as np
+mac = np.asarray(Image.open(SPR + 'terrain/grass_macro.png').convert('RGBA'))
+sc = 3.7 * K / 2          # 게임: 질감 1px = 지형 0.5 기본px
+ang = math.radians(23)
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+u = (np.cos(ang) * xx + np.sin(ang) * yy) / sc; v = (-np.sin(ang) * xx + np.cos(ang) * yy) / sc
+mi = mac[(v.astype(int)) % mac.shape[0], (u.astype(int)) % mac.shape[1]]
+mm = Image.fromarray(mi, 'RGBA').filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(2))
+m2 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); m2.paste(mm, (0, 0), mask); im.alpha_composite(m2)
 DEC = SPR + 'terrain/decal_'
 for ty in range(N):
     for tx in range(N):

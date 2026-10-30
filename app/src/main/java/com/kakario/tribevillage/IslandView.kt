@@ -250,6 +250,8 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         seaDist = d
     }
 
+    private fun isMeadow(t: Char) = t == Terrain.GRASS || t == Terrain.FLOWER || t == Terrain.FOREST || t == Terrain.ROCK
+
     /** 원작처럼 넓게 번지는 짙은 풀밭 ↔ 햇살 받은 풀밭 얼룩 (질감 위에 반투명으로 얹음) */
     private fun meadow(x: Int, y: Int, shade: Float): Int {
         val f = (vnoise(x * 0.09f, y * 0.09f, 7) * 0.6f + vnoise(x * 0.27f, y * 0.27f, 8) * 0.3f + vnoise(x * 0.8f, y * 0.8f, 9) * 0.1f)
@@ -370,7 +372,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 p.shader = sh; p.color = Color.WHITE
                 tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.shader = null
-                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else 60
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 150 else if (isMeadow(tt)) 0 else 60
                 tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, p)
                 p.alpha = 255
             } else {
@@ -394,7 +396,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
                 p.shader = sh; p.color = Color.WHITE; p.alpha = 130
                 c.drawOval(oval, p)
                 p.shader = null
-                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else 50
+                p.color = col; p.alpha = if (tt == Terrain.SEA) 90 else if (isMeadow(tt)) 0 else 50
                 c.drawOval(oval, p)
             } else {
                 p.color = col; p.alpha = 110
@@ -402,6 +404,16 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
             }
         }
         p.alpha = 255
+        // 2.3) 큰 풀밭 얼룩: 질감과 다른 크기·각도로 한 겹 더 얹어 반복 무늬(바둑판)를 깨뜨림
+        Sprites.get("terrain/grass_macro")?.let { mb ->
+            val mm = Matrix().apply { setScale(texScale * 3.7f, texScale * 3.7f); postRotate(23f) }
+            val ms = BitmapShader(mb, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT).apply { setLocalMatrix(mm) }
+            val mp = Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = ms; style = Paint.Style.FILL_AND_STROKE; strokeWidth = 1.5f }
+            for (i in tiles) {
+                val x = tx(i); val y = ty(i)
+                if (isMeadow(t(x, y))) tdiamondNew(c, x.toFloat(), y.toFloat(), 1f, 1f, mp)
+            }
+        }
         // 2.5) 바닥 장식 그림 (꽃무더기·자갈·풀포기·버섯·고사리·조개)
         if (detail) {
             val bp = Paint(Paint.FILTER_BITMAP_FLAG)

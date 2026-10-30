@@ -47,3 +47,9 @@
 - `features.json` 기능 구현 현황
 
 자세한 출처·추정값 목록은 [docs/DATA_NOTES.md](docs/DATA_NOTES.md)
+
+## 그래픽 생성기 (업데이트마다 조금씩 개선)
+`tools/sprites/` 의 파이썬 스크립트가 고해상도 PNG(게임 기본 크기의 3배)를 그려서 `assets/sprites` 에 넣음
+- `gen_buildings.py` 기본 건물: 본관 1~5, 오두막·멋진 오두막·나무꾼·주점 1~4레벨, 창고 1~7, 가마솥, 식당, 건설 중
+- `gen_nature.py` 나무 5종(둥근 나무·침엽수), 사과나무, 큰 나무, 그루터기, 덤불, 산딸기(빈 것), 풀, 돌, 큰 돌
+- `preview.py` 확인용 시트

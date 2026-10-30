@@ -923,7 +923,7 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         val gy = sy(x + d.w / 2f, y + d.h / 2f)
         if (gx < -120 || gx > width + 120 || gy < -40 || gy > height + 160) return
 
-        val sprite = Sprites.obstacle(d.id)
+        val sprite = Sprites.obstacle(d.id, o.uid, o.state == "regrow")
         var topY = gy - L(40f)
         if (sprite != null) {
             val fw = (sx(x + d.w, y) - sx(x, y + d.h)) * 1.1f
@@ -1303,7 +1303,13 @@ class IslandView(ctx: Context, private val game: GameState) : View(ctx) {
         stroke.color = if (ok) Color.rgb(40, 160, 40) else Color.rgb(190, 30, 30); stroke.strokeWidth = 2f * density
         canvas.drawPath(path, stroke)
         val save = canvas.saveLayerAlpha(null, 175)
-        drawBuildingArt(canvas, d, x, y, 1, false, 1f, null)
+        val sp = Sprites.building(d.id, 1, false)
+        if (sp != null) {
+            val fw = sx(x + d.w, y) - sx(x, y + d.h)
+            val shp = fw * sp.height / sp.width
+            val cxp = (sx(x, y + d.h) + sx(x + d.w, y)) / 2f
+            canvas.drawBitmap(sp, null, RectF(cxp - fw / 2f, sy(x + d.w, y + d.h) - shp, cxp + fw / 2f, sy(x + d.w, y + d.h)), bmpPaint)
+        } else drawBuildingArt(canvas, d, x, y, 1, false, 1f, null)
         canvas.restoreToCount(save)
         // 끌어서 옮길 수 있다는 표시
         text.textSize = L(14f)

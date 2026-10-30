@@ -105,9 +105,6 @@ for y in range(N):
         t = 'big_tree' if rr < 0.03 else 'stone' if rr < 0.06 else 'bush' if rr < 0.12 else 'berry_bush' if rr < 0.14 else 'apple_tree' if rr < 0.17 else 'tree'
         if try_place(t, x, y, False):
             obstacles.append([t, x, y, u])
-json.dump({'buildings': [b[:4] for b in buildings], 'obstacles': obstacles, 'start': [X0, Y0, X1, Y1]},
-          open(os.path.join(DATA, 'objects_ancients.json'), 'w'), separators=(',', ':'))
-print('objects', len(obstacles))
 
 # ---------------- 바닥 장식 ----------------
 def h01(x, y, s):
@@ -123,6 +120,30 @@ def vnoise(x, y, s):
     b = h01(i, j + 1, s) + (h01(i + 1, j + 1, s) - h01(i, j + 1, s)) * ux
     return a + (b - a) * uy
 
+
+# ---------------- 풀(치워야 하는 장애물): 원작처럼 군데군데 수북한 풀밭 — 풀을 뽑아야 그 자리에 지을 수 있음
+gk = 0
+for y in range(N):
+    for x in range(N):
+        c = T[y, x]
+        if c not in ',*' or used[y, x]:
+            continue
+        lz = vnoise(x * 0.17 + 3.3, y * 0.17, 21) * 0.7 + vnoise(x * 0.5, y * 0.5, 22) * 0.3
+        inside = in_start(x, y)
+        p_ = 0.0
+        if lz > 0.6:
+            p_ = 0.35 + (lz - 0.6) * 2.5
+        if inside:
+            p_ = max(p_, 0.07)          # 시작 영토는 여기저기 풀이 있게
+        if h01(x, y, 91) < min(0.8, p_):
+            used[y, x] = True
+            if inside:
+                obstacles.append(['grass', x, y, uid]); uid += 1
+            else:
+                obstacles.append(['grass', x, y, 2_000_000 + gk]); gk += 1
+json.dump({'buildings': [b[:4] for b in buildings], 'obstacles': obstacles, 'start': [X0, Y0, X1, Y1]},
+          open(os.path.join(DATA, 'objects_ancients.json'), 'w'), separators=(',', ':'))
+print('objects', len(obstacles), 'grass', gk)
 
 SIZES = {}
 def size(name):
@@ -148,7 +169,7 @@ for y in range(N):
                 w = sz * 2.6
                 add(f'rock_{v}', bx(x + ox, y + oy), by(x + ox, y + oy) + sz * 0.35, w)
             continue
-        if used[y, x] and not in_start(x, y):
+        if used[y, x]:
             continue
         lz = vnoise(x * 0.17 + 3.3, y * 0.17, 21) * 0.7 + vnoise(x * 0.5, y * 0.5, 22) * 0.3
         dense = lz > 0.64
@@ -156,7 +177,7 @@ for y in range(N):
             roll, pick = h01(x, y, 31 + kk * 7), h01(x, y, 32 + kk * 7)
             name = None
             if dense and c in ',*':
-                if roll < 0.38 + (lz - 0.64) * 3: name = f'decal_lush_{1 + int(pick * 61) % 6}'
+                name = None             # 수북한 풀은 이제 치울 수 있는 장애물(grass)로 따로 배치
             elif c == ',':
                 if kk == 0 and roll < 0.075:
                     name = (f'decal_tuft_{1 + int(pick * 97) % 6}' if pick < 0.38 else f'decal_stone_{1 + int(pick * 53) % 4}' if pick < 0.62

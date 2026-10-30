@@ -40,12 +40,52 @@ static func box(bg: Color, edge: Color, radius: int = 16, border: int = 3, pad: 
 	return sb
 
 
-static func parchment(radius: int = 18) -> StyleBoxFlat:
-	return box(PARCH, PARCH_EDGE, radius, 4, 16)
+## 그림으로 된 9칸 늘이기 테두리 (원작풍 나무 테두리 양피지·금테 파란 창·버튼)
+static func tex_box(name: String, margin: int, pad: int = 14, modulate: Color = Color.WHITE) -> StyleBox:
+	var t: Texture2D = load("res://assets/sprites/ui/%s.png" % name) if ResourceLoader.exists("res://assets/sprites/ui/%s.png" % name) else null
+	if t == null:
+		return box(PARCH, PARCH_EDGE, 16, 3, pad)
+	var sb := StyleBoxTexture.new()
+	sb.texture = t
+	sb.texture_margin_left = margin
+	sb.texture_margin_right = margin
+	sb.texture_margin_top = margin
+	sb.texture_margin_bottom = margin
+	sb.content_margin_left = pad
+	sb.content_margin_right = pad
+	sb.content_margin_top = pad * 0.75
+	sb.content_margin_bottom = pad * 0.75
+	sb.modulate_color = modulate
+	return sb
 
 
-static func blue_panel(radius: int = 18) -> StyleBoxFlat:
-	return box(BLUE, GOLD, radius, 4, 16)
+static func parchment(_radius: int = 18) -> StyleBox:
+	return tex_box("panel_parch", 34, 26)
+
+
+static func blue_panel(_radius: int = 18) -> StyleBox:
+	return tex_box("panel_blue", 34, 26)
+
+
+static func card() -> StyleBox:
+	return tex_box("panel_card", 18, 12)
+
+
+static func pill_box() -> StyleBox:
+	var sb := tex_box("pill", 22, 10)
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	return sb
+
+
+static func icon(name: String, size: int = 32) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = load("res://assets/sprites/ui/icon_%s.png" % name)
+	r.custom_minimum_size = Vector2(size, size)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
 
 
 static func label(t: String, size: int = 20, color: Color = INK, wrap: bool = false) -> Label:
@@ -75,9 +115,10 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_pressed_color", Color(1, 1, 0.85))
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
 	b.add_theme_constant_override("outline_size", 5)
-	var c: Array = BTN.get(kind, BTN["teal"])
-	var n := box(c[0], c[1], 14, 3, 12)
-	var p := box(c[1], c[1].darkened(0.25), 14, 3, 12)
+	var n := tex_box("btn_" + kind, 24, 16)
+	var p := tex_box("btn_" + kind, 24, 16, Color(0.78, 0.78, 0.78))
+	n.content_margin_top = 8; n.content_margin_bottom = 12
+	p.content_margin_top = 10; p.content_margin_bottom = 10
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", n)
 	b.add_theme_stylebox_override("focus", n)
@@ -98,8 +139,8 @@ static func square(icon: String, size: int = 60, cb: Callable = Callable(), font
 	b.add_theme_color_override("font_color", Color.WHITE)
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 5)
-	var n := box(Color8(78, 140, 148), Color8(214, 178, 96), 12, 3, 4)
-	var p := box(Color8(38, 84, 92), Color8(214, 178, 96), 12, 3, 4)
+	var n := tex_box("slot", 24, 4)
+	var p := tex_box("slot", 24, 4, Color(0.75, 0.75, 0.75))
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", n)
 	b.add_theme_stylebox_override("focus", n)

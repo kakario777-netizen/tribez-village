@@ -81,7 +81,7 @@ jobs:
           cd godot
           run() { timeout 150 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver opengl3 --resolution 1600x900 -- --shot=$GITHUB_WORKSPACE/$1.png $2 > /tmp/$1.log 2>&1; }
           run shot "" & run shot_far --zoom=far & run shot_near --zoom=near &
-          run shot_store --ui=store & run shot_building --ui=building & run shot_quest --ui=quest & run shot_work --ui=work &
+          run shot_store --ui=store & run shot_building --ui=building & run shot_quest --ui=quest & run shot_work --ui=work & run shot_explore --ui=explore &
           wait
           grep -h -E "SCRIPT ERROR|ERROR:" /tmp/shot*.log | head -10 || true
           ls -la $GITHUB_WORKSPACE/shot*.png

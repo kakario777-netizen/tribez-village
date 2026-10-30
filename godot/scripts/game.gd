@@ -9,9 +9,10 @@ signal building_added(uid: int)
 signal obstacle_removed(uid: int)
 signal obstacle_changed(uid: int)
 signal world_reset()
+signal areas_changed()
 
 const SPEEDS := [1, 10, 60, 600]
-const SAVE_VERSION := 100
+const SAVE_VERSION := 101
 const SAVE_PATH := "user://save.json"
 const SCENERY_UID := 1000000
 
@@ -32,6 +33,9 @@ var active_quests: Dictionary = {} # qid → Array[int] (순서 유지)
 var quest_order: Array = []
 var done_quests: Array = []
 var seen_quests: Array = []
+var allow_max_zoom := false        # 설정: 최대 확대 허용
+var explore: Dictionary = {}       # 진행 중인 영토 탐험 {tid,uid,state,jobStart,jobEnd,jobDur,jobWorkers,arrived}
+const EXPLORE_UID := 900000
 
 var _bgrid := PackedInt32Array()
 var _ogrid := PackedInt32Array()
@@ -75,6 +79,8 @@ func busy_workers() -> int:
 	for o in obstacles.values():
 		if o["state"] == "work":
 			s += int(o["jobWorkers"])
+	if not explore.is_empty():
+		s += int(explore["jobWorkers"])
 	return s
 
 
@@ -135,7 +141,7 @@ func max_count(def: Dictionary) -> int:
 
 # ================================================================ 새 게임 / 숲
 func new_game() -> void:
-	buildings.clear(); obstacles.clear(); areas.clear(); _b_by_uid.clear()
+	buildings.clear(); obstacles.clear(); areas.clear(); _b_by_uid.clear(); explore = {}
 	active_quests.clear(); quest_order.clear(); done_quests.clear(); seen_quests.clear()
 	clock = 0.0
 	gold = int(Data.start_res.get("gold", 800))
@@ -333,6 +339,46 @@ func _add_xp(v: int) -> void:
 			break
 
 
+# ================================================================ 일꾼 도착 방식 작업
+## 일을 맡기면 시간은 바로 흐르지 않음: 주민이 달려가 도착해야 시작 (jobStart < 0 = 기다리는 중)
+func _begin_job(j: Dictionary, dur: float, workers: int) -> void:
+	j["jobDur"] = dur
+	j["jobWorkers"] = workers
+	j["arrived"] = 0
+	j["jobStart"] = -1.0
+	j["jobEnd"] = 1e18
+	if workers <= 0:
+		_start_timer(j)
+
+
+func _start_timer(j: Dictionary) -> void:
+	j["jobStart"] = clock
+	j["jobEnd"] = clock + float(j.get("jobDur", 0.0))
+
+
+func is_waiting(j: Dictionary) -> bool:
+	return float(j.get("jobStart", 0.0)) < 0.0
+
+
+## 주민 한 명이 일터에 도착
+func arrive(uid: int) -> void:
+	var j := job_by_uid(uid)
+	if j.is_empty() or not is_waiting(j):
+		return
+	j["arrived"] = int(j.get("arrived", 0)) + 1
+	if int(j["arrived"]) >= int(j["jobWorkers"]):
+		_start_timer(j)
+
+
+func job_by_uid(uid: int) -> Dictionary:
+	if not explore.is_empty() and int(explore["uid"]) == uid:
+		return explore
+	var b := building_by_uid(uid)
+	if not b.is_empty():
+		return b
+	return obstacles.get(uid, {})
+
+
 # ================================================================ 건설
 func build_block(def: Dictionary) -> String:
 	if not def["implemented"]: return "구현 안됨"
@@ -366,7 +412,7 @@ func build(def: Dictionary, x: int, y: int) -> bool:
 		_finish_construct(b)
 	else:
 		b["state"] = "construct"
-		b["jobStart"] = clock; b["jobEnd"] = clock + float(l["time"]); b["jobWorkers"] = int(l["workers"])
+		_begin_job(b, float(l["time"]), int(l["workers"]))
 	building_added.emit(int(b["uid"]))
 	_event("build", def["id"])
 	return true
@@ -408,7 +454,7 @@ func upgrade(b: Dictionary) -> bool:
 		_event("upgrade", b["type"])
 	else:
 		b["state"] = "upgrade"
-		b["jobStart"] = clock; b["jobEnd"] = clock + float(l["time"]); b["jobWorkers"] = int(l["workers"])
+		_begin_job(b, float(l["time"]), int(l["workers"]))
 	return true
 
 
@@ -440,7 +486,7 @@ func start_deal(b: Dictionary, d: Dictionary) -> bool:
 	pay(d["cost"])
 	b["state"] = "deal"
 	b["dealId"] = d["id"]
-	b["jobStart"] = clock; b["jobEnd"] = clock + float(d["time"]); b["jobWorkers"] = int(d["workers"])
+	_begin_job(b, float(d["time"]), int(d["workers"]))
 	_event("deal", b["type"], d["id"])
 	return true
 
@@ -495,6 +541,7 @@ func speed_up(b: Dictionary) -> void:
 	if gems < c:
 		message.emit("💎 보석이 부족해요"); return
 	gems -= c
+	b["jobStart"] = clock
 	b["jobEnd"] = clock
 	tick(0.0)
 
@@ -518,8 +565,82 @@ func work_obstacle(o: Dictionary) -> bool:
 	var d := odef(o)
 	pay(d["cost"])
 	o["state"] = "work"
-	o["jobStart"] = clock; o["jobEnd"] = clock + float(d["time"]); o["jobWorkers"] = int(d["workers"])
+	_begin_job(o, float(d["time"]), int(d["workers"]))
 	return true
+
+
+# ================================================================ 영토 탐험 (구름 걷기)
+func territory_by_id(tid: String) -> Dictionary:
+	for t in Data.territories:
+		if t["id"] == tid:
+			return t
+	return {}
+
+
+func territory_open(t: Dictionary) -> bool:
+	var a: Rect2i = t["area"]
+	return is_unlocked(a.position.x, a.position.y)
+
+
+## 이미 연 땅에 맞닿은 영토만 탐험 가능 (원작처럼)
+func territory_adjacent(t: Dictionary) -> bool:
+	var a: Rect2i = t["area"]
+	for x in range(a.position.x - 1, a.end.x + 1):
+		if is_unlocked(x, a.position.y - 1) or is_unlocked(x, a.end.y):
+			return true
+	for y in range(a.position.y, a.end.y):
+		if is_unlocked(a.position.x - 1, y) or is_unlocked(a.end.x, y):
+			return true
+	return false
+
+
+func explore_block(t: Dictionary) -> String:
+	if t.is_empty(): return "영토 정보가 없어요"
+	if territory_open(t): return "이미 연 땅이에요"
+	if not explore.is_empty(): return "다른 영토를 탐험 중이에요"
+	if not territory_adjacent(t): return "연 땅과 맞닿은 영토부터 탐험할 수 있어요"
+	if free_workers() < int(t["workers"]): return "쉬는 일꾼 %d명 필요" % int(t["workers"])
+	if gold < int(t["gold"]): return "골드 %s 부족" % Data.fmt_num(int(t["gold"]) - gold)
+	return ""
+
+
+func start_explore(t: Dictionary) -> bool:
+	var block := explore_block(t)
+	if block != "":
+		message.emit(block); return false
+	gold -= int(t["gold"])
+	explore = {"tid": t["id"], "uid": EXPLORE_UID, "state": "work"}
+	_begin_job(explore, float(t["time"]), int(t["workers"]))
+	message.emit("🧭 %s 탐험을 시작해요" % t["name"])
+	return true
+
+
+## 보석으로 바로 열기
+func explore_now(t: Dictionary) -> bool:
+	if t.is_empty() or territory_open(t): return false
+	if not territory_adjacent(t):
+		message.emit("연 땅과 맞닿은 영토부터 탐험할 수 있어요"); return false
+	if gems < int(t["gems"]):
+		message.emit("💎 보석이 부족해요"); return false
+	gems -= int(t["gems"])
+	if not explore.is_empty() and explore["tid"] == t["id"]:
+		explore = {}
+	_unlock(t)
+	return true
+
+
+func _finish_explore() -> void:
+	var t := territory_by_id(explore["tid"])
+	explore = {}
+	if not t.is_empty():
+		_unlock(t)
+
+
+func _unlock(t: Dictionary) -> void:
+	areas.append(t["area"])
+	message.emit("☀ %s 구름이 걷혔어요!" % t["name"])
+	areas_changed.emit()
+	_event("expand", t["id"])
 
 
 # ================================================================ 시간 진행
@@ -546,6 +667,8 @@ func tick(game_seconds: float) -> void:
 					_event("upgrade", b["type"])
 				"deal":
 					b["state"] = "ready"; b["jobWorkers"] = 0
+	if not explore.is_empty() and not is_waiting(explore) and clock >= float(explore["jobEnd"]):
+		_finish_explore()
 	var done: Array = []
 	for o in obstacles.values():
 		if o["state"] == "work" and clock >= float(o["jobEnd"]):
@@ -686,7 +809,8 @@ func save_game() -> void:
 			aq[qid] = active_quests[qid]
 	var o := {"v": SAVE_VERSION, "gold": gold, "gems": gems, "food": food, "wood": wood, "xp": xp, "level": level,
 		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
-		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests}
+		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
+		"maxZoom": allow_max_zoom, "explore": explore}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(o))
@@ -710,16 +834,23 @@ func load_game() -> bool:
 			continue
 		buildings.append({"uid": int(b["uid"]), "type": str(b["type"]), "x": int(b["x"]), "y": int(b["y"]),
 			"level": int(b["level"]), "state": str(b["state"]), "jobStart": float(b["jobStart"]), "jobEnd": float(b["jobEnd"]),
-			"jobWorkers": int(b["jobWorkers"]), "dealId": str(b.get("dealId", "")), "taxAt": float(b.get("taxAt", 0.0))})
+			"jobWorkers": int(b["jobWorkers"]), "dealId": str(b.get("dealId", "")), "taxAt": float(b.get("taxAt", 0.0)),
+			"jobDur": float(b.get("jobDur", 0.0)), "arrived": 0})
 	obstacles.clear()
 	for o in d["obstacles"]:
 		if not Data.obstacle_defs.has(str(o["type"])):
 			continue
 		var ob := _new_obstacle(int(o["uid"]), str(o["type"]), int(o["x"]), int(o["y"]))
 		ob["state"] = str(o["state"]); ob["jobStart"] = float(o["jobStart"]); ob["jobEnd"] = float(o["jobEnd"])
-		ob["jobWorkers"] = int(o["jobWorkers"])
+		ob["jobWorkers"] = int(o["jobWorkers"]); ob["jobDur"] = float(o.get("jobDur", 0.0))
 		obstacles[int(ob["uid"])] = ob
 	_add_scenery()
+	allow_max_zoom = bool(d.get("maxZoom", false))
+	explore = d.get("explore", {}) if d.get("explore", {}) is Dictionary else {}
+	# 저장 당시 걸어가던 일은 다시 걸어가게
+	for j in buildings + obstacles.values() + ([explore] if not explore.is_empty() else []):
+		if float(j.get("jobStart", 0.0)) < 0.0:
+			j["arrived"] = 0
 	active_quests.clear(); quest_order.clear()
 	for qid in d.get("order", []):
 		var k := str(qid)

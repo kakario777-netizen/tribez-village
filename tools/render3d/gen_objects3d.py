@@ -2,7 +2,7 @@
 python3 tools/render3d/gen_objects3d.py <KayKit 저장소들이 들어 있는 assets/ 의 부모 폴더>
 결과는 godot/assets/sprites/ (buildings/, obstacles/, terrain/rock_N, cloud_N)
 """
-import glob, json, os, subprocess, sys
+import glob, json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -112,9 +112,9 @@ def obstacle(fname, n, parts, extras=()):
     JOBS.append(dict(spec=spec, size=(W, H), out='obstacles/' + fname, crop=True))
 
 
-def free(fname, size, parts, shadow=True, light=LIGHT):
+def free(fname, size, parts, shadow=True, light=LIGHT, extras=()):
     W, H = size
-    spec = dict(w=W * SS, h=H * SS, fit=True, parts=parts, shadowGround=shadow, light=light, shadowSize=4)
+    spec = dict(w=W * SS, h=H * SS, fit=True, parts=parts, shadowGround=shadow, light=light, shadowSize=4, extras=list(extras))
     JOBS.append(dict(spec=spec, size=(W, H), out=fname, crop=True, trim=True))
 
 
@@ -214,6 +214,26 @@ for i, parts in enumerate([[P('rock_single_A', 0.5, tint=W_)],
                            [P('rock_single_B', 0.4, tint=W_), P('rock_single_A', 0.22, (-0.3, 0.2), tint=W_, rot=2.0)],
                            [P('rock_single_E', 0.55, tint=W_, scale=1.0)]], 1):
     free(f'terrain/decal_stone_{i}.png', (220, 170), parts)
+# 잠긴 땅을 덮는 뭉게구름 (구 여러 개를 뭉쳐 3D로 렌더 — 위는 밝고 아래는 푸른 그늘)
+CLOUD_LIGHT = dict(dir=[-2.5, 8, 3.5], sky=0xffffff, ground=0x6f86bc, hemi=1.55, sunI=2.2, sun=0xfff3e2, fill=0.2)
+for i in range(1, 9):
+    rnd_ = random.Random(500 + i)
+    blobs = []
+    base = []
+    for k in range(rnd_.randint(4, 6)):
+        a_ = rnd_.uniform(0, 6.283); rr = rnd_.uniform(0, 0.75)
+        r = rnd_.uniform(0.34, 0.5) * (1.1 - rr * 0.3)
+        base.append((math.cos(a_) * rr * 1.15, r * 0.45 + rnd_.uniform(0, 0.15), math.sin(a_) * rr * 0.75, r))
+    for (x, y, z, r) in base:
+        blobs.append(dict(type='sphere', mat=9, detail=4, r=r, pos=[x, y, z], color=[0.96, 0.97, 1.0]))
+    # 겉에 작은 뭉게 덩어리를 잔뜩 (꽃양배추처럼)
+    for k in range(rnd_.randint(34, 50)):
+        x, y, z, r = rnd_.choice(base)
+        th = rnd_.uniform(0, 6.283); ph = rnd_.uniform(-0.15, 1.35)
+        d = (math.cos(th) * math.cos(ph), math.sin(ph), math.sin(th) * math.cos(ph))
+        rs = r * rnd_.uniform(0.28, 0.55)
+        blobs.append(dict(type='sphere', mat=9, detail=3, r=rs, pos=[x + d[0] * r * 0.92, y + d[1] * r * 0.92, z + d[2] * r * 0.92], color=[0.97, 0.98, 1.0]))
+    free(f'fog/puff_{i}.png', (420, 300), [], shadow=False, light=CLOUD_LIGHT, extras=blobs)
 # 구름
 for i, (n, rot) in enumerate([('cloud_big', 0), ('cloud_small', 0), ('cloud_big', 2.2)], 1):
     free(f'cloud_{i}.png', (512, 340), [P(n, 1.0, rot=rot)], shadow=False, light=dict(dir=[-2, 10, 4], hemi=1.6))
@@ -228,7 +248,7 @@ subprocess.run(['node', os.path.join(HERE, 'render.js'), jf], check=True, env=di
 for j in JOBS:
     dst = os.path.join(SPR, j['out'])
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    im = finish(j['tmp'], j['size'], out=dst, ow=1 if 'cloud' not in dst else 0)
+    im = finish(j['tmp'], j['size'], out=dst, ow=0 if ('cloud' in dst or '/fog/' in dst) else 1)
     a = np.asarray(im.getchannel('A'))
     rows = np.where(a.max(1) > 8)[0]
     if j.get('trim'):
@@ -236,5 +256,11 @@ for j in JOBS:
         im = im.crop((cols[0], rows[0], cols[-1] + 1, rows[-1] + 1))
     elif len(rows):
         im = im.crop((0, max(0, rows[0] - 4), im.width, im.height))   # 위쪽 빈칸만 잘라냄 (아래 기준점 유지)
+    if '/fog/' in dst:
+        # 구름은 경계가 칼같지 않게 부드럽게 (구 이음매를 흐리게)
+        from PIL import ImageFilter
+        rgb = im.convert('RGB').filter(ImageFilter.GaussianBlur(2.6))
+        al = im.getchannel('A').filter(ImageFilter.GaussianBlur(1.4))
+        im = Image.merge('RGBA', (*rgb.split(), al))
     im.save(dst)
 print('objects3d done', len(JOBS))

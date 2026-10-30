@@ -157,7 +157,7 @@ func _build_top_left() -> void:
 	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d · 새 집은 (주민 + 늘어날 주민) 이상 필요" % Game.happiness())))
 	bars.add_child(happy_bar)
 	var wp := PanelContainer.new()
-	wp.add_theme_stylebox_override("panel", K.box(Color8(98, 62, 34), K.PILL_EDGE, 16, 2, 10))
+	wp.add_theme_stylebox_override("panel", K.pill_box())
 	workers_lbl = K.shadow_label("👷 1/1", 19)
 	wp.add_child(workers_lbl)
 	wp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -185,6 +185,12 @@ func _buy(q: Dictionary, i: int) -> void:
 		close_dialog()
 
 
+func _set_max_zoom(on: bool) -> void:
+	Game.allow_max_zoom = on
+	island.update_zoom_limits()
+	Game.save_game()
+
+
 func _cycle_zoom() -> void:
 	zoom_btn.text = "%d%%" % island.cycle_zoom()
 
@@ -205,12 +211,14 @@ func _is_click(e: InputEvent) -> bool:
 
 func _build_top_right() -> void:
 	var row := K.hbox(8)
-	for spec in [["gems", "💎"], ["gold", "🪙"], ["food", "🍉"], ["wood", "🪵"]]:
+	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"]]:
 		var k: String = spec[0]
 		var p := PanelContainer.new()
-		p.add_theme_stylebox_override("panel", K.box(Color8(98, 62, 34), K.PILL_EDGE, 18, 2, 8))
+		p.add_theme_stylebox_override("panel", K.pill_box())
 		var h := K.hbox(6)
-		var l := K.shadow_label(spec[1] + " 0", 20)
+		h.add_child(K.icon(spec[1], 38))
+		var l := K.shadow_label("0", 22)
+		l.custom_minimum_size = Vector2(70, 0)
 		h.add_child(l)
 		var plus := K.button("+", "green", 18, func():
 			if k == "gems" or k == "gold":
@@ -262,8 +270,8 @@ func _build_bottom_right() -> void:
 	hammer.text = "🔨"
 	hammer.custom_minimum_size = Vector2(88, 88)
 	hammer.add_theme_font_size_override("font_size", 44)
-	var hn := K.box(Color8(255, 196, 80), Color8(120, 60, 10), 20, 4, 6)
-	var hp := K.box(Color8(214, 132, 30), Color8(120, 60, 10), 20, 4, 6)
+	var hn := K.tex_box("slot_gold", 24, 6)
+	var hp := K.tex_box("slot_gold", 24, 6, Color(0.8, 0.8, 0.8))
 	hammer.add_theme_stylebox_override("normal", hn)
 	hammer.add_theme_stylebox_override("hover", hn)
 	hammer.add_theme_stylebox_override("focus", hn)
@@ -335,7 +343,7 @@ func _build_advisor() -> void:
 
 func _build_toast() -> void:
 	toast = PanelContainer.new()
-	toast.add_theme_stylebox_override("panel", K.box(Color(0.27, 0.17, 0.09, 0.9), K.GOLD, 16, 2, 14))
+	toast.add_theme_stylebox_override("panel", K.pill_box())
 	toast_lbl = K.shadow_label("", 20)
 	toast.add_child(toast_lbl)
 	toast.visible = false
@@ -373,10 +381,10 @@ func update_hud() -> void:
 	happy_bar.text = "%d / %d" % [Game.happiness(), need]
 	happy_bar.queue_redraw()
 	workers_lbl.text = "👷 %d / %d" % [Game.free_workers(), Game.population()]
-	pills["gems"].text = "💎 %d" % Game.gems
-	pills["gold"].text = "🪙 %s" % Data.fmt_num(Game.gold)
-	pills["food"].text = "🍉 %d/%d" % [Game.food, Game.capacity()]
-	pills["wood"].text = "🪵 %d/%d" % [Game.wood, Game.capacity()]
+	pills["gems"].text = "%d" % Game.gems
+	pills["gold"].text = "%s" % Data.fmt_num(Game.gold)
+	pills["food"].text = "%d/%d" % [Game.food, Game.capacity()]
+	pills["wood"].text = "%d/%d" % [Game.wood, Game.capacity()]
 	speed_btn.text = "x%d" % Game.speed
 	var sig := ",".join(PackedStringArray(Game.quest_order))
 	if sig != quest_sig:
@@ -610,7 +618,7 @@ func building_dialog(b: Dictionary) -> void:
 func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
 	var block := Game.deal_block(b, deal)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220), K.PARCH_EDGE, 12, 2, 10))
+	p.add_theme_stylebox_override("panel", K.card())
 	p.custom_minimum_size = Vector2(176, 0)
 	if block != "":
 		p.modulate = Color(1, 1, 1, 0.8)
@@ -639,7 +647,7 @@ func open_store(tab: String) -> void:
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.gui_input.connect(func(e): _click(e, close_dialog))
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", K.box(K.PARCH, K.PARCH_EDGE, 20, 4, 12))
+	panel.add_theme_stylebox_override("panel", K.parchment())
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var v := K.vbox(8)
 	var top := K.hbox(6)
@@ -684,7 +692,7 @@ func _store_card(d: Dictionary) -> Control:
 	var block := Game.build_block(d)
 	var l: Dictionary = d["levels"][0]
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.box(Color8(255, 248, 226), K.PARCH_EDGE, 12, 2, 10))
+	p.add_theme_stylebox_override("panel", K.card())
 	p.custom_minimum_size = Vector2(186, 0)
 	var v := K.vbox(3)
 	var nm := K.label(d["name"], 20)
@@ -875,13 +883,26 @@ func island_dialog() -> void:
 
 
 func expansion_dialog(t: Dictionary) -> void:
-	var body := open_dialog("🗺 영토 확장")
-	if not t.is_empty():
-		body.add_child(K.label("🪧 %s  (%s)" % [t["name"], t["size"]], 24))
-		body.add_child(K.label("🪙 %s   👷 %d   ⏱ %s\n또는 💎 %d" % [Data.fmt_num(t["gold"]), int(t["workers"]), Data.fmt_time(t["time"]), int(t["gems"])], 20))
-	else:
+	var body := open_dialog("🗺 영토 확장", 0.5)
+	if t.is_empty():
 		body.add_child(K.label("☁ 아직 구름에 가려진 땅이에요", 22))
-	body.add_child(_action("탐험하기", "영토 확장은 아직 구현 안됨", "green", func(): pass))
+		return
+	body.add_child(K.label("🪧 %s  (%s)" % [t["name"], t["size"]], 26))
+	var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
+	if exploring:
+		var left := "일꾼이 가는 중" if Game.is_waiting(Game.explore) else Data.fmt_time(float(Game.explore["jobEnd"]) - Game.clock) + " 남음"
+		body.add_child(K.label("🧭 탐험 중 · " + left, 21, Color8(150, 80, 10)))
+	else:
+		body.add_child(K.label("🪙 %s   👷 %d   ⏱ %s" % [Data.fmt_num(t["gold"]), int(t["workers"]), Data.fmt_time(t["time"])], 21))
+		if t.get("est", false):
+			body.add_child(K.label("※ 추정 비용", 15, Color.GRAY))
+		body.add_child(_action("탐험하기", Game.explore_block(t), "green", _seq(func(): Game.start_explore(t), close_dialog)))
+	var gem_block := ""
+	if not Game.territory_adjacent(t):
+		gem_block = "연 땅과 맞닿은 영토부터 탐험할 수 있어요"
+	elif Game.gems < int(t["gems"]):
+		gem_block = "보석 %d개 필요" % int(t["gems"])
+	body.add_child(_action("바로 열기 💎%d" % int(t["gems"]), gem_block, "orange", _seq(func(): Game.explore_now(t), close_dialog)))
 
 
 func progress_dialog() -> void:
@@ -905,6 +926,14 @@ func settings_dialog() -> void:
 		var sp: int = s
 		row.add_child(K.button("x%d" % sp, "orange" if Game.speed == sp else "brown", 20, func(): _set_speed(sp)))
 	body.add_child(row)
+	body.add_child(_section("화면"))
+	var zt := CheckButton.new()
+	zt.text = "최대 확대 허용 (기본은 원작 수준까지만)"
+	zt.add_theme_font_size_override("font_size", 20)
+	zt.add_theme_color_override("font_color", K.INK)
+	zt.button_pressed = Game.allow_max_zoom
+	zt.toggled.connect(_set_max_zoom)
+	body.add_child(zt)
 	body.add_child(_section("테스트 도구"))
 	body.add_child(K.button("🪙+500  🍉+100  🪵+100", "teal", 20, _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog)))
 	body.add_child(K.button("💎 +20", "teal", 20, _seq(func(): Game.give({"gems": 20}), close_dialog)))

@@ -90,11 +90,9 @@ void fragment() {
 	float ul = texture(unlocked, suv).r;
 	float open_ = smoothstep(0.42, 0.58, ul);
 	vec3 dull = mix(vec3(dot(col, vec3(0.3, 0.59, 0.11))), col, 0.65) * 0.74;
-	col = mix(col, mix(dull, col, open_), land);
 	float fw = max(fwidth(ul), 1e-4);
 	float line = 1.0 - clamp(abs(ul - 0.5) / fw - 0.6, 0.0, 1.0);
 	float dash = step(0.0, sin((p.x + p.y * 2.0) * 0.18));
-	col = mix(col, vec3(1.0, 0.95, 0.72), line * dash * 0.75 * land);
 
 	COLOR = vec4(col, 1.0);
 }

@@ -5,7 +5,9 @@ extends Node2D
 const CHUNK := 24                 # 물체를 묶는 칸 단위 (화면 밖 묶음은 숨김)
 const OVERVIEW_ZOOM := 0.42       # 이보다 멀리 보면 숲 미니 그림으로 바꿈
 const SPRITE_RES := 4.25          # 그림이 기본 크기의 4배 해상도 → 실제 화면 배율이 이보다 크면 흐려지니 확대 제한
-const ZOOMS := [0.2, 0.6, 1.0, 1.6]
+const ZOOMS := [0.25, 0.55, 0.85, 1.25]
+const DEFAULT_ZOOM := 0.85         # 원작 기본 확대 수준
+const NORMAL_MAX := 1.25          # 설정에서 "최대 확대"를 켜면 더 크게
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const TAP_SLOP := 14.0
 
@@ -16,6 +18,11 @@ var decal_layer: Node2D
 var objects_layer: Node2D
 var overview: Sprite2D
 var overlay: Overlay
+var fog: Polygon2D
+var fog_mat: ShaderMaterial
+var puff_layer: Node2D
+var unlocked_tex: ImageTexture
+var sign_territories: Array = []   # 탐험 가능한(맞닿은) 영토 (영토가 바뀔 때만 다시 계산)
 var clouds_layer: Node2D
 var clouds: Array = []
 var chunks: Dictionary = {}       # Vector2i → Node2D
@@ -74,8 +81,9 @@ func _ready() -> void:
 	_build_overview()
 	overlay = Overlay.new()
 	overlay.host = self
-	overlay.z_index = 10
+	overlay.z_index = 18
 	add_child(overlay)
+	_build_fog()
 	_build_clouds()
 	_build_camera()
 	_rebuild_objects()
@@ -83,15 +91,17 @@ func _ready() -> void:
 	Game.obstacle_removed.connect(_on_obstacle_removed)
 	Game.obstacle_changed.connect(_on_obstacle_changed)
 	Game.world_reset.connect(_on_world_reset)
+	Game.areas_changed.connect(_on_areas_changed)
 	hud = load("res://scripts/hud.gd").new()
 	hud.island = self
 	add_child(hud)
 	_update_zoom_limits()
 	get_viewport().size_changed.connect(_update_zoom_limits)
+	_set_zoom(DEFAULT_ZOOM)
 	if shot_zoom == "far":
 		_set_zoom(0.2)
 	elif shot_zoom == "near":
-		_set_zoom(2.0)
+		_set_zoom(9.0)
 
 
 func _notification(what: int) -> void:
@@ -132,7 +142,11 @@ func _refresh_unlocked() -> void:
 	img.fill(Color(0, 0, 0))
 	for a in Game.areas:
 		img.fill_rect(a, Color(1, 1, 1))
-	terrain_mat.set_shader_parameter("unlocked", ImageTexture.create_from_image(img))
+	unlocked_tex = ImageTexture.create_from_image(img)
+	terrain_mat.set_shader_parameter("unlocked", unlocked_tex)
+	if fog_mat != null:
+		fog_mat.set_shader_parameter("unlocked", unlocked_tex)
+		_build_puffs()
 
 
 # ================================================================ 바닥 장식 (그림마다 한 번에 그리기)
@@ -271,6 +285,11 @@ func _on_obstacle_changed(uid: int) -> void:
 		o_sprites[uid].texture = t
 
 
+func _on_areas_changed() -> void:
+	_refresh_unlocked()
+	last_view = Rect2()
+
+
 func _on_world_reset() -> void:
 	cancel_ghost()
 	_rebuild_objects()
@@ -302,6 +321,108 @@ func _build_overview() -> void:
 	add_child(overview)
 
 
+# ================================================================ 아직 안 연 땅을 덮는 구름
+func _build_fog() -> void:
+	fog = Polygon2D.new()
+	var w := Data.n * Data.TW
+	var h := Data.n * Data.TH + Data.oy + 30.0
+	var m := 8000.0
+	fog.polygon = PackedVector2Array([Vector2(-m, -m), Vector2(w + m, -m), Vector2(w + m, h + m), Vector2(-m, h + m)])
+	fog_mat = ShaderMaterial.new()
+	fog_mat.shader = load("res://shaders/fog.gdshader")
+	fog_mat.set_shader_parameter("unlocked", unlocked_tex)
+	fog_mat.set_shader_parameter("tex_noise", load("res://assets/bake/noise.png"))
+	fog_mat.set_shader_parameter("map_n", float(Data.n))
+	fog_mat.set_shader_parameter("ox", Data.ox)
+	fog_mat.set_shader_parameter("oy", Data.oy)
+	fog.material = fog_mat
+	fog.z_index = 15
+	add_child(fog)
+	puff_layer = Node2D.new()
+	puff_layer.z_index = 16
+	add_child(puff_layer)
+	_build_puffs()
+
+
+func _locked_land(x: int, y: int) -> bool:
+	return x >= 0 and y >= 0 and x < Data.n and y < Data.n and not Game.is_unlocked(x, y)
+
+
+func _near_open(x: int, y: int, r: int) -> bool:
+	for a in Game.areas:
+		var e: Rect2i = a.grow(r)
+		if e.has_point(Vector2i(x, y)):
+			return true
+	return false
+
+
+func _hash01(x: int, y: int, s: int) -> float:
+	var v := (x * 374761393 + y * 668265263 + s * 982451653) & 0xffffffff
+	v = ((v ^ (v >> 13)) * 1274126177) & 0xffffffff
+	return float((v ^ (v >> 16)) & 0xffff) / 65535.0
+
+
+## 구름 덩어리 배치: 경계선은 촘촘하게(열린 땅 쪽으로 살짝 넘치게), 안쪽은 듬성듬성 크게
+func _build_puffs() -> void:
+	if puff_layer == null:
+		return
+	sign_territories.clear()
+	for t in Data.territories:
+		if not Game.territory_open(t) and Game.territory_adjacent(t):
+			sign_territories.append(t)
+	for c in puff_layer.get_children():
+		c.queue_free()
+	var per_tex: Array = []
+	for i in 8:
+		per_tex.append([])
+	var nn := Data.n
+	# 경계
+	for a in Game.areas:
+		var ring: Rect2i = a.grow(3)
+		for y in range(ring.position.y, ring.end.y):
+			for x in range(ring.position.x, ring.end.x):
+				if not _locked_land(x, y) or (x + y) % 2 != 0:
+					continue
+				var h := _hash01(x, y, 5)
+				if h > 0.55:
+					continue
+				var sz := 150.0 + _hash01(x, y, 6) * 110.0
+				per_tex[int(_hash01(x, y, 7) * 8) % 8].append([x + 0.5, y + 0.5, sz])
+	# 안쪽 (6칸마다, 위치를 흔들어서)
+	var step := 6
+	for gy in range(0, nn, step):
+		for gx in range(0, nn, step):
+			var x := gx + int(_hash01(gx, gy, 11) * step)
+			var y := gy + int(_hash01(gx, gy, 12) * step)
+			if not _locked_land(x, y) or _near_open(x, y, 3):
+				continue
+			var sz := 300.0 + _hash01(x, y, 13) * 200.0
+			per_tex[int(_hash01(x, y, 14) * 8) % 8].append([x + 0.5, y + 0.5, sz])
+	var quad := _quad_mesh()
+	for i in 8:
+		var arr: Array = per_tex[i]
+		if arr.is_empty():
+			continue
+		arr.sort_custom(func(p, q): return p[0] + p[1] < q[0] + q[1])
+		var t := Spr.tex("fog/puff_%d" % (i + 1))
+		if t == null:
+			continue
+		var ar := float(t.get_height()) / t.get_width()
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_2D
+		mm.mesh = quad
+		mm.instance_count = arr.size()
+		for k in arr.size():
+			var e: Array = arr[k]
+			var w: float = e[2]
+			var pos := Vector2(Data.bx(e[0], e[1]), Data.by(e[0], e[1]) + w * ar * 0.42)
+			mm.set_instance_transform_2d(k, Transform2D(Vector2(w, 0), Vector2(0, w * ar), pos))
+		var mmi := MultiMeshInstance2D.new()
+		mmi.multimesh = mm
+		mmi.texture = t
+		puff_layer.add_child(mmi)
+
+
 # ================================================================ 구름 (섬 바깥 바다 위, 흐릿하게)
 func _build_clouds() -> void:
 	clouds_layer = Node2D.new()
@@ -327,7 +448,7 @@ func _new_walker(x: float, y: float, seed: int) -> Dictionary:
 	s.centered = false
 	objects_layer.add_child(s)
 	return {"x": x, "y": y, "seed": seed, "path": [], "wait": randf() * 2.0, "job": -1, "at_job": false,
-		"left": false, "phase": 0.0, "speed": 0.9 + randf() * 0.4, "sprite": s}
+		"left": false, "phase": 0.0, "speed": 0.85 + randf() * 0.3, "arrived": false, "sprite": s}
 
 
 func _blocked(x: int, y: int, except: int) -> bool:
@@ -391,10 +512,22 @@ func _active_jobs() -> Array:
 		if o["state"] == "work" and int(o["jobWorkers"]) > 0:
 			var d := Game.odef(o)
 			out.append({"uid": int(o["uid"]), "need": int(o["jobWorkers"]), "x": int(o["x"]), "y": int(o["y"]), "w": int(d["w"]), "h": int(d["h"])})
+	if not Game.explore.is_empty() and int(Game.explore["jobWorkers"]) > 0:
+		var t := Game.territory_by_id(Game.explore["tid"])
+		if not t.is_empty():
+			var a: Rect2i = t["area"]
+			out.append({"uid": int(Game.explore["uid"]), "need": int(Game.explore["jobWorkers"]), "x": a.position.x, "y": a.position.y,
+				"w": a.size.x, "h": a.size.y, "explore": true})
 	return out
 
 
 func _near(j: Dictionary, x: int, y: int) -> bool:
+	if j.get("explore", false):
+		# 탐험: 연 땅 쪽에서 그 영토와 맞닿은 칸까지 가면 됨
+		if not Game.is_unlocked(x, y):
+			return false
+		var r := Rect2i(int(j["x"]), int(j["y"]), int(j["w"]), int(j["h"]))
+		return r.has_point(Vector2i(x + 1, y)) or r.has_point(Vector2i(x - 1, y)) or r.has_point(Vector2i(x, y + 1)) or r.has_point(Vector2i(x, y - 1))
 	var inside: bool = x >= j["x"] and x < j["x"] + j["w"] and y >= j["y"] and y < j["y"] + j["h"]
 	return x >= j["x"] - 1 and x <= j["x"] + j["w"] and y >= j["y"] - 1 and y <= j["y"] + j["h"] and not inside
 
@@ -421,7 +554,7 @@ func _update_walkers(dt: float) -> void:
 		ids[j["uid"]] = true
 	for w in walkers:
 		if int(w["job"]) >= 0 and not ids.has(int(w["job"])):
-			w["job"] = -1; w["at_job"] = false; w["path"] = []; w["wait"] = 0.5
+			w["job"] = -1; w["at_job"] = false; w["arrived"] = false; w["path"] = []; w["wait"] = 1.0 + randf() * 2.0
 	for j in jobs:
 		var have := 0
 		for w in walkers:
@@ -437,10 +570,11 @@ func _update_walkers(dt: float) -> void:
 						bd = dd; best = w
 			if best.is_empty():
 				break
-			best["job"] = j["uid"]; best["at_job"] = false
+			best["job"] = j["uid"]; best["at_job"] = false; best["arrived"] = false
 			var jj: Dictionary = j
 			best["path"] = _find_path(int(best["x"]), int(best["y"]), func(gx, gy): return _near(jj, gx, gy), int(j["uid"]))
 			if best["path"].is_empty():
+				# 길이 없으면 일터 옆으로 옮겨 바로 시작
 				best["x"] = j["x"] + j["w"] + 0.5; best["y"] = j["y"] + j["h"] * 0.5; best["at_job"] = true
 			have += 1
 	# 걷기
@@ -452,7 +586,8 @@ func _update_walkers(dt: float) -> void:
 			var dx: float = nx - w["x"]
 			var dy: float = ny - w["y"]
 			var dist := sqrt(dx * dx + dy * dy)
-			var spd: float = w["speed"] * (1.6 if int(w["job"]) >= 0 else 1.0)
+			# 평소엔 아주 느긋하게, 일이 생기면 부랴부랴 달려감
+			var spd: float = w["speed"] * (3.2 if int(w["job"]) >= 0 else 0.33)
 			if dist < 0.04:
 				path.pop_front()
 				if path.is_empty() and int(w["job"]) >= 0:
@@ -462,9 +597,12 @@ func _update_walkers(dt: float) -> void:
 				w["x"] = w["x"] + dx / dist * step
 				w["y"] = w["y"] + dy / dist * step
 				w["left"] = (dx - dy) < 0
-				w["phase"] = fmod(w["phase"] + dt * 9.0, TAU)
+				w["phase"] = fmod(w["phase"] + dt * (14.0 if int(w["job"]) >= 0 else 5.0), TAU)
 			continue
 		if int(w["job"]) >= 0:
+			if w["at_job"] and not w["arrived"]:
+				w["arrived"] = true
+				Game.arrive(int(w["job"]))
 			continue
 		if w["wait"] > 0:
 			w["wait"] = w["wait"] - dt
@@ -477,10 +615,10 @@ func _update_walkers(dt: float) -> void:
 			if not Game.building_at(tx, ty).is_empty() or not Game.obstacle_at(tx, ty).is_empty():
 				continue
 			var p := _find_path(int(w["x"]), int(w["y"]), func(gx, gy): return gx == tx and gy == ty, -1)
-			if not p.is_empty() and p.size() <= 40:
+			if not p.is_empty() and p.size() <= 9:
 				w["path"] = p
 				break
-		w["wait"] = 1.5 + randf() * 4.0
+		w["wait"] = 3.0 + randf() * 6.0     # 한참 멈춰 서 있다가 다시 어슬렁
 	# 그림
 	var now := Time.get_ticks_msec() / 1000.0
 	for w in walkers:
@@ -533,11 +671,47 @@ func draw_overlay(c: CanvasItem) -> void:
 		var p := Vector2(Data.bx(cx, cy), Data.by(cx, cy) - 44.0 * int(d["w"]))
 		if view.has_point(p):
 			_draw_progress(c, p, float(o["jobStart"]), float(o["jobEnd"]))
+	_draw_territory_signs(c, view)
 	if not ghost.is_empty():
 		_draw_ghost(c)
 
 
+## 구름 위 표지판: 탐험 가능한(맞닿은) 영토 이름 + 탐험 중이면 진행바
+func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
+	if cam.zoom.x < 0.3:
+		return
+	for t in sign_territories:
+		if Game.territory_open(t):
+			continue
+		var a: Rect2i = t["area"]
+		var cx := a.position.x + a.size.x / 2.0
+		var cy := a.position.y + a.size.y / 2.0
+		var p := Vector2(Data.bx(cx, cy), Data.by(cx, cy))
+		if not view.grow(200).has_point(p):
+			continue
+		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
+		var name_: String = t["name"]
+		var fs := 18
+		var tw := font.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		c.draw_rect(Rect2(p.x - 3, p.y - 46, 6, 46), Color8(110, 70, 34))
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color8(196, 146, 84)
+		sb.border_color = Color8(96, 60, 26)
+		sb.set_border_width_all(3)
+		sb.set_corner_radius_all(6)
+		sb.shadow_color = Color(0, 0, 0, 0.3)
+		sb.shadow_size = 3
+		var r := Rect2(p.x - tw / 2 - 14, p.y - 82, tw + 28, 38)
+		c.draw_style_box(sb, r)
+		c.draw_string(font, Vector2(r.position.x, r.position.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, fs, Color8(60, 34, 12))
+		if exploring:
+			_draw_progress(c, Vector2(p.x, p.y - 92), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
+
+
 func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
+	if start < 0.0:
+		_draw_waiting(c, at)
+		return
 	var p: float = clamp((Game.clock - start) / max(0.001, end - start), 0.0, 1.0)
 	var bw := 54.0
 	var bh := 9.0
@@ -556,6 +730,31 @@ func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> voi
 	var label := Data.fmt_time(end - Game.clock)
 	c.draw_string_outline(font, Vector2(at.x - 40, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, 3, Color(0.2, 0.12, 0.04))
 	c.draw_string(font, Vector2(at.x - 40, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, Color.WHITE)
+
+
+## 주민이 오는 중: 빈 진행바 + 달리는 표시
+func _draw_waiting(c: CanvasItem, at: Vector2) -> void:
+	var bw := 54.0
+	var bh := 9.0
+	var r := Rect2(at.x - bw / 2, at.y - bh, bw, bh)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.12, 0.08, 0.05)
+	sb.border_color = Color(0.27, 0.16, 0.08)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(5)
+	c.draw_style_box(sb, r.grow(1))
+	var dots := ".".repeat(1 + int(Time.get_ticks_msec() / 400) % 3)
+	var label := "일꾼 오는 중" + dots
+	c.draw_string_outline(font, Vector2(at.x - 60, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 120, 12, 3, Color(0.2, 0.12, 0.04))
+	c.draw_string(font, Vector2(at.x - 60, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 120, 12, Color(1, 0.93, 0.6))
+
+
+## 멀리 볼 때는 주민을 안 움직이니 기다리는 일은 바로 시작
+func _auto_arrive() -> void:
+	for j in _active_jobs():
+		var job := Game.job_by_uid(int(j["uid"]))
+		while not job.is_empty() and Game.is_waiting(job):
+			Game.arrive(int(j["uid"]))
 
 
 ## 원작처럼 흰 네모 말풍선 (위아래로 살짝 흔들림)
@@ -661,8 +860,12 @@ func _screen_factor() -> float:
 	return float(win.y) / vis.y
 
 
+func update_zoom_limits() -> void:
+	_update_zoom_limits()
+
+
 func _update_zoom_limits() -> void:
-	zoom_max = min(2.4, SPRITE_RES / max(0.5, _screen_factor()))
+	zoom_max = min(2.4 if Game.allow_max_zoom else NORMAL_MAX, SPRITE_RES / max(0.5, _screen_factor()))
 	_set_zoom(cam.zoom.x)
 
 
@@ -847,6 +1050,8 @@ func _process(delta: float) -> void:
 	decal_layer.visible = not far
 	if not far:
 		_update_walkers(min(delta, 0.2))
+	else:
+		_auto_arrive()
 	# 화면에 보이는 묶음만 켬 (그림은 위로 솟으니 아래쪽 여유를 더 둠)
 	var view := _view_rect().grow_individual(200, 120, 200, 420)
 	if not far and view != last_view:
@@ -863,7 +1068,16 @@ func _process(delta: float) -> void:
 			var c: Node2D = chunks[k]
 			var x0 := float(k.x * CHUNK)
 			var y0 := float(k.y * CHUNK)
-			c.visible = x0 + CHUNK >= mnx and x0 <= mxx and y0 + CHUNK >= mny and y0 <= mxy
+			var vis := x0 + CHUNK >= mnx and x0 <= mxx and y0 + CHUNK >= mny and y0 <= mxy
+			if vis:
+				var cr := Rect2i(int(x0), int(y0), CHUNK, CHUNK)
+				var under_fog := true
+				for a in Game.areas:
+					if a.grow(4).intersects(cr):
+						under_fog = false
+						break
+				vis = not under_fog
+			c.visible = vis
 	var tm := Time.get_ticks_msec() / 1000.0
 	for c in clouds:
 		var s: Sprite2D = c[0]
@@ -893,6 +1107,12 @@ func _shot_ui() -> void:
 			for b in Game.buildings:
 				if b["type"] == "main":
 					hud.building_dialog(b)
+		"explore":
+			if not sign_territories.is_empty():
+				var t: Dictionary = sign_territories[0]
+				var a: Rect2i = t["area"]
+				center_on(a.position.x + a.size.x / 2.0, a.position.y + a.size.y / 2.0 + 6)
+				hud.expansion_dialog(t)
 		"quest":
 			if not Game.quest_order.is_empty():
 				hud.quest_dialog(Data.quest_by_id[Game.quest_order[0]])

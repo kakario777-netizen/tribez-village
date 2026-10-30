@@ -54,7 +54,7 @@
 `tools/render3d/` — KayKit CC0 모델을 다시 칠하고 조합해서 원작 시점으로 렌더
 - `gen_people3d.py` 주민 4종 × 걷기 4·쉬기·일하기 2
 - `gen_objects3d.py` 건물 전부(구현 안 된 건물 포함), 텃밭 작물, 나무 7종·사과나무·큰 나무·덤불·산딸기·풀·돌, 바위 언덕용 바위, 구름
-- `render.html`/`render.js` three.js 렌더러(크로미움 헤드리스), `recolor.py` 팔레트 재채색, `post.py` 테두리·보정, `mock.py` 확인용 장면
+- `render.html`/`render.js` three.js 렌더러(크로미움 헤드리스, 재질별 질감 셰이더 포함 — 나무·초가·돌·흙·잎·머리카락·털옷), `recolor.py` 팔레트 재채색, `post.py` 테두리·보정, `mock.py` 확인용 장면
 - 실행: KayKit 저장소들을 `<폴더>/assets/` 에 받고, three.js 를 `<폴더>/threejs/` 에 둔 뒤 `python3 tools/render3d/gen_objects3d.py <폴더>`
 
 ## 예전 그래픽 생성기 (코드로 그리던 것, 지형 질감·바닥 장식은 아직 이것)

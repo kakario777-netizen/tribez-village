@@ -12,6 +12,65 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
 document.body.appendChild(renderer.domElement);
+
+// ---- 재질 질감: 나무결·초가·돌·잎·머리카락·털옷 (반질거림 제거) ----
+const NOISE = `
+float h3(vec3 p){ p=fract(p*0.3183099+.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float vn(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*vn(p); p*=2.03; a*=.5;} return s; }
+`;
+function texturize(mat, opt){
+  mat.roughness = 1.0; mat.metalness = 0.0;
+  const cells = new Array(32).fill(0);
+  for(const k in (opt.cells||{})){ const [x,y]=k.split(',').map(Number); cells[y*8+x]=opt.cells[k]; }
+  mat.onBeforeCompile = (sh)=>{
+    sh.uniforms.uCells={value:cells}; sh.uniforms.uMat={value:opt.mat??-1}; sh.uniforms.uMode={value:opt.mode||0};
+    sh.uniforms.uTexScale={value:opt.texScale||1}; sh.uniforms.uBump={value:opt.bump??0.45}; sh.uniforms.uAmp={value:opt.amp??0.6};
+    sh.vertexShader = sh.vertexShader.replace('void main() {','varying vec3 vWPos; varying vec3 vWNrm;\nvoid main() {')
+      .replace('#include <project_vertex>','#include <project_vertex>\n vWPos=(modelMatrix*vec4(transformed,1.0)).xyz; vWNrm=normalize(mat3(modelMatrix)*objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', NOISE+`
+varying vec3 vWPos; varying vec3 vWNrm; uniform int uCells[32]; uniform int uMat; uniform int uMode; uniform float uTexScale; uniform float uBump; uniform float uAmp;
+float gH=0.0;
+void main() {`).replace('#include <color_fragment>',`#include <color_fragment>
+{
+ vec3 P=vWPos*uTexScale; vec3 N=normalize(vWNrm); int code=uMat;
+ #ifdef USE_MAP
+ if(code<0){ int cx=clamp(int(vMapUv.x*8.0),0,7); int cy=clamp(int(vMapUv.y*4.0),0,3); code=uCells[cy*8+cx]; }
+ #endif
+ vec3 c=diffuseColor.rgb;
+ if(code<=0){
+   float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)); float sat=(mx-mn)/max(mx,1e-3); float lum=dot(c,vec3(.3,.59,.11));
+   if(sat<0.18) code=3; else if(c.g>=c.r && c.g>=c.b) code=4; else if(c.r>=c.g && c.g>=c.b) code = lum>0.22 ? 2 : 1; else code=7;
+   if(uMode==1 && code!=4) code = (code==3)?8:7;
+ }
+ vec3 up = abs(N.y)>0.7 ? vec3(1.,0.,0.) : vec3(0.,1.,0.);
+ float m=1.0, h=0.0;
+ if(code==1){ vec3 q=P*28.0; float al=dot(q,up); vec3 pp=q-up*al;
+   float g=fbm(pp*0.9+vec3(al*0.05)); float rings=0.5+0.5*sin(g*16.0+ (pp.x+pp.y+pp.z)*0.6);
+   float st=vn(pp*3.0+vec3(al*0.08)); float knot=smoothstep(0.78,0.86,fbm(q*0.35));
+   m=0.78+0.2*rings+0.1*st-0.18*knot; h=rings*0.6+st*0.4; }
+ else if(code==2){ vec3 q=P*30.0; vec3 a=q-up*dot(q,up)*0.93;
+   float s1=vn(a*3.0); float s2=vn(a*7.0+3.1); float cl=fbm(q*0.4);
+   m=0.74+0.22*s1+0.12*s2+0.08*cl; h=s1*0.7+s2*0.3; }
+ else if(code==3){ float f=fbm(P*11.0); float sp=vn(P*55.0); float cr=1.0-smoothstep(0.0,0.035,abs(fbm(P*5.0+7.0)-0.5));
+   m=0.82+0.28*f+0.08*sp-0.22*cr; h=f*0.8-cr*0.6+sp*0.2; }
+ else if(code==4){ float b=fbm(P*13.0); float lf=vn(P*42.0);
+   m=0.7+0.38*smoothstep(0.32,0.68,b)+0.14*lf; h=b+lf*0.6; c=mix(c, c*vec3(1.08,1.06,0.85), smoothstep(0.55,0.75,b)); }
+ else if(code==5){ vec3 q=P*30.0; vec3 a=q-up*dot(q,up)*0.95; float s=vn(a*6.0); float s2=vn(a*13.0);
+   m=0.76+0.26*s+0.1*s2; h=s; }
+ else if(code==6){ m=0.97+0.05*vn(P*35.0); h=0.0; }
+ else if(code==7){ float f=vn(P*70.0); float w=fbm(P*14.0); m=0.84+0.14*f+0.1*w; h=f*0.7+w*0.3; }
+ else if(code==8){ m=0.9+0.12*fbm(P*18.0); h=0.2*fbm(P*18.0); }
+ diffuseColor.rgb = c*mix(1.0,m,uAmp); gH=h*uAmp;
+}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{ vec3 dpdx=dFdx(-vViewPosition), dpdy=dFdy(-vViewPosition); vec3 r1=cross(dpdy,normal), r2=cross(normal,dpdx); float det=dot(dpdx,r1);
+  vec3 grad=sign(det)*(dFdx(gH)*r1+dFdy(gH)*r2); normal=normalize(abs(det)*normal - grad*uBump); }`);
+  };
+  mat.customProgramCacheKey = ()=> 'tex'+JSON.stringify(opt);
+}
+
 const loader = new GLTFLoader();
 const cache = {};
 async function load(url){ if(!cache[url]) cache[url] = await loader.loadAsync(url); return cache[url]; }
@@ -52,7 +111,7 @@ window.renderSpec = async (spec) => {
         o.material = o.material.clone();
         if(t && o.material.map) { o.material.map = t; }
         if(p.tint) o.material.color.multiply(new THREE.Color(...p.tint));
-        o.material.roughness = Math.max(o.material.roughness??1, 0.75); o.material.metalness = 0;
+        texturize(o.material, {mat:p.mat??-1, cells:p.cells, mode:p.mode||0, texScale:(spec.texScale||0.7)*(p.texScale||1), amp:p.amp, bump:p.bump});
       }
     });
     if(p.hideNodes) obj.traverse(o=>{ if(p.hideNodes.some(h=>o.name===h)) o.visible=false; });
@@ -79,6 +138,7 @@ window.renderSpec = async (spec) => {
   }
   for(const e of (spec.extras||[])){
     const m=new THREE.Mesh(e.type==='box'?new THREE.BoxGeometry(...e.size):e.type==='cyl'?new THREE.CylinderGeometry(e.r1,e.r2,e.h,7):new THREE.IcosahedronGeometry(e.r,e.detail??2), new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(...e.color, THREE.SRGBColorSpace), roughness:0.55, flatShading:!!e.flat}));
+    texturize(m.material, {mat:e.mat??0, texScale:spec.texScale||0.7});
     m.position.set(...e.pos); if(e.sy) m.scale.y=e.sy; m.castShadow=true; m.receiveShadow=true; scene.add(m);
   }
   if(spec.shadowGround!==false){

@@ -44,6 +44,7 @@ def P(name, foot=None, pos=(0, 0), y=0, tex=STRAW, rot=0, scale=1, tint=None, hi
     d = dict(url=M(name), pos=[pos[0], y, pos[1]], rotY=rot, scale=scale)
     if foot: d['fitFoot'] = foot
     if tex and 'Medieval' in d['url']: d['tex'] = tex
+    if 'Medieval' in d['url']: d['cells'] = {'2,3': 2, '6,0': 1, '5,0': 1, '2,0': 3, '3,0': 3, '4,0': 3, '2,1': 7}
     if tint: d['tint'] = tint
     if hide: d['hide'] = hide
     return d
@@ -70,7 +71,7 @@ def leafy(seed, h=0.55, r=0.32, col=(0.36, 0.62, 0.22), fruit=None, x0=0.0, z0=0
             bx, by, bz, br = rnd.choice(blobs)
             v = [rnd.uniform(-1, 1) for _ in range(3)]
             n = sum(t * t for t in v) ** 0.5 or 1
-            ex.append(dict(type='sphere', r=0.045, pos=[x0 + bx + v[0] / n * br, by + abs(v[1]) / n * br * 0.8, z0 + bz + abs(v[2]) / n * br], color=fruit))
+            ex.append(dict(type='sphere', mat=9, r=0.045, pos=[x0 + bx + v[0] / n * br, by + abs(v[1]) / n * br * 0.8, z0 + bz + abs(v[2]) / n * br], color=fruit))
     return ex
 
 
@@ -85,7 +86,7 @@ def shrub(seed, r=0.2, col=(0.32, 0.58, 0.2), berries=None):
         for _ in range(9):
             x, z = rnd.choice(pts); a = rnd.uniform(-1.2, 2.2)
             import math
-            ex.append(dict(type='sphere', r=0.038, pos=[x + math.cos(a) * r * 0.85, r * rnd.uniform(0.5, 1.3), z + math.sin(a) * r * 0.85], color=berries))
+            ex.append(dict(type='sphere', mat=9, r=0.038, pos=[x + math.cos(a) * r * 0.85, r * rnd.uniform(0.5, 1.3), z + math.sin(a) * r * 0.85], color=berries))
     return ex
 
 
@@ -159,28 +160,28 @@ building('trading_post.png', 2, [P('building_market', 1.8, tex=CLAY)])
 building('shaman_shop.png', 2, [P('building_tower_B', 1.3, tex=CLAY), P('sack', 0.35, (0.75, 0.75))])
 building('theater.png', 3, [P('building_archeryrange', 2.6, tex=CLAY)])
 building('pig_farm.png', 3, [P('building_windmill', 2.4), P('fence_wood_straight', 1.2, (0.6, 1.2))])
-building('flowerbed.png', 1, [P('waterplant_C', 0.6)], [sph(x, z, 0.06, c, 0.25) for x, z, c in [(0.2, 0.1, [0.95, 0.4, 0.55]), (-0.15, 0.2, [1, 0.85, 0.3]), (0.05, -0.2, [0.9, 0.35, 0.3])]])
+building('flowerbed.png', 1, [P('waterplant_C', 0.6)], [dict(sph(x, z, 0.06, c, 0.25), mat=9) for x, z, c in [(0.2, 0.1, [0.95, 0.4, 0.55]), (-0.15, 0.2, [1, 0.85, 0.3]), (0.05, -0.2, [0.9, 0.35, 0.3])]])
 building('pretty_bush.png', 1, [], shrub(9, r=0.22, col=(0.3, 0.62, 0.3), berries=[1.0, 0.75, 0.85]))
 
 # 텃밭: 흙밭 + 작물 3단계
 GRID = [(x, z) for x in (-0.55, 0, 0.55) for z in (-0.55, 0, 0.55)]
-building('patch_empty.png', 2, [P('building_dirt', 1.9)])
+building('patch_empty.png', 2, [dict(P('building_dirt', 1.9), mat=7)])
 CROPS = {'watermelon': ([0.3, 0.6, 0.22], 0.14), 'pumpkin': ([0.96, 0.55, 0.12], 0.13), 'corn': ([0.98, 0.82, 0.25], 0), 'wheat': ([0.9, 0.75, 0.3], 0)}
 for crop, (col, r) in CROPS.items():
-    building(f'patch_{crop}_1.png', 2, [P('building_dirt', 1.9)], [sph(x, z, 0.07, [0.35, 0.7, 0.25], 0.12) for x, z in GRID])
+    building(f'patch_{crop}_1.png', 2, [dict(P('building_dirt', 1.9), mat=7)], [sph(x, z, 0.07, [0.35, 0.7, 0.25], 0.12) for x, z in GRID])
     if crop == 'wheat':
-        building(f'patch_{crop}_2.png', 2, [P('building_dirt', 1.9), P('building_grain', 1.6, tint=[0.6, 1.0, 0.5], scale=0.9)])
-        building(f'patch_{crop}_3.png', 2, [P('building_dirt', 1.9), P('building_grain', 1.75)])
+        building(f'patch_{crop}_2.png', 2, [dict(P('building_dirt', 1.9), mat=7), P('building_grain', 1.6, tint=[0.6, 1.0, 0.5], scale=0.9)])
+        building(f'patch_{crop}_3.png', 2, [dict(P('building_dirt', 1.9), mat=7), P('building_grain', 1.75)])
         continue
     if crop == 'corn':
         stalk = lambda h, top: [dict(type='box', size=[0.1, h, 0.1], pos=[x, 0.1 + h / 2, z], color=[0.35, 0.65, 0.25]) for x, z in GRID] + \
-            ([dict(type='box', size=[0.13, 0.22, 0.13], pos=[x + 0.07, 0.1 + h * 0.7, z], color=col) for x, z in GRID] if top else [])
-        building(f'patch_{crop}_2.png', 2, [P('building_dirt', 1.9)], stalk(0.35, False))
-        building(f'patch_{crop}_3.png', 2, [P('building_dirt', 1.9)], stalk(0.6, True))
+            ([dict(type='box', mat=7, size=[0.13, 0.22, 0.13], pos=[x + 0.07, 0.1 + h * 0.7, z], color=col) for x, z in GRID] if top else [])
+        building(f'patch_{crop}_2.png', 2, [dict(P('building_dirt', 1.9), mat=7)], stalk(0.35, False))
+        building(f'patch_{crop}_3.png', 2, [dict(P('building_dirt', 1.9), mat=7)], stalk(0.6, True))
         continue
-    building(f'patch_{crop}_2.png', 2, [P('building_dirt', 1.9)], [sph(x, z, 0.12, [0.32, 0.62, 0.22], 0.16) for x, z in GRID])
-    building(f'patch_{crop}_3.png', 2, [P('building_dirt', 1.9)], [sph(x, z, 0.12, [0.32, 0.62, 0.22], 0.14) for x, z in GRID] +
-             [sph(x + 0.1, z + 0.1, r, col, 0.1 + r) for x, z in GRID])
+    building(f'patch_{crop}_2.png', 2, [dict(P('building_dirt', 1.9), mat=7)], [sph(x, z, 0.12, [0.32, 0.62, 0.22], 0.16) for x, z in GRID])
+    building(f'patch_{crop}_3.png', 2, [dict(P('building_dirt', 1.9), mat=7)], [sph(x, z, 0.12, [0.32, 0.62, 0.22], 0.14) for x, z in GRID] +
+             [dict(sph(x + 0.1, z + 0.1, r, col, 0.1 + r), mat=6) for x, z in GRID])
 
 # ---------------- 나무·돌 ----------------
 obstacle('tree_1.png', 1, [P('tree_single_B', 0.75)])

@@ -33,17 +33,30 @@ var hud_timer := 0.0
 # ---------------------------------------------------------------- 그림 조각
 class StarBadge extends Control:
 	var level := 1
+	var _lbl: Label
+	func _ready() -> void:
+		var r := TextureRect.new()
+		r.texture = load("res://assets/sprites/ui/star_blue.png")
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(r)
+		r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_lbl = Label.new()
+		_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_lbl.add_theme_color_override("font_color", Color.WHITE)
+		_lbl.add_theme_color_override("font_outline_color", Color8(14, 48, 104))
+		_lbl.add_theme_constant_override("outline_size", 8)
+		_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_lbl)
+		_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_lbl.offset_top = custom_minimum_size.y * 0.08
+		_lbl.add_theme_font_size_override("font_size", int(custom_minimum_size.y * 0.36))
+		_lbl.text = str(level)
 	func _draw() -> void:
-		var t: Texture2D = load("res://assets/sprites/ui/star_blue.png")
-		var r := Rect2(Vector2.ZERO, size)
-		if t != null:
-			draw_texture_rect(t, r, false)
-		var f := get_theme_default_font()
-		var s := str(level)
-		var fs := int(min(size.x, size.y) * 0.36)
-		var y := size.y * 0.6 + fs * 0.34
-		draw_string_outline(f, Vector2(0, y), s, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, 7, Color8(14, 48, 104))
-		draw_string(f, Vector2(0, y), s, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color.WHITE)
+		if _lbl != null:
+			_lbl.text = str(level)
 
 
 class Bar extends Control:

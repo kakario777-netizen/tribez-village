@@ -146,15 +146,54 @@ func _refresh_unlocked() -> void:
 		img.fill_rect(a, Color(1, 1, 1))
 	unlocked_tex = ImageTexture.create_from_image(img)
 	terrain_mat.set_shader_parameter("unlocked", unlocked_tex)
-	# 흐린 마스크: 경계에서 잠긴 땅 안쪽으로 몇 칸에 걸쳐 안개가 서서히 짙어지게
-	var blur := img.duplicate()
-	blur.resize(Data.n / 4, Data.n / 4, Image.INTERPOLATE_LANCZOS)
-	blur.resize(Data.n, Data.n, Image.INTERPOLATE_CUBIC)
-	fog_mask_tex = ImageTexture.create_from_image(blur)
+	# 거리 마스크: 연 땅에서 몇 칸 떨어졌는지 (최대 FOG_DMAX 칸) — 경계 근처는 흐림만, 안쪽부터 구름
+	fog_mask_tex = ImageTexture.create_from_image(_dist_image())
 	if fog_mat != null:
 		fog_mat.set_shader_parameter("unlocked", unlocked_tex)
 		fog_mat.set_shader_parameter("soft", fog_mask_tex)
 		_build_puffs()
+
+
+const FOG_DMAX := 16
+
+
+## 연 땅에서의 칸 거리 (여러 출발점 너비 우선 탐색). 0 = 연 땅, 255 = FOG_DMAX 칸 이상
+func _dist_image() -> Image:
+	var nn := Data.n
+	var dist := PackedInt32Array()
+	dist.resize(nn * nn)
+	dist.fill(FOG_DMAX)
+	var q := PackedInt32Array()
+	for a in Game.areas:
+		var r: Rect2i = a
+		for y in range(max(0, r.position.y), min(nn, r.end.y)):
+			for x in range(max(0, r.position.x), min(nn, r.end.x)):
+				var i := y * nn + x
+				if dist[i] != 0:
+					dist[i] = 0
+					q.append(i)
+	var head := 0
+	while head < q.size():
+		var i := q[head]
+		head += 1
+		var d := dist[i] + 1
+		if d >= FOG_DMAX:
+			continue
+		var x := i % nn
+		var y := i / nn
+		if x > 0 and dist[i - 1] > d:
+			dist[i - 1] = d; q.append(i - 1)
+		if x < nn - 1 and dist[i + 1] > d:
+			dist[i + 1] = d; q.append(i + 1)
+		if y > 0 and dist[i - nn] > d:
+			dist[i - nn] = d; q.append(i - nn)
+		if y < nn - 1 and dist[i + nn] > d:
+			dist[i + nn] = d; q.append(i + nn)
+	var bytes := PackedByteArray()
+	bytes.resize(nn * nn)
+	for i in nn * nn:
+		bytes[i] = int(255.0 * float(dist[i]) / float(FOG_DMAX))
+	return Image.create_from_data(nn, nn, false, Image.FORMAT_L8, bytes)
 
 
 ## 육지 1 / 바다 0 — 안개는 육지에만 (바다는 원작처럼 맑게). 해안선은 살짝 흐리게
@@ -355,6 +394,7 @@ func _build_fog() -> void:
 	fog_mat.shader = load("res://shaders/fog.gdshader")
 	fog_mat.set_shader_parameter("unlocked", unlocked_tex)
 	fog_mat.set_shader_parameter("soft", fog_mask_tex)
+	fog_mat.set_shader_parameter("dmax", float(FOG_DMAX))
 	fog_mat.set_shader_parameter("land", _land_mask())
 	fog_mat.set_shader_parameter("tex_noise", load("res://assets/bake/noise.png"))
 	fog_mat.set_shader_parameter("map_n", float(Data.n))

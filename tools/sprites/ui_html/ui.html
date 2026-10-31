@@ -1,139 +1,255 @@
 <!doctype html><html><head><meta charset="utf-8">
-<style>
-body{margin:0;background:transparent}
-.el{position:absolute;left:0;top:0;display:none}
-</style></head><body>
-<!-- 원작풍 UI 조각: 나무 테두리 + 양피지, 광택 버튼, 빨간 동그라미 닫기, 나무 판자 제목띠
-     render_ui.js 가 하나씩 보이게 해서 투명 배경으로 캡처 -->
-<svg width="0" height="0" style="position:absolute">
- <defs>
-  <filter id="grain" x="0" y="0" width="100%" height="100%">
-   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.26" numOctaves="3" seed="4" result="n"/>
-   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="a"/>
-   <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.32" k4="0"/>
-  </filter>
-  <filter id="grainV" x="0" y="0" width="100%" height="100%">
-   <feTurbulence type="fractalNoise" baseFrequency="0.26 0.012" numOctaves="3" seed="9" result="n"/>
-   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="a"/>
-   <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.32" k4="0"/>
-  </filter>
-  <filter id="paper" x="0" y="0" width="100%" height="100%">
-   <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="2" result="n"/>
-   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.55" result="a"/>
-   <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.12" k4="0"/>
-  </filter>
-  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
-  <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b47a45"/><stop offset=".5" stop-color="#8c552a"/><stop offset="1" stop-color="#6a3c1b"/></linearGradient>
-  <linearGradient id="woodDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a30"/><stop offset="1" stop-color="#4e2c12"/></linearGradient>
-  <radialGradient id="parchG" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf0d2"/><stop offset=".7" stop-color="#f2dfb2"/><stop offset="1" stop-color="#dfc38c"/></radialGradient>
-  <radialGradient id="parchCard" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fff7e2"/><stop offset="1" stop-color="#ead39f"/></radialGradient>
- </defs>
+<style>body{margin:0;background:transparent}.el{position:absolute;left:0;top:0;display:none}</style></head><body>
+<!-- 원작 영상의 화풍(놋쇠 테두리·어두운 반투명 창·광택 청록 타일·그림 아이콘)을 참고해
+     모양·색을 조금씩 바꿔 새로 그린 UI 조각. render_ui.js 가 하나씩 투명 PNG 로 뽑음 -->
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="soft1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1"/></filter>
+ <filter id="grainS" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.5 0.32" result="a"/>
+  <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.10" k4="0"/></filter>
+ <filter id="wood" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.3" numOctaves="3" seed="8" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 0.95" result="a"/>
+  <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.28" k4="0"/></filter>
+ <!-- 놋쇠(브라스) 테: 위는 밝고 아래로 어두워짐 -->
+ <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58e"/><stop offset=".35" stop-color="#c79a4d"/><stop offset=".7" stop-color="#97692c"/><stop offset="1" stop-color="#6b4618"/></linearGradient>
+ <linearGradient id="brassH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5f26"/><stop offset=".5" stop-color="#d9b46a"/><stop offset="1" stop-color="#8a5f26"/></linearGradient>
+ <linearGradient id="panelIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2318" stop-opacity=".93"/><stop offset="1" stop-color="#15110b" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="cardDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3a35"/><stop offset=".55" stop-color="#2c2a26"/><stop offset="1" stop-color="#22201c"/></linearGradient>
+ <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a58"/><stop offset=".5" stop-color="#17663e"/><stop offset="1" stop-color="#0b3d23"/></linearGradient>
+ <radialGradient id="teal" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#5fd4e6"/><stop offset=".55" stop-color="#2aa3bf"/><stop offset="1" stop-color="#14708e"/></radialGradient>
+ <linearGradient id="beige" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e9c6"/><stop offset="1" stop-color="#e2d19f"/></linearGradient>
+ <linearGradient id="rowBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c63ad"/><stop offset=".5" stop-color="#21508f"/><stop offset="1" stop-color="#193f74"/></linearGradient>
+ <linearGradient id="tabOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c77a"/><stop offset=".6" stop-color="#b98b42"/><stop offset="1" stop-color="#8d6428"/></linearGradient>
+ <linearGradient id="tabOff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8452"/><stop offset=".6" stop-color="#76612f"/><stop offset="1" stop-color="#5b4a22"/></linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="navy" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#2f5592"/><stop offset="1" stop-color="#132a52"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#f3c640"/><stop offset="1" stop-color="#c88914"/></linearGradient>
+ <linearGradient id="orangeWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe58"/><stop offset=".6" stop-color="#ee8f26"/><stop offset="1" stop-color="#c2630f"/></linearGradient>
+ <linearGradient id="starB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".5" stop-color="#3ca2ee"/><stop offset="1" stop-color="#1c66c4"/></linearGradient>
+</defs></svg>
+
+<!-- 큰 창: 어두운 반투명 안쪽 + 놋쇠 테 + 모서리 마름모 징 (176x176, 여백 40) -->
+<svg class="el" id="panel_dark" width="176" height="176" viewBox="0 0 176 176">
+ <rect x="4" y="7" width="168" height="166" rx="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+ <rect x="4" y="4" width="168" height="166" rx="18" fill="#2a1a08"/>
+ <rect x="6" y="6" width="164" height="162" rx="16" fill="url(#brass)" filter="url(#grainS)"/>
+ <rect x="7.5" y="7.5" width="161" height="159" rx="15" fill="none" stroke="#fff3c4" stroke-opacity=".45" stroke-width="1.2"/>
+ <rect x="13" y="13" width="150" height="148" rx="11" fill="#3a2610"/>
+ <rect x="15" y="15" width="146" height="144" rx="10" fill="url(#panelIn)"/>
+ <rect x="15" y="15" width="146" height="144" rx="10" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="3" filter="url(#soft1)"/>
+ <g><path d="M10 4 L16 10 L10 16 L4 10 Z" fill="url(#gold)" stroke="#5a3a0c" stroke-width="1.2" transform="translate(2,2)"/>
+    <path d="M10 4 L16 10 L10 16 L4 10 Z" fill="url(#gold)" stroke="#5a3a0c" stroke-width="1.2" transform="translate(150,2)"/>
+    <path d="M10 4 L16 10 L10 16 L4 10 Z" fill="url(#gold)" stroke="#5a3a0c" stroke-width="1.2" transform="translate(2,150)"/>
+    <path d="M10 4 L16 10 L10 16 L4 10 Z" fill="url(#gold)" stroke="#5a3a0c" stroke-width="1.2" transform="translate(150,150)"/></g>
 </svg>
 
-<!-- 큰 창: 160x160, 9칸 여백 34 -->
-<svg class="el" id="panel_parch" width="160" height="160" viewBox="0 0 160 160">
- <rect x="2" y="4" width="156" height="154" rx="30" fill="#2a1406" opacity=".55" filter="url(#soft)"/>
- <rect x="2" y="2" width="156" height="154" rx="30" fill="url(#woodG)" filter="url(#grain)"/>
- <rect x="2" y="2" width="156" height="154" rx="30" fill="none" stroke="#3b1f0a" stroke-width="3"/>
- <rect x="6" y="5" width="148" height="146" rx="26" fill="none" stroke="#e0aa6c" stroke-opacity=".55" stroke-width="2"/>
- <rect x="18" y="18" width="124" height="122" rx="16" fill="#4a2810"/>
- <rect x="20" y="20" width="120" height="118" rx="15" fill="url(#parchG)" filter="url(#paper)"/>
- <rect x="20" y="20" width="120" height="118" rx="15" fill="none" stroke="#b88c4c" stroke-opacity=".6" stroke-width="2"/>
- <g fill="#3b230f"><circle cx="11" cy="11" r="3.2"/><circle cx="149" cy="11" r="3.2"/><circle cx="11" cy="147" r="3.2"/><circle cx="149" cy="147" r="3.2"/></g>
- <g fill="#f3d39b" opacity=".8"><circle cx="10.2" cy="10.2" r="1.2"/><circle cx="148.2" cy="10.2" r="1.2"/><circle cx="10.2" cy="146.2" r="1.2"/><circle cx="148.2" cy="146.2" r="1.2"/></g>
+<!-- 퀘스트 창 바탕: 테두리 없이 아주 옅은 어둠 (내용이 떠 있는 느낌) -->
+<svg class="el" id="panel_quest" width="96" height="96" viewBox="0 0 96 96">
+ <rect x="2" y="2" width="92" height="92" rx="20" fill="#0d1620" fill-opacity=".55"/>
 </svg>
 
-<!-- 퀘스트 창: 같은 나무 테두리에 원작처럼 파란 안쪽 -->
-<svg class="el" id="panel_blue" width="160" height="160" viewBox="0 0 160 160">
- <defs><radialGradient id="qG" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#3d86b8"/><stop offset=".75" stop-color="#26628f"/><stop offset="1" stop-color="#1a4669"/></radialGradient></defs>
- <rect x="2" y="4" width="156" height="154" rx="30" fill="#2a1406" opacity=".55" filter="url(#soft)"/>
- <rect x="2" y="2" width="156" height="154" rx="30" fill="url(#woodDark)" filter="url(#grain)"/>
- <rect x="2" y="2" width="156" height="154" rx="30" fill="none" stroke="#2c1606" stroke-width="3"/>
- <rect x="6" y="5" width="148" height="146" rx="26" fill="none" stroke="#d9a466" stroke-opacity=".5" stroke-width="2"/>
- <rect x="18" y="18" width="124" height="122" rx="16" fill="#3c210c"/>
- <rect x="20" y="20" width="120" height="118" rx="15" fill="url(#qG)" filter="url(#paper)"/>
- <g fill="#2c1606"><circle cx="11" cy="11" r="3.2"/><circle cx="149" cy="11" r="3.2"/><circle cx="11" cy="147" r="3.2"/><circle cx="149" cy="147" r="3.2"/></g>
+<!-- 제목 띠: 어두운 홈 + 위아래 놋쇠 선 (256x56, 좌우 여백 30) -->
+<svg class="el" id="banner" width="256" height="56" viewBox="0 0 256 56">
+ <rect x="2" y="6" width="252" height="44" rx="10" fill="#120d07" fill-opacity=".85"/>
+ <rect x="2" y="4" width="252" height="4" rx="2" fill="url(#brassH)"/>
+ <rect x="2" y="48" width="252" height="4" rx="2" fill="url(#brassH)"/>
+ <rect x="4" y="9" width="248" height="10" rx="5" fill="#fff" fill-opacity=".04"/>
 </svg>
 
-<!-- 카드: 96x96 여백 18 -->
-<svg class="el" id="panel_card" width="96" height="96" viewBox="0 0 96 96">
- <rect x="2" y="3" width="92" height="91" rx="16" fill="#3a1e08" opacity=".35" filter="url(#soft)"/>
- <rect x="2" y="2" width="92" height="90" rx="16" fill="#9b6a3a"/>
- <rect x="5" y="5" width="86" height="84" rx="13" fill="url(#parchCard)" filter="url(#paper)"/>
- <rect x="5" y="5" width="86" height="84" rx="13" fill="none" stroke="#c49a5a" stroke-width="1.5"/>
+<!-- 상점 탭: 위가 둥근 놋쇠 가죽 탭 (120x72, 여백 좌우 30 위 30 아래 6) -->
+<svg class="el" id="tab_on" width="120" height="72" viewBox="0 0 120 72">
+ <path d="M8 72 L10 30 Q12 6 40 4 L80 4 Q108 6 110 30 L112 72 Z" fill="#000" opacity=".4" filter="url(#soft)"/>
+ <path d="M8 72 L10 28 Q12 3 40 2 L80 2 Q108 3 110 28 L112 72 Z" fill="url(#tabOn)" stroke="#3b260c" stroke-width="2.5" filter="url(#grainS)"/>
+ <path d="M16 30 Q18 10 42 9 L78 9 Q102 10 104 30" fill="none" stroke="#fff6d0" stroke-opacity=".55" stroke-width="2"/>
+</svg>
+<svg class="el" id="tab_off" width="120" height="72" viewBox="0 0 120 72">
+ <path d="M10 72 L12 32 Q14 10 40 9 L80 9 Q106 10 108 32 L110 72 Z" fill="url(#tabOff)" stroke="#2e1f08" stroke-width="2.5" filter="url(#grainS)"/>
+ <path d="M18 34 Q20 16 42 15 L78 15 Q100 16 102 34" fill="none" stroke="#fff0c0" stroke-opacity=".25" stroke-width="2"/>
 </svg>
 
-<!-- 자원 알약: 120x48 여백 22 -->
-<svg class="el" id="pill" width="120" height="48" viewBox="0 0 120 48">
- <rect x="2" y="4" width="116" height="42" rx="21" fill="#1a0c02" opacity=".45" filter="url(#soft)"/>
- <rect x="2" y="3" width="116" height="40" rx="20" fill="#3d2410" fill-opacity=".9"/>
- <rect x="2" y="3" width="116" height="40" rx="20" fill="none" stroke="#1d0f04" stroke-width="2.5"/>
- <rect x="6" y="6" width="108" height="14" rx="7" fill="#fff" fill-opacity=".08"/>
- <rect x="4.5" y="5" width="111" height="36" rx="18" fill="none" stroke="#a07040" stroke-opacity=".45" stroke-width="1.5"/>
+<!-- 카드 (104x104, 여백 22): 어두운 석판 / 초록(지을 수 있음) -->
+<svg class="el" id="card_dark" width="104" height="104" viewBox="0 0 104 104">
+ <rect x="3" y="5" width="98" height="97" rx="14" fill="#000" opacity=".45" filter="url(#soft1)"/>
+ <rect x="3" y="3" width="98" height="96" rx="14" fill="#7a5a26"/>
+ <rect x="5" y="5" width="94" height="92" rx="12" fill="url(#cardDark)" filter="url(#grainS)"/>
+ <rect x="6" y="6" width="92" height="20" rx="10" fill="#fff" fill-opacity=".05"/>
+</svg>
+<svg class="el" id="card_green" width="104" height="104" viewBox="0 0 104 104">
+ <rect x="3" y="5" width="98" height="97" rx="14" fill="#000" opacity=".45" filter="url(#soft1)"/>
+ <rect x="3" y="3" width="98" height="96" rx="14" fill="#a8823a"/>
+ <rect x="5" y="5" width="94" height="92" rx="12" fill="url(#cardGreen)" filter="url(#grainS)"/>
+ <rect x="6" y="6" width="92" height="24" rx="10" fill="#fff" fill-opacity=".08"/>
 </svg>
 
-<!-- 하단 네모 칸: 96x96 여백 24 (나무 액자) -->
-<svg class="el" id="slot" width="96" height="96" viewBox="0 0 96 96">
- <rect x="3" y="6" width="90" height="88" rx="22" fill="#1d0e03" opacity=".5" filter="url(#soft)"/>
- <rect x="3" y="3" width="90" height="88" rx="22" fill="url(#woodG)" filter="url(#grainV)"/>
- <rect x="3" y="3" width="90" height="88" rx="22" fill="none" stroke="#341a07" stroke-width="3"/>
- <rect x="12" y="12" width="72" height="70" rx="15" fill="#2c6f6a"/>
- <rect x="12" y="12" width="72" height="70" rx="15" fill="url(#slotIn)"/>
- <defs><linearGradient id="slotIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc2b4"/><stop offset="1" stop-color="#1f6a68"/></linearGradient></defs>
- <rect x="12" y="12" width="72" height="70" rx="15" fill="none" stroke="#1b3f3c" stroke-width="2.5"/>
- <path d="M18 20 Q48 12 78 20 L78 36 Q48 28 18 36 Z" fill="#fff" opacity=".18"/>
+<!-- 말풍선: 베이지 (128x128, 여백 26) -->
+<svg class="el" id="speech" width="128" height="128" viewBox="0 0 128 128">
+ <rect x="3" y="6" width="122" height="120" rx="16" fill="#000" opacity=".35" filter="url(#soft)"/>
+ <rect x="3" y="3" width="122" height="120" rx="16" fill="url(#beige)" stroke="#a88a52" stroke-opacity=".7" stroke-width="2" filter="url(#grainS)"/>
+ <rect x="7" y="6" width="114" height="16" rx="8" fill="#fff" fill-opacity=".25"/>
 </svg>
-<svg class="el" id="slot_gold" width="96" height="96" viewBox="0 0 96 96">
- <defs><linearGradient id="goldIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86a"/><stop offset=".55" stop-color="#f3a62a"/><stop offset="1" stop-color="#c46d10"/></linearGradient></defs>
- <rect x="3" y="6" width="90" height="88" rx="22" fill="#1d0e03" opacity=".5" filter="url(#soft)"/>
- <rect x="3" y="3" width="90" height="88" rx="22" fill="url(#woodG)" filter="url(#grainV)"/>
- <rect x="3" y="3" width="90" height="88" rx="22" fill="none" stroke="#341a07" stroke-width="3"/>
- <rect x="11" y="11" width="74" height="72" rx="16" fill="url(#goldIn)"/>
- <rect x="11" y="11" width="74" height="72" rx="16" fill="none" stroke="#7a3f06" stroke-width="2.5"/>
- <path d="M17 19 Q48 10 79 19 L79 37 Q48 28 17 37 Z" fill="#fff" opacity=".3"/>
+<!-- 이름표 (120x40, 여백 12) -->
+<svg class="el" id="nameplate" width="120" height="40" viewBox="0 0 120 40">
+ <rect x="2" y="3" width="116" height="34" rx="9" fill="#4d3f2e" fill-opacity=".9" stroke="#c4a160" stroke-opacity=".8" stroke-width="1.6"/>
 </svg>
-<div id="btns"></div>
+<!-- 퀘스트 걸음 줄 (128x64, 여백 18) + 베이지 아이콘 칸 (72x72, 여백 18) -->
+<svg class="el" id="row_blue" width="128" height="64" viewBox="0 0 128 64">
+ <rect x="2" y="4" width="124" height="58" rx="10" fill="#000" opacity=".35" filter="url(#soft1)"/>
+ <rect x="2" y="2" width="124" height="58" rx="10" fill="url(#rowBlue)" stroke="#0f2a50" stroke-width="2"/>
+ <rect x="4" y="4" width="120" height="3" rx="1.5" fill="#79a8e8" fill-opacity=".6"/>
+</svg>
+<svg class="el" id="tile_beige" width="72" height="72" viewBox="0 0 72 72">
+ <rect x="2" y="4" width="68" height="66" rx="12" fill="#000" opacity=".35" filter="url(#soft1)"/>
+ <rect x="2" y="2" width="68" height="66" rx="12" fill="url(#beige)" stroke="#9c7d44" stroke-width="2" filter="url(#grainS)"/>
+</svg>
+<!-- 초상화 금테 (140x140) -->
+<svg class="el" id="ring" width="140" height="140" viewBox="0 0 140 140">
+ <circle cx="70" cy="72" r="64" fill="#000" opacity=".4" filter="url(#soft)"/>
+ <circle cx="70" cy="70" r="62" fill="none" stroke="#5a3a0c" stroke-width="12"/>
+ <circle cx="70" cy="70" r="62" fill="none" stroke="url(#gold)" stroke-width="9"/>
+ <circle cx="70" cy="70" r="56.5" fill="none" stroke="#7a5216" stroke-width="2"/>
+ <circle cx="70" cy="70" r="66.5" fill="none" stroke="#fff4c0" stroke-opacity=".5" stroke-width="1.2"/>
+ <g fill="#5fa83a" stroke="#2c5a18" stroke-width="1.2">
+  <path d="M18 104 q-12 -2 -14 -14 q12 0 14 14z"/><path d="M26 114 q-6 10 -18 8 q6 -10 18 -8z"/><path d="M14 92 q-12 -6 -10 -18 q10 6 10 18z"/></g>
+</svg>
 
-<!-- 닫기: 64x64 빨간 동그라미 + 흰 X + 나무 테 -->
+<!-- 닫기: 놋쇠 고리 + 남색 원 + 금빛 X (64x64) -->
 <svg class="el" id="btn_close" width="64" height="64" viewBox="0 0 64 64">
- <defs><radialGradient id="rc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a5a"/><stop offset=".6" stop-color="#e2392a"/><stop offset="1" stop-color="#a61c12"/></radialGradient></defs>
- <circle cx="32" cy="34" r="29" fill="#1d0e03" opacity=".5" filter="url(#soft)"/>
- <circle cx="32" cy="32" r="29" fill="url(#woodG)" filter="url(#grain)"/>
- <circle cx="32" cy="32" r="29" fill="none" stroke="#341a07" stroke-width="2.5"/>
- <circle cx="32" cy="32" r="22" fill="url(#rc)" stroke="#6e1008" stroke-width="2"/>
- <ellipse cx="29" cy="22" rx="13" ry="6" fill="#fff" opacity=".35"/>
- <g stroke="#5a0c06" stroke-width="7.5" stroke-linecap="round"><line x1="24" y1="24" x2="40" y2="40"/><line x1="40" y1="24" x2="24" y2="40"/></g>
- <g stroke="#fff" stroke-width="4.5" stroke-linecap="round"><line x1="24" y1="24" x2="40" y2="40"/><line x1="40" y1="24" x2="24" y2="40"/></g>
+ <circle cx="32" cy="34" r="29" fill="#000" opacity=".45" filter="url(#soft)"/>
+ <circle cx="32" cy="32" r="29" fill="#3b260c"/>
+ <circle cx="32" cy="32" r="27" fill="url(#brass)"/>
+ <circle cx="32" cy="32" r="20" fill="url(#navy)" stroke="#0b1830" stroke-width="2"/>
+ <ellipse cx="30" cy="23" rx="11" ry="5" fill="#fff" opacity=".18"/>
+ <g stroke="#4a2c06" stroke-width="9" stroke-linecap="round"><line x1="24" y1="24" x2="40" y2="40"/><line x1="40" y1="24" x2="24" y2="40"/></g>
+ <g stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"><line x1="24" y1="24" x2="40" y2="40"/><line x1="40" y1="24" x2="24" y2="40"/></g>
 </svg>
 
-<!-- 제목 판자: 256x68, 좌우 여백 52 (끝이 깎인 나무판) -->
-<svg class="el" id="banner" width="256" height="68" viewBox="0 0 256 68">
- <path d="M10 14 L246 14 L238 34 L246 54 L10 54 L18 34 Z" fill="#1d0e03" opacity=".45" filter="url(#soft)" transform="translate(0,3)"/>
- <path d="M10 12 L246 12 L238 33 L246 54 L10 54 L18 33 Z" fill="url(#woodG)" filter="url(#grain)"/>
- <path d="M10 12 L246 12 L238 33 L246 54 L10 54 L18 33 Z" fill="none" stroke="#341a07" stroke-width="3" stroke-linejoin="round"/>
- <line x1="22" y1="17" x2="234" y2="17" stroke="#f0c088" stroke-opacity=".45" stroke-width="2"/>
- <g fill="#3b230f"><circle cx="30" cy="33" r="3"/><circle cx="226" cy="33" r="3"/></g>
+<!-- 자원 칸 (120x48, 여백 16): 아주 어두운 반투명 -->
+<svg class="el" id="pill" width="120" height="48" viewBox="0 0 120 48">
+ <rect x="2" y="4" width="116" height="40" rx="12" fill="#0a0805" fill-opacity=".55"/>
+ <rect x="4" y="6" width="112" height="8" rx="4" fill="#fff" fill-opacity=".05"/>
 </svg>
-
+<!-- + 버튼 (48x48) -->
+<svg class="el" id="btn_plus" width="48" height="48" viewBox="0 0 48 48">
+ <rect x="2" y="4" width="44" height="43" rx="11" fill="#000" opacity=".4" filter="url(#soft1)"/>
+ <rect x="2" y="2" width="44" height="43" rx="11" fill="#245c12"/>
+ <rect x="3.5" y="3.5" width="41" height="40" rx="10" fill="url(#gp)"/>
+ <defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe060"/><stop offset=".5" stop-color="#5cb63a"/><stop offset="1" stop-color="#3a8a22"/></linearGradient></defs>
+ <rect x="6" y="5.5" width="36" height="14" rx="7" fill="url(#gloss)" opacity=".7"/>
+ <path d="M24 12 V36 M12 24 H36" stroke="#1e4a10" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" transform="translate(0,1.5)"/>
+ <path d="M24 12 V36 M12 24 H36" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<!-- 하단 청록 타일 (112x112, 여백 30): 살짝 부푼 베개 모양 -->
+<svg class="el" id="slot" width="112" height="112" viewBox="0 0 112 112">
+ <path d="M14 18 Q56 8 98 18 Q106 56 98 96 Q56 104 14 96 Q6 56 14 18 Z" fill="#000" opacity=".45" filter="url(#soft)" transform="translate(0,4)"/>
+ <path d="M14 14 Q56 5 98 14 Q107 56 98 96 Q56 105 14 96 Q5 56 14 14 Z" fill="#0b2a36"/>
+ <path d="M16 17 Q56 9 96 17 Q104 56 96 93 Q56 101 16 93 Q8 56 16 17 Z" fill="url(#teal)"/>
+ <path d="M20 22 Q56 15 92 22 Q95 36 93 44 Q56 36 19 44 Q17 34 20 22 Z" fill="#fff" opacity=".22"/>
+ <path d="M16 17 Q56 9 96 17" fill="none" stroke="#bff2fa" stroke-opacity=".6" stroke-width="2"/>
+</svg>
+<!-- 확인/취소 네모 (64x64) -->
+<svg class="el" id="btn_ok" width="64" height="64" viewBox="0 0 64 64">
+ <rect x="3" y="6" width="58" height="56" rx="13" fill="#000" opacity=".4" filter="url(#soft1)"/>
+ <rect x="3" y="3" width="58" height="56" rx="13" fill="#e9dcb4" stroke="#6b5226" stroke-width="2"/>
+ <rect x="8" y="8" width="48" height="46" rx="9" fill="url(#gp)"/>
+ <rect x="10" y="10" width="44" height="14" rx="7" fill="url(#gloss)" opacity=".6"/>
+ <path d="M18 32 L28 42 L46 20" fill="none" stroke="#1e4a10" stroke-opacity=".5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,2)"/>
+ <path d="M18 32 L28 42 L46 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<svg class="el" id="btn_no" width="64" height="64" viewBox="0 0 64 64">
+ <defs><linearGradient id="rp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a62"/><stop offset=".5" stop-color="#e2502c"/><stop offset="1" stop-color="#b32e14"/></linearGradient></defs>
+ <rect x="3" y="6" width="58" height="56" rx="13" fill="#000" opacity=".4" filter="url(#soft1)"/>
+ <rect x="3" y="3" width="58" height="56" rx="13" fill="#e9dcb4" stroke="#6b5226" stroke-width="2"/>
+ <rect x="8" y="8" width="48" height="46" rx="9" fill="url(#rp)"/>
+ <rect x="10" y="10" width="44" height="14" rx="7" fill="url(#gloss)" opacity=".6"/>
+ <path d="M22 21 L42 41 M42 21 L22 41" stroke="#5a1406" stroke-opacity=".5" stroke-width="10" stroke-linecap="round" transform="translate(0,2)"/>
+ <path d="M22 21 L42 41 M42 21 L22 41" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<!-- 확장 팻말: 주황 나무판 + 흰 + (120x150) -->
+<svg class="el" id="sign_plus" width="120" height="150" viewBox="0 0 120 150">
+ <ellipse cx="60" cy="140" rx="22" ry="7" fill="#000" opacity=".35" filter="url(#soft)"/>
+ <rect x="54" y="60" width="12" height="80" rx="4" fill="#7a4a1e" stroke="#3a210a" stroke-width="2"/>
+ <rect x="56" y="62" width="3" height="76" fill="#b07a40" opacity=".6"/>
+ <path d="M12 16 Q60 6 108 16 L106 74 Q60 82 14 74 Z" fill="#000" opacity=".4" filter="url(#soft)" transform="translate(0,4)"/>
+ <path d="M12 14 Q60 4 108 14 L106 72 Q60 80 14 72 Z" fill="url(#orangeWood)" stroke="#5a2e08" stroke-width="3" filter="url(#wood)"/>
+ <path d="M16 18 Q60 9 104 18" fill="none" stroke="#ffe6b0" stroke-opacity=".7" stroke-width="2"/>
+ <circle cx="22" cy="22" r="3" fill="#5a2e08"/><circle cx="98" cy="22" r="3" fill="#5a2e08"/>
+ <path d="M60 24 V62 M41 43 H79" stroke="#7a3a08" stroke-opacity=".6" stroke-width="15" stroke-linecap="round" transform="translate(0,2.5)"/>
+ <path d="M60 24 V62 M41 43 H79" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/>
+</svg>
+<!-- 레벨 별: 파란 광택 별 (128x128) -->
+<svg class="el" id="star_blue" width="128" height="128" viewBox="0 0 128 128">
+ <path id="sp" d="M64 8 C68 8 70 12 72 18 L80 40 L104 42 C112 43 115 47 110 52 L92 68 L98 92 C100 100 96 104 88 99 L64 86 L40 99 C32 104 28 100 30 92 L36 68 L18 52 C13 47 16 43 24 42 L48 40 L56 18 C58 12 60 8 64 8 Z"
+   fill="#0d2f66" transform="translate(0,4)" opacity=".5" filter="url(#soft)"/>
+ <path d="M64 8 C68 8 70 12 72 18 L80 40 L104 42 C112 43 115 47 110 52 L92 68 L98 92 C100 100 96 104 88 99 L64 86 L40 99 C32 104 28 100 30 92 L36 68 L18 52 C13 47 16 43 24 42 L48 40 L56 18 C58 12 60 8 64 8 Z" fill="url(#starB)" stroke="#123f85" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M64 16 C66 16 67 19 69 24 L75 44 L60 46 L58 22 C60 18 62 16 64 16 Z" fill="#fff" opacity=".45"/>
+</svg>
+<div id="btns"></div><div id="icons"></div>
 <script>
-// 광택 버튼 (120x64, 여백 24): 위 밝은 띠 + 아래 두꺼운 그림자 테 (원작 초록 버튼 느낌)
-const B = {green:['#a6e45a','#5fb22a','#2f6e10','#22520a'], orange:['#ffd36a','#f59b24','#b3570a','#7a3804'],
-  red:['#ff8a6a','#e5432c','#a01e10','#6b0f06'], teal:['#7fe0d0','#2fb3a6','#13716c','#0b4a46'],
-  brown:['#d9a66a','#a8703c','#6a3e18','#46260c'], gray:['#d8d2c6','#aaa294','#6d665a','#4c463c']};
-let html='';
-for(const k in B){ const [a,b,c,d]=B[k];
- html+=`<svg class="el" id="btn_${k}" width="120" height="64" viewBox="0 0 120 64">
-  <defs><linearGradient id="g_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
-  <rect x="3" y="7" width="114" height="55" rx="22" fill="#1d0e03" opacity=".45" filter="url(#soft)"/>
-  <rect x="3" y="6" width="114" height="54" rx="22" fill="${d}"/>
-  <rect x="3" y="3" width="114" height="52" rx="22" fill="url(#g_${k})"/>
-  <rect x="3" y="3" width="114" height="52" rx="22" fill="none" stroke="${d}" stroke-width="2.5"/>
-  <rect x="3" y="44" width="114" height="11" rx="5" fill="${c}" opacity=".35"/>
-  <rect x="11" y="7" width="98" height="17" rx="8.5" fill="#fff" opacity=".38"/>
- </svg>`;}
-document.getElementById('btns').innerHTML=html;
-window.show=(id)=>{document.querySelectorAll('.el').forEach(e=>e.style.display='none'); const e=document.getElementById(id); e.style.display='block'; return [e.getAttribute('width')|0, e.getAttribute('height')|0];};
+// 광택 버튼 (128x64, 여백 18, 모서리 14): 위 광택 띠 + 아래 그늘 + 진한 테
+const B={teal:['#6fe0e6','#2fb0c2','#14798e','#0b4352'], green:['#a8e46a','#5fba3a','#3a8a22','#1d4a0e'],
+ orange:['#ffd969','#f6a72a','#d06a10','#6e3204'], red:['#ff9274','#e6553a','#b02e18','#5c1306'],
+ gray:['#b7b1a5','#8c867a','#625d53','#33302a'], brown:['#d6a868','#a8763c','#7a5124','#3b250c']};
+let h='';
+for(const k in B){const [a,b,c,d]=B[k];
+ h+=`<svg class="el" id="btn_${k}" width="128" height="64" viewBox="0 0 128 64"><defs><linearGradient id="g_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+ <rect x="3" y="7" width="122" height="55" rx="15" fill="#000" opacity=".4" filter="url(#soft1)"/>
+ <rect x="3" y="3" width="122" height="55" rx="15" fill="${d}"/>
+ <rect x="5" y="5" width="118" height="51" rx="13" fill="url(#g_${k})"/>
+ <rect x="8" y="7" width="112" height="18" rx="9" fill="url(#gloss)" opacity=".75"/>
+ <rect x="5" y="44" width="118" height="12" rx="6" fill="${c}" opacity=".35"/>
+ <rect x="5.8" y="5.8" width="116.4" height="49.4" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/></svg>`;}
+document.getElementById('btns').innerHTML=h;
+// 그림 아이콘 (128x128): 굵은 갈색 외곽선 + 그라데이션 칠 (손그림풍)
+const O='stroke="#3a2008" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const I={
+ hammer:`<defs><linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eee0"/><stop offset="1" stop-color="#b9ae98"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e09a4e"/><stop offset="1" stop-color="#a5601e"/></linearGradient></defs>
+  <path d="M30 112 L78 52 L90 62 L42 120 Z" fill="url(#hw)" ${O}/><path d="M38 108 L80 58" stroke="#ffd29a" stroke-width="3" opacity=".7"/>
+  <g transform="rotate(38 82 40)"><rect x="50" y="22" width="66" height="38" rx="9" fill="url(#hh)" ${O}/><rect x="56" y="27" width="54" height="9" rx="4" fill="#fff" opacity=".6"/><path d="M66 60 v-10 M84 60 v-14 M100 60 v-8" stroke="#8a8170" stroke-width="3"/></g>
+  <path d="M46 96 l8 6 M54 86 l8 6" stroke="#6b3a10" stroke-width="3"/>`,
+ scroll:`<defs><linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1cf"/><stop offset="1" stop-color="#e3cc8e"/></linearGradient></defs>
+  <path d="M26 30 Q64 20 102 30 L98 100 Q64 92 30 100 Z" fill="url(#sp1)" ${O}/>
+  <rect x="16" y="20" width="22" height="88" rx="11" fill="#e7cf8f" ${O}/><rect x="90" y="20" width="22" height="88" rx="11" fill="#e7cf8f" ${O}/>
+  <path d="M44 46 h40 M44 60 h34 M44 74 h38" stroke="#a07a3c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="84" cy="88" r="12" fill="#d0402a" ${O}/><path d="M80 86 l4 4 l6 -8" stroke="#ffd" stroke-width="3" fill="none"/>`,
+ map:`<path d="M14 30 L44 20 L84 30 L114 20 L114 100 L84 110 L44 100 L14 110 Z" fill="#eedcaa" ${O}/>
+  <path d="M44 20 V100 M84 30 V110" stroke="#b3955a" stroke-width="3"/>
+  <path d="M24 70 Q40 50 56 64 Q70 76 92 52" fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="6 6"/>
+  <path d="M88 44 l10 10 M98 44 l-10 10" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M26 92 q8 -14 18 -4 q-6 10 -18 4z" fill="#6cb44a" stroke="#2c5a18" stroke-width="2"/>`,
+ people:`<circle cx="44" cy="52" r="20" fill="#f2b98a" ${O}/><path d="M24 50 Q26 26 46 28 Q62 30 64 48 Q52 38 34 46 Z" fill="#7a4520" ${O}/>
+  <path d="M14 112 Q16 78 44 78 Q72 78 74 112 Z" fill="#7cb84c" ${O}/>
+  <circle cx="86" cy="50" r="19" fill="#e9a676" ${O}/><path d="M66 52 Q64 26 88 28 Q108 30 106 56 Q100 40 86 40 Q74 42 66 52Z" fill="#b8501e" ${O}/>
+  <path d="M58 112 Q60 78 86 78 Q112 78 114 112 Z" fill="#d8a24a" ${O}/>`,
+ bag:`<path d="M30 46 Q30 28 64 28 Q98 28 98 46 L104 104 Q64 116 24 104 Z" fill="#7aa14a" ${O}/>
+  <path d="M46 30 Q46 12 64 12 Q82 12 82 30" fill="none" stroke="#3a2008" stroke-width="9"/><path d="M46 30 Q46 12 64 12 Q82 12 82 30" fill="none" stroke="#c49a5a" stroke-width="5"/>
+  <path d="M34 60 Q64 50 94 60 L94 82 Q64 90 34 82 Z" fill="#e8d6a2" ${O}/><circle cx="64" cy="72" r="6" fill="#c49a5a" stroke="#3a2008" stroke-width="3"/>
+  <path d="M40 40 Q64 34 88 40" stroke="#b9d68a" stroke-width="4" fill="none" opacity=".7"/>`,
+ trophy:`<path d="M36 22 H92 V52 Q92 82 64 84 Q36 82 36 52 Z" fill="url(#gold)" ${O}/>
+  <path d="M36 32 Q14 32 18 52 Q22 66 40 66 M92 32 Q114 32 110 52 Q106 66 88 66" fill="none" stroke="#3a2008" stroke-width="9"/><path d="M36 32 Q14 32 18 52 Q22 66 40 66 M92 32 Q114 32 110 52 Q106 66 88 66" fill="none" stroke="#f3c640" stroke-width="5"/>
+  <rect x="56" y="82" width="16" height="16" fill="#d79b26" ${O}/><rect x="38" y="96" width="52" height="18" rx="5" fill="#9a5a26" ${O}/>
+  <path d="M46 30 Q46 60 60 72" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>`,
+ gear:`<g transform="translate(64 64)"><path d="${(()=>{let p='';for(let i=0;i<8;i++){const a=i*Math.PI/4;const r1=46,r2=34;const w=0.22;const pts=[[r2,a-0.39+w],[r1,a-w],[r1,a+w],[r2,a+0.39-w]];for(const [r,t] of pts)p+=(p?' L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1);}return p+' Z';})()}" fill="#b9c0c6" ${O}/>
+  <circle r="16" fill="#3a4a56" stroke="#3a2008" stroke-width="5"/><path d="M-26 -18 A32 32 0 0 1 10 -30" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/></g>`,
+ tools:`<path d="M34 104 L80 46" stroke="#3a2008" stroke-width="16" stroke-linecap="round"/><path d="M34 104 L80 46" stroke="#c98a44" stroke-width="10" stroke-linecap="round"/>
+  <path d="M70 26 Q96 18 108 40 L96 44 Q90 34 78 40 Z" fill="#c9cdd2" ${O}/>
+  <path d="M94 104 L48 46" stroke="#3a2008" stroke-width="16" stroke-linecap="round"/><path d="M94 104 L48 46" stroke="#a5682a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M30 36 l22 -10 l10 18 l-22 10 z" fill="#9aa3aa" ${O}/>`,
+ hourglass:`<rect x="30" y="14" width="68" height="14" rx="6" fill="#a5682a" ${O}/><rect x="30" y="100" width="68" height="14" rx="6" fill="#a5682a" ${O}/>
+  <path d="M40 28 Q40 56 60 64 Q40 72 40 100 L88 100 Q88 72 68 64 Q88 56 88 28 Z" fill="#dff2f8" fill-opacity=".85" ${O}/>
+  <path d="M48 36 Q64 50 80 36 Z M46 98 Q64 76 82 98 Z" fill="#f2c25a"/><path d="M64 60 v26" stroke="#f2c25a" stroke-width="3"/>`,
+ magnifier:`<circle cx="54" cy="52" r="30" fill="#cfeefa" fill-opacity=".8" ${O}/><path d="M38 40 Q46 30 58 32" stroke="#fff" stroke-width="5" fill="none"/>
+  <path d="M76 74 L104 102" stroke="#3a2008" stroke-width="20" stroke-linecap="round"/><path d="M76 74 L104 102" stroke="#a5682a" stroke-width="12" stroke-linecap="round"/>`,
+ book:`<path d="M12 30 Q38 20 64 32 Q90 20 116 30 L116 104 Q90 94 64 106 Q38 94 12 104 Z" fill="#f3e2b4" ${O}/>
+  <path d="M64 32 V106" stroke="#3a2008" stroke-width="4"/><path d="M8 32 V108 Q38 98 64 110 Q90 98 120 108 V32" fill="none" stroke="#9a3a1e" stroke-width="7"/>
+  <path d="M24 48 h28 M24 60 h24 M76 48 h28 M76 60 h24 M24 72 h26 M76 72 h22" stroke="#a88a52" stroke-width="4" stroke-linecap="round"/>`,
+};
+let ih='';for(const k in I){ih+=`<svg class="el" id="ic_${k}" width="128" height="128" viewBox="0 0 128 128"><g filter="url(#icsh)">${I[k]}</g></svg>`;}
+ih+=`<svg width="0" height="0" style="position:absolute"><defs><filter id="icsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".45"/></filter></defs></svg>`;
+document.getElementById('icons').innerHTML=ih;
+window.show=(id)=>{document.querySelectorAll('.el').forEach(e=>e.style.display='none');const e=document.getElementById(id);e.style.display='block';return [e.getAttribute('width')|0,e.getAttribute('height')|0];};
 window.ids=()=>[...document.querySelectorAll('.el')].map(e=>e.id);
 window.ready=true;
-</script>
-</body></html>
+</script></body></html>

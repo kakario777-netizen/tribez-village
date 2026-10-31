@@ -788,25 +788,17 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 		if not view.grow(200).has_point(p):
 			continue
 		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
-		var label := "탐험 중" if exploring else "확장"
-		var fs := 22
-		var tw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color8(240, 228, 196)
-		sb.border_color = Color8(150, 128, 92)
-		sb.set_border_width_all(3)
-		sb.set_corner_radius_all(8)
-		sb.shadow_color = Color(0, 0, 0, 0.25)
-		sb.shadow_size = 5
-		sb.shadow_offset = Vector2(0, 3)
-		var r := Rect2(p.x - tw / 2 - 26, p.y - 72, tw + 52, 46)
-		c.draw_style_box(sb, r)
-		c.draw_string(font, Vector2(r.position.x, r.position.y + 31), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, fs, Color8(70, 52, 30))
-		var name_: String = t["name"]
-		c.draw_string_outline(font, Vector2(p.x - 120, r.end.y + 20), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, 4, Color(1, 1, 1, 0.85))
-		c.draw_string(font, Vector2(p.x - 120, r.end.y + 20), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, Color8(80, 70, 56))
+		# 원작처럼 주황 나무 팻말에 흰 + (탐험 중이면 살짝 어둡게)
+		var tex := Spr.tex("ui/sign_plus")
+		var sw := 66.0
+		var sh := sw * 150.0 / 120.0
+		if tex != null:
+			c.draw_texture_rect(tex, Rect2(p.x - sw / 2, p.y - sh + 8, sw, sh), false, Color(0.75, 0.75, 0.75) if exploring else Color.WHITE)
+		var name_: String = ("탐험 중 · " if exploring else "") + str(t["name"])
+		c.draw_string_outline(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, 5, Color(0.1, 0.07, 0.03, 0.85))
+		c.draw_string(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, Color8(250, 240, 214))
 		if exploring:
-			_draw_progress(c, Vector2(p.x, p.y - 92), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
+			_draw_progress(c, Vector2(p.x, p.y - 84), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
 
 
 func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> void:

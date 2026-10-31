@@ -380,8 +380,8 @@ func _rebuild_border() -> void:
 					var ny: int = y + dv.y
 					if Game.is_unlocked(nx, ny) or Data.tile(nx, ny) == "~":
 						continue
-					var px := x + 0.5 + dv.x * 0.38
-					var py := y + 0.5 + dv.y * 0.38
+					var px: float = x + 0.5 + dv.x * 0.38
+					var py: float = y + 0.5 + dv.y * 0.38
 					var t: Texture2D = tex[(x * 7 + y * 3) % 2]
 					var sp := Sprite2D.new()
 					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 15.0)

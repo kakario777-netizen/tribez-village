@@ -239,9 +239,51 @@ obstacle('bush.png', 1, [], shrub(5))
 obstacle('berry_bush.png', 1, [], shrub(7, berries=[0.72, 0.1, 0.3]))
 obstacle('berry_bush_empty.png', 1, [], shrub(7, col=(0.4, 0.55, 0.24)))
 obstacle('grass.png', 1, [P('waterplant_A', 0.45, (-0.1, 0)), P('waterplant_A', 0.35, (0.2, 0.15), rot=1.2)])
+# 치워야 하는 '풀숲': 바닥 풀 장식과 확실히 구분되게 키 크고 빽빽한 풀 다발 + 노란 이삭 (6종)
+def tall_grass(seed):
+    """둥근 덤불처럼 빽빽한 키 큰 풀잎(끝이 뾰족하고 휘어짐) + 드문드문 흰·노란 꽃"""
+    rnd = random.Random(seed)
+    ex = [dict(type='sphere', r=0.27, pos=[0, 0.05, 0], color=[0.20, 0.40, 0.10], mat=4, detail=1, flat=True, sc=[1.15, 0.45, 1.15])]
+    for k in range(rnd.randint(44, 56)):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 1) ** 0.6 * 0.26
+        x, z = math.cos(a) * r, math.sin(a) * r
+        h = rnd.uniform(0.30, 0.48) * (1.05 - r * 1.2)
+        lean = rnd.uniform(0.25, 0.6) * (0.4 + r * 2.2)
+        g = rnd.uniform(0.85, 1.15)
+        base = [0.22 * g, 0.48 * g, 0.10 * g]
+        tip = [0.52 * g, 0.80 * g, 0.24 * g] if rnd.random() < 0.8 else [0.80 * g, 0.80 * g, 0.30 * g]
+        mx, mz = x + math.cos(a) * lean * h * 0.35, z + math.sin(a) * lean * h * 0.35
+        tx, tz = x + math.cos(a) * lean * h, z + math.sin(a) * lean * h
+        # 아래 마디 (굵고 진함) + 위 마디 (가늘어지며 밝고 더 휨)
+        L1 = ((mx - x) ** 2 + (h * 0.55) ** 2 + (mz - z) ** 2) ** 0.5
+        ex.append(pole(x, 0.0, z, mx, h * 0.55, mz, r=0.03, col=base, mat=6))
+        d = pole(mx, h * 0.55, mz, tx, h, tz, r=0.03, col=tip, mat=6)
+        d['r1'] = 0.0; d['r2'] = 0.03
+        ex.append(d)
+    for k in range(rnd.randint(2, 4)):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0.05, 0.2)
+        col = rnd.choice([[1.0, 0.96, 0.86], [1.0, 0.86, 0.3], [0.95, 0.6, 0.8]])
+        ex.append(dict(type='sphere', r=0.04, pos=[math.cos(a) * r, rnd.uniform(0.26, 0.36), math.sin(a) * r], color=col, mat=6, detail=1))
+    return ex
+for i in range(1, 7):
+    obstacle(f'grass_{i}.png', 1, [], tall_grass(700 + i))
 obstacle('stone.png', 1, [P('rock_single_C', 0.6, tint=[1.08, 0.98, 0.86])])
 obstacle('big_stone.png', 2, [P('rock_single_E', 1.5, tint=[1.08, 0.98, 0.86])])
 
+# 열린 땅 경계 표시 (세틀러처럼 작은 말뚝 + 돌) — KayKit post / fence_seperate / rock
+def border_post(seed, band):
+    rnd = random.Random(seed)
+    ex = [cyl(0, 0.22, 0, 0.045, 0.055, 0.44, STAKE, mat=14, seg=7),
+          cyl(0, 0.48, 0, 0.0, 0.048, 0.1, STAKE, mat=14, seg=7),
+          cyl(0, 0.33, 0, 0.058, 0.058, 0.05, band, mat=6, seg=10),
+          cyl(0, 0.27, 0, 0.058, 0.058, 0.025, WHITE, mat=6, seg=10)]
+    for k in range(5):
+        a = k * 1.26 + rnd.uniform(-0.3, 0.3)
+        ex.append(ball(math.cos(a) * 0.1, 0.03, math.sin(a) * 0.1, rnd.uniform(0.035, 0.055), STONE, mat=3, detail=0, flat=True))
+    ex.append(ball(0.04, 0.02, 0.09, 0.05, [0.32, 0.56, 0.18], mat=4, detail=1, flat=True, sc=[1.4, 0.5, 1.0]))
+    return ex
+free('terrain/border_1.png', (200, 330), [], extras=border_post(1, RED))
+free('terrain/border_2.png', (200, 330), [], extras=border_post(2, YELLOW))
 # 바위 언덕용 바위 (갈색으로)
 for i, n in enumerate(['rock_single_A', 'rock_single_B', 'rock_single_C', 'rock_single_D', 'rock_single_E', 'mountain_A'], 1):
     free(f'terrain/rock_{i}.png', (320, 320), [P(n, 1.0, tint=[1.12, 0.95, 0.78])])

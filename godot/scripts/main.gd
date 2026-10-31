@@ -37,6 +37,7 @@ var font: Font
 var touches: Dictionary = {}
 var pinch_dist := 0.0
 var press_pos := Vector2.ZERO
+var press_ms := 0
 var press_moved := false
 var multi := false
 var dragging_ghost := false
@@ -323,6 +324,8 @@ func _rebuild_objects() -> void:
 		_make_building(b)
 	for o in Game.obstacles.values():
 		_make_obstacle(o)
+	border_sprites.clear()
+	_rebuild_border()
 	last_view = Rect2()
 
 
@@ -349,7 +352,42 @@ func _on_obstacle_changed(uid: int) -> void:
 
 func _on_areas_changed() -> void:
 	_refresh_unlocked()
+	_rebuild_border()
 	last_view = Rect2()
+
+
+## 열린 땅 가장자리에 세틀러처럼 작은 경계 말뚝 (2칸마다, 잠긴 육지와 맞닿은 곳만)
+var border_sprites: Array = []
+
+
+func _rebuild_border() -> void:
+	for sp in border_sprites:
+		if is_instance_valid(sp):
+			sp.queue_free()
+	border_sprites.clear()
+	var tex: Array = [Spr.tex("terrain/border_1"), Spr.tex("terrain/border_2")]
+	if tex[0] == null:
+		return
+	var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+	for a in Game.areas:
+		var r: Rect2i = a
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				if (x + y) % 2 != 0 or Data.tile(x, y) == "~" or Data.tile(x, y) == "w":
+					continue
+				for dv in dirs:
+					var nx: int = x + dv.x
+					var ny: int = y + dv.y
+					if Game.is_unlocked(nx, ny) or Data.tile(nx, ny) == "~":
+						continue
+					var px := x + 0.5 + dv.x * 0.38
+					var py := y + 0.5 + dv.y * 0.38
+					var t: Texture2D = tex[(x * 7 + y * 3) % 2]
+					var sp := Sprite2D.new()
+					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 15.0)
+					_chunk_for(x, y).add_child(sp)
+					border_sprites.append(sp)
+					break
 
 
 func _on_world_reset() -> void:
@@ -667,6 +705,7 @@ func _update_walkers(dt: float) -> void:
 				w["x"] = w["x"] + dx / dist * step
 				w["y"] = w["y"] + dy / dist * step
 				w["left"] = (dx - dy) < 0
+				w["back"] = (dx + dy) < -0.01
 				w["phase"] = fmod(w["phase"] + dt * (14.0 if int(w["job"]) >= 0 else 5.0), TAU)
 			continue
 		if int(w["job"]) >= 0:
@@ -694,15 +733,24 @@ func _update_walkers(dt: float) -> void:
 	for w in walkers:
 		var s: Sprite2D = w["sprite"]
 		var look: int = int(w["seed"]) % 4
-		var fr := "idle"
+		var fr := "idle%d" % (int(now * 1.3 + float(w["seed"]) * 0.21) % 2)
 		if w["at_job"]:
-			var wf := int(now * 3.0 + float(w["seed"]) * 0.37) % 2
+			# 일터 쪽을 바라보고 일함 (4장)
+			var jj := Game.job_by_uid(int(w["job"]))
+			if not jj.is_empty() and jj.has("x"):
+				var jx: float = float(jj["x"]) + float(jj.get("w", 1)) * 0.5 - float(w["x"])
+				var jy: float = float(jj["y"]) + float(jj.get("h", 1)) * 0.5 - float(w["y"])
+				w["left"] = (jx - jy) < 0
+				w["back"] = (jx + jy) < -0.01
+			var wf := int(now * 6.0 + float(w["seed"]) * 0.37) % 4
 			fr = "work%d" % wf
-			if wf == 1 and int(w.get("lastf", 0)) == 0:
+			if wf == 2 and int(w.get("lastf", 0)) != 2:
 				_work_sfx(w)
 			w["lastf"] = wf
 		elif not w["path"].is_empty():
-			fr = "walk%d" % (int(floor(w["phase"] / (PI / 2.0))) & 3)
+			fr = "walk%d" % (int(floor(w["phase"] / (TAU / 8.0))) & 7)
+		if w.get("back", false):
+			fr += "_b"
 		var t := Spr.tex("people/villager_%d_%s" % [look, fr])
 		if t == null:
 			continue
@@ -1007,24 +1055,20 @@ func _clamp_camera() -> void:
 
 # ================================================================ 입력
 func _unhandled_input(e: InputEvent) -> void:
+	# 한 손가락 탭·끌기는 (터치에서 흉내 낸) 마우스 이벤트로만 처리 — UI 가 먼저 받아 막으면 섬까지 안 옴
+	# 두 손가락 확대·축소만 터치 이벤트로 처리
 	if e is InputEventScreenTouch:
 		if e.pressed:
 			touches[e.index] = e.position
-			if touches.size() == 1:
-				_press(e.position)
-			else:
+			if touches.size() >= 2:
 				multi = true
 				dragging_ghost = false
 		else:
 			touches.erase(e.index)
-			if touches.is_empty():
-				_release(e.position)
 		pinch_dist = 0.0
 	elif e is InputEventScreenDrag:
 		touches[e.index] = e.position
-		if touches.size() == 1:
-			_drag(e.position, e.relative)
-		elif touches.size() >= 2:
+		if touches.size() >= 2:
 			var pts: Array = touches.values()
 			var a: Vector2 = pts[0]
 			var b: Vector2 = pts[1]
@@ -1041,17 +1085,18 @@ func _unhandled_input(e: InputEvent) -> void:
 			if e.pressed:
 				mouse_down = true
 				_press(e.position)
-			else:
+			elif mouse_down:
 				mouse_down = false
 				_release(e.position)
-	elif e is InputEventMouseMotion and mouse_down:
+	elif e is InputEventMouseMotion and mouse_down and touches.size() < 2:
 		_drag(e.position, e.relative)
 
 
 func _press(p: Vector2) -> void:
 	press_pos = p
 	press_moved = false
-	multi = false
+	multi = touches.size() >= 2
+	press_ms = Time.get_ticks_msec()
 	dragging_ghost = false
 	if not ghost.is_empty():
 		var t := tile_at_screen(p)
@@ -1071,12 +1116,15 @@ func _drag(p: Vector2, rel: Vector2) -> void:
 
 
 func _release(p: Vector2) -> void:
-	if not press_moved and not multi:
+	# 너무 오래 누른 건 탭이 아님, 창을 막 닫은 직후의 손가락은 무시 (다른 창이 바로 열리는 것 방지)
+	if not press_moved and not multi and Time.get_ticks_msec() - press_ms < 600 and not hud.input_blocked():
 		_tap(p)
 	dragging_ghost = false
 
 
 func _tap(p: Vector2) -> void:
+	if hud.input_blocked():
+		return
 	if hud.advisor_open():
 		hud.next_advisor()
 		return

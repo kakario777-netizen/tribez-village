@@ -28,22 +28,25 @@ LOOKS = [
 SS = 3                    # 슈퍼샘플 배율
 W, H, GROUND = 112, 144, 12
 PPU = 58                  # 1 모델 단위 = 58px (최종 크기 기준)
-FRAMES = [('walk0', 'Walking_A', 0.0), ('walk1', 'Walking_A', 0.25), ('walk2', 'Walking_A', 0.5), ('walk3', 'Walking_A', 0.75),
-          ('idle', 'Idle', 0.0), ('work0', None, 0.35), ('work1', None, 0.62)]
+# 걷기 8장, 서 있기 2장(숨쉬기), 일하기 4장 — 앞(오른쪽 아래)·뒤(오른쪽 위) 두 방향, 왼쪽은 게임에서 뒤집어 씀
+FRAMES = [(f'walk{k}', 'Walking_A', k / 8) for k in range(8)] + [('idle0', 'Idle', 0.0), ('idle1', 'Idle', 0.5)] + \
+         [(f'work{k}', None, 0.2 + k * 0.18) for k in range(4)]
+DIRS = [('', 1.2), ('_b', -2.77)]
 
 jobs = []
 for i, L in enumerate(LOOKS):
     tex = f'/render_tmp/look{i}.png'
     recolor(ROOT + f'{CH}/{L["tex"]}_texture.png', ROOT + tex, L['cells'])
-    for name, anim, t in FRAMES:
-        hide = list(L['hide'])
-        a = anim or L['work']
-        if anim and L.get('tool'):
-            hide.append(L['tool'])          # 걸을 때는 도끼를 넣어 둠
-        part = dict(url=f'{CH}/{L["model"]}.glb', tex=tex, rotY=1.2, hide=hide, anim=a, t=t, mode=1, texScale=0.4, amp=0.8, bump=0.25, cells={'1,0': 5, '0,0': 6})
-        spec = dict(w=W * SS, h=H * SS, ppu=PPU * SS, ax=W * SS // 2, ay=(H - GROUND) * SS, parts=[part],
-                    shadowOpacity=0.42, shadowSize=3, light=dict(dir=[-3, 12, 0.6]))
-        jobs.append(dict(out=f'{TMP}/v{i}_{name}.png', spec=spec, final=os.path.join(OUT, f'villager_{i}_{name}.png')))
+    for dname, rot in DIRS:
+        for name, anim, t in FRAMES:
+            hide = list(L['hide'])
+            a = anim or L['work']
+            if anim and L.get('tool'):
+                hide.append(L['tool'])          # 걸을 때는 도끼를 넣어 둠
+            part = dict(url=f'{CH}/{L["model"]}.glb', tex=tex, rotY=rot, hide=hide, anim=a, t=t, mode=1, texScale=0.4, amp=0.8, bump=0.25, cells={'1,0': 5, '0,0': 6})
+            spec = dict(w=W * SS, h=H * SS, ppu=PPU * SS, ax=W * SS // 2, ay=(H - GROUND) * SS, parts=[part],
+                        shadowOpacity=0.42, shadowSize=3, light=dict(dir=[-3, 12, 0.6]))
+            jobs.append(dict(out=f'{TMP}/v{i}_{name}{dname}.png', spec=spec, final=os.path.join(OUT, f'villager_{i}_{name}{dname}.png')))
 
 jf = os.path.join(TMP, 'people_jobs.json')
 json.dump([dict(out=j['out'], spec=j['spec']) for j in jobs], open(jf, 'w'))

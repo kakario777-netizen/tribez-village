@@ -100,6 +100,7 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_apply_fullscreen(_cfg_get("display", "fullscreen", false))
 	_apply_safe_area()
 	_build_top_left()
 	_build_top_right()
@@ -121,17 +122,51 @@ func _ready() -> void:
 	update_hud()
 
 
+func _cfg_get(sec: String, key: String, def: Variant) -> Variant:
+	var c := ConfigFile.new()
+	if c.load("user://settings.cfg") == OK:
+		return c.get_value(sec, key, def)
+	return def
+
+
+func _cfg_set(sec: String, key: String, v: Variant) -> void:
+	var c := ConfigFile.new()
+	c.load("user://settings.cfg")
+	c.set_value(sec, key, v)
+	c.save("user://settings.cfg")
+
+
+## 기본은 상태바·내비게이션 바가 보이는 화면 안에서 최대로, 설정에서 켜면 완전 전체화면(몰입 모드)
+func _apply_fullscreen(on: bool) -> void:
+	if OS.get_name() != "Android":
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_MAXIMIZED)
+
+
+func _set_fullscreen(on: bool) -> void:
+	_cfg_set("display", "fullscreen", on)
+	_apply_fullscreen(on)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_apply_safe_area()
+
+
 func _apply_safe_area() -> void:
 	var safe := DisplayServer.get_display_safe_area()
 	var win := DisplayServer.window_get_size()
 	var vis := root.get_viewport().get_visible_rect().size
 	if safe.size.x <= 0 or win.x <= 0 or vis.y <= 0:
 		return
+	# 안전 영역은 화면 기준이라 창 위치를 빼서 창 안 기준으로 바꿈 (상태바가 보이는 모드 대응)
+	var wp := DisplayServer.window_get_position()
+	var loc := Rect2i(safe.position - wp, safe.size).intersection(Rect2i(Vector2i.ZERO, win))
+	if loc.size.x <= 0:
+		loc = Rect2i(Vector2i.ZERO, win)
 	var f := float(win.y) / vis.y
-	root.offset_left = safe.position.x / f
-	root.offset_top = safe.position.y / f
-	root.offset_right = -(win.x - safe.end.x) / f
-	root.offset_bottom = -(win.y - safe.end.y) / f
+	root.offset_left = loc.position.x / f
+	root.offset_top = loc.position.y / f
+	root.offset_right = -(win.x - loc.end.x) / f
+	root.offset_bottom = -(win.y - loc.end.y) / f
 
 
 func _corner(c: Control, preset: int, margin: int, grow_h: int, grow_v: int) -> void:
@@ -209,8 +244,17 @@ func _on_world_reset() -> void:
 	advisor_queue.clear()
 
 
+## 손을 뗄 때 한 번만 (터치는 마우스로 흉내 내서 들어옴 — 두 번 눌리지 않게 마우스만 봄)
 func _is_click(e: InputEvent) -> bool:
-	return (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed)
+	return e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+
+
+var _closed_ms := 0
+
+
+## 창이 떠 있거나 방금 닫혔으면 섬 탭을 무시
+func input_blocked() -> bool:
+	return dialog_layer.get_child_count() > 0 or Time.get_ticks_msec() - _closed_ms < 450
 
 
 func _build_top_right() -> void:
@@ -400,7 +444,7 @@ func _portrait(size: int, look: int = 1) -> Control:
 	c.add_child(bg)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.offset_left = size * 0.1; bg.offset_top = size * 0.1; bg.offset_right = -size * 0.1; bg.offset_bottom = -size * 0.1
-	var face := K.tex_rect(Spr.tex("people/villager_%d_idle" % look), size, size)
+	var face := K.tex_rect(Spr.tex("people/villager_%d_idle0" % look), size, size)
 	c.add_child(face)
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	face.offset_top = size * 0.08; face.offset_bottom = size * 0.02
@@ -554,6 +598,7 @@ func _clear_dialog() -> void:
 func close_dialog() -> void:
 	if dialog_layer.get_child_count() > 0:
 		Snd.play("close", -6.0)
+		_closed_ms = Time.get_ticks_msec()
 	_clear_dialog()
 	if not advisor.visible and not advisor_queue.is_empty():
 		next_advisor()
@@ -952,6 +997,13 @@ func settings_dialog() -> void:
 	zt.button_pressed = Game.allow_max_zoom
 	zt.toggled.connect(_set_max_zoom)
 	body.add_child(zt)
+	var ft := CheckButton.new()
+	ft.text = "완전 전체화면 (상태바·아래 버튼 줄 숨김)"
+	ft.add_theme_font_size_override("font_size", 20)
+	ft.add_theme_color_override("font_color", K.INK)
+	ft.button_pressed = _cfg_get("display", "fullscreen", false)
+	ft.toggled.connect(_set_fullscreen)
+	body.add_child(ft)
 	body.add_child(_section("소리"))
 	for spec in [["배경음악 (무료 CC0 음원)", Snd.music_on, "music"], ["효과음", Snd.sfx_on, "sfx"]]:
 		var t := CheckButton.new()

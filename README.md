@@ -83,3 +83,10 @@
 - 텃밭 빈 밭 + 작물 4종 × 3단계, 구름 3종 (gen_buildings.py), 바닥 장식 11종 `terrain/decal_*` (gen_nature.py)
 - 지형 질감 512px, 게임 지형은 2배 해상도로 그림
 - `preview.py` 확인용 시트
+
+## 소리 (전부 무료 CC0)
+- 배경음악: John Bartmann(Happy African Village, West in Africa), Komiku(Le Grand Village), FreePD(Forest Frolic Loop, Ambient Bongos) — 섞어서 차례로 재생
+- 환경음: 새소리(qubodup, freesound)
+- 효과음: Kenney RPG Audio·Impact Sounds·Music Jingles(스틸드럼)·Interface Sounds
+- 자세한 출처: `godot/assets/audio/CREDITS.txt`, 설정에서 배경음악·효과음 켜고 끄기
+- UI 조각: `tools/sprites/ui_html/` (SVG → PNG, `node render_ui.js <출력폴더>`)

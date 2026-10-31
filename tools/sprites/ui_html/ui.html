@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:transparent}
+.el{position:absolute;left:0;top:0;display:none}
+</style></head><body>
+<!-- 원작풍 UI 조각: 나무 테두리 + 양피지, 광택 버튼, 빨간 동그라미 닫기, 나무 판자 제목띠
+     render_ui.js 가 하나씩 보이게 해서 투명 배경으로 캡처 -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.26" numOctaves="3" seed="4" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="a"/>
+   <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.32" k4="0"/>
+  </filter>
+  <filter id="grainV" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.26 0.012" numOctaves="3" seed="9" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="a"/>
+   <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.32" k4="0"/>
+  </filter>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="2" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.55" result="a"/>
+   <feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="0" k2="1" k3="-0.12" k4="0"/>
+  </filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b47a45"/><stop offset=".5" stop-color="#8c552a"/><stop offset="1" stop-color="#6a3c1b"/></linearGradient>
+  <linearGradient id="woodDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a30"/><stop offset="1" stop-color="#4e2c12"/></linearGradient>
+  <radialGradient id="parchG" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf0d2"/><stop offset=".7" stop-color="#f2dfb2"/><stop offset="1" stop-color="#dfc38c"/></radialGradient>
+  <radialGradient id="parchCard" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fff7e2"/><stop offset="1" stop-color="#ead39f"/></radialGradient>
+ </defs>
+</svg>
+
+<!-- 큰 창: 160x160, 9칸 여백 34 -->
+<svg class="el" id="panel_parch" width="160" height="160" viewBox="0 0 160 160">
+ <rect x="2" y="4" width="156" height="154" rx="30" fill="#2a1406" opacity=".55" filter="url(#soft)"/>
+ <rect x="2" y="2" width="156" height="154" rx="30" fill="url(#woodG)" filter="url(#grain)"/>
+ <rect x="2" y="2" width="156" height="154" rx="30" fill="none" stroke="#3b1f0a" stroke-width="3"/>
+ <rect x="6" y="5" width="148" height="146" rx="26" fill="none" stroke="#e0aa6c" stroke-opacity=".55" stroke-width="2"/>
+ <rect x="18" y="18" width="124" height="122" rx="16" fill="#4a2810"/>
+ <rect x="20" y="20" width="120" height="118" rx="15" fill="url(#parchG)" filter="url(#paper)"/>
+ <rect x="20" y="20" width="120" height="118" rx="15" fill="none" stroke="#b88c4c" stroke-opacity=".6" stroke-width="2"/>
+ <g fill="#3b230f"><circle cx="11" cy="11" r="3.2"/><circle cx="149" cy="11" r="3.2"/><circle cx="11" cy="147" r="3.2"/><circle cx="149" cy="147" r="3.2"/></g>
+ <g fill="#f3d39b" opacity=".8"><circle cx="10.2" cy="10.2" r="1.2"/><circle cx="148.2" cy="10.2" r="1.2"/><circle cx="10.2" cy="146.2" r="1.2"/><circle cx="148.2" cy="146.2" r="1.2"/></g>
+</svg>
+
+<!-- 퀘스트 창: 같은 나무 테두리에 원작처럼 파란 안쪽 -->
+<svg class="el" id="panel_blue" width="160" height="160" viewBox="0 0 160 160">
+ <defs><radialGradient id="qG" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#3d86b8"/><stop offset=".75" stop-color="#26628f"/><stop offset="1" stop-color="#1a4669"/></radialGradient></defs>
+ <rect x="2" y="4" width="156" height="154" rx="30" fill="#2a1406" opacity=".55" filter="url(#soft)"/>
+ <rect x="2" y="2" width="156" height="154" rx="30" fill="url(#woodDark)" filter="url(#grain)"/>
+ <rect x="2" y="2" width="156" height="154" rx="30" fill="none" stroke="#2c1606" stroke-width="3"/>
+ <rect x="6" y="5" width="148" height="146" rx="26" fill="none" stroke="#d9a466" stroke-opacity=".5" stroke-width="2"/>
+ <rect x="18" y="18" width="124" height="122" rx="16" fill="#3c210c"/>
+ <rect x="20" y="20" width="120" height="118" rx="15" fill="url(#qG)" filter="url(#paper)"/>
+ <g fill="#2c1606"><circle cx="11" cy="11" r="3.2"/><circle cx="149" cy="11" r="3.2"/><circle cx="11" cy="147" r="3.2"/><circle cx="149" cy="147" r="3.2"/></g>
+</svg>
+
+<!-- 카드: 96x96 여백 18 -->
+<svg class="el" id="panel_card" width="96" height="96" viewBox="0 0 96 96">
+ <rect x="2" y="3" width="92" height="91" rx="16" fill="#3a1e08" opacity=".35" filter="url(#soft)"/>
+ <rect x="2" y="2" width="92" height="90" rx="16" fill="#9b6a3a"/>
+ <rect x="5" y="5" width="86" height="84" rx="13" fill="url(#parchCard)" filter="url(#paper)"/>
+ <rect x="5" y="5" width="86" height="84" rx="13" fill="none" stroke="#c49a5a" stroke-width="1.5"/>
+</svg>
+
+<!-- 자원 알약: 120x48 여백 22 -->
+<svg class="el" id="pill" width="120" height="48" viewBox="0 0 120 48">
+ <rect x="2" y="4" width="116" height="42" rx="21" fill="#1a0c02" opacity=".45" filter="url(#soft)"/>
+ <rect x="2" y="3" width="116" height="40" rx="20" fill="#3d2410" fill-opacity=".9"/>
+ <rect x="2" y="3" width="116" height="40" rx="20" fill="none" stroke="#1d0f04" stroke-width="2.5"/>
+ <rect x="6" y="6" width="108" height="14" rx="7" fill="#fff" fill-opacity=".08"/>
+ <rect x="4.5" y="5" width="111" height="36" rx="18" fill="none" stroke="#a07040" stroke-opacity=".45" stroke-width="1.5"/>
+</svg>
+
+<!-- 하단 네모 칸: 96x96 여백 24 (나무 액자) -->
+<svg class="el" id="slot" width="96" height="96" viewBox="0 0 96 96">
+ <rect x="3" y="6" width="90" height="88" rx="22" fill="#1d0e03" opacity=".5" filter="url(#soft)"/>
+ <rect x="3" y="3" width="90" height="88" rx="22" fill="url(#woodG)" filter="url(#grainV)"/>
+ <rect x="3" y="3" width="90" height="88" rx="22" fill="none" stroke="#341a07" stroke-width="3"/>
+ <rect x="12" y="12" width="72" height="70" rx="15" fill="#2c6f6a"/>
+ <rect x="12" y="12" width="72" height="70" rx="15" fill="url(#slotIn)"/>
+ <defs><linearGradient id="slotIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc2b4"/><stop offset="1" stop-color="#1f6a68"/></linearGradient></defs>
+ <rect x="12" y="12" width="72" height="70" rx="15" fill="none" stroke="#1b3f3c" stroke-width="2.5"/>
+ <path d="M18 20 Q48 12 78 20 L78 36 Q48 28 18 36 Z" fill="#fff" opacity=".18"/>
+</svg>
+<svg class="el" id="slot_gold" width="96" height="96" viewBox="0 0 96 96">
+ <defs><linearGradient id="goldIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86a"/><stop offset=".55" stop-color="#f3a62a"/><stop offset="1" stop-color="#c46d10"/></linearGradient></defs>
+ <rect x="3" y="6" width="90" height="88" rx="22" fill="#1d0e03" opacity=".5" filter="url(#soft)"/>
+ <rect x="3" y="3" width="90" height="88" rx="22" fill="url(#woodG)" filter="url(#grainV)"/>
+ <rect x="3" y="3" width="90" height="88" rx="22" fill="none" stroke="#341a07" stroke-width="3"/>
+ <rect x="11" y="11" width="74" height="72" rx="16" fill="url(#goldIn)"/>
+ <rect x="11" y="11" width="74" height="72" rx="16" fill="none" stroke="#7a3f06" stroke-width="2.5"/>
+ <path d="M17 19 Q48 10 79 19 L79 37 Q48 28 17 37 Z" fill="#fff" opacity=".3"/>
+</svg>
+<div id="btns"></div>
+
+<!-- 닫기: 64x64 빨간 동그라미 + 흰 X + 나무 테 -->
+<svg class="el" id="btn_close" width="64" height="64" viewBox="0 0 64 64">
+ <defs><radialGradient id="rc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a5a"/><stop offset=".6" stop-color="#e2392a"/><stop offset="1" stop-color="#a61c12"/></radialGradient></defs>
+ <circle cx="32" cy="34" r="29" fill="#1d0e03" opacity=".5" filter="url(#soft)"/>
+ <circle cx="32" cy="32" r="29" fill="url(#woodG)" filter="url(#grain)"/>
+ <circle cx="32" cy="32" r="29" fill="none" stroke="#341a07" stroke-width="2.5"/>
+ <circle cx="32" cy="32" r="22" fill="url(#rc)" stroke="#6e1008" stroke-width="2"/>
+ <ellipse cx="29" cy="22" rx="13" ry="6" fill="#fff" opacity=".35"/>
+ <g stroke="#5a0c06" stroke-width="7.5" stroke-linecap="round"><line x1="24" y1="24" x2="40" y2="40"/><line x1="40" y1="24" x2="24" y2="40"/></g>
+ <g stroke="#fff" stroke-width="4.5" stroke-linecap="round"><line x1="24" y1="24" x2="40" y2="40"/><line x1="40" y1="24" x2="24" y2="40"/></g>
+</svg>
+
+<!-- 제목 판자: 256x68, 좌우 여백 52 (끝이 깎인 나무판) -->
+<svg class="el" id="banner" width="256" height="68" viewBox="0 0 256 68">
+ <path d="M10 14 L246 14 L238 34 L246 54 L10 54 L18 34 Z" fill="#1d0e03" opacity=".45" filter="url(#soft)" transform="translate(0,3)"/>
+ <path d="M10 12 L246 12 L238 33 L246 54 L10 54 L18 33 Z" fill="url(#woodG)" filter="url(#grain)"/>
+ <path d="M10 12 L246 12 L238 33 L246 54 L10 54 L18 33 Z" fill="none" stroke="#341a07" stroke-width="3" stroke-linejoin="round"/>
+ <line x1="22" y1="17" x2="234" y2="17" stroke="#f0c088" stroke-opacity=".45" stroke-width="2"/>
+ <g fill="#3b230f"><circle cx="30" cy="33" r="3"/><circle cx="226" cy="33" r="3"/></g>
+</svg>
+
+<script>
+// 광택 버튼 (120x64, 여백 24): 위 밝은 띠 + 아래 두꺼운 그림자 테 (원작 초록 버튼 느낌)
+const B = {green:['#a6e45a','#5fb22a','#2f6e10','#22520a'], orange:['#ffd36a','#f59b24','#b3570a','#7a3804'],
+  red:['#ff8a6a','#e5432c','#a01e10','#6b0f06'], teal:['#7fe0d0','#2fb3a6','#13716c','#0b4a46'],
+  brown:['#d9a66a','#a8703c','#6a3e18','#46260c'], gray:['#d8d2c6','#aaa294','#6d665a','#4c463c']};
+let html='';
+for(const k in B){ const [a,b,c,d]=B[k];
+ html+=`<svg class="el" id="btn_${k}" width="120" height="64" viewBox="0 0 120 64">
+  <defs><linearGradient id="g_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+  <rect x="3" y="7" width="114" height="55" rx="22" fill="#1d0e03" opacity=".45" filter="url(#soft)"/>
+  <rect x="3" y="6" width="114" height="54" rx="22" fill="${d}"/>
+  <rect x="3" y="3" width="114" height="52" rx="22" fill="url(#g_${k})"/>
+  <rect x="3" y="3" width="114" height="52" rx="22" fill="none" stroke="${d}" stroke-width="2.5"/>
+  <rect x="3" y="44" width="114" height="11" rx="5" fill="${c}" opacity=".35"/>
+  <rect x="11" y="7" width="98" height="17" rx="8.5" fill="#fff" opacity=".38"/>
+ </svg>`;}
+document.getElementById('btns').innerHTML=html;
+window.show=(id)=>{document.querySelectorAll('.el').forEach(e=>e.style.display='none'); const e=document.getElementById(id); e.style.display='block'; return [e.getAttribute('width')|0, e.getAttribute('height')|0];};
+window.ids=()=>[...document.querySelectorAll('.el')].map(e=>e.id);
+window.ready=true;
+</script>
+</body></html>

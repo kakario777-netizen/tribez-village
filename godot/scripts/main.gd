@@ -656,7 +656,11 @@ func _update_walkers(dt: float) -> void:
 		var look: int = int(w["seed"]) % 4
 		var fr := "idle"
 		if w["at_job"]:
-			fr = "work%d" % (int(now * 3.0) % 2)
+			var wf := int(now * 3.0 + float(w["seed"]) * 0.37) % 2
+			fr = "work%d" % wf
+			if wf == 1 and int(w.get("lastf", 0)) == 0:
+				_work_sfx(w)
+			w["lastf"] = wf
 		elif not w["path"].is_empty():
 			fr = "walk%d" % (int(floor(w["phase"] / (PI / 2.0))) & 3)
 		var t := Spr.tex("people/villager_%d_%s" % [look, fr])
@@ -668,6 +672,30 @@ func _update_walkers(dt: float) -> void:
 		s.flip_h = w["left"]
 		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 		s.position = Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]) + 3.0)
+
+
+## 일하는 소리: 화면 안에 보이고 너무 멀리 축소하지 않았을 때만 (나무 찍기·돌 깨기·망치질·풀 헤치기)
+func _work_sfx(w: Dictionary) -> void:
+	if cam.zoom.x < 0.45:
+		return
+	var pos := Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]))
+	if not _view_rect().grow(-40.0).has_point(pos):
+		return
+	var j := Game.job_by_uid(int(w["job"]))
+	if j.is_empty() or Game.is_waiting(j):
+		return
+	var snd := "rustle"
+	if j.has("state") and Game.building_by_uid(int(w["job"])).size() > 0:
+		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else "rustle"
+	elif int(w["job"]) == Game.EXPLORE_UID:
+		snd = "step"
+	elif j.has("type"):
+		var t: String = j["type"]
+		if t in ["tree", "apple_tree", "big_tree", "stump"]:
+			snd = "chop"
+		elif t in ["stone", "big_stone"]:
+			snd = "mine"
+	Snd.play(snd, -7.0 if cam.zoom.x < 0.7 else -4.0, 0.1)
 
 
 # ================================================================ 진행바·말풍선·미리보기 (매 프레임 다시 그림)

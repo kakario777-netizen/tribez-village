@@ -334,6 +334,7 @@ func _add_xp(v: int) -> void:
 		var nx := xp_for_next()
 		if nx >= 0 and xp >= nx:
 			level += 1
+			Snd.play("levelup")
 			level_up.emit(level)
 		else:
 			break
@@ -399,7 +400,7 @@ func build_block(def: Dictionary) -> String:
 func build(def: Dictionary, x: int, y: int) -> bool:
 	var block := build_block(def)
 	if block != "":
-		message.emit(block); return false
+		Snd.play("error", -4.0); message.emit(block); return false
 	if not can_place(def, x, y):
 		message.emit("그 자리에는 지을 수 없어요"); return false
 	var l: Dictionary = def["levels"][0]
@@ -413,6 +414,7 @@ func build(def: Dictionary, x: int, y: int) -> bool:
 	else:
 		b["state"] = "construct"
 		_begin_job(b, float(l["time"]), int(l["workers"]))
+	Snd.play("drop")
 	building_added.emit(int(b["uid"]))
 	_event("build", def["id"])
 	return true
@@ -445,7 +447,7 @@ func upgrade_block(b: Dictionary) -> String:
 func upgrade(b: Dictionary) -> bool:
 	var block := upgrade_block(b)
 	if block != "":
-		message.emit(block); return false
+		Snd.play("error", -4.0); message.emit(block); return false
 	var l: Dictionary = bdef(b)["levels"][int(b["level"])]
 	pay(l["cost"])
 	if float(l["time"]) <= 0.0:
@@ -466,6 +468,7 @@ func _finish_construct(b: Dictionary) -> void:
 	if def["tax"].size() > 0:
 		b["taxAt"] = clock + float(def["tax"][0]["time"])
 	give(def["levels"][0]["reward"])
+	Snd.play("reward")
 	message.emit("%s %s 완성!" % [def["emoji"], def["name"]])
 
 
@@ -482,7 +485,7 @@ func deal_block(b: Dictionary, d: Dictionary) -> String:
 func start_deal(b: Dictionary, d: Dictionary) -> bool:
 	var block := deal_block(b, d)
 	if block != "":
-		message.emit(block); return false
+		Snd.play("error", -4.0); message.emit(block); return false
 	pay(d["cost"])
 	b["state"] = "deal"
 	b["dealId"] = d["id"]
@@ -503,6 +506,7 @@ func collect(b: Dictionary) -> void:
 		var d := current_deal(b)
 		if not d.is_empty():
 			give(d["reward"])
+			Snd.play("reward")
 			message.emit("%s %s" % [d["emoji"], Data.fmt_res(d["reward"])])
 		b["state"] = "idle"; b["dealId"] = ""
 
@@ -517,6 +521,7 @@ func collect_tax(b: Dictionary) -> void:
 		return
 	var t: Dictionary = bdef(b)["tax"][int(b["level"]) - 1]
 	give(t["reward"])
+	Snd.play("coins")
 	b["taxAt"] = clock + float(t["time"])
 	message.emit("💰 " + Data.fmt_res(t["reward"]))
 	_event("tax", b["type"])
@@ -561,7 +566,7 @@ func obstacle_block(o: Dictionary) -> String:
 func work_obstacle(o: Dictionary) -> bool:
 	var block := obstacle_block(o)
 	if block != "":
-		message.emit(block); return false
+		Snd.play("error", -4.0); message.emit(block); return false
 	var d := odef(o)
 	pay(d["cost"])
 	o["state"] = "work"
@@ -607,10 +612,11 @@ func explore_block(t: Dictionary) -> String:
 func start_explore(t: Dictionary) -> bool:
 	var block := explore_block(t)
 	if block != "":
-		message.emit(block); return false
+		Snd.play("error", -4.0); message.emit(block); return false
 	gold -= int(t["gold"])
 	explore = {"tid": t["id"], "uid": EXPLORE_UID, "state": "work"}
 	_begin_job(explore, float(t["time"]), int(t["workers"]))
+	Snd.play("whoosh")
 	message.emit("🧭 %s 탐험을 시작해요" % t["name"])
 	return true
 
@@ -638,6 +644,7 @@ func _finish_explore() -> void:
 
 func _unlock(t: Dictionary) -> void:
 	areas.append(t["area"])
+	Snd.play("unlock")
 	message.emit("☀ %s 구름이 걷혔어요!" % t["name"])
 	areas_changed.emit()
 	_event("expand", t["id"])
@@ -663,6 +670,7 @@ func tick(game_seconds: float) -> void:
 					give(l["reward"])
 					if def["tax"].size() > 0:
 						b["taxAt"] = min(float(b["taxAt"]), clock + float(def["tax"][int(b["level"]) - 1]["time"]))
+					Snd.play("reward")
 					message.emit("%s %s %d레벨!" % [def["emoji"], def["name"], int(b["level"])])
 					_event("upgrade", b["type"])
 				"deal":
@@ -679,6 +687,7 @@ func tick(game_seconds: float) -> void:
 	for o in done:
 		var d := odef(o)
 		give(d["reward"])
+		Snd.play("rustle" if d["persistent"] else "pop", -2.0)
 		message.emit("%s %s" % [d["emoji"], Data.fmt_res(d["reward"])])
 		if d["persistent"]:
 			o["state"] = "regrow"; o["jobWorkers"] = 0
@@ -765,6 +774,7 @@ func complete_quest(q: Dictionary, with_reward: bool) -> void:
 	done_quests.append(q["id"])
 	if with_reward:
 		give(q["reward"])
+		Snd.play("quest")
 		quest_done.emit(q["id"])
 	refresh_quests()
 

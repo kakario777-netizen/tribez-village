@@ -115,8 +115,9 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_pressed_color", Color(1, 1, 0.85))
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
 	b.add_theme_constant_override("outline_size", 5)
-	var n := tex_box("btn_" + kind, 24, 16)
-	var p := tex_box("btn_" + kind, 24, 16, Color(0.78, 0.78, 0.78))
+	var k2 := "green" if kind == "teal" else kind     # 원작처럼 기본 버튼은 초록
+	var n := tex_box("btn_" + k2, 24, 16)
+	var p := tex_box("btn_" + k2, 24, 16, Color(0.78, 0.78, 0.78))
 	n.content_margin_top = 8; n.content_margin_bottom = 12
 	p.content_margin_top = 10; p.content_margin_bottom = 10
 	b.add_theme_stylebox_override("normal", n)
@@ -125,6 +126,7 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_stylebox_override("pressed", p)
 	b.add_theme_stylebox_override("disabled", n)
 	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(_click_sfx)
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	return b
@@ -146,6 +148,7 @@ static func square(icon: String, size: int = 60, cb: Callable = Callable(), font
 	b.add_theme_stylebox_override("focus", n)
 	b.add_theme_stylebox_override("pressed", p)
 	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(_click_sfx)
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	return b
@@ -161,3 +164,42 @@ static func vbox(sep: int = 8) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", sep)
 	return v
+
+
+static func _click_sfx() -> void:
+	var snd = Engine.get_main_loop().root.get_node_or_null("Snd")
+	if snd:
+		snd.play("click", -3.0, 0.03)
+
+
+## 원작풍 빨간 동그라미 닫기 버튼
+static func close_button(cb: Callable, size: int = 52) -> TextureButton:
+	var b := TextureButton.new()
+	b.texture_normal = load("res://assets/sprites/ui/btn_close.png")
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	b.custom_minimum_size = Vector2(size, size)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(_click_sfx)
+	b.pressed.connect(cb)
+	b.button_down.connect(func(): b.modulate = Color(0.8, 0.8, 0.8))
+	b.button_up.connect(func(): b.modulate = Color.WHITE)
+	return b
+
+
+## 창 제목: 끝이 깎인 나무 판자 위 흰 글씨
+static func banner(t: String, size: int = 26) -> CenterContainer:
+	var cc := CenterContainer.new()
+	var pc := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = load("res://assets/sprites/ui/banner.png")
+	sb.texture_margin_left = 52; sb.texture_margin_right = 52
+	sb.texture_margin_top = 12; sb.texture_margin_bottom = 12
+	sb.content_margin_left = 46; sb.content_margin_right = 46
+	sb.content_margin_top = 12; sb.content_margin_bottom = 14
+	pc.add_theme_stylebox_override("panel", sb)
+	var l := shadow_label(t, size)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pc.add_child(l)
+	cc.add_child(pc)
+	return cc

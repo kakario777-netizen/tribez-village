@@ -480,7 +480,8 @@ func on_obstacle_tap(o: Dictionary) -> void:
 # ---------------------------------------------------------------- 창 공통
 ## 가운데 창을 열고 내용 상자(VBox)를 돌려줌
 func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) -> VBoxContainer:
-	close_dialog()
+	_clear_dialog()
+	Snd.play("open", -5.0)
 	var vs := root.get_viewport().get_visible_rect().size
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.45)
@@ -498,12 +499,7 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.custom_minimum_size = Vector2(w, 0)
 	var v := K.vbox(8)
-	var tl := K.label(title, 28, K.GOLD if blue else K.INK)
-	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if blue:
-		tl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
-		tl.add_theme_constant_override("outline_size", 6)
-	v.add_child(tl)
+	v.add_child(K.banner(title, 26))
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.custom_minimum_size = Vector2(w - 40, 120)
@@ -513,16 +509,7 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	v.add_child(sc)
 	panel.add_child(v)
 	cc.add_child(panel)
-	var close := Button.new()
-	close.text = "✕"
-	close.custom_minimum_size = Vector2(48, 48)
-	close.add_theme_font_size_override("font_size", 24)
-	var cs := K.box(Color8(40, 160, 156), K.GOLD, 24, 3, 2)
-	close.add_theme_stylebox_override("normal", cs)
-	close.add_theme_stylebox_override("hover", cs)
-	close.add_theme_stylebox_override("pressed", cs)
-	close.focus_mode = Control.FOCUS_NONE
-	close.pressed.connect(close_dialog)
+	var close := K.close_button(close_dialog, 54)
 	panel.add_child(close)
 	close.size_flags_horizontal = Control.SIZE_SHRINK_END
 	close.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -537,10 +524,16 @@ func _fit(sc: ScrollContainer, body: Control, max_h: float) -> void:
 		sc.custom_minimum_size.y = min(body.size.y + 4, max_h)
 
 
-func close_dialog() -> void:
+func _clear_dialog() -> void:
 	for c in dialog_layer.get_children():
 		c.queue_free()
 		dialog_layer.remove_child(c)
+
+
+func close_dialog() -> void:
+	if dialog_layer.get_child_count() > 0:
+		Snd.play("close", -6.0)
+	_clear_dialog()
 	if not advisor.visible and not advisor_queue.is_empty():
 		next_advisor()
 
@@ -666,7 +659,7 @@ func open_store(tab: String) -> void:
 		tabs.add_child(K.button(t[1], "orange" if id == tab else "brown", 18, func(): open_store(id)))
 	tsc.add_child(tabs)
 	top.add_child(tsc)
-	top.add_child(K.button("✕", "teal", 20, close_dialog))
+	top.add_child(K.close_button(close_dialog, 54))
 	v.add_child(top)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -939,6 +932,18 @@ func settings_dialog() -> void:
 	zt.button_pressed = Game.allow_max_zoom
 	zt.toggled.connect(_set_max_zoom)
 	body.add_child(zt)
+	body.add_child(_section("소리"))
+	for spec in [["배경음악 (무료 CC0 음원)", Snd.music_on, "music"], ["효과음", Snd.sfx_on, "sfx"]]:
+		var t := CheckButton.new()
+		t.text = spec[0]
+		t.add_theme_font_size_override("font_size", 20)
+		t.add_theme_color_override("font_color", K.INK)
+		t.button_pressed = spec[1]
+		if spec[2] == "music":
+			t.toggled.connect(Snd.set_music)
+		else:
+			t.toggled.connect(Snd.set_sfx)
+		body.add_child(t)
 	body.add_child(_section("테스트 도구"))
 	body.add_child(K.button("🪙+500  🍉+100  🪵+100", "teal", 20, _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog)))
 	body.add_child(K.button("💎 +20", "teal", 20, _seq(func(): Game.give({"gems": 20}), close_dialog)))

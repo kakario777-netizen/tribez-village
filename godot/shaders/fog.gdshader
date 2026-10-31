@@ -4,6 +4,7 @@ shader_type canvas_item;
 
 uniform sampler2D unlocked : filter_linear;   // 열린 땅 1 / 잠긴 땅 0 (칸 단위)
 uniform sampler2D soft : filter_linear;       // 위 값을 넓게 흐린 것 (경계 안쪽으로 서서히)
+uniform sampler2D land : filter_linear;       // 육지 1 / 바다 0 (바다엔 안개 없음)
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
@@ -35,6 +36,7 @@ void fragment() {
 		float depth = clamp((0.5 - sm) / 0.42, 0.0, 1.0);
 		float cover = smoothstep(0.0, 1.0, depth + (wisp - 0.5) * 0.35);
 		cover *= 1.0 - smoothstep(0.35, 0.5, ul);        // 연 땅에는 안 덮임
+		cover *= smoothstep(0.25, 0.75, texture(land, suv).r);   // 바다는 맑게
 		float dens = 0.80 + 0.14 * smoothstep(0.3, 0.75, wisp);  // 아주 짙어도 바닥이 살짝 비침
 		vec3 col = mix(vec3(0.86, 0.89, 0.93), vec3(0.98, 0.985, 0.99), smoothstep(0.25, 0.8, wisp));
 		COLOR = vec4(col, cover * dens);

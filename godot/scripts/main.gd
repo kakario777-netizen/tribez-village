@@ -157,6 +157,21 @@ func _refresh_unlocked() -> void:
 		_build_puffs()
 
 
+## 육지 1 / 바다 0 — 안개는 육지에만 (바다는 원작처럼 맑게). 해안선은 살짝 흐리게
+func _land_mask() -> ImageTexture:
+	var nn := Data.n
+	var bytes := PackedByteArray()
+	bytes.resize(nn * nn)
+	for y in nn:
+		var row: String = Data.map_rows[y] if y < Data.map_rows.size() else ""
+		for x in nn:
+			bytes[y * nn + x] = 0 if (x >= row.length() or row[x] == "~") else 255
+	var img := Image.create_from_data(nn, nn, false, Image.FORMAT_L8, bytes)
+	img.resize(nn / 2, nn / 2, Image.INTERPOLATE_BILINEAR)
+	img.resize(nn, nn, Image.INTERPOLATE_CUBIC)
+	return ImageTexture.create_from_image(img)
+
+
 # ================================================================ 바닥 장식 (그림마다 한 번에 그리기)
 func _quad_mesh() -> ArrayMesh:
 	var arrays: Array = []
@@ -340,6 +355,7 @@ func _build_fog() -> void:
 	fog_mat.shader = load("res://shaders/fog.gdshader")
 	fog_mat.set_shader_parameter("unlocked", unlocked_tex)
 	fog_mat.set_shader_parameter("soft", fog_mask_tex)
+	fog_mat.set_shader_parameter("land", _land_mask())
 	fog_mat.set_shader_parameter("tex_noise", load("res://assets/bake/noise.png"))
 	fog_mat.set_shader_parameter("map_n", float(Data.n))
 	fog_mat.set_shader_parameter("ox", Data.ox)

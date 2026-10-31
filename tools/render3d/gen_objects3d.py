@@ -118,51 +118,89 @@ def free(fname, size, parts, shadow=True, light=LIGHT, extras=()):
     JOBS.append(dict(spec=spec, size=(W, H), out=fname, crop=True, trim=True))
 
 
-# ---------------- 건물 ----------------
-# 오두막: 천막 → 작은 집 → 살림 늘어난 집
-building('hut_1.png', 2, [P('building_home_A', 1.45, tex=HIDE), P('sack', 0.4, (0.7, 0.6))])
-building('hut_2.png', 2, [P('building_home_A', 1.75)])
-building('hut_3.png', 2, [P('building_home_A', 1.75), P('barrel', 0.32, (0.75, 0.55)), P('crate_A_small', 0.3, (0.55, 0.8))])
-building('hut_4.png', 2, [P('building_home_B', 1.85), P('barrel', 0.3, (0.8, 0.6)), P('sack', 0.35, (-0.75, 0.75))])
-for i, extra in enumerate([[], [P('barrel', 0.3, (0.8, 0.6))], [P('barrel', 0.3, (0.8, 0.6)), P('crate_open', 0.32, (-0.75, 0.75))],
-                           [P('barrel', 0.3, (0.8, 0.6)), P('crate_open', 0.32, (-0.75, 0.75)), P('flag_red', 0.25, (0.8, -0.7))]]):
-    building(f'nice_hut_{i + 1}.png', 2, [P('building_home_B', 1.8, tex=CLAY)] + extra)
-building('forester_1.png', 2, [P('building_lumbermill', 1.7)])
-building('forester_2.png', 2, [P('building_lumbermill', 1.7), P('resource_lumber', 0.5, (0.65, 0.65))])
-building('forester_3.png', 2, [P('building_lumbermill', 1.7), P('resource_lumber', 0.5, (0.65, 0.65)), P('tree_single_A_cut', 0.25, (-0.8, 0.7))])
-building('forester_4.png', 2, [P('building_lumbermill', 1.8), P('resource_lumber', 0.55, (0.65, 0.65)), P('resource_lumber', 0.5, (-0.65, 0.75), rot=1.57), P('tree_single_A_cut', 0.25, (0.85, -0.6))])
-bar = [P('building_tavern', 1.7, tex=CLAY)]
-building('ancient_bar_1.png', 2, bar)
-building('ancient_bar_2.png', 2, bar + [P('barrel', 0.3, (0.8, 0.6))])
-building('ancient_bar_3.png', 2, bar + [P('barrel', 0.3, (0.8, 0.6)), P('crate_long_C', 0.5, (-0.6, 0.8))])
-building('ancient_bar_4.png', 2, bar + [P('barrel', 0.3, (0.8, 0.6)), P('crate_long_C', 0.5, (-0.6, 0.8)), P('flag_yellow', 0.25, (0.85, -0.75))])
-props = [P('crate_A_big', 0.45, (1.2, 0.9)), P('barrel', 0.38, (-1.1, 1.15)), P('crate_long_A', 0.6, (0.4, 1.25)), P('sack', 0.45, (1.25, -0.2)),
-         P('crate_B_small', 0.38, (-1.25, 0.3)), P('resource_stone', 0.5, (1.2, -1.0))]
+# ---------------- 건물 (원작처럼 원시 부족 마을: 초가 원형 오두막·가죽 천막·장대 곳간·토템) ----------------
+from prim import *
+
+Q = PI / 4     # 카메라 쪽(앞)
+# 오두막: 가죽 천막 → 말뚝 오두막 → 울타리·살림 → 돌 받침 큰 오두막
+building('hut_1.png', 2, [], tepee(0, 0, 0.66, 1.25, seed=1) + sack(0.7, 0.45) + drying_rack(-0.55, 0.62, yaw=0.3))
+building('hut_2.png', 2, [], round_hut(-0.05, -0.05, 0.6, 0.5, 0.9, 0.78, seed=2) + sack(0.72, 0.5))
+building('hut_3.png', 2, [], round_hut(-0.08, -0.08, 0.6, 0.52, 0.92, 0.8, seed=3) + pot(0.72, 0.42) + sack(0.45, 0.78)
+         + stakes(-0.08, -0.08, 0.95, PI * 0.95, PI * 1.55, 6, seed=3))
+building('hut_4.png', 2, [], round_hut(-0.08, -0.08, 0.64, 0.56, 0.98, 0.86, seed=4, base=True) + pot(0.78, 0.38) + sack(0.42, 0.82)
+         + drying_rack(0.82, -0.35, yaw=1.2) + stakes(-0.08, -0.08, 0.98, PI * 0.9, PI * 1.6, 7, seed=4))
+# 멋진 오두막: 흙벽에 그림 띠, 단계마다 꾸밈
+nh = lambda sd: round_hut(-0.06, -0.06, 0.62, 0.55, 0.95, 0.85, wall='clay', seed=sd, base=True)
+building('nice_hut_1.png', 2, [], nh(11))
+building('nice_hut_2.png', 2, [], nh(12) + pot(0.76, 0.4, col=[0.9, 0.7, 0.45]))
+building('nice_hut_3.png', 2, [], nh(13) + pot(0.76, 0.4, col=[0.9, 0.7, 0.45]) + drum(0.42, 0.8))
+building('nice_hut_4.png', 2, [], nh(14) + pot(0.76, 0.4, col=[0.9, 0.7, 0.45]) + drum(0.42, 0.8) + totem(-0.78, 0.62, 0.8, seed=14))
+# 나무꾼의 오두막: 오두막 + 통나무 더미 + 도끼 꽂힌 그루터기
+fo = lambda sd: round_hut(-0.25, -0.2, 0.52, 0.48, 0.8, 0.72, seed=sd)
+building('forester_1.png', 2, [], fo(21) + stump_axe(0.62, 0.55))
+building('forester_2.png', 2, [], fo(22) + stump_axe(0.62, 0.55) + log_pile(0.7, -0.35, yaw=0, rows=2, seed=22))
+building('forester_3.png', 2, [], fo(23) + stump_axe(0.62, 0.6) + log_pile(0.72, -0.35, yaw=0, rows=3, seed=23) + log_pile(-0.35, 0.75, yaw=PI / 2, rows=2, length=0.6, seed=24))
+building('forester_4.png', 2, [], round_hut(-0.25, -0.2, 0.55, 0.5, 0.84, 0.76, seed=25, base=True) + stump_axe(0.62, 0.6)
+         + log_pile(0.72, -0.35, yaw=0, rows=3, seed=25) + log_pile(-0.35, 0.78, yaw=PI / 2, rows=3, length=0.6, seed=26))
+# 고대 주점: 넓은 오두막 + 큰 술통 + 통나무 의자
+ba = lambda sd: round_hut(-0.2, -0.2, 0.6, 0.5, 0.92, 0.7, wall='hide', seed=sd)
+building('ancient_bar_1.png', 2, [], ba(31) + barrel(0.62, 0.15, r=0.17, h=0.36))
+building('ancient_bar_2.png', 2, [], ba(32) + barrel(0.62, 0.15, r=0.17, h=0.36) + bench(0.35, 0.78, yaw=0.0))
+building('ancient_bar_3.png', 2, [], ba(33) + barrel(0.62, 0.15, r=0.17, h=0.36) + bench(0.35, 0.8) + drum(0.82, 0.62) + pot(-0.75, 0.6))
+building('ancient_bar_4.png', 2, [], ba(34) + barrel(0.62, 0.1, r=0.17, h=0.36) + barrel(0.84, -0.3, r=0.13, h=0.28) + bench(0.35, 0.8)
+         + drum(0.82, 0.62) + pot(-0.75, 0.6) + totem(-0.8, -0.75, 0.75, seed=34))
+# 창고: 장대 위 곳간, 단계마다 짐(자루·바구니·항아리) 늘어남
+props = sack(1.05, 0.95) + basket(1.25, 0.35, fill=[0.9, 0.3, 0.2]) + pot(0.45, 1.25) + log_pile(-0.9, 1.1, yaw=PI / 2, rows=2, length=0.6) \
+    + sack(1.25, -0.35, col=HIDE_D) + basket(-0.2, 1.3, fill=[0.95, 0.75, 0.2])
+pieces = [sack(1.05, 0.95), basket(1.25, 0.35, fill=[0.9, 0.3, 0.2]), pot(0.45, 1.25), log_pile(-0.9, 1.1, yaw=PI / 2, rows=2, length=0.6),
+          sack(1.25, -0.35, col=HIDE_D), basket(-0.2, 1.3, fill=[0.95, 0.75, 0.2])]
 for lv in range(1, 8):
-    building(f'warehouse_{lv}.png', 3, [P('building_market', 2.6 if lv < 4 else 2.75)] + props[:lv - 1])
-main = {1: [P('building_home_B', 3.0), P('tent', 0.9, (1.4, 1.2), tex=HIDE)],
-        2: [P('building_barracks', 3.3, tex=CLAY)],
-        3: [P('building_barracks', 3.3, tex=CLAY), P('flag_red', 0.35, (1.6, 1.5)), P('flag_red', 0.35, (-1.6, 1.5))],
-        4: [P('building_church', 3.4, tex=CLAY), P('flag_red', 0.35, (1.7, 1.6))],
-        5: [P('building_castle', 3.7, tex=CLAY)]}
-for lv, parts in main.items():
-    building(f'main_{lv}.png', 4, parts)
-building('cauldron.png', 1, [P('bucket_water', 0.62, tint=[0.42, 0.42, 0.46])],
-         [dict(type='box', size=[0.7, 0.08, 0.12], pos=[0, 0.04, 0.25], color=[0.45, 0.3, 0.18]),
-          dict(type='box', size=[0.12, 0.08, 0.7], pos=[0.25, 0.04, 0], color=[0.42, 0.28, 0.16])])
-building('cafeteria.png', 2, [P('tent', 1.4, tex=CLAY), P('crate_long_A', 0.55, (0.6, 0.7)), P('crate_long_B', 0.55, (-0.6, 0.75)), P('barrel', 0.3, (0.85, -0.3))])
+    big = lv >= 4
+    ex = stilt_house(-0.1, -0.1, 1.3 if big else 1.15, 1.6 if big else 1.4, 0.5, 0.7 if big else 0.62, seed=40 + lv)
+    for p in pieces[:lv - 1]:
+        ex += p
+    building(f'warehouse_{lv}.png', 3, [], ex)
+# 본관: 족장의 큰 집 (긴 초가집) — 단계마다 커지고 토템·곁채·돌 받침이 붙음
+main = {
+    1: longhouse(-0.2, -0.2, 1.5, 2.2, 0.62, 1.15, base=False, seed=51) + campfire(1.25, 1.15) + totem(1.4, -1.2, 1.0, seed=1),
+    2: longhouse(-0.2, -0.2, 1.7, 2.5, 0.7, 1.3, base=True, seed=52) + campfire(1.35, 1.25) + totem(1.45, -1.3, 1.2, seed=2) + totem(-1.4, 1.45, 1.0, seed=3),
+    3: longhouse(-0.35, -0.35, 1.7, 2.5, 0.72, 1.32, base=True, seed=53) + round_hut(1.1, 1.1, 0.45, 0.42, 0.7, 0.62, seed=53, wall='clay')
+       + totem(1.55, -1.3, 1.25, seed=4) + totem(-1.4, 1.55, 1.25, seed=5) + campfire(0.4, 1.55),
+    4: longhouse(-0.35, -0.35, 1.8, 2.6, 0.78, 1.42, base=True, seed=54, roof_col=[0.92, 0.75, 0.42]) + round_hut(1.15, 1.1, 0.48, 0.45, 0.74, 0.66, seed=54, wall='clay', base=True)
+       + totem(1.6, -1.35, 1.4, seed=6) + totem(-1.4, 1.6, 1.4, seed=7) + campfire(0.4, 1.6) + drum(1.6, 0.25),
+    5: longhouse(-0.35, -0.35, 1.9, 2.7, 0.85, 1.55, base=True, seed=55, roof_col=[0.94, 0.78, 0.45]) + round_hut(1.2, 1.15, 0.5, 0.48, 0.78, 0.7, seed=55, wall='clay', base=True)
+       + round_hut(-1.25, 1.35, 0.38, 0.38, 0.6, 0.55, seed=56, wall='clay') + totem(1.65, -1.4, 1.6, seed=8) + totem(-1.55, -1.5, 1.3, seed=9)
+       + campfire(0.35, 1.62) + drum(1.65, 0.25) + drum(1.65, -0.2, r=0.11),
+}
+for lv, ex in main.items():
+    building(f'main_{lv}.png', 4, [], ex)
+building('cauldron.png', 1, [], campfire(0, 0, r=0.24, fire=True) + pot(0, 0, r=0.15, col=[0.38, 0.36, 0.36], y=0.1)
+         + [pole(-0.32, 0, -0.32, 0, 0.66, 0), pole(0.38, 0, -0.18, 0, 0.66, 0), pole(-0.18, 0, 0.38, 0, 0.66, 0)])
+# 식당: 네 기둥 초가 차양 + 긴 탁자 + 솥
+canopy = [cyl(px, 0.42, pz, 0.045, 0.05, 0.84, BARK, mat=14, seg=7) for px, pz in [(-0.7, -0.7), (0.7, -0.7), (0.7, 0.7), (-0.7, 0.7)]] \
+    + [cyl(0, 0.84 + 0.36, 0, 0.03, 1.12, 0.72, THATCH, mat=2, seg=4, rot=[0, PI / 4, 0])]
+building('cafeteria.png', 2, [], canopy + [box(0, 0.24, 0, 0.5, 0.06, 1.0, STAKE, mat=1)] + bench(0.42, 0, yaw=PI / 2, L=0.9) + bench(-0.42, 0, yaw=PI / 2, L=0.9)
+         + pot(0, 0.2, r=0.08, y=0.27) + campfire(0.85, 0.75, r=0.12) + barrel(-0.85, 0.8, r=0.12, h=0.26))
+# 짓는 중
 for b in ['hut', 'nice_hut', 'forester', 'ancient_bar', 'cafeteria']:
-    building(f'{b}_build.png', 2, [P('building_stage_B', 1.8)])
-building('main_build.png', 4, [P('building_stage_C', 3.4)])
-building('warehouse_build.png', 3, [P('building_scaffolding', 2.6)])
+    building(f'{b}_build.png', 2, [], scaffold(-0.05, -0.05, 0.6, 0.9) + log_pile(0.72, 0.55, yaw=PI / 2, rows=2, length=0.5))
+building('main_build.png', 4, [], scaffold(-0.2, -0.2, 1.2, 1.6) + log_pile(1.4, 1.2, yaw=PI / 2, rows=3, length=0.9) + log_pile(1.4, -0.3, rows=2, length=0.8))
+building('warehouse_build.png', 3, [], scaffold(-0.1, -0.1, 0.8, 1.2) + log_pile(1.1, 0.9, yaw=PI / 2, rows=2, length=0.7))
 # 아직 구현 안 된 건물도 미리 그림
-building('house.png', 2, [P('building_home_A', 1.8, tex=CLAY), P('barrel', 0.3, (0.8, 0.6))])
-building('quarry.png', 2, [P('building_mine', 1.8)])
-building('lumber_mill.png', 3, [P('building_lumbermill', 2.6), P('resource_lumber', 0.7, (1.0, 1.0))])
-building('trading_post.png', 2, [P('building_market', 1.8, tex=CLAY)])
-building('shaman_shop.png', 2, [P('building_tower_B', 1.3, tex=CLAY), P('sack', 0.35, (0.75, 0.75))])
-building('theater.png', 3, [P('building_archeryrange', 2.6, tex=CLAY)])
-building('pig_farm.png', 3, [P('building_windmill', 2.4), P('fence_wood_straight', 1.2, (0.6, 1.2))])
+building('house.png', 2, [], round_hut(-0.05, -0.05, 0.62, 0.55, 0.95, 0.85, wall='clay', seed=61) + pot(0.75, 0.42))
+building('quarry.png', 2, [P('rock_single_E', 1.2, (-0.25, -0.25), tint=[1.08, 0.98, 0.86])], [ball(0.55, 0.08, 0.6, 0.12, STONE, mat=3, detail=0, flat=True),
+         ball(0.75, 0.07, 0.35, 0.1, STONE, mat=3, detail=0, flat=True)] + basket(0.35, 0.82) + stump_axe(0.85, -0.2))
+building('lumber_mill.png', 3, [], canopy_ := ([cyl(px, 0.5, pz, 0.05, 0.06, 1.0, BARK, mat=14, seg=7) for px, pz in [(-0.8, -1.0), (0.8, -1.0), (0.8, 1.0), (-0.8, 1.0)]]
+         + gable_roof(0, 0, 1.0, 2.0, 2.4, 0.9, seed=62) + log_pile(0, 0, yaw=0, rows=3, length=1.1) + stump_axe(1.15, 1.0) + log_pile(1.2, -0.6, yaw=PI / 2, rows=2, length=0.6)))
+building('trading_post.png', 2, [], [cyl(px, 0.4, pz, 0.04, 0.045, 0.8, BARK, mat=14, seg=6) for px, pz in [(-0.6, -0.6), (0.6, -0.6), (0.6, 0.6), (-0.6, 0.6)]]
+         + [box(0, 0.82, 0, 1.35, 0.04, 1.35, HIDE, mat=13), box(0.0, 0.3, 0.45, 1.0, 0.06, 0.35, STAKE, mat=1)]
+         + basket(-0.3, 0.45, fill=[0.9, 0.3, 0.2]) + basket(0.25, 0.45, fill=[0.95, 0.75, 0.2]) + pot(0.75, -0.3) + sack(-0.75, 0.75))
+building('shaman_shop.png', 2, [], tepee(-0.1, -0.1, 0.62, 1.3, seed=71, col=[0.62, 0.48, 0.66], band=YELLOW) + pot(0.72, 0.45, col=[0.5, 0.7, 0.55])
+         + totem(0.72, -0.62, 0.7, seed=71) + campfire(0.25, 0.8, r=0.11))
+building('theater.png', 3, [], [box(-0.5, 0.12, -0.5, 1.3, 0.24, 1.3, STAKE, mat=1)] + totem(-1.15, -0.2, 1.1, seed=81) + totem(-0.2, -1.15, 1.1, seed=82)
+         + bench(0.55, 0.9, yaw=PI / 4) + bench(0.95, 0.4, yaw=PI / 4) + bench(1.15, 1.15, yaw=PI / 4) + drum(-0.5, -0.5, r=0.18, h=0.3))
+building('pig_farm.png', 3, [], round_hut(-0.6, -0.6, 0.45, 0.4, 0.7, 0.6, seed=91) + stakes(0, 0, 1.3, -0.3, PI * 0.8, 10, seed=91)
+         + [cyl(0.45, 0.01, 0.45, 0.5, 0.5, 0.02, [0.42, 0.3, 0.2], mat=3, seg=14)] + basket(0.9, -0.5))
 building('flowerbed.png', 1, [P('waterplant_C', 0.6)], [dict(sph(x, z, 0.06, c, 0.25), mat=9) for x, z, c in [(0.2, 0.1, [0.95, 0.4, 0.55]), (-0.15, 0.2, [1, 0.85, 0.3]), (0.05, -0.2, [0.9, 0.35, 0.3])]])
 building('pretty_bush.png', 1, [], shrub(9, r=0.22, col=(0.3, 0.62, 0.3), berries=[1.0, 0.75, 0.85]))
 

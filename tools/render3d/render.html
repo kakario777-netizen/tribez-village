@@ -174,9 +174,14 @@ window.renderSpec = async (spec) => {
     scene.add(obj);
   }
   for(const e of (spec.extras||[])){
-    const m=new THREE.Mesh(e.type==='box'?new THREE.BoxGeometry(...e.size):e.type==='cyl'?new THREE.CylinderGeometry(e.r1,e.r2,e.h,7):new THREE.IcosahedronGeometry(e.r,e.detail??2), new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(...e.color, THREE.SRGBColorSpace), roughness:0.55, flatShading:!!e.flat}));
-    texturize(m.material, {wood:e.wood||0, mat:e.mat??0, texScale:spec.texScale||0.7});
-    m.position.set(...e.pos); if(e.sy) m.scale.y=e.sy; m.castShadow=true; m.receiveShadow=true; scene.add(m);
+    const geo = e.type==='box'?new THREE.BoxGeometry(...e.size)
+      : e.type==='cyl'?new THREE.CylinderGeometry(e.r1,e.r2,e.h,e.seg||7,1,!!e.open)
+      : e.type==='torus'?new THREE.TorusGeometry(e.r,e.tube,6,e.seg||14)
+      : new THREE.IcosahedronGeometry(e.r,e.detail??2);
+    const m=new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(...e.color, THREE.SRGBColorSpace), roughness:0.55, flatShading:!!e.flat, side:e.open?THREE.DoubleSide:THREE.FrontSide}));
+    texturize(m.material, {wood:e.wood||0, mat:e.mat??0, texScale:spec.texScale||0.7, amp:e.amp});
+    if(e.rot) m.rotation.set(e.rot[0],e.rot[1],e.rot[2],'YXZ');
+    m.position.set(...e.pos); if(e.sy) m.scale.y=e.sy; if(e.sc) m.scale.set(...e.sc); m.castShadow=true; m.receiveShadow=true; scene.add(m);
   }
   if(spec.shadowGround!==false){
     const gp = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.ShadowMaterial({opacity: spec.shadowOpacity??0.32}));

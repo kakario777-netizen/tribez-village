@@ -550,7 +550,7 @@ func speed_up(b: Dictionary) -> void:
 func obstacle_block(o: Dictionary) -> String:
 	var d := odef(o)
 	if not d["implemented"]: return "구현 안됨"
-	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 영토예요 (영토 확장 구현 안됨)"
+	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 영토예요 (확장 팻말을 눌러 탐험하세요)"
 	if o["state"] == "work": return "작업 중"
 	if o["state"] == "regrow": return "열매가 다시 열리는 중 (%s)" % Data.fmt_time(float(o["jobEnd"]) - clock)
 	if free_workers() < int(d["workers"]): return "쉬는 일꾼 %d명 필요" % int(d["workers"])

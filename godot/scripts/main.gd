@@ -5,9 +5,9 @@ extends Node2D
 const CHUNK := 24                 # 물체를 묶는 칸 단위 (화면 밖 묶음은 숨김)
 const OVERVIEW_ZOOM := 0.42       # 이보다 멀리 보면 숲 미니 그림으로 바꿈
 const SPRITE_RES := 4.25          # 그림이 기본 크기의 4배 해상도 → 실제 화면 배율이 이보다 크면 흐려지니 확대 제한
-const ZOOMS := [0.25, 0.55, 0.85, 1.25]
-const DEFAULT_ZOOM := 0.85         # 원작 기본 확대 수준
-const NORMAL_MAX := 1.25          # 설정에서 "최대 확대"를 켜면 더 크게
+const ZOOMS := [0.3, 0.8, 1.5, 2.2]
+const DEFAULT_ZOOM := 1.5          # 원작 기본 화면 크기 (본관·밭이 큼직하게 보이는 정도)
+const NORMAL_MAX := 2.4           # 설정에서 "최대 확대"를 켜면 더 크게
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const TAP_SLOP := 14.0
 const USE_PUFFS := false          # 덩어리 구름은 플레이를 가려서 끔 (뿌연 안개만)
@@ -1024,7 +1024,7 @@ func update_zoom_limits() -> void:
 
 
 func _update_zoom_limits() -> void:
-	zoom_max = min(2.4 if Game.allow_max_zoom else NORMAL_MAX, SPRITE_RES / max(0.5, _screen_factor()))
+	zoom_max = min(3.2 if Game.allow_max_zoom else NORMAL_MAX, SPRITE_RES / max(0.5, _screen_factor()))
 	_set_zoom(cam.zoom.x)
 
 

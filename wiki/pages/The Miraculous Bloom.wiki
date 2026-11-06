@@ -1,0 +1,172 @@
+
+== Description ==
+The Miraculous Bloom is a 10-day event where you fertilize Flower Folk and get rewards by completing collections and quests.  Items gathered and not used during one event carry over to later events, they are not lost.  The final reward is the Forest Witch's Cauldron and the Fairies' Summer Home. If you have built these structures during previous Miraculous Bloom events, you will have the opportunity to earn keys which will allow them to be re-activated. The cost to obtain each key is exactly the same as the cost for the corresponding building.
+
+''NOTE: Building both the Forest Witch's Cauldron and the Fairies' Summer Home will end the event prematurely.  You are better off waiting to the end of the event to acquire these buildings (or reactivating them).''
+
+== Pollen ==
+Pollen is a resource that is used to fertilize Flower Folk.  It takes 3 minutes for each and takes 7 hours 30 minutes to fully recharge.  It may also be acquired from the various chests offered by the Flora the Fairy Queen of the Flowers and sometimes is offered as a bonus gift.  Pollen that is in your backpack from various sources will remain there for the next event, pollen in your recharge bar will be lost.
+
+== Minerals ==
+Minerals are a resource used to fertilize Flower Folk, and is automatically deducted from your inventory. Minerals are found by collecting income from production buildings and entertainment buildings.  Minerals are also found in the chests.  They are also sometimes provided by the [[Mammoth]] on [[Farmers Bay]].  The tax man does not collect minerals, they must be manually collected.  Each flower requires a different mineral to fertilize them.
+
+The different minerals are Sun, Water, Earth, Storm, Fire, and Night Minerals.
+
+== Flower Folk ==
+Flower Folks are characters that spawn randomly during the event.  A maximum of 6 will be on your island at any one time, changing islands will restart the spawning.  Quests to pollinate each flower exist, and each completed quest provides a medallion that can be traded in for chests.  The quests are in the following order, once the Coy Orchid quest is finished, the quests will restart from the beginning.  Each event always restarts the quests from the beginning (Sunblossom pollination).
+{| class="article-table"
+|'''Sunblossom (Yellow Flower)'''[[File:Sunblossom.png|left|85px]]
+|
+* Requires 15 pollen and the Earth Mineral.
+* Provides items for the Water Spirits Collection.
+* The quest for pollinating this Flower Folk requires 20 flowers.
+|-
+|'''Lotus (White Flower)''' [[File:Lotus.png|left|85px]]
+|
+* Requires 15 pollen and the Water Mineral
+* Provides items for the Forest Spirits Collection.
+* The quest for pollinating this Flower Folk requires 17 Flowers.
+|-
+|'''Aster (Red and Yellow Flower)'''[[File:Aster.png|left|70px]]
+|
+* Requires 15 pollen and the Sun Mineral
+* Provides items for the Stones of Life Collection.
+* The quest for pollinating this Flower Folk requires 15 Flowers.
+|-
+|'''Bellflower (Blue Flower)'''[[File:Bellflower.png|left|75px]]
+|
+* Requires 30 pollen and the Thunder Mineral
+* Provides items for the Gifts of the Forest Collection.
+* The quest for pollinating this Flower Folk requires 12 Flowers.
+|-
+|'''Fireflower (Red Flower)'''[[File:Fireflower.png|left|90px]]
+|
+* Requires 30 pollen and the Fire Mineral
+* Provides items for the Marine Collection.
+* The quest for pollinating this Flower Folk requires 10 Flowers.
+|-
+|'''Orchid (Purple Flower)'''[[File:Orchid.png|left|85px]]
+|
+* Requires 50 pollen and the Night Mineral
+* Provides items for the Flower Collection.
+* The quest for pollinating this Flower Folk requires 7 Flowers.
+|}
+
+== Quests ==
+{| class="article-table"
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it appears
+|-
+|Build the Forest Witch's Cauldron
+|
+# Build the Forest Witch's Cauldron
+|{{Cost|coin}} 2,000
+{{Cost|exp}} 800
+|When the event starts
+|-
+|Petals of the Sun
+|
+# Fertilize 20 Sunblossoms
+|{{Cost|coin}} 500
+1 ?
+
+1 Sun Amulet
+|When the event starts
+|-
+|Complete the Water Spirits Collection
+|
+# Find 1 White Coral by helping the Sunblossoms
+# Find 1 Orange Coral by helping the Sunblossoms
+# Find 1 Blue Coral by helping the Sunblossoms
+# Find 1 Pink Coral by helping the Sunblossoms
+|{{Cost|coin}} 150
+{{Cost|exp}} 75
+|When the event starts
+|-
+|Charge the Water Spirits Collection
+|
+# Get the Rainbow Coral and a Netsuke Figurine by charging the Water Spirits Collection
+|{{Cost|coin}} 250
+{{Cost|exp}} 100
+|When the event starts
+|}
+
+== Collections ==
+
+Collections are “charged” by collecting one of each of the 4 different items of the collection, and by providing activators which are used.
+
+{| class="article-table article-table-selected" style="width: 97%;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="19%" |Collection
+! scope="col" width="26%" |Artifacts Required
+! scope="col" width="28%" |Activators Required
+! scope="col" width="27%" |Reward
+|-
+|Water Spirits Collection
+|[[File:White_coral.png|25px]] White Coral<br />[[File:Orange_coral.png|25px]] Orange Coral<br />[[File:Blue_coral.png|25px]] Blue Coral<br />[[File:Pink_coral.png|25px]] Pink Coral
+|{{cost|fairy lyre}} 5 Fairy Lyre<br />{{cost|laurel wreath}} 5 Laurel Wreath<br />{{cost|fairy belt}} 5 Fairy Belt<br />{{cost|quill}} 2 Quill
+|{{cost|exp}} 150<br />{{cost|gold}} 300<br />[[File:Rainbow_coral.png|25px]] Rainbow Coral<br />[[File:Netsuke.png|25px]] Netsuke
+|-
+|Forest Spirits Collection
+|[[File:Lion_totem.png|25px]] Lion Totem<br />[[File:Tiger_totem.png|25px]] Tiger Totem<br />[[File:Panther_totem.png|25px]] Panther Totem<br />[[File:Leopard_totem.png|25px]] Leopard Totem
+|{{cost|fairy lyre}} 5 Fairy Lyre<br />{{cost|laurel wreath}} 5 Laurel Wreath<br />{{cost|fairy belt}} 5 Fairy Belt<br />{{cost|quill}} 2 Quill
+|{{cost|exp}} 200<br />{{cost|gold}} 400<br />[[File:Amber_lynx_totem.png|25px]] Amber Lynx Totem<br />[[File:Copper_bracelet.png|25px]] Copper Bracelet
+|-
+|Stones of Life Collection
+|[[File:Sparrow_stone.png|25px]] Sparrow Stone<br />[[File:Turtle_stone.png|25px]] Turtle Stone<br />[[File:Lizard_stone.png|25px]] Lizard Stone<br /> Duck Stone
+|{{cost|fairy lyre}} 5 Fairy Lyre<br />{{cost|laurel wreath}} 5 Laurel Wreath<br />{{cost|fairy belt}} 5 Fairy Belt<br />{{cost|quill}} 2 Quill
+|{{cost|exp}} 350<br />{{cost|gold}} 700<br />[[File:Stones_of_life.png|25px]] Stones of Life<br />[[File:Mystic_eye.png|25px]] Mystic Eye
+|-
+|Gifts of the Forest Collection
+|[[File:Plum.png|25px]] Plum<br />[[File:Blackberry.png|25px]] Blackberry<br />[[File:Raspberry.png|25px]] Raspberry<br />[[File:Strawberry.png|25px]] Strawberry
+|{{cost|fairy lyre}} 5 Fairy Lyre<br />{{cost|laurel wreath}} 5 Laurel Wreath<br />{{cost|fairy belt}} 5 Fairy Belt<br />{{cost|quill}} 2 Quill
+|{{cost|exp}} 450<br />{{cost|gold}} 900<br />[[File:Forest_gifts.png|25px]] Forest Gifts
+|-
+|Marine Collection
+|[[File:Opal_shell.png|25px]] Opal Shell<br />[[File:Pink_shell.png|25px]] Pink Shell<br />[[File:Azur_shell.png|25px]] Azure Shell<br />[[File:Jade_shell.png|25px]] Jade Shell
+|{{cost|fairy princes lyre}} 4 Fairy Prince's Lyre<br />{{cost|golden laurel wreath}} 4 Golden Laurel Wreath<br />{{cost|fairy princes belt}} 2 Fairy Prince's Belt<br />{{cost|peacock feather}} 4 Peacock feather
+|{{cost|exp}} 500<br />{{cost|gold}} 1000<br />[[File:Sea_horn.png|25px]] Sea Horn
+|-
+|Flower Collection
+|[[File:Forget-me-not.png|25px]] Forget-Me-Not<br />[[File:Buttercup.png|25px]] Buttercup<br /> Forest Rose<br />[[File:Gillyflower.png|25px]] Gillyflower
+|{{cost|fairy princes lyre}} 4 Fairy Prince's Lyre<br />{{cost|golden laurel wreath}} 4 Golden Laurel Wreath<br />{{cost|fairy princes belt}} 2 Fairy Prince's Belt<br />{{cost|peacock feather}} 4 Peacock feather
+|{{cost|exp}} 600<br />{{cost|food}} 1200<br />[[File:Fairy_wreath.png|25px]] Fairy Wreath
+|-
+|Secret Collection
+|[[File:Netsuke.png|25px]] Netsuke Figurine<br />[[File:Copper_bracelet.png|25px]] Copper Bracelet<br />[[File:Mystic_eye.png|25px]] Mystic Eye<br />[[File:Forest_gifts.png|25px]] Forest Gifts
+|{{cost|fairy princes lyre}} 4 Fairy Prince's Lyre<br />{{cost|golden laurel wreath}} 4 Golden Laurel Wreath<br />{{cost|fairy princes belt}} 2 Fairy Prince's Belt<br />{{cost|peacock feather}} 4 Peacock feather
+|{{cost|exp}} 700<br />{{cost|food}} 1500<br />[[File:Dreamcatcher.png|25px]] Dream Catcher
+|}These items are used to purchase the Witches Cauldron and the Faerie Home.  
+
+Note: To build both of these buildings (or to reactivate them), the first four collections must be charged twice.
+
+Note: There are quests to acquire some of the items needed for a collection.  Sometimes they may be requested on your wish list while visiting Mystery Shore, but you will only be allowed to receive one of each item this way.
+
+== Chests ==
+
+Click on Flora the Fairy Queen of the Flowers to access Chests
+
+Flower Chest:  Contains 100 pollen.  It is exchanged for the amulet from the Sun blossom pollination quest.
+
+Wicker Chest:  Contains 150 pollen; 3 each Sun, Water, Earth, and Storm Minerals; 2 Fire Minerals; 1 Night Mineral; 7 each Fairy Lyres, Laurel Wreaths, and Quills; 4 each Fairy Belts, Fairy Prince's Lyres, Golden Victory Wreaths, and Peacock Feathers; and 2 Fairy Prince's Belts;  It is exchanged for the amulets from the Sun blossom, Lotus, and Aster quests.
+
+Golden Chest:  Contains 300 pollen; 5 each Sun, Water, Earth, and Storm Minerals; 4 Fire Minerals; 3 Night Minerals; 10 each Fairy Lyres, Laurel Wreaths, and Quills; 5 Fairy Belts; 7 each Fairy Prince's lyres, Golden Victory Wreaths, and Peacock Feathers; and 4 Fairy Prince's Belts. It is exchanged for the amulets from all six Flower Quests
+
+== Forest Witch's Cauldron ==
+Purchased using the Rainbow Coral, Netsuke Figurine, Amber Lynx Totem, Copper Bracelet, and Stones of Life.
+
+Each Elixir produced by the Witches Cauldron requires 8 hours of time but no other resources.  The elixirs are
+* Silver Elixir: Increases income by 50% for 2 hours
+* Azure Elixir: Increases resources by 20% for 2 hours
+* Rainbow Elixir: Increases experience by 50% for 4 hours
+
+== Fairies' Summer Home ==
+Purchased using the Mystic Eye, Forest Gifts, Sea Horn, Fairy Wreath, and Dream Catcher.
+
+Each Elixir produced by the Faerie Home requires 12 hours of time but no other resources.  The elixirs are
+* Golden Elixir: Increases income by 100% for 2 hours
+* Wondrous Elixir: Increases resources by 50% for 2 hours
+* Celestial Elixir: Increases experience by 100% for 3 hours
+[[Category:Events]]

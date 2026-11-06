@@ -1,0 +1,120 @@
+'''Moon House.''' The building's construction is both unconventional and intriguing. Adds 4 villagers.
+<gallery width="250" orientation="[right]" spacing="small" widths="150">
+MoonHouseLevel1.jpg|Level 1
+MoonHouseLevel2.png|Level 2
+MoonHouseLevel3.png|Level 3
+MoonHouseLevel4.png|Level 4
+MoonHouseLevelElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 70
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:210px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{cost|moon graphite}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 5M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 950
+| style="padding:6px 2px;" |{{cost|moon graphite}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 2.5M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+|
+| align="left" |{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1250
+| style="padding:6px 2px;" |{{cost|moon graphite}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 3M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+|
+| align="left" |{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2000
+| style="padding:6px 2px;" |{{cost|moon graphite}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 4.5M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+|
+| align="left" |{{cost|gem}} 8
+|}
+
+==Tax Income==
+
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |7.00.00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2100
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 300 /hr
+|-
+| align="center" |2
+| align="right" |7.00.00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 314.3/hr
+|-
+| align="center" |3
+| align="right" |7.00.00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 328.6/hr
+|-
+| align="center" |4
+| align="right" |7.00.00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 342.8/hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}}{{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Moon House
+|ru=
+|de=Mondhaus
+|fr=Maison de Lune
+|es=Casa lunar
+|it=Casa lunare
+|zh={{tip|月球屋|Yuèqiú wū}}
+|ko=달집
+|ja=
+|pt=
+}}[[Category:Houses]]

@@ -1,0 +1,144 @@
+'''Villa.''' A huge house that one wouldn't mind getting lost in. Adds 3 villagers.
+<gallery width="250" orientation="[right]">
+VillaLevel2.jpg|right|Level 2
+VillaLevel3.jpg|right|Level 3
+VillaLevel4.jpg|right|Level 4
+VillaLevelElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 27
+*[[Main Building]]: Level 8
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:210px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 70
+| style="padding:6px 2px;" |{{cost|exp}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|marble}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 80
+| style="padding:6px 2px;" |{{cost|exp}} 200
+|
+|{{cost|gem}} 11
+|-
+| align="center" |3
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|marble}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 120
+| style="padding:6px 2px;" |{{cost|exp}} 200
+|
+|{{cost|gem}} 11
+|-
+| align="center" |4
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 120
+| style="padding:6px 2px;" |{{cost|exp}} 300
+|
+|{{cost|gem}} 11
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 70
+|{{cost|gold}} 25 /hr
+|-
+| align="center" |2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 41 /hr
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 140
+|{{cost|gold}} 66 /hr
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gold}} 83 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|4x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Villa
+|ru=Вилла
+|de=Villa
+|fr=Pavillon
+|es=Villa
+|it=Villa
+|zh={{tip|别墅|Biéshù}}
+|ko=빌라
+|ja=邸宅
+|pt=Casa de campo
+}}
+[[Category:Houses]]

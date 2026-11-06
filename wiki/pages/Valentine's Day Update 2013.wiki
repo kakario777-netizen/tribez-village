@@ -1,0 +1,61 @@
+[[File:TribeZ_Valentine's_Day.png|right|150px]]
+Available for Android Feb 14 2013, available for ipad Feb13 2013.
+
+==What's New!==
+*Christmas decorations removed[[File:Tribez_Wedding_Arc.png|right|150px]]
+*New Buildings
+**[[Wedding Arc]][[File:Icon 20130214.png|right|150px]][[File:Valentines_Banner.png|350px|right]]
+**[[Carnival Platform]]
+*New [[Trade]]
+**[[Laundromat]] for [[Level]] 57
+*New [[Social]]
+**[[Curia]] for [[Level]] 58
+*New [[Houses|House]]
+**[[Mushroom House]] for [[Level]] 58
+*New [[Decos|Decorations]]
+**Crystal Statue for [[Level]] 59
+**Firefly Garden for [[Level]] 59
+**Rail for [[Level]] 59
+*New Island: {{cost|island7|25px}} [[Piedmont Lands]]
+*New Foliage:  mushrooms, and berry bush that can be cleared
+
+{{cost|island1|25px}} [[Island of the Ancients]]
+*New [[Expansions]] on the far east map of the [[Island of the Ancients]]
+*Patches of orange dried leaves appear on the ground.
+
+==New Quests!==
+Location: [[Island of the Ancients]]
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 650px;"
+|-
+! scope="col" width="140px"|Quest Title
+! scope="col" width="230px"|Requirements to Complete
+! scope="col"|Rewards
+! scope="col"|When it Appears
+|-
+|
+|
+|
+|
+|-
+|Explore Mysterious Passage in Cave to get to Piedmont Lands
+|Takes 1:00:00
+|{{cost|gold}} 200<br />{{cost|exp}} 150
+|After finding items to build circus
+|-
+|Find Wax & Produce Candles
+|1. Find 8 Lumps of Wax on the [[Patch|Fields]]<br />2.Find 8 Silver Chains in the [[Quarry]]<br />3. Order 4 Standard Deals at the [[Lumber Mill]]
+|{{cost|gold}} 500
+|After exploring the cave
+|-
+|Find Valentine's Day Card
+|1. Find 5 Red Valentine's Day Cards<br />2. Find 4 Flower Baskets<br />3. Find 3 Fine Vases
+|{{cost|gold}} 250<br />{{cost|exp}} 100
+|
+|-
+|Fulfill 10 [[Wishes]] at the [[Altar of Feelings]]
+|
+|{{cost|gold}} 500
+|
+|}
+[[Category:Quests]]
+[[Category:Update]]

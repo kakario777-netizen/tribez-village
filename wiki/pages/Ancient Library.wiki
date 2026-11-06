@@ -1,0 +1,34 @@
+'''Ancient Library'''<gallery>
+AncientLibraryRegular.png|Regular
+AncientLibraryElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 42
+*[[Main Building]]: Level ??
+
+==Construction==
+*Build: {{cost|time}} 06:24:00 {{cost|gold}} 30,000 {{cost|amber}} 190 {{cost|starclay}} 2,000 {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 13
+**Income: {{cost|happy}} 3,000 {{cost|exp}} 500
+*Elite upgrade: first {{Cost|gem}} 55 next {{cost|gem}} 70
+**Income: {{cost|happy}} 900 {{cost|exp}} 100
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Ancient Library
+|ru=
+|de=Alte Bibliothek
+|fr=Bibliothèque antique
+|es=Biblioteca antigua
+|it=Biblioteca antica
+|zh=
+|ko=고대 도서관
+|ja=
+|pt=
+}}
+[[Category:Social Buildings]]

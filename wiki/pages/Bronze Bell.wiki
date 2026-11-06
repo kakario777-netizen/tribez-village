@@ -1,0 +1,33 @@
+<gallery>
+BronzeBellRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]]: Level 1
+
+==Construction==
+*Build: {{cost|time}} 00:00:00 {{cost|gem}} 48   {{cost|worker}} 0
+**Income: {{cost|happy}} 1,200 {{cost|exp}} 200 
+*Elite and Exclusive levels are currently not available for this structure. 
+
+==Trivia==
+*Size: {{Size|2x2}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Bronze Bell
+|ru=
+|de=Bronzeglocke
+|fr=Cloche en bronze
+|es=Campana de bronce
+|it=Campana di bronzo
+|zh=
+|ko=청동 종
+|ja=
+|pt=
+}}
+[[Category:Social Buildings]]
+[[Category:Costs Gems]]

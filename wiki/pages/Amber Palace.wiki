@@ -1,0 +1,121 @@
+'''Amber Palace.''' A marvelous building worthy of the richest of chiefs! Adds 2-5 villagers. It does not provide amber and does not cost {{Cost|amber}} to build.
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+<gallery width="250" orientation="[right]">
+AmberPalaceLevel1.jpg|right|Level 1
+AmberPalaceLevel2.jpg|right|Level 2
+AmberPalaceLevel3.jpg|right|Level 3
+AmberPalaceLevel4.jpg|right|Level 4
+</gallery>
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]]: Level 10
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:145px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 50 
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| align="left" |{{cost|gem}} 2
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 8
+|-
+| align="center" |4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 10
+|- style="background-color:#aadd99;"
+|'''Total'''
+|13:00:00
+|{{cost|gem}} 72
+|
+|{{cost|gold}} ??
+|{{cost|exp}} ??
+|
+|{{cost|gem}} 26
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 125
+| align="left" |{{cost|gold}} 63/hr
+|-
+| align="center" |2
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 88/hr
+|-
+| align="center" |3
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 950
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 119/hr
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 450
+| align="left" |{{cost|gold}} 150/hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}}{{cost|island2|30px}}{{cost|island3|30px}}{{cost|island4|30px}}{{cost|island5|30px}}{{cost|island6|30px}}{{cost|island7|30px}}{{cost|island8|30px}}
+
+== Localization ==
+{{l10n
+|en=Amber Palace
+|ru=
+|de=Bernsteinpalast
+|fr=Palais en ambre
+|es=Palacio de ámbar
+|it=Palazzo d'ambra
+|zh={{tip|琥珀宫殿|Hǔpò gōngdiàn}}
+|ko=호박 궁전
+|ja=
+|pt=
+}}[[Category:Costs Gems]]
+[[Category:Houses]]
+[[Category:Info needed]]

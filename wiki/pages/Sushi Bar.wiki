@@ -1,0 +1,94 @@
+'''Sushi Bar'''
+[[File:SushiBar.png|none|thumb|220x220px]]
+A place to transform caught fish into food
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{Cost|time}}
+! colspan="4" |Cost
+! colspan="2" |Income
+!{{Cost|speed up}}
+|-
+|1
+|3.00.00
+|
+|
+|{{Cost|gem}} 60
+|{{Cost|worker}} 5
+|??
+|??
+|{{Cost|gem}} 30
+|-
+|2
+|4.00.00
+|{{Cost|suntile}} 1500
+|{{Cost|food}} 1500
+|{{Cost|lavaglass}} 1500
+|{{Cost|worker}} 7
+|
+|{{Cost|exp}} 2000 
+|{{Cost|gem}} 40
+|-
+|3
+|5.00.00
+|{{Cost|suntile}} 1750
+|{{Cost|food}} 1750
+|{{Cost|lavaglass}} 1750
+|{{Cost|worker}} 10
+|
+|{{Cost|exp}} 3000 
+|{{Cost|gem}} ??
+|-
+|4
+|6.00.00
+|{{Cost|suntile}} 2000
+|{{Cost|food}} 2000
+|{{Cost|lavaglass}} 2000
+|{{Cost|worker}} 15
+|
+|{{Cost|exp}} ??
+|{{Cost|gem}} ??
+|}
+
+== Deals ==
+{| class="article-table"
+!Deal
+!{{Cost|time}}
+! colspan="2" |Cost
+!Income*
+|-
+|Quick
+|1.00.00
+|{{Cost|crucian carp}} 10
+|{{Cost|worker}} 2
+|{{Cost|soup}} 10 {{Cost|food}} 250
+|-
+|Standard
+|1.00.00
+|{{Cost|codfish}} 15
+|{{Cost|worker}} 5
+|{{Cost|shellfish}} 15 {{Cost|food}} 250
+|-
+|Lengthy
+|1.00.00
+|{{Cost|aspfish}} 20
+|{{Cost|worker}} 6
+|{{Cost|caviar}} 25 {{Cost|food}} 250
+|-
+|LongTerme
+|1.00.00
+|{{Cost|mirror carp}} 25
+|{{Cost|worker}} 7
+|{{Cost|	lobster}} 35 {{Cost|food}} 250
+|}
+* {{Cost|crucian carp}} Crucian Carp is fished in [[Rapids]] with {{Cost|starclay}}
+* {{Cost|codfish}} Codfish is fished at the [[Bay]] with {{Cost|wool}}
+* {{Cost|aspfish}} Aspfish is fished at [[Shark Wharf]] with {{Cost|coal}}
+* {{Cost|mirror carp}} Mirror Carp is fished in [[Waterfall]] with {{Cost|moon graphite}}
+
+== Localization ==
+{{L10n|en = Sushi Bar|fr = Bar de sushi}}[[Category:Resource Production]]
+[[Category:Fisherman's Cove]]
+[[Category:Costs Gems]]
+[[Category:Special object]]

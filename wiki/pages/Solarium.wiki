@@ -1,0 +1,154 @@
+'''Solarium.''' The villagers love to kick back and get a nice even tan in an amazing Solarium!<gallery>
+SolariumRegularOnDeal.png|Regular on Deal
+</gallery>
+
+== Requirements ==
+* [[Level]] ??
+* [[Main Building]] level ??
+
+== Construction ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |2:00:00
+|
+|
+|style="padding:6px 2px;"|{{Cost|gem}} 50
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 300
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|{{cost|gem}} 4
+|-
+| align="center" |2
+| align="right" |3:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|suntile}} 200
+|style="padding:6px 2px;"|{{Cost|gold}} 500
+|style="padding:6px 2px;"|{{Cost|food}} 250
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 50
+|
+|{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |5:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|suntile}} 300
+|style="padding:6px 2px;"|{{Cost|gold}} 1,000
+|style="padding:6px 2px;"|{{Cost|food}} 450
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 50
+|
+|{{cost|gem}} 10
+|-
+| align="center" |4
+| align="right" |8:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|suntile}} 450
+|style="padding:6px 2px;"|{{Cost|gold}} 2,000
+|style="padding:6px 2px;"|{{Cost|food}} 800
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 50
+|
+|{{cost|gem}} 16
+|}
+
+== Deals ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,300
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 180
+|{{cost|gold}} 2,200/hr
+|{{cost|gem}} 23
+|-
+| align="center" |2
+|Standard
+| align="right" |3:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|suntile}} 55
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,400
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 250
+|{{cost|gold}} 1,466/hr
+|{{cost|gem}} 49
+|-
+| align="center" |3
+|Lengthy
+| align="right" |6:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|suntile}} 100
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 6,200
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 320
+|{{cost|gold}} 1,033/hr
+|{{cost|gem}} 78
+|-
+| align="center" |4
+|Long-Term
+| align="right" |9:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|suntile}} 170
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,300
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 410
+|{{cost|gold}} 922/hr
+|{{cost|gem}} 92
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*Added within [[Christmas Update 2016]]
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Each [[File:Solarium.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Solarium.wish.png]] wish satisfied costs {{cost|suntile}} 5 and rewards {{cost|gold}} 70 and {{cost|exp}} 25
+*We have to restore one on  Island.of the Ancients (South East)
+
+== Dedicated quests ==
+{| class="article-table"
+!
+!Tilte
+!Requirements to complete
+!Rewards
+!When it appears
+|-
+|
+|
+|
+|
+|
+|-
+|
+|At work
+|
+# Collect {{Cost|suntile}} ??
+# Upgrade the Solarium to level 2
+# Contract 5 Standard deals
+|{{Cost|gold}} 100
+
+{{Cost|exp}} 150
+|
+|-
+|
+|
+|
+|
+|
+|}
+
+== Localization ==
+{{L10n|en = Solarium|ko = 일광욕실|de = Solarium|fr = Solarium|es = Solárium|it = Solarium}}[[Category:Costs Gems]]
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

@@ -1,0 +1,147 @@
+'''Restaurant.''' The latest trends in fine dining and relaxation. A fairly exclusive form of entertainment.
+<gallery width="250" orientation="[right]">
+RestaurantRegular.png|right|Regular
+RestaurantRegularOnDeal.png|right|Regular on Deal
+RestaurantEliteOnDeal.jpg|right|Elite on Deal
+
+</gallery>
+==Requirements==
+*[[Level]]: 56 
+*[[Main Building]]: Level 12
+*[[File:Find.items.for.restaurant.png|left|50px]] {{cost|island6|35px}} [[Alien Shore Quests|Quest]] ''Find Item'' required to unlock:<br />Find a menu at the [[Sweets Shop]]<br />Find 6 dishes suits at the [[Laboratory]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:220px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:100px;"|Income
+! align=center scope="col" style="width:55px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|paint}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 100k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|align=left|{{cost|exp}} 500 {{cost|happy}} 400
+|align=left|{{cost|gem}} 24
+|-
+|align=center|2
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+|style="padding:6px 2px;"|{{cost|paint}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 35k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} 220 {{cost|exp}} ??
+|align=left|{{cost|gem}} 2
+|-
+|align=center|3
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,500
+|style="padding:6px 2px;"|{{cost|paint}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 80k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 4
+|-
+|align=center|4
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|paint}} 400
+|style="padding:6px 2px;"|{{cost|gold}} 120k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 16
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:85px;"|Earn Rate
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 12,000 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 10,000 /hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 29k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,100
+|{{cost|gold}} 7,250 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 17k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 34k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,600
+|{{cost|gold}} 425 /hr
+|{{cost|gem}} 29
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|??
+|-
+|align=center|2
+|??
+|??
+|-
+|align=center|3
+|??
+|??
+|-
+|align=center|4
+|??
+|??
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Each [[File:Restaurant.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Restaurant.wish.png]] [[Wishes|wish]] satisfied costs {{cost|food}} 40 and earns {{cost|gold}} 700 and {{cost|exp}} 70.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|en = Restaurant|ko = 식당|de = Restaurant|fr = Restaurant|es = Restaurante|it = Ristorante}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

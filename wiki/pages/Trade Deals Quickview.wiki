@@ -1,0 +1,1444 @@
+To see the most profitable deals to run based on how long you will be away from the game (profit per minion), visit the [[Trade Profit per Minion Quickview]].
+
+==Trade Quickview==
+====[[File:Ancient.bar.quest.png|30px]] [[Ancient Bar]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+! width="19" |Lvl
+! width="60" |Deal
+! width="43" |{{cost|time}}
+! width="74" colspan="2" |Cost
+! width="81" colspan="2" |Income
+! width="85" |Earn Rate*
+!Inc/ {{cost|worker}}^
+! width="55" |{{cost|speed up}}
+|-
+|align="center"|1
+|Quick
+|align="right"|03:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 5
+|{{cost|gold}} 1,300 /hr
+|65 / {{cost|worker}}
+|{{cost|gem}} 2
+|-
+|align="center"|2
+|Standard
+|align="right"|15:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|gold}} 480 /hr
+|120 / {{cost|worker}}
+|{{cost|gem}} 3
+|-
+|align="center"|3
+|Lengthy
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 20
+|{{cost|gold}} 440 /hr
+|220 / {{cost|worker}}
+|{{cost|gem}} 5
+|-
+|align="center"|4
+|Long-Term
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 120
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 420
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 30
+|{{cost|gold}} 300 /hr
+|300 / {{cost|worker}}
+|{{cost|gem}} 6
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+^I'''ncome / minion''' does not take time into account, but can be useful when setting up overnight.
+|}
+====[[File:Dinos.lair.quest.png|30px]] [[Dino's Lair]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|15:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 30
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|gold}} 520 /hr
+|{{cost|gem}} 1
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 450
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|{{cost|gold}} 300 /hr
+|{{cost|gem}} 6
+|-
+|align=center|3
+|Lengthy
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|gold}} 250 /hr
+|{{cost|gem}} 11
+|-
+|align=center|4
+|Long-Term
+|align=right|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 450
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 90
+|{{cost|gold}} 250 /hr
+|{{cost|gem}} 16
+|}
+====[[File:Trampoline.quest.png|30px]] [[Trampoline]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|03:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 20
+|{{cost|gold}} 3,000 /hr
+|{{cost|gem}} 3
+|-
+|align="center"|2
+|Standard
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|gold}} 600 /hr
+|{{cost|gem}} 6
+|-
+|align="center"|3
+|Lengthy
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 350
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|gold}} 450 /hr
+|{{cost|gem}} 9
+|-
+|align="center"|4
+|Long-Term
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 550
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|gold}} 325 /hr
+|{{cost|gem}} 14
+|}
+====[[File:Bathhouse.quest.png|30px]] [[Bathhouse]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|15:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|gold}} 600 /hr
+|{{cost|gem}} 3
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 600
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|{{cost|gold}} 400 /hr
+|{{cost|gem}} 9
+|-
+|align=center|3
+|Lengthy
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,100
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|gold}} 350 /hr
+|{{cost|gem}} 15
+|-
+|align=center|4
+|Long-Term
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 700
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,800
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 90
+|{{cost|gold}} 138 /hr
+|{{cost|gem}} 24
+|}
+
+====[[File:Trading.Post.quest.png|30px]] [[Trading Post]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|gold}} 1,200 /hr
+|{{cost|gem}} 12
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,800
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|{{cost|gold}} 500 /hr
+|{{cost|gem}} 21
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,700
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|gold}} 375 /hr
+|{{cost|gem}} 32
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,400
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 90
+|{{cost|gold}} 200 /hr
+|{{cost|gem}} 50
+|}
+====[[File:Shaman.shop.quest.png|30px]] [[Shaman Shop]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 200
+|{{cost|gold}} 600 /hr
+|{{cost|gem}} 8
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,300
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 300
+|{{cost|gold}} 450 /hr
+|{{cost|gem}} 12
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 400
+|{{cost|gold}} 325 /hr
+|{{cost|gem}} 17
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|gold}} 167 /hr
+|{{cost|gem}} 29
+|}
+====[[File:Theater.quest.png|30px]] [[Theater]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|gold}} 625 /hr
+|{{cost|gem}} 15
+|-
+|align=center|2
+|Standard
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 475 /hr
+|{{cost|gem}} 24
+|-
+|align=center|3
+|Lengthy
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,700
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 400 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,300
+|{{cost|gold}} 167 /hr
+|{{cost|gem}} 36
+|}
+====[[File:Athletes.area.quest.png|30px]] [[Athletes' Arena]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 150
+|{{cost|gold}} 1,700 /hr
+|{{cost|gem}} 8
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,700
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 300
+|{{cost|gold}} 900 /hr
+|{{cost|gem}} 12
+|-
+|align=center|3
+|Lengthy
+|align=right|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 750 /hr
+|{{cost|gem}} 27
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 333 /hr
+|{{cost|gem}} 36
+|}
+====[[File:Sweets.shop.quest.png|30px]] [[Sweets Shop]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 450
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|gold}} 5,000 /hr
+|{{cost|gem}} 1
+|-
+|align=center|2
+|Standard
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 150
+|{{cost|gold}} 1,400 /hr
+|{{cost|gem}} 4
+|-
+|align=center|3
+|Lengthy
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 250
+|{{cost|gold}} 1,000 /hr
+|{{cost|gem}} 6
+|-
+|align=center|4
+|Long-Term
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 400
+|{{cost|gold}} 500 /hr
+|{{cost|gem}} 12
+|}
+====[[File:Hotel.quest.png|30px]] [[Hotel]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|gold}} 667 /hr
+|{{cost|gem}} 15
+|-
+|align=center|2
+|Standard
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 417 /hr
+|{{cost|gem}} 24
+|-
+|align=center|3
+|Lengthy
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 14,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 292 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 18,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,300
+|{{cost|gold}} 150 /hr
+|{{cost|gem}} 36
+|}
+====[[File:Volleyball.quest.png|30px]] [[Volleyball Court]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 1,167 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 10,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 917 /hr
+|{{cost|gem}} 14
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 16,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 667 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 11,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 22,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,300
+|{{cost|gold}} 344 /hr
+|{{cost|gem}} 39
+|}
+====[[File:Dinopark.quest.png|30px]] [[DinoPark]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 0
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 4,000 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 0
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 13,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 3,500 /hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 11,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 0
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 22,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 2,750 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 14,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 0
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 27,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 2,000
+|{{cost|gold}} 1,625 /hr
+|{{cost|gem}} 39
+|}
+====[[File:Coliseum.quest.png|30px]] [[Coliseum]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 1,125 /hr
+|{{cost|gem}} 9
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|gold}} 875 /hr
+|{{cost|gem}} 16
+|-
+|align="center"|3
+|Lengthy
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 23,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 688 /hr
+|{{cost|gem}} 29
+|-
+|align="center"|4
+|Long-Term
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 28,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 325 /hr
+|{{cost|gem}} 39
+|}
+====[[File:Spa.quest.png|30px]] [[Spa]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 1,500 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|gold}} 1,167 /hr
+|{{cost|gem}} 14
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 23,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 917 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 28,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 406 /hr
+|{{cost|gem}} 39
+|}
+====[[File:Restaurant.quest.png|30px]] [[Restaurant]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 1,625 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 10,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 1,500 /hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 14,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 29,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,100
+|{{cost|gold}} 938 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+| align="right" |8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 17,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 34,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,600
+|{{cost|gold}} 425 /hr
+|{{cost|gem}} 29
+|}
+====[[File:Laundromat.quest.png|30px]] [[Laundromat]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 14,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 2,000 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 22,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 1,250 /hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 17,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 30,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 813 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+| align="right" |8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 37,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,700
+|{{cost|gold}} 425/hr
+|{{cost|gem}} 29
+|}
+====[[Dojo]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 16,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 4,500 /hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 14,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 25,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 2,750 /hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 32,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 1,500 /hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 23,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 39,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 2,000
+|{{cost|gold}} 1,333 /hr
+|{{cost|gem}} 29
+|}
+====[[Dino Coaster]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 19,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,100
+|{{cost|gold}} 2,200 /hr
+|{{cost|gem}} 224
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 27,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 1,200 /hr
+|{{cost|gem}} ??
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 35,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,400
+|{{cost|gold}} 750 /hr
+|{{cost|gem}} ??
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 25,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 6
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 45,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 2,000
+|{{cost|gold}} 556 /hr
+|{{cost|gem}} ??
+|}
+====[[Rocket]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!Lvl
+!Deal
+!{{cost|time}}
+! colspan="2" |Cost
+! colspan="2" |Income
+!Earn Rate*
+!{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|polunarium}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 18,000 /hr
+|{{cost|gem}} 120
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 3,000 /hr
+|{{cost|gem}} 324
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,400
+|{{cost|gold}} 2,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 420
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,800
+|{{cost|gold}} 1,042 /hr
+|{{cost|gem}} ??
+|}
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |.5
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|pol}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 1,200 /'''order'''
+|{{cost|gem}} ??
+|}
+[[Glassworks#Deals|'''Glassworks''']]
+{| class="article-table" cellpadding="1" cellspacing="1"
+!Lvl
+!Deal
+!{{cost|time}}
+! colspan="2" |Cost
+! colspan="2" |Income
+!Earn Rate*
+!{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 2,400/hr
+|{{cost|gem}} 31
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 11k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 2,200/hr
+|{{cost|gem}} 39
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 170
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 21k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 2,100/hr
+|{{cost|gem}} 55
+|-
+| align="center" |4
+|Long-Term
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gold}} 1,667/hr
+|{{cost|gem}} 71
+|}
+
+====[[Dish Shop]]====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+|align=center|1
+|Quick
+|align=right|10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|gold}} 9,000 /hr
+|{{cost|gem}} 25
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 130
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 1,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 210
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 4,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 2,500 /hr
+|{{cost|gem}} 
+|}
+[[Ice Cream Cafe|'''Ice Cream Cafe''']]
+{| class="article-table"
+|1
+|Quick
+|15:00
+|{{Cost|milk}} 10
+|{{cost|worker}} 3
+|{{cost|gold}} 6,000
+|{{cost|exp}} 75
+|{{cost|gold}} 8,000/hr
+|{{cost|gem}} ??
+|-
+|2
+|Standard
+|1:00:00
+|{{Cost|milk}} 45
+|{{cost|worker}} 3
+|{{cost|gold}} 14,000
+|{{cost|exp}} 250
+|{{cost|gold}} 4,666 /hr
+|{{cost|gem}} ??
+|-
+|3
+|Lengthy
+|3:00:00
+|{{Cost|milk}} 150
+|{{cost|worker}} 4
+|{{cost|gold}} 50,000
+|{{cost|exp}} 500
+|{{cost|gold}} 4,166 /hr
+|{{cost|gem}} ??
+|-
+|4
+|Long-Term
+|5:00:00
+|{{Cost|milk}} 300
+|{{cost|worker}} 5
+|{{cost|gold}} 90,000
+|{{cost|exp}} 750
+|{{cost|gold}} 3,600 /hr
+|{{cost|gem}} ??
+|}
+
+====[[Piano]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 50
+|style="padding:6px 2px;"|{{cost|gold}} 2,500
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 600
+|{{cost|gold}} 833.3/hr
+|{{cost|gem}} 46
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 60
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 17k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 800
+|{{cost|gold}} 437.5/hr
+|{{cost|gem}} 156
+|-
+| align="center" |3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 70
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 312.5/hr
+|{{cost|gem}} 224
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 80
+| style="padding:6px 2px;" |{{cost|gold}} 20k
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 156.3/hr
+|{{cost|gem}} 288
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+
+==Wonders Quickview==
+====[[File:Stonehenge.quest.png|30px]] [[Stonehenge]] {{cost|island1|30px}}==== 
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! width="19" |Lvl
+! width="60" |Deal
+! width="50" align="center" |{{cost|time}}
+! width="92" colspan="2" |Cost
+! width="117" colspan="2" |Income
+! width="85" |Earn Rate*
+! width="55" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 625 /hr
+|{{cost|gem}} 15
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 9,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 375 /hr
+|{{cost|gem}} 26
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,300
+|{{cost|gold}} 250 /hr
+|{{cost|gem}} 36
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,500
+|{{cost|gold}} 208 /hr
+|{{cost|gem}} 58
+|-
+| style="font-size:10px" colspan="9" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+====[[File:Circus.quest.png|30px]] [[Circus]] {{cost|island1|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 700
+|{{cost|gold}} 667 /hr
+|{{cost|gem}} 20
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 417 /hr
+|{{cost|gem}} 40
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 9,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 18,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|{{cost|gold}} 250 /hr
+|{{cost|gem}} 51
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,300
+|{{cost|gold}} 157 /hr
+|{{cost|gem}} 87
+|}
+====[[File:Alchemist.pit.quest.png|30px]] [[Alchemist Pit]] {{cost|island1|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 900
+|{{cost|gold}} 1,000 /hr
+|{{cost|gem}} 20
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gold}} 556 /hr
+|{{cost|gem}} 40
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,500
+|{{cost|gold}} 362 /hr
+|{{cost|gem}} 51
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 18,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 36,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 4,000
+|{{cost|gold}} 188 /hr
+|{{cost|gem}} 87
+|}
+====[[File:Broken.idol.quest.png|30px]] [[Broken Idol]] {{cost|island2|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 750 /hr
+|{{cost|gem}} 16
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 11,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 458 /hr
+|{{cost|gem}} 29
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,600
+|{{cost|gold}} 291 /hr
+|{{cost|gem}} 44
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 24,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,000
+|{{cost|gold}} 166 /hr
+|{{cost|gem}} 72
+|}
+====[[Winter Tree]] {{cost|island2|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 700
+|{{cost|gold}} 750 /hr
+|{{cost|gem}} 16
+|-
+| align="center" |2
+|Standard
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,100
+|{{cost|gold}} 1,166 /hr
+|{{cost|gem}} 15
+|-
+| align="center" |3
+|Lengthy
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 11,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 22,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|{{cost|gold}} 916 /hr
+|{{cost|gem}} 22
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 22,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 45,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 4,000
+|{{cost|gold}} 319 /hr
+|{{cost|gem}} 72
+|}
+====[[File:Stone.Guardian.quest.png|30px]] [[Stone Guardian]] {{cost|island3|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 875 /hr
+|{{cost|gem}} 17
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 13,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 541 /hr
+|{{cost|gem}} 33
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 16,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,700
+|{{cost|gold}} 222 /hr
+|{{cost|gem}} 44
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 28,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,000
+|{{cost|gold}} 145 /hr
+|{{cost|gem}} 72
+|}
+====[[File:BigbathHouse.quest.png|30px]] [[Big Bath House]] {{cost|island4|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 700
+|{{cost|gold}} 667 /hr
+|{{cost|gem}} 20
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 417 /hr
+|{{cost|gem}} 40
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 9,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 18,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|{{cost|gold}} 250 /hr
+|{{cost|gem}} 58
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,300
+|{{cost|gold}} 157 /hr
+|{{cost|gem}} 87
+|}
+====[[File:Light.House.quest.png|30px]] [[Light House]] {{cost|island4|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 750 /hr
+|{{cost|gem}} 20
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 17,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,400
+|{{cost|gold}} 473 /hr
+|{{cost|gem}} 40
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,300
+|{{cost|gold}} 278 /hr
+|{{cost|gem}} 58
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 16,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 32,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,500
+|{{cost|gold}} 167 /hr
+|{{cost|gem}} 87
+|}
+====[[File:Pioneer.mountain.quest.png|30px]] [[Pioneer Mountain]] {{cost|island7|30px}}====
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 900
+|{{cost|gold}} 1,500 /hr
+|{{cost|gem}} 12
+|-
+| align="center" |2
+|Standard
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 23,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,600
+|{{cost|gold}} 917 /hr
+|{{cost|gem}} 22
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 16,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 27,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,000
+|{{cost|gold}} 306 /hr
+|{{cost|gem}} 44
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 38,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 4,000
+|{{cost|gold}} 188 /hr
+|{{cost|gem}} 72
+|}
+
+== Localization ==
+{{L10n|en = Trade Deals Quickview|fr = Commerce vue d'ensemble des contrats}}[[Category:Trade Buildings]]

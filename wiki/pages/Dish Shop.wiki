@@ -1,0 +1,141 @@
+'''Dish Shop. '''Short on gold? Head on over to Dish Shop - you'll be glad you did!
+<gallery width="250" orientation="[right]">
+DishShopElite.png|Elite
+DishShopRegularOnDeal.png|Regular on Deal
+DishShopEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 38
+*[[Main Building]] Level: 8
+*Adds {{cost|happy}} 110
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="35px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 20,000
+| style="padding:6px 2px;" |{{cost|starclay}} 450
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+| style="padding:6px 2px;" |{{cost|gold}} 4,000
+| style="padding:6px 2px;" |{{cost|starclay}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+| style="padding:6px 2px;" |{{cost|starclay}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|gold}} 9,000
+| style="padding:6px 2px;" |{{cost|starclay}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="75px" |Earn Rate
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|gold}} 9,000/hr
+|{{cost|gem}} 27
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 130
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 5,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 210
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 4,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 2,500/hr
+|{{cost|gem}} ??
+|-
+| style="font-size:10px" colspan="9" |
+|}
+
+== Strategies ==
+* Not recommended to use it for making money, since Starclay isn't easy to produce, and the materials cost more gold than the rewards from deals here, making it disadvantageous. Only use it for quests and for acquiring things that only this building can provide.
+* This building should solely be used for completing quests.
+* Alternatives that can be purchased with gems are the [[Sculptor]] and the [[Caravan]], but their deals still require a heavy amount of Starclay - but better than this building.
+
+==Trivia==
+*Size: {{size|2x3}}
+*[[File:Dish.shop.wish.png|30px]] [[Wish]] Cost: {{cost|starclay}} 5 Reward: {{cost|gold}} 500 {{cost|exp}} ??
+*Maximum number per island: ''unlimited''
+*Added within [[December 2014 Update]]
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Dish Shop
+|ru=Посудная лавка
+|de=Geschirrladen
+|fr=Vaissellerie
+|es=Alfareria
+|it=Negozio di stoviglie
+|zh={{tip|餐具商店|Cānjù shāngdiàn}}
+|ko=그릇 상점
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

@@ -1,0 +1,45 @@
+'''Conservatory. '''Lovers of music receive 4,000 happiness from this building.<gallery>
+ConservatoryElite.png|Elite
+ConservatoryExclusive.png|Exclusive
+</gallery>
+
+== Requirements ==
+*[[Level]]: 50
+*[[Main Building]]: Level ??
+
+== Construction ==
+* Build: {{cost|time}} 3:00:00 {{cost|food}} 2,500 {{cost|treble clef}} 1,000 {{cost|gold}} 7M {{cost|worker}} 15 - {{cost|speed up}} Speed Up! {{cost|gem}} 6
+
+*Income: {{cost|happy}} 4,000 {{cost|exp}} 3,000
+
+== Upgrades ==
+{| class="article-table"
+!Level
+!Cost
+!{{cost|time}}
+! colspan="3" |Reward
+!{{cost|speed up}}
+|-
+|Elite
+|{{cost|gem}} 75
+|Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 4,000 + 1,200 = 5,200
+| style="padding:6px 2px;" |{{cost|exp}} 500
+| style="padding:6px 2px 6px 12px;" |
+|None
+|-
+|Exclusive
+|{{cost|gem}} 125
+|Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 5,200 + 1,200 = 6,400
+| style="padding:6px 2px;" |{{cost|exp}} 750
+| style="padding:6px 2px 6px 12px;" |{{Cost|mysticaldust}}1
+|None
+|}
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}}  {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{L10n|en = Conservatory|de = Konservatorium|fr = Conservatoire|es = Conservatorio|it = Conservatorio}}[[Category:Social Buildings]]

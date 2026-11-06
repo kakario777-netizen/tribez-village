@@ -1,0 +1,2190 @@
+
+[[File:Decor_active.png|right]]
+
+Build these '''Decorations''', they are pleasing to the eye and add a bit of Happiness to boot.
+
+''Note: The decos have been ordered as they appear on Android version of the game. The order might differ for other versions.''
+
+==Decorations, Coin Cost==
+<!--
+NOTE: Images should be at most 40px in width and at most x40px in height.
+-->
+
+{| class="article-table sortable"
+! rowspan="2" width="40px" |Image
+! rowspan="2" width="133px" |Name
+! rowspan="2" width="17px" |{{cost|level}}
+! rowspan="2" width="24px" |MB Lvl*
+! rowspan="2" |Cost {{cost|gold}}
+!colspan="2"|Reward
+!rowspan="2" width="118px"|Size**
+|-
+! width="21px"|{{cost|happy}}
+! width="21px"|{{cost|exp}}
+|-
+|[[File:Road.png|40px]]
+|Road
+|align="center"|1
+|align="center"|1
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="center" | -
+| align="center" | -
+|{{size|1x1}}
+|-
+|[[File:flowerbed.png|40px]]
+|Flowerbed
+| align="center" |5
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |20
+| align="right" |4
+| align="right" |4
+|{{size|1x1}}
+|-
+|[[File:jack.o.lantern.quest.png|40px]]
+|Jack-o'-lantern
+| align="center" |5
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |10000
+| align="right" |100
+| align="right" |70
+|{{size|1x1}}
+|-
+|[[File:prettybush.png|40px]]
+|Pretty Bush
+| align="center" |6
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |40
+| align="right" |7
+| align="right" |5
+|{{size|1x1}}
+|-
+|[[File:bonfire.png|40px]]
+|Bonfire
+| align="center" |6
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |8
+| align="right" |6
+|{{size|1x1}}
+|-
+|[[File:HauntedHouse.png|left|thumb|40x40px]]
+|Haunted House
+| align="center" |8
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50000
+| align="right" |200
+| align="right" |100
+|{{size|3x2}} 
+|-
+|[[File:fence.horizontal.png|40px]]
+|Fence
+''(horizontal)''
+| align="center" |9
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |9
+| align="right" |7
+|{{size|2x1}}
+|-
+|[[File:bench.png|40px]]
+|Bench
+| align="center" |8
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |70
+| align="right" |10
+| align="right" |8
+|{{size|1x1}}
+|-
+|[[File:fence.vertical.png|40px]]
+|Fence
+''(vertical)''
+| align="center" |9
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |9
+| align="right" |7
+|{{size|1x2}}
+|-
+|[[File:wideroad.png|40px]]
+|Wide Road
+| align="center" |10
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |25
+| align="right" |1
+| align="right" |4
+|{{size|1x1}}
+|-
+|[[File:brazier.png|40px]]
+|Brazier
+| align="center" |10
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |100
+| align="right" |15
+| align="right" |15
+|{{size|1x1}}
+|-
+|[[File:Block.quest.png|40px]]
+|Block
+| align="center" |11
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |80
+| align="right" |10
+| align="right" |8
+|{{size|1x1}}
+|-
+|[[File:Slabs.quest.png|40px]]
+|Slabs
+| align="center" |11
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |8
+| align="right" |6
+|{{size|1x1}}
+|-
+|[[File:idol.png|40px]]
+|Idol
+| align="center" |13
+| align="center" |2
+| style="padding:6px 12px 6px 2px;" align="left" |200
+| align="right" |20
+| align="right" |20
+|{{size|1x1}}
+|-
+|[[File:Festive.fireplace.quest.png|40px]]
+|Festive Fireplace
+| align="center" |13
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |650
+| align="right" |35
+| align="right" |110
+|{{size|1x1}}
+|-
+|[[File:festive.candles.png|40px]]
+|Festive Candles
+| align="center" |14
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |250
+| align="right" |25
+| align="right" |50
+|{{size|1x1}}
+|-
+|[[File:blooming.tree.png|40px]]
+|Blooming Tree
+| align="center" |14
+| align="center" |2
+| style="padding:6px 12px 6px 2px;" align="left" |300
+| align="right" |30
+| align="right" |40
+|{{size|1x1}}
+|-
+|[[File:Mailbox.quest.png|40px]]
+|Mail Box
+| align="center" |16
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |8
+| align="right" |7
+|{{size|1x1}}
+|-
+|[[File:christmas.gift.png|40px]]
+|Christmas Gift
+| align="center" |16
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |1000
+| align="right" |50
+| align="right" |75
+|{{size|1x1}}
+|-
+|[[File:Festive.flashlight.quest.png|40px]]
+|Festive Flashlight
+| align="center" |17
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |1200
+| align="right" |55
+| align="right" |120
+|{{size|1x1}}
+|-
+|[[File:sign.png|40px]]
+|Sign
+| align="center" |18
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |150
+| align="right" |15
+| align="right" |15
+|{{size|1x1}}
+|-
+|[[File:Holiday.gnome.quest.png|40px]]
+|Holiday Gnome
+| align="center" |19
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |4500
+| align="right" |120
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:ice.statue.png|40px]]
+|Ice Statue
+| align="center" |20
+| align="center" |2
+| style="padding:6px 12px 6px 2px;" align="left" |500
+| align="right" |40
+| align="right" |50
+|{{size|1x1}}
+|-
+|[[File:snowman.png|40px]]
+|Snowman
+|20
+|1
+|1200
+|50
+|75
+|{{size|1x1}}
+|-
+|[[File:column.png|40px]]
+|Column
+| align="center" |23
+| align="center" |2
+| style="padding:6px 12px 6px 2px;" align="left" |700
+| align="right" |50
+| align="right" |60
+|{{size|1x1}}
+|-
+|[[File:GoldenRoad.png|left|thumb|40x40px]]
+|Golden Road
+| align="center" |30
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |1000000
+| align="right" |140
+| align="right" |150
+|{{size|1x1}}
+|-
+|[[File:StackOfHay.png|left|thumb|40x40px]]
+|Stack of Hay
+| align="center" |33
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |60000
+| align="right" |85
+| align="right" |80
+|{{size|1x1}}
+|-
+|[[File:WindVane.png|left|thumb|40x40px]]
+|Wind Vane
+| align="center" |33
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |50000
+| align="right" |80
+| align="right" |80
+|{{size|1x1}}
+|-
+|[[File:Trough.png|left|thumb|40x40px]]
+|Trough
+| align="center" |33
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |35000
+| align="right" |70
+| align="right" |70
+|{{size|1x1}}
+|-
+|[[File:GoldenBench.png|left|thumb|40x40px]]
+|Golden Bench
+| align="center" |33
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |3000000
+| align="right" |180
+| align="right" |200
+|{{size|2x1}}
+|-
+|[[File:GoldenBush.png|left|thumb|40x40px]]
+|Golden Bush
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |5000000
+| align="right" |180
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:Coral.tree.quest.png|40px]]
+|Coral Tree
+| align="center" |36
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |2500
+| align="right" |70
+| align="right" |70
+|{{size|1x1}}
+|-
+|[[File:GoldenTree.png|left|thumb|40x40px]]
+|Golden Tree
+| align="center" |40
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |10000000
+| align="right" |320
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:Flag.quest.png|40px]]
+|Flag
+| align="center" |40
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |5000
+| align="right" |80
+| align="right" |80
+|{{size|1x1}}
+|-
+|[[File:Lawn.quest.png|40px]]
+|Lawn
+|42
+|1
+|10000
+|85
+|85
+|{{size|1x1}}
+|-
+|[[File:Podium.png|40px]]
+|Podium
+| align="center" |44
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |200000
+| align="right" |100
+| align="right" |100
+|{{size|2x1}}
+|-
+|[[File:GoldenFlowerbed.png|left|thumb|40x40px]]
+|Golden Flowerbed
+| align="center" |45
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |13000000
+| align="right" |380
+| align="right" |300
+|{{size|1x1}}
+|-
+|[[File:Harvest.cart.quest.png|40px]]
+|Harvest cart
+| align="center" |45
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |50000
+| align="right" |100
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:Goalposts.quest.png|40px]]
+|Goalposts
+| align="center" |47
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |200000
+| align="right" |120
+| align="right" |200
+|{{size|2x1}}
+|-
+|[[File:Statue.of.tennis.player.quest.png|40px]]
+|Statue of a tennis player
+| align="center" |49
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |500000
+| align="right" |200
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:Arch.quest.png|40px]]
+|Arch
+| align="center" |50
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |500000
+| align="right" |250
+| align="right" |500
+|{{size|3x1}}
+|-
+|[[File:GoldenFenceHorizontal.png|left|thumb|40x40px]]
+|Golden Fence (Horizontal)
+| align="center" |50
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |15000000
+| align="right" |420
+| align="right" |350
+|{{size|2x1}}
+|-
+|[[File:GoldenFenceVertical.png|left|thumb|40x40px]]
+|Golden Fence (Vertical)
+| align="center" |50
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |15000000
+| align="right" |420
+| align="right" |350
+|{{size|1x2}}
+|-
+|[[File:Gong.quest.png|40px]]
+|Gong
+| align="center" |51
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |100000
+| align="right" |100
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:Target.quest.png|40px]]
+|Target
+| align="center" |52
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |100000
+| align="right" |100
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:Alien.statue.deco.quest.png|40px]]
+|Alien Statue
+| align="center" |54
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |500000
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:GoldenLantern.png|left|thumb|40x40px]]
+|Golden Lantern
+| align="center" |55
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |18000000
+| align="right" |480
+| align="right" |400
+|{{size|1x1}}
+|-
+|[[File:alien.tree.png|40px]]
+|Alien Tree
+| align="center" |56
+| align="center" |0
+| style="padding:6px 12px 6px 2px;" align="left" |100000
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:flycatcher.png|40px]]
+|FlyCatcher
+| align="center" |59
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |100000
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:Rail.horizontal.png|40px]]
+|Rail 
+''(horizontal)''
+| align="center" |59
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |300000
+| align="right" |100
+| align="right" |300
+|{{size|1x1}}
+|-
+|[[File:Crystal.statue.quest.png|40px]]
+|Crystal Statue 
+| align="center" |59
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |2000000
+| align="right" |320
+| align="right" |700
+|{{size|1x1}}
+|-
+|[[File:Rail.vertical.quest.png|40px]]
+|Rail 
+''(vertical)''
+| align="center" |59
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |300000
+| align="right" |100
+| align="right" |300
+|{{size|1x1}}
+|-
+|[[File:Rail.cross.quest.png|40px]]
+|Rail 
+''(cross)''
+| align="center" |59
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |300000
+| align="right" |100
+| align="right" |300
+|{{size|1x1}}
+|-
+|[[File:GoldenCauldron.png|left|thumb|40x40px]]
+|Golden Cauldron
+| align="center" |60
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |20000000
+| align="right" |520
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:Water.pump.quest.png|40px]]
+|Water Pump
+| align="center" |61
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |500000
+| align="right" |120
+| align="right" |150
+|{{size|1x1}}
+|-
+|[[File:Fire.bell.quest.png|40px]]
+|Fire Bell
+| align="center" |62
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |1500000
+| align="right" |150
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:GoldenDino.png|left|thumb|40x40px]]
+|Golden  Dino
+| align="center" |65
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |30000000
+| align="right" |720
+| align="right" |1000
+|{{size|1x1}}
+|-
+| colspan="8" style="font-size:10px;" |*'''MB Lvl''' statnds for ''Main Building required level''.<br />**'''Size''' with multiplier means that this decoration is limited to that number of unit per island.
+|}
+
+== Decorations, Gem Cost ==
+<!--
+NOTE: Images should be at most 40px in width and at most x40px in height.
+-->
+
+{| class="article-table sortable"
+! rowspan="2" width="40px" |Image
+! rowspan="2" width="133px" |Name
+! rowspan="2" width="17px" |{{cost|level}}Lvl
+! rowspan="2" width="24px" |MB Lvl*
+! rowspan="2" |Cost {{cost|gem}}
+! colspan="2" |Reward
+! rowspan="2" width="118px" |Size**
+|-
+! width="21px" |{{cost|happy}}
+! width="21px" |{{cost|exp}}
+|-
+||[[File:pretty.flowerbed.quest.png|40px]]
+|Pretty Flowerbed
+| align="center" |6
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |3
+| align="right" |15
+| align="right" |15
+|{{size|1x1}}
+|-
+|[[File:well.quest.png|40px]]
+|Well
+| align="center" |7
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="right" |30
+| align="right" |30
+|{{size|1x1}}
+|-
+|[[File:statue.quest.png|40px]]
+|Statue
+| align="center" |8
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="right" |30
+| align="right" |30
+|{{size|1x1}}
+|-
+|[[File:DinoBush.png|left|thumb|40x40px]]
+|Dino-Bush
+| align="center" |??
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |6
+| align="right" |50
+| align="right" |50
+|{{size|1x1}}
+|-
+|[[File:FlowerCart.png|left|thumb|40x40px]]
+|Flower Cart
+| align="center" |9
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |30
+| align="right" |100
+| align="right" |50
+|{{Size|2x1}}
+|-
+|[[File:CrystalBush.png|left|thumb|40x40px]]
+|Crystal Bush
+| align="center" |10
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |30
+| align="right" |150
+| align="right" |50
+|{{size|2x2}}
+|-
+|[[File:RockGarden.png|centre|thumb|30x30px]]
+|Rock Garden
+|9
+|??
+|35
+|160
+|??
+|{{size|2x2}}
+|-
+|[[File:scarecrow.quest.png|40px]]
+|Scarecrow
+| align="center" |11
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |200
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:pond.quest.png|40px]]
+|Pond
+| align="center" |12
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |14
+| align="right" |130
+| align="right" |130
+|{{size|2x2}}
+|-
+|
+|Decorative Bush
+| align="center" |10
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |10
+| align="right" |220
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:StoneMachine.png|40px]]
+|Stone Machine
+| align="center" |9
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |35
+| align="right" |200
+| align="right" |60
+|{{size|1x2}}
+|-
+|[[File:Memorial.png|left|thumb|40x40px]]
+|Memorial
+| align="center" |11
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |42
+| align="right" |250
+| align="right" |120
+|{{Size|2x2}}
+|-
+|[[File:Festive.fence.horizontal.quest.png|40px]]
+|Festive Fence ''(horizontal)''
+| align="center" |13
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |7
+| align="right" |100
+| align="right" |100
+|{{size|2x1}}
+|-
+|[[File:Festive.fence.vertical.quest.png|40px]]
+|Festive Fence ''(vertical)''
+| align="center" |13
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |7
+| align="right" |100
+| align="right" |100
+|{{size|1x2}}
+|-
+|[[File:Fountain.quest.png|40px]]
+|Fountain
+| align="center" |14
+| align="center" |2
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |80
+| align="right" |80
+|{{size|1x1}}
+|-
+|[[File:Golden.christmas.tree.quest.png|40px]]
+|Golden Christmas Tree
+| align="center" |15
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |120
+| align="right" |120
+|{{size|1x1}}
+|-
+|[[File:Hedge.horizontal.quest.png|40px]]
+|Hedge<br />''(horizontal)''
+| align="center" |9
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |120
+| align="right" |150
+|{{size|2x1}}
+|-
+|[[File:Expensive.fence.horizontal.quest.png|40px]]
+|Expensive Fence
+''(horizontal)''
+| align="center" |15
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="right" |50
+| align="right" |50
+|{{size|2x1}}
+|-
+|[[File:hedge.vertical.quest.png|40px]]
+|Hedge<br />''(vertical)''
+| align="center" |9
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |120
+| align="right" |150
+|{{size|1x2}}
+|-
+|[[File:Expensive.fence.vertical.quest.png|40px]]
+|Expensive Fence
+''(vertical)''
+| align="center" |15
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="right" |50
+| align="right" |50
+|{{size|1x2}}
+|-
+|[[File:PumpkinOrrery.png|left|thumb|40x40px]]
+|Pumpkin Orrery
+| align="center" |19
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |45
+| align="right" |270
+| align="right" |140
+|{{Size|3x3}}
+|-
+|[[File:StatueOfLiberty.png|left|thumb|40x40px]]
+|Statue of Liberty
+| align="center" |12
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |42
+| align="right" |250
+| align="right" |120
+|{{Size|1x1}}
+|-
+|[[File:Throne.quest.png|40px]]
+|Throne
+| align="center" |16
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |90
+| align="right" |90
+|{{size|1x1}}
+|-
+|[[File:Gazebo.quest.png|40px]]
+|Gazebo
+| align="center" |17
+| align="center" |2
+| style="padding:6px 12px 6px 2px;" align="left" |17
+| align="right" |150
+| align="right" |150
+|{{size|2x2}}
+|-
+|[[File:PumpkinCarriage.png|none|thumb|40x40px]]
+|Pumpkin Carriage
+| align="center" |??
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |53
+| align="right" |350
+| align="right" |175
+|{{Size|2x2}}
+|-
+|[[File:Thinker.png|left|thumb|40x40px]]
+|Thinker
+| align="center" |21
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |300
+| align="right" |150
+|{{Size|2x2}}
+|-
+|[[File:CapturedRainbow.png|left|thumb|44x44px]]
+|Captured Rainbow
+| align="center" |22
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |30
+| align="right" |300
+| align="right" |255
+|{{size|2x2}}
+|-
+|[[File:Totem.quest.png|40px]]
+|Totem
+| align="center" |25
+| align="center" |3
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |200
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:CozyGazebo.png|left|thumb|42x42px]]
+|Cozy Gazebo
+|??
+|??
+|30
+|250
+|??
+|{{size|2x2}}
+|-
+|[[File:Sun.lounger.quest.png|40px]]
+|Sun Lounger
+| align="center" |29
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |200
+| align="right" |200
+|{{size|2x2}}
+|-
+|
+|Statue of the North
+|
+|
+|25
+|200
+|
+|{{size|2x2}}
+|-
+|[[File:FarmersWell.png|none|thumb|40x40px]]
+|Farmer's Well
+| align="center" |??
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |12
+| align="right" |120
+| align="right" |200
+|{{Size|1x1}}
+|-
+|[[File:CartWithVegetables.png|left|thumb|40x40px]]
+|Cart with
+Vegetables
+| align="center" |33
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |200
+| align="right" |200
+|{{Size|2x2}}
+|-
+|[[File:Lantern.quest.png|40px]]
+|Lantern
+| align="center" |34
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |100
+| align="right" |100
+|{{size|1x1}}
+|-
+|[[File:Swimming.pool.quest.png|40px]]
+|Swimming Pool
+| align="center" |35
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |20
+| align="right" |250
+| align="right" |250
+|{{size|2x3}}
+|-
+|
+|Ancient Hammer
+|35
+|
+|25
+|300
+|
+|{{size|2x2}}
+|-
+|[[File:Star.street.quest.png|40px]]
+|Star Street
+| align="center" |37
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |3
+| align="right" |30
+| align="right" |30
+|{{size|1x1}}
+|-
+|[[File:Sand.castle.quest.png|40px]]
+|Sand Castle
+| align="center" |38
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |100
+| align="right" |100
+|{{size|1x1}}
+|-
+|[[File:Champions.flag.quest.png|40px]]
+|Champion's Flag
+| align="center" |40
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |100
+| align="right" |100
+|{{size|1x1}}
+|-
+|[[File:flower.quest.png|40px]]
+|Flower
+| align="center" |41
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="right" |50
+| align="right" |50
+|{{size|1x1}}
+|-
+|[[File:Bee.png|left|thumb|40x40px]]
+|Bee
+| align="center" |42
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |12
+| align="right" |175
+| align="right" |250
+|{{Size|2x2}}
+|-
+|[[File:lawn.with.flowers.quest.png|40px]]
+|Lawn with Flowers
+| align="center" |42
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |100
+| align="right" |100
+|{{size|1x1}}
+|-
+|[[File:Champions.cup.quest.png|40px]]
+|Champion's Cup
+| align="center" |43
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |200
+| align="right" |200
+|{{size|1x1}}
+|-
+|[[File:doghouse.quest.png|40px]]
+|Doghouse
+| align="center" |46
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |250
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:Piglet.png|left|thumb|40x40px]]
+|Piglet
+| align="center" |47
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |220
+| align="right" |500
+|{{Size|1x1}}
+|-
+|
+|Hammock
+| align="center" |48
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |20
+| align="right" |260
+| align="right" |500
+||{{Size|2x1}}
+|-
+|[[File:Statue.of.a.baseball.player.quest.png|40px]]
+|Statue of a 
+Baseball Player
+| align="center" |48
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |300
+| align="right" |400
+|{{size|1x1}}
+|-
+|[[File:BunchOfBalloons.png|none|thumb|40x40px]]
+|Bunch of
+Balloons
+| align="center" |48
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |175
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:Gargoyle.quest.png|40px]]
+|Gargoyle
+| align="center" |50
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |10
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|
+|Stoninator Head
+|52
+|??
+|100
+|2,500
+|??
+|{{Size|2x2}}
+|-
+|
+|Stoninator Hand
+|52
+|??
+|150
+|3,200
+|??
+|{{Size|2x2}}
+|-
+|
+|Lava Fountain
+|52
+|??
+|27
+|600
+|
+|{{size|2x2}}
+|-
+|[[File:vase.quest.png|40px]]
+|Vase
+| align="center" |52
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |10
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:UFO.statue.quest.png|40px]]
+|UFO Statue
+| align="center" |54
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:alien.tree.gem.quest.png|40px]]
+|Alien Tree
+''(blue)''
+| align="center" |57
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |9
+| align="right" |300
+| align="right" |500
+|{{size|1x1}}
+|-
+|[[File:park.quest.png|40px]]
+|Park
+| align="center" |58
+| align="center" |0
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |400
+| align="right" |800
+|{{size|3x3}}
+|-
+|[[File:Firefly.garden.quest.png|40px]]
+|Firefly Garden 
+| align="center" |59
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |400
+| align="right" |500
+|{{size|2x2}}
+|-
+|[[File:Ice.hill.quest.png|40px]]
+|Ice Hill
+| align="center" |60
+| align="center" |1
+| style="padding:6px 12px 6px 2px;" align="left" |25
+| align="right" |800
+| align="right" |350
+|{{size|3x4}} 
+|-
+|[[File:Blacksmith.statue.quest.png|40px]]
+|Blacksmith Statue
+| align="center" |63
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |450
+| align="right" |600
+|{{size|2x2}}
+|-
+| colspan="8" style="font-size:10px;" |*'''MB Lvl''' statnds for ''Main Building required level''.<br />**'''Size''' with multiplier means that this decoration is limited to that number of unit per island.
+|}
+
+=== Flags and Cat decos ===
+These decorations seem to be time limited or obsolete.
+{| class="article-table"
+! rowspan="2" width="40px" |Image
+! rowspan="2" width="133px" |Name
+! rowspan="2" width="17px" |{{cost|level}}Lvl
+! rowspan="2" width="24px" |MB Lvl*
+! rowspan="2" |Cost {{cost|gem}}
+! colspan="3" |Reward
+! rowspan="2" width="118px" |Size**
+|-
+! width="21px" |{{cost|happy}}
+! width="21px" |{{cost|exp}}
+!{{Cost|gold}}
+|-
+|
+|Flag of France
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Russia
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Korea
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Brazilian Flag
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Italy
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Portugal
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Spain
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Turkey
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of the USA
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of China
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Japan
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|
+|Flag of Germany
+| align="center" |35
+| align="center" |??
+| style="padding:6px 12px 6px 2px;" align="left" |19
+| align="right" |140
+| align="right" |160
+|
+|{{size|1x1}}
+|-
+|[[File:LuckyCat.png|centre|thumb|53x53px]]
+|Lucky cat
+(May be several versions with different prices and incomes)
+|??
+|??
+|100
+|100
+|
+|16 000/h
+|{{Size|1x1}}
+|-
+|[[File:TidyCat.png|centre|thumb|53x53px]]
+|Tidy Cat
+|??
+|??
+|1
+|30
+|40
+|
+|{{Size|2x2}}
+|-
+|[[File:SleepyCat.png|centre|thumb|40x40px]]
+|Sleepy Cat
+|??
+|??
+|1
+|40
+|60
+|
+|{{Size|2x2}}
+|-
+|[[File:CatReader.png|centre|thumb|47x47px]]
+|Cat Reader
+|??
+|??
+|1
+|30
+|45
+|
+|{{Size|2x2}}
+|-
+|[[File:CatWriter.png|centre|thumb|40x40px]]
+|Cat Writer
+|??
+|??
+|1
+|50
+|75
+|
+|{{Size|2x2}}
+|-
+| colspan="9" style="font-size:10px;" |*'''MB Lvl''' statnds for ''Main Building required level''.<br />**'''Size''' with multiplier means that this decoration is limited to that number of unit per island.
+|}
+
+== Decorations, Resource Cost ==
+<!--
+NOTE: Images should be at most 40px in width and at most x40px in height.
+-->
+
+{| class="article-table"
+! rowspan="2" width="40px" |Image
+! rowspan="2" width="133px" |Name
+! rowspan="2" width="17px" |{{cost|level}}
+! rowspan="2" width="24px" |MB Lvl*
+! colspan="2" rowspan="2" width="89px" |Cost
+! colspan="2" |Reward
+! rowspan="2" width="118px" |Size**
+|-
+! width="21px" |{{cost|happy}}
+! width="21px" |{{cost|exp}}
+|-
+|[[File:Bonsai.quest.png|thumb|40x40px|left]]
+|Bonsai
+|??
+|??
+|{{cost|coin}}
+{{cost|sakura sprout}}
+|100
+25
+|10
+|??
+|{{size|1x1}}
+|-
+|[[File:TenderFlower.png|thumb|46x46px|left]]
+|Tender Flower
+|??
+|??
+|{{cost|coin}}
+{{cost|sakura flower}}
+
+{{cost|sakura sprout}}
+|120
+20
+
+10
+|12
+|??
+|{{size|1x1}}
+|-
+|[[File:Fairy.lantern.quest.png|thumb|40x40px|left]]
+|Fairy Lantern
+|??
+|??
+|{{cost|coin}}
+{{cost|sakura blossoms}}
+
+{{cost|ripe cherry}}
+|150
+25
+
+5
+|15
+|10
+|{{Size|1x1}}
+|-
+|[[File:Sun.road.quest.png|thumb|40x40px|left]]
+|Sun Road
+| align="center" |??
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}}
+| style="padding:6px 12px 6px 2px;" align="left" |5
+| align="right" |10
+| align="right" |10
+|{{size|1x1}}
+|-
+|[[File:Rainbow.swing.quest.png|thumb|40x40px|left]]
+|Rainbow Swing
+| align="center" |20
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}}<br />{{cost|rbshaving}}
+| style="padding:6px 12px 6px 2px;" align="left" |250<br />30
+| align="right" |125
+| align="right" |100
+|{{size|2x1}}
+|-
+|[[File:Puppet.cart.quest.png|thumb|40x40px|left]]
+|Puppet Cart
+| align="center" |21
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}}<br />{{cost|rbshaving}}
+| style="padding:6px 12px 6px 2px;" align="left" |300<br />90
+| align="right" |120
+| align="right" |150
+|{{size|1x2}}
+|-
+|[[File:SnowFortress.png|thumb|left|40px]]
+|Snow Fortress
+| align="center" |23
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|snowflake}}
+| style="padding:6px 12px 6px 2px;" align="left" |800
+| align="right" |180
+| align="right" |200
+|{{size|2x2}}
+|-
+|[[File:FrozenThrone.png|thumb|left|40px]]
+|Frozen Throne
+| align="center" |23
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|snowflake}}<br />{{cost|ice dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,200<br />1
+| align="right" |300
+| align="right" |100
+|{{size|2x2}}
+|-
+|[[File:IceRink.png|thumb|left|40px]]
+|Ice Rink
+| align="center" |23
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|snowflake}}<br />{{cost| ice dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,650<br />1
+| align="right" |500
+| align="right" |100
+|{{size|3x2}}
+|-
+|[[File:DinoSnowman.png|thumb|left|40px]]
+|Dino Snowman
+| align="center" |??
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|snowflake}}<br />{{cost| ice dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />3
+| align="right" |700
+| align="right" |250
+|{{size|2x2}}
+|-
+|[[File:CrystallineSwan.png|thumb|58x58px|left]]
+|Crystalline Swan
+|24
+|??
+|{{cost|crystal glass}}
+{{cost|frrainbow}}
+
+{{cost|rbshaving}}
+|50
+500
+
+30
+|135
+|150
+|{{size|1x1}}
+|-
+|[[File:FruityGift.png|thumb|left|40px]]
+|Fruity Gift
+| align="center" |26
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|magma ball}}
+| style="padding:6px 12px 6px 2px;" align="left" |350
+| align="right" |60
+| align="right" |40
+|{{size|1x1}}
+|-
+|[[File:FireFlower.png|thumb|left|40px]]
+|Fire Flower
+| align="center" |26
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|magma ball}}
+| style="padding:6px 12px 6px 2px;" align="left" |650
+| align="right" |150
+| align="right" |150
+|{{size|1x1}}
+|-
+|[[File:StatueOfRevelation.png|thumb|left|40px]]
+|Statue of
+Revelation
+| align="center" |26
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|magma ball}}<br />{{cost|volcanic dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,200<br />1
+| align="right" |300
+| align="right" |150
+|{{size|2x2}}
+|-
+|[[File:FlamingTree.png|thumb|left|40px]]
+|Flaming Tree
+| align="center" |26
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|magma ball}}<br />{{cost|volcanic dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />3
+| align="right" |500
+| align="right" |150
+|{{size|2x2}}
+|-
+|[[File:LuxuriousRoad.png|thumb|40x40px|left]]
+|Luxurious Road
+|??
+|??
+|{{cost|jewel}}
+|25
+|5
+|20
+|{{size|1x1}}
+|-
+|[[File:FairytaleBird.png|thumb|68x68px|left]]
+|Fairytale Bird
+|??
+|??
+|{{cost|jewel}}
+{{cost|gold}}
+
+{{cost|rbshaving}}
+|300
+5,000
+
+50
+|150
+|60
+|{{size|1x1}}
+|-
+|[[File:JugOfJewels.png|thumb|59x59px|left]]
+|Jug of Jewels
+|??
+|??
+|{{cost|jewel}}
+{{cost|frrainbow}}
+
+{{cost|rbshaving}}
+|550
+100
+
+100
+|170
+|150
+|{{size|1x1}}
+|-
+|[[File:GleamingFigures.png|thumb|60x60px|left]]
+|Gleaming Figures
+|??
+Quest
+|??
+|{{cost|jewel}}{{cost|frrainbow}}
+
+{{cost|crystal glass}}
+|750
+250
+
+75
+|200
+|150
+|{{size|1x1}}
+|-
+|
+|Nacre Dino
+|??
+|??
+|{{cost|nacre}}{{cost|gold}}
+|800
+2,000
+|250
+|350
+|{{size|1x1}}
+|-
+|
+|Nacre Butterfly
+|??
+|??
+|{{cost|nacre}}{{cost|coin}}
+|2,000
+4,000
+|300
+|350
+|{{Size|2x1}}
+|-
+|[[File:BloomingBush.png|thumb|left|40px]]
+|Blooming Bush
+| align="center" |30
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|clover}}
+| style="padding:6px 12px 6px 2px;" align="left" |350
+| align="right" |60
+| align="right" |40
+|{{size|2x2}}
+|-
+|[[File:Lake.png|thumb|left|40px]]
+|Lake
+| align="center" |30
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|clover}}
+| style="padding:6px 12px 6px 2px;" align="left" |650
+| align="right" |150
+| align="right" |150
+|{{size|3x3}}
+|-
+|[[File:Carousel.png|thumb|left|40px]]
+|Carousel
+| align="center" |30
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|clover}}<br />{{cost|golden dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,200<br />1
+| align="right" |300
+| align="right" |150
+|{{size|2x2}}
+|-
+|[[File:Congratulations.png|thumb|left|50px]]
+|Congratulations
+| align="center" |30
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|clover}}<br />{{cost|golden dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />3
+| align="right" |500
+| align="right" |500
+|{{size|1x1}}
+|-
+|
+|Ice Fence (Horizontal)
+|
+|
+|{{cost|eternal ice}}
+|30
+|50
+|
+|{{Size|2x1}}
+|-
+|
+|Ice Fence (Vertical)
+|
+|
+|{{cost|eternal ice}}
+|30
+|50
+|
+|{{Size|1x2}}
+|-
+|
+|Northern Arch (Horizontal)
+|31
+|??
+|{{cost|eternal ice}}
+{{cost|nacre}}
+|100
+20
+|75
+|200
+|{{Size|3x1}}
+|-
+|
+|Northern Arch (Vertical)
+|31
+|??
+|{{cost|eternal ice}}
+{{cost|nacre}}
+|100
+20
+|75
+|200
+|{{Size|1x3}}
+|-
+|[[File:Winter Swing.png|left|thumb|41x41px]]
+|Winter Swing
+|31
+|??
+|{{cost|eternal ice}}
+{{cost|nacre}}
+|300
+100
+|220
+|300
+|{{Size|2x1}}
+|-
+|
+|Ice Tree
+|31
+|??
+|{{cost|eternal ice}}{{cost|nacre}}
+
+{{cost|jewel}}
+|550
+200
+
+100
+|300
+|450
+|{{size|1x1}}
+|-
+|[[File:Seashell.png|thumb|left|40px]]
+|Seashell
+| align="center" |38
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starfish}}
+| style="padding:6px 12px 6px 2px;" align="left" |650
+| align="right" |150
+| align="right" |150
+|{{size|2x2}}
+|-
+|[[File:Mermaid.png|thumb|left|40px]]
+|Mermaid
+| align="center" |??
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starfish}}<br />{{cost|coral dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,200<br />1
+| align="right" |300
+| align="right" |150
+|{{size|2x2}}
+|-
+|[[File:Aquarium.png|thumb|left|40px]]
+|Aquarium
+| align="center" |33
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starfish}}<br />{{cost|coral dino}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />3
+| align="right" |500
+| align="right" |200
+|{{size|3x3}}
+|-
+|
+|Gate Guardian
+|36
+|??
+|{{cost|runestone}} {{cost|coin}}
+|750
+7,500
+|200
+|180
+|{{size|1x1}}
+|-
+|
+|Ancestors' Voice
+|36
+|??
+|{{cost|runestone}} {{cost|coin}}
+|1,000
+10k
+|260
+|220
+|{{Size|1x2}}
+|-
+|[[File:Grill.png|thumb|left|40px]]
+|Grill
+| align="center" |38
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,500<br />15k
+| align="right" |135
+| align="right" |80
+|{{size|1x1}}
+|-
+|[[File:Sabertooth.png|thumb|left|40px]]
+|Sabertooth
+| align="center" |38
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />30k
+| align="right" |140
+| align="right" |100
+|{{size|1x1}}
+|-
+|[[File:Pyramid.png|thumb|left|40px]]
+|Pyramid
+| align="center" |38
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |2,200<br />35k
+| align="right" |165
+| align="right" |200
+|{{size|2x2}}
+|-
+|[[File:AmberVase.png|thumb|left|40px]]
+|Amber Vase
+| align="center" |42
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}}<br />{{cost|amber}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |950<br />35<br />30k
+| align="right" |140
+| align="right" |175
+|{{Size|1x1}}
+|-
+|[[File:StarClock.png|thumb|left|40px]]
+|Star Clock
+| align="center" |42
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}}<br />{{cost|amber}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,125<br />45<br />35k
+| align="right" |150
+| align="right" |200
+|{{Size|1x1}}
+|-
+|[[File:DinoBanner.png|thumb|left|40px]]
+|Dino Banner
+| align="center" |45
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |250<br />50k
+| align="right" |110
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:MineCart.png|thumb|left|40px]]
+|Mine Cart
+| align="center" |45
+quest
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}}
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="right" |70
+| align="right" |70
+|{{size|1x1}}
+|-
+|[[File:MinerMonument.png|thumb|left|40px]]
+|Miner Monument
+| align="center" |45 quest
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}}
+| style="padding:6px 12px 6px 2px;" align="left" |50
+| align="right" |145
+| align="right" |145
+|{{size|1x1}}
+|-
+|[[File:Supergem.png|thumb|left|40px]]
+|Supergem
+| align="center" |45
+quest
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}}
+| style="padding:6px 12px 6px 2px;" align="left" |150
+| align="right" |270
+| align="right" |270
+|{{size|1x1}}
+|-
+|[[File:Tent.png|thumb|left|40px]]
+|Tent
+| align="center" |46
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |300<br />100k
+| align="right" |250
+| align="right" |250
+|{{size|1x1}}
+|-
+|[[File:ToyBunny.png|thumb|left|40px]]
+|Toy Bunny
+| align="center" |46
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}}<br />{{cost|fabric}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,000<br />1,500<br />200k
+| align="right" |250
+| align="right" |300
+|{{size|1x1}}
+|-
+|[[File:FourCheeses.png|thumb|left|40px]]
+|Four Cheeses
+| align="center" |47
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}}<br />{{cost|cheese}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |100<br />200<br />150k
+| align="right" |165
+| align="right" |400
+|{{size|1x1}}
+|-
+|[[File:DinoToy.png|thumb|left|40px]]
+|Dino Toy
+| align="center" |47
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}}<br />{{cost|fabric}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,500<br />2,000<br />200k
+| align="right" |265
+| align="right" |600
+|{{Size|1x1}}
+|-
+|[[File:SheepStatue.png|thumb|left|40px]]
+|Sheep Statue
+| align="center" |48
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |750<br />100k
+| align="right" |130
+| align="right" |175
+|{{Size|1x1}}
+|-
+|[[File:Rider.png|left|thumb|50x50px]]
+|Rider
+| align="center" |48
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}}<br />{{cost|fabric}}<br />{{cost|starclay}}<br />{{cost|amber}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />1,000<br />2,500<br />300
+| align="right" |270
+| align="right" |1,000
+|{{Size|2x2}}
+|-
+|[[File:Pilot.png|left|thumb|50x50px]]
+|Pilot
+| align="center" |48
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}}<br />{{cost|fabric}}<br />{{cost|starclay}}<br />{{cost|amber}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,500<br />1,800<br />2,500<br />250
+| align="right" |270
+| align="right" |1,000
+|{{Size|2x2}}
+|-
+|
+|Colorful Lamppost
+|52
+|??
+|{{cost|lavaglass}}
+{{cost|amber}}
+|600
+75
+|200
+|250
+|{{Size|1x1}}
+|-
+|
+|Lava Butterfly
+|52
+|??
+|{{cost|lavaglass}}
+{{cost|amber}}
+|1,800
+250
+|400
+|350
+|{{size|2x2}}
+|-
+|[[File:MoonBunny.png|thumb|left|40px]]
+|Moon Bunny
+| align="center" |70
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,200<br />100k
+| align="right" |700
+| align="right" |400
+|{{size|1x1}}
+|-
+|[[File:UFOswing.png|thumb|left|40px]]
+|UFO Swings
+| align="center" |68
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,000<br />75k
+| align="right" |650
+| align="right" |450
+|{{size|1x1}}
+|-
+|[[File:StrengthMeter.png|thumb|left|40px]]
+|Strength Meter
+| align="center" |70
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}}<br />{{cost|gold}}
+| style="padding:6px 12px 6px 2px;" align="left" |1,800<br />120k
+| align="right" |750
+| align="right" |650
+|{{size|1x1}}
+|-
+|
+|Mystic Pillar
+| align="center" |??
+| align="center" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|mysticaldust}}
+| style="padding:6px 12px 6px 2px;" align="left" |10
+| align="right" |550
+| align="right" |200
+|{{size|1x1}}
+|-
+| colspan="9" style="font-size:10px;" |*'''MB Lvl''' statnds for ''Main Building required level''.<br />**'''Size''' with multiplier means that this decoration is limited to that number of unit per island.
+|}
+
+==Island Exclusive==
+Here are the decorations that are exclusive to some islands:
+{| class="article-table"
+!Decoration!!Island
+|-
+|Haunted House||{{cost|island1|25px}} {{Cost|island8|25px}}
+|-
+|Ice Hill||{{cost|island2|25px}}  {{Cost|island8|25px}}
+|-
+|Rail ''(all)''||{{cost|island7|25px}} {{Cost|island8|25px}}
+|-
+|Stoninator Head
+|
+|-
+|Stoninator Hand
+|
+|}
+
+===Fisherman's Cove {{cost|island9|30px}} Exclusive Decorations===
+{| class="article-table"
+! rowspan="2" width="40px" |Image
+! rowspan="2" width="133px" |Name
+! rowspan="2" width="17px" |{{cost|level}}
+! rowspan="2" width="24px" |MB Lvl*
+! colspan="2" rowspan="2" width="89px" |Cost
+! colspan="2" |Reward
+! rowspan="2" width="118px" |Size**
+|-
+! width="21px" |{{cost|luck}}
+! width="21px" |{{cost|exp}}
+|-
+|[[File:Fishermans.fence.horizontal.quest.png|40px]]
+|Fisher's Fence
+''(Horizontal)''
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}}
+| style="padding:6px 12px 6px 2px;" align="left" |3
+| align="center" | 15
+| align="center" | 200
+|{{size|2x1}}
+|-
+|
+|Fisher's Fence
+''(Vertical)''
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}}
+| style="padding:6px 12px 6px 2px;" align="left" |3
+| align="center" | 15
+| align="center" | 200
+|{{size|1x2}}
+|-
+|[[File:Fishermans.bench.horizontal.quest.png|40px]]
+|Fisher's Bench
+''(Horizontal)''
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}}
+| style="padding:6px 12px 6px 2px;" align="left" |10
+| align="center" | 30
+| align="center" | 250
+|{{size|2x1}}
+|-
+|
+|Fisher's Bench
+''(Vertical)''
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}}
+| style="padding:6px 12px 6px 2px;" align="left" |10
+| align="center" | 30
+| align="center" | 250
+|{{size|1x2}}
+|-
+|[[File:Fishermans.brazier.quest.png|40px]]
+|Fisher's Brazier
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}}<br />{{cost|shellfish}}
+| style="padding:6px 12px 6px 2px;" align="left" |13<br />3
+| align="center" | 75
+| align="center" | 300
+|{{size|1x1}}
+|-
+|
+|Fisher's Totem
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}}
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="center" | 500
+| align="center" | 1,000
+|{{size|2x2}}
+|-
+|[[File:Fish.Tile.Quest.png|centre|thumb|40x40px]]
+|Fish Tile
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}}
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="center" | 50
+| align="center" | 350
+|{{size|1x1}}
+|-
+|[[File:Marine Flowerbed.Quest|centre|thumb|40x40px]]
+|Marine Flowerbed
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}}
+| style="padding:6px 12px 6px 2px;" align="left" |20
+| align="center" | 200
+| align="center" | 400
+|{{size|1x1}}
+|-
+|[[File:Sea.Tile.Quest.png|centre|thumb|40x40px]]
+|Sea Tile
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}}
+| style="padding:6px 12px 6px 2px;" align="left" |15
+| align="center" | 50
+| align="center" | 350
+|{{size|1x1}}
+|-
+|[[File:Fisher's_Flag.png|centre|thumb|40x40px]]
+|Fisher's Flag
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}}<br />{{cost|caviar}}
+| style="padding:6px 12px 6px 2px;" align="left" |22<br />10
+| align="center" | 320
+| align="center" | 450
+|{{size|1x1}}
+|-
+|
+|Coral Growth
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|caviar}}
+| style="padding:6px 12px 6px 2px;" align="left" |30
+| align="center" | 350
+| align="center" | 500
+|{{size|1x1}}
+|-
+|
+|Pufferfish Lamp Post
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|caviar}}<br />{{cost|lobster}}
+| style="padding:6px 12px 6px 2px;" align="left" |25<br />10
+| align="center" | 450
+| align="center" | 550
+|{{size|1x1}}
+|-
+|
+|Fish Pond
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|lobster}}
+| style="padding:6px 12px 6px 2px;" align="left" |30
+| align="center" | 500
+| align="center" | 500
+|{{size|2x2}}
+|-
+|
+|Fisher's Cup
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|lobster}}<br />{{cost|pearl}}
+| style="padding:6px 12px 6px 2px;" align="left" |40<br />15
+| align="center" | 1,000
+| align="center" | 700
+|{{size|1x1}}
+|-
+|
+|Salmon Fountain
+| align="center" |??
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}}
+| style="padding:6px 12px 6px 2px;" align="left" |45
+| align="center" | 1,300
+| align="center" | 1,500
+|{{size|2x2}}
+|-
+| colspan="9" style="font-size:10px;" |*'''MB Lvl''' statnds for ''Main Building required level''.<br />**'''Size''' with multiplier means that this decoration is limited to that number of unit per island.
+|}
+
+==Quest Locked==
+Here are the decorations that are unlocked after finishing a quest:
+{| class="article-table"
+!Decoration!!Quest
+|-
+|Haunted House||{{cost|island1|25px}}
+ Find items. (Bag of Sweets, Witch's Hat, Witch's Doll)
+|-
+|Ice Hill||{{cost|island2|25px}}
+ Find items. (Icebreaker, Two-handed Saw)
+|-
+|Rail ''(all)''||{{cost|island7|25px}}
+ Investigate the anomaly in form of a Subway Cart.
+|-
+|Gleaming Figures
+|{{Cost|island1|30px}} ''Require  quests "Free the stone tribezman "   ([[jewel Update 2018#Spirits' Will|Spirits' Will]], [[Jewel Update 2018#Living Statue|Living Statue]], [[Jewel Update 2018#Gifts for Life|Gifts for Life]])''
+|-
+|Mine Cart
+|
+|-
+|Miner Monument
+|
+|-
+|Supergem
+|
+|}
+
+==Quest Items==
+Here are the decorations that drop quest items:
+{| class="article-table"
+!Decoration!!Quest Item
+|-
+|Bonfire||Torch (50%)
+|-
+|Champion's Flag||Banner (10%)
+|-
+|Flag||Banner (10%)
+|}
+
+== Event related Decorations ==
+* [[Adventures with a panda in Treasure Islands#Parchments and Awards|Adventures with a Panda in Treasure Islands Decorations]]
+* [[All Good Spirits' Eve#Buildings and items|All Good Spirits' Eve Decorations]]
+* [[Athlantean Island#Decorations|Athlantean Island Decorations]]
+* [[Beautiful Sakura Bloom#Structures and Decorations|Beautiful Sakura Bloom Decorations]]
+* [[Quokka Time!#Quokka related items and buildings|Quokka Time! Decorations]]
+* [[Spring Bunnies Festival 2019#Event related items and buildings|Spring Bunnies Festival Decorations]]
+* [[Tapi is here#Tapi related buildings|Tapi is here Decorations]]
+
+== Localization ==
+{{L10n|en = Decorations|fr = décorations}}
+[[Category:Decorations]]

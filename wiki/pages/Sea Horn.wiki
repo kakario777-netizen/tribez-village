@@ -1,0 +1,25 @@
+'''Sea Horn.'''<gallery>
+SeaHornRegular.png|Regular
+</gallery>
+== Requirements ==
+* Level:  ?
+* Main Building: Level ?
+
+== Cost ==
+* Limited Offer (7000 Available): Sea Horn - Cost: $4.00 US
+* Special Offer at 2.99 € when level 10 is reached
+
+== Income ==
+* {{Cost|happiness}} 600 {{Cost|exp}} 150
+* Speed Up! Cost:  ??
+
+== Trivia ==
+* Size: ??
+* Build Time: ??
+* Speed Up! Cost:  ?
+* Available on these islands:  ??    
+
+== Localization ==
+{{L10n|en = Sea Horn|fr = Corne des mers}}
+[[Category:Premium Building Options]]
+[[Category:Social Buildings]]

@@ -1,0 +1,24 @@
+'''Coral Garden. '''Coral Garden is an inexhaustible source of corals!<gallery>
+CoralGardenRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* Level: NA
+* Main Building: Level NA
+
+== Construction ==
+* This building costs real money
+** € 9.99
+
+== Income ==
+* Brings {{Cost|coral}} 100 every {{Cost|time}} 2:00:00
+
+== Trivia ==
+* Size: {{Size|4x4}}
+* Maximum number per island: ??
+* Available on these islands: ??
+
+== Localization ==
+{{L10n|en = Coral Garden|fr = }}
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]

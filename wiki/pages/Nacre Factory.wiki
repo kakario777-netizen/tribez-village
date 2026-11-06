@@ -1,0 +1,140 @@
+'''Nacre Factory.''' Reworks Stones from the Underwater Lab into {{cost|nacre}} Nacre.
+<gallery width="250" orientation="[right]">
+NacreFactoryRegularOnDeal.jpg|right|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 29
+*[[Main Building]]: Level ??
+*[[Christmas Update 2017|Christmas Update 2017 Quest]] ''[[Christmas Update 2017#Handling with Care|<span style="color:#3A3A3A">Handling with Care</span>]]'' required to unlock:
+**Find 5 Plant Fiber on [[Berry Bush|Berry Bushes]] 
+**Find 3 Pincers in the [[Airplane|Wrecked Plane]]
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" width="15px" align="center" |{{cost|level}}
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="158px" |Build / Upgrade Cost
+! scope="col" width="49px" |Income
+! scope="col" width="37px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |29
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|cut stone}} 800
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} ??
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="center" |??
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|cut stone}} 600
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="center" |??
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|cut stone}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 9,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="center" |??
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,100
+| style="padding:6px 2px;" |{{cost|nacre}} 1,200
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} ??
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" width="70px" |Deal
+! scope="col" width="20px" align="center" |{{cost|time}}
+! colspan="3" scope="col" width="110px" |Cost
+! colspan="2" scope="col" width="80px" |Income
+! scope="col" width="76px" |Earn Rate*
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|star stone}} 5
+| style="padding:6px 2px;" |
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|nacre}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 40
+|{{cost|nacre}} 240/hr
+|{{cost|gem}} 13
+|-
+| align="center" |2
+|Standard
+| align="right" |10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sun stone}} 5
+| style="padding:6px 2px;" |
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|nacre}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 80
+|{{cost|nacre}} 120/hr
+|{{cost|gem}} 11
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|forest stone}} 5
+| style="padding:6px 2px;" |
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|nacre}} 180
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 180
+|{{cost|nacre}} 60/hr
+|{{cost|gem}} 137
+|-
+| align="center" |4
+|Long-Term
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ocean stone}} 10
+| style="padding:6px 2px;" |{{cost|mountain stone}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|nacre}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 230
+|{{cost|nacre}} 33.33/hr
+|{{cost|gem}} 182
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*The stones required to make {{Cost|nacre}} nacre  are found in [[The Bathyscaphe]]
+
+==Localization==
+{{l10n
+|en=Nacre Factory
+|ru=
+|de=Perlmutt-Werk
+|fr=Usine de nacre
+|es=Taller de nácar
+|it=Madreperlificio
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]

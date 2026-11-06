@@ -1,0 +1,4 @@
+[[File:Trevolaze Chief.png|right|150px]]
+
+This man is from the Trevolaze tribe and wishes to join up with your tribe<br />on {{cost|island1|30px}} [[Island of the Ancients]].  You just have to build them some new [[Hut|huts]]! He has the same texture, animation and sound in [[Ancestors' Atoll]] but it's name is [[Villager]] who wants to bring back the ruined [[Coral Mining]]. He also introduces Sun Tile production and Sun Buildings.
+[[Category:NPC]]

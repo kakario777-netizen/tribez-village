@@ -1,0 +1,689 @@
+[[File:Rainbow_Update_2017.png|250px|right]]''Available on iOS at May 19, 2017 and on Android at May 30, 2017.''
+
+==What's New!==
+*New [[Resources]]: Frozen Rainbow, Rainbow Shavings, and Crystalline Glass.
+*New Quests!
+*New [[Houses]]: [[Rainbow House]] and [[Crystalline House]].
+*New [[Production|Production Building]]: The [[Alchemy Lab]].
+*New [[Trade|Trade Buildings]]: [[Flower Shop]] and [[Movie Theater]].
+*New [[Social|Social Building]]: The [[Art Gallery]].
+*New [[Decos]]: Rainbow Swing, Puppet Cart, Captured Rainbow, and Crystalline Swan.
+*New territories in [[Marble Fjord]].
+*New Wonder in [[Marble Fjord]]: [[Cradle of the Winds]]
+*Sun Tiles {{cost|suntile}} takes 45 seconds per unit to deliver instead of a minute now.
+*Some structures get redesigned.
+<gallery width="200" orientation=[right]>
+Hermit_hut_Ancients_redesign_2017.jpg|Jamboa's Hut and the Hermit's house from Island of the Ancients
+Safe_redesign.jpg|A Safe
+Shaman_hut_Ancestors_redesign_2017.jpg|The Shaman's house from Ancestors' Atoll and Murlods' huts
+Coffee_tree_redesign_2017.jpg|A Coffee Tree
+</gallery>
+
+==Frozen Rainbow Quests==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Magisterium"
+|[[File:Find.item.alchemy.lab.quest.png|left|40px]] Magisterium
+|
+#Find 3 Philosopher's Stones on the [[Pirate Ship]]
+#Find 5 Dry Ice in the [[Airplane]]
+|{{Cost|exp}} 75<br />{{cost|suntile}} 25
+|After the Update and having reached level 21
+|- id="Frozen Rainbow"
+|[[File:Alchemy.lab.snow.quest.png|left|40px]] Frozen Rainbow
+|
+#Build an [[Alchemy Lab]]
+#Order 2 Quick Deal at the [[Alchemy Lab]]
+|{{Cost|exp}} 150<br />{{cost|suntile}} 12<br />{{cost|frrainbow}} 100
+|After [[Rainbow Update 2017#Magisterium|<span style="color:#3A3A3A">Magisterium</span>]]
+|- id="Large-Scale Project"
+|[[File:Alchemy.lab.up.snow.quest.png|left|40px]] Large-Scale Project
+|
+#Upgrade the [[Alchemy Lab]] to level 2
+#Order 3 Standard Deals at the [[Alchemy Lab]]
+#Deliver {{cost|frrainbow}} 500 Frozen Rainbows to the [[Island of the Ancients]] {{Cost|island1|25px}}
+|{{Cost|gold}} 250<br />{{Cost|exp}} 100<br />{{cost|frrainbow}} 25
+|After [[Rainbow Update 2017#Frozen Rainbow|<span style="color:#3A3A3A">Frozen Rainbow</span>]]
+|- id="Close Quarters"
+|[[File:Alchemy.lab.up.snow.quest.png|left|40px]] Close Quarters
+|
+#Upgrade 2 [[Alchemy Lab]] to level 3
+#Order 6 Lengthy Deals at the [[Alchemy Lab]]
+#Order 3 Quick Deals
+|{{Cost|exp}} 100<br />{{cost|rbshaving}} 2
+|After [[Rainbow Update 2017#Large-Scale Project|<span style="color:#3A3A3A">Large-Scale Project</span>]]
+|- id="Growing Demands"
+|[[File:Alchemy.lab.up.snow.quest.png|left|40px]] Growing Demands
+|
+# Upgrade 3 [[Alchemy Lab]] to Level 4
+# Order 5 Long-Term deals
+# Order 5 Standard Deals
+|{{Cost|exp}} 100<br />{{cost|snow sculpt}} 1
+|After [[Rainbow Update 2017#Close Quarters|<span style="color:#3A3A3A">Close Quarters</span>]]
+|-
+|[[File:Frozen.rainbow.pile.large.quest.png|left|40px]] Inspection and Check
+|
+# Order 4 Lengthy Deals [[Alchemy Lab]]
+# Order 7 Quick Deals [[Alchemy Lab]]
+# Deliver {{Cost|frrainbow}} 500 to [[Island of the Ancients]]
+|{{Cost|battery}} 1<br />{{Cost|exp}} 100
+|After [[Rainbow Update 2017#Valuable Thing|<span style="color:#3A3A3A">Valuable Thing</span>]]
+|- id="Special Contents"
+|[[File:Art.gallery.pre.quest.png|left|40px]] Special Contents
+|
+#Find 6 Pallets in the [[Stone Processing Mill]]
+#Find 7 Oil Paints in the [[Mysterious Cave]]<br />''(Note: This quest is carried through all islands. So, to find the items faster, look for them in all [[Stone Processing Mill]]s and [[Mysterious Cave]]s of all islands''<br />''(Completing this quests unlocks the [[Art Gallery]])''
+|{{Cost|exp}} 70<br />{{cost|frrainbow}} 25
+|After [[Rainbow Update 2017#Frozen Rainbow|<span style="color:#3A3A3A">Frozen Rainbow</span>]]
+|- id="Valuable Thing"
+|[[File:Art.gallery.quest.png|left|40px]] Valuable Thing
+|
+#Build an [[Art Gallery]]
+|{{Cost|gold}} 1,000<br />{{Cost|exp}} 150
+|After [[Rainbow Update 2017#Special Contents|<span style="color:#3A3A3A">Special Contents</span>]]
+|- id="Song of the Wind"
+|[[File:Rainbow.house.pre.quest.png|left|40px]] Song of the Wind
+|
+#Find 7 Music of Wind at the [[Shaman Shop]]
+#Find 4 Rocking Chairs at the [[Furniture Shop]]<br />''(Completing this quest will unlock the [[Rainbow House]])''
+|{{cost|gold}} 170<br />{{cost|exp}} 75
+|After [[Rainbow Update 2017#Valuable Thing|<span style="color:#3A3A3A">Valuable Thing</span>]]
+|- id="Little Paradise"
+|[[File:Rainbow.house.quest.png|left|40px]] Little Paradise
+|
+#Build a [[Rainbow House]]
+#Collect 3 income from the [[Rainbow House]]
+#Build a Puppet Cart
+|{{cost|gold}} 1,200<br />{{cost|exp}} 150
+|After [[Rainbow Update 2017#Valuable Thing|<span style="color:#3A3A3A">Valuable Thing</span>]]
+|- id="Flight of Fantasy"
+|[[File:Find.flower.house.items.quest.PNG|left|40px]] Flight of Fantasy
+|
+# Find 6 Kuokki Dyes at [[Pirate Ship]]
+# Find 6 Rare Seeds at [[Cottage]]
+''(Completing this quest will unlock the [[Flower Shop]])''
+|{{Cost|lumber}} 15<br />{{Cost|exp}} 75
+|After [[Rainbow Update 2017#Little Paradise|<span style="color:#3A3A3A">Little Paradise</span>]]
+|- id="Flower Seller"
+|[[File:Flower.shop.quest.png|40px|left]] Flower Seller
+|
+# Build a [[Flower Shop]]
+# Order 2 Quick Deals at the [[Flower Shop]]
+# Fulfill 3 Wishes at [[Flower Shop]]
+|{{Cost|screw}} 1<br />{{Cost|exp}}<span> 150</span>
+|After [[Rainbow Update 2017#Little Paradise|<span style="color:#3A3A3A">Little Paradise</span>]]
+|}
+
+==New Quests! for [[Island of the Ancients]] {{cost|island1|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Open to all"
+|[[File:Frozen.rainbow.quest.png|left|40px]] Open to all
+|
+#Deliver {{Cost|frrainbow}} 750 Frozen Rainbow to [[Island of the Ancients]] {{cost|island1|25px}}
+#Build 2 [[Art Gallery|Art Galleries]]<br />''(Note: If an [[Art Gallery]] has been built in [[Island of the Ancients]], the player only need to build one more.)''
+|{{cost|gold}} 25<br />{{cost|exp}} 50
+|After [[Rainbow Update 2017#Valuable Thing|<span style="color:#3A3A3A">Valuable Thing</span>]]
+|- id="Suitable House"
+|[[File:Rainbow.house.quest.png|left|40px]] Suitable House
+|
+#Build 2 [[Rainbow House]]s
+#Collect 5 income from the [[Rainbow House]]
+|{{cost|food}} 10<br />{{cost|exp}} 60
+|After [[Rainbow Update 2017#Open to all|<span style="color:#3A3A3A">Open to all</span>]]
+|- id="Flower for Spirits"
+|[[File:Flower.shop.quest.png|left|40px]] Flower for Spirits
+|
+#Build 2 [[Flower Shop]]s
+#Stockpile {{cost|frrainbow}} 1,200 Frozen Rainbow
+#Collect 3 profits from the [[Flower Shop]]
+|{{cost|gold}} 125<br />{{cost|exp}} 45
+|After [[Rainbow Update 2017#Open to all|<span style="color:#3A3A3A">Open to all</span>]]
+|- id="Happy Chief"
+|[[File:Rainbow.house.up.quest.png|40px|left]] Happy Chief!
+|
+#Upgrade a [[Rainbow House]] to level 3
+#Build a Rainbow Swing
+#Send 4 villagers to play on the Rainbow Swing
+|{{Cost|exp}} 45<br />{{cost|maracas}} 1
+|After [[Rainbow Update 2017#Suitable House|<span style="color:#3A3A3A">Suitable House</span>]]
+|- id="Flower Boom"
+|[[File:Flower.shop.up.quest.png|left|40px]] Flower Boom
+|
+#Upgrade 2 [[Flower Shop]]s to level 2
+#Order 4 Standard Deals at the [[Flower Shop]]
+#Order 7 Quick Deals at the [[Flower Shop]]
+|{{cost|exp}} 50<br />{{cost|suntile}} 12
+|After [[Rainbow Update 2017#Flower for Spirits|<span style="color:#3A3A3A">Flower for Spirits</span>]]
+|- id="No Limit to Perfection!"
+|[[File:Rainbow.house.up.quest.png|left|40px]] No Limit to Perfection!
+|
+#Upgrade 3 [[Rainbow House]]s to level 4
+#Fulfill 5 [[Wishes]] at the [[Flower Shop]]<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{cost|gold}} 75<br />{{cost|exp}} 50
+|After [[Rainbow Update 2017#Flower for Spirits|<span style="color:#3A3A3A">Flower for Spirits</span>]]
+|}
+
+==New Quests! for [[Marble Fjord]] {{cost|island2|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="A most valuable find"
+|[[File:Notes.quest.png|left|thumb|40x40px]]A most valuable find!
+|
+#Find 6 Teaching Notes on the [[Pirate Ship]]
+|{{Cost|exp}} 350<br />{{cost|gold}} 100
+|After the Update
+|- id="Trevolaze Tribe"
+|[[File:Rainbow.house.quest.png|left|40px]] Trevolaze Tribe
+|
+# Build a [[Rainbow House]]
+# Upgrade [[Rainbow House]] to level 2
+# Build 4 Festive Flashlights
+|{{Cost|exp}} 90<br /><span title="Gift">[[File:Christmas.gift.png|left|20px]] 1</span>
+|After [[Rainbow Update 2017#Little Paradise|<span style="color:#3A3A3A">Little Paradise</span>]]
+|-
+|[[File:Rainbow.house.quest.png|left|40px]] Winter Wind
+|
+# Upgrade [[Rainbow House]] to Level 3
+# Build 3 Festive Fireplace
+# Build 6 Festive Candles
+|{{cost|gold}} 150<br />{{cost|exp}} 100
+|After [[Rainbow Update 2017#Trevolaze Tribe|<span style="color:#3A3A3A">Trevolaze Tribe</span>]]
+|- id="Feline Joys"
+|[[File:Rainbow.house.quest.png|left|40px]] Feline Joys
+|
+# Upgrade [[Rainbow House]] to Level 4
+# Order 5 Deals at [[Trading Post]]
+# Fulfill 7 [[Ancient Bar]] wishes
+|{{cost|gold}} 200<br />{{cost|exp}} 110
+|After [[Rainbow Update 2017#Winter Wind|<span style="color:#3A3A3A">Winter Wind</span>]]
+|- id="Seven Young Cats"
+|[[File:Rainbow.house.quest.png|left|40px]] Seven Young Cats
+|
+# Upgrade 3 [[Rainbow House]] to level 4
+# Collect income from [[Rainbow House]] 4 times
+# Send 5 villagers to play on Rainbow Swings
+|{{Cost|mail}} 1<br />{{Cost|exp}}<span> 95</span>
+|After [[Rainbow Update 2017#Feline Joys|<span style="color:#3A3A3A">Feline Joys</span>]]
+|- id="Frost and Joy"
+|[[File:Flower.shop.up.quest.png|left|40px]] Frost and Joy
+|
+# Upgrade [[Flower Shop]] to Level 2
+# Order 5 Standard Deals at [[Flower Shop]]
+# Fulfill 7 Wishes at [[Flower Shop]]<br />''(Can be skipped using {{cost|gem}} 7)''
+|{{Cost|long brush}} 1<br />{{Cost|exp}}<span> 70</span>
+|After [[Rainbow Update 2017#Flower Seller|<span style="color:#3A3A3A">Flower Seller</span>]]
+|- id="Flower Garden in the Heart"
+|[[File:Flower.shop.up.quest.png|left|40px]] Flower Garden in the Heart
+|
+# Upgrade 2 [[Flower Shop]]s to Level 3
+# Order 6 Lengthy Deals
+# Order 8 Standard Deals
+|{{Cost|snow baller}} 1<br />{{Cost|exp}} 44
+|After [[Rainbow Update 2017#Frost and Joy|<span style="color:#3A3A3A">Frost and Joy</span>]]
+|- id="Flower Surprise"
+|[[File:Flower.shop.up.quest.png|left|40px]] Flower Surprise
+|
+# Upgrade 3 [[Flower Shop]]s to Level 4
+# Order 5 Long-Term Deals
+# Fulfill 6 Wishes at Rainbow Swing<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|spirit of gathering}} 1<br />{{Cost|exp}} 100
+|After [[Rainbow Update 2017#Flower Garden in the Heart|<span style="color:#3A3A3A">Flower Garden in the Heart</span>]]
+|- id="Dreams of Summer"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Dreams of Summer
+|
+# Order 7 Quick Deals at [[Flower Shop]]
+# Order 7 Standard Deals at [[Flower Shop]]
+# Order 7 Lengthy Deals at [[Flower Shop]]
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After [[Rainbow Update 2017#Flower Surprise|<span style="color:#3A3A3A">Flower Surprise</span>]]
+|- id="Joy doesn't Come Alone!"
+|[[File:Flower.shop.fulfill.wishes.png|left|40px]] Joy doesn't Come Alone!
+|
+# Fulfill 6 [[Flower Shop]] wishes
+# Get 8 vilagers to ride the Rainbow Swing
+|{{cost|egg}}1<br />{{cost|exp}} 75
+|After [[Rainbow Update 2017#Dreams of Summer|<span style="color:#3A3A3A">Dreams of Summer</span>]]
+|- id="To Catch by the Tail"
+|[[File:Art.gallery.quest.png|left|40px]] To Catch by the Tail
+|
+# Build the [[Art Gallery]]
+# Build a Rainbow Swing
+# Fulfill 7 Rainbow Swing wishes<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|ball1}} 1<br />{{Cost|exp}} 75
+|After [[Rainbow Update 2017#Winter Wind|<span style="color:#3A3A3A">Winter Wind</span>]]
+|- id="All to Plan"
+|[[File:Art.gallery.quest.png|left|40px]] All to Plan
+|
+# Build the [[Art Gallery]]
+# Order 6 Long-Term deals at [[Alchemy Lab]]
+|{{Cost|lumber}} 10<br />{{Cost|exp}} 75
+|After [[Rainbow Update 2017#To Catch by the Tail|<span style="color:#3A3A3A">To Catch by the Tail</span>]]
+|- id="Wonders of Memory"
+|[[File:Expand.to.area.png|left|40px]] Wonders of Memory
+|
+#Buy the Mountain Crossing territory<br />''Cost:'' {{cost|gold}} 150k {{cost|rbshaving}} 75
+#Collect the Hermit's chest stolen by Murlods
+|{{Cost|exp}} 100<br />{{cost|screw}} 1
+|After [[Rainbow Update 2017#A most valuable find|<span style="color:#3A3A3A">A most valuable find!</span>]]
+|- id="Urgent Delivery"
+|[[File:Sun.tile.quest.png|left|40px]] Urgent Delivery
+|
+#Deliver {{cost|suntile}} 750 Sun Tiles to the [[Marble Fjord]] {{cost|island2|25px}}
+#Stockpile {{cost|cut stone}} ?? Cut Stone
+#Accumulate {{cost|food}} 1,000 Food
+|{{cost|exp}} 75<br />{{cost|suntile}} 10
+|After the Update
+|- id="Messy Garbage"
+|[[File:Massive.stone.blockage.quest.png|left|40px]] Messy Garbage
+|
+#Clear 4 Big Stone Blockages
+#Clear ?? small stone blockages
+|{{cost|gold}} 75<br />{{cost|exp}} 50<br />{{cost|frrainbow}} 50
+|After [[Rainbow Update 2017#Wonders of Memory|<span style="color:#3A3A3A">Purchasing Mountain Crossing territory</span>]]
+|- id="One More Step"
+|[[File:Murlod.igloo.quest.png|left|40px]] One More Step
+|
+# Destroy the Enemy Igloos (''Cost:'' {{Cost|food}} 200 {{cost|frrainbow}} 200{{Cost|rbshaving}} 30 {{cost|worker}} 5<br />{{Cost|time}} 2:00:00)
+# Chase away 9 Murlods
+|{{cost|gold}} 150<br />{{cost|exp}} 50
+|After [[Rainbow Update 2017#Wonders of Memory|<span style="color:#3A3A3A">Purchasing Mountain Crossing territory</span>]]
+|- id="Economy and Thrift"
+|[[File:Chop.down.trees.quest.png|left|40px]] Economy and Thrift
+|
+#Chop down 5 trees
+#Order any 7 Deals at the [[Stone Processing Mill]]
+#Collect 7 profits at the [[Stone Processing Mill]]
+|{{cost|gold}} 70<br />{{cost|exp}} 55<br />{{cost|frrainbow}} 20
+|After [[Rainbow Update 2017#One More Step|<span style="color:#3A3A3A">One More Step</span>]]
+|- id="Melt the snow"
+|[[File:Fur.coat.quest.png|left|40px]] Melt the snow
+|
+#Find a Fur Coat at the [[Trading Post]]
+#Find 3 Scarves at the [[Cozy House]]
+#Find 6 Hot Potion at the [[Ancient Bar]]
+|{{cost|exp}} 150<br />{{cost|mittens}} 1
+|After [[Rainbow Update 2017#One More Step|<span style="color:#3A3A3A">One More Step</span>]]
+|- id="Defense is Everything"
+|[[File:Block.snow.quest.png|left|40px]] Defense is Everything
+|
+#Build 10 Blocks
+#Build 10 Slabs
+|{{cost|gold}} 80<br />{{cost|exp}} 45
+|After [[Rainbow Update 2017#Economy and Thrift|<span style="color:#3A3A3A">Economy and Thrift</span>]]
+|- id="Warmth and Coziness"
+|[[File:Bonfire.png|left|40px]] Warmth and Coziness
+|
+#Build 3 Bonfires
+#Build 3 [[Cauldron]]s
+#Order any 5 Deals at the [[Bathhouse]]
+|{{cost|gold}} 125<br />{{cost|exp}} 65
+|After [[Rainbow Update 2017#Melt the snow|<span style="color:#3A3A3A">Melt the snow</span>]]
+|- id="Vortex of Time"
+|[[File:Crystal.ball.quest.png|40px|left]] Vortex of Time
+|
+#Find a Crystal Ball in the [[Shaman Shop]]
+#Find 7 Divination Beans by collecting Berries from the [[Berry Bush]]
+#Find 5 Common Daisies by clearing snowdrifts
+|{{cost|exp}} 90<br />{{cost|suntile}} 12
+|After [[Rainbow Update 2017#Warmth and Coziness|<span style="color:#3A3A3A">Warmth and Coziness</span>]]
+|- id="Path to the Ruins"
+|[[File:Expand.to.area.png|left|40px]] Path to the Ruins
+|
+#Buy the Northern Shore territory<br />(''Cost:''{{cost|gold}} 280k {{cost|rbshaving}} 150)
+#Dispel the mist<br />(''Cost:'' {{cost|food}} 500 {{cost|frrainbow}} 750 {{cost|rbshaving}} 100 {{cost|worker}} 85 {{cost|time}} 6:00:00<br />''Income:'' {{cost|stone}} 50 {{cost|exp}} 500)
+#Stockpile {{cost|rbshaving}} 100 Rainbow Shavings
+|{{cost|exp}} 120<br />{{cost|drum}} 1
+|After [[Rainbow Update 2017#Vortex of Time|<span style="color:#3A3A3A">Vortex of Time</span>]]
+|- id="Where Murlods Hide"
+|[[File:Murlod.quest.png|left|40px]] Where Murlods Hide
+|
+#Chase away 10 Murlods
+#Chop down 5 trees
+|{{cost|exp}} 35<br />{{cost|frrainbow}} 5
+|After purchasing {cost|gold}} 280k {{cost|rbshaving}} 150 territory
+|- id="Malevolent Guards"
+|[[File:Murlod.igloo.quest.png|left|40px]] Malevolent Guards
+|
+#Destroy 3 Enemy's [[Igloo]]s
+#Chase away 10 Murlods
+|{{cost|exp}} 40<br />{{cost|rbshaving}} 1
+|After [[Rainbow Update 2017#Where Murlods Hide|<span style="color:#3A3A3A">Where Murlods Hide</span>]]
+|- id="Strengthening Defenses"
+|[[File:Tiger.png|left|40px]] Strengthening Defenses
+|
+#Chase away 6 Tigers
+#Stockpile {{Cost|rbshaving}} 50 Rainbow Shavings
+|{{cost|food}} 10<br />{{Cost|exp}} 50
+|After buying<br />{{cost|gold}} 250k {{cost|rbshaving}} 100 territory
+|- id="Disorder Again"
+|[[File:Movable.lumber.mill.quest.png|left|40px]] Disorder Again
+|
+#Restore the [[Moveable Lumber Mill]]<br />(''Cost:'' {{cost|food}} 500 {{cost|frrainbow}} 750 {{cost|rbshaving}} 100<br />{{cost|worker}} 8 {{cost|time}} 4:00:00)
+|{{cost|gold}} 150<br />{{Cost|exp}} 100
+|After [[Rainbow Update 2017#Strengthening Defenses|<span style="color:#3A3A3A">Strengthening Defenses</span>]]
+|- id="Deals at the Lumber Mill"
+|[[File:Movable.lumber.mill.quest.png|left|40px]] Deals at the Lumber Mill
+|
+#Order a Deal at the [[Moveable Lumber Mill]]
+|{{Cost|exp}} 100<br />{{Cost|bolt}} 1
+|After [[Rainbow Update 2017#Disorder Again|<span style="color:#3A3A3A">Disorder Again</span>]]
+|- id="Package for Neighbors"
+|[[File:Movable.lumber.mill.quest.png|left|40px]] Package for Neighbors
+|
+#Order 9 Deals at the [[Moveable Lumber Mill]]<br />''(Can be skipped using {{cost|gem}} 10)''
+#Send {{cost|lumber}} 500 Lumber to the [[Island of the Ancients]] {{cost|island1|25px}}<br />''(Can be skipped using {{cost|gem}} 10)''
+|{{Cost|exp}} 150<br />{{Cost|gem}} 1
+|After [[Rainbow Update 2017#Deals at the Lumber Mill|<span style="color:#3A3A3A">Deals at the Lumber Mill</span>]]
+|- id="Biting Adversity"
+|[[File:Tiger.png|left|40px]] Biting Adversity
+|
+#Chase 6 Tigers
+#Build a Bonfire
+#Order 6 deals at [[Pig Farm]]
+|{{cost|food}} 15<br />{{cost|exp}} 45
+|After Purchasing Territory
+|- id="Messy Garbage"
+|[[File:Big.stone.blockage.quest.png|left|40px]] Messy Garbage
+|
+#Clear 4 Big Stone Blockages
+#Clear 6 Stone Blockages
+|{{cost|coin}} 75<br />{{cost|exp}} 50<br />{{cost|frrainbow}} 50
+|After Purchasing Territory
+|- id="Cold Trap"
+|Cold Trap
+|
+#Clear 2 Large Snowdrifts
+|{{cost|exp}} 40<br />{{cost|stone}} 20
+|After [[Rainbow Update 2017#Biting Adversity|<span style="color:#3A3A3A">Biting Adversity</span>]]
+|- id="A Mystery Solved"
+|[[File:Cradle.of.the.winds.quest.png|40px|left]] A Mystery Solved
+|
+#Restore the [[Cradle of the Winds]]
+|{{cost|gem}} 3<br />{{cost|exp}} 250
+|After [[Rainbow Update 2017#Vortex of Time|<span style="color:#3A3A3A">Vortex of Time</span>]]
+|- id="Bravery and Valor"
+|[[File:Yeti.quest.4.PNG|left|40px]] Bravery and Valor
+|
+#Chase away 10 Yetis
+#Unfreeze 10 Villagers
+#Clear 3 Big Snowdrift
+|{{cost|exp}} 83<br />{{cost|egg}}1
+|After [[Rainbow Update 2017#Path to the Ruins|<span style="color:#3A3A3A">Path to the Ruins</span>]]
+|- id="Bubble Bath"
+|[[File:Bathhouse.quest.png|left|40px]] Bubble Bath
+|
+#Order 5 deals at [[Bathhouse]]
+#Fulfill 7 Wishes at [[Bathhouse]]<br />''(Can be skipped using {{cost|gem}} 5)''
+#Fulfill 7 Wishes at [[Cafeteria]]<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{cost|exp}} 100<br />{{cost|mittens}} 1
+|After [[Rainbow Update 2017#Cold Trap|<span style="color:#3A3A3A">Cold Trap</span>]]
+|- id="Inspiration and Luck"
+|Inspiration and Luck
+|
+#Find the Miniature Model at the [[Mysterious Cave]]
+#Fulfill 10 Rainbow Swing wishes
+|{{cost|exp}} 65<br />{{cost|coin}} 200
+|After [[Rainbow Update 2017#Bravery and Valor|<span style="color:#3A3A3A">Bravery and Valor</span>]]
+|- id="By this Word"
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] By this Word
+|
+#Complete 1 - 2 [[Cradle of the Winds]] stages
+#Stockpile {{cost|frrainbow}} 1,000 Frozen Rainbow
+|??
+|After [[Rainbow Update 2017#Inspiration and Luck|<span style="color:#3A3A3A">Inspiration and Luck</span>]]
+|- id="Work can Wait"
+|[[File:Bathhouse.quest.png|left|40px]] Work can Wait
+|
+#Order 5 deals at [[Bathhouse]]
+#Order 6 deals at [[Ancient Bar]]
+#Fulfill 7 Wishes at [[Ancient Bar]]
+|{{cost|exp}} 65<br />{{cost|coin}} 230
+|After [[Rainbow Update 2017#By this Word|<span style="color:#3A3A3A">By this Word</span>]]
+|- id="We Continue"
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] We Continue
+|
+# Complete 3 - 4 [[Cradle of the Winds]] stages
+# Stockpile {{cost|rbshaving}} 50 Rainbow Shavings
+|{{cost|exp}} 125<br />{{cost|coin}} 450
+|After [[Rainbow Update 2017#By this Word|<span style="color:#3A3A3A">By this Word</span>]]
+|- id="Path to the Peaks"
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] Path to the Peaks
+|
+#Complete 5 - 7 [[Cradle of the Winds]] stages
+|{{cost|exp}} 150<br />{{cost|duct tape}} 1
+|After [[Rainbow Update 2017#We Continue|<span style="color:#3A3A3A">We Continue</span>]]
+|-
+|[[File:Cave.quest.png|left|40px]] Pig's Blues
+|
+#Explore the [[Mysterious Cave]] 3 times
+#Pick berries from [[Berry Bush]] 7 times
+#Order 6 Long-Term deals at [[Pig Farm]]
+|{{cost|exp}} 65<br />{{cost|coin}} 240
+|After [[Rainbow Update 2017#We Continue|<span style="color:#3A3A3A">We Continue</span>]]
+|- id="From Foundation to Spire"
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] From Foundation to Spire
+|
+#Complete 8 - 9 [[Cradle of the Winds]] stages
+|{{cost|exp}} 175<br />{{cost|battery}} 1
+|After [[Rainbow Update 2017#Path to the Peaks|<span style="color:#3A3A3A">Path to the Peaks</span>]]
+|- id="Lack of Vitamins"
+|[[File:Sun.tile.quest.png|left|40px]] Lack of Vitamins
+|
+#Deliver {{cost|suntile}} 750 Sun Tiles to the [[Marble Fjord]] {{cost|island2|25px}}
+#Fulfill 10 Rainbow Swing wishes
+#Order 5 [[Flower Shop]] deals
+|{{cost|exp}} 65<br />{{cost|coin}} 250
+|After [[Rainbow Update 2017#Path to the Peaks|<span style="color:#3A3A3A">Path to the Peaks</span>]]
+|- id="Construction of the Millennium"
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] Construction of the Millennium
+|
+#Complete stage 10 of [[Cradle of the Winds]]
+|{{cost|exp}} 500<br />{{cost|tape measure}} 1
+|After [[Rainbow Update 2017#From Foundation to Spire|<span style="color:#3A3A3A">From Foundation to Spire</span>]]
+|- id="Leprechaun's Secret"
+|[[File:Hats.and.cauldrons.quest.png|left|40px]] Leprechaun's Secret
+|
+#Stockpile {{cost|frrainbow}} 500 Frozen Rainbow
+#Give it to the Leprechaun
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After [[Rainbow Update 2017#Construction of the Millennium|<span style="color:#3A3A3A">QuConstruction of the Millenniumst</span>]]
+|- id="Key to Knowledge"
+|[[File:Aerial.harp.quest.png|left|40px]] Key to Knowledge
+|
+# Find 5 Aerial Harps by sending villagers to play on the Rainbow Swing<br />''(Can be skipped using {{cost|gem}} 8)''
+# Find 8 Wondrous Scent at the [[Flower Shop]]<br />''(Can be skipped using {{cost|gem}} ??)''
+# Find 6 Fluorite at the [[Mysterious Cave]]<br />''(Can be skipped using {{cost|gem}} 12)''
+|{{cost|exp}} 125<br />{{cost|pipe}} 1
+|After [[Rainbow Update 2017#Leprechaun's Secret|<span style="color:#3A3A3A">Leprechaun's Secret</span>]]
+|- id="Useful Beauty"
+|[[File:Cradle.of.the.winds.quest.png|40px|left]] Useful Beauty
+|
+# Order a contract at [[Cradle of the Winds]]
+|{{cost|exp}} 100<br />{{cost|ice key}} 2
+|After [[Rainbow Update 2017#Leprechaun's Secret|<span style="color:#3A3A3A">Leprechaun's Secret</span>]]
+|- id="Great Treasure"
+|[[File:Crystalline.box.quest.png|40px|left]] Great Treasure
+|
+#Open {{cost|crystal box}} 3 Crystalline Boxes
+#Order 5 deals at the [[Cradle of the Winds]]
+#Stockpile {{cost|crystal glass}} 75 Crystalline Glass<br />''(Can be skipped using {{cost|gem}} 70)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100
+|After [[Rainbow Update 2017#Useful Beauty|<span style="color:#3A3A3A">Useful Beauty</span>]]
+|}
+
+==New Quests! for [[Mystery Shore]] {{cost|island3|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="If I could melt your heart"
+|[[File:Frozen.rainbow.quest.png|left|40px]] If I could melt your heart
+|
+#Stockpile {{cost|frrainbow}} 750 Frozen Rainbow<br />''(Can be skipped using {{cost|gem}} 90)''
+#Build 2 [[Art Gallery|Art Galleries]]
+#Fulfill 6 [[Wish|wishes]] at the [[Shaman Shop]]<br />''(Can be skipped using {{cost|gem}} 4)''
+|{{Cost|food}} 20<br />{{Cost|exp}} 100
+|After the Update and [[Christmas Update 2016#Crazy Demand|Crazy Demand]]
+|- id="Luxury for the Connoisseurs"
+|[[File:Rainbow.house.quest.png|left|40px]] Luxury for the Connoisseurs
+|
+#Build 2 [[Rainbow House]]s
+#Upgrade 2 [[Rainbow House]]s to level 2
+#Build a Rainbow Swing
+|{{Cost|exp}} 120<br />{{cost|cig lighter}} 1
+|After [[Rainbow Update 2017#If I could melt your heart|<span style="color:#3A3A3A">If I could melt your heart</span>]]
+|- id="Flowers on Altars"
+|[[File:Flower.shop.quest.png|left|40px]] Flowers on Altars
+|
+#Build 2 [[Flower Shop|Flower Shops]]
+#Stockpile {{cost|frrainbow}} 1,000 Frozen Rainbow<br />''(Can be skipped using {{cost|gem}} 100)''
+#Order 4 Standard Deals in the [[Flower Shop]]
+|{{Cost|exp}} 100<br />{{cost|snowdrop}} 1
+|After [[Rainbow Update 2017#Luxury for the Connoisseurs|<span style="color:#3A3A3A">Luxury for the Connoisseurs</span>]]
+|- id="A House for an Important Person"
+|[[File:Rainbow.house.up.quest.png|left|40px]] A House for an Important Person
+|
+#Upgrade 3 [[Rainbow House]]s to level 4
+#Build a Puppet Cart
+#Fulfill 4 [[Wish|Wishes]] at the Rainbow Swing
+|{{Cost|exp}} 120<br />{{cost|ball2}} 1
+|After [[Rainbow Update 2017#Luxury for the Connoisseurs|<span style="color:#3A3A3A">Luxury for the Connoisseurs</span>]]
+|}
+
+==New Quests! for [[Ancestors' Atoll]] {{cost|island4|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|-
+|[[File:Flower.shop.quest.png|left|thumb|40x40px]]Flower Shop
+|
+# Build a [[Flower Shop]]
+# Order 2 quick deals at Flower Shop
+# Satisfy 3 wishes at Flower Shop
+|{{Cost|exp}} 150
+{{Cost|screw}} 1
+|Initial visit
+|- id="Take Advantage"
+|[[File:Art.gallery.quest.png|left|40px]] Take Advantage
+|
+#Build 2 [[Art Gallery|Art Galleries]]
+#Deliver {{cost|frrainbow}} 1,000 Frozen Rainbow to the [[Ancestors' Atoll]] {{cost|island4|25px}}<br />''(Can be skipped using {{cost|gem}} 100)''
+|{{Cost|stone}} 20<br />{{Cost|exp}} 500
+|After the Update, [[Rainbow Update 2017#Valuable Thing|<span style="color:#3A3A3A">Valuable Thing</span>]] and [[Christmas Update 2016#Well-Earned Rest|Well-Earned Rest]]
+|- id="Dreams of a Wonder"
+|[[File:Rainbow.house.quest.png|left|40px]] Dreams of a Wonder
+|
+#Build 2 [[Rainbow House]]s
+#Upgrade 2 [[Rainbow House]]s to level 2
+|{{cost|exp}} 560<br />{{cost|battery}} 1
+|After the Update, [[Rainbow Update 2017#Valuable Thing|<span style="color:#3A3A3A">Valuable Thing</span>]] and [[Christmas Update 2016#Well-Earned Rest|Well-Earned Rest]]
+|- id="Rest and Relaxation"
+|[[File:Rainbow.swing.quest.png|left|40px]] Rest and Relaxation
+|
+#Build a Rainbow Swing
+#Send 7 villagers to play on the Rainbow Swing<br />''(Can be skipped using {{cost|gem}} 5)''
+#Stockpile {{cost|frrainbow}} 1,500 Frozen Rainbow<br />''(Can be skipped using {{cost|gem}} 125)''
+|{{cost|exp}} 550<br />{{cost|oyster}} 1
+|After [[Rainbow Update 2017#Take Advantage|<span style="color:#3A3A3A">Take Advantage</span>]]
+|}
+
+==New Quests! for [[Murlod Island]] {{cost|island5|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Colored Stone"
+|[[File:Art.gallery.quest.png|left|40px]] Colored Stone
+|
+#Build 2 [[Art Gallery|Art Galleries]]
+#Stockpile {{cost|frrainbow}} 750 Frozen Rainbow<br />''(Can be skipped using {{cost|gem}} 90)''
+#Root out 8 Bushes<br />''(Can be skipped using {{cost|gem}} 4)''
+|{{Cost|exp}} 1,250<br />{{Cost|fire tambourine}} 1
+|After the Update and [[Christmas Update 2016#A Cozy Yard|A Cozy Yard]]
+|}
+==New Quests! for [[Alien Shore]] {{Cost|island6|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Sight for the People"
+|[[File:Art.gallery.quest.png|left|40px]] Sight for the People
+|
+#Build 2 [[Art Gallery|Art Galleries]]
+#Stockiple {{cost|frrainbow}} 1,500 Frozen Rainbow
+|{{Cost|exp}} 2,000<br />{{Cost|amber}} 1
+|After the Update and having done [[Christmas Update 2016#A New Set|A New Set]]
+|}
+
+==New Quests! for [[Piedmont Lands]] {{Cost|island7|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="What do we start with"
+|[[File:Art.gallery.quest.png|left|40px]] What do we start with?
+|
+#Build 2 [[Art Gallery|Art Galleries]]
+#Deliver {{cost|frrainbow}} 1,500 Frozen Rainbow to the [[Piedmont Lands]] {{cost|island7|25px}}
+|{{Cost|fabric}} 8<br />{{Cost|exp}} 2,500
+|After the Update and having done [[Christmas Update 2016#Your Wishes|Your Wishes?]]
+|}
+
+==New Quests! for [[Farmer's Bay]] {{cost|island8|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Farmer's Rainbow"
+|[[File:Frozen.rainbow.quest.png|left|40px]] Farmer's Rainbow
+|
+#Deliver {{cost|frrainbow}} 750 Frozen Rainbow to [[Farmer's Bay]] {{cost|island8|25px}}<br />''(This quest can be skipped using {{cost|gem}} 115)''
+|{{Cost|seed}} 2<br />{{Cost|exp}} 2,000
+|After the Update and having done [[Farmer's Bay Quests#More Resources|More Resources!]]
+|- id="A Rainbow Underfoot"
+|[[File:Rainbow.swing.quest.png|left|40px]] A Rainbow Underfoot
+|
+#Build a Rainbow Swing
+#Send 5 villagers to play on the Rainbow Swing<br />''(Can be skipped using {{cost|gem}} 4)''
+#Build 10 Sun Roads
+|{{Cost|exp}} 1,800<br />{{Cost|ostrich}} 1
+|After [[Rainbow Update 2017#Farmer's Rainbow|<span style="color:#3A3A3A">Farmer's Rainbow</span>]]
+|- id="Rest from the Plots"
+|[[File:Puppet.cart.quest.png|left|40px]] Rest from the Plots
+|
+#Build a Puppet Cart
+#Build a Rainbow Swing
+#Fulfill 7 [[Wishes|wishes]] at the Rainbow Swing<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|exp}} 2,000<br />{{Cost|sand}} 25
+|After [[Rainbow Update 2017#A Rainbow Underfoot|<span style="color:#3A3A3A">A Rainbow Underfoot</span>]]
+|- id="Strawberries"
+|[[File:Sun.road.quest.png|left|40px]] Strawberries
+|
+#Build 8 Sun Roads
+#Fulfill 5 [[Wishes|wishes]] at the Rainbow Swing<br />''(Can be skipped using {{cost|gem}} 4)''
+#Order Strawberries at the [[Garden]] 7 times
+|{{Cost|exp}} 1,800<br />{{Cost|comp fish}} 1
+|After [[Rainbow Update 2017#Rest from the Plots|<span style="color:#3A3A3A">Rest from the Plots</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+[[Category:Update]]
+[[Category:Quests]]
+[[Category:Rainbow Update 2017]]

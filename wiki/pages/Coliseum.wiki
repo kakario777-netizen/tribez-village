@@ -1,0 +1,157 @@
+'''Coliseum.''' Many are prepared to pay a pretty penny for a ticket to the tournament.<gallery>
+ColiseumRegularOnDeal.jpg|Regular on Deal
+ColiseumEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]]: Level 10
+*{{cost|island5|35px}} [[Murlod Island Quests|Quest]] ''Find Item'' required to unlock:
+**Find 2 Shields in the [[Laboratory]]
+**Find the Champion's Belt at the [[Police|Police Precinct]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="17px"|{{cost|level}}
+!width="50px"|{{cost|time}}
+!width="170px" colspan="4"|Build / Upgrade Cost
+!width="130px" colspan="3"|Reward
+!width="37px"|{{cost|speed up}}
+|-
+|align="center"|1
+|align="center"|45
+|align="right"|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|glass}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 30,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 350
+|style="padding:6px 2px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|happy}} 200
+|{{cost|gem}} 24
+|-
+|align="center"|2
+|align="center"|45
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+|style="padding:6px 2px;"|{{cost|glass}} 150
+|style="padding:6px 2px;"|{{cost|gold}} 10,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 20
+|style="padding:6px 12px 6px 2px;|
+|{{cost|gem}} 2
+|-
+|align="center"|3
+|align="center"|45
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,500
+|style="padding:6px 2px;"|{{cost|glass}} 250
+|style="padding:6px 2px;"|{{cost|gold}} 20,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 20
+|style="padding:6px 12px 6px 2px;"|
+|{{cost|gem}} 4
+|-
+|align="center"|4
+|align="center"|47
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|glass}} 300
+|style="padding:6px 2px;"|{{cost|gold}} 35,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 20
+|style="padding:6px 12px 6px 2px;"|
+|{{cost|gem}} 16
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="70px"|Deal
+!width="43px"|{{cost|time}}
+!width="92px" colspan="2"|Cost
+!width="117px" colspan="2"|Income
+!width="80px"|Earn Rate
+!width="37px"|{{cost|speed up}}
+|-
+|align="center"|1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 9,000/hr
+|{{cost|gem}} 9
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|gold}} 7,500/hr
+|{{cost|gem}} 16
+|-
+|align="center"|3
+|Lengthy
+|align="right"|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 23k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 5,750/hr
+|{{cost|gem}} 29
+|-
+|align="center"|4
+|Long-Term
+|align="right"|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 28k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 3,500/hr
+|{{cost|gem}} 39
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+Quest Items drop rate (%) assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''INACTIVE'''.
+
+{{multi col|h|entry=Build/Upgrade:|col=4}}
+{{multi col|b|entry=Bandages (25%)}}
+{{multi col|b|entry=Protective Mask (40%)}}
+{{multi col|f}}
+
+{{multi col|h|entry=Deals:|col=4}}
+{{multi col|b|entry=Large Nails (25%)}}
+{{multi col|b|entry=Symbol of Power (7%)}}
+{{multi col|f}}
+
+==Trivia==
+*Size: {{size|3x3}}
+*[[Wishes|Wish]] [[File:Coliseum.wish.png|30px]] reward: {{cost|gold}} 220 and {{cost|exp}} 35.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Coliseum
+|ru={{tip|Колизей|Kolizey}}
+|de=Kolloseum
+|fr=Colisée
+|es=Coliseo
+|it=Colosseo
+|zh={{tip|体育馆|Tǐyùguǎn}}
+|ko={{tip|대경기장|Daegyeong-gijang}}
+|ja={{tip|コロシアム|Koroshiamu}}
+|pt=Coliseu
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

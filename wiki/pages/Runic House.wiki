@@ -1,0 +1,124 @@
+'''Runic House.''' A house made of runestones. It's a reliable defense against misfortune, evil spirits and bad juju. Adds 1-3 villagers.
+<gallery width="250" orientation="[right]">
+RunicHouseLevel1.jpg|right|Level 1
+RunicHouseLevel2.jpg|right|Level 2
+RunicHouseLevel3.jpg|right|Level 3
+RunicHouseLevel4.jpg|right|Level 4
+</gallery>
+==Requirements==
+*[[Level]]: 36
+*[[Main Building]]: Level ??
+*[[Halloween Update 2017|Halloween Update 2017 Quest]] ''[[Halloween Update 2017#Weary Dancer|<span style="color:#3A3A3A">Weary Dancer</span>]]'' required to unlock:
+**Find 5 Soft Hides by ordering deals at the [[Trading Post]]
+**Find 5 Hot Drink by ordering deals at the [[Sweets Shop]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:190px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px;" |{{cost|runestone}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 16
+|-
+| align="center" |2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px;" |{{cost|runestone}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 12
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px;" |{{cost|runestone}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 12
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 7,500
+| style="padding:6px 2px;" |{{cost|runestone}} 1,250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 300
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} 16
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 80
+| align="left" |{{cost|gold}} 50/hr
+
+|-
+| align="center" |2
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 130
+| align="left" |{{cost|gold}} 60/hr
+
+|-
+| align="center" |3
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 450
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 90/hr
+
+|-
+| align="center" |4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 650
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+| align="left" |{{cost|gold}} 130/hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|4x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}}{{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Runic House
+|ru=
+|de=Runenhaus
+|fr=Maison runique
+|es=Casa rúnica
+|it=Casa runica
+|zh={{tip|符文屋|Fúwén wū}}
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Halloween Update 2017]]
+[[Category:Houses]]

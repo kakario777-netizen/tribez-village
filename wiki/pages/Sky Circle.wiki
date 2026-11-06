@@ -1,0 +1,214 @@
+'''Sky Circle''' produces {{cost|gem}} Gems from {{cost|shard}} Gem Shards.
+
+<gallery width="250" orientation="[right]">
+SkyCircleElite.jpg|right|Elite
+SkyCircleRegularOnDeal.png|Regular on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:145px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:70px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 150k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 3
+|-
+| align="center" |2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 175k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 3
+|{{cost|gem}} 8
+|-
+| align="center" |Elite
+| align="right" |Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 5
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+| style="padding:6px 2px 6px 12px;" |
+|''N/A''
+|}
+
+==Deals==
+===Regular Deals===
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+|-
+| align="center" |1
+|Bowl
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 2
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 750
+|{{cost|gem}} 0.1/hr
+|-
+| align="center" |2
+|Basket
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gem}} 0.1/hr
+|-
+| align="center" |3
+|Crate
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 180
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gem}} 0.117/hr
+|-
+| align="center" |4
+|Sack
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 480
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gem}} 0.125/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection & is calculated per worker. (excludes collection & prep time) 
+|}
+
+===Elite Deals===
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+|-
+| align="center" |1
+|Bowl
+| align="right" |2:48:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 2
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 750
+|{{cost|gem}} 0.143/hr
+|-
+| align="center" |2
+|Basket
+| align="right" |5:36:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gem}} 0.143/hr
+|-
+| align="center" |3
+|Crate
+| align="right" |8:24:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 180
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gem}} 0.167/hr
+|-
+| align="center" |4
+|Sack
+| align="right" |16:48:00
+| style="padding:6px 2px 6px 12px;" |{{cost|shard}} 480
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gem}} 0.179/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{Size|4x4}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}}
+*Deals made here cannot be speed up by the use of gems.
+
+== Strategies ==
+* In this building, you can make gems out of gem shards. However, despite gem shards costing gold instead of real money, it can only make 15 gems for 480 gem shards in long term deal.
+* Deals made here cannot be speed up because it produces gems and speeding up certain things cost gems. You have to wait for it to produce gems.
+
+== Dedicated quests ==
+{| class="article-table"
+!
+!Title
+!requirements
+!Rewards
+!When it appears
+|-
+|
+|
+|
+|
+|
+|-
+|[[File:Basket.of.gems.quest.png|centre|thumb|50x50px]]
+|Gems fever
+|
+# Order 3 sacks of gems at Sky Circle
+# Order 5 baskets of gems at Sky Circle
+|{{Cost|gold}} 1000
+
+{{Cost|exp}} 200
+|??
+|-
+|
+|
+|
+|
+|
+|}
+
+==Localization==
+{{l10n
+|en=Sky Circle
+|ru=
+|de=Himmelskreis
+|fr=Cercle céleste
+|es=Circulo celestial
+|it=Cerchio celeste
+|zh={{tip|天界|Tiānjiè}}
+|ko=하늘의 원
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Island of the Ancients]]

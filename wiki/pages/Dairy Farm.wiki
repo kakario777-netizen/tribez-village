@@ -1,0 +1,270 @@
+'''Dairy Farm''' produces {{cost|milk}} Milk.
+
+<gallery>
+DairyFarmRegular.png|Regular
+DairyFarmElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]]: Level 8
+*{{Cost|island8}} Quest to unlock: Implements for the Dairy Farm
+**Find 5 Milk Canisters by ordering deals at [[Fishing Hut]]
+**Find 5 Jugs by ordering deals at [[Silkworm Farm]]
+**Find 4 Lassos by ordering deals at [[Spinnery]]
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:70px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 20K
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|fabric}} 300
+| style="padding:6px 2px;" |{{cost|amber}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 3
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|fabric}} 400
+| style="padding:6px 2px;" |{{cost|amber}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |2:15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|fabric}} 500
+| style="padding:6px 2px;" |{{cost|amber}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 5
+|-
+| align="center" |5
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|fabric}} 600
+| style="padding:6px 2px;" |{{cost|amber}} 65
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |6
+| align="right" |3:12:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|fabric}} 700
+| style="padding:6px 2px;" |{{cost|amber}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 7
+|-
+| align="center" |7
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|fabric}} 800
+| style="padding:6px 2px;" |{{cost|amber}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 8
+|-
+| align="center" |8
+| align="right" |6:40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|fabric}} 1,000
+| style="padding:6px 2px;" |{{cost|amber}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 14
+|-
+| align="center" |9
+| align="right" |8:34:17
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|fabric}} 1,200
+| style="padding:6px 2px;" |{{cost|amber}} 175
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 18
+|-
+| align="center" |10
+| align="right" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} ??
+| style="padding:6px 2px;" |{{cost|fabric}} ??
+| style="padding:6px 2px;" |{{cost|amber}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:40px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|juice}} 27
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 10
+|{{cost|milk}} 3/kit
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 550
+| style="padding:6px 2px;" |{{cost|juice}} 30
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 17
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 25
+|{{cost|milk}} 1.89/kit
+|{{cost|gem}} 10
+|-
+| align="center" |3
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|juice}} 33
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}}19
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 40
+|{{cost|milk}} 1.9/kit
+|{{cost|gem}} 11
+|-
+| align="center" |4
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 675
+| style="padding:6px 2px;" |{{cost|juice}} 35
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 21
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 60
+|{{cost|milk}} 1.4/kit
+|{{cost|gem}} 12
+|-
+| align="center" |5
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 780
+| style="padding:6px 2px;" |{{cost|juice}} 40
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 23
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 23
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 85
+|{{cost|milk}} 1/kit
+|{{cost|gem}} 13
+|-
+| align="center" |6
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 950
+| style="padding:6px 2px;" |{{cost|juice}} 45
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 115
+|{{cost|milk}} 0.83/kit
+|{{cost|gem}} 14
+|-
+| align="center" |7
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|juice}} 52
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 38
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 28
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|milk}} 0.74/kit
+|{{cost|gem}} 16
+|-
+| align="center" |8
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|juice}} 80
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 47
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 32
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 190
+|{{cost|milk}} 0.68/kit
+|{{cost|gem}} 18
+|-
+| align="center" |9
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|juice}} 70
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 37
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 235
+|{{cost|milk}} 0.62/kit
+|{{cost|gem}} 21
+|-
+| align="center" |10
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|juice}} 85
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 75
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 45
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 285
+|{{cost|milk}} 0.6/kit
+|{{cost|gem}} 25
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island8|30px}}
+
+== Strategies ==
+* This building produces milk out of juice and farm kits through breeding cows. You need to have enough supply of juice and farm kits for you to produce enough milk.
+* Building this requires a lot of fabric so having an enough fabric production can address this.
+* Having this production is required because milk is needed to produce through sheep farm, make money through Cheese Factory and Ice Cream Cafe and building some decos.
+
+==Localization==
+{{l10n
+|en=Dairy Farm
+|ru=
+|de=Molkerei
+|fr=Ferme laitière
+|es=Vaqueria
+|it=Cascina
+|zh={{tip|奶牛场|Nǎiniú chǎng}}
+|ko=낙농장
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Farmer's Bay]]

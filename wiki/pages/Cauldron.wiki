@@ -1,0 +1,42 @@
+[[File:Cauldron.quest.png|none|thumb|100x100px]]
+==Requirements==
+*[[Level]]: 5
+*[[Main Building]]: Level 1
+*Quest: {{cost|island1|25px}} Build 2 Cauldrons.
+
+==Construction==
+*Build: {{cost|time}} 0:00 {{cost|food}} 20 {{cost|wood}}20 {{cost|gold}} 150 {{cost|worker}} 0 - {{cost|speed up}} Speed Up! {{cost|gem}} 0
+**Income: {{cost|happy}} 30 {{cost|exp}} 20
+**Income on [[Wishes|wish]] satisfied: {{cost|gold}} 12 {{cost|exp}} 2
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+<!--! scope="col" width="100px"|On Upgrade-->
+! scope="col" width="550px"|On Wish
+|-
+|Brittle Tablet (15%) Lollipop (40%)
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|1x1}}
+*Maximum number per Island varies by [[Level]]
+**3x @ lvl.1, 6x @ lvl.2, 9x @ lvl.3, 12x @ lvl.4, 15x @ lvl.5, 18x @ lvl.6, 21x @ lvl.7+
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Cauldron
+|ru=Котелок
+|de=Kochkessel
+|fr=Chaudron
+|es=Caldero
+|it=Calderone
+|zh={{tip|大锅|dàguō}}
+|ko=가마솥
+|ja=大釜
+|pt=Caldeirão
+}}
+[[Category:Social Buildings]]

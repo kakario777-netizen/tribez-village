@@ -1,0 +1,1647 @@
+==Production Quickview==
+====[[File:Patch.quest.png|30px]] [[Patch]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:60px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:75px;"|Earn Rate*
+! align=center scope="col" style="width:33px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=left|Watermelons
+|align=right|3:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 15
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 3
+|align=left|{{cost|food}} 300 /hr
+|align=left|{{cost|gem}} 1
+|-
+|align=center|2
+|align=left|Pumpkins
+|align=right|30:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 40 
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 50 
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 15
+|align=left|{{cost|food}} 100 /hr
+|align=left|{{cost|gem}} 3
+|-
+|align=center|3
+|align=left|Corn
+|align=right|1:00:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 80
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 80
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 25
+|align=left|{{cost|food}} 80 /hr
+|align=left|{{cost|gem}} 6
+|-
+|align=center|4
+|align=left|Wheat
+|align=right|1:30:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 130
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 140
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 40
+|align=left|{{cost|food}} 93 /hr
+|align=left|{{cost|gem}} 9
+|-
+|colspan="9" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+====[[File:Pig.farm.quest.png|30px]] [[Pig Farm]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 60
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 30
+|{{cost|food}} 120 /hr
+|{{cost|gem}} 5
+|-
+|align="center"|2
+|Standard
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 80
+|{{cost|food}} 250 /hr
+|{{cost|gem}} 15
+|-
+|align="center"|3
+|Lengthy
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 700
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 375
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 140
+|{{cost|food}} 188 /hr
+|{{cost|gem}} 24
+|-
+|align="center"|4
+|Long-Term
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 200
+|{{cost|food}} 125 /hr
+|{{cost|gem}} 22
+|}
+====[[File:Turkey.farm.png|30px]] [[Turkey Farm]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|{{cost|food}} 200 /hr
+|{{cost|gem}} 5
+|-
+|align="center"|2
+|Standard
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|food}} 300 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|3
+|Lengthy
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 700
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 435
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 150
+|{{cost|food}} 217 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|4
+|Long-Term
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 570
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 220
+|{{cost|food}} 142 /hr
+|{{cost|gem}} ??
+|}
+
+====[[File:Foresters.hut.quest.png|30px]] [[Forester's Hut]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}}30
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 3
+|{{cost|wood}}600 /hr
+|{{cost|gem}} 2
+|-
+|align=center|2
+|Standard
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}}60
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 6
+|{{cost|wood}}120 /hr
+|{{cost|gem}} 4
+|-
+|align=center|3
+|Lengthy
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 180
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}}100
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|wood}}100 /hr
+|{{cost|gem}} 8
+|-
+|align=center|4
+|Long-Term
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}}150
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 30
+|{{cost|wood}}75 /hr
+|{{cost|gem}} 12
+|}
+====[[File:Lumber.mill.quest.png|30px]] [[Lumber Mill]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}} 50
+|style="padding:6px 2px;"|{{cost|food}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 25
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 20
+|{{cost|lumber}}50 /hr
+|{{cost|gem}} 5
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}} 120
+|style="padding:6px 2px;"|{{cost|food}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 60
+|{{cost|lumber}}50 /hr
+|{{cost|gem}} 10
+|-
+|align=center|3
+|Lengthy
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}} 250
+|style="padding:6px 2px;"|{{cost|food}} 170
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 90
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|lumber}}45 /hr
+|{{cost|gem}} 18
+|-
+|align=center|4
+|Long-Term
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|wood}} 450
+|style="padding:6px 2px;"|{{cost|food}} 225
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 150
+|{{cost|lumber}} 40 /hr
+|{{cost|gem}} 36
+|}
+
+====[[Sun Tree]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 50
+|style="padding:6px 2px;"|{{cost|wood}} 40
+|style="padding:6px 2px;"|{{cost|lumber}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|suntile}} 25
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 30
+|{{cost|suntile}} 50 /hr
+|{{cost|gem}} 3
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 100
+|style="padding:6px 2px;"|{{cost|wood}} 80
+|style="padding:6px 2px;"|{{cost|lumber}} 90
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|suntile}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 80
+|{{cost|suntile}} 50 /hr
+|{{cost|gem}} 12
+|-
+|align=center|3
+|Lengthy
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 150
+|style="padding:6px 2px;"|{{cost|wood}} 150
+|style="padding:6px 2px;"|{{cost|lumber}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|suntile}} 90
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|suntile}} 45 /hr
+|{{cost|gem}} ?
+|-
+|align=center|4
+|Long-Term
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 250
+|style="padding:6px 2px;"|{{cost|wood}} 250
+|style="padding:6px 2px;"|{{cost|lumber}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|suntile}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 200
+|{{cost|suntile}} 40 /hr
+|{{cost|gem}} ?
+|}
+
+====[[File:Quarry.quest.png|30px]] [[Quarry]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|Quick
+|align=right|15:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 60
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}20
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|stone}}80 /hr
+|{{cost|gem}} 3
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 125
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}45
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 30
+|{{cost|stone}}45 /hr
+|{{cost|gem}} 6
+|-
+|align=center|3
+|Lengthy
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 280
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}90
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|{{cost|stone}}45 /hr
+|{{cost|gem}} 12
+|-
+|align=center|4
+|Long-Term
+|align=right|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}150
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|stone}}50 /hr
+|{{cost|gem}} 18
+|}
+
+====[[File:Stone.processing.mill.quest.png|30px]] [[Stone Processing Mill]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}50
+|style="padding:6px 2px;"|{{cost|food}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|cut stone}}25
+|style="padding:5px 12px 9px 2px;"|{{cost|exp}} 40
+|{{cost|cut stone}}50 /hr
+|{{cost|gem}} 6
+|-
+|align="center"|2
+|Standard
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}120
+|style="padding:6px 2px;"|{{cost|food}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|cut stone}}50
+|style="padding:5px 12px 9px 2px;"|{{cost|exp}} 120
+|{{cost|cut stone}}50 /hr
+|{{cost|gem}} 12
+|-
+|align="center"|3
+|Lengthy
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}250
+|style="padding:6px 2px;"|{{cost|food}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|cut stone}}90
+|style="padding:5px 12px 9px 2px;"|{{cost|exp}} 200
+|{{cost|cut stone}}45 /hr
+|{{cost|gem}} 24
+|-
+|align="center"|4
+|Long-Term
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}}450
+|style="padding:6px 2px;"|{{cost|food}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|cut stone}}160
+|style="padding:5px 12px 9px 2px;"|{{cost|exp}} 300
+|{{cost|cut stone}}40 /hr
+|{{cost|gem}} 41
+|}
+
+====[[Tree of Dreaming]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 50
+| style="padding:6px 2px;" |{{cost|cut stone}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 45
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|runestone}} 15/hr
+|{{cost|gem}} 17
+|-
+| align="center" |2
+|Standard
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 100
+| style="padding:6px 2px;" |{{cost|cut stone}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 90
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|runestone}} 15/hr
+|{{cost|gem}} 34
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 250
+| style="padding:6px 2px;" |{{cost|cut stone}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|runestone}} 14.29/hr
+|{{cost|gem}} 68
+|-
+| align="center" |4
+|Long-Term
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 350
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+|{{cost|runestone}} 10/hr
+|{{cost|gem}} 104
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+====[[Faceting Shop]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 50
+| style="padding:6px 2px;" |{{cost|frrainbow}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 40
+|{{cost|exp}}50
+|{{cost|jewel}} 13.3/hr
+|{{cost|gem}} 13
+|-
+| align="center" |2
+|Standard
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 100
+| style="padding:6px 2px;" |{{cost|frrainbow}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 75
+|{{cost|exp}} 75
+|{{cost|jewel}} 12.5/hr
+|{{cost|gem}} 24
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 250
+| style="padding:6px 2px;" |{{cost|frrainbow}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 160
+|{{cost|exp}} 100
+|{{cost|jewel}} 11.4/hr
+|{{cost|gem}} 49
+|-
+| align="center" |4
+|Long-Term
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 400
+| style="padding:6px 2px;" |{{cost|frrainbow}} 175
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 220
+|{{cost|exp}} 150
+|{{cost|jewel}} 8.8/hr
+|{{cost|gem}} 68
+|-
+|}
+
+====[[Alchemy Lab]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 25
+| style="padding:6px 2px;" |{{cost|cut stone}} 35
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|rbshaving}} 1-3
+|{{cost|frrainbow}} 30/hr
+|{{cost|gem}} 10
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 45
+| style="padding:6px 2px;" |{{cost|cut stone}} 65
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 55
+| style="padding:6px 2px 6px 12px;" |{{cost|rbshaving}} 2-4
+|{{cost|frrainbow}}27.5/hr
+|{{cost|gem}} 17
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 100
+| style="padding:6px 2px;" |{{cost|cut stone}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|rbshaving}} 3-7
+|{{cost|frrainbow}} 24/hr
+|{{cost|gem}} 37
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 225
+| style="padding:6px 2px;" |{{cost|cut stone}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|rbshaving}} 5-9
+|{{cost|frrainbow}}11.1/hr
+|{{cost|gem}} 61
+|-
+|}
+
+====[[Ice Factory]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 6px;" |{{Cost|food}} 120
+|style="padding:6px 2px;" |{{Cost|wood}} 80
+|style="padding:6px 2px;" |{{Cost|lumber}} 50
+|style="padding:6px 6px 6px 2px;" |{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 55
+|style="padding:6px 2px 6px 6px;" |{{cost|exp}} 750
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 13.75/h
+| style="padding:6px 2px 6px 6px;" |{{cost|gem}} 21
+|-
+| align="center" |2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 6px;" |{{Cost|food}} 230
+|style="padding:6px 2px;" |{{Cost|wood}} 150
+|style="padding:6px 2px;" |{{Cost|lumber}} 110
+|style="padding:6px 6px 6px 2px;" |{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 100
+|style="padding:6px 2px 6px 6px;" |{{cost|exp}} 1500
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 12.5/h
+|style="padding:6px 2px 6px 6px;" |{{cost|gem}} 37
+|-
+| align="center" |3
+|Lengthy
+|align="right"|3:30:00
+|style="padding:6px 2px 6px 6px;" |{{Cost|food}} 420
+|style="padding:6px 2px;" |{{Cost|wood}} 280
+|style="padding:6px 2px;" |{{Cost|lumber}} 200
+|style="padding:6px 6px 6px 2px;" |{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 170
+|style="padding:6px 2px 6px 6px;" |{{cost|exp}} 2600
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 12.14/h
+|style="padding:6px 2px 6px 6px;" |{{cost|gem}} 59
+|-
+| align="center" |4
+|Long-Term
+|align="right"|5:00:00
+|style="padding:6px 2px 6px 6px;" |{{Cost|food}} 600
+|style="padding:6px 2px;" |{{Cost|wood}} 420
+|style="padding:6px 2px;" |{{Cost|lumber}} 300
+|style="padding:6px 6px 6px 2px;" |{{cost|worker}} 5
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 230
+|style="padding:6px 2px 6px 6px;" |{{cost|exp}} 3500
+|style="padding:6px 2px 6px 6px;" |{{Cost|eternal ice}} 9.2/h
+|style="padding:6px 2px 6px 6px;" |{{cost|gem}} 76
+|-
+|}
+
+====[[File:Marble.pit.quest.png|30px]] [[Marble Pit]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 600
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|marble}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 240
+|{{cost|marble}} 13 /hr
+|{{cost|gem}} 9
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|marble}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 400
+|{{cost|marble}} 13 /hr
+|{{cost|gem}} 17
+|-
+|align="center"|3
+|Lengthy
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|marble}} 140
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|marble}} 12 /hr
+|{{cost|gem}} 29
+|-
+|align="center"|4
+|Long-Term
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|marble}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|marble}} 10 /hr
+|{{cost|gem}} 53
+|}
+====[[File:Sand.pit.quest.png|30px]] [[Sand Pit]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 600
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 20
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 200
+|{{cost|sand}} 40 /hr
+|{{cost|gem}} 1
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 45
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 400
+|{{cost|sand}} 11 /hr
+|{{cost|gem}} 2
+|-
+|align="center"|3
+|Lengthy
+|align="right"|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 90
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|sand}} 30 /hr
+|{{cost|gem}} 4
+|-
+|align="center"|4
+|Long-Term
+|align="right"|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|sand}} 25 /hr
+|{{cost|gem}} 6
+|}
+====[[File:Marble.processing.quest.png|30px]] [[Marble Processing Mill]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center" style="padding:6px 6px;"|1
+|style="padding:6px 6px;"|Quick
+|align="right" style="padding:6px 6px;"|1:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|marble}} 50
+|style="padding:6px 2px;"|{{cost|sand}} 30
+|style="padding:6px 2px;"|{{cost|food}} 100
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 6px;"|{{cost|cut marble}}25
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 400
+|style="padding:6px 6px;"|{{cost|cut marble}}8 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 8
+|-
+|align="center" style="padding:6px 6px;"|2
+|style="padding:6px 6px;"|Standard
+|align="right" style="padding:6px 6px;"|2:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|marble}}120
+|style="padding:6px 2px;"|{{cost|sand}} 60
+|style="padding:6px 2px;"|{{cost|food}} 200
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 6px;"|{{cost|cut marble}}50
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 550
+|style="padding:6px 6px;"|{{cost|cut marble}}8 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 16
+|-
+|align="center" style="padding:6px 6px;"|3
+|style="padding:6px 6px;"|Lengthy
+|align="right" style="padding:6px 6px;"|4:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|marble}} 200
+|style="padding:6px 2px;"|{{cost|sand}} 120
+|style="padding:6px 2px;"|{{cost|food}} 350
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 6px;"|{{cost|cut marble}}90
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 700
+|style="padding:6px 6px;"|{{cost|cut marble}}7 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 29
+|-
+|align="center" style="padding:6px 6px;"|4
+|style="padding:6px 6px;"|Long-Term
+|align="right" style="padding:6px 6px;"|8:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|marble}} 350
+|style="padding:6px 2px;"|{{cost|sand}} 200
+|style="padding:6px 2px;"|{{cost|food}} 500
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|cut marble}}160
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 1,000
+|style="padding:6px 6px;"|{{cost|cut marble}}5 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 53
+|}
+
+====[[Starclay Factory]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center" style="padding:6px 6px;"|1
+|style="padding:6px 6px;"|Quick
+|align="right" style="padding:6px 6px;"|20:00
+|style="padding:6px 2px 6px 6px;"|{{cost|sand}} 70
+|style="padding:6px 2px;"|{{cost|cut marble}} 40
+|style="padding:6px 2px;"|{{cost|food}} 250
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|starclay}} 20
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 300
+|style="padding:6px 6px;"|{{cost|starclay}} 60 /hr
+| style="padding:6px 6px;" |{{cost|gem}} 8
+|-
+|align="center" style="padding:6px 6px;"|2
+|style="padding:6px 6px;"|Standard
+|align="right" style="padding:6px 6px;"|40:00
+|style="padding:6px 2px 6px 6px;"|{{cost|sand}} 150
+|style="padding:6px 2px;"|{{cost|cut marble}} 90
+|style="padding:6px 2px;"|{{cost|food}} 500
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|starclay}} 40
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 500
+|style="padding:6px 6px;"|{{cost|starclay}} 60 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 16
+|-
+|align="center" style="padding:6px 6px;"|3
+|style="padding:6px 6px;"|Lengthy
+|align="right" style="padding:6px 6px;"|1:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|sand}} 200
+|style="padding:6px 2px;"|{{cost|cut marble}} 130
+|style="padding:6px 2px;"|{{cost|food}} 750
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|starclay}} 50
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 1000
+|style="padding:6px 6px;"|{{cost|starclay}} 50 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 20
+|-
+|align="center" style="padding:6px 6px;"|4
+|style="padding:6px 6px;"|Long-Term
+|align="right" style="padding:6px 6px;"|2:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|sand}} 450
+|style="padding:6px 2px;"|{{cost|cut marble}} 270
+|style="padding:6px 2px;"|{{cost|food}} 1500
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 6px;"|{{cost|starclay}} 90
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} 1500
+|style="padding:6px 6px;"|{{cost|starclay}} 45 /hr
+|style="padding:6px 6px;"|{{cost|gem}} 36
+|}
+
+====[[File:Coral.mining.quest.png|30px]] [[Coral Mining]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 450
+|{{cost|coral}} 13 /hr
+|{{cost|gem}} 9
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|coral}} 13 /hr
+|{{cost|gem}} 17
+|-
+|align="center"|3
+|Lengthy
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 140
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|coral}} 11 /hr
+|{{cost|gem}} 29
+|-
+|align="center"|4
+|Long-Term
+| align="right" |8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,150
+|{{cost|coral}} 10 /hr
+|{{cost|gem}} 40
+|}
+====[[File:Laboratory.quest.png|30px]] [[Laboratory]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 50
+|style="padding:6px 2px;"|{{cost|food}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 25
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|glass}} 12 /hr
+|{{cost|gem}} 9
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 120
+|style="padding:6px 2px;"|{{cost|food}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|glass}} 12 /hr
+|{{cost|gem}} 17
+|-
+|align="center"|3
+|Lengthy
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 250
+|style="padding:6px 2px;"|{{cost|food}} 350
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 90
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|glass}} 11 /hr
+|{{cost|gem}} 29
+|-
+|align="center"|4
+|Long-Term
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|sand}} 350
+|style="padding:6px 2px;"|{{cost|food}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,300
+|{{cost|glass}} 6 /hr
+|{{cost|gem}} 53
+|}
+====[[Sky Circle]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|15:00
+|style="padding:6px 2px 6px 12px;"|{{cost|shard}} 20
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 2
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 750
+|{{cost|gem}} 0.1 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|2
+|Standard
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|shard}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 4
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|gem}} 0.1 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|3
+|Lengthy
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|shard}} 180
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 7
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1000
+|{{cost|gem}} 0.117 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|4
+|Long-Term
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|shard}} 480
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 15
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1500
+|{{cost|gem}} 0.125 /hr
+|{{cost|gem}} ??
+|}
+====[[File:Foundry.quest.png|30px]] [[Foundry]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|copper}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|copper}} 40 /hr
+|{{cost|gem}} 2
+|-
+|align="center"|2
+|Standard
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|copper}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|copper}} 40 /hr
+|{{cost|gem}} 6
+|-
+|align="center"|3
+|Lengthy
+|align="right"|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|copper}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1300
+|{{cost|copper}} 37.5 /hr
+|{{cost|gem}} 10
+|-
+|align="center"|4
+|Long-Term
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 16,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|copper}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1600
+|{{cost|copper}} 31.25 /hr
+|{{cost|gem}} 18
+|}
+====[[Lava Well]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 20
+|style="padding:6px 2px;"|{{cost|coral}} 60
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|lavaglass}} 35
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|lavaglass}} 14 /hr
+|{{cost|gem}} 6
+|-
+|align="center"|2
+|Standard
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 35
+|style="padding:6px 2px;"|{{cost|coral}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|lavaglass}} 60
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|lavaglass}} 12 /hr
+|{{cost|gem}} 12
+|-
+|align="center"|3
+|Lengthy
+|align="right"|2:30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 80
+|style="padding:6px 2px;"|{{cost|coral}} 240
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|lavaglass}} 130
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1300
+|{{cost|lavaglass}} 26 /hr
+|{{cost|gem}} 25
+|-
+|align="center"|4
+|Long-Term
+|align="right"|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|glass}} 150
+|style="padding:6px 2px;"|{{cost|coral}} 550
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 6
+|style="padding:6px 2px 6px 12px;"|{{cost|lavaglass}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1600
+|{{cost|lavaglass}} 6.94 /hr
+|{{cost|gem}} 51
+|}
+====[[File:Paint.factory.png|30px]] [[Paint Factory]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 80
+|style="padding:6px 2px;"|{{cost|food}} 100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|paint}} 25
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|paint}} 12 /hr
+|{{cost|gem}} 2
+|-
+|align="center"|2
+|Standard
+|align="right"|1:20:00
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 160
+|style="padding:6px 2px;"|{{cost|food}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|paint}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|paint}} 12 /hr
+|{{cost|gem}} 4
+|-
+|align="center"|3
+|Lengthy
+|align="right"|2:40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 320
+|style="padding:6px 2px;"|{{cost|food}} 350
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|paint}} 90
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,400
+|{{cost|paint}} 11 /hr
+|{{cost|gem}} 7
+|-
+|align="center"|4
+|Long-Term
+|align="right"|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|coral}} 640
+|style="padding:6px 2px;"|{{cost|food}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|paint}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,700
+|{{cost|paint}} 6 /hr
+|{{cost|gem}} 14
+|}
+====[[File:Coal.workshop.quest.png|30px]] [[Coal Workshop]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center"|1
+|Quick
+|align="right"|40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 100
+|style="padding:6px 2px;"|{{cost|food}} 75
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|coal}} 40
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|coal}} 20 /hr
+|{{cost|gem}} 14
+|-
+|align="center"|2
+|Standard
+|align="right"|1:20:00
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 200
+|style="padding:6px 2px;"|{{cost|food}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|coal}} 80
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|coal}} 20 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|3
+|Lengthy
+|align="right"|2:40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 400
+|style="padding:6px 2px;"|{{cost|food}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|coal}} 150
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|coal}} 19 /hr
+|{{cost|gem}} ??
+|-
+|align="center"|4
+|Long-Term
+|align="right"|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|lumber}} 650
+|style="padding:6px 2px;"|{{cost|food}} 400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|coal}} 250
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,900
+|{{cost|coal}} 11 /hr
+|{{cost|gem}} 80
+|}
+====[[Polunarium Foundry]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align="center" style="padding:6px 6px;"|1
+|style="padding:6px 6px;"|Quick
+|align="right" style="padding:6px 6px;"|45:00
+|style="padding:6px 2px 6px 6px;"|{{cost|copper}} 50
+|style="padding:6px 2px;"|{{cost|coal}} 80
+|style="padding:6px 2px;"|{{cost|food}} 100
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|pol}} 25
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 6px;"|{{cost|pol}} 8 /hr
+|style="padding:6px 6px;"|{{cost|gem}} ??
+|-
+|align="center" style="padding:6px 6px;"|2
+|style="padding:6px 6px;"|Standard
+|align="right" style="padding:6px 6px;"|1:30:00
+|style="padding:6px 2px 6px 6px;"|{{cost|copper}} 120
+|style="padding:6px 2px;"|{{cost|coal}} 160
+|style="padding:6px 2px;"|{{cost|food}} 200
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|pol}} 50
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 6px;"|{{cost|pol}} 8 /hr
+|style="padding:6px 6px;"|{{cost|gem}} ??
+|-
+|align="center" style="padding:6px 6px;"|3
+|style="padding:6px 6px;"|Lengthy
+|align="right" style="padding:6px 6px;"|3:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|copper}} 200
+|style="padding:6px 2px;"|{{cost|coal}} 320
+|style="padding:6px 2px;"|{{cost|food}} 350
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 6px;"|{{cost|pol}} 90
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 6px;"|{{cost|pol}} 8 /hr
+|style="padding:6px 6px;"|{{cost|gem}} ??
+|-
+|align="center" style="padding:6px 6px;"|4
+|style="padding:6px 6px;"|Long-Term
+|align="right" style="padding:6px 6px;"|6:00:00
+|style="padding:6px 2px 6px 6px;"|{{cost|copper}} 350
+|style="padding:6px 2px;"|{{cost|coal}} 640
+|style="padding:6px 2px;"|{{cost|food}} 500
+|style="padding:6px 6px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 6px;"|{{cost|pol}} 160
+|style="padding:6px 6px 6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 6px;"|{{cost|pol}} 5 /hr
+|style="padding:6px 6px;"|{{cost|gem}} ??
+|}
+
+====[[Patches (Farmer's Bay)]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+|align=center|1
+|align=left|Carrots
+|align=right|20:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 50
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|align=left|{{cost|food}} 150 /hr
+| align="left" |{{cost|gem}} 4
+|-
+|align=center|2
+|align=left|Turnips
+|align=right|45:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 350 
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 150 
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|align=left|{{cost|food}} 200 /hr
+| align="left" |{{cost|gem}} 10
+|-
+|align=center|3
+|align=left|Chili Peppers
+|align=right|1:30:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 375
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 150
+|align=left|{{cost|food}} 250 /hr
+| align="left" |{{cost|gem}} 26
+|-
+|align=center|4
+|align=left|Strawberries
+|align=right|2:00:00
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1200
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|align=left style="padding:6px 2px 6px 12px;"|{{cost|food}} 575
+|align=left style="padding:6px 12px 6px 2px;"|{{cost|exp}} 250
+|align=left|{{cost|food}} 287 /hr
+| align="left" |{{cost|gem}} 39
+|}
+
+====[[Spinnery]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|silk}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 25
+|{{cost|fabric}} 166.7/hr
+|{{cost|gem}} 1
+|-
+| align="center" |2
+|Standard
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|silk}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 80
+|{{cost|fabric}} 80/hr
+|{{cost|gem}} 14
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 350
+| style="padding:6px 2px;" |{{cost|silk}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 120
+|{{cost|fabric}} 40/hr
+|{{cost|gem}} 45
+|-
+| align="center" |4
+|Long-Term
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|silk}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 160
+|{{cost|fabric}} 35.6/hr
+|{{cost|gem}} 72
+|-
+|}
+
+====[[Sheep Farm]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|milk}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 450
+|{{cost|wool}} 20/hr
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Standard
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|milk}} 35
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|wool}} 31.1/hr
+|{{cost|gem}} 39
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|milk}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 160
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 700
+|{{cost|wool}} 26.7/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|milk}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 240
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+|{{cost|wool}} 24/hr
+|{{cost|gem}} ??
+|-
+|}
+
+====[[Ancient Market (Farmer's Bay)]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 100
+| style="padding:6px 2px;" |{{cost|food}} 500
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 5
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 3
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}}
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 750
+| style="padding:6px 2px;" |{{cost|marble}} 80
+| style="padding:6px 2px;" |{{cost|food}} 550
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 8
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 4
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |3
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1000
+| style="padding:6px 2px;" |{{cost|sand}} 120
+| style="padding:6px 2px;" |{{cost|food}} 600
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 7
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 5
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |4
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1200
+| style="padding:6px 2px;" |{{cost|cut marble}} 120
+| style="padding:6px 2px;" |{{cost|food}} 650
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 9
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 7
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |5
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1500
+| style="padding:6px 2px;" |{{cost|starclay}} 130
+| style="padding:6px 2px;" |{{cost|food}} 750
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 12
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 9
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |6
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 2000
+| style="padding:6px 2px;" |{{cost|coral}} 80
+| style="padding:6px 2px;" |{{cost|food}} 900
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 15
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 12
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |7
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 3000
+| style="padding:6px 2px;" |{{cost|glass}} 150
+| style="padding:6px 2px;" |{{cost|food}} 975
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 20
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 15
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |8
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 4000
+| style="padding:6px 2px;" |{{cost|copper}} 120
+| style="padding:6px 2px;" |{{cost|food}} 1100
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 24
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 19
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |9
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 5000
+| style="padding:6px 2px;" |{{cost|paint}} 60
+| style="padding:6px 2px;" |{{cost|food}} 1200
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 30
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 25
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |10
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 7000
+| style="padding:6px 2px;" |{{cost|coal}} 120
+| style="padding:6px 2px;" |{{cost|food}} 1400
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|farmkit}} 40
+| style="padding:6px 2px 6px 6px;" |{{cost|fishkit}} 30
+| style="padding:6px 6px 6px 20px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|}
+
+====[[Fishing Hut (Farmer's Bay)]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| style="padding:6px 6px;" align="center" |1
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 600
+| style="padding:6px 2px;" |{{cost|food}} 450
+| style="padding:6px 2px;" |{{cost|fishkit}} 5
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 12
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 10
+| style="padding:6px 6px;" |{{cost|trout}} 2.40 /kit
+| style="padding:6px 6px;" |{{cost|gem}} 5
+|-
+| style="padding:6px 6px;" align="center" |2
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1000
+| style="padding:6px 2px;" |{{cost|food}} 490
+| style="padding:6px 2px;" |{{cost|fishkit}} 9
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 16
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 25
+| style="padding:6px 6px;" |{{cost|trout}} 1.77/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |3
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1500
+| style="padding:6px 2px;" |{{cost|food}} 550
+| style="padding:6px 2px;" |{{cost|fishkit}} 10
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 18
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 40
+| style="padding:6px 6px;" |{{cost|trout}} 1.88/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |4
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 2500
+| style="padding:6px 2px;" |{{cost|food}} 575
+| style="padding:6px 2px;" |{{cost|fishkit}} 15
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 20
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 60
+| style="padding:6px 6px;" |{{cost|trout}} 1.33 /kit
+| style="padding:6px 6px;" |{{cost|gem}} 8
+|-
+| style="padding:6px 6px;" align="center" |5
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 3500
+| style="padding:6px 2px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|fishkit}} 23
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 21
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 85
+| style="padding:6px 6px;" |{{cost|trout}} 1.09 /kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |6
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 5000
+| style="padding:6px 2px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|fishkit}} 30
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 22
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 115
+| style="padding:6px 6px;" |{{cost|trout}} 0.73/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |7
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 7500
+| style="padding:6px 2px;" |{{cost|food}} 920
+| style="padding:6px 2px;" |{{cost|fishkit}} 38
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 23
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 150
+| style="padding:6px 6px;" |{{cost|trout}} 0.61/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |8
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 11,000
+| style="padding:6px 2px;" |{{cost|food}} 1000
+| style="padding:6px 2px;" |{{cost|fishkit}} 47
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 24
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 190
+| style="padding:6px 6px;" |{{cost|trout}} 0.51/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |9
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 15,000
+| style="padding:6px 2px;" |{{cost|food}} 1200
+| style="padding:6px 2px;" |{{cost|fishkit}} 60
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 25
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 235
+| style="padding:6px 6px;" |{{cost|trout}} 0.42/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |10
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 20,000
+| style="padding:6px 2px;" |{{cost|food}} 1500
+| style="padding:6px 2px;" |{{cost|fishkit}} 75
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|trout}} 26
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 285
+| style="padding:6px 6px;" |{{cost|trout}} 0.35/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|}
+
+====[[Ostrich Farm (Farmer's Bay)]]====
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| style="padding:6px 6px;" align="center" |1
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 600
+| style="padding:6px 2px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|farmkit}} 5
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 12
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 10
+| style="padding:6px 6px;" |{{cost|ostrich}} 2.40 /kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |2
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1000
+| style="padding:6px 2px;" |{{cost|food}} 450
+| style="padding:6px 2px;" |{{cost|farmkit}} 9
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 16
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 25
+| style="padding:6px 6px;" |{{cost|ostrich}} 1.77/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |3
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1500
+| style="padding:6px 2px;" |{{cost|food}} 550
+| style="padding:6px 2px;" |{{cost|farmkit}} 10
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 18
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 40
+| style="padding:6px 6px;" |{{cost|ostrich}} 1.80 /kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |4
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 2500
+| style="padding:6px 2px;" |{{cost|food}} 575
+| style="padding:6px 2px;" |{{cost|farmkit}} 15
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 20
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 60
+| style="padding:6px 6px;" |{{cost|ostrich}} 1.33/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |5
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 3500
+| style="padding:6px 2px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|farmkit}} 23
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 21
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 85
+| style="padding:6px 6px;" |{{cost|ostrich}} 0.91/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |6
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 5000
+| style="padding:6px 2px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|farmkit}} 30
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 22
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 115
+| style="padding:6px 6px;" |{{cost|ostrich}} 0.73/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |7
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 7500
+| style="padding:6px 2px;" |{{cost|food}} 920
+| style="padding:6px 2px;" |{{cost|farmkit}} 38
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 23
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 150
+| style="padding:6px 6px;" |{{cost|ostrich}} 0.60/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |8
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 11,000
+| style="padding:6px 2px;" |{{cost|food}} 1000
+| style="padding:6px 2px;" |{{cost|farmkit}} 47
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 24
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 190
+| style="padding:6px 6px;" |{{cost|ostrich}} 0.51/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |9
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 15,000
+| style="padding:6px 2px;" |{{cost|food}} 1200
+| style="padding:6px 2px;" |{{cost|farmkit}} 60
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 25
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 235
+| style="padding:6px 6px;" |{{cost|ostrich}} 0.42/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |10
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 20,000
+| style="padding:6px 2px;" |{{cost|food}} 1500
+| style="padding:6px 2px;" |{{cost|farmkit}} 75
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 30px;" |{{cost|ostrich}} 26
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 285
+| style="padding:6px 6px;" |{{cost|ostrich}} 0.35/kit
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|}
+[[Category:Resource Production]]

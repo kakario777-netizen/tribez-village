@@ -1,0 +1,163 @@
+
+Bonuses
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+
+[[File:Bonus.png|right]]
+==Introduction==
+*Can only buy 2x {{cost|gold}} bonuses per {{cost|time}} 24:00:00
+*When active will have indicator symbol on right side of display with countdown timer.
+
+==Loyalty Bonuses==
+{|
+|[[File:ArtifactMain_active.png]]
+|Spirit of Great Fortune - 168:00:00 Offer that is awarded for Loyalty (i.e. 20 logins).
+
+Increases Item Drop Rate '''+20%''' for the duration.
+|}
+
+==Discount Bonuses==
+{|
+|[[File:ActionParchmentOfGreatSpirits_Icon.png]]
+|"Chief, you've found the Parchment of the Great Spirit of Commerce!" 48:00:00 Offer - "The spirit has bestowed onto you a 70% discount for the following goods: Totem, [[Expensive House]], Scarecrow, [[Athletes' Arena]], Sun Lounger., and Various Resources."
+(It has now been replaced by [[Moon Hotel]], Starclay and moon graphite resources, [[Amber Palace]], [[Greenhouse]], Statue of Liberty and more.)
+|-
+|[[File:ActionChestOfGreatSpirits Icon.png]]
+|"Chief, you've found the Great Spirit's Chest!" 72:00:00 Offer -  "Congratulations, Chief! You were lucky! If you buy crystals and gold during the next 72 hours,the Great Spirit will give you: x 3 times more!"
+|-
+|[[File:Boost7.png]]
+|[[Aurora]]: "Look, Chief. [[Dzu]] dropped a '''Magic Crystal'''! He was in such haste that he didn't even notice! You better pick up the crystal - no use letting it go to waste!"
+
+Buy any amount of Gems or Gold and receive a '''30%''' bonus. Lasts for 24h
+|-
+|[[File:Info.png|125px]]
+|Earned after Launching [[Hot Air Balloon]] -Goddess' Blessing: Decreases the time at which Anomalies are researched by 50% - Duration: 72:00:00
+|}
+
+==Buy Bonuses==
+{| class="article-table" style="float: left;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="50px" |Symbol
+! scope="col" width="60px" |Cost
+! scope="col" width="150px" |Name
+! scope="col" width="440px" |Bonus
+|-
+|{{Cost|spirit of affluence|75px}}
+|{{cost|gem}} 1
+|Spirit of Affluence
+|Increases commercial income by '''10%''' for '''2 hours'''.
+|-
+|{{Cost|spirit of knowledge|75px}}
+|{{cost|gem}} 1
+|Spirit of Knowledge
+|Increases experience gained by '''10%''' for '''2 hours'''.
+|-
+|{{Cost|spirit of speed|75px}}
+|{{cost|gem}} 5
+|Spirit of Speed
+|Increases construction speed by '''100%''' for '''24 hours'''.<br />''(some people report this only giving '''50%''' bonus)''
+|-
+|{{Cost|spirit of wealth|75px}}
+|{{cost|gem}} 9
+|Spirit of Wealth
+|Increases commercial income by '''20%''' for '''24 hours'''.
+|-
+|{{Cost|spirit of wisdom|75px}}
+|{{cost|gem}} 9
+|Spirit of Wisdom
+|Increases experience gained by '''20%''' for '''24 hours'''.
+|-
+|{{Cost|spirit of gathering|75px}}
+|{{cost|gem}} 9
+|Spirit of Gathering
+|Increases resources gathered by '''20%''' for '''24 hours'''.
+|-
+! colspan="4" |Drop / Event
+|-
+|[[File:Boost7.png|75px|link=]]
+|
+|Magic Crystal
+|Buy any amount of Gems or Gold and receive a '''30%''' bonus. Lasts for '''<nowiki/>''24 hours                                                              '''''Can be get by completing watch out of magic crystal quest at Island of the Ancients.'''
+|-
+|[[File:CostSpiritOfGreatFortune.png|75px|link=]]
+|
+|Spirit of Great Fortune
+|Increases item drop rate '''20%''' for '''168 hours'''
+|-
+|[[File:Boost8.png|75px|link=]]
+|
+|Cupid's Statuette
+|Buy any amount of Gems or Gold and receive a '''30%''' bonus. Lasts for '''48 hours'''
+|-
+|[[File:Boost10.png|75px|link=]]
+|
+|Golden Pumpkin
+|Increases experience gained by '''70%''' for '''8 hours Can be get at Travelling Merchant Shop at Chief's Residence .'''
+<!-- |-
+|[[File:.png|75px|link=]]
+|
+|Blizzard Orb
+|Increases the speed of construction and upgrading by 3 for 72 hours
+-->|-
+|[[File:CostLoveElixir.png|75px|link=]]
+|
+|Love Elixir
+|Increases experience gained and resources procured by '''10%''' for '''72 hours'<nowiki/>'''''Can be get at Travelling Merchant Shop at Chief's Residence .'<nowiki/>''
+|-
+|[[File:Boost12.png|75px|link=]]
+|
+|Goddess' Blessing
+|Decreases the time at which [[Anomalies]] are researched by two for '''72 hours.'''
+'''Can be get at Traveling Merchant Shop at Chief's Residence.'''
+|-
+|
+|
+|Exploration Kit
+|Decreases the time at which [[Anomalies]] are researched by 3 for '''96 hours'''
+'''Can be get at Traveling Merchant Shop at Chief's Residence, at The Bathyscaphe and into [[Dino Race|race]] rewards chests'''
+|-
+|[[File:Boost13.png|75px|link=]]
+|
+|Heavenly Astrolabe
+|Triples the speed of Dirigibles for 72 hours.
+'''Can be get at Traveling Merchant Shop at Chief's Residence.'''
+|-
+|[[File:BoostSilverElixir.png|75px|link=]]
+|
+|Silver Elixir
+|Increases commercial income by '''50%'<nowiki/>'' for '''''<nowiki/>''2 hours'<nowiki/>'''''Can be get at Forest Witch's Cauldron at [[The Miraculous Bloom]].'''
+|-
+|[[File:CostAzureElixir.png|75px|link=]]
+|
+|Azure Elixir
+|Increases resources gathered by '''20%'<nowiki/>'' for '''''<nowiki/>''2 hours'<nowiki/>'''''Can be get at Forest Witch's Cauldron at [[The Miraculous Bloom]].'''
+|-
+|[[File:CostRainbowElixir.png|75px|link=]]
+|
+|Rainbow Elixir
+|Increases experience gained by '''50%''' for '''4 hours Can be get at Forest Witch's Cauldron at [[The Miraculous Bloom]].'''
+|-
+|[[File:CostGoldenElixir.png|75px|link=]]
+|
+|Golden Elixir
+|Increases commercial income by '''100%''' for '''2 hours'''
+|-
+|[[File:BoostWonderfulElixir.png|75px|link=]]
+|
+|Wondrous Elixir
+|Increases resources gathered by '''50%''' for '''2 hours'''
+|-
+|[[File:BoostHeavenlyElixir.png|75px|link=]]
+|
+|Celestial Elixir
+|Increases experience gained by '''100%''' for '''3 hours'''
+<!-- |-
+|[[File:.png|75px|link=]]
+|
+|
+|
+--> |}
+
+== LocalizatioLLn ==
+[[Category:Others]]
+[[Category:Info needed]]

@@ -1,0 +1,755 @@
+[[File:Garfield_Upadate_2018.png|250px|right]]Available on iOS and on Android at June 20, 2018.
+
+''Note: I use a non-english version of the game. Thus, there is probably differences between the quest and items names written here and the official english game. Please feel free to correct any mistake.''
+
+==What's New!==
+Garfield got lost on the distant isles. The orange cat needs help to go back home. This Event, with all its quests and buildings, is limited
+
+*New [[House]]:  [[Purr Pad]]
+*New [[Trade|Trade Buildings]]:  [[Food Stand]] and [[Amusement Centre]].
+*New [[Social|Social Building]]: [[Cat Condo]]
+*New [[Decos]]: [[Agile Hunter]], [[Torchbearer Cat]], [[Cats' pond]], [[Comfy Swing]]
+*New Currencies: Garfield coins and Wrapping paper.
+*New Quests* (LIMITED)
+*New Island  the Distant Isles (LIMITED).
+==Garfield Quests shared around all islands==
+''NOTE : The beginning of this quest line is missing''
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="clean"
+| Clean the Island of the Ancients
+|
+#Weed out 5 bushes
+#Build 3 Flowerbeds on the Island of the Ancients
+|???
+|???
+|- id="need coffee"
+|Need coffee
+|
+#Collect 5 times from the [[Coffee Tree]]
+#Complete 2 Coffee Cup collections
+|???
+|After cleaning the Island of the Ancients
+|- id=""
+|Lasagnas
+|
+#Complete the Lasagnas Collection
+#Plant 4 Pumpkin
+#Order 4 standard deals in the [[Forester's Hut]]
+|???
+|After coffee
+|- id="Amusement Centre"
+|Amusement Centre
+|
+#Build an [[Amusement Centre]]
+|???
+|After lasagnas
+|- id="Light in the darkness"
+|Light in the darkness
+|
+#Find 4 torches (on distant isles)
+#Order a deal at the Mine
+|{{cost|gold}} 20<br />{{cost|exp}} 15<br />Unlocks [[Feline Lair]]
+|After lasagnes
+|- id="First steps in joy"
+|First steps in joy
+|
+#Complete 2-3 [[Amusement Centre]] stages
+|{{cost|gold}} 25<br />{{cost|exp}} 50
+|After [[Garfield Update#Amusement Centre|<span style="color:#3A3A3A">Amusement Centre</span>]]
+|- id="Too much affection"
+|Too much affection
+|
+#Build a [[Feline Lair]]
+#Satisfy 5 wishes at the [[Feline Lair]]
+#Build 3 braziers
+|{{cost|gold}} 30<br />{{cost|exp}} 20 <br />10 energy
+|After [[Garfield Update#Light in the darkness|<span style="color:#3A3A3A">Light in the darkness</span>]]
+|- id="Delicious meal"
+|Delicious meal
+|
+#Fulfill 3 wishes at the [[Cafeteria]] 
+#Complete the Coffee Cup Collection
+|{{cost|gold}} 50<br />{{cost|exp}}  10
+|After [[Garfield Update#Delicious meal|<span style="color:#3A3A3A">Delicious meal</span>]]
+|- id="Everything goes as planned"
+| Everything goes as planned
+|
+#Complete 4-5 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update# Delicious meal|<span style="color:#3A3A3A">Delicious meal</span>]]
+|- id="Back to work!"
+|Back to work!
+|
+#Complete 6-7 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Everything goes as planned|<span style="color:#3A3A3A">Everything goes as planned</span>]]
+|- id="Headache"
+|Headache
+|
+#Satisfy 3 wishes at the [[Feline Lair]]
+#Satisfy 4 wishes at the Comfortable Swing
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Back to work!|<span style="color:#3A3A3A">Back to work</span>]]
+|- id="Touching songs"
+|Touching songs
+|
+#Find 3 biscuits
+#Complete the Coffee cup Collection
+#Build 2 Bonfire
+|{{cost|food}}20<br />{{cost|exp}} 5<br /> 1 wrapping paper
+|After [[Garfield Update#Too much affection|<span style="color:#3A3A3A">Too much affection</span>]]
+|- id="First class clown"
+|First class clown
+|
+#Build a [[Comfy Swing]]
+#Build 2 benches
+#Satisfy 3 wishes at the [[Comfy Swing]]
+|{{cost|gold}} <br />{{cost|exp}}20 <br /> Unlocks [[Feline House]]
+|After [[Garfield Update#Touching songs|<span style="color:#3A3A3A">Touching songs</span>]]
+|- id="Comfortable Area"
+|Comfortable Area
+|
+#Build a  [[Purr Pad]]
+#Collect 4 times from the [[Purr Pad]]
+#Collect 7 times from [[Hut|Huts]]
+|{{cost|exp}} 20<br /> 1 Garfield key
+|After [[Garfield Update#First class clown|<span style="color:#3A3A3A">First class clown</span>]]
+|- id="Work till dawn"
+|Work till dawn
+|
+#Complete 8-10 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Headache|<span style="color:#3A3A3A">Headache</span>]]
+|- id="Trial launch"
+|Trial launch
+|
+#Complete the Lasagnas Collection
+#Stockpile 250 {{cost|food}}
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Work till dawn|<span style="color:#3A3A3A">Work till dawn</span>]]
+|- id="Halfway"
+|Halfway
+|
+#Complete 11-12 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Trial launch|<span style="color:#3A3A3A">Trial launch</span>]]
+|- id="Collective purchase order"
+|Collective purchase order
+|
+#Order 6 deals at the [[Forester's Hut]]
+#Order 5 deals at the [[Quarry]]
+#Stockpile stone
+|{{cost|gold}} 50<br />{{cost|exp}}10<br />
+|After [[Garfield Update#Halfway|<span style="color:#3A3A3A">Halfway</span>]]
+|- id="Site manager"
+|Site manager
+|
+#Complete 13-14 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Collective purchase order|<span style="color:#3A3A3A">Collective purchase order</span>]]
+|- id="Decorative Tomcat"
+|Decorative Tomcat
+|
+#Complete 15 [[Amusement Centre]] stage
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Site manager|<span style="color:#3A3A3A">Site manager</span>]]
+|- id="&quot;At" the peak!
+|At the peak!
+|
+#Find 3 building crane at the [[Mysterious Cave]]
+#Find 6 Iron rods at the [[Quarry]]
+#Find 5 Wooden poles chopping down Trees
+|{{cost|gold}} 50<br />{{cost|exp}}10
+|After [[Garfield Update#Decorative Tomcat|<span style="color:#3A3A3A">Decorative Tomcat</span>]]
+|- id="Industrial secret"
+|Industrial secret
+|
+#Complete 16-18 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#At the peak!|<span style="color:#3A3A3A">At the peak!</span>]]
+|- id="No wood, no job"
+|No wood, no job
+|
+#Chop down 7 trees
+#Fulfill 5 long-term Deals at the [[Forester's Hut]]
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Industrial secret|<span style="color:#3A3A3A">Industrial secret</span>]]
+|- id="Siesta"
+|Siesta
+|
+#Complete 19-20 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#No wood, no job|<span style="color:#3A3A3A">No wood, no job</span>]]
+|- id="Ginger beauty"
+|Ginger beauty
+|
+#Collect 5 times from the [[Purr Pad]]
+#Fulfill 3 wishes at the [[Bathhouse]]
+#Send 3 villagers to relax on the [[Comfy Swing]]
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Siesta|<span style="color:#3A3A3A">Siesta</span>]]
+|- id="Final Surprise"
+|Final Surprise
+|
+#Complete 21-22 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Ginger beauty|<span style="color:#3A3A3A">Ginger beauty</span>]]
+|- id="A wish to fulfill"
+|A wish to fulfill
+|
+#Plant 4 watermelons
+#Collect 4 patches
+#Fulfill 5 wishes at the [[Cat Condo]]
+|{{cost|gold}} 40<br />{{cost|exp}} 10
+|After [[Garfield Update#Comfortable Area|<span style="color:#3A3A3A">Comfortable Area</span>]]
+|- id="Little cosy house"
+|Little cosy house
+|
+#Upgrade [[Purr Pad]] to level 2
+#Chop down 5 trees
+#Root out 8 bushes
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Comfortable Area|<span style="color:#3A3A3A">Comfortable Area</span>]]
+|- id="Juicy harvest"
+|Juicy harvest
+|
+#Plant 4 pumpkins from the [[Patch]]
+#Collect 4 patches
+#Build an Agile Hunter
+|{{cost|food}} 20<br />{{cost|exp}} 15
+|After [[Garfield Update#A wish to fulfill|<span style="color:#3A3A3A">A wish to fulfill</span>]]
+|- id="Popcorn and clowning"
+|Popcorn and clowning
+|
+#Plant 4 corns on the [[Patch]]
+#Satisfy 3 wishes at the [[Comfy Swing]]
+|{{cost|exp}} 20 <br /> 10 energy
+|After [[Garfield Update#Juicy harvest|<span style="color:#3A3A3A">Juicy harvest</span>]]
+|- id="Never too much coffee"
+|Never too much coffee
+|
+#Harvest 5 times from the [[Coffee Tree]]
+#Complete the Lasagnas Collection
+#Collect 6 times from the [[Berry Bush]]
+|{{cost|gold}} 35<br />{{cost|exp}} 20
+|After [[Garfield Update#Popcorn and clowning|<span style="color:#3A3A3A">Popcorn and clowning</span>]]
+|- id="Exotic Sweets"
+|Exotic Sweets
+|
+#Find Tomatoes
+#Find Cheese
+#Plant 5 times on [[Patch]]
+|{{cost|gold}} 50<br />{{cost|exp}} 20<br />3 wrapping paper <br />unlocks [[Feline Kiosque]]
+|After [[Garfield Update#Never too much coffee|<span style="color:#3A3A3A">Never too much coffee</span>]]
+|- id="Bottomless Stomach"
+|Bottomless Stomach
+|
+#Order 5 deals at the [[Bathhouse]]
+#Satisfy 5 wishes at the [[Cafeteria]]
+#Satisfy 2 wishes at the [[Comfy Swing]]
+|{{cost|wood}} 25<br />{{cost|exp}} 15
+|After [[Garfield Update#Exotic Sweets|<span style="color:#3A3A3A">Exotic Sweets</span>]]
+|- id="Sacred junk food"
+|Sacred junk food
+|
+#Build a [[Food Stand]]
+#Order 3 pizza portions at the [[Food Stand]]
+#Satisfy 3 wishes at the [[Food Stand]]
+|{{cost|gold}} 40<br />{{cost|exp}} 25, 1 Garfield key
+|After [[Garfield Update#Bottomless Stomach|<span style="color:#3A3A3A">Bottomless Stomach</span>]]
+|- id="Raging Cats"
+|Raging Cats
+|
+#Build 2 Torchbearer Cats
+#Explore the [[Mysterious Cave]]
+|{{cost|wood}} 35<br />{{cost|exp}} 10
+|After [[Garfield Update#Sacred junk food|<span style="color:#3A3A3A">Sacred junk food</span>]]
+|- id="Before party meal"
+|Before party meal
+|
+#Order 2 pizzas at the [[Food Stand]]
+#Order 3 donuts at the [[Food Stand]]
+#Fulfill 4 wishes at the [[Cafeteria]]
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Final Surprise|<span style="color:#3A3A3A">Final Surprise</span>]]
+|- id="Final Touch"
+|Final Touch
+|
+#Complete 23-25 [[Amusement Centre]] stages
+|{{cost|gold}} 50<br />{{cost|exp}} 10
+|After [[Garfield Update#Before party meal|<span style="color:#3A3A3A">Before party meal</span>]]
+|}
+
+==The Distant Isles (accessible only during event)==
+
+Every action on the Isles costs Energy (symbol : bolt). The energy bar is located on the upper left side of the screen. You’ll gain 10 energy every 5 minutes, the max is 120.
+
+For the Event and its buildings, there are 2 new Currencies, a key and a new chest:
+
+- '''Garfield Coins''', required to buy building instead of regular gold <br />- '''Wrapping paper''', which acts as Gems in the Distant Isles and for Event building <br />- '''Garfield keys''', required to open the Orange Suitcase <br />- '''Orange Suitcase''', a kind of treasure chest containing gold, food, sometimes other resources, Garfield energy, Garfield coins ''(Note : seems that you can’t have coins in the suitcase if not connected to internet. To confirm ?)''
+
+On the Isles, every debris (bushes, trees, sand…) drop special event items. Available items will evolve as you complete the Quest line. Debris respawn after some time or when an area is cleared, except the bigger ones (which require 5 action to be cleared).
+
+=== Event Buildings ===
+Among them, two are special. They produce  Event currency and resources, but the recipes change after each deal. They are :
+
+'''The Converter'''
+
+For 10 energy and items, produces 2 Garfield keys in 15mn, 10 papers in 30mn, 100 food in 1 hour, 30 other resources in 2 hours
+
+'''The Synthesizer'''
+
+For 10 energy and items, produces 2 different resource, food or gold
+
+
+Sand Quarry
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|5 energy
+|30s
+|chisel, plate, thermometer, wood, pookie, sweet feathers, secteurs
+|}
+
+Antic Treasure
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|5 energy
+|25s
+|seaweed, hammer, dough, wheel, voltmeter, solid thread, mortar
+|}
+
+Ovni
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|5 energy, 2 extraterrestrial keys
+|10mn
+|oscilloscope, scanner, transparent lens, laser, energy cube, plasma cube
+|}
+
+Water pump
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|5 energy, 1 bucket
+|20s
+|water bucket
+|}
+
+Turtle
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 1 lasagna, 5 seaweed
+|15mn
+|astrolabe, clepsydra, pearls, solar material
+|}
+
+Extraterrestrial shuttle
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 2 extraterrestrial keys, devices (sometimes)
+|15mn
+|crate, battery, extinguisher, dummy, blowtorch
+|}
+
+Boat
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|5 energy, 3 nets, 5 string bag, 3 diving mask
+|30mn
+|sea star, roach, crucian, rudder
+|}
+
+Oasis
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 3 sea star, 1 sapphire, 5 nets
+|30mn
+|vial, gold
+|}
+
+Patch
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 5 seedling, 5 weed, gardener's kit (sometimes)
+|5mn
+|tomatoes, pepper
+|}
+
+Ice grotto
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 3 torch, 3 pickaxe, 3 shovel
+|15mn
+|stone, cobblestone, nephrite, hot stone, amethyst, ruby, sapphire, ice bucket, miracle drill
+|}
+
+Blue bunker
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 4 extraterrestrial keys, devices (sometimes)
+|20mn
+|plasma
+|}
+
+Orange bunker
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| N/A
+|10 energy, 4 extraterrestrial keys, devices (sometimes)
+|20mn
+|cable, gas
+|}
+
+Ancient Mine
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| 1
+|5 energy, 2 pickaxes, 3 torches
+|1mn
+|stone, cobblestone, nephrite, hot stone, hook, amethyst, ruby, sapphire, tin
+|-
+| 2
+|10 energy, 3 pickaxes, 2 shovel
+|5mn
+|stone, cobblestone, nephrite, hot stone, hook, amethyst, ruby, sapphire, tin
+|-
+| 3
+|10 energy, 4 pickaxes, 3 shovel, 1 wheelbarrow
+|30mn
+|stone, cobblestone, nephrite, hot stone, hook, amethyst, ruby, sapphire, tin
+|}
+
+Workshop
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| 1
+|5 energy, chisel, hammer
+|5mn
+|tools
+|-
+| 2
+|10 energy, 3 copper pipe, 2 lens
+|15mn
+|telescope
+|-
+| 3
+|15 energy, 3 solar material, 2 tools
+|20mn
+|Comfortable chair
+|-
+| 4
+|20 energy, 5 solar material, 3 tools
+|60mn
+|Large bed
+|}
+
+Sewing Workshop
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| 1
+|10 energy, 5 rough fabric, 5 solid thread, 6 long feathers
+|15mn
+|Blanket
+|-
+| 2
+|10 energy, 4 rough fabric, 5 soft feathers, 3 long feathers
+|10mn
+|Pillow
+|-
+| 3
+|10 energy, 3 solid thread, 2 skin, 2 tape measure
+|25mn
+|Boots
+|-
+| 4
+|15 energy, 7 solid thread, 5 skin, 1 dummy
+|30mn
+|Fur coat
+|-
+| 5
+|12 energy, 5 solid thread, 3 skin, 3 hat's block
+|25mn
+|Hat
+|}
+
+Forest House
+{| class="article-table"
+! scope="col" width="130px" |Level
+! scope="col" width="205px" |Cost
+! scope="col" width="50px" |Time
+! scope="col" width="315px" |Production
+|-
+| 1
+|10 energy, 1 forest's harvest, 1 vial, 1 hot stone
+|15mn
+|Potion
+|-
+| 2
+|10 energy, 1 forest's harvest, 1 Blazing gift 
+|10mn
+|Forest’s berries
+|-
+| 3
+|10 energy, 1 forest's harvest, 3 spices, 65 sugar
+|25mn
+|Gravy
+|}
+
+==Event related items==
+
+There are many spawning debris on the island. Harvest them to collect items and  sometimes energy, gold or even resources. Harvesting costs 2 energy. Every area has it’s own debris. Debris will respawn over time or when an area is cleared.
+
+There are also a few big debris which don’t respawn when collected. Removing them require 5 actions at 4 energy. These debris drops the same items than the smaller ones.
+
+{| class="article-table"
+! scope="col" width="200px" |Spawning Debris
+! scope="col" width="550px" |Dropped resources
+|- id="Bushes"
+|Bushes
+|Tomato, Pepper, Sugar, Branch, Biscuit, Fire berries, Fresh vegetables, Fishing net, Weeds, Berries, Camomile
+|- id="Trees"
+|Trees
+|Torch, Wax, Firewood, Building timber, Coffee beans, Croissant, Fire seeds, Long feathers,  Stepladder, Hat's block, Resin
+|- id="Dead tree"
+|Dead and Lava Trees 
+|Torch, Wax, Firewood, Building timber, Coffee beans, Croissant, Fire Leaf, Fire seeds, Long feathers,  Stepladder, Hat's block, Resin
+|- id="Stone"
+|Stone (except in Winter Area)
+|Extraterrestrial key, Pickaxe, Sunglasses, Bone, Tape measure
+|- id="Chest"
+|Chest
+|Rag, Cheese, Diving mask, Rough fabric, Watering Can
+|- id="Sand"
+|Sand
+|Salamander, Plane, Egg, Sand, Ball
+|- id="Iron vein"
+|Iron Vein
+|Nails, Cafetiere, Copper pipe, Bucket, Sulfur, Copper Leaf
+|- id="Lava"
+|Lava
+|Axe, Cat's eye, Coal, Fertilizer, Ptero's egg
+|- id="Lava geyser"
+|Lava Geyser
+|Helmet, Porthole, Firestone, Net, Hot water bottle
+|- id="Mushroom"
+|Mushroom
+|Mushroom
+|- id="Snow"
+|Snow
+|Ice axe, Mitten
+|}
+
+==Collections==
+
+Collections become available successively with quest completion.
+
+{| class="article-table"
+! scope="col" width="150px" |Collection
+! colspan="5" scope="col" width="110px" |Required
+|- id="Lasagnas"
+|Lasagnas
+|Cheese 3
+|Tomatoes 5
+|Pepper 3
+|Dough 3
+|Plate 2
+|- id="Turtle's sign"
+|Turtle's sign
+|Nephrite 1
+|Tools 2
+|Wax 6
+|Rag 5
+|Eggs 4
+|- id="Coffee Cup"
+|Coffee Cup
+|Coffee Bean 4
+|Percolator 3
+|Sugar 3
+|Spices 2
+|Fire Camp 1
+|- id="Fire Camp"
+|Fire Camp
+|Stones 2
+|Cobblestone 2
+|Branch 6
+|Firewood 6
+|Salamander 3
+|- id="Wheelbarrow"
+|Wheelbarrow
+|Wheel 3
+|Tools 2
+|Plane 4
+|Building Timber 5
+|Nail 4
+|- id="Devices"
+|Devices
+|Thermometer 3
+|Oscilloscope 4
+|Scanner 3
+|Voltmeter 3
+|Calculator 5
+|- id="Bridge"
+|Bridge
+|Plan 5
+|Tools 3
+|Nails 8
+|Hook 2
+|Wood 4
+|- id="Motor"
+|Motor
+|Crate 5
+|Battery 3
+|Energy Cube 3
+|Plasma Cube 3
+|Circuits 5
+|- id="Firefighter Kit"
+|Firefighter Kit
+|Extinguisher 2
+|Sand 6
+|Axe 4
+|Helmet 3
+|Water Bucket 2
+|- id="Saber-tooth Sign"
+|Saber-tooth Sign
+|Amethyst 2
+|Tools 2
+|Wax 5
+|Rag 5
+|Cat’s Eye 4
+|- id="Gardener's Kit"
+|Gardener's Kit
+|Watering Can 5
+|Stepladder 6
+|Secateurs 4
+|Fertilizer 8
+|Nephrite 4
+|- id="Blazing Gift"
+|Blazing Gift
+|Leaf of Fire 6
+|Sulfur 6
+|Coal 5
+|Firestone 5
+|Ruby 2
+|- id="Cat House"
+|Cat House
+|Porthole 5
+|Building Timber 9
+|Wood 8
+|Tools 6
+|Plane 8
+|- id="Forest's Harvest"
+|Forest's Harvest
+|Mushroom 6
+|Weed 9
+|Berries 6
+|Camomile 6
+|Mortar 3
+|- id="Ptero's Sign"
+|Ptero’s Sign
+|Ruby 2
+|Tools 3
+|Wax 8
+|Rag 8
+|Ptero's Egg 5
+|- id="Bell"
+|Bell
+|Blowtorch 3
+|Copper Leaf 5
+|Tin 2
+|Mitten 5
+|Resin 6
+|- id="Blazer"
+|Blazer
+|Cable 4
+|Tin 2
+|Gas 3
+|Plasma 3
+|Battery 3
+|}
+
+==Garfield Quests on the Distant Isles==
+
+
+==Additional Garfield Quests==
+
+After completing the main quest line and sending Garfield back home, the Cat will come back every week-end to taste Paolu’s recipes.
+
+You will have 3 days to complete the new quest line on the Distant Isles
+
+[[Category:Update]]
+[[Category:Quests]]

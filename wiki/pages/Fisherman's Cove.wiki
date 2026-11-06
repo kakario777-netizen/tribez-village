@@ -1,0 +1,284 @@
+<center> </center>
+<center>{{islands}}</center>
+==Introduction==
+* This island is focuses on Fishing, most available buildings and decorations are unique to this island.
+* [[Kalani]] (formerly Fisherwoman) lives here and nearly all of quests exclusive here she is featured.
+* [[Fisherman's Cove Quests]]
+
+==Initial Resources==
+*{{cost|marble|25px}} 250 Marble
+*{{cost|food|25px}} 250 Food
+*{{cost|sand|25px}} 250 Sand
+*{{cost|cut marble|25px}} 150
+*{{cost|worker|25px}} 2 Worker
+* 250 Warehouse capacity
+
+==Territories==
+
+There are 18 territories on this island.
+{| class="article-table"
+! align="center" |
+{{tip|#|Index}}
+!Name*
+! colspan="6" |Cost: {{cost|gold}} and other materials.
+!Cost: {{cost|gem}}
+|-
+| align="center" |1
+|Beginning Area
+| colspan="6" |None
+|
+|-
+| align="center" |2
+|Deepwater Gulf
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2M
+| style="padding:6px 2px;" |{{cost|soup}} 20
+| style="padding:6px 2px;" |{{cost|perch}} 7
+| style="padding:6px 2px;" |{{cost|minnow}} 7
+| style="padding:6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{Cost|gem}} ?
+|-
+| align="center" |3
+|Choppy Waters
+| style="padding:6px 2px 6px 12px;" |{{Cost|gold}} 2.5M
+| style="padding:6px 2px;" |{{Cost|soup}} 25
+| style="padding:6px 2px;" |{{Cost|roach}} 10
+| style="padding:6px 2px;" |{{Cost|crucian carp}} 10
+| style="padding:6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{Cost|gem}} 200
+|-
+| align="center" |4
+|Seawater Lake
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5M
+| style="padding:6px 2px;" |{{cost|soup}} 35
+| style="padding:6px 2px;" |{{Cost|tuna}} 20
+| style="padding:6px 2px;" |{{cost|beluga}} 4
+| style="padding:6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{Cost|gem}} 250
+|-
+| align="center" |5
+|World's Eye Bay
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3M
+| style="padding:6px 2px;" |{{cost|soup}} 30
+| style="padding:6px 2px;" |{{cost|crucian carp}} 15
+| style="padding:6px 2px;" |{{cost|beluga}} 3
+| style="padding:6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{Cost|gem}} ?
+|-
+| align="center" |6
+|Highland Forest
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5.2M
+| style="padding:6px 2px;" |{{cost|shellfish}} 30
+| style="padding:6px 2px;" |{{cost|salmon}} 25
+| style="padding:6px 2px;" |{{cost|manta ray}} 3
+| style="padding:6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{Cost|gem}} ?
+|-
+| align="center" |7
+|Blue Waters
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5.5M
+| style="padding:6px 2px;" |{{cost|shellfish}} 35
+| style="padding:6px 2px;" |{{cost|flounder}} 25
+| style="padding:6px 2px;" |{{cost|manta ray}} 3
+| style="padding:6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{cost|gem}} 270
+|-
+| align="center" |8
+|River Delta
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5.75M
+| style="padding:6px 2px;" |{{cost|shellfish}} 40
+| style="padding:6px 2px;" |{{cost|codfish}} 25
+| style="padding:6px 2px;" |{{cost|manta ray}} 4
+| style="padding:6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{cost|gem}} 270
+|-
+| align="center" |9
+|Shark Wharf
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6M
+| style="padding:6px 2px;" |{{cost|shellfish}} 45
+| style="padding:6px 2px;" |{{cost|codfish}} 30
+| style="padding:6px 2px;" |{{cost|manta ray}} 5
+| style="padding:6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 6:00:00
+|{{cost|gem}} 300
+|-
+| align="center" |10
+|Sunset Plains
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6.25M
+| style="padding:6px 2px;" |{{cost|shellfish}} 50
+| style="padding:6px 2px;" |{{cost|pike}} 25
+| style="padding:6px 2px;" |{{cost|manta ray}} 5
+| style="padding:6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 6:00:00
+|{{cost|gem}} 300
+|-
+| align="center" |11
+|Sandy Shallows
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6.75M
+| style="padding:6px 2px;" |{{cost|caviar}} 45
+| style="padding:6px 2px;" |{{cost|golden pike}} 35
+| style="padding:6px 2px;" |{{cost|shark}} 7
+| style="padding:6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 6:00:00
+|{{cost|gem}} 300
+|-
+| align="center" |12
+|Sparkling Waterfall
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7M
+| style="padding:6px 2px;" |{{cost|caviar}} 50
+| style="padding:6px 2px;" |{{Cost|aspfish}} 40
+| style="padding:6px 2px;" |{{cost|shark}} 7
+| style="padding:6px 2px;" |{{cost|worker}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 8:00:00
+|{{cost|gem}} 320
+|-
+| align="center" |13
+|Ashen Peaks
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5M
+| style="padding:6px 2px;" |{{cost|lobster}} 50
+| style="padding:6px 2px;" |{{cost|sturgeon}} 40
+| style="padding:6px 2px;" |{{cost|pufferfish}} 4
+| style="padding:6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 4:00:00
+|{{cost|gem}} 250
+|-
+| align="center" |14
+|Frog Creek
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7.5M
+| style="padding:6px 2px;" |{{cost|lobster}} 55
+| style="padding:6px 2px;" |{{Cost|trout2}} 40
+| style="padding:6px 2px;" |{{cost|pufferfish}} 5
+| style="padding:6px 2px;" |{{cost|worker}} 18
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 8:00:00
+|{{cost|gem}} 300
+|-
+| align="center" |15
+|Dawn Haze
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7.25M
+| style="padding:6px 2px;" |{{cost|caviar}} 55
+| style="padding:6px 2px;" |{{Cost|square tail}} 35
+| style="padding:6px 2px;" |{{cost|shark}} 7
+| style="padding:6px 2px;" |{{cost|worker}} 18
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 8:00:00
+|{{cost|gem}} 350
+|-
+| align="center" |16
+|Coral Beach
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6.5M
+| style="padding:6px 2px;" |{{cost|caviar}} 40
+| style="padding:6px 2px;" |{{Cost|catfish}} 30
+| style="padding:6px 2px;" |{{cost|shark}} 5
+| style="padding:6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 6:00:00
+|{{cost|gem}} 300
+|-
+| align="center" |17
+|?
+|
+|
+|
+|
+|
+|
+|
+|-
+| align="center" |18
+|Leviathan Gulf
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10M
+| style="padding:6px 2px;" |{{cost|}} {{Cost|pearl}} 50
+| style="padding:6px 2px;" |{{cost|pufferfish}} 10
+| style="padding:6px 2px;" |{{cost|shark}} 10
+| style="padding:6px 2px;" |{{cost|worker}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|time}} 12:00:00
+|{{cost|gem}} 400
+|}
+
+==Indigenous Spawning Debris==
+<gallery orientation="square" widths="120" hideaddbutton="true">
+Tree.png|Forest Trees
+bushes.clearing.quest.png|Wild Bush
+big.tree.quest.png|Big Tree<br />(does not respawn after chop down)
+pick.berries.quest.png|Wild Berry Bushes
+mushrooms.quest.png|Wild Mushrooms
+</gallery>
+
+==Basic Monuments==
+<gallery orientation="square" widths="100" hideaddbutton="true" navigation="true">
+Bridge.quest.png|Bridge|link=Bridge
+Cropcircle.PNG|Mysterious Circle|link=Mysterious Circle
+Portal.arch.quest.png|Portal Arch|link=Portal Arch
+Alien.statue.RED.quest.png|Alien Statue|link=Alien Statue
+Giant.octopus.quest.png|Giant Octopus|link=Giant Octopus
+</gallery>
+
+==Advanced Monuments==
+<gallery orientation="square" widths="100" hideaddbutton="true" navigation="true">
+Rapids.quest.png|Rapids|link=Rapids
+Fishermans_Cove_Tortoise.jpg|Tortoise|link=Tortoise
+Bay.png|Bay|link=Bay
+SharkWharf.png|Shark Wharf|link=Shark Wharf
+Waterfall.png|Waterfall|link=Waterfall
+</gallery>
+
+== Wonder ==
+<gallery widths="100">
+Fishermans.cove.whale.quest.png|Wise Whale|link=Wise Whale
+</gallery>
+
+==<nowiki/>Fisherman's Island particularities==
+Everything on this island is different from others. Standard buildings (expect warehouses) are unavaillable here and replaced by exclusive buildings. The same for decorations. You will need to import resources with the [[Tortoise]]. The Happiness value is changed in Luck value, and you'll get Baits to fish.
+
+=== Bait ===
+Every fisherman needs some bait in order to catch fish. On Fisherman's Cove you will need bait for all of the fishing spots. The total amount of bait which can gather depends on your luck (see next section). Bait is obtained by:
+* it accumulates {{cost|bait}} 1 per minute;
+* from gathering income from your Salmon Houses. A level 1 Salmon House provides {{cost|bait}} 5 per hour and this increases to {{cost|bait}} 10 per hour at level 5;
+* clearing trees, grass and brush on the island often yields some bait;
+* from opening various chests or the safe.
+* by clicking on 10 of the decorations placed: each one gives 1 to 5 baits randomly
+
+=== Luck ===
+This island has a unique value of Luck instead of the Happiness value of the other islands. Your Luck sets the limit for how much bait you can accumulate. This is very useful as each fishing deal costs resources but allows you to expend as much bait as you have available. You can increase your Luck by building decorations. The maximum Luck value is 300. The following table highlights the decorations available for this island:
+
+ Have a look at exclusive decorations [[Decos|here]] !
+
+=== Fisherman's Cove Buildings and Favorite Fishing Spots ===
+<gallery orientation="square" widths="100" hideaddbutton="true" navigation="true">
+Salmon.house.quest.png|Salmon House|link=Salmon House
+Larder.quest.png|Larder|link=Larder
+Pot.of.fish.soup.quest.png|Pot of Fish Soup|link=Pot of Fish Soup
+FishShopRegular.png|Fish Shop|link=Fish Shop
+CaviarFactory.JPG|Caviar Factory|link=Caviar Factory
+Smokehouse.JPG|Smokehouse|link=Smokehouse
+FishRestaurant.JPG|Fish Restaurant|link=Fish Restaurant
+SushiBar.png|Sushi Bar|link=Sushi Bar
+</gallery>
+(since this island doesn't have Happiness there is a different and inflexible relationship between the Main Building Level and the number of Salmon houses)
+
+==Strategies==
+* Almost every action you need early is done by a quest. It is very easy to get ahead of the quest lines, so for the early portion, do not accomplish anything without having a quest for it. This includes clearing the island of weeds and debris.
+
+==Trivia==
+*Wishes require {{cost|tin can}} cans, {{cost|gold ring}} rings, and {{cost|boot}} boots which are acquired from the fishing areas. In return, you receive {{cost|gold}} gold, food and resources.
+*Fulfilling wishes can be an effective means of supplying resources for fishing or construction deals. However, the following resources which you need are not provided by fulfilling wishes so much be imported using the turtle or from your backpack: starclay, fabric, and wool.
+*Wishes cannot be fulfilled if you do not have room for any more food or the specific resource which would have been awarded. A dialog will pop up suggesting you build or upgrade warehouses. Click anywhere to dismiss the dialog. If you have room for the food and some other resources then click on the wish seeking villager again as the resource changes each time and maybe this time you have storage space available.
+
+==Localization==
+{{l10n
+|en=Fisherman's Cove
+|ru=
+|de=Kap der Fischer
+|fr=Crique du pêcheur
+|es=Cabo del pescador
+|it=Cala del pescatore
+|zh=
+|ko=어부의 작은 만
+|ja=
+|pt=
+}}
+[[Category:Fisherman's Cove]]

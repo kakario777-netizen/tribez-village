@@ -1,0 +1,146 @@
+The following are the quests for the [[The Bathyscaphe|Bathyscaphe]] that appear in the [[Island of the Ancients]]. In addition to these quests, time limited quests for the [[the Bathyscaphe|Bathyscaphe]] also periodically appear, where you have to accumulate a certain amount of resources or perform a certain number of immersions.
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |Preceding Quest(s)
+!Succeeding Quest(s)
+|- id="visit the bathyscaphe"
+|[[File:The.Bathyscaphe.quest.png|left|thumb|45x45px]]Wonder of Technology!
+|
+# Visit the [[Bathyscaphe]]
+''Note: This quest reappears several times, but grants only half on the rewards from the second time onwards!''
+|{{Cost|food}} 50
+{{Cost|exp}} 50
+|After reaching level 15
+|[[Bathyscaphe Quests#test immersion|Test Immersion]]
+|- id="test immersion"
+|[[File:The.Bathyscaphe.quest.png|left|thumb|45x45px]]Test immersion
+|
+# Submerge the [[Bathyscaphe]] to a depth of 2000 meters
+|{{Cost|coin}} 300
+{{Cost|exp}} 100
+|[[Bathyscaphe Quests#visit the bathyscaphe|Wonder of Technology!]]
+|[[Bathyscaphe Quests#itch to explore|Itch to Explore]][[Bathyscaphe Quests#fuel reserves|Fuel reserves]]
+|- id="itch to explore"
+|[[File:Sun.stones.quest.png|left|thumb|45x45px]]Itch to Explore
+|
+# Explore the [[Mysterious Cave|cave]]
+# Accumulate 15 [[Bathyscaphe|Sun Stone]]
+|{{Cost|coin}} 400
+
+{{Cost|exp}} 150
+|[[Bathyscaphe Quests#test immersion|Test Immersion]]
+|[[Bathyscaphe Quests#light in the darkness|Light in the Darkness]]
+|- id="fuel reserves"
+|[[File:Lumber.stock.quest.png|left|thumb|45x45px]]Fuel Reserves
+|
+# Order 2 Lengthy Deals at the [[Lumber Mill]]
+# Order 2 Lengthy Deals at the [[Quarry]]
+|{{Cost|coin}} 300
+{{Cost|exp}} 100
+|[[Bathyscaphe Quests#test immersion|Test Immersion]]
+|[[Bathyscaphe Quests#scientific approach|Scientific Approach]]
+|- id="light in the darkness"
+|[[File:Bathyscaphe.window.quest.png|left|thumb|45x45px]]Light in the Darkness
+|
+# Install 2 Torches
+# Launch an immersion 3 times in [[the Bathyscaphe]]
+|{{Cost|coin}} 300
+{{Cost|exp}} 100
+
+{{Cost|star stone}} 3
+|[[Bathyscaphe Quests#itch to explore|Itch to Explore]]
+|[[Bathyscaphe Quests#treasure seekers feast|Treasure Seeker's Feast]]
+|- id="treasure seekers feast"
+|[[File:Wave.treasure.quest.png|left|thumb|45x45px]]Treasure Seekers' Feast
+|
+# Pull up the [[the Bathyscaphe|Wave Treasure]] twice
+# Fulfill 7 wishes in the [[Ancient Bar]]
+# Order 2 Long Term deals at the [[Ancient Bar]]
+|{{Cost|coin}} 750
+{{Cost|food}} 100
+
+{{Cost|exp}} 300
+|[[Bathyscaphe Quests#light in the darkness|Light in the Darkness]]
+|[[Bathyscaphe Quests#care and protection|Care and Protection]]
+|- id="care and protection"
+|[[File:Lumber.stock.quest.png|left|thumb|45x45px]]Care and Protection
+|
+# Order 2 Lengthy Deals at the [[Lumber Mill]]
+# Oder a Long Term Deal at the [[Lumber Mill]]
+# Order a Long term Deal at the [[Quarry]]
+|{{Cost|coin}} 300
+{{Cost|exp}} 100
+|[[Bathyscaphe Quests#treasure seekers feast|Treasure Seeker's Feast]]
+|[[Bathyscaphe Quests#safe immersion|Safe Immersion]]
+|- id="scientific approach"
+|[[File:Sun.stones.quest.png|left|thumb|45x45px]]Scientific Approach
+|
+# Accumulate 30 Star Stone
+|{{Cost|coin}} 300
+{{Cost|exp}} 100
+|[[Bathyscaphe Quests#fuel reserves|Fuel reserves]]
+|None
+|- id="safe immersion"
+|[[File:The.Bathyscaphe.quest.png|left|thumb|45x45px]]Safe Immersion
+|
+# Submerge [[the Bathyscaphe]] to a depth of 4000 meters
+# Pull up the [[the Bathyscaphe|Ocean Treasure]] 2 times
+|{{Cost|exp}} 150
+{{Cost|star stone}} 3
+
+{{Cost|sun stone}} 1
+|[[Bathyscaphe Quests#care and protection|Care and Protection]]
+|[[Bathyscaphe Quests#full cargo holds|Full Cargo Holds]]
+|- id="full cargo holds"
+|[[File:The.Bathyscaphe.quest.png|left|thumb|45x45px]]Full Cargo Holds
+|
+# Accumulate {{Cost|stone}} 500
+# Accumulate {{Cost|wood}} 750
+# Submerge [[the Bathyscaphe]] to a depth of 5000 meters
+|{{Cost|exp}} 250
+{{Cost|star stone}} 5
+
+{{Cost|sun stone}} 3
+|[[Bathyscaphe Quests#safe immersion|Safe Immersion]]
+|[[Bathyscaphe Quests#gifts for spirits|Gifts for Spirits]]
+|- id="gifts for spirits"
+|[[File:Idol.deco.quest.png|thumb|left|45px]]Gift for Spirits
+|
+# Build 2 Idols
+# Order Wheat at the [[Patch]] 3 times
+# Order 2 Long-Term deals at the [[Ancient Bar]]
+|{{Cost|coin}} 300
+{{Cost|food}} 100{{Cost|exp}} 150
+|[[Bathyscaphe Quests#full cargo holds|Full Cargo Holds]]
+|[[Bathyscaphe Quests#successful immersion|Successful Immersion]]
+|- id="successful immersion"
+|[[File:Bathyscaphe.window.quest.png|left|thumb|45x45px]]Successful Immersion
+|
+#Complete 3 Immersions
+|{{Cost|coin}} 300
+{{Cost|food}} 100{{Cost|exp}} 150
+|[[Bathyscaphe Quests#gifts for spirits|Gifts for Spirits]]
+|[[Bathyscaphe Quests#precious knowledge|Precious Knowledge]]
+|- id="precious knowledge"
+|[[File:Underwater.lab.quest.png|left|thumb|45x45px]]Precious Knowledge
+|
+#Make a purchase at the [[The Bathyscaphe#Underwater Lab|Underwater Lab]]
+|{{Cost|coin}} 500
+{{Cost|exp}} 250
+|[[Bathyscaphe Quests#successful immersion|Successful Immersion]]
+|[[Bathyscaphe Quests#contribution to science|Contribution to Science]]
+|- id="contribution to science"
+|[[File:Underwater.lab.quest.png|left|thumb|45x45px]]Contribution to Science
+|
+# Make 3 purchases at the [[The Bathyscaphe#Underwater Lab|Underwater Lab]]
+|{{Cost|coin}} 750
+{{Cost|exp}} 300
+|[[Bathyscaphe Quests#precious knowledge|Precious Knowledge]]
+|None
+|-
+| colspan="5" style="font-size:10px;" |The quest chain appears to have ended after completing Contribution to Science. New quests may appear with new updates
+|}
+[[Category:Quests]]
+[[Category:The Bathyscaphe]]

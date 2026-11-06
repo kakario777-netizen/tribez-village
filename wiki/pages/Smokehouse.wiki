@@ -1,0 +1,91 @@
+'''Smokehouse '''produces  {{Cost|lobster}}lobster   and {{Cost|gold}}gold on [[Fisherman's Cove]].
+
+[[File:Smokehouse.JPG|thumb|left]]
+
+
+
+==Requirements==
+* Level : 76
+* Main Building : N/A 
+* Unlock Dawn Haze region
+==Construction==
+{| class="article-table"
+!Level
+!{{Cost|time}}
+!Build / Upgrade Cost
+!Income
+!{{Cost|speed up
+}}
+|-
+|1
+|2.00.00
+|{{Cost|coal}} 750 {{Cost|square tail}} 30 {{Cost|caviar}} 40 {{Cost|worker}} 8
+|??
+|??
+|-
+|2
+|3.00.00
+|{{Cost|coal}} 1000 {{Cost|sturgeon}} 30 {{Cost|lobster}} 20 {{Cost|worker}} 9
+|??
+|??
+|-
+|3
+|4.00.00
+|{{Cost|coal}} 1250 {{Cost|trout2}} 30 {{Cost|lobster}} 30 {{Cost|worker}} 10
+|??
+|??
+|-
+|4
+|6.00.00
+|{{Cost|coal}} 1500 {{Cost|	mirror carp}} 30 {{Cost|lobster}} 50 {{Cost|worker}} 12
+|??
+|??
+|}
+
+==Deals==
+{| class="article-table"
+!Level
+!Deal
+!{{Cost|time}}
+!Cost
+!Income
+!{{Cost|speed up}}
+|-
+|1
+|Quick
+|1.00.00
+|{{Cost|square tail}} 16 {{Cost|worker}} 8
+|{{Cost|lobster}} 5 {{Cost|gold}} 40 K
+|
+|-
+|2
+|Standard
+|1.30.00
+|{{Cost|square tail}} 25 {{Cost|sturgeon}} 10 {{Cost|worker}} 8
+|{{Cost|lobster}} 12 {{Cost|gold}} 55 K
+|
+|-
+|3
+|Lengthy
+|3.00.00
+|{{Cost|square tail}} 30 {{Cost|trout2}} 10  {{Cost|worker}} 8
+|{{Cost|lobster}} 22 {{Cost|gold}} 110 K
+|
+|-
+|4
+|Long-Term
+|6.00.00
+|{{Cost|square tail}} 35 {{Cost|sturgeon}} 15 {{Cost|trout2}} 15 {{Cost|worker}} 10
+|{{Cost|lobster}} 32 {{Cost|gold}} 150 K
+|
+|}
+
+==Trivia==
+Size : {{Size|3x2}}
+
+Maximum number per island: ''unlimited''
+
+Available on these islands: {{Cost|island9|40px}}
+==Localization==
+{{L10n|en = Smokehouse|fr = Fumoir}}[[Category:Fisherman's Cove]]
+[[Category:Resource Production]]

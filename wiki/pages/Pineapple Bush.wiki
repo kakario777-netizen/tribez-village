@@ -1,0 +1,41 @@
+'''Pineapple Bush''' produces {{cost|food}} Food,{{cost|silkworm}} Silkworm and {{cost|juice}} Juice.<gallery>
+Pineapple.bush.quest.png
+</gallery>
+
+==Requirements==
+*[[Level]]: 33
+*[[Main Building]]: Level ??
+*Quests to unlock :  Buy the  [[Farmer's Bay#Pineapple Bush Area|Pineapple Bush Area]] and Restore the warmed Pineapple Bush.
+
+==Cost==
+*{{cost|seed}} 5
+*{{cost|dressing}} 4
+*{{cost|gold}} 1,000
+
+==Income==
+*{{cost|food}} 15, {{cost|silkworm}} 1, {{cost|juice}} 1 and {{cost|exp}} 3 every 45:00.
+*Does not always give juice and doesn't give silkworms unless you have the silk farm building.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 2
+
+==Trivia==
+*Size: {{Size|1x1}}
+*Build Time: Instant
+*After harvesting 3 times, {{cost|time}}1:00:00 and {{cost|dressing}} 1 are needed to rejuvenate the plant.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 2
+*Available on these islands: {{cost|island8|30px}}
+*Maximum allowed:  20
+
+==Localization==
+{{l10n
+|en=Pineapple Bush
+|ru=
+|de=Ananasstrauch
+|fr=Arbuste à ananas
+|es=Arbusto de piñas
+|it=Pianta di ananas
+|zh={{tip|菠萝灌木丛|Bōluó guànmùcóng}}
+|ko=파인애플 덤블
+|ja=
+|pt=
+}}[[Category:Resource Production]]
+[[Category:Farmer's Bay]]

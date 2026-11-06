@@ -1,0 +1,45 @@
+Crusher. A huge powerful piece of equipment that produces Cut Stone.
+
+==Requirements==
+*[[Level]]: N/A
+*[[Main Building]]: Level N/A
+==Construction==
+
+* Costs $9.99
+
+== Income ==
+{| class="article-table"
+! rowspan="2" |Level
+! rowspan="2" |Cost for upgrade
+(only once)
+! rowspan="2" |{{Cost|time}}
+!Income
+|-
+!{{Cost|cut stone}}
+|-
+|1
+|{{Cost|gem}} 45
+|2:00:00
+|90
+|-
+|2
+|{{Cost|gem}} 50
+|2:00:00
+|120
+|-
+|3
+|{{Cost|gem}} 75
+|2:00:00
+|160
+|}
+
+== Trivia ==
+* Size: {{Size|4x4}}
+* Maximum number per island: ??
+* Available on these islands: ??
+
+== Localization ==
+
+{{L10n|en = Crusher|fr = }}
+[[Category:Resource Production]]
+[[Category:Premium Building Options]]

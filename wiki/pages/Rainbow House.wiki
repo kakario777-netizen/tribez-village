@@ -1,0 +1,122 @@
+'''Rainbow House.''' An incredibly comfortable residential building for creative types. Even the building material is an inspiration. Adds 2 villagers.
+<gallery width="250" orientation="[right]">
+RainbowHouseLevel1.jpg|right|Level 1
+RainbowHouseLevel2.jpg|right|Level 2
+RainbowHouseLevel3.jpg|right|Level 3
+RainbowHouseLevel4.png|right|Level 4
+RainbowHouseLevelElite.png|right|Elite
+RainbowHouseLevelExclusive.png|right|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 21
+*[[Main Building]]: Level 8
+*quest to unlock : Wind Melody : find 7 Melody Wind into the [[Shaman Shop]] and find 4 Rocking Chairs into the [[Furniture Shop]].
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:225px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:145px;" |Income
+! scope="col" style="width:37px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 350
+| style="padding:6px 2px;" |{{cost|frrainbow}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+|{{cost|gem}} 12
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250 
+| style="padding:6px 2px;" |{{cost|frrainbow}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 450
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 350
+| style="padding:6px 2px;" |{{cost|frrainbow}} 600
+| style="padding:6px 2px;" |{{cost|gold}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 8
+|-
+| align="center" |4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|frrainbow}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 10
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:60px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+|{{cost|gold}} 40/hr
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 175
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 75
+|{{cost|gold}} 58.3/hr
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 330
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 85
+|{{cost|gold}} 110/hr
+|-
+| align="center" |4
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 480
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 160/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Rainbow House
+|ru=
+|de=Regenbogenhaus
+|fr=Maison arc-en-ciel
+|es=Casa iridiscente
+|it=Casa arcobaleno
+|zh={{tip|彩虹屋|Cǎihóng wū}}
+|ko=무지개 집
+|ja=
+|pt=
+}}
+[[Category:Rainbow Update 2017]]
+[[Category:Houses]]

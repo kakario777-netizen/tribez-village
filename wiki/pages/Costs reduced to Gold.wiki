@@ -1,0 +1,1648 @@
+<gallery columns="5" spacing="medium" orientation="square" widths="110" position="center">
+Gold.pile.small.quest.png
+Gold.pile.medium.quest.png
+Gold.nuggets.quest.png
+Gold.pile.large.quest.png
+Gold.vein.quest.png
+</gallery>Since even the prehistoric Tribéziens already knew {{Cost|gold}}gold and could not do anything without it, let's have fun reducing everything to this value.
+
+The purpose of this page is to allow or facilitate future comparisons between the various businesses
+
+== [[Resources]] stocked in [[Warehouse]] ==
+Note :
+* Building construction costs are not included in these calculations
+* The number of workers required is not taken into account
+
+* When times are specified, this is purely indicative
+* Resources are presented in order of warehouses
+* Calculations are based from Resources Productions Buildings pages on wiki.
+* The 2 values kept for calculations are the cheapest and that of long-term deals, as the latter are often used for [[Dino Race|inter-clan races]] or night production.
+
+=== Food ===
+{| class="article-table"
+|+ 
+|-
+!
+!
+!Where ?
+!{{Cost|time}}
+!Cost {{Cost|gold}}for one unit{{Cost|food}}
+!Commentary
+|-
+| rowspan="12" |{{Cost|	food|40px}}
+| rowspan="12" |Food
+| rowspan="4" |[[Patch]] regular
+| style="text-align:right;" |3.00
+|'''0.47'''
+| rowspan="4" |Limited to 6 / island
+'''Cheaper''' and faster regardless of the deals
+
+'''0.47''' will be one of the 2 values used for the other calculations
+|-
+| style="text-align:right;" |30.00
+|0.80
+|-
+| style="text-align:right;" |1.00.00
+|1.00
+|-
+| style="text-align:right;" |1.30.00
+|0.93
+|-
+| rowspan="4" |[[Patch]] elite
+| style="text-align:right;" |3.00
+|0.37
+| rowspan="4" |Cost Gem
+|-
+| style="text-align:right;" |30.00
+|0.63
+|-
+| style="text-align:right;" |1.00.00
+|0.80
+|-
+|1.30.00
+|0.74
+|-
+| rowspan="4" |[[Patch]] exclusive
+| style="text-align:right;" |3.00
+|0.30
+| rowspan="4" |Cost Gem
+|-
+| style="text-align:right;" |30.00
+|0.53
+|-
+|1.00.00
+|0.66
+|-
+|1.30.00
+|0.62
+|-
+| rowspan="4" |{{Cost|food|40}}
+| rowspan="4" |Food
+| rowspan="4" |[[Pig Farm]]
+| style="text-align:right;" |30.00
+|1.67
+| rowspan="4" |quiet
+
+'''1.60''' will be one of the 2 values used for the other calculations
+|-
+|1.00.00
+|2.00
+|-
+|2.00.00
+|1.87
+|-
+|4.00.00
+|'''1.60'''
+|-
+| rowspan="12" |{{Cost|food|40}}
+| rowspan="12" |Food
+| rowspan="4" |[[Garden]] regular
+| style="text-align:right;"|20.00
+|2.00
+| rowspan="4" |Limited to 6
+Only on Farmers' bay
+
+A highly improved version of Patch and Pig Farm : more expensive but faster
+|-
+| style="text-align:right;"|45.00
+|2.33
+|-
+|1.30.00
+|2.13
+|-
+|2.00.00
+|2.09
+|-
+| rowspan="4" |[[Garden]] elite
+| style="text-align:right;"|20.00
+|1.59
+| rowspan="4" |Cost Gem
+Only on farmers' bay
+|-
+| style="text-align:right;"|45.00
+|1.86
+|-
+|1.30.00
+|1.70
+|-
+|2.00.00
+|1.67
+|-
+| rowspan="4" |[[Garden]] exclusive
+| style="text-align:right;"|20.00
+|1.33
+| rowspan="4" |Cost Gem
+Only on farmers' bay
+|-
+| style="text-align:right;"|45.00
+|1.55
+|-
+|1.30.00
+|1.37
+|-
+|2.00.00
+|1.39
+|-
+| rowspan="4" |{{Cost|food|40}}
+| rowspan="4" |Food
+| rowspan="4" |[[Turkey Farm]]
+| style="text-align:right;"|30.00
+|1.00
+| rowspan="4" |Cost Gem
+Slightly improved Pig Farm
+|-
+|1.00.00
+|1.67
+|-
+|2.00.00
+|1.61
+|-
+|8.00.00
+|1.40
+|-
+| rowspan="4" |{{Cost|food|40}}
+| rowspan="4" |Food
+| rowspan="4" |[[Apiary]]
+| style="text-align:right;"|15.00
+|1.25
+| rowspan="4" |Cost Gem
+
+Another slightly improved Pig Farm
+|-
+|1.00.00
+|2.14
+|-
+|2.00.00
+|1.80
+|-
+|8.00.00
+|1.54
+|-
+| rowspan="4" |{{Cost|food|40}}
+| rowspan="4" |Food
+| rowspan="4" |[[Greenhouse]]
+| style="text-align:right;"|15.00
+|42.88
+| rowspan="4" |Cost Gem
+'''The worst ! also requires 3 workers''' !
+|-
+| style="text-align:right;"|30.00
+|30.00
+|-
+|1.00.00
+|40.00
+|-
+|2.00.00
+|48.00
+|}
+
+=== Wood ===
+{| class="article-table"
+!
+!
+!Where ?
+!{{Cost|time}}
+!Cost {{Cost|gold}} for one unit {{Cost|wood}}
+!Commentary
+|-
+| rowspan="4" |{{Cost|wood|40px}}
+| rowspan="4" |Wood
+| rowspan="4" |[[Forester's Hut]]
+|3.00
+|'''1.33'''
+|'''efficient and cheap'''
+'''1.33''' will be one of the 2 values used for the other calculations
+|-
+|30.00
+|1.66
+|
+|-
+|1.00.00
+|1.80
+|
+|-
+|2.00.00
+|'''2.00'''
+|'''quiet but expensive'''
+'''2.00 '''will be one of the 2 values used for the other calculations
+|}
+
+=== Stone ===
+{| class="article-table"
+!
+!
+!Where ?
+!{{Cost|time}}
+!Cost {{Cost|gold}} for one unit {{Cost|stone}}
+!Commentary
+|-
+| rowspan="4" |{{Cost|stone|40px}}
+| rowspan="4" |Stone
+| rowspan="4" |[[Quarry]]
+|15.00
+|3.00
+|
+|-
+|1.00.00
+|'''2.78'''
+|'''cheaper way'''
+'''2.78''' will be one of the 2 values used for the other calculations
+|-
+|2.00.00
+|3.11
+|
+|-
+|3.00.00
+|'''3.33'''
+|'''expensive''' but quiet
+'''3.33''' will be one of the 2 values used for the other calculations
+|}
+
+=== Lumber ===
+{| class="article-table"
+!
+!Where ?
+!{{Cost|time}}
+!Cost {{Cost|wood}} per unit {{Cost|lumber}}
+!Cost {{Cost|gold}} per unit {{Cost|lumber}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|lumber|40px}}
+| rowspan="8" |[[Lumber Mill]]
+| rowspan="2" |30.00
+| rowspan="2" |2.00
+|2x1.33='''2.66'''
+|
+'''Cheaper way'''
+
+'''2.66''' will be one of the 2 values used for the other calculations
+|-
+|2x2=4.00
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |2.40
+|2.4x1.33=3.19
+|
+|-
+|2.4x2=4.80
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |2.78
+|2.78x1.33=3.70
+|
+|-
+|2.78x2=5.56
+|
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |2.81
+|2.81x1.33=3.74
+|1 additional worker required per Lumber Mill
+|-
+|2.81x2='''5.62'''
+|1 additional worker required per Lumber Mill,
+'''expensive'' way'''''
+
+'''5.62''' will be one of the 2 values used for the other calculations
+|}
+Note : the biggest price difference comes from the choice of {{Cost|wood}}wood production.
+
+=== Sun Tile ===
+{| class="article-table"
+!
+!Where
+!{{Cost|time}}
+!
+Cost {{Cost|food}} per unit {{Cost|suntile}}
+!
+Cost {{Cost|wood}} per unit {{Cost|suntile}}
+!
+Cost {{Cost|lumber}} per unit {{Cost|suntile}}
+!Cost {{Cost|gold}} per unit {{Cost|suntile}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|suntile|40px}}
+| rowspan="8" |[[Sun Tree]]
+| rowspan="2" |30.00
+| rowspan="2" |2.00
+| rowspan="2" |1.60
+| rowspan="2" |1.60
+|2x0.47+1.6x1.33+1.6x2.66
+='''7.32'''
+|'''cheaper way''''''7.32''' will be one of the 2 values used for the other calculations
+|-
+|2x1.6+1.6x2+1.6x5.62
+=15.39
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |2.00
+| rowspan="2" |1.60
+| rowspan="2" |1.80
+|2x0.47+1.6x1.33+1.8x2.66
+=7.86
+|1 additional worker required 
+|-
+|2x1.6+1.6x2+1.8x5.62
+=16.52
+|1 additional worker required 
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |1.67
+| rowspan="2" |1.67
+| rowspan="2" |2.22
+|1.67x0.47+1.67x1.33
++2.22x2.66
+=8.91
+|1 additional worker required 
+|-
+|1.67x1.6+1.67x2
++2.22x5.62
+=18.49
+|'''expensive way'''1 additional worker required 
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |1.56
+| rowspan="2" |1.56
+| rowspan="2" |2.19
+|1.56x0.47+1.56x1.33
++2.19x2.66
+=8.63
+|2 additional workers required 
+|-
+|1.56x1.6+1.56x2
++2.19x5.62
+='''17.92'''
+|
+2 additional workers required 
+
+'''17.92''' will be one of the 2 values used for the other calculations
+|}
+
+=== Cut Stone ===
+Not to weigh down the table, only 2 values are retained for {{Cost|stone}} and {{Cost|food}}
+{| class="article-table"
+!
+!Where ?
+!{{Cost|time}}
+!cost {{Cost|stone}} per unit {{Cost|cut stone}}
+!cost {{Cost|food}} per unit {{Cost|cut stone}}
+!cost {{Cost|gold}} per unit {{Cost|cut stone}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|cut stone|40px}}
+| rowspan="8" |[[Stone Processing Mill]]
+| rowspan="2" |30.00
+| rowspan="2" |2.00
+| rowspan="2" |2.00
+|2x2.78+2x0.47='''6.50'''
+|'''cheaper''' '''way'''
+'''6.5''' will be one of the 2 values used for the other calculations
+|-
+|2x3.33+2x1.60=9.86
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |2.40
+| rowspan="2" |2.00
+|2.4x2.78+2x0.47=7.61
+|
+|-
+|2.4x3.33+2x1.6=11.19
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |2.78
+| rowspan="2" |1.67
+|2.78x2.78+1.67x0.47=8.51
+|
+|-
+|2.78x3.33+1.67x1.6=11.93
+|'''expensive''' '''way'''
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |2.81
+| rowspan="2" |1.56
+|2.81x2.78+1.56x0.47=8.55
+|2 additional {{Cost|worker}}
+|-
+|2.81x3.33+1.56x1.6='''11.85'''
+|2 additional {{Cost|worker}}
+'''11.85''' will be one of the 2 values used for the other calculations
+|}
+Note : from simple to double for the 2 retained values
+
+=== Frozen Rainbow ===
+{| class="article-table"
+!
+!Where ?
+!{{Cost|time}}
+!Cost {{Cost|suntile}} per unit {{Cost|frrainbow}}
+!Cost {{Cost|cut stone}} per unit {{Cost|frrainbow}}
+!
+Cost {{Cost|gold}} per unit {{Cost|frrainbow}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|frrainbow|40px}}
+| rowspan="8" |[[Alchemy Lab]]
+| rowspan="2" |30.00
+| rowspan="2" |0.83
+| rowspan="2" |1.17
+|0.83x7.32+1.17x6.5
+=13.68
+|Cheap and fast
+|-
+|0.83x17.92+1.17x11.85
+=28.74
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |0.81
+| rowspan="2" |1.18
+|0.81x7.32+1.18x6.5
+
+='''13.60'''
+|'''cheaper way'''
+
+'''13.60''' will be one of the 2 values used for the other calculations
+|-
+|0.81x17.92+1.18x11.85
+=28.50
+|
+|-
+| rowspan="2" |2.30.00
+| rowspan="2" |0.83
+| rowspan="2" |1.25
+|0.83x7.32+1.25x6.5
+
+=14.20
+|
+|-
+|0.83x17.92+1.25x11.85
+=29.69
+|
+|-
+| rowspan="2" |6.00.00
+| rowspan="2" |1.13
+| rowspan="2" |1.50
+|1.13x7.32+1.5x6.5
+
+=18.02
+|1 additional {{Cost|worker}}required
+|-
+|1.13x17.92+1.5x11.85
+='''38.02'''
+|1 additional {{Cost|worker}}required
+'''expensive way'''
+
+'''38.02''' will be one of the 2 values used for the other calculations
+|}
+
+=== Marble ===
+{| class="article-table"
+!
+!Where?
+!{{Cost|time}}
+!
+Cost {{Cost|gold}} per unit {{Cost|marble}}
+!Commentary
+|-
+| rowspan="4" |{{Cost|marble|40px}}
+| rowspan="4" |[[Marble Pit]]
+|1.00.00
+|'''15'''
+| rowspan="2" |allways 3 {{Cost|worker}} required
+
+'''15''' will be one of the 2 values used for the other calculations
+|-
+|2.00.00
+|'''15'''
+|-
+|4.00.00
+|17.14
+|allways 3 {{Cost|worker}} required
+
+'''expensive way'''
+|-
+|8.00.00
+|'''16'''
+|allways 3 {{Cost|worker}} required
+
+'''16''' will be one of the 2 values used for the other calculations
+|}
+
+=== Jewel ===
+{| class="article-table"
+!
+!Where?
+!{{Cost|time}}
+!
+Cost {{Cost|marble}} per unit {{Cost|jewel}}
+!
+Cost {{Cost|frrainbow}} per unit {{Cost|jewel}}
+!
+Cost {{Cost|gold}} per unit {{Cost|jewel}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|jewel|40px}}
+| rowspan="8" |[[Faceting Shop]]
+| rowspan="2" |45.00
+| rowspan="2" |1.25
+| rowspan="2" |0.5
+|1.25x15+0.5x13.6
+
+='''25.55'''
+|'''cheaper way'''
+
+'''25.55''' will be one of the 2 values used for the other calculations
+|-
+|1.25x16+0.5x38.02
+
+=39.01
+|
+|-
+| rowspan="2" |1.30.00
+| rowspan="2" |1.33
+| rowspan="2" |0.53
+|1.33x15+0.53x13.6
+=27.16
+|
+|-
+|1.33x16+0.53x38.02
+=41.43
+|
+|-
+| rowspan="2" |3.30.00
+| rowspan="2" |1.56
+| rowspan="2" |0.63
+|1.56x15+0.63x13.6
+
+=31.97
+|
+|-
+|1.56x16+0.63x38.02
+
+=48.91
+|
+|-
+| rowspan="2" |5.00.00
+| rowspan="2" |1.82
+| rowspan="2" |0.80
+|1.82x15+0.8x13.6
+=38.18
+|1 additional {{Cost|worker}} required
+|-
+|1.82x16+0.8x38.02
+='''59.54'''
+|1 additional {{Cost|worker}} required
+
+'''expensive way'''
+
+'''59.54 '''will be one of the 2 values used for the other calculations
+|}
+
+=== Eternal Ice ===
+{| class="article-table"
+!
+!
+where
+!
+{{Cost|time}}
+!
+Cost {{Cost|food}} per unit {{Cost|eternal ice}}
+!
+Cost {{Cost|wood}}per unit {{Cost|eternal ice}}
+!
+Cost {{Cost|lumber}}per unit {{Cost|eternal ice}}
+!Cost {{Cost|gold}} per unit {{Cost|eternal ice}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|eternal ice|40px}}
+| rowspan="8" |[[Ice Factory]]
+| rowspan="2" |1.00.00
+| rowspan="2" |2.18
+| rowspan="2" |1.45
+| rowspan="2" |0.91
+|2.18x0.47+1.45x1.33
++0.91x2.66
+
+='''5.37'''
+|'''cheaper way'''
+
+'''5.37''' will be one of the 2 values used for the other calculations
+|-
+|2.18x1.6+1.45x2
++0.91x5.62
+
+=11.50
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |2.30
+| rowspan="2" |1.50
+| rowspan="2" |1.10
+|2.3x0.47+1.5x1.33
++1.1x2.66
+
+=6.00
+|
+|-
+|2.3x1.6+1.5x2
++1.1x5.62
+
+=12.86
+|
+|-
+| rowspan="2" |3.30.00
+| rowspan="2" |2.47
+| rowspan="2" |1.65
+| rowspan="2" |1.18
+|2.47x0.47+1.65x1.33
++1.18x2.66
+
+=6.49
+|
+|-
+|2.47x1.6+1.65x2
++1.18x5.62
+
+=13.88
+|
+|-
+| rowspan="2" |5.00.00
+| rowspan="2" |2.61
+| rowspan="2" |1.83
+| rowspan="2" |1.30
+|2.61x0.47+1.83x1.33
++1.3x2.66
+
+=7.12
+|1 additional {{Cost|worker}} required
+|-
+|2.61x1.6+1.83x2
++1.3x5.62
+
+='''15.14'''
+|1 additional {{Cost|worker}} required
+
+'''expensive way'''
+
+'''15.14 ''' will be one of the 2 values used for the other calculations
+|}
+
+=== Sand ===
+{| class="article-table"
+!
+!Where
+!{{Cost|time}}
+!
+Cost {{Cost|gold}} per unit {{Cost|sand}}
+!Commentary
+|-
+| rowspan="4" |{{Cost|sand|40px}}
+| rowspan="4" |[[Sand Pit]]
+|30.00
+|30
+|'''expensive way'''
+|-
+|2.00.00
+|'''26.67'''
+|
+|-
+|3.00.00
+|'''26.67'''
+|'''26.67''' will be the only one value used for the other calculations
+|-
+|6.00.00
+|'''26.67'''
+|1 additional {{Cost|worker}} required
+|}
+
+=== Cut Marble ===
+{| class="article-table"
+!
+!Where
+!{{Cost|time}}
+!
+Cost {{Cost|marble}} per unit {{Cost|cut marble}}
+!
+Cost {{Cost|sand}} per unit {{Cost|cut marble}}
+!
+Cost {{Cost|food}}per unit {{Cost|cut marble}}
+!Cost {{Cost|gold}} per unit {{Cost|cut marble}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|cut marble|40px}}
+| rowspan="8" |[[Marble Processing Mill]]
+| rowspan="2" |1.00.00
+| rowspan="2" |2.00
+| rowspan="2" |1.20
+| rowspan="2" |4.00
+|2x15+1.2x26.67
++4x0.47
+='''63.88'''
+|'''cheaper way'''
+
+'''63.88 ''' be one of the 2 values used for the other calculations
+|-
+|2x16+1.2x26.67
++4x1.6
+=70.40
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |2.40
+| rowspan="2" |1.20
+| rowspan="2" |4.00
+|2.4x15+1.2x26.67
++4x0.47
+
+=69.88
+|
+|-
+|2.4x16+1.2x26.67
++4x1.6
+
+=76.80
+|
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |2.22
+| rowspan="2" |1.33
+| rowspan="2" |3.89
+|2.22x15+1.33x26.67
++3.89x0.47
+
+=70.60
+|
+|-
+|2.22x16+1.33x26.67
++3.89x1.6
+
+=77.22
+|'''expensive way'''
+|-
+| rowspan="2" |8.00.00
+| rowspan="2" |2.19
+| rowspan="2" |1.25
+| rowspan="2" |3.13
+|2.19x15+1.25x26.67
++3.13x0.47
+
+=67.66
+|1 additional {{Cost|worker}} required
+|-
+|2.19x16+1.25x26.67
++3.13x1.6
+
+='''73.39'''
+|1 additional {{Cost|worker}} required
+'''73.39 '''will be one of the 2 values used for the other calculations
+|}
+
+=== Runestone ===
+{| class="article-table"
+!
+!Where
+!
+{{Cost|time}}
+!
+Cost {{Cost|stone}} per unit {{Cost|runestone}}
+!
+Cost {{Cost|cut stone}} per unit {{Cost|runestone}}
+!
+Cost {{Cost|gold}} per unit {{Cost|runestone}}
+!Commentary
+|-
+| rowspan="16" |{{Cost|runestone|35px}}
+| rowspan="8" |[[Tree of Dreaming]]
+| rowspan="2" |45.00
+| rowspan="2" |1.11
+| rowspan="2" |0.89
+|1.11x2.78+0.89x6.5
+
+='''8.87'''
+|'''cheaper way'''
+
+'''8.87 '''will be one of the 2 values used for the other calculations
+|-
+|1.11x3.33+0.89x11.85
+=14.24
+|
+|-
+| rowspan="2" |1.30.00
+| rowspan="2" |1.11
+| rowspan="2" |0.89
+|1.11x2.78+0.89x6.5
+
+='''8.87'''
+|'''cheaper way'''
+|-
+|1.11x3.33+0.89x11.85
+
+=14.24
+|
+|-
+| rowspan="2" |3.30.00
+| rowspan="2" |1.25
+| rowspan="2" |1.00
+|1.25x2.78+1x6.5
+=9.98
+|
+|-
+|1.25x3.33+1x11.85
+
+=16.01
+|
+|-
+| rowspan="2" |7.00.00
+| rowspan="2" |1.43
+| rowspan="2" |1.14
+|1.43x2.78+1.14x6.5
+
+=11.39
+|1 additional {{Cost|worker}} required
+|-
+|1.43x3.33+1.14x11.85
+
+='''18.27'''
+|1 additional {{Cost|worker}} required
+'''expensive way'''
+
+'''18.27''' ''' '''will be one of the 2 values used for the other calculations
+|-
+| rowspan="8" |[[Ancestral Altar]]
+| rowspan="2" |15.00
+| rowspan="2" |0.75
+| rowspan="2" |0.60
+|0.75x2.78+0.6x6.5
+='''5.99'''
+|Cost gems
+
+'''cheaper way'''
+|-
+|0.75x3.33+0.6x11.85
+=9.61
+|Cost gems
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |0.86
+| rowspan="2" |0.81
+|0.86x2.78+0.81x6.5
+=7.66
+|Cost gems
+|-
+|0.86x3.33+0.81x11.85
+=12.46
+|Cost gems
+|-
+| rowspan="2" |3.00.00
+| rowspan="2" |1.00
+| rowspan="2" |0.9
+|1x2.78+0.9x6.5
+=8.63
+|Cost gems
+|-
+|1x3.33+0.9x11.85
+=14.00
+|Cost gems
+|-
+| rowspan="2" |8.00.00
+| rowspan="2" |1.31
+| rowspan="2" |0.83
+|1.31x2.78+0.83x6.5
+=9.04
+|Cost gems
+1 additional {{Cost|worker}} required
+|-
+|1.31x3.33+0.83x11.85
+='''14.20'''
+|Cost gems
+1 additional {{Cost|worker}} required
+
+'''expensive way'''
+|}
+Note : with similar deals Ancestral Altar is cheaper than Tree of Dreaming and allways requires one less worker.
+
+=== Starclay ===
+{| class="article-table"
+!
+!Where
+!{{Cost|time}}
+!
+Cost {{Cost|food}} per unit {{Cost|starclay}}
+!
+Cost {{Cost|cut marble}} per unit {{Cost|starclay}}
+!
+Cost {{Cost|sand}} per unit {{Cost|starclay}}
+!Cost {{Cost|gold}} per unit {{Cost|starclay}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|starclay|40px}}
+| rowspan="8" |[[Starclay Factory]]
+| rowspan="2" |20.00
+| rowspan="2" |12.50
+| rowspan="2" |2.00
+| rowspan="2" |3.50
+|12.5x0.47+2x63.88
++3.5x26.67
+
+=5.875+127.76+93.345
+
+='''226.98'''
+|'''cheaper way'''
+
+'''226.98 '''will be one of the 2 values used for the other calculations
+|-
+|12.5x1.6+2x73.39
++3.5x26.67
+
+=20+146.78+93.345
+
+=260.13
+|
+|-
+| rowspan="2" |40.00
+| rowspan="2" |12.50
+| rowspan="2" |2.25
+| rowspan="2" |3.75
+|12.5x0.47+2.25x63.88
++3.75x26.27
+=5.875+143.73+100.01
+
+=249.62
+|
+|-
+|12.5x1.6+2.25x73.39
++3.75x26.67
+
+=20+165.1275+100.01
+
+=285.14
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |15.00
+| rowspan="2" |2.60
+| rowspan="2" |4.00
+|15x0.47+2.6x63.88
++4x26.67
+=7.05+166.088+106.68
+
+=279.82
+|
+|-
+|15x1.6+2.6x73.39
++4x26.67
+
+=24+190.814+106.68
+
+=321.49
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |16.67
+| rowspan="2" |3.00
+| rowspan="2" |5.00
+|16.67x0.47+3x63.88
++5x26.67
+=7.83+191.64+133.35
+
+=332.82
+|1 additional {{Cost|worker}} required
+|-
+|16.67x1.6+3x73.39
++5x26.67
+
+=26.672+220.17+133.35
+
+='''380.19'''
+|1 additional {{Cost|worker}} required
+'''expensive way'''
+
+'''cheaper way'''
+
+'''380.19 '''will be one of the 2 values used for the other calculations
+|}
+
+=== Fabric ===
+{| class="article-table"
+!
+!Where
+!{{Cost|time}}
+!
+Cost {{Cost|food}} per unit {{Cost|fabric}}
+!
+Cost {{Cost|silk}} per unit {{Cost|fabric}}
+!
+!Commentary
+|-
+| rowspan="8" |{{Cost|fabric|40px}}
+| rowspan="8" |[[Spinnery]]
+| rowspan="2" |3.00
+| rowspan="2" |4.00
+| rowspan="2" |0.12
+|
+|allways 3 {{Cost|worker}} required
+|-
+|
+|
+|-
+| rowspan="2" |20.00
+| rowspan="2" |2.50
+| rowspan="2" |0.31
+|
+|
+|-
+|
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |2.92
+| rowspan="2" |0.67
+|
+|
+|-
+|
+|
+|-
+| rowspan="2" |1.30.00
+| rowspan="2" |3.13
+| rowspan="2" |0.81
+|
+|
+|-
+|
+|
+|}
+
+=== Coral ===
+{| class="article-table"
+!
+!Where
+!{{Cost|time}}
+!cost  {{Cost|gold}} per unit {{Cost|coral}}
+!
+Cost {{Cost|marble}} per unit {{Cost|coral}}
+!
+cost {{Cost|gold}} per unit {{Cost|coral}} (total)
+!Commentary
+|-
+| rowspan="8" |{{Cost|coral|40px}}
+| rowspan="8" |[[Coral Mining]]
+| rowspan="2" |1.00.00
+| rowspan="2" |30
+| rowspan="2" |2
+|30+2x15='''60'''
+|'''60 '''will be the only one value used for the other calculations
+|-
+|30+2x16=62
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |30
+| rowspan="2" |1.88
+|30+1.88x15=58.20
+| rowspan="2" |'''cheaper way'''
+|-
+|30+1.88x16=60.08
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |34.29
+| rowspan="2" |1.79
+|34.29+1.79x15=61.14
+| rowspan="2" |'''expensive way'''
+|-
+|34.29+1.79x16=62.93
+|-
+| rowspan="2" |8.00.00
+| rowspan="2" |32
+| rowspan="2" |1.80
+|32+1.8x15=59
+|1 additional {{Cost|worker}} required
+|-
+|32+1.8x16=60.8
+|1 additional {{Cost|worker}} required
+|}
+
+=== Glass ===
+{| class="article-table"
+!
+!where
+!{{Cost|time}}
+!Cost {{Cost|sand}} per unit {{Cost|glass}}
+!
+Cost {{Cost|food}} per unit {{Cost|glass}}
+!Cost {{Cost|gold}} per unit {{Cost|glass}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|glass|40px}}
+| rowspan="8" |[[Laboratory]]
+| rowspan="2" |1.00.00
+| rowspan="2" |2.00
+| rowspan="2" |4.00
+|2x26.67+4x0.47
+='''55.22'''
+| rowspan="2" |'''cheaper way'''
+
+'''55.22''' will be one of the 2 values used for the other calculations
+|-
+|2x26.67+4x1.6
+=59.74
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |2.40
+| rowspan="2" |4.00
+|2.4x26.67+4x0.47
+=64.00
+|
+|-
+|2.4x26.67+4x1.6
+=70.40
+|
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |2.78
+| rowspan="2" |3.89
+|2.78x26.67+3.89x0.47
+=75.97
+| rowspan="2" |'''expensive way'''
+|-
+|2.78x26.67+3.89x1.6
+=80.36
+|-
+| rowspan="2" |8.00.00
+| rowspan="2" |2.19
+| rowspan="2" |3.13
+|2.19x26.67+3.13x0.47
+=59.88
+|1 additional {{Cost|worker}} required
+|-
+|2.19x26.67+3.13x1.6
+='''63.42'''
+|1 additional {{Cost|worker}} required
+'''63.42 '''will be one of the 2 values used for the other calculations
+|}
+
+=== Wool ===
+{| class="article-table"
+!
+!where
+!{{Cost|time}}
+!
+cost {{Cost|food}} per unit {{Cost|wool}}
+!
+cost {{Cost|milk}} per unit {{Cost|wool}}
+!cost {{Cost|gold}} per unit {{Cost|wool}}
+!Commentary
+|-
+| rowspan="4" |{{Cost|wool|40px}}
+| rowspan="4" |[[Sheep Farm]]
+|15.00
+|10.00
+|0.33
+|
+|
+|-
+|45.00
+|2.86
+|0.50
+|
+|
+|-
+|1.30.00
+|0.94
+|0.63
+|
+|1 additional {{Cost|worker}} required
+|-
+|2.00.00
+|2.08
+|0.63
+|
+|2 additional {{Cost|worker}} required
+|}
+
+=== Copper ===
+{| class="article-table"
+!
+!
+Where
+!
+{{Cost|time}}
+!
+Cost {{Cost|gold}} per unit {{Cost|copper}}
+!Commentary
+|-
+| rowspan="11" |{{Cost|copper|40px}}
+| rowspan="11" |[[Foundry]]
+| rowspan="2" |1.00.00
+| rowspan="2" |'''50.00'''
+| rowspan="2" |'''cheaper way''''''50.00 '''will be the only one value used for the other calculations
+|-
+|-
+|
+|
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |56.25
+| rowspan="2" |
+|-
+|-
+|
+|
+|
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |60.00
+| rowspan="2" |
+|-
+|-
+|
+|
+|
+|-
+| rowspan="2" |8.00.00
+| rowspan="2" |'''64.00'''
+| rowspan="2" |'''expensive way'''
+
+1 additional {{Cost|worker}} required
+
+'''64.00 '''will be the only one value used for the other calculations
+|-
+|}
+
+=== Lava Glass ===
+{| class="article-table"
+!
+!Where
+!
+{{Cost|time}}
+!
+Cost {{Cost|glass}} per unit {{Cost|lavaglass}}
+!
+Cost {{Cost|coral}} per unit {{Cost|lavaglass}}
+!
+Cost {{Cost|gold}} per unit {{Cost|lavaglass}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|lavaglass|40px}}
+| rowspan="8" |[[Lava Well]]
+| rowspan="2" |30.00
+| rowspan="2" |0.57
+| rowspan="2" |1.71
+|0.57x55.22+1.71x60
+
+=134.08
+|
+|-
+|0.57x63.42+1.71x60
+=138.75
+|
+|-
+| rowspan="2" |1.00.00
+| rowspan="2" |0.58
+| rowspan="2" |1.67
+|0.58x55.22+1.67x60
+='''132.23'''
+|'''cheaper way'''
+
+'''132.23 '''will be one of the 2 values used for the other calculations
+|-
+|0.58x63.42+1.67x60
+=136.98
+|
+|-
+| rowspan="2" |2.30.00
+| rowspan="2" |0.62
+| rowspan="2" |1.85
+|0.62x55.22+1.85x60
+=145.24
+|
+|-
+|0.62x63.42+1.85x60
+
+=150.32
+|
+|-
+| rowspan="2" |6.00.00
+| rowspan="2" |0.60
+| rowspan="2" |2.20
+|0.6x55.22+2.2x60
+=165.13
+|1 additional {{Cost|worker}} required
+|-
+|0.6x63.42+2.2x60
+
+='''170.52'''
+|'''expensive way'''
+
+1 additional {{Cost|worker}} required
+
+'''170.52 '''will be one of the 2 values used for the other calculations
+
+|}
+
+=== Paint ===
+{| class="article-table"
+!
+!Where
+!
+{{Cost|time}}
+!
+Cost {{Cost|coral}} per unit {{Cost|paint}}
+!
+Cost {{Cost|food}} per unit {{Cost|paint}}
+!
+Cost {{Cost|gold}} per unit {{Cost|paint}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|paint|40px}}
+| rowspan="8" |[[Paint Factory]]
+| rowspan="2" |1.00.00
+| rowspan="2" |3.20
+| rowspan="2" |4.00
+|3.2x60+4x0.47
+='''193.88'''
+|'''cheaper way'''
+
+'''193.88''' will be one of the 2 values used for the other calculations
+|-
+|3.2x60+4x1.6
+=198.40
+|
+|-
+| rowspan="2" |2.00.00
+| rowspan="2" |3.20
+| rowspan="2" |4.00
+|3.2x60+4x0.47
+
+='''193.88'''
+|'''cheaper way'''
+
+'''193.88''' will be one of the 2 values used for the other calculations
+|-
+|3.2x60+4x1.6
+=198.40
+|
+|-
+| rowspan="2" |4.00.00
+| rowspan="2" |3.56
+| rowspan="2" |3.89
+|3.56x60+3.89x0.47
+
+=215.43
+|
+|-
+|3.56x60+3.89x1.6
+=219.82
+|
+|-
+| rowspan="2" |8.00.00
+| rowspan="2" |4.00
+| rowspan="2" |3.13
+|4x60+3.13x0.47
+=241.47
+|1 additional {{Cost|worker}} required
+|-
+|4x60+3.13x1.6
+='''245.00'''
+|1 additional {{Cost|worker}} required
+'''expensive way'''
+
+'''245.00''' will be one of the 2 values used for the other calculations
+|}
+
+=== Coal ===
+{| class="article-table"
+!
+!
+Where
+!
+{{Cost|time}}
+!
+Cost {{Cost|lumber}} per unit {{Cost|coal}}
+!
+Cost {{Cost|food}} per unit {{Cost|coal}}
+!
+Cost {{Cost|gold}} per unit {{Cost|coal}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|coal|40px}}
+| rowspan="8" |[[Coal Workshop]]
+| rowspan="2" |40.00
+| rowspan="2" |2.50
+| rowspan="2" |1.88
+|2.5x2.66+1.88x0.47
+
+='''7.53'''
+|'''cheaper way'''
+
+'''7.53 '''will be one of the 2 values used for the other calculations
+|-
+|2.5x5.62+1.88x1.6
+=17.06
+|
+|-
+| rowspan="2" |1.20.00
+| rowspan="2" |2.50
+| rowspan="2" |1.88
+|2.5x2.66+1.88x0.47
+
+='''7.53'''
+|'''cheaper way'''
+
+'''7.53 '''will be one of the 2 values used for the other calculations
+|-
+|2.5x5.62+1.88x1.6
+
+=17.06
+|
+|-
+| rowspan="2" |2.40.00
+| rowspan="2" |2.67
+| rowspan="2" |1.67
+|2.67x2.66+1.67x0.47
+
+=7.89
+| rowspan="2" |'''expensive way'''
+|-
+|2.67x5.62+1.67x1.6
+
+=17.68
+|-
+| rowspan="2" |6.00.00
+| rowspan="2" |2.60
+| rowspan="2" |1.60
+|2.6x2.66+1.6x0.47
+
+=7.68
+|1 additional {{Cost|worker}} required
+|-
+|2.6x5.62+1.6x1.6
+
+='''17.17'''
+|1 additional {{Cost|worker}} required
+'''17.17 '''will be one of the 2 values used for the other calculations
+|}
+
+=== Polunarium ===
+{| class="article-table"
+|+
+!
+!
+Where
+!
+{{Cost|time}}
+!
+Cost {{Cost|copper}} per unit {{Cost|polunarium}}
+!
+Cost {{Cost|coal}} per unit {{Cost|polunarium}}
+!
+Cost {{Cost|food}} per unit {{Cost|polunarium}}
+!
+Cost {{Cost|gold}} per unit {{Cost|polunarium}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|polunarium|40px}}
+| rowspan="8" |[[Polunarium Foundry|Polunarium ]]
+
+[[Polunarium Foundry|Foundry]]
+| rowspan="2" |45.00
+| rowspan="2" |2.00
+| rowspan="2" |3.20
+| rowspan="2" |4.00
+|2x50+3.2x7.53
++4x0.47
+='''126.30'''
+|'''Cheaper way'''
+
+'''126.30''' ''' '''will be one of the 2 values used for the other calculations
+|-
+|2x64+3.2x17.17
++4x1.6
+=189.34
+|
+|-
+| rowspan="2" |1.30.00
+| rowspan="2" |2.40
+| rowspan="2" |3.20
+| rowspan="2" |4.00
+|2.4x50+3.2x7.53
++4x0.47
+=146.30
+| rowspan="2" |'''expensive way'''
+|-
+|2.4x64+3.2x17.17
++4x1.6
+=214.94
+|-
+| rowspan="2" |3.00.00
+| rowspan="2" |2.22
+| rowspan="2" |3.56
+| rowspan="2" |3.89
+|2.22x50+3.56x7.53
++3.89x0.47
+=139.66
+|
+|-
+|2.22x64+3.56x17.17
++3.89x1.6
+=209.43
+|
+|-
+| rowspan="2" |6.24.00
+| rowspan="2" |2.19
+| rowspan="2" |4.00
+| rowspan="2" |3.13
+|2.19x50+4x7.53
++3.13x0.47
+=141.09
+|1 additional {{Cost|worker}} required
+|-
+|2.19x64+4x17.17
++3.13x1.6
+='''213.85'''
+|1 additional {{Cost|worker}} required
+213.85''' '''will be one of the 2 values used for the other calculations
+|}
+
+=== Moon Graphite ===
+{| class="article-table"
+!
+!Where
+!
+{{Cost|time}}
+!Cost {{Cost|food}} per unit {{Cost|moon graphite}}
+!Cost {{Cost|coal}} per unit {{Cost|moon graphite}}
+!
+Cost {{Cost|polunarium}} per unit {{Cost|moon graphite}}
+!
+Cost {{Cost|gold}} per unit {{Cost|moon graphite}}
+!Commentary
+|-
+| rowspan="8" |{{Cost|moon graphite|40px}}
+| rowspan="8" |[[Moon Press]]
+| rowspan="2" |25.00
+| rowspan="2" |4.17
+| rowspan="2" |3.33
+| rowspan="2" |1.67
+|4.17x0.47+3.33x7.53
++1.67x126.3
+
+=237.96
+|
+|-
+|4.17x1.6+3.33x17.17
++1.67x213.85
+=420.98
+|
+|-
+| rowspan="2" |45.00
+| rowspan="2" |4.44
+| rowspan="2" |3.33
+| rowspan="2" |1.56
+|4.44x0.47+3.33x7.53
++1.56x126.3
+
+='''224.19'''
+| rowspan="2" |'''cheaper way'''
+|-
+|4.44x1.6+3.33x17.17
++1.56x213.85
+=397.89
+|-
+| rowspan="2" |1.30.00
+| rowspan="2" |5.33
+| rowspan="2" |3.60
+| rowspan="2" |1.60
+|5.33x0.47+3.6x7.53
++1.6x126.3
+=231.69
+|
+|-
+|5.33x1.6+3.6x17.17
++1.6x213.85
+=412.50
+|
+|-
+| rowspan="2" |3.00.00
+| rowspan="2" |5.17
+| rowspan="2" |3.10
+| rowspan="2" |1.86
+|5.17x0.47+3.1x7.53
++1.86x126.3
+=260.70
+| rowspan="2" |1 additional {{Cost|worker}} required
+'''expensive way'''
+|-
+|5.17x1.6+3.1x17.17
++1.86x213.85
+='''459.26'''
+|}
+
+== Localization ==
+{{L10n|en = Costs reduced to gold|fr = coûts relatifs en or}}[[Category:Resource Production]]

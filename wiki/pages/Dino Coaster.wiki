@@ -1,0 +1,164 @@
+'''Dino Coaster.''' Riding this coaster gives you a wild thrill. An excellent business opportunity.<gallery>
+DinoCoasterRegularOnDeal.png|Regular on Deal
+DinoCoasterEliteOnDeal.png|Elite on Deal
+
+</gallery>
+==Requirements==
+*[[Level]]: 65
+*[[Main Building]]: Level 13
+*{{cost|island7|35px}} [[Christmas_Update_2013#New_Quests.21_for_Piedmont_Lands|Quest]] ''Find Item'' required to unlock: "A Lucrative Business"
+**Find 3 Ticket Punches in the [[Hotel]]
+**Find 6 Attraction Tickets in the [[Subway Cart]]
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! scope="col" style="width:20px;"|Lvl
+!align=center width="17px"|{{cost|level}}
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:204px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:100px;"|Income
+! align=center scope="col" style="width:55px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=center|65
+|align=right|13:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|polunarium}} 450
+|style="padding:6px 2px;"|{{cost|gold}} 3.5M
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 6
+|align=left|{{cost|exp}} 750 {{cost|happy}} 600
+| align="left" |{{cost|gem}} 26
+|-
+|align=center|2
+|align=center|??
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|polunarium}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 1M
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 6
+|align=left|{{cost|gold}} 50 {{cost|exp}} ??
+| align="left" |{{cost|gem}} 2
+|-
+|align=center|3
+|align=center|??
+|align=right|1:40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|polunarium}} 350
+|style="padding:6px 2px;"|{{cost|gold}} 2.5M
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 6
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+| align="left" |{{cost|gem}} 4
+|-
+|align=center|4
+|align=center|??
+|align=right|6:40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|polunarium}} 500
+|style="padding:6px 2px;"|{{cost|gold}} 4M
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 6
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+| align="left" |{{cost|gem}} 14
+|-
+| align="center" |'''Total'''
+| align="center" |'''??'''
+| align="right" |'''22:20:00'''
+| style="padding:6px 2px 6px;" |'''{{cost|food}} 6,500'''
+| style="padding:6px 2px;" |'''{{cost|polunarium}} 1500'''
+| style="padding:6px 2px;" |'''{{cost|gold}} 11M'''
+| style="padding:6px 12px 6px 2px;" | '''{{cost|worker}} 6'''
+| align="left" |'''{{cost|gold}} ?? {{cost|exp}} ??'''
+| align="left" |'''{{cost|gem}} 46'''
+|}
+
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:60px;" |Deal
+! align="center" scope="col" style="width:20px;" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:85px;" |Earn Rate
+! align="center" scope="col" style="width:55px;" |{{cost|speed up}}
+|-
+| align="center" | 1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 19k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,100
+|{{cost|gold}} 19,000 /hr
+|{{cost|gem}} 24
+|-
+| align="center" |2
+|Standard
+| align="right" | 2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 27k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 13,500 /hr
+|{{cost|gem}} 30
+|-
+| align="center" |3
+|Lengthy
+| align="right" | 4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 35k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,400
+|{{cost|gold}} 8,750 /hr
+|{{cost|gem}} 41
+|-
+| align="center" |4
+|Long-Term
+| align="right" | 6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 45k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|{{cost|gold}} 7,500 /hr
+|{{cost|gem}} 65
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Quest Items==
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|??
+|Mechanism (25%)
+|-
+| align="center" |2
+|??
+| Mechanism (25%)
+|-
+| align="center" |3
+|??
+|Mechanism (25%)
+|-
+| align="center" |4
+|??
+|Mechanism (25%)
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Released with the [[Christmas Update 2013]]
+*Size: {{size|4x4}}
+*Each [[Wishes|wish]] satisfied earns {{cost|gold}} ?? and {{cost|exp}} ??.
+*Maximum number per island: ??
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|en = Dino Coaster|ko = 디노 열차|ru = Дино-горки|de = Dino-Achterbahn|fr = Dino-manège|es = Dinomontaña rusa|it = Mantagne russe dinosauro}}
+[[Category:Trade Buildings]]
+[[Category:Satisfy Wishes]]

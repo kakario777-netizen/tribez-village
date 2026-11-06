@@ -1,0 +1,1187 @@
+{| class="article-table"
+![[File:Building.png|left|thumb|184x184px|link=http://tribez.wikia.com/wiki/File:Building.png]]This page is still unfinished and under construction. More information and content will come soon. If you have time and information about this, you can contribute to this page.
+|}
+
+__TOC__
+
+[[File:Sakura_Update_2018.png|250px|right]]Update version 9.5 available on Android, iOS, Kindle and Windows App in September, 2018.
+
+== What's New! ==
+* New Quests for [[Island of the Ancients]], [[Mystery Shore]], [[Ancestors' Atoll]], [[Murlod Island]], [[Alien Shore]], [[Piedmont Lands]] and [[Farmer's Bay]].
+*New territories on [[Island of the Ancients]], [[Alien Shore]] and [[Piedmont Lands]].
+*New Wonder on [[Island of the Ancients]]: [[Wishing Fountain]].
+*New Resources: {{Cost|jewel}} [[Faceting Shop|Jewels]], stored in Warehouse, and 3 kinds of stones that are found while diving with the bathyscaphe of the island of the ancients and which are stored in the inventory (backpack): {{Cost|courage stone}} Courage Stones, {{Cost|knowledge stone}} Knowledge Stones and {{Cost|tenacity stone}} Tenacity Stones.
+*Maximum Happiness Level increased to 170
+*New Structures:
+**House:  [[Summer House]]
+**Production:  [[Faceting Shop]]
+**Commercial:  [[Candy Store]] and [[Rug Fair]]
+**Social:  [[Minerals Museum]]
+*New [[Decos#Decorations,Resource Cost|Decorations]]:
+{| class="article-table"
+!Image
+!Name
+!Size
+! colspan="3" |Cost
+!Reward
+|-
+|[[File:Luxurious Road.png|centre|thumb|40x40px]]
+|Luxurious Road
+|1x1
+|{{Cost|jewel}} 25
+|
+|
+|{{Cost|happy}} 5
+|-
+|[[File:Fairytale Bird.png|centre|thumb|68x68px]]
+|Fairytale Bird
+|1x1
+|{{Cost|jewel}} 300
+|{{cost|gold}} 5,000
+|{{Cost|rbshaving}} 50
+|{{Cost|happy}} 150
+|-
+|[[File:Jug of Jewels.png|centre|thumb|59x59px]]
+|Jug of Jewels
+|1x1
+|{{Cost|jewel}} 550
+|{{Cost|frrainbow}} 100
+|{{Cost|rbshaving}} 100
+|{{Cost|happy}} 170
+|-
+|[[File:Cozy Gazebo.png|centre|thumb|42x42px]]
+|Cozy Gazebo
+|2x2
+|{{Cost|gem}} 30
+|
+|
+|{{Cost|happy}} 250
+|-
+|
+|Gleaming Figures
+|2x2
+|{{Cost|jewel}} 750
+|{{Cost|frrainbow}} 250
+|{{Cost|crystal glass}} 75
+|{{Cost|happy}} 200
+|}
+Note:  The Luxurious Road, Jug of Jewels and Gleaming Figures can be placed on Wishlist.
+
+If you can not for Gleaming Figures because of the dedicated quest, go by your neighbour Jamboa's village ;)
+
+== New Jewel Quests for the [[Island of the Ancients]] ==
+{| class="article-table"
+!
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|-
+|[[File:Expand.to.area.quest.png|centre|thumb|50x50px]]
+|New shore
+|
+# Unlock Territory : " Lost Shore " (Cost {{Cost|	courage stone}} ??, {{Cost|	knowledge stone}} 100, {{Cost|tenacity stone}} ??)
+# Repair the lost shore bridge
+
+''(Cost :{{Cost|time}} 2.00.00, {{Cost|gold}} 5000, {{Cost|jewel}} 150, {{Cost|lumber}} 300,{{Cost|worker}} 5 - Income {{Cost|wood}} 50 {{Cost|stone}} 30)''
+|{{Cost|gold}} 300
+{{Cost|wood}} 100
+
+{{Cost|exp}} 150
+|After the Update and having reached level 27
+??
+|-
+|[[File:Expand.to.area.quest.png|centre|thumb|50x50px]]
+|Dark Forest
+|
+# Unlock Territory : "Ancient Forest
+# Dispel the Mist ''(Cost : {{Cost|time}} 2.00.00, {{Cost|gold}} 5000, {{Cost|jewel}} 250, {{Cost|food}}300,{{Cost|worker}} 6 - Income {{Cost|suntile}} 25, {{Cost|exp}} 150)''
+# Accumulate {{Cost|jewel}} ??
+|{{Cost|gold}} 300
+{{Cost|wood}} 100
+
+{{Cost|exp}} 150
+|After New shore
+|-
+|[[File:Breath.of.Life.Quest|centre|thumb|50x50px]]
+|Breath of Life
+|
+# Find 4 soul of the forest in Murlods houses ''(Cost 4x {{Cost|gold}}3000,{{Cost|jewel}}150,{{Cost|food}}300,{{Cost|worker}}5, time)''
+# Destroy 4 Murlod's Huts
+# Restore totem ''(Cost {{Cost|time}}3.00.00, {{Cost|gold}}1000, {{Cost|jewel}}500, {{Cost|frrainbow}}500, {{Cost|worker}}8)''
+|{{Cost|gold}} 500
+{{Cost|exp}} 200
+
+''(+4x({{Cost|wood}}50,{{Cost|stone}}30)+{{Cost|food}}100+{{Cost|marble}}30)''
+|After Dark Forest
+|- id="Plan ahead"
+|[[File:Aurora.Wishing.Fountain.Quest.png|centre|thumb|50x50px]]
+|Restore the Wishing Fountain
+|
+#Restore the [[Wishing Fountain]]
+|{{cost|gold}} 5.000{{Cost|gem}} 1
+|After Breath of Life
+|-
+|[[File:Bucket.Wishing.Fountain.quest|centre|thumb|50x50px]]
+|In the dust
+|
+# Find 7 Cold Water at [[Cottage]]
+# Find 3 Sand to clean on the [[Airplane]]
+# Find 5 brushes by ordering deals at the [[Furniture Shop]]
+|{{cost|gold}} 500<br />{{Cost|food}} 50
+{{cost|exp}} 150
+|After Breath of Life
+|-
+|[[File:Bushes.quest|centre|thumb|50x50px]]
+|Beauty and harmony
+|
+# Weeding the Bushes
+# Build 6 [[Decos#Luxurious Road|Luxurious Roads]]
+# Decorate the village with 1 [[Decos#Tender Flower|Tender Flower]]
+|{{cost|gold}} 500
+{{cost|exp}} 150
+|After Breath of Life
+|-
+|[[File:Wishing.Fountain.quest|centre|thumb|51x51px]]
+|It's better by singing
+|
+# Reach level 1 of the restoration of the [[Wishing Fountain]]
+# Reach level 2 of the restoration of the [[Wishing Fountain]]
+# Reach level 3 of the restoration of the [[Wishing Fountain]]
+|{{cost|gold}} 1200
+{{cost|exp}} 250
+
+{{Cost|rbshaving}} 3
+|After in the dust
+|-
+|[[File:Faceting.shop.pre.quest.png|centre|thumb|50x50px]]
+|Intricate Work
+|
+# Find 5 Jeweler's Kits on the [[Pirate Ship]]
+# Find 3 Caskets of Jewels in the [[Mysterious Cave]]
+''(Unlocks Faceting Shop)''
+|{{Cost|exp}} 300
+{{Cost|jewel}} 25
+|After building a [[Flower Shop]]''(on any island'')
+|-
+|[[File:Quest.faceting.shop|centre|thumb|50x50px]]
+|Every Facet of Art
+|
+# Build a Faceting Shop
+# Order a Quick Deal at the Faceting Shop
+|{{Cost|exp}} 150
+{{Cost|suntile}} 12
+|After Intricate Work
+|-
+|
+|
+|Bunches of quests
+|
+|
+|- id="Young leaves"
+|
+|Follow Your Dream
+|
+#Complete stage 6 of the [[Wishing Fountain]]'s Restoration
+#Complete stage 7 of the [[Wishing Fountain]]'s Restoration
+#Complete stage 8 of the [[Wishing Fountain]]'s Restoration
+|{{cost|gold}} 1,200<br />{{Cost|stone}} 50
+{{cost|exp}} 250
+|(after some quest after doing stages 4-6)
+|-
+|
+| rowspan="2" |Spirits' Will
+|
+# Find an Offering by ordering deals at the [[Shaman Shop]] (x8)
+# Find a Brazier by exploring the [[Mysterious Cave]] (x5)
+# Free the stone tribezman
+|{{cost|gold}} 1,000
+{{cost|exp}} 250
+|(after something with webs?)
+|-
+|
+| colspan="3" |''It's one of the 3 quests that  unlocks [[Decos#Gleaming Figures|Gleaming Figures]]''
+|-
+|
+|Sweets and Treats
+|
+# Upgrade the [[Sweetshop]]s to level 4 (x3)
+# Order Long-Term Deals at the [[Sweetshop]] (x4)
+# Fulfill villagers' wishes at the [[Rainbow Swing]] (x5)
+|{{cost|gold}} 900
+{{cost|exp}} 200
+
+{{cost|duct tape}} 3
+|(after doing all this for L3 Sweetshop)
+|-
+|
+|Over the Bridge
+|
+# Clear Stone Blockages (x2)
+# Repair the Bridge
+# Dispel the Mist above the Foothill Forest
+|{{cost|gold}} 1,000
+{{cost|exp}} 250
+|After Spirits' Will
+|-
+|
+|Night Work
+|
+# Complete stage 9 of the [[Wishing Fountain]]'s Restoration
+# Complete stage 10 of the [[Wishing Fountain]]'s Restoration
+# Install the Fairy Lantern
+|{{cost|gold}} 1,000
+{{cost|exp}} 250
+|After Follow Your Dream
+|-
+|
+|Keep Things Running
+|
+# Collect Income from the [[Summer House]] (x5)
+# Build a Luxurious Road (x6)
+# Fulfill villagers' wishes at the [[Flower Shop]] (x7)
+|{{cost|gold}} 750
+{{cost|exp}} 200
+|After Follow Your Dream
+|-
+|
+| rowspan="2" |Living Statue
+|
+# Unlock the Foothill Forest Territory
+# Free the Stone Tribezman
+|{{cost|gold}} 1,000
+{{cost|exp}} 250
+|After Over the Bridge
+|-
+|
+| colspan="3" |''It's one of the 3 quests that  unlocks [[Decos#Gleaming Figures|Gleaming Figures]]''
+|-
+|
+|Never Too Many Treats
+|
+# Find a Sorbet by ordering Deals at a [[Sweets Shop]] (x9)
+# Find a Honey Dessert by ordering deals at a [[Sweetshop]] (x7)
+# Find Patties by collecting income from [[Cottage|Cottages]] (x6)
+|{{cost|gold}} 600
+{{cost|food}} 50
+
+{{cost|exp}} 200
+|After Night Work
+|-
+|
+|Lunch with a Dessert
+|
+# Order Quick Deals at a [[Sweetshop]] (x5)
+# Fulfill villagers' wishes at a [[Sweetshop]] (x7)
+# Fulfill villagers' wishes at a [[Cafeteria]] (x6)
+|{{cost|gold}} 500
+{{cost|exp}} 100
+|After Night Work
+|-
+|
+|Sweet Experiment
+|
+# Order a Quick Deal at the [[Sweetshop]] (x4)
+# Order a Standard Deal at the [[Sweetshop]] (x2)
+# Order a Lengthy Deal at the [[Sweetshop]] (x2)
+|{{cost|gold}} 1,200
+{{cost|exp}} 300
+
+{{cost|battery}} 3
+
+|Sweets and Treats
+|-
+|
+|Renewed Strength
+|
+# Complete stage 11 of the [[Wishing Fountain]]'s Restoration
+# Complete stage 12 of the [[Wishing Fountain]]'s Restoration
+# Complete stage 12 of the [[Wishing Fountain]]'s Restoration
+|{{cost|gold}} 1,500
+{{cost|exp}} 300
+
+{{cost|marble}} 35
+|After Never Too Many Treats
+|-
+|
+|Territory of Leisure
+|
+# Fulfill villagers' wishes at a [[Sweetshop]] (x7)
+# Fulfill villagers' wishes at  the [[Minerals Museum]] (x7)
+# Order Deals at the [[Furniture Shop]] (x4)
+|{{cost|gold}} 1,500
+{{cost|exp}} 350
+
+{{cost|rbshaving}} 3
+|After Sweet Experiment
+|-
+|
+|Greedy Folk
+|
+# Find a Crate of Jewels by ordering deals at a [[Faceting Shop|Faceting Workshop]] (x4)
+# Find an Old Lamp by ordering deals at a [[Furniture Shop|Furniture Store]] (x4)
+# Find a Treat by ordering deals at a [[Sweetshop]] (x4)
+|{{cost|gold}} 700
+{{cost|exp}} 250
+|After Renewed Strength
+|-
+|
+|Decisive Actions
+|
+# Chase away the Leprechauns (x10)
+# Fulfill villagers' wishes at a [[Sweetshop]] (x5)
+# Fulfill villagers' wishes at the [[Rainbow Swing]] (x5)
+|{{cost|gold}} 1,000
+{{cost|exp}} 300
+|After Renewed Strength
+|-
+|
+|Long-Awaited Event
+|
+# Complete stage 14 of the [[Wishing Fountain]]'s Restoration
+# Complete stage 15 of the [[Wishing Fountain]]'s Restoration
+|{{cost|gold}} 700
+{{cost|exp}} 250
+|After Greedy Folk
+|-
+|
+|Dearest Wishes
+|
+# Order a Quick Deal at the [[Wishing Fountain]]
+# Fulfill the villagers' wishes at the [[Chief's Residence]] (x4)
+|{{cost|gold}} 500
+{{cost|exp}} 150
+|After Restore the Wishing Fountain
+|-
+|
+|Clearing Blockages
+|
+# Clear Stone Blockages (x5)
+# Clear up Blockages (x7)
+|{{cost|gold}} 500
+
+{{cost|exp}} 150
+|After unlocking the Foothill Forest Territory which is task 1 of Living Statue
+|-
+|
+|Am I Dreaming
+|
+# Decorate the village with a Fairy Lantern (x1)
+# Build a Sunny Road (x6)
+|{{cost|gold}} 500
+{{cost|exp}} 150
+|After Clearing Blockages
+|-
+|
+|Vision from the Past
+|
+# Restore the Crystal Bush
+|{{cost|gold}} 1,000
+{{cost|exp}} 250
+|After Living Statue
+|-
+|
+|Path to the Mountains
+|
+# Unlock the Cloudy Mountains Territory
+# Dispel the mist above the Cloudy Mountains
+# Repair the Bridge
+|{{cost|gold}} 1,000
+
+{{cost|exp}} 250
+|After Vision from the Past
+|-
+|
+| rowspan="2" |Gifts for Life
+|
+# Find an Offering by ordering deals at the [[Shaman Shop]] (x12)
+# Find a Brazier by exploring the [[Mysterious Cave]] (x???)
+# Free the stone tribezman
+|{{cost|gold}} 1,000
+
+{{cost|exp}} 250
+|After Path to the Mountains
+|-
+|
+| colspan="3" |''It's one of the 3 quests that  unlocks [[Decos#Gleaming Figures|Gleaming Figures]]''
+|-
+|
+|Final Warning
+|
+# Chase away the Vortexes (x10)
+# Mine Gold Veins (x7)
+# Place a Sign (x2)
+|{{cost|gold}} 1,000
+
+{{cost|exp}} 250
+|After Path to the Mountains
+|-
+|
+|Waste Not, Want Not
+|
+# Clear Stone Blockages (x5)
+# Order deals at a [[Stone Processing Mill]] (x4)
+|{{cost|gold}} 300
+{{cost|exp}} 100
+|After Path to the Mountains
+|-
+|
+|Jewel Tale
+|
+# Decorate the village with a Jug of Jewels (x1)
+# Decorate the village with a Fairytale Bird (x1)
+# Accumulate Jewels (???)
+|{{cost|gold}} 700
+{{cost|exp}} 150
+|After Waste Not, Want Not
+|-
+|
+|Worthy Gift
+|
+# Restore the [[Experimental Keymaker's Workshop]]
+|{{cost|gold}} 1,000
+
+{{cost|exp}} 250
+|After Final Warning
+|-
+|
+|Unenviable Fate
+|
+# Fulfill villagers' wishes at the [[Minerals Museum]] (x7)
+# Fulfill villagers' wishes at a [[Sweetshop]] (x7)
+|{{cost|gold}} 750
+{{cost|exp}} 100
+
+Unlocks Gleaming Figures Structure
+|After Gifts for Life
+|-
+|
+|Memorial Statue
+|
+# Decorate the village with Gleaming Figures (x1)
+|{{cost|gold}} 1,000
+{{cost|exp}} 200
+|After Unenviable Fate
+|-
+|
+|Precious Key
+(2 day time limit)
+|
+# Order a Standard Deal at the [[Experimental Keymaker's Workshop]]
+# Start the [[Competitions|Spring Garden Competition]]
+|{{cost|gold}} 1,000
+{{cost|exp}} 250
+|After Worthy Gift
+|}
+
+==New Jewel Quests for the [[Mystery Shore]]==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|Publicity Stunt
+|
+#Build a [[Minerals Museum]] (x2)
+#Deliver [[Faceting Shop|Jewels]] to the [[Mystery Shore]] (1,500)
+#Build the Luxurious Road (x10)
+|{{Cost|gold}} 1,500<br />{{cost|exp}} 400
+|After the Update and having reached level 27
+|- id="Young leaves"
+|Nice Surprise
+|
+#Build a [[Summer House]] (x2)
+#Decorate the village with a Jug of Jewels (x2)
+#Decorate the village with a Pretty Bush (x3)
+|{{cost|exp}} 400<br />{{Cost|sand}} 10
+|After Publicity Stunt
+|-
+|The Use of Minerals
+|
+# Build A [[Minerals Museum]] (total of 3)
+# Fulfill Villagers' wishes at the [[Minerals Museum]] (x6)
+|{{cost|exp}} 500
+|After Publicity Stunt
+|-
+|Striving for Luxury
+|
+# Upgrade the [[Summer House]] to level 3 (x2)
+# Collect income from the [[Summer House]] (x4)
+# Weed out Bushes (x7)
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 350
+|After Nice Surprise
+|-
+|Real Feast
+|
+# Build a [[Sweetshop]] (x2)
+# Accumulate Jewels (???)
+# Order a Quick Deal at the [[Sweetshop]] (x4)
+|{{Cost|gold}} 375<br />{{cost|jewel}} 15
+|After Striving for Luxury
+|-
+|Heart's Ambition
+|
+# Upgrade the [[Summer House]] to level 4 (x3)
+# Collect income from Cottages (x5)
+# Decorate the village with a Torch [this is actually a Brazier decoration] (x3)
+|{{Cost|gold}} 1,500<br />{{cost|exp}} 300
+|After Striving for Luxury
+|-
+|Can't Have Too Much
+|
+# Upgrade the [[Sweetshop]] to level 2 (x2)
+# Order a Standard Deal at the [[Sweetshop]] (x3)
+# Plant Watermelons on [[Patch|Patches]] (x7)
+|{{Cost|gold}} 900<br />{{cost|exp}} 450
+|After Real Feast
+|-
+|Business Interest
+|
+# Upgrade the [[Sweetshop]] to level 4 (x3)
+# Order Long-Term Deals at the [[Sweetshop]] (x2)
+# Collect Income from the [[Summer House]] (x5)
+|{{Cost|gold}} 1,200<br />{{cost|exp}} 500
+{{cost|frrainbow}} 10
+|After Can't Have Too Much
+|-
+|Eye and Soul Candy
+|
+# Decorate the village with a Fairytale Bird (x2)
+# Fulfill villagers' wishes at the [[Minerals Museum]] (x4)
+# Build a Bench (x2)
+|{{cost|exp}} 275
+{{Cost|nails}} 1
+|After Heart's Ambition
+|}
+
+==New Jewel Quests for the [[Ancestors' Atoll]]==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|Finding the Jewel
+|
+#Build a [[Minerals Museum]] (x2)
+#Fulfill Villagers' wishes at the [[Minerals Museum]] (x6)
+#Order deals at [[Stone Processing Mill|Stone Mill]] to find Hypnojewel (x6 ???)
+|{{Cost|gold}} 2,000<br />{{cost|exp}} 750
+|After the Update and having reached level 27
+After [[Island of the Ancients Quests#Shiny Stones|Shiny Stones]]
+|-
+|Good Sign
+|
+# Build a [[Summer House]] (x2)
+# Collect Income from the [[Summer House]] (x5)
+# Decorate the Village with a Bonsai
+|{{cost|exp}} 1,000
+{{Cost|sand}} 10
+|After Finding the Jewel
+|-
+|Detailed Layout
+|
+# Decorate the Village with a Jug of Jewels
+# Weed out Bushes (x8)
+# Chase away the Murlods (x9)
+|{{Cost|gold}} 1,500<br />{{cost|exp}} 800
+|After Finding the Jewel
+|-
+|Cultural Life
+|
+# Build a [[Minerals Museum]] (total of 3)
+# Accumulate Cut Stone (???)
+# Fulfill villagers' wishes at the [[Ancient Bar]] (x7)
+|{{cost|exp}} 900
+|After Detailed Layout
+|-
+|Hearty Sweets
+|
+# Build a [[Sweetshop]] (x2)
+# Order Standard Deals at the [[Sweetshop]] (x3)
+# Decorate the village with a Jug of Jewels (x2)
+|{{cost|exp}} 600
+{{Cost|duct tape}} 1
+|After Good Sign
+|-
+|Living Your Dream
+|
+# Upgrade the [[Summer House]] to level 4 (x3)
+# Decorate the village with a Fairytale Bird (x2)
+# Build the Luxurious Road (x10)
+|{{Cost|gold}} 2,500<br />{{cost|exp}} 750
+|After Good Sign
+|-
+|Sticky Fingers
+|
+# Upgrade the [[Sweetshop]] to level 3 (x3)
+# Order Lengthy Deals a the [[Sweetshop]] (x3)
+# Fulfill villagers' wishes at the [[Bathhouse]] (x8)
+|{{Cost|gold}} 2,000<br />{{cost|exp}} 700
+|After Hearty Sweets
+|-
+|Tactical Ruse
+|
+# Upgrade the [[Sweetshop]] to level 4 (x3)
+# Order Long-term Deals at the [[Sweetshop]] (x3)
+# Fulfill villagers' wishes at the [[Sweetshop]] (x6)
+|{{Cost|gold}} 2,000<br />{{cost|exp}} 750
+|After Sticky Fingers
+|}
+
+==New Jewel Quests for the [[Murlod Island]]==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|Cultural Entertainment
+|
+#Build a [[Minerals Museum]] (x3)
+#Deliver [[Faceting Shop|Jewels]] to the [[Mystery Shore]] (1,500)
+#Fulfill wishes at the [[Minerals Museum]] (x7)
+|{{Cost|gold}} 2,500<br />{{cost|cig lighter}} 1
+|After the Update and having reached level 27
+After [[Island of the Ancients Quests#Shiny Stones|Shiny Stones]]
+|-
+|Vibrant Colors
+|
+# Build a [[Summer House]] (x2)
+# Upgrade the [[Summer House]] to level 2 (x2)
+# Plant Pumpkins on [[Patch|Patches]] (x9)
+|{{Cost|food}} 15<br />{{cost|exp}} 750
+|After Cultural Entertainment
+|-
+|Dream Come True
+|
+# Decorate the village with a Fairytale Bird (x3)
+# Fulfill villagers' wishes at the [[Minerals Museum]] (x8)
+# Build the Luxurious Road (x15)
+|{{Cost|gold}} 1,500<br />{{cost|exp}} 500
+|After Cultural Entertainment
+|-
+|Bird's-Eye View
+|
+# Decorate the village with a Jug of Jewels (x3)
+# Decorate the village with a Tender Flower (x1)
+# Decorate the village with a Bonsai (x2)
+|{{Cost|gold}} 1,500<br />{{cost|exp}} 500
+|After Dream Come True
+|-
+|Yummy Stories
+|
+# Build a [[Sweetshop]] (x2)
+# Order a Quick Deal at the [[Sweetshop]] (x3)
+# Collect Income from the [[Rainbow House]] (x4)
+|{{Cost|gold}} 1,100<br />{{cost|spirit of wisdom}} 1
+|After Vibrant Colors
+|-
+|Great Cleanup
+|
+# Upgrade the [[Summer House]] to Level 4 (x2)
+# Weed out Bushes (x10)
+# Chop down Trees (x5)
+|{{Cost|gold}} 600<br />{{cost|coral}} 10
+|After Vibrant Colors
+|-
+|Coffee Party
+|
+# Collect Income from the [[Summer House]] (x5)
+# Harvest the [[Coffee Tree]] (x9)
+# Accumulate Food (???)
+|{{Cost|gold}} 2,000<br />{{cost|exp}} 750
+|After Great Cleanup
+|-
+|Table of Sweets
+|
+# Order Lengthy Deals at the [[Sweetshop]] (x5)
+# Fulfill villagers' wishes at the [[Sweetshop]] (x6)
+# Fulfill villagers' wishes at the [[Bathhouse|Bathhouses]] (x4)
+|{{Cost|gold}} 800<br />{{cost|jewel}} 25
+|After Yummy Stories
+|-
+|Dangerous Neighbors
+|
+# Chase away the Murlods (x9)
+# Build a Fence (x6)
+# Chop down Trees (7)
+|{{Cost|gold}} 1,000<br />{{cost|violet}} 25
+|After Table of Sweets
+|-
+|Something to Celebrate
+|
+# Fulfill wishes at the [[Sweetshop]] (x6)
+# Fulfill wishes at the [[Minerals Museum]] (x7)
+# Order Deals at the [[Sweets Shop]] (x8)
+|{{Cost|food}} 20<br />{{cost|exp}} 900
+|After Dangerous Neighbors
+|}
+
+==New Jewel Quests for the[[ Alien Shore]]==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|( first quest)
+|
+#Build a [[Minerals Museum]] (x2)
+#LIKELY Deliver [[Faceting Shop|Jewels]] to the Alien Shore (1,500)
+#LIKELY Fulfill Museum Wishes (x6)
+|{{Cost|gold}} ???<br />{{cost|exp}} ???
+|After the Update and having reached level 27
+After [[Island of the Ancients Quests#Shiny Stones|Shiny Stones]]
+|- id="Young leaves"
+|Rustle in the Fog
+|
+#Unlock the Rainbow Plains territory
+#Dispel the mist over the Rainbow Plains
+|{{cost|food}} 20
+{{cost|exp}} 1,000
+|(after first quest)
+|-
+|Good Investment
+|
+# Build a [[Summer House]] (x2)
+# Upgrade the [[Summer House]] to level 2 (x2)
+# Decorate the village with a Fairytale Bird (x2)
+|{{Cost|gold}} 2,000<br />{{cost|exp}} 1,500
+|(after first quest)
+|-
+|Beauty Requires Hard Work
+|
+# Build a [[Minerals Museum]] (3 total)
+# Decorate the village with a Jug of [[Faceting Shop|Jewels]]
+# Chop down Trees (x6)
+|{{cost|exp}} 1,000
+{{cost|shrimp}} 1
+|(after first quest)
+|-
+|Wonder Stones
+|
+# Fulfill villagers' wishes at the [[Minerals Museum]] (x8)
+# Accumulate Stone (???)
+# Accumulate Cut Stone (???)
+|{{cost|exp}} 1,200
+{{cost|runestone}} 20
+|After Beauty Requires Hard Work
+|-
+|Word of Mouth
+|
+# Build a [[Sweetshop]] (x2)
+# Order Quick Deals at the [[Sweetshop]] (x7)
+# Fulfill villagers' wishes at the [[Sweetshop]] (x9)
+|{{Cost|gold}} 1,500<br />{{cost|exp}} 1,300
+|After Good Investment
+|-
+|Space Expansion
+|
+# Upgrade the [[Summer House]] to level 4 (x3)
+# Deliver Jewels to the [[Alien Shore]] (x1500)
+# Build a Luxurious Road (x10)
+|{{Cost|gold}} 2,200<br />{{cost|exp}} 1,500
+|After Good Investment
+|-
+|Long Road to the Sweets
+|
+# Upgrade the [[Sweetshop]] to level 3 (x2)
+# Order Long-Term Deals at the [[Sweetshop]] (x4)
+# Place a Sign (x3)
+|{{cost|exp}} 1,100
+{{cost|frrainbow}} 10
+|After Word of Mouth
+|-
+|Clearing the Path
+|
+# Upgrade the Sweetshop to level 4 (x3)
+# Fulfill villagers' wishes at the Sweetshop (x10)
+# Fulfill villagers' wishes at the Minerals Museum (x10)
+|{{cost|exp}} 1,200
+{{cost|oyster}} 1
+|After Long Road to the Sweets
+|-
+|Sweet Dream
+|
+# Restore the Gingerbread House
+# Stockpile Lava Glass (???)
+|{{cost|exp}} 1,000
+{{cost|food}} 20
+|After Rustle in the Fog
+|-
+|Enemy at the Gate
+|
+# Chase away the Vortexes (x5)
+# Send villagers to play on the Rainbow Swing (x7)
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 100
+|After Rustle in the Fog
+|-
+|Source of Danger
+|
+# Demolish the Mysterious Circle
+# Accumulate Jewels (???)
+# Accumulate Frozen Rainbows (???)
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 100
+|After Enemy at the Gate
+|-
+|Wake of the Invisible
+|
+# Unlock the Quiet Bay territory
+# Dispel the mist over the Quiet Bay
+|{{cost|exp}} 1,000
+{{cost|food}} 20
+|After Sweet Dream
+|-
+|Feast of Feasts
+|
+# Collect profits from the Gingerbread House (x5)
+# Order deals at a Pig Farm (x5)
+# Fulfill villagers' wishes at a Cafeteria (x8)
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 100
+|After Sweet Dream
+|-
+|To the Glory of Ancestors
+|
+# Repair the Bridge
+# Restore the Ancestral Altar
+|{{cost|exp}} 1,000
+{{cost|food}} 20
+|After Wake of the Invisible
+|-
+|Green Planting
+|
+# Chase away the Vortexes (x7)
+# Weed out Bushes (x10)
+# Harvest a Berry Bush (x7)
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 100
+|After Wake of the Invisible
+|-
+|Final Victory
+|
+# Demolish the Mysterious Circle
+# Fulfill villagers' wishes at a Bathhouse
+# Order deals at the Shaman Shop
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 100
+|After Green Planting
+|-
+|Spiritual Feats
+|
+# Order Quick Deals at the Ancestral Altar (x4)
+# Order Quick Deals at the Trading Post (x4)
+# Fulfill villagers' wishes at the Shaman Shop (x10)
+|{{cost|exp}} 1,500
+{{cost|runestone}} 50
+|After To the Glory of Ancestors
+|-
+|Spi-i-irits, Where are You?
+|
+# Upgrade the Ancestral Altar to level 3
+# Order Standard Deals at the Ancestral Altar (x3)
+# Order Lengthy Deals at the Ancestral Altar (x2)
+|{{cost|exp}} 2,000
+
+{{cost|glass}} 10
+|After Spiritual Feats
+|}
+
+==New Jewel Quests for the [[Piedmont Lands]]==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|Only Stones are Older
+|
+#Unlock the Stony Barrens territory
+#Dispel the mist over the Stony Barrens
+|{{Cost|gold}} 1,000<br />{{cost|pegasus feather}} 1
+|After the Update and having reached level 27
+|- id="Young leaves"
+|Mountain Treasures
+|
+#Build a [[Minerals Museum]] (x2)
+#Fulfill villagers' wishes at the [[Minerals Museum]] (x5)
+#Accumulate [[Faceting Shop|Jewels]] (x1,500)
+|{{cost|exp}} 2,000<br />{{Cost|battery}} 1
+|After the Update and having reached level 27
+After [[Island of the Ancients Quests#Shiny Stones|Shiny Stones]]
+|-
+|Architectural Style
+|
+# Build a [[Summer House]] (x2)
+# Upgrade the [[Summer House]] to level 2 (x2)
+# Build the Luxurious Road (x8)
+|{{Cost|gold}} 5,000<br />{{cost|exp}} 2,200
+|After Mountain Treasures
+|-
+|Work of Art
+|
+# Decorate the village with a Fairytale Bird (x2)
+# Upgrade the [[Summer House]] to level 4 (x3)
+# Fulfill villagers' wishes at the [[Rainbow Swing]] (x7)
+|{{cost|exp}} 2,200<br />{{Cost|feed}} 1
+|After Architectural Style
+|-
+|An Island for a Treat!
+|
+# Build a [[Sweetshop]] (x2)
+# Fulfill wishes at the [[Sweetshop]] (x6)
+# Accumulate Jewels (x ???)
+|{{cost|exp}} 2,200<br />{{Cost|fabric}} 3
+|After Work of Art
+|-
+|Competition
+|
+# Order Lengthy Deals at the [[Sweetshop]] (x3)
+# Order Deals at the [[Sweets Shop]] (x4)
+# Fulfill villagers' wishes at the [[Flower Shop]] (x5)
+|{{cost|exp}} 2,200<br />{{Cost|stone}} 22
+|After An Island for a Treat!
+|-
+|Rewards for Chefs
+|
+# Build a Jug of Jewels (x1)
+# Upgrade the [[Sweetshop]] to Level 4 (x3)
+# Fulfill villagers' wishes at the [[Minerals Museum]] (x10)
+|{{Cost|gold}} 6,500<br />{{cost|exp}} 2,400
+|After Competition
+|}
+
+== New Jewel Quests for the [[Farmer's Bay]] ==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|Generous Gift
+|
+#Deliver Jewels to [[Farmer's Bay]] (x750)
+#Build the Luxurious Road (x8)
+|{{cost|exp}} 400<br />{{Cost|farmkit}} 1
+|After the Update and having reached level 27
+|-
+|Jewelry Shine
+|
+# Decorate the village with a Jug of Jewels (x2)
+# Send villagers to play on the [[Rainbow Swing]] (x5)
+# Order Deals at the [[Ancient Market]] (x3)
+|{{cost|exp}} 500<br />{{Cost|fishkit}} 1
+|After Generous Gift
+|-
+|Shiny Birds
+|
+# Decorate the village with a Fairytale Bird (x2)
+# Order Deals at the [[Ostrich Farm]] (x3)
+|{{cost|exp}} 500<br />{{Cost|dressing}} 1
+|After Jewelry Shine
+|}
+
+== New Territories ==
+New lands for expansion were added on [[Island of the Ancients]], [[Alien Shore]] and [[Piedmont Lands]]. The expansion costs include a new resource:  stone charms which have three varieties and can only be obtained by diving [[The Bathyscaphe]].
+{| class="article-table"
+!Territory
+!{{Cost|time}}
+!Cost
+!
+!
+!
+!
+!
+!
+!
+|-
+| colspan="10" |'''Island of the Ancients'''
+|-
+|Lost Shore Territory
+|???
+|{{Cost|worker}} ???
+|{{Cost|courage stone}} 25
+|{{Cost|knowledge stone}} 15
+|{{Cost|tenacity stone}} 10
+|
+|{{Cost|gold}} 100k
+|
+|{{Cost|gem}} 80
+|-
+|(some other lands)
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+|Foothill Forest
+|6:00:00
+|{{Cost|worker}} 8
+|{{Cost|courage stone}} 1,000
+|
+|{{Cost|tenacity stone}} 750
+|
+|{{Cost|gold}} 2M
+|
+|{{Cost|gem}}170
+|-
+|Cloudy Mountains
+|8:00:00
+|{{Cost|worker}} 9
+|
+|{{Cost|knowledge stone}} 750
+|{{Cost|tenacity stone}} 500
+|
+|{{Cost|gold}} 2M
+|
+|{{Cost|gem}} 250
+|-
+|Island of the Ancients Subtotal:
+|wait for missing areas
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+| colspan="10" |'''Alien Shore'''
+|-
+|Rainbow Plains
+|8:00:00
+|{{Cost|worker}} 6
+|{{Cost|courage stone}} 1,000
+|{{Cost|knowledge stone}} 1,000
+|{{Cost|tenacity stone}} 750
+|
+|{{Cost|gold}} 2M
+|
+|{{Cost|gem}}170
+|-
+|Coastal Plains
+|8:00:00
+|{{Cost|worker}} 6
+|{{Cost|courage stone}} 1,000
+|{{Cost|knowledge stone}} 1,000
+|{{Cost|tenacity stone}} 750
+|
+|{{Cost|gold}} 2M
+|
+|{{Cost|gem}}170
+|-
+|Quiet Nook
+|3:00:00
+|{{Cost|worker}} 4
+|{{Cost|courage stone}} 300
+|{{Cost|knowledge stone}} 300
+|
+|{{Cost|stone of comfort}} 300
+|{{Cost|gold}} 500k
+|
+|{{Cost|gem}}75
+|-
+|Quiet Bay
+|12:00:00
+|{{Cost|worker}} 7
+|
+|{{Cost|knowledge stone}} 1,000
+|{{Cost|tenacity stone}} 1,000
+|{{Cost|stone of defense}} 750
+|{{Cost|gold}} 3M
+|
+|{{Cost|gem}}250
+|-
+|???
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+|Alien Shore Subtotal:
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+| colspan="8" |'''Piedmont Lands'''
+|
+|
+|-
+|Big Cliff
+|2:00:00
+|{{Cost|worker}} 6
+|
+|{{Cost|knowledge stone}} 200
+|{{Cost|tenacity stone}} 150
+|{{Cost|stone of duty}} 300
+|{{Cost|gold}}250k
+|
+|{{Cost|gem}}70
+|-
+|Stone Valley
+|6:00:00
+|{{Cost|worker}} 7
+|{{Cost|courage stone}} 1,000
+|
+|{{Cost|tenacity stone}} 750
+|{{Cost|stone of defense}} 300
+|{{Cost|gold}} 2M
+|
+|{{Cost|gem}}150
+|-
+|Mountain Valley
+|6:00:00
+|{{Cost|worker}} 6
+|{{Cost|courage stone}} 750
+|{{Cost|knowledge stone}} 500
+|
+|{{Cost|stone of comfort}} 300
+|{{Cost|gold}} 2.5M
+|
+|{{Cost|gem}}150
+|-
+|Stony Barrens
+|8:00:00
+|{{Cost|worker}} 5
+|
+|{{Cost|knowledge stone}} 1,500
+|{{Cost|tenacity stone}} 1,000
+|{{Cost|stone of defense}} 300
+|{{Cost|gold}}3M
+|
+|{{Cost|gem}}180
+|-
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|}
+[[Category:Update]][[Category:Quests]]
+[[Category:Jewel Update 2018]]

@@ -1,0 +1,125 @@
+'''Pot of Fish Soup''' produces {{cost|soup}} Fish Soup and {{cost|gold}} Gold.
+
+<gallery>
+PotOfFishSoupRegularOnDeal.jpg|Regular on Deal
+</gallery>
+
+==Requirement==
+*[[Level]]: 76
+*[[Main Building]]: Level 1
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:70px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |5:00
+| style="padding:6px 2px 6px 12px;" |{{cost|perch}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 100
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gem}} 1
+|-
+| align="center" |2
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|minnow}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 250
+| style="padding:6px 2px;" |{{cost|soup}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 700
+|{{cost|gem}} 3
+|-
+| align="center" |3
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|roach}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 400
+| style="padding:6px 2px;" |{{cost|soup}} 9
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 900
+|{{cost|gem}} 5
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|crucian carp}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 500
+| style="padding:6px 2px;" |{{cost|soup}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 10
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:70px;" |Cost
+! colspan="3" scope="col" style="width:77px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |5:00
+| style="padding:6px 2px 6px 12px;" |{{cost|perch}} 4
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 1
+| style="padding:6px 2px;" |{{cost|gold}} 3,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gem}} 32
+|-
+| align="center" |2
+|Standard
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|perch}} 6
+| style="padding:6px 2px;" |{{cost|minnow}} 3
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 3
+| style="padding:6px 2px;" |{{cost|gold}} 7,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+|{{cost|gem}} 45
+|-
+| align="center" |3
+|Lengthy
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|perch}} 8
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|roach}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 5
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+|{{cost|gem}} 64
+|-
+| align="center" |4
+|Long-Term
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|perch}} 10
+| style="padding:6px 2px;" |{{cost|minnow}} 5
+| style="padding:6px 2px;" |{{cost|roach}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 10
+| style="padding:6px 2px;" |{{cost|gold}} 35k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+|{{cost|gem}} 96
+|-
+| colspan="11" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island9|30px}}
+
+== Localization ==
+{{L10n|en = Pot of Fish Soup|fr = Marmite de soupe}}[[Category:Resource Production]]
+[[Category:Fisherman's Cove]]
+[[Category:Trade Buildings]]

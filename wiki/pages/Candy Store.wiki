@@ -1,0 +1,134 @@
+'''Candy Store.''' If you have a sweet tooth, you will find this lokum totally delicious.<gallery>
+CandyStoreRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 28
+*[[Main Building]]: Level 8
+*[[Jewel Update 2018]]
+*Quest to unlock: Favorite Sweets (Island of the Ancients)
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:190px;" |Build / Upgrade Cost
+! colspan="2" scope="col" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|jewel}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 120
+| align="left" |{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,250
+| style="padding:6px 2px;" |{{cost|jewel}} 900
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,400
+| style="padding:6px 2px;" |{{cost|jewel}} 1,350
+| style="padding:6px 2px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} 12
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|jewel}} 1,750
+| style="padding:6px 2px;" |{{cost|gold}} 10,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} 16
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:73px;" |Earn Rate*
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 100
+|{{cost|gold}} 2,500/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 175
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 150
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 200
+|{{cost|gold}} 2,400/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 330
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 350
+|{{cost|gold}} 2,142/hr
+|{{cost|gem}} 50
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Each villager [[Wishes|wish]] [[File:Candy.store.wish.png|34x34px]] costs {{cost|jewel}} 7 and provides a reward of {{cost|gold}} 250 gold and {{cost|exp}} 35.
+
+==Localization==
+{{l10n
+|en=Candy Store
+|ru=
+|de=Süßwarenladen
+|fr=Boutique à bonbons
+|es=Confiteria
+|it=Confetteria
+|zh=
+|ko=
+|ja=
+|pt=
+}}[[Category:Jewel Update 2018]]
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

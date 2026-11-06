@@ -1,0 +1,161 @@
+'''Theater.''' Theater performances will yield lots of gold.
+<gallery width="250" orientation="[right]">
+TheaterElite.png|Elite
+TheaterRegularOnDeal.png|Regular on Deal
+TheaterEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 26
+*[[Main Building]]: Level 8
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:70px;" colspan=2|Income
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|9:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,300
+|style="padding:6px 2px;"|{{cost|marble}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 2,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 100
+|align=left|{{cost|gem}} 18
+|-
+|align=center|2
+|align=right|3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|marble}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 1
+|-
+|align=center|3
+|align=right|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|marble}} 175
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 2
+|-
+|align=center|4
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,300
+| style="padding:6px 2px;" |{{cost|marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 4
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:71px;"|Earn Rate*
+! align=center scope="col" style="width:45px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|gold}} 2,250/hr
+|{{cost|gem}} 56
+|-
+|align=center|2
+|Standard
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 1,750/hr
+|{{cost|gem}} 24
+|-
+|align=center|3
+|Lengthy
+|align=right|6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,700
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 9,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 1,583/hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,300
+|{{cost|gold}} 1,000/hr
+|{{cost|gem}} 134
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|??
+|-
+|align=center|2
+|??
+|??
+|-
+|align=center|3
+|??
+|??
+|-
+|align=center|4
+|??
+|??
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Each [[File:Theater.wish.png|30px]] [[Wishes|wish]] satisfied cost {{cost|food}}  30 and earns {{cost|gold}} 200 and{{cost|exp}}  30.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Theater
+|ru=Театр
+|de=Theater
+|fr=Théâtre
+|es=Teatre
+|it=Teatre
+|zh={{tip|剧院|Jùyuàn}}
+|ko=극장
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

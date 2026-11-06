@@ -1,0 +1,13 @@
+Orchid Garden [[File:Orchid_Garden.JPG|right|350px]][[File:Orchid_Garden2.png|right|300px]]
+
+==Limited Offer==
+*Promotion March 25- 2013  
+*7000 Total Available - ''SOLD OUT!''
+*Cost: {{cost|gem}} 39 Gems
+*Income : {{Cost|happy}} 350, {{Cost|exp}} 200
+*Special Offer when reached lvl 15 : 2.99 €
+
+== Localization ==
+{{L10n|en = Orchid Garden|fr = Jardin d'orchidées}}[[Category:Limited]]
+[[Category:Costs Gems]]
+[[Category:Decorations]]

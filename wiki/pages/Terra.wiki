@@ -1,0 +1,34 @@
+[[File:Terra.png|alt=|right|300x300px]]
+
+== Introduction==
+[[File:Terra in the destroyed nest.png|left|thumb|Terra in the destroyed nest]]
+We meet Terra in the Dark Forest. 
+It is Terra, a legendary Dino! she's the kindest creature, but now she is furious: the murlods destroyed her nest! 
+Nasty murlods upset poor Terra, and now she won't let anyone walk into the dark forest. When Terra saw we were friends and had come to fix her house, she calmed down and stopped snarling!
+
+==Requirements==
+Unlock the Dark Forest territorry
+
+==Restoration==
+
+To restore the nest you need:
+{| class="article-table"
+|{{cost|wood}} 200
+|{{cost|stone}} 100
+|{{cost|gold}} 1000
+|{{cost|worker}} 4
+|{{cost|time}} 1 hour
+|}
+Income for the restoration {{cost|exp}} 200 {{cost|happiness}} 50
+
+==Feeding==
+You can give Terra {{cost|food}} 50 once every three hours, and she will reward you with a 15 minutes construction, research or deal booster.
+
+==Trivia==
+
+*Size: {{size|4x4}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 2|Dark Forest}}
+*This unit is movable.
+
+==Localization==
+[[Category:Island of the Ancients]]

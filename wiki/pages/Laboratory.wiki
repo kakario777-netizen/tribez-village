@@ -1,0 +1,188 @@
+'''Laboratory''' manufactures {{cost|glass}} Glass.
+
+<gallery width="250" orientation="[right]">
+LaboratoryRegular.jpg|Regular
+LaboratoryEliteOnDeal.jpg|Elite on Deal
+</gallery>
+
+==Introduction==
+*The laboratory makes glass and is available on certain islands.  The foundation for the Laboratory is on [[Mystery Shore]] and is found in the far right [[Expansions|Expansion]]. There are a series of [[Quests]] that encourage you to upgrade it.
+
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]]: Level 10
+*Quest: {{cost|island5|25px}} Find the items: Flasks and Bellows
+*On Mystery Shore, you need to expand to the area. Cost: {{cost|gold}} 3.5M
+*You must put out the fire and clear the blockages to restore it.
+
+{| class="article-table article-table-selected" style="width:" cellspacing="1" cellpadding="1" border="0" 650px; "
+|+Laboratory Restoration Cost
+|-
+! scope="col" |Lvl
+! scope="col" align="center" |{{cost|time}}
+! scope="col" |Requirements
+! scope="col" |Income
+! scope="col" width="37px" align="center" |{{cost|speed up}}
+|-
+|1
+|12:00:00
+|{{cost|food}} 750 {{cost|coral}} 150 {{cost|gold}} 12.5k {{cost|worker}} 3
+|{{cost|gold}} ?? {{cost|exp}} ??
+|{{cost|gem}} 24
+|}
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="209px" |Build / Upgrade Cost
+! width="65px" |Income
+! width="37px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |45
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|coral}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 25k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 2,000
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="center" |45
+| align="right" |03:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|coral}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 8k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 30
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |45
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|coral}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 30
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="center" |46
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|coral}} 550
+| style="padding:6px 2px;" |{{cost|gold}} 27k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 30
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" align="center" |{{cost|time}}
+! colspan="3" width="134px" |Cost
+! colspan="2" width="105px" |Income
+! width="71px" |Earn Rate*
+! width="37px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 50
+| style="padding:6px 2px;" |{{cost|food}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|glass}} 25
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|glass}} 12.5/hr
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 120
+| style="padding:6px 2px;" |{{cost|food}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|glass}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 700
+|{{cost|glass}} 12.5/hr
+|{{cost|gem}} 17
+|-
+| align="center" |3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 250
+| style="padding:6px 2px;" |{{cost|food}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|glass}} 90
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|glass}} 11.3/hr
+|{{cost|gem}} 30
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 350
+| style="padding:6px 2px;" |{{cost|food}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|glass}} 160
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,300
+|{{cost|glass}} 6.7/hr
+|{{cost|gem}} 54
+|-
+| colspan="10" style="font-size:10px" |
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+<!--! scope="col" width="300px"|On Upgrade-->
+! scope="col" width="600px" |On Deal
+|-
+| align="center" |1
+|Shield (20%), Hot Stones (20%), Crucible (30%), Blowtorch (30%), Lenses (60%), Dining Set (25%), Knight Gauntlets (20%), Key to the City (15%), Bleach (12%), Bucket of Tar (7%)
+|-
+| align="center" |2
+|Shield (20%), Hot Stones (20%), Crucible (30%), Blowtorch (30%), Lenses (60%), Dining Set (25%), Knight Gauntlets (20%), Key to the City (15%), Bleach (12%), Bucket of Tar (7%)
+|-
+| align="center" |3
+|Shield (20%), Hot Stones (20%), Crucible (30%), Blowtorch (30%), Lenses (60%), Dining Set (25%), Knight Gauntlets (20%), Key to the City (15%), Bleach (12%), Bucket of Tar (7%)
+|-
+| align="center" |4
+|Shield (20%), Hot Stones (20%), Crucible (30%), Blowtorch (30%), Lenses (60%), Dining Set (25%), Knight Gauntlets (20%), Key to the City (15%), Bleach (12%), Bucket of Tar (7%)
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Strategies ==
+* You have to get some coral to restore this in Mystery Shore, or build in other islands. 
+* More glass means more sand. Sand production should be increased if you want to increase glass production. 
+* Since this gives good amount of glass, you can have at least one in most islands.
+
+==Localization==
+{{l10n
+|en=Laboratory
+|ru=Лаборатория
+|de=Labor
+|fr=Laboratoire
+|es=Laboratorio
+|it=Laboratorio
+|zh={{tip|实验室|Shíyàn shì}}
+|ko=실험실
+|ja=研究所
+|pt=Laboratório
+}}
+[[Category:Resource Production]]

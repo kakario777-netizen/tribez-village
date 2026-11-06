@@ -1,0 +1,88 @@
+'''Holiday Palace'''
+[[File:Holiday.palace.quest.png|none|thumb|164x164px]]
+
+==Requirements==
+*[[Level]]: 16
+*[[Main Building]]: Level 3
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find 5 Red Paint by ordering deals at [[Sun Tree]]
+**Find 5 Beautiful Wreath by ordering deals at the [[Furniture Shop]]
+**Find 5 Planks of Mahogany by building Sun Roads
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+!width="10px"|Lvl
+!align=center width="43px"|{{cost|time}}
+!width="207px" colspan="4"|Build / Upgrade Cost
+!width="100px" colspan="2"|Income
+!align=center width="40px"|{{cost|speed up}}
+|-
+|align="center"|1
+|align="right"|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|suntile}} 2,000
+| style="padding:6px 2px;" |{{cost|lumber}}2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 1,500 
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gem}} 16
+|-
+|align="center"|2
+| align="right" |10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|suntile}} 2,500
+|style="padding:6px 2px;" |{{cost|lumber}}2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 1,500+200=1,700
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 350
+|{{cost|gem}} 20
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+*The new update changes the cost of Holiday Palace. Its old cost is:
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! width="19px" |Lvl
+! align="center" width="43px" |{{cost|time}}
+! colspan="4" width="207px" |Build / Upgrade Cost
+! colspan="2" width="102px" |Income
+! align="center" width="40px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|stone}} 400
+| style="padding:6px 2px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|happy}} 1,500
+|{{cost|gem}} 64
+|-
+| align="center" |2
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 250
+| style="padding:6px 2px;" |{{cost|paint}} 150
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 350
+|{{cost|gem}} 11
+|}
+
+==Localization==
+{{l10n
+|en=Holiday Palace
+|ru=Праздничный Дворец
+|de=Festtagspalast
+|fr=Palais des fêtes
+|es=Palacio de Invierno
+|it=Palazzo delle vacanze
+|zh=假日宫殿
+|ko=홀리데이 궁전
+|ja=ホリデイ宮殿
+|pt=Palácio festivo
+}}
+[[Category:Social Buildings]]

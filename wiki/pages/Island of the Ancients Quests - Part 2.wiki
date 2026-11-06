@@ -1,0 +1,2272 @@
+..continued from [[Island of the Ancients Quests]].
+
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it appears
+!Succeeding Quests
+|-
+|[[File:Stonehenge.up.quest|left|thumb|40x40px]]Stonehenge Upgrade
+|
+#Upgrade the [[Stonehenge]] to level 4
+#Order a Long Term Deal at [[Stonehenge]]
+|{{cost|gold}} 150<br />{{cost|exp}} 120
+|After Stonehenge upgrade (level 3)
+|
+|-
+|[[File:Accumulate cut marble.png|left|thumb|40x40px]]Deliver 250 units of Cut Marble to Warehouse
+|
+#Deliver {{cost|cut marble}} 250 cut marble to warehouse
+|{{cost|gold}} 300<br />{{cost|exp}} 100
+|After completing Sweets Shop
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] The Sweet-tooths Festival
+|
+# Order 5 Standard Deals at [[Sweets Shop]]
+|{{Cost|exp}} 50
+{{Cost|gold}} 100
+|After completing Sweets Shop
+|
+|-
+|[[File:hotel.quest.png|left|40px]] Hotel Building
+|
+#Build 2 [[Hotel|Hotels]]
+#Upgrade 2 [[Hotel|Hotels]] to Level 3
+|{{cost|gold}} 100<br />{{cost|exp}} 200
+|After completing Sweets Shop
+|
+|-
+|[[File:Lava lamp.png|left|thumb|40x40px]]Warmth and Light
+|
+# Find 5 Lava Lamps in the [[Alchemy Lab]]
+# Collect 6 Seaweed by launching [[the Bathyscaphe|Bathyscaphe]] immersions
+''Note: Completing this quest unlocks [[Snail Farm]]. Task 1 must be completed in [[Marble Fjord]].''
+|{{cost|food}} 300
+{{cost|stone}} 150
+
+{{cost|exp}} 300
+|After completing Shining House
+|
+|-
+|[[File:Altar.of.feelings.satisfy.wishes.png|40px|left]] Fulfill 10 wishes for a ritual on the [[Altar of Feelings]]
+|
+# Fulfill 10 wishes for a ritual on the [[Altar of Feelings]]
+|{{cost|gold}} 50<br />{{cost|exp}} 100
+|After Dino Crisis
+|
+|-
+|[[File:Spring garden quest.png|left|thumb|40x40px]]Calling Over Friends
+|
+# Complete 3 Spring Garden building competition with friends
+''Note: Even though the quests says that you have to complete 3 competitions, it is sufficient to complete 1.''
+|{{cost|exp}} 1,200
+{{cost|feed}} 5
+|After completing Calling Over Friends (Fire Mountain)
+|
+|-
+|[[File:Lake.quest.png|thumb|left|40x40px]]A Picturesque Reservoir
+|
+# Build a Lake
+# Build a Blooming Bush
+|{{cost|gold}} 1,000
+{{cost|exp}} 300
+|After completing Calling Over Friends (Fire Mountain)
+|
+|-
+|[[File:Statue.of.revelation.quest.png|left|thumb|40x40px]]Guests are a Priority
+|
+# Build a Statue of Revelation
+|{{cost|gold}} 1,200
+{{cost|exp}} 600
+|After completing Awakening
+|
+|-
+|[[File:Quest.minerals.museum|left|thumb|40x40px]]Beauty requires Hard Work
+|
+# Build a [[Minerals Museum]] (Have 2 in total)
+# Fulfill 5 villagers' wishes at the [[Minerals Museum]]
+# Decorate the village with a Jug of Jewels
+|{{cost|gold}} 200
+{{cost|exp}} 50
+|After completing Precious Minerals
+|
+|-
+|[[File:Summer.house.pre.quest.png|left|thumb|40x40px]]Safe and Cozy
+|
+# Collect income from [[Cottage|Cottages]] to find 5 Soft Pillows
+# Order deals at the [[Stone Processing Mill|Stone Mill]] to find 5 Fine Stone
+''Note: Completing this quest unlocks [[Summer House]]''
+|{{cost|gold}} 1,700
+{{cost|exp}} 250
+|After completing Precious Minerals
+|
+|-
+|Beauty and Harmony
+|
+# Weed out 6 Bushes
+# Build 6 Luxurious Road
+# Decorate the village with a Tender Flower
+|{{cost|gold}} 500
+
+{{cost|exp}} 150
+|After expanding into Abandoned valley territory
+|
+|-
+|[[File:Summer.house.quest.png|left|thumb|40x40px]]Colorful Houses
+|
+# Build a [[Summer House]]
+|{{cost|gold}} 1,200
+{{cost|exp}} 250
+|After completing Safe and Cozy
+|
+|-
+|[[File:Snail.farm.quest.png|left|thumb|40x40px]]Nacre Supply
+|
+# Build a [[Snail Farm]]
+# Order 2 Quick Deals at the [[Snail Farm]]
+# Accumulate {{cost|nacre}} 800
+|{{cost|gold}} 300
+{{cost|exp}} 300
+|After completing Warmth and Light
+|
+|-
+|[[File:Household.quest.png|40px|left]] A Household Building
+|
+#Build a [[Household]]
+#Upgrade the [[Household]] to Level 2
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After completing Villa for everyone
+|
+|-
+|[[File:Aurora.quest.png|left|thumb|40x40px]]Revival of the Legend
+|
+# Restore the [[Wishing Fountain]] (15 stages)
+|{{cost|gold}} 5,000
+{{cost|gem}} 1
+|After completing Forsaken Roads
+|
+|-
+|[[File:Cool.water.quest.png|left|thumb|40x40px]]Down with the Dirt
+|
+# Find 7 Cool Water by collecting income from [[Cottage|Cottages]]
+# Find 3 Cleaning Sand by exploring the [[Airplane]]
+# Find 5 Hard Brush by ordering deals at the [[Furniture Shop]]
+''Note: This quest must be completed before beginning to restore the [[Wishing Fountain|Wishing Fountain.]]''
+|{{cost|gold}} 500
+{{cost|food}} 50
+
+{{cost|exp}} 150
+|After completing Forsaken Roads
+|
+|-
+|[[File:Golden.road.quest.png|left|40px]] Golden Road
+|
+#Build 5 sections of Golden Road
+|{{cost|food}} 100<br />{{cost|exp}} 600
+|On reaching level 40
+|
+|-
+|[[File:Zen.studio.quest.png|left|thumb|40x40px]]Zen Dream
+|
+# Build a Zen Studio
+# Order 2 Quick Deals at the [[Zen Studio]]
+# Fulfill 3 villagers' wishes at the [[Zen Studio]]
+|{{cost|exp}} 150
+{{cost|runestone}} 50
+|After completing Clean Intentions
+|
+|-
+|[[File:Candy.store.pre.quest.png|left|thumb|40x40px]]Favorite Sweets
+|
+# Order deals at the [[Flower Shop]] to find 6 Fragrant Honey
+# Harvest [[Berry Bush|Berry Bushes]] to find 6 Nuts
+''Note: Completing this quest unlocks [[Candy Store]].'' 
+|{{cost|exp}} 200
+{{cost|cut stone}} 20
+|After completing Colorful Houses
+|
+|-
+|[[File:Summer.house.quest.png|left|thumb|40x40px]]Fairy House
+|
+# Build 2 [[Summer House]] (have a total of 2)
+# Upgrade 2 [[Summer House|Summer Houses]] to level 2
+# Decorate the village with a Fairytale Bird
+|{{cost|gold}} 200
+{{cost|exp}} 50
+
+{{cost|tape measure}} 5
+|After completing Colorful Houses
+|
+|-
+|Housing Issue
+|
+# Upgrade 3[[Summer House|Summer Houses]] to level 4
+# Collect ? income from the Summer House
+# Order ? Deals at Stone Processing Mill
+|{{cost|gold}} 700
+{{cost|exp}} 100
+
+{{cost|marble}}''30''
+|After ?Fairy House?
+|None
+|-
+|[[File:Wishing.fountain.quest.png|left|thumb|40x40px]]More Fun if you Sing
+|
+# Complete stage 1 of Wishing Fountain's restoration
+# Complete stage 2 of Wishing Fountain's restoration
+# Complete stage 3 of Wishing Fountain's restoration
+|{{cost|gold}} 1,200
+{{cost|exp}} 250
+
+{{cost|rbshaving}} 3
+|After completing Down with the Dirt
+|
+|-
+|Everybody Dreams
+|
+# Upgrade the Wishing Fountain to level 4
+# Order a Standard Deal at the Wishing Fountain 
+# Order a Long-Term Deal at the Wishing Fountain 
+|{{cost|gold}} 2,500
+{{cost|exp}} 500
+|?
+|
+|-
+|Taking Care of Well-Being
+|
+# Order a Quick Deal at the Wishing Fountain
+# Fullfill the villagers' 5 wishes at the the Chief's Residence
+|{{cost|gold}} 500
+{{cost|exp}} 100
+|?
+|
+|-
+|[[File:Tree.of.dreaming.up.quest.png|left|thumb|40x40px]]Long Rest
+|
+# Build 3 [[Tree of Dreaming|Trees of Dreaming]] (Have 3 in total)
+# Upgrade 3 [[Tree of Dreaming|Trees of Dreaming]] to level 4
+# Order 3 Long Term Deals at the [[Tree of Dreaming|Trees of Dreaming]]
+|{{cost|stone}} 50
+{{cost|exp}} 200
+|After completing Pleasant Dreams
+|
+|-
+|[[File:Powerbearer.quest.png|left|thumb|40x40px]]Secret Resources
+|
+# Collect Powerbearers in a sea voyage
+# Launch 5 immersions on the Bathyscaphe
+# Collect ocean stones by diving on Bathyscaphe
+|{{cost|stone}} 150
+{{cost|exp}} 300
+|After completing Nacre supply
+|
+|-
+|[[File:Candy.store.quest.png|left|thumb|40x40px]]Sweet Delight
+|
+# Build a [[Candy Store]]
+# Order 2 Quick Deals at the [[Candy Store]]
+# Fulfill 3 villagers' wishes at the [[Candy Store]]
+|{{cost|exp}} 150
+{{cost|jewel}} 30
+|After completing Favorite Sweets
+|
+|-
+|[[File:Nacre.factory.quest.png|left|thumb|40x40px]]Precious Tiles
+|
+# Build 3 [[Nacre Factory|Nacre Factories]] (Have 3 in total)
+# Order 4 Lengthy deals at the [[Nacre Factory]]
+# Accumulate {{cost|lumber}} 350
+|{{cost|exp}} 150
+{{cost|lumber}} 100
+|After completing [[Island of the Ancients Quests#Shimmering Statue|Shimmering Statue]]
+|[[Island of the Ancients Quests - Part 2#Road to Beauty|Road to Beauty]]
+|-
+|[[File:Mollusk.salon.quest.png|left|thumb|40x40px]]Road to Beauty
+|
+# Build 2 [[Mollusk Salon|Mollusk Salons]] (Have 2 in total)
+# Plant pumpkin on [[Patch|Patches]] 8 times
+# Build 8 Wide Roads
+|{{cost|gold}} 800
+{{cost|exp}} 160
+|After completing [[Island of the Ancients Quests#Snail convention|Snail convention]]
+|
+|-
+|[[File:Runic.house.up.quest.png|left|thumb|40x40px]]Annoying Drafts
+|
+# Upgrade 2 [[Runic House|Runic Houses]] to level 3
+# Collect profits from [[Runic House|Runic Houses]] 5 times
+# Order 5 Quick Deals at the [[Patch]]
+|{{cost|exp}} 210
+|After completing Always on Guard
+|
+|-
+|[[File:Grand.bonfire.ritual.quest.png|left|thumb|40x40px]]Water and Fire
+|
+# Perform 4 rituals at the [[Grand Bonfire]]
+# Build 3 [[Grand Bonfire|Grand Bonfires]] (Have 3 in total)
+# Fulfill 6 villagers' wishes at the [[Bathhouse]]
+|{{cost|gold}} 2,500
+{{cost|exp}} 210
+
+{{cost|cig lighter}} 1
+|After completing Always on Guard
+|
+|-
+|[[File:Mollusk.salon.quest.png|left|thumb|40x40px]]Underwater Mysteries
+|
+# Build 3 [[Mollusk Salon|Mollusk Salons]] (Have 3 in total)
+# Fulfill 10 villagers' wishes at the [[Cafeteria]]
+# Make immersions on [[the Bathyscaphe]] 5 times
+|{{cost|gold}} 750
+{{cost|food}} 150
+
+{{cost|exp}} 150
+|After completing Road To Beauty
+|
+|-
+|[[File:Nacre.house.up.quest.png|left|thumb|40x40px]]Striving for Beauty
+|
+# Upgrade 2 [[Nacre House|Nacre Houses]] to level 2
+# Explore the [[Airplane]] 5 times
+|{{cost|food}} 200
+{{cost|exp}} 180
+
+{{cost|cut stone}} 100
+|After completing Road To Beauty
+|
+|-
+|[[File:Snail.farm.up.quest.png|left|thumb|40x40px]]Snailery
+|
+# Upgrade 2 [[Snail Farm|Snail Farms]] to level 2
+# Order 4 Standard Deals at [[Snail Farm]]
+# Fulfill 12 villagers' wishes at the [[Snail Farm]]
+|{{cost|gold}} 500
+{{cost|food}} 150
+
+{{cost|exp}} 200
+|After completing Striving for Beauuty
+|
+|-
+|[[File:Expand.to.area.png|40px|left]] Buy land south of [[Circus]]
+|
+# Buy land south of [[Circus]] ([[Island of the Ancients#Territories|Territory 18]])
+|{{cost|exp}} 200
+|After building Circus and Bridge
+|
+|-
+|The summer holiday begins
+|
+# Upgrade the [[Circus]] to Level 2
+# Place 10 Signs
+# Order a Standard Deals in the [[Circus]]
+|{{cost|gold}} 150<br />{{cost|exp}} 120
+|After building Circus
+|
+|-
+|Bold Suggestion
+|
+# Order 6 Long Term Deals at the Nacre Factory
+|{{cost|gold}} 300<br />{{cost|exp}} 150
+|After completing Underwater Mysteries
+|
+|-
+|[[File:Household.quest.png|40px|left]] [[Household]] of Dreams
+|
+#Build 2 [[Household|Households]] (Have 3 in total)
+#Upgrade 3 [[Household|Households]] to Level 4
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After completing A Household Building
+|
+|-
+|[[File:Villa.quest.png|40px|left]] An Income Collector
+|
+#Collect income from a [[Villa]] 6 times
+#Collect Income from a [[Household]] 6 times
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After completing A Household Building
+|
+|-
+|[[File:Coral.tree.png|40px|left]] Plant 10 Coral Trees 
+|
+#Plant 10 Coral Trees
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After completing A Household Building
+|
+|-
+|[[File:Tree.of.dreaming.up.quest.png|left|thumb|40x40px]]Upgrade Trees of Dreaming to Level 4?
+|
+# Upgrade 3 Trees of Dreaming to Level 4
+# Order 3 Long Term Deals at the Tree of Dreaming
+|??
+|After completing Pleasant Dreams
+|
+|-
+|[[File:Runestone.pile.large.quest.png|left|thumb|40x40px]]Scheduled Sleep
+|
+# Order 3 Lengthy Deals at the Tree of Dreaming
+# Order 5 Quick Deals at the Tree of Dreaming
+# Order 2 Long Term Deals at the Stone Processing Mill
+|{{cost|gold}} 2,000<br />{{cost|exp}} 200
+|After upgrading Trees of Dreaming to Level 4 and ordering Long Term Deals
+|
+|-
+|Profitable Farm
+|
+# Upgrade 3 [[Snail Farm|Snail Farms]] to level 3
+# Collect profits from [[Nice Hut]] 10 times
+# Order 6 Lengthy Deals at [[Snail Farm]]
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After completing Snailery
+|
+|-
+|[[File:Furniture.Shop.up.quest.png|left|thumb|40x40px]]Furniture Breakthrough
+|
+# Upgrade 3 [[Furniture Shop|Furniture Shops]] to level 4
+# Order 5 Quick Deals
+# Order 3 Long Term Deals
+|{{cost|food}} 100<br />{{cost|exp}} 100
+|After completing That's not all!
+|
+|-
+|The celebration in full swing
+|
+# Upgrade the [[Circus]] to Level 3
+# Build 10 Columns
+# Order 2 Lengthy Deals in the [[Circus]]
+|{{Cost|gold}} 200<br />{{Cost|exp}} 150
+|After completing The Summer Holiday begins
+|
+|-
+|The best Circus in the World
+|
+# Upgrade the [[Circus]] to Level 4
+# Order 3 Long-Term Deals in the [[Circus]]
+|{{Cost|gold}} 200<br />{{Cost|exp}} 150
+|After completing The celebration in full swing
+|
+|-
+|[[File:Volleyball.quest.png|left|40px]] Team Game
+|
+#Build a [[Volleyball Court]]
+#Order a Quick Deal
+|{{cost|gold}} 100<br />{{cost|exp}} 200
+|After completing Hotel Building
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] The Tourist Season
+|
+#Order 5 Long-Term Deals in the [[Hotel]]
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After completing Hotel Building
+|
+|-
+|[[File:accumulate.corals.quest.png|left|40px]] Deliver Resources
+|
+#Deliver 200 Coral {{cost|coral}} to the Warehouse
+|{{cost|gold}} 300<br />{{cost|exp}} 100
+|After completing Hotel Building
+|
+|-
+|[[File:Island.of.the.ancients.visit.quest.png|left|thumb|40x40px]]Urgent Summons
+|
+# Go to the Island of the Ancients
+|{{cost|gold}} 1,800<br />{{cost|exp}} 750
+|After reaching Level 45 and if you are not in Island of the Ancients
+|
+|-
+|[[File:Eagle Eye.PNG|left|40px]] Eagle Eye
+|
+#Find one Secret Note at [[Pilot's Camp]]
+#Investigate the [[Pilot's Camp]] once
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After reaching Level 45
+|
+|-
+|[[File:Starclay Quest.PNG|left|40px]] Stockpile
+|
+# Accumulate 2,000 Starclay
+# Send 1,600 Starclay to [[Marble Fjord]] {{cost|island2|25px}}
+# Send 1,600 Starclay to [[Mystery Shore]] {{cost|island3|25px}}
+|{{Cost|gold}} 500<br />{{Cost|exp}} 200
+|After completing Starcatcher
+|
+|-
+|[[File:Find.items.transmitter.png|left|40px]] Deft Hands
+|
+#Find 5 Old Telephones at [[Airplane]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing Eagle Eye
+|
+|-
+|[[File:Nacre.house.quest|left|thumb|40x40px]]The More The Better
+|
+# Build 3 [[Nacre House|Nacre Houses]] (Have 3 in total)
+# Upgrade 3 [[Nacre House|Nacre Houses]] to level 3
+# Chop down 4 Trees
+|{{cost|gold}} 300<br />{{cost|exp}} 200
+|After completing Profitable Farm
+|
+|-
+|[[File:Nacre.butterfly.quest.png|left|thumb|40x40px]]Deepwater Treasures
+|
+# Build a Nacre Butterfly
+# Order 4 Long-Term Deals at [[Snail Farm]]
+# Launch 6 immersions on [[the Bathyscaphe]]
+|{{cost|food}} 150<br />{{cost|exp}} 250
+{{cost|lumber}} 150
+|After completing Profitable Farm
+|
+|-
+|[[File:Coral.household.quest.png|40px|left]] Build a [[Coral Household|Coral Mansion]]
+|
+#Build a [[Coral Household|Coral Mansion]]
+#Upgrade the [[Coral Household|Coral Mansion]] to level 2
+|{{cost|gold}} 200<br />{{cost|exp}} 150
+|After completing Household of Dreams
+|
+|-
+|[[File:Police.quest.png|40px|left]] Build a [[Police|Police Precinct]]
+|
+#Build a [[Police|Police Precinct]]
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After completing Household of Dreams
+|
+|-
+|[[File:Special Tools.PNG|left|40px]] Special Tools
+|
+#Find 5 Gemstone Pickaxes at [[Stone Processing Mill|Stone Processing Mills]]
+#Find 3 Gemstone Drills at [[Quarry|Quarries]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing <span style="color:#3A3A3A">Deft Hands</span>
+|
+|-
+|[[File:Murlod.Hut.quest.png|40px|left]]Destroy the Murlod's Hut
+|
+# Destroy the Murlod's Hut
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After expanding into [[Island of the Ancients#Territories|Territory 18]]
+|
+|-
+|[[File:Expand.to.area.png|40px|left]] Buy land near waterfalls
+|
+# Buy land near the Waterfalls ([[Island of the Ancients#Territories|Territory 16]])
+|{{cost|exp}} 200
+|After expanding into [[Island of the Ancients#Territories|Territory 18]]
+|
+|-
+|[[File:Wolf.plague.quest.png|left|thumb|40x40px]]Striking Force
+|
+# Chase away 6 Werewolves
+# Unlock the [[Island of the Ancients#Territories|Forsaken Lands Territory]]
+|{{cost|food}} 25<br />{{cost|exp}} 500
+|After destroying Murlods' Hut
+|
+|-
+|[[File:Big.tree.quest.png|left|thumb|40x40px]]Safety Comes First
+|
+# Chop down 2 Big Trees
+# Cut down 4 trees
+# Weed out 6 bushes
+|{{Cost|gold}} 1,000<br />{{Cost|exp}} 250
+|After expanding into Forsaken Lands Territory
+|
+|-
+|[[File:Massive.stone.blockage.quest.png|left|thumb|40x40px]]Full Demolition
+|
+# Clear up 3 blockages
+# Destroy the Enemy's House (Cost: {{Cost|gold}}1000, {{Cost|runestone}}150, {{Cost|food}}250, {{Cost|worker}}5, {{Cost|time}}2:00:00; Income: {{Cost|lumber}}150, {{Cost|stone}}50)
+|{{Cost|gold}} 1,500<br />{{Cost|exp}} 350
+|After completing Striking Force
+|
+|-
+|[[File:Shaman.shop.quest.png|left|thumb|40x40px]]Quality Assurance
+|
+# Order 5 deals at the [[Shaman Shop]]
+# Perform 3 rituals at the [[Grand Bonfire]]
+|{{Cost|wood}} 15<br />{{Cost|exp}} 450
+|After completing Full Demolition
+|
+|-
+|[[File:Idol.quest.png|left|thumb|40x40px]]Fog Zone
+|
+# Dispel the mist above the [[Island of the Ancients#Territories|Place of Strength]] (Cost: {{Cost|gold}}50k, {{Cost|runestone}}250, {{Cost|food}}500, {{Cost|worker}}6, {{Cost|time}}3:00:00; Income: {{Cost|cut stone}}100 {{Cost|exp}}500)
+# Order 7 deals at the [[Sun Tree]]
+|{{Cost|fire amulet}} 1<br />{{Cost|exp}} 280
+|After completing Quality Assurance
+|
+|-
+|[[File:Four Cheeses Quest.PNG|left|thumb|40x40px]]More Cheese, More Goodness
+|
+# Build Four Cheeses
+# Find {{Cost|cheese}} 200 by ordering deals at the Cheese Factory
+|{{Cost|exp}} 700
+|On reaching Level 47
+|
+|-
+|[[File:Minerals.museum.quest.png|left|thumb|40x40px]]Ode to Stone
+|
+# Build a Minerals Museum (Have 3 in total)
+# Send 7 villagers to play on the Rainbow Swing
+|{{Cost|gold}} 200<br />{{Cost|exp}} 50<br />{{Cost|battery}} 3
+|After completing Beauty requires Hard Work
+|
+|- id="Getting to Work"
+|[[File:Shard Mine upgrade quest.PNG|left|40px]] Getting to Work
+|
+#Order a Mining at [[Shard of Heaven Mine]]
+#Get Gem Shards from [[Shard of Heaven Mine]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing [[Island of the Ancients Quests#Special Tools|<span style="color:#3A3A3A">Special Tools</span>]]
+|
+|-
+|[[File:Idol quest.PNG|left|thumb|40x40px]]Spiritual Connection
+|
+# Build 5 Idols
+# Order 3 Long-term deals in the [[Shaman Shop]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing [[Island of the Ancients Quests#Getting to Work|<span style="color:#3A3A3A">Getting to Work</span>]]
+|
+|- id="Shard Collection"
+|[[File:Gem.shard.quest.png|left|40px]] Shard Collection
+|
+#Collect income from [[Shard of Heaven Mine]] 4 times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing [[Island of the Ancients Quests#Getting to Work|<span style="color:#3A3A3A">Getting to Work</span>]]
+|
+|-
+|[[File:Find.items.BLUE.energy.crystals.png|left|40px]] Energy of the Heavens
+|
+#Find the Energy Cube in [[Shard of Heaven Mine]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing <span style="color:#3A3A3A">Spiritual Connection</span>
+|
+|-
+|[[File:Sky Circle quest.PNG|left|40px]] The Sky Circle
+|
+#Build a [[Sky Circle]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing <span style="color:#3A3A3A">Energy of the Heavens</span>
+|
+|-
+|[[File:Minecart.quest.png|40px|left]] Heavenly Lights
+|
+#Build 3 Minecarts
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing <span style="color:#3A3A3A">Energy of the Heavens</span>
+|
+|-
+|[[File:Trading.Post.quest.png|left|thumb|40x40px]]Wise Advice
+|
+# Order 6 deals at the Trading Post
+# Order 6 deals at the Shaman Shop
+|{{cost|gold}} 1,800<br />{{cost|exp}} 150
+|After completing Safety Comes First
+|
+|-
+|Gifts from the Sea Floor
+|
+# Collect {{cost|stone of duty}} 20 by diving into the sea's depths in the Bathyscaphe
+# Collect {{cost|stone of comfort}} 25 Stones of Comfort by diving into the sea's depths in the Bathyscaphe
+# Unlock the [[Island of the Ancients#Territories|River Country territory]]
+|{{cost|oyster}} 1<br />{{cost|exp}} 400
+|After completing Fog Zone
+|
+|-
+|[[File:Bridge.quest.png|left|40px]] Build a [[Bridge]] nearby the waterfall
+|
+# Build a [[Bridge]] nearby the waterfall. ''Cost:'' {{cost|food}} 2,000 {{cost|sand}} 500 {{cost|worker}} 3
+|{{cost|exp}} 150
+|After completing Buy land near waterfalls
+|
+|-
+|[[File:Blooming.bush.quest.png|left|thumb|40x40px]]Demonstrating Wealth
+|
+# Build a Blooming Bush
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|After completing Buy land near waterfalls
+|
+|-
+|[[File:idol.quest.png|left|40px]] Perform a Ritual at the [[Idol]]
+|
+# Perform a Ritual at the [[Idol|Idol.]] ''Cost:'' {{cost|time}} 12:00:00 {{cost|gold}} 10k {{cost|food}} 500 {{cost|coral}} 200 {{cost|worker}} 5
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After building a Bridge nearby the waterfall
+|
+|-
+|[[File:Lady.of.the.seas.quest.png|left|thumb|40x40px]]Spirit of Reconstruction
+|
+# Complete stage 1 of the [[Lady of the Seas]] statue restoration
+# Complete stage 2 of the [[Lady of the Seas]] statue restoration
+# Complete stage 3 of the [[Lady of the Seas]] statue restoration
+|{{cost|gold}} 2,500<br />{{cost|exp}} 2,500
+|After completing Gifts from the Sea Floor
+|
+|-
+|[[File:Block.quest.png|left|thumb|40x40px]]Protective Construction
+|
+# Build 5 blocks
+# Build 10 Slabs
+# Build 3 Torches
+|{{cost|exp}} 350
+|After completing Gifts from the Sea Floor
+|
+|-
+|[[File:Expand.to.area.png|left|40px]] Buy the territory to the west of the waterfall
+|
+# Buy the territory to the west of the waterfall ([[Island of the Ancients#Territories|Territory 15]])
+|{{cost|exp}} 200
+|After performing a Ritual at the Idol
+|
+|-
+|[[File:Shard Mine upgrade quest.PNG|left|40px]] Underground Search
+|
+#Expand the [[Shard of Heaven Mine]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing Shard Collection
+|
+|- id="Record-Braking"
+|[[File:Shard Mine upgrade quest.PNG|left|40px]] Record-Breaking
+|
+#Expand the [[Shard of Heaven Mine]] 5 times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Island of the Ancients Quests#Underground Search|<span style="color:#3A3A3A">Underground Search</span>]]
+|
+|- id="Honoring the Miners"
+|[[File:Miner.monument.quest.png|40px|left]] Honoring the Miners
+|
+#Build a Miner Monument
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Island of the Ancients Quests#Heavenly Lights|<span style="color:#3A3A3A">Heavenly Lights</span>]]
+|
+|- id="The First Ritual"
+|[[File:Bowl.of.gems.quest.png|left|40px]] The First Ritual
+|
+#Order a Bowl of Gems in the [[Sky Circle]]
+#Collect income 
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Island of the Ancients Quests#The First Ritual|<span style="color:#3A3A3A">The Sky Circle</span>]]
+|
+|-
+|[[File:Murlod.quest.png|40px|left]] Law and Order
+|
+#Capture 3 Murlods
+#Rehabilitate 3 Murlods
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After building [[Police|Police Precinct]]
+|
+|-
+|[[File:Police.quest.png|40px|left]] Rehabilitate
+|
+# Rehabilitate 10 Murlods
+|{{cost|gold}} 250<br />{{cost|exp}} 100
+|After building [[Police|Police Precinct]]
+|
+|-
+|[[File:Basket.of.gems.quest.png|left|40px]] A New Look
+|
+#Upgrade the [[Sky Circle]] to level 2
+#Order a Basket of Gems in the [[Sky Circle]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing The First Ritual
+|
+|- id="Responsible Ruler"
+|[[File:Mystery.shore.visit.quest.png|left|40px]] Responsible Ruler
+|
+#Go to [[Mystery Shore]] {{cost|island3|25px}}
+|{{cost|gold}} 1,800<br />{{cost|exp}} 750
+|After completing The First Ritual
+|
+|-
+|[[File:Runic.house.up.quest.png|left|thumb|40x40px]]Cultural Development
+|
+# Upgrade 2 [[Runic House]]s to level 4
+# Fulfill 8 villagers' wishes at the [[Theater]]
+|{{Cost|exp}} 250
+
+{{Cost|cut stone}} 20
+|After completing Annoying Drafts
+|
+|-
+|[[File:Zen.studio.up.quest.png|left|thumb|40x40px]]Removing the Strain
+|
+# Upgrade 2 [[Zen Studio]]s to level 2
+# Order 5 Standard Deals at the [[Zen Studio]]
+# Fulfill 6 villagers' wishes at the [[Zen Studio]]
+|{{Cost|exp}} 200
+{{Cost|frrainbow}} 15
+
+{{Cost|suntile}} 15
+|After completing Zen Dream and Annoying Drafts
+|
+|-
+|[[File:dissipate.vortex.quest.png|40px|left]]Dissipate 2 Vortexes
+|
+# Dissipate 2 Vortexes
+|{{Cost|gold}} 100
+{{Cost|exp}} 50
+|After expanding into [[Island of the Ancients#Territories|Territory 15]]
+|
+|-
+|[[File:Alchemist.house.quest.png|40px|left]]Clear the Alchemist's House of the giant Liana
+|
+# Clear the Alchemist's House of the giant Liana. ''Cost: ''{{Cost|food}} ''1500 ''{{Cost|gold}} ''300k ''{{Cost|worker}} ''5 {{Cost|time}} 8:00:00''
+|{{Cost|gold}} 100
+{{Cost|exp}} 100
+|After completing Dissipate 2 Vortexes
+|
+|-
+|[[File:Murlod.Hut.quest.png|40px|left]]Troublesome Neighbors
+|
+# Demolish 2 Murlod Huts (in [[Island of the Ancients#Territories|Territory 15]]) ''Cost (each): ''{{Cost|food}}'' 300 ''{{Cost|gold}}'' 1000 ''{{Cost|worker}}'' 2 {{Cost|time}} 2:00:00''
+|{{Cost|gold}} 200
+{{Cost|exp}} 100
+|After completing Dissipate 2 Vortexes
+|
+|-
+|[[File:Defensive.tower.pre.quest.png|left|thumb|40x40px]]Find items to build [[Defensive Tower|Guard tower]]
+|
+# Find 5 bundles of Rope in the [[Airplane|plane]]
+# Find 3 pairs of Binoculars in the [[Pilot's Camp]]
+''Note: Completing this task unlocks [[Defensive Tower]].''
+|{{Cost|gold}} 100
+{{Cost|exp}} 50
+|After completing Dissipate 2 Vortexes
+|
+|-
+|[[File:Defensive.Tower.quest.png|40px|left]]Chief vs. the Wind
+|
+# Build 3 [[Defensive Tower|Guard Towers]]
+# Dissipate 5 vortexes
+|{{Cost|exp}} 100
+|After completing Dissipate 2 Vortexes
+|
+|- id="New Gifts from the Spirits"
+|[[File:Ice Spark quest.PNG|left|40px]] New Gifts from the Spirits
+|
+#Acquire {{cost|ice sphere}} 50 Ice Spheres by completing Dino-Snowman Competitions
+#Acquire {{cost|spark}} 50 Sparks by completing Fire Mountain Competitions
+|{{cost|gold}} 3,500<br />{{cost|exp}} 300<br />{{cost|starclay}} 20
+|Upon reaching Level 50
+|
+|- id="The History of Music"
+|[[File:Concert Hall quest.PNG|left|40px]] The History of Music
+|
+#Build a [[Concert Hall]]<br />''(Should Complete its stages to complete this quest)''
+|{{cost|exp}} 5,000
+|Upon reaching Level 50
+|
+|-
+|[[File:Find.items.shimmering.mushroom.png|40px|left]] The Whirls of Alchemy
+|
+#Gather 10 Shimmering Mushrooms from the [[Mysterious Cave]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find 5 Gas Masks in the [[Airplane|Plane]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find 3 Empty Flasks [[Pilot's Camp]]<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After completing Clear the Alchemist's House of the giant Liana
+|
+|-
+|[[File:Starclay Quest.PNG|left|thumb|40x40px]]The Farmer's Help
+|
+# Accumulate {{Cost|starclay}} 2,000
+# Send {{Cost|starclay}} 1,500 to the Farmer's Bay
+# Visit the Farmer's Bay (once)
+|{{Cost|food}} 100
+{{Cost|exp}} 400
+
+{{Cost|lumber}} 50
+|After completing Roadside Motel
+|
+|-
+|[[File:Bridge.quest.png|left|thumb|40x40px]]Traveling Freely
+|
+# Repair the Bridge (near Lady of the Seas). Cost: {{Cost|gold}}7,500 {{Cost|runestone}}300 {{Cost|lumber}}500 {{Cost|worker}}5. Income: {{Cost|wood}}80 {{Cost|stone}}50
+# Cut down 5 trees
+|{{Cost|gold}} 1,500
+{{Cost|exp}} 250
+|After completing Roadside Motel
+|
+|-
+|[[File:Find.items.3.full.flasks.quest.png|left|40px]] Find 3 Full Flasks
+|
+#Find 3 Full Flasks in [[Alchemist House]]<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After The Whirls of Alchemy
+|
+|-
+|[[File:Ancestors.voice.quest.png|left|thumb|40x40px]]Plans for the Future
+|
+# Build 2 Ancestors' Voice
+# Upgrade 3 Runic Houses to level 4
+# Order 5 deals at the Quarry
+|{{cost|gold}} 3,500<br />{{cost|exp}} 250
+{{cost|runestone}} 15
+|After completing Cultural Development
+|Thunderclouds, Go Away!
+&
+Walk by the Bonfires
+|-
+|[[File:Volleyball.quest.png|left|40px]] A profitable sport
+|
+#Upgrade one [[Volleyball Court]] to Level 2
+#Order 2 Standard Deals at [[Volleyball Court]]
+|{{cost|gold}} 100<br />{{cost|exp}} 200
+|After completing Team Game
+|
+|-
+|[[File:Volleyball.quest.png|left|40px]] Prepare for the Competition
+|
+#Build 2 [[Volleyball Court|Volleyball Courts]] (Have 2 in total)
+#Upgrade 2 [[Volleyball Court|Courts]] to level 3
+#Order 3 Lengthy Deals
+|{{cost|gold}} 100<br />{{cost|exp}} 200
+|After completing A Profitable Sport
+|
+|-
+|[[File:Flag.png|left|40px]] Place
+|
+#Place 10 Flags
+|{{cost|exp}} 100
+|After completing A Profitable Sport
+|
+|-
+|[[File:Expand.to.area.png|40px|left]] Buy Territory
+|
+# Buy [[Island of the Ancients#Territories|Territory 10]]
+|{{cost|exp}} 200
+|After exploring the [[Alien Statue]] on [[Ancestors' Atoll]]
+|
+|-
+|[[File:Find.items.BLUE.energy.crystals.png|40px|left]] Collect Energy Crystals
+|
+#Collect 5 blue crystals from [[Alien Statue]]
+#Collect 5 red crystals from [[Ancestors' Atoll]]
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After exploring the [[Alien Statue]] on [[Ancestors' Atoll]]
+|
+|-
+|[[File:Podium.png|left|40px]] Build a Pedestal
+|
+#Build a Pedestal ''(or Podium)''<br />''Cost:'' {{cost|gold}} 200k
+|{{cost|exp}} 200
+|After completing Preparing for a competition
+|
+|-
+|[[File:Volleyball.quest.png|left|40px]] Volleyball Championship
+|
+# Build 3 Volleyball Courts (Have 3 in total)
+# Upgrade 3 Volleyball Courts to Level 4
+# Order 4 Long-Term deals at the Volleyball Court
+|{{cost|gold}} 100<br />{{cost|exp}} 200
+|After completing Preparing for a competition
+|
+|-
+|[[File:Find.items.for.alchemist.pit.png|left|40px]] Flight Necessities
+|
+#Find 5 bars of Soap in the [[Bathhouse]]
+#Find 3 Fishnets in the [[Pilot's Camp]]
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After Find 3 Full Flasks in the [[Alchemist House]]
+|
+|-
+|[[File:Alchemist.pit.quest.png|40px|left]] A wind tunnel for all
+|
+#Furnish the [[Alchemist Pit|Alchemist's ]]Pit
+#Order a Quick Deal [[Alchemist Pit|Alchemist's ]]Pit
+|{{cost|exp}} 200
+|After Flight necessities
+|
+|-
+|[[File:Marble.fiord.visit.quest.png|left|40px]] Visit villages
+|
+#Visit {{cost|island2|30px}} [[Marble Fiord|Marble Fjord]]
+#Visit {{cost|island3|30px}} [[Mystery Shore]]
+|{{Cost|gold}} 500
+|After completing Prepare for the competition
+|
+|-
+|[[File:Ancestors.atoll.visit.quest.png|left|40px]] Visit the Ancestors' Atoll
+|
+#Visit the {{cost|island4|30px}} [[Ancestors' Atoll]]
+|{{cost|exp}} 50
+|After completing Prepare for the competition
+|
+|-
+|[[File:Laboratory.quest.png|40px|left]] Build a<br />[[Laboratory]]
+|
+#Build a [[Laboratory]]
+#Upgrade the [[Laboratory]] to Level 2
+|{{cost|gold}} 750<br />{{cost|exp}} 250
+|After completing Prepare for the competition
+|
+|-
+|[[File:Coral.household.quest.png|40px|left]] Housing for<br />New Friends
+|
+#Build 2 [[Coral Household|Coral Mansions]]
+#Upgrade 3 [[Coral Household|Coral Mansions]] to Level 4
+|{{cost|gold}} 200<br />{{cost|exp}} 200
+|After completing Build a Coral Mansion
+|
+|-
+|[[File:Lawn.quest.png|left|thumb|40x40px]]Plant
+|
+#Plant 5 Lawns
+|{{cost|exp}} 50
+|After completing Build a Coral Mansion
+|
+|-
+|[[File:Alchemist.pit.up.quest.png|left|thumb|45x45px]]Increasing flight duration
+|
+#Upgrade the [[Alchemist Pit|Alchemist's ]]Pit to level 2
+#Order a standard deal [[Alchemist Pit|Alchemist's ]]Pit
+|{{cost|gold}} 150<br />{{cost|exp}} 100
+|After a wind tunnel for all
+|
+|-
+|[[File:Alchemist.pit.up.quest.png|left|thumb|45x45px]]The soap spectacle
+|
+#Upgrade the [[Alchemist Pit|Alchemist's ]]Pit to level 3
+#Order 2 Lengthy at the [[Alchemist Pit|Alchemist's ]]Pit
+|{{cost|gold}} 200<br />{{cost|exp}} 150
+|After increasing flight duration
+|
+|-
+|[[File:Alchemist.pit.up.quest.png|left|thumb|45x45px]]Upgrade the Alchemist's Pit to level 4
+|
+#Upgrade the [[Alchemist Pit|Alchemist's ]]Pit to level 4
+#Order 3 Long-Term at [[Alchemist Pit|Alchemist's ]]Pit
+|{{cost|gold}} 300<br />{{cost|exp}} 200
+|After The soap spectacle
+|
+|-
+|[[File:Rainbow.house.quest.png|left|thumb|40x40px]]Suitable House
+|
+# Build 2 Rainbow Houses
+# Collect income from Rainbow Houses 5 times
+|{{cost|food}} 10<br />{{cost|exp}} 60
+|After completing Open to All
+|
+|-
+|[[File:Flower.shop.quest.png|left|thumb|40x40px]]Flowers for Spirits
+|
+# Build 2 Flower Shops
+# Stockpile {{Cost|frrainbow}} 1200
+# Collect profits from Flower Shops 3 times
+|{{cost|gold}} 125<br />{{cost|exp}} 45
+|After completing Open to All
+|
+|-
+|[[File:Supergem.quest.png|left|40px]] Gem of the Heavens
+|
+#Build a Supergem<br />''(Can be skipped using {{cost|gem}} 20)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Island of the Ancients Quests#Honoring the Miners|<span style="color:#3A3A3A">Honoring the Miners</span>]]
+|
+|-
+|[[File:Expand.to.area.blue.quest|left|thumb|40x40px]]Step into the Mist
+|
+# Unlock the Mild Slope Territory
+# Dispel the Mist. (Idol is in Mild Slope territory) ''Cost: ''{{cost|gold}}''75k ''{{cost|runestone}}''350 ''{{cost|food}}''500 ''{{cost|worker}}''6 ''{{cost|time}}''4:00:00. Income: ''{{cost|marble}}''50 ''{{cost|exp}}''500''
+|{{cost|food}} 10<br />{{cost|exp}} 150
+|After Traveling Freely
+|
+|-
+|[[File:Zen.studio.up.quest.png|left|thumb|40x40px]]Thunderclouds, Go Away!
+|
+# Upgrade 2 Zen Studios to Level 3
+# Order 3 Lengthy Deals at the Zen Studio
+# Fulfill 6 villagers' wishes at the Grand Bonfire
+|{{cost|gold}} 200
+{{cost|wood}} 50<br />{{cost|exp}} 200
+|After ?removing the strain? & Plans for the Future
+|
+|-
+|[[File:Grand.bonfire.fulfill.wishes.png|left|thumb|40x40px]]Walk by the Bonfires
+|
+# Fulfill 8 villagers' wishes at the Grand Bonfire
+# Perform 3 rituals at the Grand Bonfire
+# Order 2 Long-Term deals at the Tree of Dreaming
+|{{cost|gold}} 3,500<br />{{cost|exp}} 230
+|After ?removing the strain? & Plans for the Future
+|None
+|-
+|[[File:Dissipate.vortex.quest.png|left|thumb|40x40px]]Wind and Weather
+|
+# Chase away 6 Vortexes
+|{{cost|food}} 25<br />{{cost|exp}} 500
+|Upon unlocking Mild Slope Territory
+|
+|-
+|[[File:Expand.to.area.blue.quest|left|thumb|40x40px]]Taste for Adventure
+|
+# Unlock the Secret Shelter territory
+# Restore the Experimental Treasure Hunter's house. ''Cost: ''{{Cost|gold}}''1500 ''{{cost|runestone}}''750 ''{{cost|suntile}}''500 ''{{cost|worker}}''5 ''{{cost|time}}''3:00:00. Income: ''{{cost|sand}}''120 ''{{cost|marble}}''30''
+|{{cost|suntile}} 12<br />{{cost|exp}} 180
+|After Step into the Mist
+|
+|-
+|[[File:Mysterious.circle.quest.png|left|thumb|41x41px]]Circles on the Meadows
+|
+# Demolish the Mystery Circle. ''Cost: ''{{Cost|gold}}''5k ''{{cost|runestone}}''250 ''{{cost|suntile}}''250 ''{{cost|worker}}5'' ''{{cost|time}}''2:00:00. Income: ''{{Cost|food}}''80 ''{{cost|frrainbow}}''25''
+|{{cost|frrainbow}} 15<br />{{cost|exp}} 500
+|After Step into the Mist
+|
+|-
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Cleanup Operation
+|
+# Chase away 3 Murlods
+# Destroy the Enemy House. ''Cost: ''{{Cost|gold}}''1000 ''{{cost|runestone}}''150 ''{{cost|suntile}}''250 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00. Income: ''{{Cost|lumber}}''150 ''{{Cost|stone}}''50''
+# Clear up 2 Blockages. ''Cost (Each): ''{{Cost|gold}}''5k ''{{cost|runestone}}''100 ''{{Cost|food}}''150 ''{{cost|worker}}''3 ''{{cost|time}}''1:00:00. Income: ''{{Cost|stone}}''120 ''{{Cost|cut stone}}''80''
+|{{cost|suntile}} 15<br />{{cost|exp}} 350
+|After unlocking Secret Shelter Territory
+|
+|-
+|[[File:Treasure.hunter.house.quest.png|left|thumb|40x40px]]Precious Experiments
+|
+# Start looking for the Treasure in the Experimental Treasure Hunter's House
+# Open the Treasure from the Experimental Treasure Hunter's House
+''Note: This quest is available only for 3 days from restoring the Treasure Hunter's House!''
+|{{cost|cut marble}} 20<br />{{cost|exp}} 250
+|After taste for adventure
+|
+|-
+|[[File:Old.map.quest.png|left|thumb|40x40px]]Trust your Intuition
+|
+# Find 9 Old Maps in the Blockage, Gold Vein, Treasure, or Chests from the Experimental Treasure Hunter's House
+|{{Cost|gold}} 1500<br />{{Cost|exp}} 250
+|After taste for adventure
+|
+|-
+|[[File:Defensive.tower.pre.quest.png|left|thumb|40x40px]]Experienced Treasure Seeker
+|
+# Find 5 Long Rope by collecting profit from Household
+# Find 5 Sturdy Shovel by ordering Deals on Patches
+# Find 5 Supplies by ordering Deals at the Pig Farm
+|{{Cost|cut stone}} 15<br />{{Cost|exp}} 280
+|After Trust your Intuition
+|
+|-
+|[[File:Construction.trash.quest.png|left|thumb|40x40px]]Cleaning up Construction Trash!
+|
+# Clean up Construction Trash. ''Cost: ''{{Cost|food}}''100 ''{{cost|worker}}''2 ''{{cost|time}}''05:00 Income: ''{{cost|stone}}''40 ''{{Cost|exp}}''10''
+|{{Cost|gold}} 1500<br />{{Cost|exp}} 250
+|3 days after restoring Experimental Treasure Hunter's House
+|
+|-
+|[[File:Coral.household.quest.png|left|40px]] Collect income from Coral Mansions 10 times
+|
+# Collect income from Coral Mansions 10 times
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After upgrading [[Coral Household|Coral Mansions]] to level 4
+|
+|-
+|Golden Mile
+|Build 7 Golden Road
+|{{cost|food}} 180<br />{{cost|exp}} 900
+|?
+|?
+|-
+|[[File:Golden.cauldron.quest.png|left|40px]] Dinner of Chiefs
+|
+#Build a Golden Cauldron
+|{{cost|food}} 150<br />{{cost|exp}} 1,000
+|Upon reaching level 60
+|
+|-
+|Golden Rest
+|
+# Place 2 Golden Bench
+|{{cost|food}} 50<br />{{cost|exp}} 600
+{{cost|marble}} 50
+|?
+|?
+|-
+|[[File:Golden.bench.quest.png|left|thumb|40x40px]]Golden Rest
+|
+# Build 4 Golden Benches
+|{{cost|food}} 50<br />{{cost|exp}} 600
+{{cost|marble}} 50
+|Upon reaching level 60
+|
+|-
+|[[File:Golden.road.quest.png|left|thumb|40x40px]]Golden Mile
+|
+# Build 15 sections of Golden Road
+|{{cost|food}} 180<br />{{cost|exp}} 900
+|Upon reaching level 60 and completing Golden Road
+|
+|-
+|[[File:Ghost.Murlod.quest.png|left|thumb|40x40px]]Angry Ghosts
+|
+# Chase away 5 Ghosts
+|{{cost|maracas}} 1<br />{{cost|exp}} 350
+|After Spirit of Reconstruction
+|
+|-
+|[[File:Provider.spear.quest.png|left|thumb|40x40px]]Rest in Peace!
+|
+# Find 7 Provider's Spears by ordering deals at the Trading Post
+# Find 3 Mogul's Cups by collecting profit from Villa
+# Find 6 Builder's Hammers by ordering deals at the Stone Processing Mill
+|{{cost|gold}} 2,000<br />{{cost|exp}} 380
+|After Angry Ghosts
+|
+|-
+|[[File:Treasure.quest.png|left|thumb|40x40px]]Underground Treasure
+|
+# Find the Treasure by the Big Tree in the Mountains. ''Cost to chop tree: ''{{cost|gold}}''2500 ''{{cost|runestone}}''250 ''{{Cost|food}}''150 ''{{cost|worker}}''3 ''{{cost|time}}''2:00:00 Income: ''{{cost|wood}}''100 ''{{cost|lumber}}''50''
+''Note: Obtaining the treasure gives you lot of {{cost|gold}} and an {{cost|amber key}}Amber Key!''
+|{{cost|exp}} 145
+{{cost|marble}} 15
+|After Experienced Seeker
+|
+|-
+|[[File:Recruitment.office.quest.png|40px|left]] Build a [[Recruitment Office]]
+|
+#Build a [[Recruitment Office]]
+|{{cost|exp}} 200
+|After building [[Laboratory]]
+|
+|-
+|[[File:Glass.quest.png|left|thumb|40x40px]]Glass Production
+|
+#Order 3 Standard Deals [[Laboratory]]
+#Upgrade [[Laboratory]] to Level 3
+#Order 2 Lengthy Deals [[Laboratory]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100
+|After buliding [[Laboratory]]
+|
+|-
+|[[File:Treasure.quest.png|left|thumb|40x40px]]Hidden in the Hills
+|
+# Find the Treasure near the Green Hills
+''Note: You need to unlock Evergreen Hills Territory!''
+|{{cost|lumber}} 18<br />{{cost|exp}} 200
+|After Underground Treasure
+|
+|-
+|[[File:Lady.of.the.seas.quest.png|left|thumb|40x40px]]Striving for Perfection
+|
+# Complete stage 4 of the [[Lady of the Seas]] statue restoration
+# Complete stage 5 of the [[Lady of the Seas]] statue restoration
+|{{cost|cut stone}} 50<br />{{cost|exp}} 1000
+|After Rest in Peace!
+|
+|-
+|[[File:Zen.studio.up.quest.png|left|thumb|40x40px]]Quiet Corner
+|
+# Upgrade 3 Zen Studios to Level 4
+# Order 3 Long Term deals at Zen Studio
+# Fulfill 6 villagers' wishes at the Zen Studio
+|{{cost|exp}} 250{{cost|runestone}} 15
+|After Thunderclouds, Go Away!
+|
+|-
+|[[File:Snail.farm.satisfy.wishes.quest.png|left|thumb|40x40px]]Small Joys 
+|
+# Fulfill 8 villagers' wishes at the Snail Farm
+# Accumulate {{cost|cut stone}} 350
+# Upgrade 3 Nacre Houses to level 4
+|{{Cost|gold}} 250<br />{{Cost|exp}} 200<br />{{Cost|lumber}} 200
+|After The more the better
+|
+|-
+|[[File:Fortress.house.quest.png|40px|left]]Fortress House
+|
+# Build a Fortress House
+# Upgrade the Fortress House to Level 2
+|{{Cost|gold}} 4000
+|After building Recruitment Office
+|
+|-
+|[[File:Lawn.quest.png|left|thumb|40x40px]]Beautify Village
+|
+#Place 7 lawns
+#Place 5 flags
+|{{cost|gold}} 200<br />{{cost|exp}} 50
+|After Fortress House
+|
+|-
+|[[File:Ancestors.atoll.quest.png|left|thumb|40x40px]]Visit the Ancestors' Atoll
+|
+# Visit the Ancestors' Atoll
+|{{cost|exp}} 50
+|After Fortress House
+|
+|-
+|[[File:Recruitment.office.quest.png|40px|left]] Build 2 [[Recruitment Office|Recruitment Offices]]
+|
+#Build 2 [[Recruitment Office|Recruitment Offices]] ''(have 2 in total)''
+|{{cost|exp}} 400
+|After Beautify Village
+|
+|-
+|[[File:Fortress.house.quest.png|40px|left]] [[Fortress House]] ''(2)''
+|
+#Build 2 [[Fortress House|Fortress Houses]]
+#Upgrade 3 [[Fortress House|Fortress Houses]] to Level 3
+|{{cost|gold}} 3,000<br />{{cost|exp}} 300
+|After Beautify Village
+|
+|-
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Begone, Thieves!
+|
+# Chase away 8 Murlods. ''Skip Cost: ''{{cost|gem}}'' 8''
+# Order 3 Deals at Dino's Lair
+|{{cost|torch}} 1<br />{{cost|exp}} 500
+|After Striving for Perfection
+|
+|-
+|[[File:Strong.hard.hat.quest.png|left|thumb|40x40px]]Murlod Stashes
+|
+# Find 7 Strong Hard Hat in the Bushes
+# Find 5 Sharp Saw by cutting down trees
+# Find 6 Reliable Chisel in the Mysterious Cave
+|{{cost|gold}} 1,850<br />{{cost|exp}} 350
+|After Begone, Thieves!
+|
+|-
+|[[File:Rocket.pre.quest.png|thumb|left|40px]] Star List
+|
+#Find 5 Helmets by ordering deals at the [[Paint Factory]]. ''Skip Cost: {{cost|gem}} 14''
+#Find 5 Steering Wheels by ordering deals at the [[Coal Workshop]]. ''Skip Cost: {{cost|gem}} 15''
+#Find 5 Mechanisms by ordering deals at the [[Dino Coaster]]. ''Skip Cost: {{cost|gem}} 16.''
+''Note: Completing this quest unlocks the [[Rocket]]''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 450
+|Upon reaching level 63
+|
+|-
+|[[File:Coliseum.quest.png|left|40px]]Coliseum construction
+|
+# Build a [[Coliseum]]
+# Upgrade the [[Coliseum]] to level 2
+|{{cost|gold}} 10,000<br />{{cost|exp}} 250
+|After building 2 Recruitment Offices
+|
+|-
+|[[File:Fortress.house.quest.png|left|40px]] Collect income from the Fortress Houses 10 times
+|
+#Collect income from [[Fortress House|Fortress Houses]] 10 times
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After upgrading 3 [[Fortress House|Fortress Houses]] to level 3
+|
+|-
+|[[File:Lawn.quest.png|left|thumb|40x40px]]Soccer Stadium
+|
+#Build 20 Lawns
+#Build a Goalpost
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+|After upgrading 3 [[Fortress House|Fortress Houses]] to level 3
+|
+|-
+|[[File:Ancestors.atoll.quest.png|left|thumb|40x40px]]Visit the Ancestor's Atoll
+|
+#Visit the {{cost|island4|30px}} [[Ancestors' Atoll]]
+|{{cost|exp}} 50
+|After upgrading 3 [[Fortress House|Fortress Houses]] to level 3
+|
+|-
+|[[File:Watermelon.quest.png|left|40px]] Gifts from the fields
+|
+#Plant 10 Watermelons
+#Build 2 Harvest Carts
+|{{cost|gold}} 500<br />{{cost|exp}} 150
+|After upgrading 3 [[Fortress House|Fortress Houses]] to level 3
+|
+|-
+|[[File:Flag.quest.png|left|thumb|40x40px]]Decorations for the Great Competition
+|
+#Place 10 Flags
+#Build the Statue of a Tennis Player
+|{{cost|gold}} 750<br />{{cost|exp}} 300
+|After Gifts from the fields and Soccer Stadium
+|
+|-
+|[[File:Zeppelin.transport.quest.png|left|thumb|40x40px]]A Den of One's Own
+|
+# Send {{Cost|cut stone}} 2200 to [[Farmer's Bay]]
+# Send {{Cost|starclay}} 1750 to [[Farmer's Bay]]
+|{{cost|gold}} 5000<br />{{cost|exp}} 600
+|After Decorations for the Great Competition
+|
+|-
+|[[File:Hospital.quest.png|40px|left]] Build a [[Hospital]]
+|
+#Build a [[Hospital]]
+|{{cost|exp}} 300
+|After Coliseum construction
+|
+|-
+|[[File:Copper.tower.house.quest.png|40px]] Tower House
+|
+#Transfer {{cost|copper}} 300 from [[Murlod Island]] {{cost|island5|25px}}
+#Build a [[Tower House]]
+#Upgrade [[Tower House]] to Level 2
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300
+|After Coliseum construction
+|
+|-
+|[[File:Coliseum.up.quest.png|left|40px]] Sports Training
+|
+#Upgrade the [[Coliseum]] to Level 4
+#Order 3 Long-term Deals at [[Coliseum]]
+#Order 5 Long-term Deals at the [[Volleyball Court]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 250
+|After Coliseum construction
+|
+|-
+|[[File:Zeppelin.transport.quest.png|left|thumb|40x40px]]Surprise Tray
+|
+# Send {{cost|sand}} 1,500 to Farmer's Bay
+# Accumulate {{cost|sand}} 1,500
+|{{cost|gold}} 3,000<br />{{cost|exp}} 150
+|After Coliseum construction
+|
+|-
+|[[File:Murlod.island.quest.png|left|thumb|40x40px]]Visit the Murlod Island
+|
+# Visit the Murlod Island
+|{{cost|exp}} 100
+|After Coliseum construction
+|
+|-
+|[[File:Crate.of.gems.quest.png|left|40px]] Of Bedouins and Gems
+|
+#Upgrade the [[Sky Circle]] to level 3
+#Order a Crate of Gems in the [[Sky Circle]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Island of the Ancients Quests#A New Look|<span style="color:#3A3A3A">A New Look</span>]]
+|
+|-
+|Unusual Place to Live
+|
+# Build ? Northern House
+# Upgrade 2 Northern House to level 2
+# Collect profits from Northern House
+|{{cost|gold}} 150<br />{{cost|exp}} 25
+{{Cost|sakura flower}} 4
+|After ?
+|Winter Fairytale
+|-
+|Winter Fairytale
+|
+# Upgrade 3 Northern House to level 4
+# Decorate the village with a Fairytale Bird
+# Build 5 Luxurious Road
+|{{cost|gold}} 200<br />{{cost|exp}} 20
+{{cost|bolt}}2
+|After Unusual Place to Live
+|None
+|-
+|Fun for Spirits
+|
+# Build a Big Ice Rink
+# Order 5 Standard Deals at the Big Ice Rink
+|{{cost|gold}} 150<br />{{cost|exp}} 30
+{{cost|frrainbow}} 20
+|?
+|Usefull Skills
+|-
+|Usefull Skills
+|
+# Upgrade 2 Big Ice Rink to level 3
+# Order 5 Lenghty Deals at the Big Ice Rink
+# Fulfill 5 villagers' wishes at the Big Ice Rink
+|{{cost|gold}} 150<br />{{cost|exp}} 30
+{{cost|tape measure}} 5
+|After Fun for Spirits
+|?
+|-
+|[[File:Starclay.factory.quest.png|left|40px]] Star Tour
+|
+# Order 15 Quick Deals at [[Starclay Factory]]
+# Order 15 Standard Deals at [[Starclay Factory]]
+# Order 15 Lengthy Deals at [[Starclay Factory]]
+|{{Cost|gold}} 500<br />{{Cost|exp}} 200<br />{{Cost|food}} 50
+|After Star Workshop
+|
+|- id="Need More Gems"
+|[[File:Sack.of.gems.quest.png|left|40px]] Need More Gems
+|
+#Upgrade the [[Sky Circle]] to level 4
+#Order a Sack of Gems in the [[Sky Circle]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Island of the Ancients Quests#Of Bedouins and Gems|<span style="color:#3A3A3A">Of Bedouins and Gems</span>]]
+|
+|-
+|[[File:Tribez assisting settlers icon.png|thumb|44x44px|left]] Assisting Settlers
+|
+# Purchase the new territory with the locomotive SE of Old Mine<br /> ''Cost:'' {{cost|gold}} 10,000,000 {{cost|worker}} 5 {{cost|time}} 24:00:00<br />''(Can be skipped using {{cost|gem}} 155)''
+# Collect income from a [[Villa]] 35 times
+# Collect income from a [[Household]] 30 times
+|{{cost|exp}} 600<br />{{cost|glass}} 100<br />{{cost|paint}}50
+|???
+|
+|-
+|[[File:Tribez for the road icon.png|thumb|40x40px|left]] For the Road
+|
+# Accumulate {{cost|food}} 2,250 food
+# Purchase the territory with the Lumber Mill SE of Idol Area ([[Island of the Ancients|area 21]])<br />''Cost:'' {{cost|gold}} 8,000,000 {{cost|worker}} 5 {{cost|time}} 24:00:00<br />''(Can be skipped using ''{{cost|gem}} 145)''<nowiki/>''
+|{{cost|exp}} 400<br />{{cost|brick}} 50<br />{{cost|paint}}50
+|???
+|
+|- id="The Interior of the Fazenda"
+|[[File:Fazenda Items Quest.PNG|left|40px]] The Interior of the Fazenda
+|
+#Find 5 Carpets at [[Hotel]]
+#Find 5 Feather Pillows at [[Trading Post]]
+#Find 4 Padlocks at [[Coliseum]]<br />''(Completing this quest will unlock the [[Fazenda]])''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 400<br />{{cost|wool}} 10
+|After Befriend Sheep (Building [[Sheep Farm]] in [[Farmers Bay]])
+|
+|- id="Build a Fazenda"
+|[[File:Fazenda Quest.PNG|left|40px]] Build a Fazenda
+|
+#Build a [[Fazenda]]
+#Collect income from [[Fazenda]] 5 Times
+|{{cost|gold}} 7,000<br />{{cost|exp}} 1,300
+|After Befriend Sheep (Building [[Sheep Farm]] in [[Farmers Bay]])
+|
+|- id="A Garden for the Little Ones"
+|[[File:Kindergarthen Quest.PNG|left|40px]] A Garden for the Little Ones
+|
+#Build a [[Kindergarten]]
+|{{cost|gold}} 4,000<br />{{cost|exp}} 750
+|After Befriend Sheep (Building [[Sheep Farm]] in [[Farmers Bay|Farmer's Bay]])
+|
+|- id="Master Cheesemaker"
+|[[File:Cheese Factory Quest.PNG|left|40px]] Master Cheesemaker
+|
+#Build a [[Cheese Factory]]
+#Order 5 Quick Deals at [[Cheese Factory]]
+#Fulfill 5 Wishes at [[Cheese Factory]]
+|{{cost|gold}} 3,500<br />{{cost|exp}} 600<br />{{cost|wool}} 15
+|After Befriend Sheep (Building [[Sheep Farm]] in [[Farmers Bay|Farmer's Bay]])
+|
+|- id="Ice Cream Salesman's Kit"
+|[[File:Ice Cream Cafe Quest.PNG|left|40px]] Ice Cream Salesman's Kit
+|
+#Find 5 Ice Cream Spoon at [[Dish Shop]]
+#Find 5 Bowls of Sweet Syrup at [[Sweets Shop]]
+#Find 5 Waffle Cones at [[Hotel]]<br />''(Completing this quest will unlock the [[Ice Cream Cafe]])''
+|{{cost|gold}} 750<br />{{cost|exp}} 350<br />{{cost|starclay}} 10
+|After ??? in [[Farmer's Bay]]
+|
+|- id="Selling Ice Cream"
+|[[File:Ice Cream Cafe Quest.PNG|left|40px]] Selling Ice Cream
+|
+#Build an [[Ice Cream Cafe]]
+#Order 5 Quick Deals at [[Ice Cream Cafe]]
+#Fulfill 5 Wishes at [[Ice Cream Cafe]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 500<br />{{cost|starclay}} 15
+|After [[Island of the Ancients Quests#Ice Cream Salesman's Kit|<span style="color:#3A3A3A">Ice Cream Salesman's Kit</span>]]
+|
+|- id="Improve the Fazenda"
+|[[File:Upgrade Fazenda Quest.PNG|left|40px]] Improve the Fazenda
+|
+#Upgrade [[Fazenda]] to Level 4
+#Collect income from [[Fazenda]] 5 Times
+|{{cost|gold}} 2,000<br />{{cost|exp}} 600<br />{{cost|wool}} 15
+|After Building [[Fazenda]]
+|
+|- id="Cheese Tycoon"
+|[[File:Upgrade Cheese Factory Quest.PNG|left|40px]] Cheese Tycoon
+|
+#Upgrade [[Cheese Factory]] to Level 4
+#Order 5 Standard Deals at [[Cheese Factory]]
+#Order 5 Lengthy Deals at [[Cheese Factory]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 400<br />{{cost|wool}} 15
+|After [[Island of the Ancients Quests#Master Cheesemaker|<span style="color:#3A3A3A">Master Cheesemaker</span>]]
+|
+|- id="Natural Born Iceman"
+|[[File:Upgrade Ice Cream Cafe Quest.PNG|left|40px]] Natural Born Iceman
+|
+#Upgrade [[Ice Cream Cafe]] to Level 2
+#Order 5 Standard Deals on [[Ice Cream Cafe]]
+|{{cost|gold}} 1,200<br />{{cost|exp}} 250<br />{{cost|fabric}}15
+|After [[Island of the Ancients Quests#Selling Ice Cream|<span style="color:#3A3A3A">Selling Ice Cream</span>]]
+|
+|- id="Cheese Party"
+|[[File:Cheese Factory Quest.PNG|left|40px]] Cheese Party
+|
+#Order 5 Long-Term Deals on [[Cheese Factory]]
+#Fulfill 5 Wishes
+|{{cost|gold}} 3,000<br />{{cost|exp}} 450<br />{{cost|wool}} 20
+|After [[Island of the Ancients Quests#Cheese Tycoon|<span style="color:#3A3A3A">Cheese Tycoon</span>]]
+|
+|- id="Industrialist"
+|[[File:Upgrade Ice Cream Cafe Quest.PNG|left|40px]] Industrialist
+|
+#Upgrade [[Ice Cream Cafe]] to level 3
+#Order 5 Lengthy Deals on [[Ice Cream Cafe]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 450<br />{{cost|starclay}} 15
+|After Natural Born Iceman
+|
+|- id="Ice Cream Monopoly"
+|[[File:Upgrade Ice Cream Cafe Quest.PNG|left|40px]] Ice Cream Monopoly
+|
+#Upgrade [[Ice Cream Cafe]] to level 4
+#Order 5 Long-Term Deals on [[Ice Cream Cafe]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 600
+{{cost|starclay}}15
+|After Industrialist
+|
+|- id="More Cheese, More Goodness"
+|[[File:Four Cheeses Quest.PNG|left|40px]] More Cheese, More Goodness
+|
+# Build Four Cheeses
+# Find {{Cost|cheese}} 200 Cheese by ordering deals on [[Cheese Factory]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 450
+{{cost|wool}}20
+|After Cheese Tycoon
+|
+|-
+|[[File:Wool Quest.PNG|left|40px]]Fur and Fabric
+|
+#Deliver {{Cost|wool}} 1,000 Fur to this island
+#Deliver {{Cost|fabric}} 1,000 Fabric to this island
+|{{cost|exp}} 600
+|After [[Island of the Ancients Quests#More Cheese, More Goodness|<span style="color:#3A3A3A">More Cheese, More Goodness</span>]]
+|
+|- id="Predatory Mice"
+|[[File:Toy Dino Quest.PNG|left|40px]] Predatory Mice
+|
+# Build a Toy Dino
+|{{cost|exp}} 600
+|After More Cheese, More Goodness
+|
+|-
+|[[File:Toy Bunny Quest.PNG|left|thumb|40px]] Present for the Giant
+|
+# Build a Toy Bunny
+|{{cost|exp}} 600
+|After More Cheese, More Goodness
+|
+|-
+|[[File:Four Cheeses Quest.PNG|left|thumb|40px]] Mighty Mice
+|
+# Build Four Cheeses
+# Find {{cost|cheese}} 200 Cheese by ordering deals on [[Cheese Factory]]
+|{{cost|exp}} 700
+|After Building Toy Dino and Toy Bunny
+|
+|-
+|[[File:Pilot Quest.PNG|left|thumb|40x40px]] Traveling Brothers
+|
+# Build a Pilot
+# Build a Rider
+|{{cost|exp}} 2,000
+|After Mighty Mice
+|
+|-
+|[[File:Starclay Quest.PNG|left|thumb|40x40px]]Luxury Renovations
+|
+# Accumulate {{cost|starclay}} 1,500 Starclay
+# Accumulate {{cost|cut marble}} 1,500 Cut Marble
+# Accumulate {{cost|coral}} 1,500 Coral
+|{{cost|exp}} 1,500
+|After Mighty Mice
+|
+|-
+|Coral Jewelry
+|
+# Send 1500 Corals to the Farmer's Bay
+# Stockpile ? Corals
+|{{cost|gold}} 4,000<br />{{cost|exp}} 150
+|?Maybe After Spa?
+|
+|-
+|Package of Glass
+|
+# Send 1500 Glass to the Farmer's Bay
+# Stockpile ? Glass
+|{{cost|gold}} 5,000<br />{{cost|exp}} 150
+|After Coral Jewelry
+|
+|-
+|The Toll of Copper
+|
+#Send 1500 Copper to the Farmer's Bay
+# Stockpile 1500 Copper
+|{{cost|gold}} 5,000<br />{{cost|exp}} 200
+|After Package of Glass
+|
+|-
+|Bright Summer
+|
+#Send 1500 Paint to the Farmer's Bay
+# Stockpile 1500 Paint
+|{{cost|gold}} 5,000<br />{{cost|exp}} 250
+|After The Toll of Copper
+|
+|-
+|Alchemy Clay
+|
+# Send 1600 Starclay to the Alien Shore
+# Send 1600 Starclay to the Piedmont Lands
+|{{cost|gold}} 500<br />{{cost|exp}} 250
+|After ?
+|None
+|-
+|Selling Jewelry
+|
+# Build a Jewelry Shop
+# Upgrade the Jewelry Shop to level 4
+# Order 5 Quick Deals at the Jewelry Shop 
+|{{cost|gold}} 1,500<br />{{cost|exp}} 400
+|?
+|?
+|-
+|Star Shop
+|
+# Build a Dish Shop
+# Upgrade the Dish Shop to level 4
+# Order 10 Long-Term Deals  at the Dish Shop
+|{{cost|gold}} 250<br />{{cost|exp}} 250
+|?
+|?
+|-
+|Fount of Wisdom
+|Build an Ancient Library
+|{{cost|gold}} 2,000<br />{{cost|exp}} 500
+|?
+|?
+|-
+|Chief Librarian
+|
+# Collect ? Ancient Folios by ordering deals at a Shaman's Tent
+# Find ? Wisdom Scrolls by ordering deals at a Starclay Factory
+# Find 3 Bookshelves by ordering deals at a Jewelry Shop
+
+Note: This quest will unlock Ancient Library.
+|{{cost|gold}} 750<br />{{cost|exp}} 300
+{{cost|food}} 50
+|?
+|?
+|-
+|[[File:Dish Shop Quest.PNG|left|thumb|40x40px]]New Beads
+|
+# Order 3 Standard Deals [[Dish Shop]]
+# Order 4 Lengthy Deals [[Jewelry Shop]]
+# Order 5 Long-Term Deals [[Ice Cream Cafe]]
+|{{cost|exp}} 1,500
+|After Mighty Mice
+|
+|-
+|[[File:Zeppelin.transport.quest.png|thumb|left|40px]] Mysterious Aid
+|
+# Accumulate {{cost|cheese}} 300 Cheese
+# Deliver{{cost|lumber}}1,500 Lumber to [[Mystery Shore]]
+# Deliver {{cost|cut stone}}1,500 Cut Stone to [[Mystery Shore]]
+|{{cost|exp}} 700
+|After Mighty Mice
+|
+|-
+|[[File:Volleyball.fulfill.wishes.png|left|40px]] Exhibition Games
+|
+#Fullfill 15 [[Wishes]] at [[Volleyball Court]]
+#Fullfill 10 [[Wishes]] at the [[Coliseum]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After Sports training
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Great Competition
+|
+#Order 15 Long-Term Deals at the Volleyball Court
+#Order 12 Long-Term Deals at the Coliseum
+|{{cost|gold}} 4,000<br />{{cost|exp}} 500
+|After exhibition games
+|
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|40px|left]] Celebration at the conclusion of the Great Competition
+|
+#Fulfill 20 [[wishes]] at the [[Ancient Bar]]
+#Fulfill 15 [[wishes]] at the [[Bathhouse]]
+#Fulfill 10 wishes at the [[Hotel]]
+|{{cost|gold}} 4,000 
+|After great competition
+|
+|-
+|[[File:Brazier.png|40px|left]] Awards ceremony
+|
+#Build 5 torches
+#Build 5 Flags
+#Build a pedestal
+|{{cost|gold}} 750<br />{{cost|exp}} 300
+|After great competition
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] The Champions rest
+|
+#Order 10 Long-Term Deals at the [[Hotel]]
+#Order 10 Long-Term Deals at the [[Bathhouse]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 100 
+|After Celebration at the conclusion of the Great Competition
+|
+|-
+|[[File:Lawn.quest.png|left|thumb|40x40px]]Alley of Champions
+|
+#Build 5 Lawns
+#Build a Statue of a Tennnis Player
+|{{cost|gold}} 750<br />{{cost|exp}} 150
+|After champion rests deals ordered
+|
+|- id="The Generosity of the Spirits"
+|[[File:Rose.quest.png|left|40px]] The Generosity of the Spirits
+|
+#Acquire {{cost|rose}} 50 Roses by completing Grand Spring Garden Competitions
+#Acquire {{cost|seashell}} 50 Seashells by completing Purple Giant Competitions
+|{{cost|gold}} 3,500<br />{{cost|exp}} 300<br />{{cost|fabric}} 20
+|After [[Island of the Ancients Quests#New Gifts from the Spirits|<span style="color:#3A3A3A">New Gifts from the Spirits</span>]]
+|
+
+|- id="Crystalline Ballad"
+|[[File:Crystalline.ballad.quest.png|left|40px]] Crystalline Ballad
+|
+#Order a Crystalline Ballad on [[Concert Hall]]<br />''(Can be skipped using {{cost|gem}} 5)''
+#Upgrade [[Concert Hall]] to Level 2
+|{{cost|exp}} 1,000<br />{{cost|fabric}} 25
+|After [[Island of the Ancients Quests#The History of Music|<span style="color:#3A3A3A">The History of Music</span>]]
+|
+|- id="Sultry Jazz"
+|[[File:Sultry.jazz.quest.png|left|40px]] Sultry Jazz
+|
+#Order a Sultry Jazz on [[Concert Hall]]
+#Upgrade [[Concert Hall]] to Level 3
+|{{cost|exp}} 1,500<br />{{cost|wool}} 25
+|After [[Island of the Ancients Quests#Crystalline Ballad|<span style="color:#3A3A3A">Crystalline Ballad</span>]]
+|
+|- id="Waltz of Spring"
+|[[File:Waltz.of.spring.quest.png|left|40px]] Waltz of Spring
+|
+#Order a Waltz of Spring on [[Concert Hall]]
+#Upgrade [[Concert Hall]] to Level 4
+|{{cost|exp}} 2,000<br />{{cost|starclay}} 30
+|After [[Island of the Ancients Quests#Sultry Jazz|<span style="color:#3A3A3A">Sultry Jazz</span>]]
+|
+|- id="Oceanic Overture"
+|[[File:Seashell quest.PNG|left|40px]] Oceanic Overture
+|
+#Acquire {{cost|seashell}} 50 Seashells
+#Order an Oceanic Overture on [[Concert Hall]]
+|{{cost|gold}} 3,000<br />{{cost|fabric}} 35
+|After [[Island of the Ancients Quests#Waltz of Spring|<span style="color:#3A3A3A">Waltz of Spring</span>]]
+|
+|- id="Musical Awakening"
+|[[File:Composing.house.quest.PNG|left|40px]] Musical Awakening
+|
+#Build a [[Composing House]]
+#Collect income from [[Composing House]] 5 times
+|{{cost|exp}} 1,400
+|After [[Island of the Ancients Quests#The History of Music|<span style="color:#3A3A3A">The History of Music</span>]]
+|
+|- id="Applied Science"
+|[[File:Piano quest.PNG|left|40px]] Applied Science
+|
+#Build a [[Piano]]
+|{{cost|exp}} 1,000
+|After Building [[Composing House]]
+|
+|-
+|[[File:Piano items quest.PNG|left|40px]] Musical Instruments
+|
+#Find 5 Carnival Trumpets from [[Composing House]]
+#Find 4 Bells from [[Composing House]]
+#Find 3 Marching Drums from [[Composing House]]
+|{{cost|exp}} 2,500
+|After Building [[Composing House]]
+|
+|- id="Strum and Drang"
+|[[File:Piano upgrade quest.PNG|left|40px]] Strum and Drang
+|
+#Upgrade [[Piano]] to Level 2
+#Order 5 Quick Deal
+#Order 5 Standard Deal
+|{{cost|exp}} 1,000
+|After [[Island of the Ancients Quests#Applied Science|<span style="color:#3A3A3A">Applied Science</span>]]
+|
+|-
+|[[File:Piano wish quest.PNG|left|40px]] Song and Dance
+|
+#Grant 5 citizens' musical wishes
+|{{cost|exp}} 500
+|After [[Island of the Ancients Quests#Applied Science|<span style="color:#3A3A3A">Applied Science</span>]]
+|
+|- id="Golden-Honey Tenor"
+|[[File:Piano wish quest.PNG|left|40px]] Golden-Honey Tenor
+|
+#Find 5 Treble Clefs at [[Concert Hall]]
+#Order a Crystalline Ballad
+#Build a [[Conservatory]]
+|{{cost|exp}} 1,300
+|After [[Island of the Ancients Quests#The History of Music|<span style="color:#3A3A3A">The History of Music</span>]]
+|
+|-
+|As the Curtain Falls
+|
+# Order ? a Waltz of Spring at a Concert Hall
+# Order 2 Oceanic Overture at a Concert Hall
+|{{cost|gold}} 4,000
+{{cost|copper}}50
+|?
+|?
+|- id="Piano for the Soul"
+|[[File:Piano upgrade quest.PNG|left|40px]] Piano for the Soul
+|
+#Upgrade [[Piano]] to Level 3
+#Order 5 Standard Deal
+#Order 5 Lengthy Deal
+|{{cost|exp}} 1,100
+|After [[Island of the Ancients Quests#Strum and Drang|<span style="color:#3A3A3A">Strum and Drang</span>]]
+|
+|- id="Soul Music"
+|Soul Music
+|
+#Upgrade [[Composing House]] to Level 2
+#Collect Income 5 times
+|{{cost|exp}} 1,500
+|After [[Island of the Ancients Quests#Musical Awakening|<span style="color:#3A3A3A">Musical Awakening</span>]]
+|
+|- id="Singing from the Spirits"
+|[[File:Piano wish quest.PNG|left|40px]] Singing from the Spirits
+|
+#Grant 5 citizens' musical wishes
+|{{cost|exp}} 500
+|After [[Island of the Ancients Quests#Piano for the Soul|<span style="color:#3A3A3A">Piano for the Soul</span>]]
+|
+|-
+|[[File:Spa.quest.png|left|40px]] [[Spa]]
+|
+#Build a [[Spa]]
+#Upgrade the [[Spa]] to level 2
+|{{cost|gold}} 500<br />{{cost|exp}} 250
+|After building the Tower House
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Coliseum Competition.
+|
+#Order 5 Long-term deals at the [[Coliseum]]
+#Fulfill 5 wishes at the [[Coliseum]]
+|{{cost|exp}} 500
+|After building the Spa
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Spa Visits
+|
+#Order 7 Standard deals at the [[Spa]]
+#Fulfill 10 wishes at the [[Spa]]
+|{{cost|exp}} 150
+|After building the Spa
+|
+|-
+|[[File:Arch.quest.png|left|thumb|40x40px]]Build a triumphal arch
+|
+#Build an Arch
+#Build 3 Gongs
+|{{cost|exp}} 1,000
+|After Competition at the Coliseum
+|
+|-
+|[[File:Target.quest.png|left|thumb|40x40px]]Archery
+|
+#Build 5 Targets
+#Fulfill 5 wishes at the [[Coliseum]]
+|{{cost|gold}} 750<br />{{cost|exp}} 300
+|After building a triumphal arch
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Archery tournament
+|
+#Order 10 long-term deals at the [[Coliseum]]
+#Build a Pedestal
+|{{cost|exp}} 500
+|After Archery
+|
+|-
+|[[File:Alien.shore.visit.quest.png|40px|left]] Visit the [[Alien Shore]]
+|
+#Visit the {{cost|island6|30px}} [[Alien Shore]]
+|{{cost|exp}} 500
+|After the archery tournament
+|
+|-
+|[[File:Mud.house.png|40px|left]] Build a Mud House
+|
+#Build a [[Mud House]]
+#Upgrade the [[Mud House]] to level 2
+|{{cost|gold}} 10k
+|After visiting the Alien Shore
+|
+|-
+|[[File:Observatory.quest.png|40px|left]] Build an Observatory
+|
+#Build an [[Observatory]]
+|{{cost|gold}} 7,000<br />{{cost|exp}} 300
+|After visiting the Alien Shore
+|
+|-
+|[[File:Spa.fulfill.wishes.quest.png|40px|left]] Fulfill the villagers' wishes
+|
+#Fulfill 5 wishes at the [[Spa]]
+#Fulfill 5 wishes at the [[Volleyball Court]]
+#Fulfill 5 wishes at the [[Theater]]
+|{{cost|gold}} 2,500<br />{{cost|exp}} 500
+|After building a Mud House
+|
+|-
+|[[File:Restaurant.quest.png|left|40px]] As a chief
+|
+#Build a [[Restaurant]]
+#Upgrade the [[Restaurant]] to level 3
+#Order 3 long-term deals at the [[Restaurant]]
+|{{cost|gold}} 9,000
+|After fulfilling the villagers' wishes
+|
+|-
+|[[File:Paint.factory.png|left|40px]] Paint Factory
+|
+#Build a [[Paint Factory]]
+#Upgrade the [[Paint Factory]] to level 3
+#Order 2 long-term deals at the [[Paint Factory]]
+|{{cost|gold}} 7,500<br />{{cost|exp}} 1,000
+|After fulfilling the villagers' wishes
+|
+|-
+|[[File:Alien.tree.png|left|40px]] Alien Décor
+|
+#Build 5 Alien trees
+#Build 1 Alien Statue
+|{{cost|gold}} 1,000<br />{{cost|exp}} 750<br />{{cost|coral}} 200
+|After as a chief
+|
+|-
+|[[File:Mud.house.png|40px|left]] Residences for the scientists
+|
+#Build 2 [[Mud House|Mud Houses]]
+|{{cost|gold}} 15k
+|After Decorating
+|
+|-
+|[[File:Observatory.quest.png|40px|left]] Build observatories and alien trees
+|
+#Build 2 [[Observatory|Observatories]]
+#Build 5 alien trees
+|{{cost|exp}} 500<br />{{cost|glass}} 150<br />{{cost|copper}} 50
+|After Decorating
+|
+|-
+|[[File:Mushrooms.quest.png|left|40px]] Pick 5 mushrooms
+|
+#Pick 5 mushrooms
+|{{cost|gold}} 350<br />{{cost|food}} 100
+|After building 2 Mud Houses
+|
+|-
+|[[File:Mud.house.png|40px|left]] The Mud Houses incomes
+|
+#Upgrade 3 [[Mud House|Mud Houses]] to level 3
+#Collect 3 times the incomes of the [[Mud House|Mud Houses]]
+|None 
+|After building 2 Mud Houses
+|
+|-
+|[[File:Mushrooms.quest.png|40px|left]] Pick mushrooms
+|
+#Pick 10 mushrooms
+|{{cost|gold}} 350<br />{{cost|food}} 100
+|After alien decorations
+|
+|-
+|[[File:Dissipate.vortex.quest.png|40px|left]] Chase away Vortex
+|
+#Chase away 10 Vortexes
+|{{cost|gold}} 750 <br />{{cost|exp}} 250
+|After picking mushrooms
+|
+|-
+|[[File:Find.items.for.octopus.png|40px|left]] Help the Shaman Chase away the [[Giant Octopus]]
+|
+#Find a Hide with Drawings in the [[Shaman Shop|Shaman's Tent]]
+#Build 10 [[Dino's Lair|Dino Lairs]]<br />''(existing ones count)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+|After chasing away vortexes
+|
+|-
+|[[File:Giant.octopus.quest.png|40px|left]] Chase away the [[Giant Octopus]]
+|{{cost|time}} 2:00:00{{cost|food}} 2,000 {{cost|gold}} 500k {{cost|worker}} 5
+|{{cost|exp}} 750
+|After building dino dens and finding hide
+|
+|-
+|[[File:Mushrooms.quest.png|40px|left]] Pick Mushrooms and Berry Bushes
+|
+#Pick 20 mushrooms
+#Pick 15 Berry Bushes
+|{{cost|exp}} 1,000
+|After chasing [[Giant Octopus]] away the first time
+|
+|-
+|[[File:Find.items.for.old.mine.png|40px|left]] Find the [[Ki Hotty|knight Ki Hotty's]] equipment
+|
+#Find 3 Oil lamps at the [[Paint Factory]]
+#Find gauntlets at the laboratory
+#Find a knight's cloak by taking the [[Mud House]] income
+|{{cost|gold}} 750<br />{{cost|exp}} 500
+|After feeding the Giant Octopus mushroom and berries the Giant Octopus
+|
+|-
+|[[File:Old.mine.quest.png|40px|left]] Explore the [[Old Mine]]
+|
+#Explore the [[Old Mine]]<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 2,000 {{cost|gold}} 1.5M {{cost|worker}} 5
+|{{cost|gold}} 700<br />{{cost|exp}} 150 
+|After finding [[Ki Hotty]] equipment
+|
+|-
+|<!-- tablet --> Find the tablet with the ancestral ritual at the [[Old Mine]]
+|
+#Find the tablet with the ancestral ritual at the [[Old Mine]]<br />''Cost:'' {{cost|time}} 2:00:00 {{cost|food}} 600 {{cost|gold}} 40k {{cost|worker}} 2
+|{{cost|gold}} 1,200<br />{{cost|exp}} 500 
+|After initial exploration of the Old Mine
+|
+|-
+|[[File:Giant.octopus.quest.png|40px|left]] Chase away the [[Giant Octopus]]
+|
+#Chase away the Giant Octopus thanks to the Banishment Ritual*<br />''Cost:'' {{cost|time}} 5:00:00 {{cost|food}} 2,000 {{cost|gold}} 500k {{cost|worker}} 1
+|{{cost|gold}} 20k<br />{{cost|exp}} 1,000 
+|After finding the tablet with the ancestral ritual
+|
+|-
+|Sitting High
+|
+# Build a Crystalline House
+# Upgrade 2 Crystalline House to level 2
+# Collect profits from the Crystalline House
+|{{cost|gold}} 25<br />{{cost|exp}} 50
+|?
+|Let's decorate the new house!
+|- id="Star List"
+|Let's decorate the new house!
+|
+# Upgrade 1 Crystalline House to level 4
+# Build 1 Crystalline Swan
+# Build 1 Rainbow Swing
+
+
+|{{cost|exp}} 60
+{{cost|ice key}} 1
+|After Sitting High
+|?
+|-
+|Holiday!
+|
+# Send 7 villagers to play on the Rainbow Swing
+# Fulfill 8 wishes at the Flower Shop
+|{{cost|gold}} 25<br />{{cost|exp}} 50
+|Let's decorate the new house!
+|None
+|-
+|Over the Bridge
+|
+# Clear 2 Stone Blockage
+# Repair the Bridge
+# Dispel the mist above the Foothill Forest
+|{{cost|gold}} 1,000<br />{{cost|exp}} 250
+|?
+|?
+|-
+|Farmer Moving
+|
+# Purchase the new territory with the Pond
+# Build ? Wide Road
+|{{cost|exp}} 400
+{{cost|paint}}50
+|?
+|?
+|-
+|No More War
+|
+# Build a [[Fun House]]
+# Fulfill 2 wishes at [[Fun House]]  ''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|exp}} 1,800
+
+{{cost|amber}} 4
+|?
+|?
+|-
+|Temple of Wisdom
+|
+# Build a Temple of Wisdom
+# Upgrade the Temple of Wisdom to level 4
+# Order 5 Long-Term Deals at the Temple of Wisdom
+|{{cost|gold}} 5,000
+
+{{cost|exp}} 1,500
+|?
+|?
+|-
+|Amber Tycoon
+|Collect 5 profits from Amber Villas
+|{{cost|gold}} 500
+{{cost|exp}} 100
+|?
+|?
+|-
+|Amber Room
+|Upgrade an Amber Villa to level 4
+|{{cost|gold}} 1,500
+{{cost|exp}} 400
+|?
+|?
+|-
+|Star Decorations
+|Build 4 Grills
+|{{cost|food}}50
+{{cost|exp}} 100
+|?
+|?
+|-
+|Seaside Delight
+|Build a Mermaid
+|{{cost|gold}} 2,500
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 120
+|?
+|?
+|-
+|Beauty from the Depths
+|Build an Aquarium
+|{{cost|gold}} 3,000
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 90
+|?
+|?
+|-
+|The Sound of the Sea
+|
+# Build an Aquarium
+# Build a Mermaid
+|{{cost|gold}} 2,000
+{{cost|exp}} 250
+|?
+|?
+|-
+|Friendship with the Sea
+|Build a Mermaid
+|{{cost|gold}} 2,000
+
+{{cost|exp}} 800
+
+{{cost|coral}} 80
+|?
+|?
+|-
+| colspan="7" style="font-size:10px;" |*The Main quest chain appears to have ended after defeating the [[Giant Octopus]], however new quests appear with some of the new [[:Category:Update|updates]].
+|}
+[[Category:Quests]]
+[[Category:Island of the Ancients]]

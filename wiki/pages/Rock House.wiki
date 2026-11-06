@@ -1,0 +1,160 @@
+This house is a veritable masterpiece carved out of stone! Adds 3 citizens.
+
+<gallery>
+RockHouseLevel4.png|Level 4
+RockHouseLevelElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 65
+*[[Main Building]]: Level 13
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="204px" |Build / Upgrade Cost
+! colspan="3" width="49px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |65
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|polunarium}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 1M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 900
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 230
+| style="padding:6px 2px 6px 6px;" |{{cost|worker}} 3
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="center" |??
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|polunarium}} 50
+| style="padding:6px 2px;" |{{cost|gold}} 100k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 900
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 230
+| style="padding:6px 2px 6px 6px;" |
+|{{cost|gem}} 8
+|-
+| align="center" |3
+| align="center" |??
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|polunarium}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 250k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1,000
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 280
+| style="padding:6px 2px 6px 6px;" |
+|{{cost|gem}} 8
+|-
+| align="center" |4
+| align="center" |??
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|polunarium}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 450k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 6px;" |{{cost|gold}} 1200
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 320
+| style="padding:6px 2px 6px 6px;" |
+|{{cost|gem}} 8
+|-
+| colspan="3" scope="row" align="right" |Total:
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 3,900
+| style="padding:6px 2px;" |{{cost|polunarium}} 550
+| style="padding:6px 2px;" |{{cost|gold}} 1.8M
+|
+|
+|
+|
+|
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 180
+| align="left" |{{cost|gold}} 133 /hr
+|-
+| align="center" |2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 900
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 230
+| align="left" |{{cost|gold}} 150 /hr
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 280
+| align="left" |{{cost|gold}} 167 /hr
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 330
+| align="left" |{{cost|gold}} 200 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Tax Collection
+|-
+| align="center" |1
+|??
+|??
+|-
+| align="center" |2
+|??
+|??
+|-
+| align="center" |3
+|??
+|??
+|-
+| align="center" |4
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Released with the [[Christmas Update 2013]]
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Rock House
+|ru=
+|de=Felshaus
+|fr=Maison troglodytique
+|es=Casa de piedra
+|it=Casa di rocce
+|zh={{tip|石房子|Shí fángzi}}
+|ko=돌집
+|ja=
+|pt=
+}}
+[[Category:Houses]]

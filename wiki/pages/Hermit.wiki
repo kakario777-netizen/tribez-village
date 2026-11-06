@@ -1,0 +1,12 @@
+<gallery>
+Hermit.png
+Hermit.big.png
+</gallery> This sage gentleman with his pet owl lives on the [[Island of the Ancients]] and you need to talk to him to get the blueprints for rebuilding the [[Stonehenge|ancient sanctuary]].  Of course you will have to fetch a few items for him before he hands them over.  
+
+The senior also lives on the [[Marble Fjord Quests|Marble Fjord]] and holds the blueprints for the [[Broken Idol]] as well, so you will have to talk to him there as well.
+
+This hermit also visits [[Farmers Bay]] and eager to restore the [[Fishing Hut (Farmer's Bay)|Fishing Hut]] so it gives some quests on that island.
+
+==In Game Dialogue==
+"There are many secrets ... but I cannot remember" <br>
+[[Category:NPC]]

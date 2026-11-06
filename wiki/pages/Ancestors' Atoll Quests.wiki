@@ -1,0 +1,1445 @@
+[[File:Island4 owned.png|right|260px]]
+
+Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general, do '''not''' build structures before you get the quest, else it will not count and you will have to build another one. The exception to this is if you've already built the total number limit for that structure (for example, one Tax Office or three of a certain type of residential building). Also, please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable. Swipe up and down to see all that are active. It is also helpful not to rush and clear all debris and trees because for some quests, you either have to clear a certain number of them or find quest items in them.
+
+Island: {{cost|island4|25px}} [[Ancestors' Atoll]]
+
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Establish a New Village"
+|[[File:Nice.hut.quest.png|40px|left]] Establish a New Village
+|
+#Build 2 [[Nice Hut|Nice Huts]]
+#Build a [[Pig Farm]]
+#Build 3 [[Warehouse|Warehouses]] (Have 3 in total)
+|{{cost|food}} 100<br />{{cost|wood}} 100
+|Initial Visit
+|- id="Cut Down Fruit Trees"
+|[[File:Cut.down.fruit.tree.quest.png|40px|left]] Cut Down Trees
+|
+#Cut Down 3 Fruit Trees
+|{{cost|exp}} 200
+{{cost|food}} 100<br />{{cost|wood}} 100<br />{{cost|lumber}} 100
+|Initial Visit
+|-
+|[[File:screenshot.quest.png|40px|left]] Take a Screenshot
+|
+#Take a Screenshot {{cost|screenshot}}
+''(note : This quest no longer exists)''
+|{{cost|gold}} 1,000<br />{{cost|food}} 100<br />{{cost|wood}} 100
+|Initial Visit
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|40px]] Satisfy [[Wishes]]
+|
+#Satisfy 15 [[Wishes]] for the [[Ancient Bar]]
+''Note:  You need to build an [[Ancient Bar]].''
+|{{cost|wood}} 200<br />{{cost|exp}} 200
+|Initial visit
+|-
+|[[File:Increase.population.quest.png|40px|left]] Increase Population
+|
+#Bring your population up to 15 people
+|{{cost|gold}} 2,000 <br />{{cost|exp}} 300
+|Initial Visit
+|-
+|[[File:Sun.house.quest.png|left|thumb|40x40px]]Rising Sun
+|
+# Build a [[Sun House]]
+# Upgrade a [[Sun House]] to level 4
+|{{cost|suntile}} 10
+{{cost|maracas}} 1
+|Initial Visit
+|-
+|[[File:Flower.shop.quest.png|left|thumb|40x40px]]Flower Shop
+|
+# Build a [[Flower Shop]] 
+# Order 2 quick deals at Flower Shop
+# Satisfy 3 wishes at Flower Shop
+|{{cost|exp}} 150
+{{Cost|screw}} 1
+|Initial Visit
+|-
+|Scent of Flowers, Scent of Gold
+|
+# Build a Flower Shop ?1?
+# Stockpile frozen Rainbows ?
+# Collect 3 profits from your Flower Shop
+|{{cost|exp}} 150
+1 Flower Key
+|Successful Day
+& Long-Term Prospects
+|-
+|Successful Day
+|
+# Build 2 Puppet Cart
+# Fulfill the 6 villagers' wishes at the Rainbow Swing
+# Fulfill the 7 villagers' wishes at the Flower Shop
+|{{cost|exp}} 550
+1  Duct Tape
+|
+|-
+|Long-Term Prospects
+|
+# Upgrade 2 Flower Shop to level 2
+# Order 6 Standard Deals at the Flower Shop
+# Order 4 Quick Deals at the Flower Shop
+|{{cost|exp}} 600
+1 Snowdrop
+|Raising Vigilance & Finding the Jewel & Get Rich
+|-
+|Get Rich
+|
+#Upgrade 2 Flower Shop to level 4
+#Order 7 Long-Term Deals at the Flower Shop
+# Deliver 1000 Frozen Rainbow to the Ancestors' Atoll
+|{{cost|exp}} 550
+1  Tulip
+|None
+|-
+|Raising Vigilance
+|
+# Build 2 Crystalline House
+# Build 1 Rainbow Swing
+# Send 6 villagers' to play on the Rainbow Swing
+|{{cost|exp}} 700
+1 Mittens
+|Ambush
+|-
+|Ambush
+|
+# Upgrade 3 Crystalline House to level 4
+# Build 3 Crystalline Swan
+# Order 5 Quick Deals at the Flower Shop
+|{{cost|exp}} 750
+1 Ice key
+|?
+|-
+|Finding the Jewel
+|
+# Build 2 Minerals Museum
+# Fulfill the 6 villagers' wishes at the Minerals Museum
+# Order 5 deals at Stone Mill to find Hypnojewel
+|{{cost|gold}} 2000<br />{{cost|exp}} 750
+|?
+|-
+|Good Sign
+|
+# Build 2 Summer House
+# Collect 5 income  from the Summer House
+# Decorate the village with 1 Bonsai
+|{{cost|exp}}  900<br />{{cost|sand}} 10
+|?Finding the Jewel?
+|-
+|Living Your Dream
+|
+# Upgrade 3 Summer House to level 4
+# Decorate the village with 2 Fairytale Bird
+# Build 10 Luxurious Road
+|{{cost|gold}} 2500<br />{{cost|exp}} 750
+|Good Sign
+|-
+|Hearty Sweets
+|
+# Build 2 Candy Store
+# Order 3 Standard Deals at a Candy Store
+# Decorate the village with 2 Jug of Jewels
+|{{cost|exp}} 600
+{{cost|duct tape}} 1
+|?
+|-
+|Sticky Fingers
+|
+# Upgrade 3 Candy Store to level 3
+# Order 3 Lenghty Deals at a Candy Store
+# Fulfill the villagers' 8 wishes at the Bathhouse
+|{{cost|gold}} 2600<br />{{cost|exp}} 700
+|After Hearty Sweets
+|-
+|Detailed Layout
+|
+# Decorate the village with 3 Jug of Jewels
+# Weed out 8 Bushes
+# Chase away the 9 Murlods
+|{{cost|gold}} 1500<br />{{cost|exp}} 800
+|Finding the Jewel
+|-
+|[[File:Mollusk.salon.quest.png|left|thumb|40x40px]]Snail Convention
+|
+# Build a Mollusk Salon
+# Order 6 Long-Term Deals at the Bathhouse ''(valid on all islands)''
+|{{cost|gold}} 600 <br />{{cost|exp}} 300
+|Initial visit
+|-
+|[[File:Observation.tower.Ancestors.Atoll.quest.png|left|40px]] Build an [[Observation Tower]]
+|
+# Build an [[Observation Tower]]
+|{{cost|gold}} 7,000<br />{{cost|coral}} 50<br />{{cost|exp}} 1,500
+|Upon reaching level 35
+|-
+|[[File:Observation.tower.Ancestors.Atoll.quest.png|left|40px]] The great path to the stars
+|
+#Build 1 [[Observation Tower]] on each 7 islands
+|{{Cost|gold}} 15k<br />{{cost|food}} 1,000<br />1 [[Star Observatory]]
+|Initial Visit
+Upon reaching level 35
+|-
+|[[File:Star.observatory.up.quest.png|left|40px]] Place and Compete a [[Star Observatory|Planetarium]]
+|''Note: An [[Observation Tower]] has to be built on these islands:''<br />{{cost|island1|25px}} {{cost|island2|25px}} {{cost|island3|25px}} {{cost|island4|25px}} {{cost|island5|25px}} {{cost|island6|25px}} {{cost|island7|25px}}
+|{{cost|gold}} 35k<br />{{cost|food}} 1,000<br />{{cost|exp}} 7,500
+|Initial Visit
+Upon reaching level 35
+|-
+|[[File:Starclay_Quest.PNG|left|40px]] Star Stockpile
+|
+#Accumulate {{cost|starclay}} 1,500
+|{{cost|gold}} 3,000
+|Initial Visit
+Upon reaching level 38
+|-
+|[[File:Grill.quest.png|left|40px]] The Spirits' Blessing
+|
+#Build 2 Grills
+|{{cost|gold}} 2,000<br />{{Cost|exp}} 800
+|Initial Visit
+Upon reaching level 38
+|-
+|[[File:Sabertooth.quest|left|thumb|40x40px]]Memory
+|
+# Buid 1 [[Decos#Sabertooth|Sabertooth]]
+
+|{{cost|gold}} 1,000<br />{{Cost|exp}} 200
+|Initial Visit
+
+Upon reaching level 38
+|-
+|[[File:Bridge.quest.png|40px|left]] Build a [[Bridge]]:
+1<sup>st</sup> bridge
+|
+# Build a bridge
+''(Cost: {{cost|time}} 8:00:00 {{cost|food}} 100''
+
+''{{cost|wood}} 200 {{cost|sand}} 250 {{cost|worker}} 3)''
+|{{cost|gold}} 2,000<br />{{cost|wood}} 200<br />{{cost|stone}} 100
+|After completing [[Ancestors' Atoll Quests#Establish a new Village|Establish a new Village]]
+|-
+|[[File:Bushes.quest|left|thumb|40x40px]]Clear the Island
+|
+#Pick up 5 Bushes
+#Cut down 5 Trees
+|{{cost|gold}} 100<br />{{cost|exp}} 200
+|After [[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|Build a Bridge:]][[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|1<sup>st</sup> bridge]]
+|-
+|[[File:Water.hut.quest.png|left|40px]] Destroy Murlod's Lair
+|
+#Destroy [[Water Hut|Murlod's Lair]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|Build a Bridge:]][[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|1<sup>st</sup> bridge]]
+|-
+|[[File:Expand.to.area.png|left|thumb|40x40px]]Buy the Territory where the Shaman lives
+|
+# Buy the Territory where the Shaman lives ([[Ancestors' Atoll#Territories|Territory 6]])
+|{{cost|gold}} 8,000
+{{cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|Build a Bridge:]][[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|1<sup>st</sup> bridge]]
+|-
+|[[File:Foresters.hut.quest.png|40px|left]] Build Producing Structures
+|
+#Build 2 [[Forester's Hut|Forester's Huts]]
+#Build a [[Quarry]]
+|{{cost|exp}} 800<br />{{cost|food}} 200
+|After [[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|Build a Bridge:]][[Ancestors' Atoll Quests#Build a Bridge: 1st bridge|1<sup>st</sup> bridge]]
+|-
+|[[File:Bridge.quest.png|40px|left]] Build a [[Bridge]]:
+(2<sup>nd</sup> Bridge)
+|
+# Build a bridge
+''Cost: ''{{cost|time}}'' 8:00:00 '' {{cost|food}} 300 {{cost|wood}} 200 {{cost|sand}} 250 {{cost|worker}} 3
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After [[Ancestors' Atoll Quests#Buy the Territory where the Shaman lives|Buy the Territory where the Shaman lives]] (ter n°6)
+|-
+|[[File:Cut.down.fruit.tree.quest.png|40px|left]]Ceremonial Dishware
+|
+# Cut down 10 Fruit Trees
+# Root out 10 Bushes
+|{{cost|exp}} 100
+|After [[Ancestors' Atoll Quests#Buy the Territory where the Shaman lives|Buy the Territory where the Shaman lives]] (ter n°6)
+|-
+|[[File:Bathhouse.quest.png|40px|left]] Order Deals
+|
+#Order 7 Lengthy Deals at the [[Bathhouse]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Satisfy Wishes|Satisfy Wishes]] (15) at ancient bar
+|-
+|[[File:Collect.5fruits.quest.png|40px|left]] Collect 5 Fruits from Fruit Trees
+|
+#Collect 5 Fruits from Fruit Trees
+''Note: Items drop from fruit trees. So if you chop them all down, you must wait for more to spawn.''
+|{{cost|exp}} 800
+|After building 2<sup>nd</sup> bridge
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|40px]]Steamy Weather
+|
+# Satisfy 20 [[Wishes]] for the [[Ancient Bar]]
+|{{cost|exp}} 120
+|After [[Ancestors' Atoll Quests#Ceremonial Dishware|Ceremonial Dishware]]
+|-
+|[[File:Post.office.quest.png|40px|left]] Build a [[Post Office]]
+|
+#Build a [[Post Office]]
+#Build 5 Mailboxes
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Build Producing Structures|Build Producing Structures]]
+|-
+|[[File:Villa.quest.png|left|40px]] Build [[Houses]]
+|
+#Build a [[Villa]]
+#Build a [[Household]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Build Producing Structures|Build Producing Structures]]
+|-
+|[[File:Dinos.lair.quest.png|left|40px]] Build [[Dino's Lair]]
+|
+#Build 3 [[Dino's Lair]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 200
+|After [[Ancestors' Atoll Quests#Build Producing Structures|Build Producing Structures]]
+|-
+|[[File:Bathhouse.satisfy.wishes.quest-0.png|left|thumb|40x40px]]Feeling Nature
+|
+# Satisfy 15 wishes for the [[Bathhouse]]
+# Satisfy 15 wishes for the [[Ancient Bar]]
+# Satisfy 15 wishes for the [[Cafeteria]]
+|{{cost|exp}} 200
+|After completing [[Ancestors' Atoll Quests#Steamy Weather|Steamy Weather]]
+|- id="Build Deco Sign Idol"
+|[[File:Sign.png|left|40px]] Build a Decoration
+|
+#Build 2 signs with a title
+#Build 4 Idols
+|{{cost|gold}} 1,000<br />{{cost|exp}} 500
+|After After [[Ancestors' Atoll Quests#Build Houses|Build Houses]]
+|-
+|[[File:hotel.quest.png|40px|left]] Build houses of trade and services
+|
+#Build 1 [[Hotel]]
+#Build 3 [[Trading Post|Trading Posts]]
+#Build 3 [[Sweets Shop|Sweets Shops]]
+|{{cost|gold}} 7,000
+|After [[Ancestors' Atoll Quests#Build Houses|Build Houses]]
+|-
+|[[File:Household.quest.png|40px|left]] Build 2 Households
+|
+#Build 2 [[Household|Households]]
+|{{cost|gold}} 7,000<br />{{cost|exp}} 200
+|After [[Ancestors' Atoll Quests#Build Houses|Build Houses]]
+|-
+|[[File:Bathyscaphe.quest.png|40px|left]] Buy the territory with the Outsider's Bathyscaphe
+|
+#Buy the territory with the [[Bathyscaphe|Outsider's Bathyscaphe]] (Expand into [[Ancestors' Atoll#Territories|Territory 7]])
+|{{cost|gold}} 8,000<br />{{cost|exp}} 200
+|After [[Ancestors' Atoll Quests#Collect 5 Fruits|<span style="color:#3A3A3A">collecting 5 Fruits from fruit trees</span>]]
+|-
+|[[File:Cave.blue.quest.png|left|thumb|40x40px]]Communing with the Ancestors
+|
+# Explore the [[Mysterious Cave]] 5 times
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300
+|After [[Ancestors'  Atoll#Feeling Nature|Feeling Nature]]
+|-
+|[[File:Sundial.quest.png|left|thumb|40x40px]]Is It Time?
+|
+# Build 2 [[Sun Dial|Sun Dials]]
+# Order 15 deals at the [[Shaman Shop]]
+|{{cost|stone}} 20
+{{cost|exp}} 750
+|After completing [[Ancestors' Atoll Quests#Build a decoration|Build a decoration]]
+|-
+|[[File:Cottage.blue.quest.png|left|thumb|40x40px]]Build a [[Cottage]] for Dzu
+|
+# Build a [[Cottage]] for [[Dzu]] (Expand into [[Ancestors' Atoll#Territories|Territory 4]] and build a bridge to get there)
+''Cost:'' {{cost|time}} 6:00:00 {{cost|food}} 200 {{cost|cut stone}} 50 {{cost|gold}} 250 {{cost|worker}} 2
+|{{cost|gold}} 5,000
+{{cost|food}} 200
+
+{{cost|exp}} 300
+|After expanding into [[Ancestors' Atoll#Territories|Territory 7]]
+|-
+|[[File:Bridge.quest.png|40px|left]] Build a [[Bridge]]:
+3<sup>rd</sup> Bridge
+|
+# Build a Bridge
+''Cost: ''{{cost|time}}'' 8:00:00 '' {{cost|food}} 500 {{cost|wood}} 300 {{cost|sand}} 500 {{cost|worker}} 3
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After expanding into [[Ancestors' Atoll#Territories|Territory 7]]
+|-
+|[[File:Water.hut.quest.png|left|thumb|40x40px]]Destroy Murlod's Lair
+|
+# Destroy Murlod's Lair
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After Building Bridge
+|-
+|[[File:Lumber.blue.quest|left|thumb|40x40px]]Ancestral Totems
+|
+# Order 4 Quick Deals at the [[Lumber Mill]]
+# Order 2 Standard Deals at the [[Lumber Mill]]
+# Order a Lengthy Deal at the [[Lumber Mill]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 90
+|After completing [[Ancestors' Atoll Quests#Communing with the Ancestors|Communing with the Ancestors]]
+|- id="What Hides Behind the Mist?"
+|[[File:Expand.to.area.png|left|40px]] What Hides Behind the Mist?
+|
+#Purchase new territory ([[Ancestors' Atoll#Territories|Territory 11 - Vampire Area]])
+#Dispel the mist by conducting an [[Idol]] ritual<br />''Cost:'' {{cost|food}} 1,000 {{cost|coral}} 500 {{cost|starclay}} 500<br />{{cost|worker}} 10 {{cost|time}} 6:00:00
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000<br />{{cost|pol}} 50
+|After restoring Dzu's [[Cottage]]
+|-
+|[[File:Find.Dzu.collection.png|left|40px]] Return Dzu's Collections
+|
+#Find 5 Boomerangs in the [[Mysterious Cave|cave]]
+#Take away 3 Daggers from Murlods
+#Find a Lasso in the [[Shaman Shop]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 800
+|After restoring Dzu's [[Cottage]]
+|-
+|[[File:Cave.quest.png|left|thumb|40x40px]]Connecting with the Ancestors
+|
+# Explore the [[Mysterious Cave]] 3 times
+|{{cost|food}} 200<br />{{cost|exp}} 260
+|After completing Ancestral Totems
+|-
+|[[File:Cut.stone.stock.quest.png|left|thumb|40x40px]]Stone Figurines
+|
+# Order 4 Quick Deals at the [[Stone Processing Mill]]
+# Order 2 Standard Deals at the [[Stone Processing Mill]]
+# Order 1 Lengthy Deal at the [[Stone Processing Mill]]
+|{{cost|cut stone}} 100<br />{{cost|exp}} 300
+|After completing Connecting with Ancestors
+|-
+|[[File:Bathyscaphe.quest.png|40px|left]] Investigate the [[Outsider's Bathyscaphe]]
+|
+# Investigate the anomaly of the [[Outsider's Bathyscaphe]]. ''Cost:'' {{cost|time}} 11:36:00 {{cost|food}} 1,500 {{cost|gold}} 40K {{cost|worker}} 5
+|{{cost|gold}} 10K<br />{{cost|exp}} 3,000
+|After completing Return Dzu's Collections
+|-
+|[[File:Expand.to.area.png|left|thumb|40x40px]]Buy the territory north of the island
+|
+# Buy the territory north of the island ([[Ancestors' Atoll#Territories|Territory 1]])
+|{{cost|gold}} 3,000<br />{{cost|exp}} 200
+|After completing Return Dzu's Collections
+|-
+|[[File:tiger.png|left|40px]] Chase away 10 Tigers
+|
+#Chase away 10 Tigers
+|{{cost|gold}} 2,000<br />{{cost|exp}} 200
+|After gathering Dzu's collections, expanding into Territory 1 and building a bridge to it
+|-
+|[[File:Water.hut.quest.png|left|thumb|40x40px]]Destroy Murlod's Lair
+|
+# Destroy Murlod's Lair
+''Cost: ''{{cost|food}} ''500, ''{{cost|gold}} ''5,000 , ''{{cost|worker}}'' 2, ''{{cost|time}} 4'':00:00''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After gathering Dzu's collections, expanding into Territory 1 and building a bridge to it
+|-
+|[[File:Gold.pile.medium.deal.quest.png|left|thumb|40x40px]]Order Deals
+|
+#Order 5 Standard Deals in [[Dino's Lair]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 400
+|After chasing away 10 Tigers
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|thumb|40x40px]]Incense and Drinks
+|
+# Satisfy 10 wishes for the Ancient Bar
+# Order 10 Standard Deals at the Ancient Bar
+# Order 4 Long Term Deals at the Ancient Bar
+|{{cost|gold}} 1,500<br />{{cost|exp}} 200
+|After completing Stone Figurines
+|-
+|[[File:Find.items.Dzu.flowers.quest.png|40px|left]] Find Items for Dzu
+|
+#Find 5 flowers in the Bushes
+#Find 3 Candy at the Outsiders [[Bathyscaphe]]
+#Find a Ring in the [[Mysterious Cave|Cave]]
+|{{cost|exp}} 800
+|After ordering deals in Dino's Lair
+|-
+|[[File:Gold.pile.medium.deal.quest.png|left|40px]] Order Deals
+|
+#Order 5 Standard Deals at the [[Hotel]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 3,000
+|After building trade buildings
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 8 Long-Term Deals at the [[Sweets Shop]]
+|{{cost|gold}} 15k<br />{{cost|food}} 500
+|After building trade buildings
+|-
+|[[File:Coral.tree.png|left|40px]] Build Decorations
+|
+#Plant 5 Coral Trees
+#Build 5 Decorative Benches
+|{{cost|exp}} 1,000<br />{{cost|food}} 800
+|After building trade buildings
+|-
+|[[File:BigbathHouse.quest.png|40px|left]] Discover territory [[Big Bath House]]
+|
+# Discover the territory with the [[Big Bath House]] ruins (Expand into [[Ancestors' Atoll#Territories|Territory 2]])
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After Decorations
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order contracts
+|
+#Order 3 Long-Term Deals [[Bathhouse]]
+#Order 5 Long-Term Deals [[Trading Post]]
+|{{cost|gold}} 6,000<br />{{cost|exp}} 600
+|After Decorations
+|-
+|[[File:Find.items.repair.bathyscaphe.quest.png|40px|left]] Find items to Repair Bathyscaphe
+|
+#Find Signalling Device in the [[Outsider's Bathyscaphe]]
+#Find Processing Unit in the [[Outsider's Bathyscaphe]]
+#Find Periscope in the [[Outsider's Bathyscaphe]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 3,000
+|After initial exploration of the [[Outsider's Bathyscaphe]]
+|-
+|[[File:Talk.to.Shaman.quest.png|40px|left]] Ask the [[Shaman]]
+|
+#Ask the [[Shaman]]
+|{{cost|exp}} 500
+|After initial exploration of the [[Outsider's Bathyscaphe]]
+|-
+|[[File:Light.House.quest.png|left|40px]]Make your way to the Light House Ruins
+|
+# Buy the Territory with the [[Light House]] Ruins ([[Ancestors' Atoll#Territories|Territory 5]])
+# Build a bridge to the island with the [[Light House]] Ruins
+|{{cost|gold}} 10,000<br />{{cost|exp}} 3,000
+|After asking the Shaman
+|-
+|[[File:Idol quest.PNG|left|thumb|40x40px]]A Mysterious Ritual
+|
+# Build 3 Idols
+# Build 4 Braziers
+# Build 5 Blocks
+|{{cost|exp}} 400
+|After completing Incense and Drinks
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]The Shaman Shop
+|
+# Order 5 Long Term deals at the [[Shaman Shop]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150
+|After completing A Mysterious Ritual
+|-
+|[[File:Find.items.3corals.png|left|40px]] Find Items<br />Investigation
+|
+#Find 3 Corals in the [[Hotel]]
+#Find 5 Jugs in the Cave
+#Take away 5 Necklaces from Murlods ''(Murlods, Tornado, Tiger, and Yeti will all drop the item)''
+|{{cost|gold}} 5,000<br />{{cost|exp}} 500
+|After finding items to Repair [[Bathyscaphe]]
+|-
+|[[File:Shaman.shop.fulfill.wishes.png|left|40px]] Satisfy [[Wishes]]
+|
+#Satisfy 7 [[Wishes]] for the [[Shaman Shop]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 200
+|After ordering 5 Standard deals in the [[Hotel]]
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Spirit of Knowledge
+|
+# Order 4 Standard Deals at the [[Ancient Bar]]
+# Order 4 Standard Deals at the [[Shaman Shop]]
+|{{cost|exp}} 500
+|After completing The Shaman Shop
+|-
+|[[File:Patch.quest.png|left|40px]] Collect Corn Harvests
+|
+#Collect 3 Corn Harvests from [[Patch|Patches]]
+''Note: The quest completes when you plant corn in 3 Patches''
+|{{cost|exp}} 800<br />{{cost|food}} 300
+|After completing Order Contracts
+|-
+|[[File:School.quest.png|40px|left]] Construct [[Social]] Buildings
+|
+#Build 2 [[School|Schools]]
+#Build 3 [[Theater|Theaters]]
+|{{cost|gold}} 20K<br />{{cost|exp}} 1,000
+|After completing Collect Corn Harvests
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Order Deals at Theater
+|
+#Order 5 Standard Deals in the [[Theater]]
+|{{cost|gold}} 15K<br />{{cost|exp}} 200
+|After completing Collect Corn Harvests
+|-
+|[[File:Altar.of.feelings.satisfy.wishes.png|left|40px]] Hold 10 Rituals
+|
+#Hold 10 Rituals at the [[Altar of Feelings]]
+|{{cost|gold}} 15k<br />{{cost|exp}} 2,000
+|After finding items for Dzu to propose with
+|-
+|[[File:Cave.quest.png|left|thumb|40x40px]]Making Contact with the Spirits
+|
+# Explore the [[Mysterious Cave]] 3 times
+|{{cost|gold}} 500
+{{cost|food}} 200<br />{{cost|exp}} 100
+|After completing Spirit of Knowledge
+|-
+|[[File:Hut.quest.png|left|thumb|40x40px]]Gold for the Ancients
+|
+# Collect profits from Huts 15 times
+# Collect profits from Nice Huts 10 times
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After making contact with the spirits
+|-
+|[[File:Shaman.shop.quest.png|left|thumb|40x40px]]New Shop for the Shaman
+|
+# Build a Shaman Shop
+# Upgrade the Shaman Shop to level 2.
+# Order a Quick Deal at the Shaman Shop
+''Note: Tasks 1 and 2 would already be completed'' 
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150
+|After completing Gold for the Ancients
+|-
+|[[File:Lumber.stock.quest.png|left|thumb|40x40px]]The Finest Idols
+|
+# Order 10 Long term deals at the Lumber Mill
+# Order 10 Long term deals at the Stone Processing Mill
+# Build 10 Idols
+|{{cost|gold}} 300<br />{{cost|lumber}} 150
+{{cost|cut stone}} 150
+|After completing New Shop for the Shaman
+|-
+|[[File:Find.items.book.png|left|40px]] Find items
+|
+#Find a Book on Architecture in the Outsider's [[Bathyscaphe]]
+#Find a Measuring Tape in the Cave
+#Find 5 Hammers in the [[Stone Processing Mill]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After purchasing land with [[Big Bath House]]
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 3 Lengthy Deals in [[Hotel]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After finding items for [[Big Bath House]]
+|-
+|[[File:Water.hut.quest.png|left|thumb|40x40px]]Destroy Murlod's Lair
+|
+# Destroy Murlod's Lair
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After completing Make your way to the Light House Ruins
+|-
+|Find Tools<br />Drawing for [[Light House]]
+|
+#Find 3 tubes of paint in [[Bathyscaphe]]
+#Find a Brush in the [[Mysterious Cave|Cave]]
+#Find Lumber at [[Lumber Mill]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 500
+|After completing Make your way to the Light House Ruins
+|-
+|[[File:Find.items.5poufs.png|left|40px]] Find Items for [[Big Bath House]]
+|
+#Find 5 Shower Poufs in the Cave
+#Find 3 Aromatic Candles in [[Bathyscaphe]]
+|{{cost|gold}} 30K<br />{{cost|exp}} 800
+|After ordering 3 Lengthy deals at [[Hotel]]
+|-
+|[[File:Four_Cheeses_Quest.PNG|left|40px]] [[Ancestors' Atoll Quests#What's Yours Is Mine|<span style="color:#3A3A3A">Delectable Joyfulness</span>]]
+|
+#Build Four Cheeses
+#Accumulate {{cost|cheese}} 200 Cheese by ordering deals at the [[Cheese Factory]]
+#Build a [[Cheese Factory]]
+|{{cost|exp}} 1,300
+|Upon reaching level 47
+|-
+|[[File:Find.items.pumpkin.png|left|40px]] Find Items<br />[[Light House]] Build
+|
+#Find 4 Pumpkins by ordering a '''Pumpkin Harvest''' on a [[Patch]]
+#Find 5 Lamps at the [[Bathyscaphe]]
+#Find a Staircase at the Cave
+|{{cost|gold}} 3,000<br />{{cost|exp}} 600
+|After finding paint, brush and lumber
+|-
+|[[File:Light.House.quest.png|left|40px]] Build the [[Light House]]
+|
+#Build the [[Light House]]{{cost|build}}
+|{{cost|gold}} 10k<br />{{cost|exp}} 3,000
+|After finding all items
+|-
+|[[File:BigbathHouse.quest.png|left|40px]] Build the [[Big Bath House]]
+|
+#Build the [[Big Bath House]]{{cost|build}}
+|{{cost|gold}} 1,000<br />{{cost|exp}} 5,000
+|After find all items
+|-
+|[[File:BigbathHouse.quest.png|40px|left]] Upgrade the [[Big Bath House]]
+|
+#Upgrade the [[Big Bath House]] (to level 2)
+#Order a Standard Deal
+|{{cost|gold}} 10k<br />{{cost|exp}} 800
+|After restoring Big Bath House
+|-
+|[[File:Club.quest.png|left|thumb|40x40px]]Find Items to Build [[Police]]
+|
+#Find 3 Police Clubs at the [[Lumber Mill]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 150
+|After upgrading [[Big Bath House]] and ordering a standard deal
+|-
+|[[File:Police.quest.png|left|40px]] Build [[Police|Police Precinct]]
+|
+#Build a [[Police|Police Precinct]]
+|{{cost|gold}} 10k<br />{{cost|exp}} 1,000
+|After upgrading [[Big Bath House]] and ordering a standard deal
+|-
+|[[File:Find.items.for.coral.quest.png|40px|left]] Find items to build a [[Coral Mining]] plant
+|
+#Flippers in the [[Bathyscaphe|Outsider's Bathyscaphe]]
+#Swimming mask at the [[Hotel]]
+#5 Harpoons at the [[Marble Processing Mill]]
+|{{cost|gold}} 1,000<br />{{cost|food}} 150
+|After building a [[Police|Police Precinct]]
+|-
+|[[File:Coral.mining.quest.png|40px|left]] Establish Production of Coral
+|
+#Build a [[Coral Mining]] Facility
+#Order a Quick Deal at the [[Coral Mining|Coral Production Facility]]
+|{{cost|exp}} 300<br />{{cost|sand}} 300
+|After building a [[Police|Police Precinct]]
+|-
+|[[File:Murlod.quest.png|40px|left]] Rehabilitate a Murlod
+|
+#Rehabilitate a murlod at the [[Police|Police Precinct]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 150
+|After building a [[Police|Police Precinct]]
+|-
+|[[File:Zeppelin.harbor.quest.png|left|thumb|40x40px]]Build a Zeppelin Harbor
+|
+# Build a Zeppelin Harbor
+|{{cost|gold}} 3,000<br />{{cost|exp}} 500
+|After rehabilitating a murlod
+|-
+|[[File:Shard.of.heaven.mine.quest.png|left|40px]] What's Yours Is Mine
+|
+#Build 3 [[Shard of Heaven Mine|Shard of Heaven Mines]]
+#Order the mining of Gem Shards in the [[Shard of Heaven Mine]]
+''Note: Even if the quest asks you to build 3 mines, it is sufficient to build 1!''
+|{{cost|gold}} 2,800<br />{{cost|exp}} 750
+|[[Police|Upon reaching level 45 and having done ]][[Mystery Shore Quests#Affiliated Branches|Affiliated Branches]] quest in [[Mystery Shore]] {{cost|island3|25px}}
+|-
+|[[File:Murlod.island.visit.quest.png|left|40px]] Unstoppable Miner
+|
+#Visit [[Murlod Island]] {{cost|island5|25px}}
+|{{cost|gold}} 1,800<br />{{cost|exp}} 750
+|After [[Ancestors' Atoll Quests#What's Yours Is Mine|<span style="color:#3A3A3A">What's Yours Is Mine</span>]]
+|-
+|[[File:Coral.household.quest.png|left|40px]] Build
+|
+#Build a [[Coral Household|Coral Mansion]]
+|{{cost|gold}} 20k<br />{{cost|exp}} 1,500
+|After completing Establish Production of Coral
+|-
+|[[File:flag.png|40px|left]] Decorate the village
+|
+#Place 10 flags
+#Plant 4 Lawns
+#Build a Pedestal ''(or Podium)''
+|{{cost|gold}} 2,000<br />{{cost|food}} 300
+|After completing Establish Production of Coral
+|-
+|[[File:Light.House.quest.png|40px|left]] Upgrade the [[Light House]]
+|
+#Upgrade the [[Light House]]
+#Order the Standard Deal in the [[Light House]]
+|{{cost|gold}} 15k<br />{{cost|exp}} 1,500
+|After 5 steps of restoring the [[Light House]]
+|-
+|[[File:Light.House.quest.png|40px|left]] Upgrade the [[Light House]]
+|
+#Upgrade the [[Light House]]
+#Order the Lengthy Deal in the [[Light House]]
+|{{cost|gold}} 15k<br />{{cost|exp}} 1,500
+|After Ordering the Standard Deal
+|-
+|[[File:Volleyball.court.pre.quest.png|left|thumb|40x40px]]Find items for [[Volleyball Court]]
+|
+#Find 2 Balls in the [[Bathyscaphe]]
+#Find a Net at [[Coral Mining]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150
+|After building a [[Coral Household|Coral Mansion]]
+|-
+|[[File:Volleyball.quest.png|left|40px]] Build a Volleyball court
+|
+#Build a [[Volleyball Court]]
+|{{cost|gold}} 1,000<br />{{cost|sand}} 300
+|After building a [[Coral Household|Coral Mansion]]
+|-
+|[[File:Coral.tree.png|left|thumb|40x40px]]Coral Lure
+|
+# Plant 10 Coral Trees
+# Stockpile {{cost|coral}} 300
+|{{cost|exp}} 800
+|After building a [[Coral Household|Coral Mansion]]
+|-
+|[[File:Light.House.quest.png|40px|left]] Upgrade the [[Light House]]
+|
+#Final Upgrade for the [[Light House]]
+#Order the Long-Term Deal in the [[Light House]]
+|{{cost|gold}} 15k<br />{{cost|exp}} 1,500
+|After Ordering the Lengthy Deal
+|-
+|[[File:Cauldron.quest.png|left|thumb|40x40px]]Fish Porridge
+|
+# Build a Pot
+# Order 3 Long-Term deals at [[Shaman Shop]]
+|{{cost|gold}} 900<br />{{cost|exp}} 900
+|After completing Coral Lure
+|-
+|[[File:Increase.population.quest.png|left|thumb|40x40px]]Friendly Help
+|
+# Raise the population to 8 (??) citizens
+# Order 5 Long-Term deals in the [[Hotel]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,000
+|After completing Coral Lure
+|-
+|[[File:Shaman.shop.quest.png|left|thumb|40x40px]]Meditation House
+|
+# Build a [[Shaman Shop]]
+# Upgrade the [[Shaman Shop]] to level 4
+# Order 4 Long-Term deals at the [[Shaman Shop]]
+|{{cost|exp}} 300
+
+{{cost|coral}} 20
+|After completing Friendly Help
+|-
+|[[File:Alien.statue.RED.quest.png|40px|left]] Explore the [[Alien Statue]]
+|
+#Initial Explore of [[Alien Statue]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|After Final Lighthouse Upgrade
+|-
+|[[File:Red.energy.crystals.quest.png|40px|left]] Collect Crystals to open [[Portal Arch]]
+|
+#Collect 5 Red Energy crystals from [[Alien Statue]]
+#Collect 5 Blue Energy crystals from {{cost|island1|30px}} [[Island of the Ancients]]
+|{{cost|gold}} 7,000<br />{{cost|exp}} 400
+|After exploring the [[Alien Statue]]
+|-
+|[[File:Volleyball.court.up.quest.png|left|thumb|40x40px]]Upgrade [[Volleyball Court]]
+|
+#Upgrade the [[Volleyball Court]] (to level 2)
+#Order a Standard Deal at the [[Volleyball Court]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 120
+|After building a [[Volleyball Court]]
+|-
+|[[File:Hotel.satisfy.wishes.quest.png|left|thumb|40x40px]]Fulfill [[Wishes]]
+|
+#Fulfill 10 [[Wishes]] at the [[Hotel]]
+#Fulfill 7 [[Wishes]] at the [[Volleyball Court]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 500
+|After upgrading [[Volleyball Court]]
+|-
+|[[File:Tax.quest.png|40px|left]] The Chief rests, revenue grows
+|
+#Build the [[Tax|Taxation Office]]
+#Order 1 Quick Deal
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After fulfilling [[Wishes]]
+|-
+|Awarding the Champion
+|
+# Build a Pedestal (or Podium)
+|{{cost|exp}} 1500
+|After fulfilling [[Wishes]]
+|-
+|[[File:Bathyscaphe.quest.png|40px|left]]Underwater World
+|
+# Explore the Submarine once
+|{{cost|gold}} 1000<br />{{cost|exp}} 1000
+{{cost|marble}} 100
+|After completing The Chief rests, revenue grows
+|-
+|[[File:Bathhouse.quest.png|left|thumb|40x40px]]Swimming Practice
+|
+# Build a Bathhouse
+# Order 5 Standard Deals at the Bathhouse
+|{{cost|gold}} 2000<br />{{cost|exp}} 900
+{{cost|coral}} 50
+|After completing Underwater World
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Fishing
+|
+# Order 5 Long Term Deals at Shaman Shop
+|{{cost|gold}} 3000<br />{{cost|exp}} 2000
+{{cost|marble}} 200
+|After completing Swimming Practice
+|-
+|[[File:Coral.quest.png|left|thumb|40x40px]]Underwater Beauty
+|
+# Stockpile {{cost|coral}} 500
+|{{cost|gold}} 500<br />{{cost|exp}} 1200
+|After completing Fishing
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Food for the Ancients
+|
+# Order 10 Quick Deals at the Ancient Bar
+# Satisfy 15 wishes for the Ancient Bar
+# Plant Watermelons on Patches 15 times
+|{{cost|food}} 400<br />{{cost|exp}} 300
+|After completing Fishing
+|-
+|[[File:Cave.quest.png|left|thumb|40x40px]]Communing with the Ancestors
+|
+# Explore the Mysterious Cave
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After completing Food for the Ancients
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Gone Fishing
+|
+# Order 3 Long-Term Deals at the Shaman Shop
+|{{cost|gold}} 3000<br />{{cost|exp}} 1000
+
+{{cost|coral}} 50
+|After completing Underwater Beauty 
+|-
+|[[File:Bathhouse.fulfill.wishes.quest.png|left|thumb|40x40px]]Friends Forever
+|
+# Fulfill 10 wishes at the Bathhouse
+|{{cost|gold}} 5000<br />{{cost|exp}} 3000
+|After completing Gone Fishing
+|-
+|[[File:portal.arch.quest.png|40px|left]] Launch the [[Portal Arch]]
+|
+# Launch the Portal. Cost: {{cost|time}} 12:00:00 {{cost|food}} 2000 {{cost|coral}} 500<br />{{cost|gold}} 300K {{cost|worker}} 5
+|{{cost|gold}} 10K<br />{{cost|exp}} 300
+|After collecting red and blue energy crystals
+|-
+|[[File:Accumulate.corals.quest.png|40px|left]] Gather Resources for [[Murlod Island]] 
+|
+#Stockpile {{cost|coral}} 500 Coral
+#Stockpile {{cost|sand}} 500 Sand
+#Stockpile {{cost|food}} 500 Food
+|{{cost|gold}} 5000<br />{{cost|exp}} 100 
+|After launching [[Portal Arch]]
+|-
+|[[File:Police.quest.png|left|40px]] Rehabilitate 10 Murlods
+|
+# Rehabilitate 10 Murlods
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150
+|After launching [[Portal Arch]]
+|-
+|[[File:Defensive.Tower.quest.png|40px|left]] Build Guard Towers
+|
+#Build 2 [[Defensive Tower|Guard Towers]]
+|{{cost|food}} 300
+|After launching [[Portal Arch]]
+|- id="The Cave Arsenal"
+|[[File:Stake.quest.png|left|40px]] The Cave Arsenal
+|
+#Find 5 Stakes in the [[Mysterious Cave]]<br />''(Can be skipped for {{cost|gem}} 5)''
+#Explore the [[Mysterious Cave]] once
+|{{Cost|gold}} 2,000<br />{{Cost|food}} 50<br />{{Cost|exp}} 200
+|After [[Ancestors' Atoll Quests#What Hides Behind the Mist?|<span style="color:#3A3A3A">What Hides Behind the Mist?</span>]]
+|- id="Willpower"
+|[[File:Masters.of.the.night.quest.png|left|40px]] Willpower
+|
+#Defeat 5 [[Vampire|Vampires]]<br />''(Can be skipped for {{cost|gem}} 30)''
+|{{Cost|gold}} 1,000<br />{{Cost|exp}} 200<br />{{Cost|farmkit}} 5
+|After [[Ancestors' Atoll Quests#What Hides Behind the Mist?|<span style="color:#3A3A3A">What Hides Behind the Mist?</span>]]
+|-
+|[[File:Murlod.island.visit.quest.png|40px]]     Travel
+|
+#Travel to the {{cost|island5|30px}} [[Murlod Island]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 2,000
+|After stockpiling items
+|-
+|[[File:Expand.to.area.png|left|40px]] Purchase Territory
+|
+#Buy land (Territory 8)
+#Build a [[Bridge]]. Cost: {{cost|food}}1300 {{cost|wood}}2000 {{cost|sand}}2500 {{cost|worker}}3
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+|After traveling to [[Murlod Island]]
+|- id="Gnawing Vampires"
+|[[File:Bridge.quest.png|left|40px]] Gnawing Vampires
+|
+#Repair the ruined bridge<br />''Cost:'' {{cost|food}} 1,300 {{cost|wood}} 1,500 {{cost|starclay}} 1,000<br />{{cost|worker}} 10 {{cost|time}} 6:01:10
+|{{cost|gold}} 3,000<br />{{cost|exp}} 500
+|After [[Ancestors' Atoll Quests#The Cave Arsenal|<span style="color:#3A3A3A">The Cave Arsenal</span>]] and [[Ancestors' Atoll Quests#Willpower|<span style="color:#3A3A3A">Willpower</span>]]
+|-
+|[[File:Water.hut.quest.png|left|40px]]Destroy Murlod's Lair
+|
+# Destroy Murlod's Lair. Cost: {{cost|food}}500 {{cost|gold}}5000 {{cost|worker}}2 {{cost|time}} 4:00:00
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After expanding into Territory 8 and building a bridge
+|-
+|[[File:Expand.to.area.png|left|40px]] Explore the new lands
+|
+#Buy the land where burnt [[Spa]] is found (Territory 16, cost: {{cost|gold}} 3.000.000  {{cost|worker}}5{{cost|time}} 24:00:00)
+#Build a bridge
+|{{cost|gold}} 10,000<br />{{cost|exp}} 300
+|After expanding into Territory 8 and building a bridge
+|-
+|[[File:Expand.to.area.png|left|40px]] Explore the new lands
+|
+#Buy the land where gold deposits are found (Territory 17, cost: {{cost|gold}} 5.000.000  {{cost|worker}}5{{cost|time}} 24:00:00)
+#Build a bridge
+|{{cost|gold}} 10,000<br />{{cost|exp}} 300
+|After expanding into Territory 8 and building a bridge
+|-
+|[[File:Spa.quest.png|left|40px]] Restore the Spa
+|
+#Restore the [[Spa]]. Cost: {{cost|food}}1000 {{cost|gold}}25k {{cost|copper}}150 {{cost|worker}}5 {{cost|time}}12:00:00
+|{{cost|food}} 150 <br />{{cost|exp}} 300
+|After rehabilitating the Murlods
+|-
+|[[File:Water.hut.quest.png|left|40px]]Destroy Murlod's Lair
+|
+# Destroy Murlod's Lair. Cost: {{cost|food}}500 {{cost|gold}}5000 {{cost|worker}}2 {{cost|time}} 4:00:00
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After expanding into Territory 16 and building a bridge
+|-
+|[[File:Water.hut.quest.png|left|40px]]Destroy Murlod's Lair
+|
+# Destroy Murlod's Lair. Cost: {{cost|food}}500 {{cost|gold}}5000 {{cost|worker}}2 {{cost|time}} 4:00:00
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After expanding into Territory 17 and building a bridge
+|-
+|[[File:Expand.to.area.png|left|40px]] Land Ahoy!
+|
+# Unlock the New Horizons region (Territory 18)
+# Repair the bridge to the new Horizons region
+# Dispel the mist above the New Horizons region
+|{{cost|gold}} 350<br />{{cost|exp}} 200
+{{cost|wood}} 15
+|After restoring the burnt Spa
+|- id="Monster in the Bushes"
+|[[File:Cut.down.fruit.tree.quest.png|40px|left]]Monster in the Bushes
+|
+#Cut down 6 trees
+#Remove 4 Stone Blockages
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300<br />{{cost|sand}} 50
+|After [[Ancestors' Atoll Quests#Gnawing Vampires|<span style="color:#3A3A3A">Gnawing Vampires</span>]]
+|- id="Piles of Trash"
+|[[File:Save.the.expedition.quest.png|left|40px]] Piles of Trash
+|
+#Clear out the Blockage<br />''Cost:'' {{cost|food}} 1,200 {{cost|gold}} 40k {{cost|worker}} 5<br />{{cost|time}} 12:00 ''Income: ''{{cost|stone}}''40 ''{{cost|exp}}''10''
+#Clear out the Massive Blockage<br />''Cost:'' {{cost|food}} 1,000 {{cost|gold}} 50k {{cost|worker}} 5 {{cost|time}} 12:00 ''Income: ''{{cost|stone}}''40 ''{{cost|exp}}''10''
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300<br />{{cost|sand}} 50
+|After [[Ancestors' Atoll Quests#Gnawing Vampires|<span style="color:#3A3A3A">Gnawing Vampires</span>]]
+|- id="Path to Victory"
+|[[File:Gold.vien.quest.png|left|40px]] Path to Victory
+|
+#Mine 4 Gold Veins
+#Remove 6 Bushes
+|{{cost|gold}} 5,000<br />{{cost|exp}} 350
+|After [[Ancestors' Atoll Quests#Gnawing Vampires|<span style="color:#3A3A3A">Gnawing Vampires</span>]]
+|-
+|[[File:Water.hut.quest.png|left|40px]] Wicked Monsters
+|
+#Dismantle the [[Water Hut]]<br />''Cost:'' {{cost|food}} 1,500 {{cost|gold}} 10k {{cost|worker}} 8<br />{{cost|time}} 15:00
+|{{cost|gold}} 4,000<br />{{cost|exp}} 500<br />{{cost|fishkit}} 3
+|After [[Ancestors' Atoll Quests#Monster in the Bushes|<span style="color:#3A3A3A">Monster in the Bushes</span>]], [[Ancestors' Atoll Quests#Piles of Trash|<span style="color:#3A3A3A">Piles of Trash</span>]] and [[Ancestors' Atoll Quests#Path to Victory|<span style="color:#3A3A3A">Path to Victory</span>]]
+|-
+|[[File:Torch.burning.quest.png|left|thumb|40x40px]]Blado's Arsenal
+|
+#Find 5 Torches in the [[Mysterious Cave]]<br />''(Can be skipped for {{cost|gem}} 5)''
+#Explore the [[Mysterious Cave]] once
+|{{cost|gold}} 500<br />{{cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Monster in the Bushes|<span style="color:#3A3A3A">Monster in the Bushes</span>]], [[Ancestors' Atoll Quests#Piles of Trash|<span style="color:#3A3A3A">Piles of Trash</span>]] and [[Ancestors' Atoll Quests#Path to Victory|<span style="color:#3A3A3A">Path to Victory</span>]]
+|-
+|[[File:Zombie.quest.png|left|thumb|40x40px]]Monsters in the Lair
+|
+#Defeat 5 Zombies<br />''(Can be skipped for {{cost|gem}} 15)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#Monster in the Bushes|<span style="color:#3A3A3A">Monster in the Bushes</span>]], [[Ancestors' Atoll Quests#Piles of Trash|<span style="color:#3A3A3A">Piles of Trash</span>]] and [[Ancestors' Atoll Quests#Path to Victory|<span style="color:#3A3A3A">Path to Victory</span>]]
+|-
+|[[File:Alien.statue.RED.quest.png|left|40px]] The Professor's Emitter
+|
+#Examine the [[Alien Statue]]<br />''Cost:'' {{cost|food}} 2,200 {{Cost|coral}} 300 {{cost|gold}} 300k<br />{{cost|worker}} 5 {{cost|time}} 8:00:00
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000<br />{{cost|seed}} 3
+|After [[Ancestors' Atoll Quests#Blado's Arsenal|<span style="color:#3A3A3A">Blado's Arsenal</span>]] and [[Ancestors' Atoll Quests#Monsters in the Lair|<span style="color:#3A3A3A">"Monsters in the Lair</span>]]
+|- id="The Adventures Begin"
+|[[File:Expand.to.area.png|left|40px]] The Adventures Begin
+|
+#Purchase new territory (Werewolf Area)
+|{{cost|food}} 250<br />{{cost|exp}} 600
+|After [[Ancestors' Atoll Quests#The Professor's Emitter|<span style="color:#3A3A3A">The Professor's Emitter</span>]]
+|- id="Tracks in the Mist"
+|[[File:Idol.quest.png|left|40px]] Tracks in the Mist
+|
+#Dispel the mist by conducting an [[Idol]] ritual<br />''Cost:'' {{cost|food}} 1,250 {{cost|coral}} 1,000 {{cost|starclay}} 1,000 {{cost|worker}} 12 {{cost|time}} 5:00:00
+|{{cost|gold}} 1,500<br />{{cost|exp}} 800<br />{{cost|seed}} 2
+|After [[Ancestors' Atoll Quests#The Professor's Emitter|<span style="color:#3A3A3A">The Professor's Emitter</span>]]
+|- id="Warm Welcome"
+|[[File:Expand.to.area.png|left|40px]] Warm Welcome
+|
+#Unlock territory with the chaise lounges<br />''Cost:'' {{Cost|coin}} 2.5M {{Cost|map}} 10
+|{{Cost|coin}} 5,000<br />{{Cost|food}} 200<br />{{Cost|exp}} 1,000
+|[[Ancestors' Atoll Quests#The Professor's Emitter|<span style="color:#3A3A3A">The Professor's Emitter</span>]]
+|- id="Trash Battle"
+|[[File:Gold.vien.quest.png|left|40px]] Trash Battle
+|
+#Mine 5 Gold Veins
+#Remove 4 Bushes
+#Cut down 5 Trees
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300<br />{{cost|sand}} 50
+|After [[Ancestors' Atoll Quests#The Adventures Begin|<span style="color:#3A3A3A">The Adventures Begin</span>]]
+|- id="Obstacle on the Path"
+|[[File:Save.the.expedition.quest.png|left|40px]] Obstacle on the Path
+|
+#Clear out the Massive Blockage. ''Cost: ''{{cost|food}}''1300 ''{{cost|gold}}''45k ''{{cost|worker}}''6 ''{{cost|time}}''10:00 Income: ''{{cost|stone}}''60 ''{{cost|exp}}''20''
+#Clear out 2 Stone Blockages
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300<br />{{cost|sand}} 50
+|After [[Ancestors' Atoll Quests#The Adventures Begin|<span style="color:#3A3A3A">The Adventures Begin</span>]]
+|- id="Biting Silver"
+|[[File:Silver.dagger.quest.png|left|40px]] Biting Silver
+|
+#Find 5 Silver Dagger in the [[Mysterious Cave]]<br />''(Can be skipped for {{cost|gem}} 5)''
+#Explore the [[Mysterious Cave]] once
+|{{cost|gold}} 6,000<br />{{cost|exp}} 700<br />{{cost|paint}} 100
+|After [[Ancestors' Atoll Quests#Trash Battle|<span style="color:#3A3A3A">Trash Battle</span>]] and [[Ancestors' Atoll Quests#Obstacle on the Path|<span style="color:#3A3A3A">Obstacle on the Path</span>]]
+|- id="Night Wolves"
+|[[File:Wolf.plague.quest.png|left|40px]] Night Wolves
+|
+#Defeat 5 Werewolves<br />''(Can be skipped for {{cost|gem}} 15)''
+#Dismantle the [[Water Hut]]<br />''Cost:'' {{cost|food}} 1,500 {{cost|gold}} 100k {{cost|worker}} 9<br />{{cost|time}} 1:00:00
+|{{cost|gold}} 5,000<br />{{cost|exp}} 700<br />{{cost|polunarium}} 50
+|After [[Ancestors' Atoll Quests#Trash Battle|<span style="color:#3A3A3A">Trash Battle</span>]] and [[Ancestors' Atoll Quests#Obstacle on the Path|<span style="color:#3A3A3A">Obstacle on the Path</span>]]
+|- id="Observation"
+|[[File:Cut.down.fruit.tree.quest.png|left|40px]] Observation
+|
+# Cut 5 Palm Trees
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Warm Welcome|<span style="color:#3A3A3A">Warm Welcome</span>]]
+|- id="Camp"
+|[[File:Basket.quest.png|left|thumb|40x40px]]Camp
+|
+#Find 5 Baskets by cutting down Palm Trees
+#Find 5 Bottles by weeding out plants
+|{{Cost|food}} 200<br /> {{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Warm Welcome|<span style="color:#3A3A3A">Warm Welcome</span>]]
+|- id="Rocks Everywhere"
+|[[File:Massive.stone.blockage.blue.quest.png|left|thumb|40x40px]]Rocks Everywhere
+|
+#Clear out the Massive Blockage.  ''Cost: ''{{cost|food}}''1000 ''{{cost|gold}}''50k ''{{cost|worker}}5'' ''{{cost|time}}3''0:00 Income: ''{{cost|stone}}''60 ''{{cost|exp}}''20''
+#Clear out 3 Stone Blockages
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Observation|<span style="color:#3A3A3A">Observation</span>]]
+|- id="The Way Back"
+|[[File:Murlod.Hut.quest.png|left|40px]] The Way Back
+|
+# Destroy Murlod's Lair<br />''Cost:'' {{Cost|coin}} 50k {{Cost|food}} 1,000 {{Cost|coral}} 100 {{Cost|worker}} 8 {{Cost|time}} 40:00
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Observation|<span style="color:#3A3A3A">Observation</span>]]
+|- id="Moving East"
+|[[File:Expand.to.area.png|left|40px]] Moving East!
+|
+#Unlock territory with Mysterious Cave (the second Mysterious Cave territory)
+|{{Cost|coin}} 5,000<br />{{Cost|food}} 200<br />{{Cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#The Way Back|<span style="color:#3A3A3A">The Way Back</span>]]
+|- id="Tigers?"
+|[[File:Tiger.png|left|40px]] Tigers?
+|
+#Defeat 5 Sabertooth Tigers. 
+''Note: A tiger must be hit 12 times in order to defeat it. Each hit costs ''{{Cost|coin}}''5000 ''{{Cost|food}}''60.''
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Moving East|<span style="color:#3A3A3A">Moving East</span>]]
+|- id="Observation2"
+|[[File:Cut.down.fruit.tree.quest.png|left|40px]] Observation
+|
+#Cut 5 Palm Trees
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Moving East|<span style="color:#3A3A3A">Moving East</span>]]
+|- id="Tiger Tamer"
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Tiger Tamer
+|
+#Defeat Murlod Tamer. ''Must be hit 6 times to defeat. Each hit costs ''{{Cost|coin}}''5000 ''{{Cost|food}}''400''
+#Destroy Murlod's Lair<br />''Cost:'' {{Cost|coin}} 80k {{Cost|food}} 1,200 {{Cost|starclay}} 150 {{Cost|worker}} 8 {{Cost|time}} 1:00:00
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Tigers?|<span style="color:#3A3A3A">Tigers?</span>]]
+|- id="On The Trail"
+|[[File:Bush.ancestors.atoll.quest.png|left|thumb|40x40px]]On The Trail
+|
+# Root out 8 bushes
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+|After [[Ancestors' Atoll Quests#Observation2|<span style="color:#3A3A3A">Observation</span>]]
+|- id="The Search Continues"
+|[[File:Massive.stone.blockage.blue.quest.png|left|thumb|40x40px]]The Search Continues
+|
+# Clear out Massive Blockage. ''Cost: ''{{Cost|food}}''1000 ''{{Cost|coin}}''50k ''{{Cost|worker}}''5 ''{{Cost|time}}''30:00. Income: ''{{Cost|stone}}''60 ''{{Cost|exp}}''20''
+# Find 5 Binoculars at [[Mysterious Cave]]. ''Skip Cost: ''{{Cost|gem}}''15''
+# Collect income from [[Rainbow House]] 5 times. ''Skip Cost: ''{{Cost|gem}}''7''
+''Note: You'll have to build [[Rainbow House]] on Ancestors' Atoll (if you do not already have one) to complete task 3 of this quest!''
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Tiger Tamer|<span style="color:#3A3A3A">Tiger Tamer</span>]]
+|The Next Step
+|- id="The Next Step"
+|[[File:Expand.to.area.png|left|40px]] The Next Step
+|
+# Unlock territory with Mathilda<br />''Cost:'' {{Cost|coin}} 2.5M {{Cost|map}} 15 {{Cost|magnifying glass}} 15
+|{{Cost|coin}} 5,000<br />{{Cost|food}} 200<br />{{Cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#The Search Continues|<span style="color:#3A3A3A">The Search Continues</span>]]
+|-
+|[[File:Expand.to.area.quest.png|left|thumb|41x41px]]Quiet and Cautious
+|
+#Purchase new territory<br />''Cost:'' {{cost|gold}} 3.5M
+#Dispel the mist by conducting an [[Idol]] ritual<br />''Cost:'' {{cost|food}} 1,000 {{cost|coral}} 1,500 {{cost|starclay}} 1,500 {{cost|worker}} 13 {{cost|time}} 4:36:55
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000<br />{{cost|polunarium}} 50
+|After [[Ancestors' Atoll Quests#Biting Silver|<span style="color:#3A3A3A">Biting Silver</span>]] and [[Ancestors' Atoll Quests#Night Wolves|<span style="color:#3A3A3A">Night Wolves</span>]]
+|- id="A New Menace"
+|[[File:Murlod.quest.png|left|40px]] A New Menace
+|
+#Defeat 10 Murlods
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#The Next Step|<span style="color:#3A3A3A">The Next Step</span>]]
+|- id="Begone, Murlods"
+|[[File:Murlod.Hut.quest.png|left|40px]] Begone, Murlods
+|
+#Destroy Murlod's Lair<br />Cost: {{Cost|coin}} 100k {{Cost|food}} 1,500 {{Cost|coral}} 300<br />{{Cost|worker}} 8 {{Cost|time}} 1:30:00
+#Chase 3 Murlods
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#The Next Step|<span style="color:#3A3A3A">The Next Step</span>]]
+|- id="Blockages"
+|[[File:Massive.stone.blockage.blue.quest.png|left|thumb|40x40px]]Blockages
+|
+# Clear out Massive Blockage. ''Cost: ''{{Cost|food}}''1000 ''{{Cost|coin}}''50k ''{{Cost|worker}}''5 ''{{Cost|time}}''30:00. Income: ''{{Cost|stone}}''60 ''{{Cost|exp}}''20''
+# Clear out 5 Stone Blockages
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+|After [[Ancestors' Atoll Quests#The Next Step|<span style="color:#3A3A3A">The Next Step</span>]]
+|- id="Pathfinder at Work"
+|[[File:Volleyball.court.pre.quest.png|left|thumb|40x40px]]Pathfinder at Work
+|
+# Find 5 Balls at [[Coral Mining]]. ''Skip Cost: ''{{Cost|gem}} 16
+# Find 5 Diaries in the Cave or by chasing Murlods. ''Skip Cost:'' {{Cost|gem}} 8
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#A New Menance|<span style="color:#3A3A3A">A New Menance</span>]]
+|- id="Restocking"
+|[[File:Cookies.quest.png|left|thumb|40x40px]]Restocking
+|
+# Find {{Cost|cookies}}4 by defeating Murlods. ''Skip Cost: {{Cost|gem}} 4''
+# Find {{Cost|berries}}6 by defeating Murlods. S''kip Cost: {{Cost|gem}} 6''
+# Find {{Cost|croissants}}8 by defeating Murlods. ''Skip Cost: {{Cost|gem}} 8''
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Begone, Murlods|<span style="color:#3A3A3A">Begone, Murlods</span>]]
+|-
+|[[File:Coral.quest.png|left|thumb|40x40px]]A Warm Reception
+|
+# Order 5 Standard Deals at the [[Coral Mining]]
+# Order 5 Lengthy Deals at the [[Coral Mining]]
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+|After Blockages
+|-
+|[[File:Mathilda.and.kids.quest.png|left|thumb|40x40px]]Mathilda and The Kids
+|
+#Treat [[Mathilda]] and her kids
+|{{Cost|food}}1,500<br />{{Cost|exp}} 15,000
+|After Awakening Mathilda for the first time
+|-
+|[[File:Big.stone.blockage.sand.quest.png|left|thumb|40x40px]]Rocks on the Road
+|
+# Clear out the blockage. ''Cost: ''{{Cost|food}}''1000 ''{{Cost|coin}}''70k ''{{Cost|worker}}''6 ''{{Cost|time}}''10:00 Income: ''{{Cost|stone}}''40 ''{{Cost|exp}}''10 ''
+# Clear out 2 Massive Blockages. ''Cost: ''{{Cost|food}}''1100,1250 ''{{Cost|coin}}''65k,55k ''{{Cost|worker}}''6 ''{{Cost|time}}''10:00 Income: ''{{Cost|stone}}''60 ''{{Cost|exp}}''20''
+# Clear out 3 stone blockages
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300
+{{Cost|sand}} 50
+|After Quiet and Cautious
+|-
+|[[File:Fruit.trees.quest.png|left|thumb|40x40px]]Fear and Horror
+|
+# Cut down 5 trees
+# Remove 3 bushes
+# Mine 5 Gold Veins
+|{{Cost|coin}} 10,000<br />{{Cost|trout}} 10
+{{Cost|fish?}} 3
+|After Quiet and Cautious
+|-
+|[[File:Expand.to.area.png|left|40px]] Rescue Operation
+|
+#Unlock territory with Murlod Camp
+|{{Cost|coin}} 5,000<br />{{Cost|food}} 200<br />{{Cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#Pathfinder at Work|<span style="color:#3A3A3A">Pathfinder at Work</span>]]
+|-
+|[[File:Fairy.quest.png|left|thumb|40x40px]]Honor and Prosperity
+|
+# Defeat 5 Fairies. ''Skip Cost: ''{{Cost|gem}}''15''
+# Repair the ruined bridge. ''Cost: ''{{Cost|food}}''1500 ''{{Cost|wood}}''1500 ''{{Cost|starclay}}''1250 ''{{Cost|worker}}''11 ''{{Cost|time}}''7:34:32''
+|{{Cost|coin}} 7,000<br />{{Cost|amber}} 20<br />{{Cost|exp}} 700
+|After Rocks on the Road
+|-
+|[[File:Bolas.quest.png|left|thumb|40x40px]]Victory at Hand
+|
+# Find 5 Bolas in the Cave. ''Skip Cost: ''{{Cost|gem}} ''5''
+|{{cost|gold}} 5,000<br />{{cost|exp}} 750
+|After Rocks on the Road
+|-
+|
+|
+|
+|
+|-
+|[[File:Conservatory.quest.png|left|40px]] Sing with All the Colors of the Wind
+|
+#Build a [[Conservatory]]
+#Accumulate {{cost|treble clef}} 5 Treble Clefs by completing deals at the [[Concert Hall]]
+|{{cost|exp}} 1,000
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|-
+|Ode to the Ocean Waves
+|Build a Piano
+|{{cost|exp}} 1,400
+|?
+|?
+|-
+|[[File:Cheese Factory Quest.PNG|left|thumb|40x40px]]A Cheese Banquet for Good Spirits
+|
+# Build a [[Cheese Factory]]
+# Order 5 Quick Deals
+# Satisfy 5 Wishes
+|{{cost|gold}} 2,500<br />{{cost|exp}} 500
+{{cost|wool}} 15
+|After Building [[Cheese Factory]] on Ancients
+|-
+|[[File:Ice Cream Cafe Quest.PNG|left|thumb|40x40px]]A Treat for the Spirits
+|
+# Build an [[Ice Cream Cafe]]
+# Fulfill 5 Wishes
+|{{cost|gold}} 3,000<br />{{cost|exp}} 650
+{{cost|starclay}} 30
+|After Building [[Ice Cream Cafe]] on Ancients
+|-
+|[[File:Fazenda Quest.PNG|left|thumb|40x40px]]A Fazenda for the Shaman
+|
+# Build a [[Fazenda]]
+# Upgrade [[Fazenda]] to Level 4
+# Collect income from Fazenda 5 Times
+|{{cost|gold}} 3,500<br />{{cost|exp}} 600
+{{cost|wool}} 10
+|After Building [[Fazenda]] on Ancients
+|-
+|Spirits of Wealth and Jewelry
+|
+# Build a Jewelry Shop
+# Fulfill 5 wishes at Jewelry Shop
+|{{cost|gold}} 4,000<br />{{cost|exp}} 500
+{{cost|cut marble}} 50
+|?
+|?
+|-
+|No More War
+|
+# Build a [[Fun House]]
+# Fulfill 2 wishes at [[Fun House]]  ''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|exp}} 1,800
+
+{{cost|amber}} 4
+|?
+|?
+|-
+|Ancestral Temple
+|
+# Build a Temple of Wisdom
+# Upgrade the Temple of Wisdom to level 4
+# Order 5 Long-Term Deals at the Temple of Wisdom
+|{{cost|gold}} 5,000
+
+{{cost|exp}} 1,000
+|?
+|?
+|-
+|Jewelry for the Spirits
+|
+# Build an Amber Vase
+# Build a Star Clock
+|{{cost|gold}} 2,750<br />{{cost|exp}} 200
+{{cost|cut marble}} 30
+|?
+|?
+|-
+|Seaside Delight
+|Build a Mermaid
+|{{cost|gold}} 2,500
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 120
+|?
+|?
+|-
+|Beauty from the Depths
+|Build an Aquarium
+|{{cost|gold}} 3,000
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 90
+|?
+|?
+|-
+|Friendship with the Sea
+|Build a Mermaid
+|{{cost|gold}} 2,000
+
+{{cost|exp}} 800
+
+{{cost|coral}} 80
+|?
+|?
+|-
+| colspan="6" style="font-size:10px;" |*The Main quest chain is being updated
+|}
+
+==Additional Quest Chains==
+*[[Friday Celebration#New Quests for Ancestors' Atoll|Friday Celebration]] - featuring Friends Forever ''(Limited)''
+*[[Legacy of the Moon Shamans]] - featuring the Moon Smithy and Sage Tower ''(Semi-Limited)''
+*[[Easter Update 2014#New Quests! for Ancestors' Atoll|Easter Update 2014]] - ''(Permanent)''
+*[[Silkworm Update 2015]] - ''(Permanent)''
+*[[Sun Tile Update 2016]] - ''(Permanent)''
+*[[Rainbow Update 2017#New Quests! for Ancestors' Atoll|Rainbow Update 2017]] - ''(Permanent)''
+*[[Nacre Update 2017]] - ''(Permanent)''
+*[[Jewel Update 2018#New Jewel Quests for the Ancestors' Atoll|Jewel Update 2018]] - ''(Permanent)''
+
+===Mathilda Quests===
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Battle!"
+|Battle!
+|
+#Collect necklaces by defeating Murlods<br />''(Can be skipped with {{Cost|gem}} 10)''
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Rescue Operation|<span style="color:#3A3A3A">Rescue Operation</span>]]
+|- id="Main Battle"
+|[[File:Murlod.quest.png|left|40px]] Main Battle
+|
+#Defeat Murlod Chief
+#Destroy Murlod Hut<br />''Cost:'' {{Cost|coin}} 120k {{Cost|food}} 1,750 {{Cost|starclay}} 350<br />{{Cost|worker}} 12 {{Cost|time}} 2:00:00
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Battle!|<span style="color:#3A3A3A">Battle!</span>]]
+|- id="Last Action Hero"
+|[[File:Expand.to.area.png|left|40px]] Last Action Hero
+|
+#Unlock territory with Totem<br />''Cost:'' {{Cost|coin}} 2.5M {{Cost|map}} 15 {{Cost|magnifying glass}} 15
+|{{Cost|coin}} 5,000<br />{{Cost|food}} 200<br />{{Cost|exp}} 1,000
+|After [[Ancestors' Atoll Quests#Main Battle|<span style="color:#3A3A3A">Main Battle</span>]]
+|- id="Resort"
+|Resort
+|
+#Paint the Totem<br />''Cost:'' {{Cost|food}} 1,000 {{Cost|coral}} 600 {{Cost|worker}} 2<br />{{Cost|time}} 4:00:00
+#Destroy the Murlod's Lair<br />''Cost:'' {{Cost|coin}} 150k {{Cost|food}} 2,000 {{Cost|coral}} 500<br />{{Cost|worker}} 8 {{Cost|time}} 2:00:00
+|??
+|After [[Ancestors' Atoll Quests#Last Action Hero|<span style="color:#3A3A3A">Last Action Hero</span>]]
+|- id="The Tour"
+|[[File:Collect.5fruits.quest.png|40px|left]] The Tour
+|
+#Find 5 Tropical Fruits at Fruit Trees<br />''(Can be skipped with {{Cost|gem}} 8)''
+#Find 5 Fragrant Fruits at Fruit Trees<br />''(Can be skipped with {{Cost|gem}} 10)''
+|{{Cost|food}} 200<br />{{Cost|exp}} 600
+|After [[Ancestors' Atoll Quests#Resort|<span style="color:#3A3A3A">Resort</span>]]
+|}
+[[Category:Quests]]
+[[Category:Ancestors' Atoll|Ancestors' Atoll]]

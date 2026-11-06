@@ -1,0 +1,184 @@
+'''Moon Hotel.''' Satisfied customers, excellent reviews! Guests are lining up around the block, we don't have any available rooms left!<gallery>
+MoonHotelRegular.jpg|Regular
+MoonHotelRegularOnDeal.png|Regular on Deal
+MoonHotelEliteOnDeal.png|Elite on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 70
+*[[Main Building]] Level: ??
+
+*Adds {{cost|happy}} 750
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="5" width="168px" |Cost
+! colspan="1" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |??
+| style="padding:6px 2px;" |{{cost|gem}} 60
+|
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px;" |{{cost|food}} 1,600
+|{{Cost|gold}} 2.5M
+|{{Cost|moon graphite}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px;" |{{cost|food}} 1,700
+|{{Cost|gold}} 2M
+|{{Cost|moon graphite}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |??
+| style="padding:6px 2px;" |{{cost|food}} ??
+|{{Cost|gold}} ??
+|{{Cost|moon graphite}} ??
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+|Elite
+|
+|{{cost|gem}} 5
+|
+|
+|
+|
+|
+|
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="85px" |Earn Rate
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|{{cost|gold}} 30,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 130
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,600
+|{{cost|gold}} 30,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 60k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,700
+|{{cost|gold}} 30,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 150k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,800
+|{{cost|gold}} 25,000 /hr
+|{{cost|gem}} ??
+|-
+|Elite
+|
+|30% faster
+|
+|
+|
+|
+|
+|
+|-
+| style="font-size:10px" colspan="9" |
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*When you order a deal on this building, a splash wave sound appears.
+*Can be compared to [[Water Slide]]
+
+== Dedicated quests ==
+{| class="article-table"
+!
+!Title
+!Requirements
+!rewards
+!When it appears
+|-
+|[[File:Moon.Hotel.Up.quest|centre|thumb|50x50px]]
+|The fifth star
+|
+# Upgrade Moon Hotel to level 4
+# Make 5 long term deals at this hotel
+# Satisfy 5 wishes at this hotel
+|{{Cost|gold}} 5000
+{{Cost|exp}} 2000
+|When built
+|-
+|[[File:Moon.Hotel.quest.png|thumb|50x50px|centre]]
+|The Full Monty
+|
+# Make 4 long term deals at Moon Hotel
+# Make 5 log term deals at [[Amusement Ride]]
+# Collct income from [[Moon House]] 5 times
+|{{Cost|amber}} 5
+{{Cost|shard}} 7
+|After The fifth star
+|}
+
+==Localization==
+{{l10n
+|en=Moon Hotel
+|ru=
+|de=Mondhotel
+|fr=Hôtel de la Lune
+|es=Hotel lunar
+|it=Albergo lunare
+|zh=
+|ko=달 호텔
+|ja=
+|pt=
+}}
+[[Category:Trade Buildings]]
+[[Category:Costs Gems]]

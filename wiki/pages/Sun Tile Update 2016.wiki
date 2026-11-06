@@ -1,0 +1,500 @@
+[[File:Christmas Update 2016 teaser.PNG|right|thumb|236x236px]]
+
+''Available on Android November 24 2016''
+
+== What's New! ==
+* New [[Resources|Resource]]: Sun Tile
+* New [[Houses|House]]: Sun House
+* New [[Decos]]: Sun Road
+* New [[Production]]: Sun Tree
+* New [[Trade|Trade Building]]: Furniture Shop and Solarium
+* New [[Social|Social Building]]: Sun Dial
+* Now you can fish all you want starting at level 38. The Turtle Express will quickly get all the chiefs to Fisherman’s Cove, where new adventures await along with the magnificent Colossus of Cove!
+
+==New Quests! for [[Island of the Ancients]] {{cost|island1|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Build Sun Tree"
+|[[File:Sun.tree.quest.png|40px|left]] Sun Tree
+|
+#Build a [[Sun Tree]]
+#Order 3 Quick Deals Sun Tree
+|{{cost|gold}} 50<br />{{cost|exp}} 150
+|After building [[Lumber Mill]]
+|- id="An Ancient Tree"
+|An Ancient Tree
+|
+#Find Hard Nuts by ordering deals on [[Lumber Mill]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find Watering Pots by ordering deals on the [[Patch|Field]]<br />''(Can be skipped using {{cost|gem}} 9)''
+|{{cost|gold}} 50<br />{{cost|exp}} 70
+|After building [[Lumber Mill]]
+|- id="Sun Harvest"
+|[[File:Suntreeup.quest.png|left|thumb|40px]] Sun Harvest
+|
+#Upgrade 2 Sun Trees to level 2
+#Order Standard Deals at the Sun Tree
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After Building [[Sun Tree]]
+|- id="Build Sun House"
+|[[File:Sun.house.quest.png|40px|left]] Build a Sun House
+|
+#Build a [[Sun House]]
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After Building [[Sun Tree]]
+|- id="Sun Serving Time"
+|[[File:Sundial.quest.png|left|thumb|40px]] Sun Serving Time
+|
+#Build a [[Sun Dial]]
+|{{cost|gold}} 50<br />{{cost|exp}} 150
+|After Building [[Sun Tree]]
+|- id="Keeping Time"
+|[[File:Sun.dial.pre.quest.png|40px|left]] Keeping Time
+|
+#Find Sun Dial Hands by ordering Deals in [[Quarry]]
+#Find Sandals by ordering deals in [[Patch|Field]]
+#Find Sun Totems by ordering deals at [[Lumber Mill]]
+|{{cost|gold}} 70<br />{{cost|exp}} 70
+|After Building [[Sun Tree]]
+|- id="Gifts from the Sun"
+|[[File:Suntreeup.quest.png|left|thumb|40px]] Gifts from the Sun
+|
+#Upgrade 3 Sun Trees to level 3
+#Order 5 quick deals
+#Order 5 lengthy deals
+|{{cost|gold}} 80<br />{{cost|exp}} 80
+|After [[Christmas Update 2016#Sun Harvest|<span style="color:#3A3A3A">Sun Harvest</span>]]
+|- id="Surpassing the Masters"
+|[[File:Furnitureshop.quest.png|left|thumb|40px]] Surpassing the Masters
+|
+#Build a [[Furniture Shop]]
+|{{cost|gold}} 50<br />{{cost|exp}} 100
+|After Building [[Sun House]]
+|- id="Furniture Boom"
+|[[File:Furniture.pre.quest.png|left|thumb|40px]] Furniture Boom
+|
+#Find a Sun Cone by ordering deals at Sun Tree
+#Find a Wood Article by ordering deals at the [[Lumber Mill]]
+#Find a Varnish Brush by ordering deals at [[Forester's Hut]]
+|{{cost|gold}} 80<br />{{cost|exp}} 80
+|After Building [[Sun House]]
+|- id="A Surprise for Aurora"
+|A Surprise for Aurora
+|
+#Upgrade 2 Sun Houses to level 2
+#Chop down 10 trees
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After Building [[Sun House]]
+|- id="Wisdom in the Roots"
+|[[File:Suntreeup.quest.png|left|thumb|40px]] Wisdom in the Roots
+|
+#Upgrade 3 [[Sun Tree]]s to level 4
+#Order 4 long-term deal
+#Order 4 standard deal
+|{{cost|gold}} 100<br />{{cost|exp}} 150
+|After [[Christmas Update 2016#Gifts from the Sun|<span style="color:#3A3A3A">Gifts from the Sun</span>]]
+|- id="Ancient Masters"
+|[[File:Furitureshopup.quest.png|left|thumb|40px]] Ancient Masters
+|
+#Upgrade 2 [[Furniture Shop]]s to level 2
+#Order a standard deal
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After [[Christmas Update 2016#Surpassing the Masters|<span style="color:#3A3A3A">Surpassing the Masters</span>]]
+|- id="That's Not All!"
+|[[File:Furitureshopup.quest.png|left|thumb|40px]] That's Not All!
+|
+#Upgrade 3 [[Furniture Shop]] to level 3
+#Order 5 Lengthy Deals
+#Fulfill 5 [[Wish|wishes]] at the [[Furniture Shop]]
+|{{cost|food}} 70<br />{{Cost|exp}} 70
+|After [[Christmas Update 2016#Ancient Masters|<span style="color:#3A3A3A">Ancient Masters</span>]]
+|- id="Furniture Breakthrough"
+|[[File:Furitureshopup.quest.png|left|thumb|40px]] Furniture Breakthrough
+|
+#Upgrade 3 [[Furniture Shop]] to level 4
+#Order 3 Long-Term Deals
+#Order ?? Quick Deals
+|{{cost|food}} 100<br />{{Cost|exp}} 100
+|After [[Christmas Update 2016#That's Not All!|<span style="color:#3A3A3A">That's Not All!</span>]]
+|- id="Time Management"
+|[[File:Sundial.quest.png|left|thumb|40px]] Time Management
+|
+#Build 2 [[Sun Dial]]s
+#Chop down trees
+#Root out bushes
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After [[Christmas Update 2016#Sun Serving Time|<span style="color:#3A3A3A">Sun Serving Time</span>]]
+|- id="Sunbathing"
+|[[File:Solariumwish.quest.png|thumb|left|40px]] Sunbathing
+|
+#Fulfill 5 wishes at [[Solarium]]
+#Order Quick deals
+|{{cost|gold}} 100<br />{{cost|exp}} 150
+|After building a [[Solarium]]
+|- id="Work It Up!"
+|[[File:Sun.tile.quest.png|left|40px]] Work It Up!
+|
+#Accumulate 500 Sun Tiles {{cost|suntile}}
+#Upgrade the [[Solarium]] to level 2
+#Order 5 Standard Deals
+|{{Cost|gold}} 100<br />{{cost|exp}} 150
+|After [[Christmas Update 2016#Sunbathing|<span style="color:#3A3A3A">Sunbathing</span>]]
+|- id="Onward to Perfection!"
+|[[File:Solariumup.quest.png|left|40px]] Onward to Perfection!
+|
+#Upgrade the [[Solarium]] to level 4
+#Order 4 Lengthy Deals at the [[Solarium]]
+#Order 4 Long-Term Deals at the [[Solarium]]
+|{{Cost|gold}} 100<br />{{cost|exp}} 150
+|After [[Christmas Update 2016#Work It Up!|<span style="color:#3A3A3A">Work It Up!</span>]]
+|- id="Fruits of Labor"
+|[[File:Solariumwish.quest.png|left|40px]] Fruits of Labor
+|
+#Fulfill 5 [[Wish|wishes]] at the [[Solarium]]
+#Fulfill 10 [[Wish|wishes]] at the [[Furniture Shop]]
+#Order 5 Lengthy Deals at the [[Trading Post]]
+|{{Cost|gold}} 200<br />{{cost|exp}} 200
+|After [[Christmas Update 2016#Onward to Perfection!|<span style="color:#3A3A3A">Onward to Perfection!</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+
+==New Quests! for [[Mystery Shore]] {{cost|island3|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Clear Sky"
+|[[File:Sundial.quest.png|40px|left]] Clear Sky
+|
+#Build 3 [[Sun Dial]]s
+#Build 2 [[Sun House]]s
+#Accumulate {{cost|suntile}} 750 Sun Tiles
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|After the Update
+|- id="Sun Tile Road"
+|[[File:Sun.house.up.quest.png|40px|left]] Sun Tile Road
+|
+#Upgrade 3 [[Sun House]]s to level 4
+#Build 12 Sunny Roads
+#Collect  profits from the [[Sun House]] 8 times
+|{{cost|exp}} 600<br />{{cost|fire totem}} 1
+|After [[Christmas Update 2016#Clear Sky|<span style="color:#3A3A3A;">Clear Sky</span>]]
+|- id="Living Room Furnishings"
+|[[File:Furitureshopup.quest.png|left|40px]] Living Room Furnishings
+|
+#Upgrade 2 [[Furniture Shop]]s to level 2
+#Order 5 Standard Deals at the [[Furniture Shop]]
+#Order 8 Quick Deals at the [[Furniture Shop]]
+|{{cost|exp}} 750<br />{{cost|lumber}} 15
+|After [[Christmas Update 2016#Sun Tile Road|<span style="color:#3A3A3A;">Sun Tile Road</span>]]
+|- id="Crazy Demand"
+|[[File:Sun.tile.quest.png|left|40px]] Crazy Demand
+|
+#Accumulate {{cost|suntile}} 1,200 Sun Tiles
+#Order 7 Lengthy Deals at the [[Furniture Shop]]
+#Fulfill 7 [[Wish|wishes]] at the [[Furniture Shop]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 750
+|After [[Christmas Update 2016#Living Room Furnishings|<span style="color:#3A3A3A;">Living Room Furnishings</span>]]
+|- id="Famous Furniture!"
+|[[File:Furitureshopup.quest.png|left|40px]] Famous Furniture!
+|
+#Upgrade 3 [[Furniture Shop]]s to level 3
+#Order 5 Long-Term Deals at the [[Furniture Shop]]
+#Fulfill 9 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped using {{cost|gem}} 17)''
+|{{cost|exp}} 1,000<br />{{cost|snow baller}} 1
+|After [[Christmas Update 2016#Crazy Demand|<span style="color:#3A3A3A;">Crazy Demand</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+
+==New Quests! for [[Ancestors' Atoll]] {{cost|island4|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|-
+|[[File:Sun.house.quest.png|left|thumb|40x40px]]Rising Sun
+|
+*Build a [[Sun House]]
+*Upgrade a [[Sun House]] to level 4
+|{{cost|suntile}} 10<br />{{Cost|maracas}} 1
+|Initial visit
+|- id="Is It Time"
+|[[File:Sundial.quest.png|40px|left]] Is It Time
+|
+#Build 2 [[Sun Dial]]s
+#Order any 15 deals at the [[Shaman Shop]]
+|{{cost|stone}} 20<br />{{cost|exp}} 750
+|After the Update and having done the [[Ancestors' Atoll Quests#Build Deco Sign Idol|<span style="color:#3A3A3A">Build 2 Signs and 4 Idols</span>]] quest
+|- id="A Living Line"
+|[[File:Sundial.quest.png|40px|left]] A Living Line
+|
+#Build a 3<sup>rd</sup> [[Sun Dial]]
+#Fulfill 12 [[Wishes|wishes]] at the [[Bathhouse]]
+#Collect 10 profits from the [[Cozy House]]
+|
+{{cost|food}} 15<br />{{cost|exp}} 600
+|After [[Christmas Update 2016#Is It Time|<span style="color:#3A3A3A;">Is It Time</span>]]
+|- id="Well-Earned Rest"
+|[[File:Furnitureshop.quest.png|left|40px]] Well-Earned Rest
+|
+#Build 2 [[Furniture Shop]]s
+#Order 5 Lengthy Deals at the [[Furniture Shop]]
+#Order 9 Quick Deals at the [[Furniture Shop]]
+|{{Cost|gold}} 500<br />{{Cost|exp}} 750
+|After 1 Sun House is builded
+|- id="Personal Armchair"
+|[[File:Furniture.shop.wish.quest.png|40px|left]] Personal Armchair
+|
+#Fulfill 7 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped using {{cost|gem}} 6)''
+#Fulfill 10 [[Wish|wishes]] at the [[Ancient Bar]]<br />''(Can be skipped using {{cost|gem}} 8)''
+#Collect income from the [[Furniture Shop]] 10 times<br />''(Can be skipped using {{cost|gem}} 9)''
+|{{cost|exp}} 500<br />{{Cost|amber}} 1
+|After building the 2<sup>nd</sup> Furniture Shop
+|- id="Wisdom of Dusk"
+|[[File:Furnitureshop.quest.png|left|40px]] Wisdom of Dusk
+|
+#Build another [[Furniture Shop]]
+#Upgrade 3 [[Furniture Shop]]s to level 4
+#Order 7 Long-Term Deals at the [[Furniture Shop]]
+|{{Cost|exp}} 500<br />{{cost|sand}} 20
+|After [[Christmas Update 2016#Well-Earned Rest|<span style="color:#3A3A3A;">Well-Earned Rest</span>]]
+|- id="Good Shaman"
+|[[File:Furniture.shop.wish.quest.png|40px|left]] Good Shaman
+|
+#Fulfill 12 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped using {{cost|gem}} 10)''
+#Fulfill 12 [[Wish|wishes]] at the [[Bathhouse]]<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{Cost|gold}} 2,500<br />{{Cost|exp}} 1,000
+|After [[Christmas Update 2016#Personal Armchair|<span style="color:#3A3A3A;">Personal Armchair</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+
+==New Quests! for [[Murlod Island]] {{cost|island5|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Sun Spirits"
+|[[File:Sundial.quest.png|40px|left]] Sun Spirits
+|
+#Build 2 [[Sun Dial]]s
+#Build 10 Sunny Roads
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,500
+|After the Update
+|- id="Ray of Light"
+|[[File:Sun.house.quest.png|40px|left]] Ray of Light
+|
+#Build 2 [[Sun House]]s
+#Collect 6 profits from the [[Sun House]]<br />''(Can be skipped using {{cost|gem}} 18)''
+#Upgrade 2 [[Sun House]]s to level 2
+|{{cost|wood}} 20<br />{{cost|exp}} 1,000
+|After [[Christmas Update 2016#Sun Spirits|<span style="color:#3A3A3A">Sun Spirits</span>]]
+|- id="A Cozy Yard"
+|[[File:Sun.house.up.quest.png|40px|left]] A Cozy Yard
+|
+#Upgrade 3 [[Sun House]]s to level 4
+#Build 8 Sunny Roads
+#Chop down 6 Trees<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{cost|gold}} 500<br />{{cost|exp}} 1,000
+|After [[Christmas Update 2016#Ray of Light|<span style="color:#3A3A3A">Ray of Light</span>]]
+|- id="Big Feast"
+|[[File:Furnitureshop.quest.png|left|40px]] Big Feast
+|
+#Build 2 [[Furniture Shop]]s
+#Order 7 Standard Deals at the [[Furniture Shop]]
+#Fulfill 8 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped using {{cost|gem}} 20)''
+|{{cost|food}} 50<br />{{cost|exp}} 1,500
+|After [[Christmas Update 2016#Ray of Light|<span style="color:#3A3A3A">Ray of Light</span>]]
+|- id="A Lucrative Venture"
+|[[File:Furnitureshop.quest.png|left|40px]] Lucrative Venture
+|
+#Build a 3<sup>rd</sup> [[Furniture Shop]]
+#Upgrade 3 [[Furniture Shop]]s to level 4
+#Order 8 Lengthy Deals at the [[Furniture Shop]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 500
+|After [[Christmas Update 2016#Big Feast|<span style="color:#3A3A3A">Big Feast</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+
+==New Quests! for [[Alien Shore]] {{cost|island6|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Time for Hunting"
+|[[File:Sun.tile.quest.png|left|40px]] Time for Hunting
+|
+#Accumulate {{cost|suntile}} 2,000 Sun Tiles<br />''(Can be skipped using {{cost|gem}} 110)''
+#Build 2 [[Sun Dial]]s
+#Build 2 [[Sun House]]s
+|{{cost|food}} 45<br />{{cost|exp}} 2,000
+|After the Update and [[Alien Shore Quests#Build a secure village|Build a secure village]]
+|- id="The Jingle of Gold"
+|[[File:Sun.house.quest.png|left|40px]] The Jingle of Gold
+|
+#Collect profits from the [[Sun House]] 10 times<br />''(Can be skipped using {{cost|gem}} 8)''
+#Collect income from the [[Furniture Shop]] 8 times<br />''(Can be skipped using {{cost|gem}} 5)''
+#Fulfill 10 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,500
+|After [[Christmas Update 2016#Time for Hunting|<span style="color:#3A3A3A">Time for Hunting</span>]]
+|- id="An Issue of Furniture"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] An Issue of Furniture
+|
+#Order 5 Quick Deals at the [[Furniture Shop]]
+#Order 5 Long-Term Deals at the [[Furniture Shop]]
+#Deliver {{cost|suntile}} 750 Sun Tiles to the [[Alien Shore]] {{cost|island6|35px}}<br />''(Can be skipped using {{cost|gem}} 85)''
+|{{cost|gold}} 3,500<br />{{cost|exp}} 1,800
+|After [[Christmas Update 2016#The Jingle of Gold|<span style="color:#3A3A3A">The Jingle of Gold</span>]]
+|- id="A New Set"
+|[[File:Furniture.shop.wish.quest.png|left|40px]] A New Set
+|
+#Fulfill 10 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped using {{cost|gem}} 8)''
+#Order any 7 Deals at the [[Dish Shop]]<br />''(Can be skipped using {{cost|gem}} 9)''
+#Fulfill 10 [[Wish|wishes]] at the [[Dish Shop]]<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{cost|gold}} 1,750<br />{{cost|tape measure}} 1
+|After [[Christmas Update 2016#An Issue of Furniture|<span style="color:#3A3A3A">An Issue of Furniture</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+
+==New Quests! for [[Piedmont Lands]] {{cost|island7|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Tracking the Sun"
+|[[File:Sun.tile.quest.png|40px|left]] Tracking the Sun
+|
+#Accumulate {{cost|suntile}} 1,200 Sun Tiles
+#Build 2 [[Sun Dial]]s
+#Build 2 [[Sun House]]s
+|{{cost|exp}} 2,500<br />{{cost|gear}} 1
+|After the Update
+|- id="Your Wishes"
+|[[File:Sun.house.quest.png|left|40px]] Your Wishes?
+|
+#Collect 10 profits from the [[Sun House]]
+#Build ?? Sunny Roads
+#Fulfill 10 [[Wish|wishes]] at the [[Furniture Shop]]
+|{{cost|exp}} 2,300<br />{{cost|duct tape}} 1
+|After [[Christmas Update 2016#Tracking the Sun|<span style="color:#3A3A3A;">Tracking the Sun</span>]]
+|- id="Furniture Masters"
+|[[File:Furnitureshop.quest.png|left|40px]] Furniture Masters
+|
+#Build 2 [[Furniture Shop]]s
+#Upgrade 2 [[Furniture Shop]]s to level 3
+#Order 5 Long-Term Deals at the [[Furniture Shop]]
+|{{cost|gold}} 4,500<br />{{cost|exp}} 2,000
+|After [[Christmas Update 2016#Tracking the Sun|<span style="color:#3A3A3A;">Tracking the Sun</span>]]
+|- id="Around the Campfire"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Around the Campfire
+|
+#Order 6 Quick Deals at the [[Furniture Shop]]
+#Order 5 Lengthy Deals at the [[Furniture Shop]]
+#Deliver {{cost|suntile}} 2,000 Sun Tiles to [[Piedmont Lands]] {{cost|island7}}
+|{{cost|exp}} 1,500<br />{{cost|tape measure}} 1
+|After [[Christmas Update 2016#Your Wishes|<span style="color:#3A3A3A;">Your Wishes?</span>]]
+|- id="Housewarming"
+|[[File:Furniture.shop.wish.quest.png|left|40px]] Housewarming
+|
+#Fulfill 12 [[Wish|wishes]] at the [[Furniture Shop]]<br />''(Can be skipped for {{cost|gem}} 9)''
+#Order any 10 deals at the [[Dish Shop]]<br />''(Can be skipped for {{cost|gem}} 10)''
+#Fulfill 15 [[Wish|wishes]] at the [[Dish Shop]]<br />''(Can be skipped for {{cost|gem}} 22)''
+|{{cost|exp}} 1,000<br />{{cost|coral}} 10
+|After [[Christmas Update 2016#Furniture Masters|<span style="color:#3A3A3A;">Furniture Masters</span>]]
+|-
+|colspan="6" style="font-size:10px;"|End of Quest Line
+|}
+
+==New Quests! for [[Fisherman's Cove]] {{cost|island9|30px}} ''(Limited within 2 Days)''==
+''Note: You have to finish these quests to unlock Fisherman's Cove if you are in level 38.''
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Turtle Express"
+|Turtle Express
+|
+#Complete all the event's tasks
+|{{cost|exp}} 5,000
+|After the Update and [[Fisherman's Cove Quests#Time to Fish|Time to Fish]]
+|- id="One-Way Ticket"
+|One-Way Ticket
+|
+#Build the Colossus of Cove
+|{{cost|exp}} 1,000
+|After the Update [[Fisherman's Cove Quests#Time to Fish|Time to Fish]]
+|- id="Rain, Rain, Go Away!"
+|Rain, Rain, Go Away!
+|
+#Upgrade the Colossus of Cove to Level 2
+|{{cost|exp}} 1,500
+|After [[Christmas Update 2016#One-Way Ticket|<span style="color:#3A3A3A">One-Way Ticket</span>]]
+|- id="What Can Surprise Spirits?"
+|What Can Surprise Spirits?
+|
+#Catch a Gold Fish in the [[Rapids]] by selecting a Harpoon, a Fishing Net, or a Fishing Rod
+|{{cost|exp}} 1,500
+|After [[Christmas Update 2016#One-Way Ticket|<span style="color:#3A3A3A">One-Way Ticket</span>]]
+|- id="Fulfilling Wishes"
+|Fulfilling Wishes
+|
+#Catch a Gold Fish in the [[Rapids]] by selecting a Harpoon, a Fishing Net, or a Fishing Rod
+|{{cost|exp}} 1,500
+|After [[Christmas Update 2016#Rain, Rain, Go Away!|<span style="color:#3A3A3A">Rain, Rain, Go Away!</span>]]
+|- id="Terror Over the Sea"
+|Terror Over the Sea
+|
+#Upgrade the Colossus of Cove to Level 3
+|{{cost|exp}} 2,500
+|After [[Christmas Update 2016#Rain, Rain, Go Away!|<span style="color:#3A3A3A">Rain, Rain, Go Away!</span>]]
+|- id="The Finest Trophy"
+|The Finest Trophy
+|
+#Catch a Gold Fish in the [[Rapids]] by selecting a Harpoon, a Fishing Net, or a Fishing Rod
+|{{cost|exp}} 1,500
+|After [[Christmas Update 2016#Terror Over the Sea|<span style="color:#3A3A3A">Terror Over the Sea</span>]]
+|- id="Peterel"
+|Peterel
+|
+#Upgrade the Colossus of Cove to Level 4
+|{{cost|exp}} 2,500
+|After [[Christmas Update 2016#Terror Over the Sea|<span style="color:#3A3A3A">Terror Over the Sea</span>]]
+|- id="An Uneasy Task"
+|An Uneasy Task
+|
+#Catch a Gold Fish in the [[Rapids]] by selecting a Harpoon, a Fishing Net, or a Fishing Rod
+|{{cost|exp}} 2,000
+|After [[Christmas Update 2016#Peterel|<span style="color:#3A3A3A">Peterel</span>]]
+|- id="Hurricane on the Doorstep"
+|Hurricane on the Doorstep
+|
+#Upgrade the Colossus of Cove to Level 5
+|{{cost|exp}} 3,000
+|After [[Christmas Update 2016#Peterel|<span style="color:#3A3A3A">Peterel</span>]]
+|- id="Fishing Mastery"
+|Fishing Mastery
+|
+#Catch a Gold Fish in the [[Rapids]] by selecting a Harpoon, a Fishing Net, or a Fishing Rod
+|{{cost|exp}} 5,000
+|After [[Christmas Update 2016#Hurricane on the Doorstep|<span style="color:#3A3A3A">Hurricane on the Doorstep</span>]]
+|- id="The Sound of Thunder"
+|The Sound of Thunder
+|
+#Upgrade the Colossus of Cove to Level 6
+|{{cost|exp}} 3,500
+|After [[Christmas Update 2016#Hurricane on the Doorstep|<span style="color:#3A3A3A">Hurricane on the Doorstep</span>]]
+|}
+[[Category:Quests]]
+[[Category:Update]]

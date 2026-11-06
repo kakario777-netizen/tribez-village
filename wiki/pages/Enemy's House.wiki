@@ -1,0 +1,29 @@
+'''Enemy's House.  '''or (Murlod's Hut)[[File:EnemyHouse.png|right]]
+
+==Destruction cost==
+*{{cost|time|30px}} 2:00:00[[File:Murlod.Hut.quest.png|right]]
+*{{cost|food|30px}} 300 Food
+*{{cost|gold|30px}} 1,000 Gold
+*{{cost|worker|30px}} 2 Worker
+
+==Income==
+*{{cost|exp|30px}} 50 EXP
+
+==Trivia==
+*Size: {{size|2x2}}
+*Location: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island5|30px}}
+
+==Localization==
+{{l10n
+|en=Enemy's House
+|ru=Дом врага
+|de=Haus des Feindes
+|fr=Maison de l'Ennemi
+|es=Casa del enemigo
+|it=Casa del nemico
+|zh=敌人的房子
+|ko=적의 집
+|ja=敵の家
+|pt=Casa do inimigo
+}}
+[[Category:Enemy Houses]]

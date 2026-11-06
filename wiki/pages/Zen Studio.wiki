@@ -1,0 +1,137 @@
+'''Zen Studio.''' Attracts spirits of fortune, brings harmony, and simplifies contacting the astral plane.
+<gallery width="250" orientation="[right]">
+ZenStudioRegular.jpg|right|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 37
+*[[Main Building]]: Level 9
+*[[Halloween Update 2017|Halloween Update 2017 Quest]] ''[[Halloween Update 2017#Clean Intentions|<span style="color:#3A3A3A">Clean Intentions</span>]]'' required to unlock:
+**Find 6 Cleaning Kits by ordering deals at the [[Bathhouse]]
+**Find 6 Broomsticks by collecting profit from the [[Household]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan="4"|Build / Upgrade Cost
+! scope="col" colspan=2|Income
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+| align="right" |4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,500
+|style="padding:6px 2px;"|{{cost|runestone}} 1,250
+|style="padding:6px 2px;"|{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 75
+| align="left" |{{cost|gem}} 8
+|-
+|align=center|2
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|runestone}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} 10
+|-
+|align=center|3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,250
+| style="padding:6px 2px;" |{{cost|runestone}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} 12
+|-
+|align=center|4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|runestone}} 2,000
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+| align="left" |{{cost|gem}} 16
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:73px;"|Earn Rate
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 30
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 100
+|{{cost|gold}} 6,000/hr
+|{{cost|gem}} 28
+|-
+|align=center|2
+|Standard
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 150
+|{{cost|gold}} 3,333/hr
+|{{cost|gem}} 32
+|-
+|align=center|3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 200
+|{{cost|gold}} 2,500/hr
+|{{cost|gem}} 41
+|-
+|align=center|4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 18k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 350
+|{{cost|gold}} 2,250/hr
+|{{cost|gem}} ??
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Each [[File:Zen.studio.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Zen.studio.wish.png]] wish satisfied costs {{cost|runestone}} 2 and rewards {{cost|gold}} 100 and {{cost|exp}} 25
+
+==Localization==
+{{l10n
+|en=Zen Studio
+|ru=
+|de=Zen Oase / Entspannungsort
+|fr=Studio zen
+|es=Centro de relax
+|it=Sutio zenista
+|zh={{tip|禅意工作室|Chán yì gōngzuòshì}}
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Halloween Update 2017]]
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

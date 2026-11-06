@@ -1,0 +1,251 @@
+'''Larder''' provides storage on Fisherman's Cove for Fish and Soup
+
+<gallery>
+LarderLevel2.jpg|Regular
+LarderLevel11.png|Level 11
+</gallery>
+
+==Requirements==
+*[[Level]]: 76
+*[[Main Building]]: Level 1
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="5" scope="col" style="width:205px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:50px;" |Income
+!Capacity
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" | 1
+| align="right" | 1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 50
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+| align="center" | 40
+|{{cost|gem}} 1
+|-
+| align="center" | 2
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 420
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 20
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 50
+|N/A
+|-
+| align="center" | 3
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 30
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" | N/A
+| align="center" | 60
+|N/A
+|-
+| align="center" | 4
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 900
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 40
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 700
+| align="center" | 70
+|N/A
+|-
+| align="center" | 5
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|glass}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 45
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+| align="center" | 80
+|N/A
+|-
+| align="center" | 6
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 850
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 1,500
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 90 
+|N/A
+|-
+| align="center" | 7
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|copper}} 1,700
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 100 
+|N/A
+|-
+| align="center" | 8
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|paint}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|caviar}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|shellfish}} 65
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 110 
+|N/A
+|-
+| align="center" |9
+| align="right" |instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|coal}} 2,200
+| style="padding:6px 2px 6px 12px;" |{{cost|caviar}} 70
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 120
+|N/A
+|-
+| align="center" | 10
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 2,400
+| style="padding:6px 2px 6px 12px;" |{{cost|caviar}} 80
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 130
+|N/A
+|-
+| align="center" | 11
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 2,700
+| style="padding:6px 2px 6px 12px;" |{{cost|caviar}} 85
+| style="padding:6px 2px 6px 12px;" |{{cost|lobster}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 140
+|N/A
+|-
+| align="center" | 12
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 2,900
+| 
+| style="padding:6px 2px 6px 12px;" |{{cost|lobster}} 90
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 150
+|N/A
+|-
+| align="center" | 13
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 3,200
+| style="padding:6px 2px 6px 12px;" |{{cost|pearl}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|lobster}} 95
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 160
+|N/A
+|-
+| align="center" | 14
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,200
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 3,500
+| style="padding:6px 2px 6px 12px;" |{{cost|pearl}} 75
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 170
+|N/A
+|-
+| align="center" | 15
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 10
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 200
+|N/A
+|-
+| align="center" | 16
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 15
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 210
+|N/A
+|-
+| align="center" | 17
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 20
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 220?
+|N/A
+|-
+| align="center" | 18
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 25
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 230?
+|N/A
+|-
+| align="center" | 19
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 30
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 240?
+|N/A
+|-
+| align="center" | 20
+| align="right" | instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 30
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 0
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+| align="center" | 250?
+|N/A
+|}
+
+Each upgrade generally adds 10 to the capacity of the larder, the level 1 larder holds 40. The maximum Larder level is 20 with a total capacity of 250 items.
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island9|30px}}
+
+== Localization ==
+{{L10n|en = Larder|fr = Garde-manger}}[[Category:Resource Production]]
+[[Category:Fisherman's Cove]]

@@ -1,0 +1,83 @@
+'''Observation Tower''' produces various items <gallery>
+ObservationTowerRegular.png|right|Regular
+ObservationTowerMysteriousIsland.png
+ObservationTowerAtoll.png
+ObservationTowerMurlods.png
+ObservationTowerAliens.png
+ObservationTowerPiemont.png
+</gallery>
+
+The image varies a little according to the island where the tower is placed. Which one do you prefer ?
+
+==Requirements==
+*[[Level]]: 35
+*[[Main Building]]: Level 8
+*It runs for a 7 day period for free, then will require a key that is created by the [[Star Observatory]], which can be built once all 7 Observation Towers have been built.
+
+==Cost==
+* All islands: {{cost|gold}} 1,000,000 {{cost|worker}} 10 {{cost|time}} 24:00:00
+*In addition, each island has different resources required:
+**{{cost|island1|30px}} : {{cost|cut marble}} 1,500
+**{{cost|island2|30px}} : {{cost|sand}} 2,000 {{cost|cut marble}} 1,500
+**{{cost|island3|30px}} : {{cost|sand}} 2,500 {{cost|cut marble}} 2,000
+**{{cost|island4|30px}} : {{cost|coral}} 2,000 {{cost|cut marble}} 2,500
+**{{cost|island5|30px}} : {{cost|coral}} 2,500 {{cost|copper}} 2,000
+**{{cost|island6|30px}} : {{cost|coral}} 3,000 {{cost|copper}} 2,500
+**{{cost|island7|30px}} : {{cost|copper}} 2,000 {{cost|polunarium}} 2,000
+
+==Income==
+*{{cost|time}} 24:00:00
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 15 during first 7 days only.
+*After 7 days the deals are instantly awarded, like the [[Mammoth]] and [[Big Walrus]].
+
+This building drops decorations, boosters, dino competition items, pet items, and guest workers.
+
+== Quests ==
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="width: 700px;"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|-
+|[[File:Observation.tower.Island.of.the.Ancients.quest.png|left|40px]] Build an [[Observation Tower]]
+|
+|{{cost|gold}} 5,000<br />{{cost|food}} 350<br />{{cost|exp}} 1,500
+|Upon reaching level 35
+|-
+|[[File:Star.observatory.up.quest.png|left|40px]] Place and Compete a [[Star Observatory|Planetarium]]
+|''Note: An [[Observation Tower]] has to be built on these islands:''<br />{{cost|island1|25px}} {{cost|island2|25px}} {{cost|island3|25px}} {{cost|island4|25px}} {{cost|island5|25px}} {{cost|island6|25px}} {{cost|island7|25px}}
+|{{cost|gold}} 35k<br />{{cost|food}} 1,000<br />{{cost|exp}} 7,500
+|Upon reaching level 35
+|}
+== Drops. ==
+* Crystal Bush (75%)
+* Guest Worker (40%)
+* Spirit of Wealth (50%)
+* Spirit of Wisdom (50%)
+* Spirit of Gathering (50%)
+* Spirit of Affluence (80%)
+* Spirit of Knowledge (80%)
+* Gold (100%)
+* Pet Items (80%)
+* Competition Items (100%)
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Observation Tower
+|ru=Обзорная башня
+|de=Aussichtsturm
+|fr=Tour d'observation
+|es=Torre de vigilancia
+|it=Torre di osservazione
+|zh={{tip|观测塔|Guāncè tǎ}}
+|ko=전망대
+|ja=
+|pt=
+}}
+[[Category:Trade Buildings]]

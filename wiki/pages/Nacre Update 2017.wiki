@@ -1,0 +1,106 @@
+[[File:Christmas_Update_2017.png|250px|right]]''Available on iOS at December 1, 2017 and on Android at December 4, 2017.''
+
+==What's New!==
+*New [[Resources|Resource]]: Nacre.
+*New Quests!
+*New [[Houses|House]]: The [[Nacre House]].
+*New [[Production|Production Building]]: The [[Nacre Factory]].
+*New [[Trade|Trade Buildings]]: The [[Snail Farm]].
+*New [[Social|Social Building]]: The [[Mollusk Salon]].
+*New [[Decos]]: Nacre Dino and Nacre Butterfly.
+*Construction works can be sped up by an hour by watching an ad and contracts can be sped up by 20 minutes by watching an ad.
+
+==Nacre Quests==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Handling with Care"
+|[[File:Nacre.factory.pre.quest.png|left|40px]] Handling with Care
+|
+#Find 5 Plant Fiber on [[Berry Bush]]es<br />''(Can be skipped using {{cost|gem}} 10)''
+#Find 3 Pincers in the [[Airplane|Wrecked Plane]]<br />''(Can be skipped using {{cost|gem}} 10)''<br />''Completing this quest will unlock the [[Nacre Factory]]''
+|{{Cost|exp}} 200
+|After the Update, having reached level 29, and buying the Azure Sea territory in [[Spirit Lighthouse of Seafaring#Territories to Unlock|Seafaring]]
+|- id="Nacre Shimmer"
+|[[File:Nacre.factory.quest.png|left|40px]] Nacre Shimmer
+|
+#Build a [[Nacre Factory]]
+#Order 3 Quick Deals at the [[Nacre Factory]]
+|{{cost|gold}} 500<br />{{Cost|exp}} 250
+|After [[Christmas Update 2017#Handling with Care|<span style="color:#3A3A3A">Handling with Care</span>]]
+|- id="Treats for Pets"
+|[[File:Mollusk.salon.pre.quest.png|left|40px]] Treats for Pets
+|
+#Find 5 Mollusk Waterers in the [[Bathyscaphe]] and the [[Pirate Ship]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Collect 10 Veggies for Snails on the [[Patch]]es<br />''(Can be skipped using {{cost|gem}} 8)''<br />''Completing this quest will unlock the [[Mollusk Salon]]''
+|{{cost|gold}} 500<br />{{Cost|exp}} 250
+|After [[Christmas Update 2017#Nacre Shimmer|<span style="color:#3A3A3A">Nacre Shimmer</span>]]
+|- id="Snail Convention"
+|[[File:Mollusk.salon.quest.png|left|40px]] Snail Convention
+|
+#Build a [[Mollusk Salon]]
+#Order 6 Long-Term Deals at the [[Bathhouse]] ''(valid on all islands)''
+|{{cost|gold}} 600<br />{{Cost|exp}} 300
+|After [[Christmas Update 2017#Treats for Pets|<span style="color:#3A3A3A">Treats for Pets</span>]]
+|-
+|[[File:Nacre.house.pre.quest|left|thumb|40x40px]]No Limit to Perfection
+|
+# Find 7 chalk at [[Dino's Lair]]
+# Harvest 10 wood resin by cutting down trees
+''(Unlocks Nacre House)''
+|{{Cost|exp}} 250
+|After  [[Nacre Update 2017#Snail Convention|Snail Convention]]
+|}
+
+==New Quests! for [[Island of the Ancients]] {{cost|island1|30px}}==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Shimmering Statue"
+|[[File:Nacre.factory.up.quest.png|left|40px]] Shimmering Statue
+|
+#Upgrade 2 [[Nacre Factory|Nacre Factories]] to level 2
+#Order 4 Standard Deals at the [[Nacre Factory]]
+#Build a Nacre Dino
+|{{cost|gold}} 200<br />{{Cost|food}} 150<br />{{Cost|exp}} 150
+|After <span style="color:#3A3A3A">[[Nacre Update 2017#Christmas Update 2017#Nacre Shimmer|Nacre Shimmer]]</span>
+|-
+|[[File:Nacre.factory.quest.png|left|thumb|40x40px]]Precious tiles
+|
+# Build a [[Nacre Factory]] (to have3/3)
+# Order 4 lengthy deals at Nacre factory
+# Collect {{Cost|lumber}}
+|{{Cost|exp}} 150
+{{Cost|lumber}} 100
+|After Shimmering Statue
+|-
+|[[File:Mollusk.salon.quest.png|left|thumb|40x40px]]The road to beauty
+|
+# Buid a [[Mollusk Salon]] (have 2/2)
+# Plant Pumpkins (8 times)
+# Build 8 [[Decos#Wide Road|Wide Road]]<nowiki/>s
+|{{cost|gold}} 800<br />{{Cost|exp}} 160
+|After [[Nacre Update 2017#Snail Convention|Snail Convention]]
+|-
+|[[File:Nacre.house.quest|left|thumb|40x40px]]Shining House
+|
+# Build 2 [[Nacre House|Nacre Houses]]
+# Collect profits from Nacre House twice
+|{{cost|gold}} 400<br />{{Cost|exp}} 200
+|After  [[Nacre Update 2017#No Limit to Perfection|No Limit to Perfection]]
+|-
+|[[File:Mollusk.salon.quest.png|left|thumb|40x40px]]Underwater Mysteries
+|
+# Build 3 [[Mollusk Salon|Mollusk Salons]] ''(Have 3/3)''
+# Fulfill 10 villagers' wishes at the [[Cafeteria]]
+# Make immersions on [[The Bathyscaphe]] 5 times
+|{{cost|gold}} 750
+{{Cost|food}} 150<br />{{Cost|exp}} 150
+|After [[Nacre Update 2017#The road to beauty|The road to beauty]]
+|}
+[[Category:Quests]]
+[[Category:Update]]

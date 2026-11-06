@@ -1,0 +1,11 @@
+[[File:Runnie.png|right|thumb|250x250px]]
+
+
+Runnie walks you through the tutorial for [[Dino Race|Dino Races]] and also presents all quests related to [[Dino Race|Dino Races]].
+
+(more info coming soon..)
+
+== Localization ==
+{{L10n|en=Runnie|de=Läuferchen}}
+
+[[Category:NPC]]

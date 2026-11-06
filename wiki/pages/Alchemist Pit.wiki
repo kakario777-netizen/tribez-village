@@ -1,0 +1,213 @@
+'''Alchemist Pit.'''<gallery>
+AlchemistPitUnrestored.jpg|Unrestored
+AlchemistPitLevel1.jpg|Regular on deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+
+==Restoration==
+Starts off with needing to expand to the area with Alchemist Pit. Cost: {{cost|gold}} 3.5M
+
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="95px" |Stages [[File:StepProgress.png|x15px]]
+! width="43px" |{{cost|time}}
+! colspan="4" width="216px" |Alchemist Pit Restoration Cost
+! width="49px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+|1-5 Phases
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|coral}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 100k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gem}} 24
+|- style="background-color:#aadd99;"
+|'''Total'''
+|'''40:00:00'''
+|{{cost|food}}'''7,500'''
+|{{cost|coral}}'''1,000'''
+|{{cost|gold}} '''500k'''
+|
+|'''{{cost|exp}} 1,000'''
+|{{cost|gem}} '''120'''
+|}
+
+==Construction==
+*[[Main Building]] Level: 8
+
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="17px" |{{cost|level}}
+! width="43px" |{{cost|time}}
+! colspan="4" width="210px" |Cost
+! colspan="2" width="88px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="center" |43
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|cut marble}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 150k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 24
+|-
+| align="center" |3
+| align="center" |44
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{cost|cut marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 300k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 24
+|-
+| align="center" |4
+| align="center" |45
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|cut marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 450k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 24
+|- style="background-color:#aadd99;"
+|'''Total'''
+|
+|'''24:00:00'''
+|{{cost|food}} '''4,500'''
+|{{cost|cut marble}} '''600'''
+|{{cost|gold}} '''900k'''
+|
+|{{cost|exp}} '''600'''
+|{{cost|gold}} '''600'''
+|'''{{cost|gem}} 72'''
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="50px" |{{cost|time}}
+! colspan="2" width="92px" |Cost
+! colspan="2" width="117px" |Income
+! width="80px" |Earn Rate*
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 900
+|{{cost|gold}} 1,000/hr
+|{{cost|gem}} 20
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gold}} 556/hr
+|{{cost|gem}} 40
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,500
+|{{cost|gold}} 361/hr
+|{{cost|gem}} 51
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 18k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 36k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 4,000
+|{{cost|gold}} 188/hr
+|{{cost|gem}} 87
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+
+== Deal Analysis ==
+{| class="article-table"
+!Deal
+!{{cost|time}} (minutes)
+!Cost
+{{cost|gold}}
+!Income
+{{cost|gold}}
+!Multiplication 
+factor
+!{{cost|gold}} produced
+per minute
+|-
+|Quick
+|120
+|6k
+|12k
+|2
+|100<sup>#</sup>
+|-
+|Standard
+|360
+|10k
+|20k
+|2
+|55.556
+|-
+|Lengthy
+|720
+|12k
+|25k
+|2.083*
+|34.722
+|-
+|Long-Term
+|1440
+|18k
+|36k
+|2
+|25
+|-
+| colspan="6" style="font-size:10px" |* indicates the deal with highest multiplication factor
+<nowiki>#</nowiki> indicates the best return with respect to time
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 15|Alchemist Area}}
+*This unit is not movable.
+*Also known as Alchemist's Hole
+
+==Localization==
+{{l10n
+|en=Alchemist Pit
+|ru={{tip|Яма алхимика|Yama alkhimika}}
+|de=Alchemistengrube
+|fr=Fosse de l'Alchimiste
+|es=Pozo del alquimista
+|it=Fossa dell'alchimista
+|zh={{tip|炼金术士坑|Liànjīn Shùshì Kēng}}
+|ko={{tip|연금술사 구덩이|Yeongeumsulsa Gudeong-i}}
+|ja={{tip|錬金術師の穴|Renkinjutsu-shi no Ana}}
+|pt=Fosso do alquimista
+}}
+[[Category:Wonder]]
+[[Category:Island of the Ancients]]

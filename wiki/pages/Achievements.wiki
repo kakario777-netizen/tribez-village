@@ -1,0 +1,798 @@
+
+==Introduction==
+*These are just bonuses for getting to certain milestones, such as harvesting crops so many times, or defeating a number of Murlods. Most are done without even realizing it, little by little. They may change as the game versions and player levels change, so don't worry too much about them. 
+*At the very bottom of the list of achievements in your game you can see your progress
+*These can be seen on the  [[File:ButtonMisc.png|Miscelleneous|25px]] option button (top right of the screen) and  then [[File:ButtonAchievments_normal.png|Achievements|25px]] option on the pop-up window.
+*Some title also be different because coming from a non-English version, in this case do not hesitate to correct with the original english text  ;). And you're welcome to add mssing data. ''Parts to be completed are written in italics.''
+*The display here follows that of the game
+
+=== Levels ===
+{{achieve
+|img=Rank
+|r1_name=Chief|r1_desc=Gain 5 level|r1_gold=50|r1_exp=10
+|r2_name=Leader|r2_desc=Gain 10 level|r2_gold=100|r2_exp=100
+|r3_name=Elder|r3_desc=Gain 15 level|r3_gold=150|r3_exp=150
+|r4_name=Lord|r4_desc=Gain 25 level|r4_gold=500|r4_exp=500
+|r5_name=Commander|r5_desc=Gain 35 level|r5_gold=1,000|r5_exp=1,000
+}}
+
+=== ''Levels 2'' ===
+{{achieve
+|img=JubileeRank
+|r1_name=great leader|r1_desc=Gain ?? level |r1_gold=??|r1_exp=??
+|r2_name=??|r2_desc=Gain 50 level|r2_gold=2500|r2_exp=1000
+|r3_name=??|r3_desc=Gain ?? level|r3_gold=??|r3_exp=??
+|r4_name=Great Chief|r4_desc=Gain 100 level|r4_gold=7500|r4_exp=2000
+|r5_name=Great Leader|r5_desc=Gain 150 level |r5_gold=10 000|r5_exp=2 500
+}}
+
+=== Build Decorations ===
+{{achieve
+|img=Decor
+|r1_name=Digger|r1_desc=Build 15 Decorations|r1_gold=50|r1_exp=10
+|r2_name=Gardener|r2_desc=Build 50 Decorations|r2_gold=100|r2_exp=100
+|r3_name=Landscape Artist|r3_desc=Build 150 Decorations|r3_gold=200|r3_exp=100
+|r4_name=Designer|r4_desc=Build 400 Decorations|r4_gold=300|r4_exp=300
+|r5_name=Architect|r5_desc=Build 600 Decorations|r5_gold=500|r5_exp=500
+}}
+
+=== Remove Bushes ===
+{{achieve
+|img=Bush
+|r1_name=Cleaner|r1_desc=Remove 4 bushes|r1_gold=50|r1_exp=5
+|r2_name=Landscaper|r2_desc=Remove 90 bushes|r2_gold=100|r2_exp=50
+|r3_name=Bamboo Slicer|r3_desc=Remove 300 bushes|r3_gold=100|r3_exp=100
+|r4_name=Weeds Bane|r4_desc=Remove 900 bushes|r4_gold=150|r4_exp=200
+|r5_name=Great Gardener|r5_desc=Remove 3,000 bushes|r5_gold=150|r5_exp=300
+}}
+
+=== Cut down Trees ===
+{{achieve
+|img=Axe
+|r1_name=Firewood clicker|r1_desc=Cut down 15 trees|r1_gold=30|r1_exp=5
+|r2_name=Gatherer|r2_desc=Cut down 50 trees|r2_gold=50|r2_exp=15
+|r3_name=Woodcutter|r3_desc=Cut down 150 trees|r3_gold=70|r3_exp=50
+|r4_name=Lumberjack|r4_desc=Cut down 300 trees|r4_gold=100|r4_exp=100
+|r5_name=Axe Master|r5_desc=Cut down 500 trees|r5_gold=150|r5_exp=150
+}}
+
+=== Build any structures ===
+{{achieve
+|img=Building
+|r1_name=Growing Colony|r1_desc=Build 10 of any structures|r1_gold=30|r1_exp=10
+|r2_name=Big Village|r2_desc=Build 30 of any structures|r2_gold=50|r2_exp=20
+|r3_name=Settlement|r3_desc=Build 150 of any structures|r3_gold=100|r3_exp=100
+|r4_name=Town|r4_desc=Build 300 of any structures|r4_gold=200|r4_exp=200
+|r5_name=Capital City|r5_desc=Build 500 of any structures|r5_gold=500|r5_exp=500
+}}
+
+=== Clear out stone blockages ===
+{{achieve
+|img=Garbage
+|r1_name=Flaker|r1_desc=Clear out 5 stone blockages|r1_gold=20|r1_exp=10
+|r2_name=Mining worker|r2_desc=Clear out 10 stone blockages|r2_gold=50|r2_exp=50
+|r3_name=Getter|r3_desc=Clear out 20 stone blockages|r3_gold=100|r3_exp=100
+|r4_name=Mining Engineer|r4_desc=Clear out 50 stone blockages|r4_gold=200|r4_exp=200
+|r5_name=Geologist|r5_desc=Clear out 100 stone blockages|r5_gold=300|r5_exp=300
+}}
+
+=== Satisfy Ancient Bar wishes ===
+{{achieve
+|img=Cocktail
+|r1_name=Barkeep|r1_desc=Satisfy 15 Ancient Bar wishes|r1_gold=50|r1_exp=20
+|r2_name=Barista|r2_desc=Satisfy 50 Ancient Bar wishes|r2_gold=100|r2_exp=40
+|r3_name=Bartender|r3_desc=Satisfy 100 Ancient Bar wishes|r3_gold=200|r3_exp=75
+|r4_name=Sommelier|r4_desc=Satisfy 200 Ancient Bar wishes|r4_gold=300|r4_exp=100
+|r5_name=Restaurateur|r5_desc=Satisfy 500 Ancient Bar wishes|r5_gold=400|r5_exp=200
+}}
+
+=== ''Collect Sun Tree'' ===
+{{achieve
+|img=SunTileCollector
+|r1_name=Sun Collector|r1_desc=Collect 20 times the Suntree|r1_gold=100|r1_exp=50
+|r2_name=Sun collector|r2_desc=Collect 50 times the Suntree|r2_gold=100|r2_exp=100
+|r3_name=Sun collector|r3_desc=Collect ?? times the Suntree|r3_gold=??|r3_exp=??
+|r4_name=Sun collector|r4_desc=Collect 500 times the Suntree|r4_gold=300|r4_exp=300
+|r5_name=Sun collector|r5_desc=Collect 1000 times the Suntree|r5_gold=500|r5_exp=500
+}}
+
+=== ''Satisfy Furniture Shop wishes'' ===
+{{achieve
+|img=FurnitureStoreWish
+|r1_name=Great Carpenter|r1_desc=Satisfy 15 Furniture Shop wishes|r1_gold=100|r1_exp=50
+|r2_name=Great Carpenter|r2_desc=Satisfy 50 Furniture Shop wishes |r2_gold=100|r2_exp=100
+|r3_name=??|r3_desc=Satisfy ?? Furniture Shop wishes |r3_gold=??|r3_exp=??
+|r4_name=??|r4_desc=Satisfy ?? Furniture Shop wishes|r4_gold=??|r4_exp=??
+|r5_name=Great Carpenter|r5_desc=Satisfy 500 Furniture Shop wishes|r5_gold=500|r5_exp=500
+}}
+
+=== Satisfy Bathhouse wishes===
+{{achieve
+|img=Bath
+|r1_name=Bather|r1_desc=Satisfy 15 Bathhouse wishes|r1_gold=30|r1_exp=30
+|r2_name=Attendant|r2_desc=Satisfy 50 Bathhouse wishes|r2_gold=75|r2_exp=75
+|r3_name=Massage Master|r3_desc=Satisfy 100 Bathhouse wishes|r3_gold=100|r3_exp=100
+|r4_name=Spa Specialist|r4_desc=Satisfy 200 Bathhouse wishes|r4_gold=150|r4_exp=150
+|r5_name=Steam Lord|r5_desc=Satisfy 500 Bathhouse wishes|r5_gold=200|r5_exp=200
+}}
+
+=== Fulfill Ritual wishes ===
+{{achieve
+|img=Ritual
+|r1_name=Connector of Hearts|r1_desc=Fulfill a Ritual wish 20 times|r1_gold=100|r1_exp=50
+|r2_name=Matchmaker|r2_desc=Fulfill a Ritual wish 50 times|r2_gold=150|r2_exp=100
+|r3_name=Marriage Broker|r3_desc=Fulfill a Ritual wish 100 times|r3_gold=175|r3_exp=150
+|r4_name=Keeper of Families|r4_desc=Fulfill a Ritual wish 200 times|r4_gold=200|r4_exp=200
+|r5_name=Cupid|r5_desc=Fulfill a Ritual wish 500 times|r5_gold=250|r5_exp=250
+}}
+
+=== Fulfill Shaman Shop's wish ===
+{{achieve
+|img=Shaman
+|r1_name=Witcher|r1_desc=Fulfill a Shaman Shop's wish 20 times|r1_gold=100|r1_exp=50
+|r2_name=Seer|r2_desc=Fulfill a Shaman Shop's wish 50 times|r2_gold=200|r2_exp=100
+|r3_name=Shaman|r3_desc=Fulfill a Shaman Shop's wish 100 times|r3_gold=300|r3_exp=150
+|r4_name=Soothsayer|r4_desc=Fulfill a Shaman Shop's wish 200 times|r4_gold=400|r4_exp=200
+|r5_name=Miracle Worker|r5_desc=Fulfill a Shaman Shop's wish 500 times|r5_gold=600|r5_exp=300
+}}
+
+=== Satisfy Theater wishes ===
+{{achieve
+|img=Theatre
+|r1_name=Actor|r1_desc=Satisfy 15 Theater wishes|r1_gold=100|r1_exp=75
+|r2_name=Improviser|r2_desc=Satisfy 50 Theater wishes|r2_gold=500|r2_exp=150
+|r3_name=People's Artist|r3_desc=Satisfy 100 Theater wishes|r3_gold=1,000|r3_exp=250
+|r4_name=Star of the Stage|r4_desc=Satisfy 200 Theater wishes|r4_gold=2,000|r4_exp=300
+|r5_name=Muse of Melpomene|r5_desc=Satisfy 500 Theater wishes|r5_gold=5,000|r5_exp=500
+}}
+
+=== ''Collect Candy Store income'' ===
+{{achieve
+|img=JewelSweetShop
+|r1_name=Delicious to lick your fingers|r1_desc=Collect the Candy Store 20 times |r1_gold=500|r1_exp=50
+|r2_name=??|r2_desc=Collect the Candy Store ??  times |r2_gold=??|r2_exp=??
+|r3_name=??|r3_desc=Collect the Candy Store ?? times |r3_gold=??|r3_exp=??
+|r4_name=??|r4_desc=Collect the Candy Store ?? times |r4_gold=??|r4_exp=??
+|r5_name=Delicious to lick your fingers|r5_desc=Collect the Candy Store 500 times |r5_gold=2500|r5_exp=250
+}}
+
+=== ''Fulfill Minerals Museum wishes'' ===
+{{achieve
+|img=JewelMuseum
+|r1_name=Mineral Expert|r1_desc=Fulfil Minerals Museum 15 times |r1_gold=300|r1_exp=100
+|r2_name=??|r2_desc=Fulfil Minerals Museum ?? times |r2_gold=??|r2_exp=??
+|r3_name=Stone Expert|r3_desc=Fulfil Minerals Museum 100 times |r3_gold=800|r3_exp=350
+|r4_name=??|r4_desc=Fulfil Minerals Museum ?? times |r4_gold=??|r4_exp=??
+|r5_name=Mineral Expert|r5_desc=Fulfil Minerals Museum 500 times |r5_gold=1500|r5_exp=750
+}}
+
+=== ''Wishing Fountain'' ===
+{{achieve
+|img=JewelWellWish
+|r1_name=Antiques Preserver|r1_desc=restore the Wishing Fountain|r1_gold=??|r1_exp=??
+}}
+
+=== ''Collect Jewels'' ===
+{{achieve
+|img=JewelWorkshop
+|r1_name=Jeweler precision|r1_desc=Collect 1000 Jewels |r1_gold=800|r1_exp=250
+|r2_name=??|r2_desc=Collect ???? Jewels |r2_gold=??|r2_exp=??
+|r3_name=??|r3_desc=Collect ???? Jewels |r3_gold=??|r3_exp=??
+|r4_name=??|r4_desc=Collect ???? Jewels |r4_gold=??|r4_exp=??
+|r5_name=Jeweler precision|r5_desc=Collect 100 000 Jewels |r5_gold=5000|r5_exp=1000
+}}
+
+=== ''Shiny Statue'' ===
+{{Achieve
+|img = JewelFigures|r1_name = Liberator|r1_desc = Free 3 stone-turned Tribuz members
+}}
+
+=== Defeat Murlods ===
+{{achieve
+|img=Enemy
+|r1_name=Guardian|r1_desc=Defeat 10 Murlods|r1_gold=20|r1_exp=10
+|r2_name=Defender|r2_desc=Defeat 30 Murlods|r2_gold=50|r2_exp=50
+|r3_name=Fighter|r3_desc=Defeat 50 Murlods|r3_gold=100|r3_exp=100
+|r4_name=Soldier|r4_desc=Defeat 100 Murlods|r4_gold=300|r4_exp=300
+|r5_name=Warrior|r5_desc=Defeat 500 Murlods|r5_gold=500|r5_exp=500
+}}
+
+=== Extinguish fires ===
+{{achieve
+|img=Bucket
+|r1_name=Firefighter|r1_desc=Extinguish 5 fires|r1_gold=50|r1_exp=10
+|r2_name=Captain|r2_desc=Extinguish 25 fires|r2_gold=100|r2_exp=50
+|r3_name=Rescuer|r3_desc=Extinguish 50 fires|r3_gold=150|r3_exp=100
+|r4_name=Flame Fighter|r4_desc=Extinguish 100 fires|r4_gold=300|r4_exp=300
+|r5_name=Flame Tamer|r5_desc=Extinguish 300 fires|r5_gold=500|r5_exp=500
+}}
+
+=== Find treasures ===
+{{achieve
+|img=Chest
+|r1_name=Treasure Seeker|r1_desc=Find 5 treasures|r1_gold=50|r1_exp=15
+|r2_name=Adventurer|r2_desc=Find 15 treasures|r2_gold=100|r2_exp=50
+|r3_name=Gold Miner|r3_desc=Find 50 treasures|r3_gold=300|r3_exp=100
+|r4_name=Treasure Finder|r4_desc=Find 100 treasures|r4_gold=500|r4_exp=300
+|r5_name=Fat Cat|r5_desc=Find 200 treasures|r5_gold=700|r5_exp=500
+}}
+
+=== Reach population level ===
+{{achieve
+|img=Settler
+|r1_name=Elder|r1_desc=Reach 15 population level|r1_gold=100|r1_exp=80
+|r2_name=Leader|r2_desc=Reach 35 population level|r2_gold=200|r2_exp=150
+|r3_name=Governor|r3_desc=Reach 50 population level|r3_gold=300|r3_exp=200
+|r4_name=Lord|r4_desc=Reach 90 population level|r4_gold=500|r4_exp=300
+|r5_name=Father of Nations|r5_desc=Reach 150 population level|r5_gold=1,000|r5_exp=1,000
+}}
+
+=== Accumulate gold ===
+{{achieve
+|img=Golds
+|r1_name=Affluent Citizen|r1_desc=Accumulate 5,000 gold|r1_gold=100|r1_exp=30
+|r2_name=Rentier|r2_desc=Accumulate 100,000 gold|r2_gold=100|r2_exp=100
+|r3_name=Banker|r3_desc=Accumulate 500,000 gold|r3_gold=100|r3_exp=300
+|r4_name=Mogul|r4_desc=Accumulate 1,000,000 gold|r4_gold=100|r4_exp=700
+|r5_name=Tycoon|r5_desc=Accumulate 10,000,000 gold|r5_gold=100|r5_exp=1,000
+}}
+
+=== Discover Territories ===
+{{achieve
+|img=Area
+|r1_name=Pilgrim|r1_desc=Discover 3 territories|r1_gold=50|r1_exp=50
+|r2_name=Explorer|r2_desc=Discover 7 territories|r2_gold=100|r2_exp=100
+|r3_name=Traveler|r3_desc=Discover 12 territories|r3_gold=200|r3_exp=200
+|r4_name=Pioneer|r4_desc=Discover 18 territories|r4_gold=500|r4_exp=500
+|r5_name=Conquistador|r5_desc=Discover 21 territories|r5_gold=1,000|r5_exp=1,000
+}}
+
+=== ''Destroy Murlods homes'' ===
+{{achieve
+|img=EnemyHouse
+|r1_name=??|r1_desc=Destroy ?? Murlods homes |r1_gold=??|r1_exp=??
+|r2_name=??|r2_desc=Destroy ?? Murlods homes |r2_gold=??|r2_exp=??
+|r3_name=??|r3_desc=Destroy ?? Murlods homes |r3_gold=??|r3_exp=??
+|r4_name=??|r4_desc=Destroy 15 Murlods homes |r4_gold=400|r4_exp=200
+|r5_name=Winner|r5_desc=Destroy 19 Murlods homes |r5_gold=??|r5_exp=??
+}}
+
+=== Save Aurora ===
+{{achieve
+|img=Aurora
+|r1_name=Savior|r1_desc=Save Aurora|r1_gold=100|r1_exp=30
+|r2_name=|r2_desc=|r2_gold=|r2_exp=
+|r3_name=|r3_desc=|r3_gold=|r3_exp=
+|r4_name=|r4_desc=|r4_gold=|r4_exp=
+|r5_name=|r5_desc=|r5_gold=|r5_exp=
+}}
+
+=== Collect Dino eggs ===
+{{achieve
+|img=Egg
+|r1_name=Egg Collector|r1_desc=Collect 3 Dino Eggs|r1_gold=100|r1_exp=50
+|r2_name=Incubator Operator|r2_desc=Collect 6 Dino Eggs|r2_gold=200|r2_exp=100
+|r3_name=Dino Collector|r3_desc=Collect 10 Dino Eggs|r3_gold=300|r3_exp=200
+|r4_name=Dinosaur Friend|r4_desc=Collect 15 Dino Eggs|r4_gold=400|r4_exp=300
+|r5_name=Dino Farmer|r5_desc=Collect 20 Dino Eggs|r5_gold=500|r5_exp=400
+}}
+
+=== Work mines ===<!--
+
+=== Chase Animals ===
+This one is out of date
+{{achieve
+|img=Animal
+|r1_name=Forester|r1_desc=Chase off 15 animals|r1_gold=10|r1_exp=10
+|r2_name=Beater|r2_desc=Chase off 30 animals|r2_gold=50|r2_exp=50
+|r3_name=Hunter|r3_desc=Chase off 50 animals|r3_gold=100|r3_exp=100
+|r4_name=Beastmaster|r4_desc=Chase off 100 animals|r4_gold=150|r4_exp=150
+|r5_name=Ranger|r5_desc=Chase off 500 animals|r5_gold=200|r5_exp=200
+}}-->
+{{achieve
+|img=GoldField
+|r1_name=Prospector|r1_desc=Work 2 mines|r1_gold=10|r1_exp=20
+|r2_name=Gold digger|r2_desc=Work 7 mines|r2_gold=50|r2_exp=100
+|r3_name=Nugget|r3_desc=Work 12 mines|r3_gold=100|r3_exp=200
+|r4_name=Goldminer|r4_desc=Work 17 mines|r4_gold=200|r4_exp=400
+|r5_name=Klondike God|r5_desc=Work 35 mines|r5_gold=500|r5_exp=1,000
+}}
+
+=== Move any buildings ===
+{{achieve
+|img=Move
+|r1_name=Constructor|r1_desc=Move 10 of any buildings|r1_gold=10|r1_exp=1
+|r2_name=Planner|r2_desc=Move 50 of any buildings|r2_gold=10|r2_exp=3
+|r3_name=Prefect|r3_desc=Move 100 of any buildings|r3_gold=10|r3_exp=5
+|r4_name=Mayor|r4_desc=Move 500 of any buildings|r4_gold=10|r4_exp=10
+|r5_name=Urbanist|r5_desc=Move 1,000 of any buildings|r5_gold=50|r5_exp=20
+}}
+
+=== Build warehouses ===
+{{achieve
+|img=Storage
+|r1_name=Storekeeper|r1_desc=Build 2 warehouses|r1_gold=100|r1_exp=20
+|r2_name=Quartermaster|r2_desc=Build 4 warehouses|r2_gold=300|r2_exp=70
+|r3_name=Logistician|r3_desc=Build 10 warehouses|r3_gold=600|r3_exp=150
+|r4_name=Keeper|r4_desc=Build 20 warehouses|r4_gold=900|r4_exp=300
+|r5_name=Wholesaler|r5_desc=Build 30 warehouses|r5_gold=1500|r5_exp=500
+}}
+
+=== Move to the warehouse ===
+This warehouse is in the inventory (backpack){{achieve
+|img=StorageSave
+|r1_name=Thrifty|r1_desc=Move 5 of any structures to the warehouse|r1_gold=50|r1_exp=20
+<!--
+|r2_name=|r2_desc=Move 7 of any structures to the warehouse|r2_gold=100|r2_exp=1
+|r3_name=|r3_desc=Move 15 of any structures to the warehouse|r3_gold=100|r3_exp=2
+|r4_name=|r4_desc=Move 50 of any structures to the warehouse|r4_gold=100|r4_exp=5
+|r5_name=|r5_desc=Move 80 of any structures to the warehouse|r5_gold=100|r5_exp=10
+-->
+}}
+
+=== Bulldozer ===
+{{achieve
+|img=Demolish
+|r1_name=Bulldozer|r1_desc=Demolish 3 of any structures|r1_gold=10|r1_exp=10
+<!--
+|r2_name=|r2_desc=Demolish 7 of any structures|r2_gold=50|r2_exp=50
+|r3_name=|r3_desc=Demolish 15 of any structures|r3_gold=100|r3_exp=100
+|r4_name=|r4_desc=Demolish 50 of any structures|r4_gold=100|r4_exp=100
+|r5_name=|r5_desc=Demolish 100 of any structures|r5_gold=100|r5_exp=100
+-->
+}}
+
+=== Collect profits from any buildings ===
+{{achieve
+|img=HouseIncome
+|r1_name=More Gold|r1_desc=Collect profits from any building 10 times|r1_gold=30|r1_exp=5
+|r2_name=Tax Collector|r2_desc=Collect profits from any building 150 times|r2_gold=100|r2_exp=100
+|r3_name=Hoarder|r3_desc=Collect profits from any building 500 times|r3_gold=200|r3_exp=200
+|r4_name=Tribute Lover|r4_desc=Collect profits from any building 1,000 times|r4_gold=300|r4_exp=300
+|r5_name=Tax Code Author|r5_desc=Collect profits from any building 5,000 times|r5_gold=500|r5_exp=500
+}}
+
+=== Collect income from any production buildings ===
+{{achieve
+|img=IndustryIncome
+|r1_name=Artel Owner|r1_desc=Collect income from any production buildings 20 times|r1_gold=50|r1_exp=20
+|r2_name=Manufacturer|r2_desc=Collect income from any production buildings 100 times|r2_gold=100|r2_exp=50
+|r3_name=Entrepreneur|r3_desc=Collect income from any production buildings 300 times|r3_gold=200|r3_exp=70
+|r4_name=Producer|r4_desc=Collect income from any production buildings 500 times|r4_gold=300|r4_exp=100
+|r5_name=Industrialist|r5_desc=Collect income from any production buildings 2,000 times|r5_gold=500|r5_exp=150
+}}
+
+=== Collect income from any entertainment or commercial buildings ===
+{{achieve
+|img=CommercialIncome
+|r1_name=Animator|r1_desc=Collect income from any entertainment or commercial buildings 20 times|r1_gold=100|r1_exp=10
+|r2_name=Boredom Killer|r2_desc=Collect income from any entertainment or commercial buildings 100 times|r2_gold=200|r2_exp=20
+|r3_name=Stress Reliever|r3_desc=Collect income from any entertainment or commercial buildings 300 times|r3_gold=300|r3_exp=30
+|r4_name=Lord of Attractions|r4_desc=Collect income from any entertainment or commercial buildings 500 times|r4_gold=400|r4_exp=40
+|r5_name=Entertainment Mogul|r5_desc=Collect income from any entertainment or commercial buildings 2,000 times|r5_gold=500|r5_exp=50
+}}
+
+=== Collect Foods from fields ===
+{{achieve
+|img=Food
+|r1_name=Farmer|r1_desc=Collect 30 Foods from the fields|r1_gold=100|r1_exp=20
+|r2_name=Tiller|r2_desc=Collect 100 Foods from the fields|r2_gold=200|r2_exp=40
+|r3_name=Cultivator|r3_desc=Collect 300 Foods from the fields|r3_gold=400|r3_exp=80
+|r4_name=Planter|r4_desc=Collect 600 Foods from the fields|r4_gold=500|r4_exp=100
+|r5_name=Landowner|r5_desc=Collect 1,000 Foods from the fields|r5_gold=1,000|r5_exp=200
+}}
+
+=== Collect profits from Ancient Bar ===
+{{achieve
+|img=CocktailLoungeIncome
+|r1_name=For best cocktail|r1_desc=Collect profits from the Ancient Bar businesses 10 times|r1_gold=50|r1_exp=10
+|r2_name=For bar popularity|r2_desc=Collect profits from the Ancient Bar businesses 50 times|r2_gold=100|r2_exp=20
+|r3_name=Crowd selection|r3_desc=Collect profits from the Ancient Bar businesses 100 times|r3_gold=200|r3_exp=50
+|r4_name=Party of the Year|r4_desc=Collect profits from the Ancient Bar businesses 200 times|r4_gold=500|r4_exp=70
+|r5_name=Uninhibited Fun|r5_desc=Collect profits from the Ancient Bar businesses 500 times|r5_gold=1,000|r5_exp=100
+}}
+
+=== Collect profits from Dino's Nest businesses ===
+{{achieve
+|img=DragonNestIncome
+|r1_name=Race Organizer|r1_desc=Collect profits from the Dino's Nest businesses 20 times|r1_gold=100|r1_exp=10
+|r2_name=Dino Leaser|r2_desc=Collect profits from the Dino's Nest businesses 50 times|r2_gold=200|r2_exp=20
+|r3_name=Dino Racer|r3_desc=Collect profits from the Dino's Nest businesses 100 times|r3_gold=300|r3_exp=50
+|r4_name=Hippodrome Owner|r4_desc=Collect profits from the Dino's Nest businesses 200 times|r4_gold=400|r4_exp=70
+|r5_name=Dinodrome Owner|r5_desc=Collect profits from the Dino's Nest businesses 500 times|r5_gold=500|r5_exp=100
+}}
+
+=== Collect profits from Bathhouse ===
+{{achieve
+|img=BathIncome
+|r1_name=Neatnik|r1_desc=Collect profits from the Bathhouse businesses 20 times|r1_gold=100|r1_exp=100
+|r2_name=Clean-cut|r2_desc=Collect profits from the Bathhouse businesses 50 times|r2_gold=200|r2_exp=200
+|r3_name=Germaphobe|r3_desc=Collect profits from the Bathhouse businesses 100 times|r3_gold=300|r3_exp=300
+|r4_name=Stylist|r4_desc=Collect profits from the Bathhouse businesses 200 times|r4_gold=400|r4_exp=400
+|r5_name=Image Maker|r5_desc=Collect profits from the Bathhouse businesses 500 times|r5_gold=500|r5_exp=500
+}}
+
+=== Collect profits from Store businesses ===
+{{achieve
+|img=ShopIncome
+|r1_name=Accountant|r1_desc=Collect profits from the Store businesses 20 times|r1_gold=100|r1_exp=100
+|r2_name=Administrator|r2_desc=Collect profits from the Store businesses 50 times|r2_gold=200|r2_exp=200
+|r3_name=Manager|r3_desc=Collect profits from the Store businesses 100 times|r3_gold=300|r3_exp=300
+|r4_name=Businessman|r4_desc=Collect profits from the Store businesses 200 times|r4_gold=400|r4_exp=400
+|r5_name=Merchant|r5_desc=Collect profits from the Store businesses 500 times|r5_gold=500|r5_exp=500
+}}
+
+=== Collect profits from Shaman Shop ===
+{{achieve
+|img=ShamanIncome
+|r1_name=Foreteller|r1_desc=Collect profits from the Shaman Shop businesses 20 times|r1_gold=100|r1_exp=100
+|r2_name=Pythian|r2_desc=Collect profits from the Shaman Shop businesses 50 times|r2_gold=200|r2_exp=200
+|r3_name=Sorcerer|r3_desc=Collect profits from the Shaman Shop businesses 100 times|r3_gold=300|r3_exp=300
+|r4_name=Oracle|r4_desc=Collect profits from the Shaman Shop businesses 200 times|r4_gold=400|r4_exp=400
+|r5_name=Prophet|r5_desc=Collect profits from the Shaman Shop businesses 500 times|r5_gold=500|r5_exp=500
+}}
+
+=== Collect profits from Theater ===
+{{achieve
+|img=TheatreIncome
+|r1_name=Comedian|r1_desc=Collect profits from the Theater businesses 20 times|r1_gold=200|r1_exp=150
+|r2_name=Tragedian|r2_desc=Collect profits from the Theater businesses 50 times|r2_gold=300|r2_exp=300
+|r3_name=Full House|r3_desc=Collect profits from the Theater businesses 100 times|r3_gold=500|r3_exp=500
+|r4_name=Audience's Choice|r4_desc=Collect profits from the Theater businesses 200 times|r4_gold=1,000|r4_exp=1,000
+|r5_name=Wild Ovation|r5_desc=Collect profits from the Theater businesses 500 times|r5_gold=1,500|r5_exp=1,500
+}}
+
+=== Collect profits from Pig Farms ===
+{{achieve
+|img=PigFarmIncome
+|r1_name=Farm Builder|r1_desc=Collect profits from pig farms 20 times|r1_gold=100|r1_exp=100
+|r2_name=Thoughtful Farmer|r2_desc=Collect profits from pig farms 35 times|r2_gold=200|r2_exp=200
+|r3_name=Breeder|r3_desc=Collect profits from pig farms 50 times|r3_gold=300|r3_exp=300
+|r4_name=Cattle Producer|r4_desc=Collect profits from pig farms 80 times|r4_gold=400|r4_exp=400
+|r5_name=Spirit of Abundance|r5_desc=Collect profits from pig farms 100 times|r5_gold=500|r5_exp=500
+}}
+
+=== Move to Marble Fjord and Mystery Shore ===
+{{achieve
+|img=MarbleFlord
+|r1_name=Marble Fjord Pioneer|r1_desc=Move to the Marble Fjord|r1_gold=100|r1_exp=100
+}}
+{{achieve
+|img=MusteryShore
+|r1_name=Mystery Shore Pioneer|r1_desc=Move to the Mystery Shore|r1_gold=200|r1_exp=200
+}}
+
+=== Build Wonders ===
+{{achieve
+|img=Stonehenge
+|r1_name=Ritualist|r1_desc=Build a Sanctuary|r1_gold=1,000|r1_exp=300
+}}
+{{achieve
+|img=Sphinx
+|r1_name=Cult Founder|r1_desc=Build a Stone Guardian|r1_gold=3,000|r1_exp=500
+}}
+{{achieve
+|img=BrokenIdol
+|r1_name=High Priest|r1_desc=Build an Idol|r1_gold=2,000|r1_exp=400
+}}
+
+=== Buy crystals ===
+{{achieve
+|img=Gem
+|r1_name=Shrewd Investor|r1_desc=Buy 20 total crystals|r1_gold=100|r1_exp=50
+|r2_name=Prudent Financier|r2_desc=Buy 50 total crystals|r2_gold=200|r2_exp=100
+|r3_name=Mystical Moneybags|r3_desc=Buy 100 total crystals|r3_gold=400|r3_exp=200
+|r4_name=Crystal Magnate|r4_desc=Buy 500 total crystals|r4_gold=800|r4_exp=250
+|r5_name=More Crystals!|r5_desc=Buy 1,000 total crystals|r5_gold=1,000|r5_exp=400
+}}
+
+=== Collect  wood ===
+{{achieve
+|img=Wood
+|r1_name=Logger|r1_desc=Collect profits of 5,000 wood|r1_gold=100|r1_exp=50
+|r2_name=Harvester|r2_desc=Collect profits of 10,000 wood|r2_gold=100|r2_exp=100
+|r3_name=Lumberer|r3_desc=Collect profits of 50,000 wood|r3_gold=200|r3_exp=200
+|r4_name=Forest Master|r4_desc=Collect profits of 100,000 wood|r4_gold=300|r4_exp=300
+|r5_name=Woodcutters' King|r5_desc=Collect profits of 500,000 wood|r5_gold=500|r5_exp=500
+}}
+
+=== Collect stone ===
+{{achieve
+|img=Stone
+|r1_name=Mineworker|r1_desc=Collect profits of 5,000 stone|r1_gold=100|r1_exp=50
+|r2_name=Granite Carver|r2_desc=Collect profits of 10,000 stone|r2_gold=100|r2_exp=100
+|r3_name=Rock Hacker|r3_desc=Collect profits of 50,000 stone|r3_gold=200|r3_exp=200
+|r4_name=Cliff Sculptor|r4_desc=Collect profits of 100,000 stone|r4_gold=300|r4_exp=300
+|r5_name=Demolisher of Mountains|r5_desc=Collect profits of 500,000 stone|r5_gold=500|r5_exp=500
+}}
+
+=== Collect lumber ===
+{{achieve
+|img=Plank
+|r1_name=Sawer|r1_desc=Collect profits of 2,500 lumber|r1_gold=100|r1_exp=50
+|r2_name=Carpenter|r2_desc=Collect profits of 5,000 lumber|r2_gold=100|r2_exp=100
+|r3_name=Master Joiner|r3_desc=Collect profits of 25,000 lumber|r3_gold=200|r3_exp=200
+|r4_name=Parquet Expert|r4_desc=Collect profits of 50,000 lumber|r4_gold=300|r4_exp=300
+|r5_name=Great Lumber Processor|r5_desc=Collect profits of 250,000 lumber|r5_gold=500|r5_exp=500
+}}
+
+=== Collect cut stone ===
+{{achieve
+|img=Brick
+|r1_name=Bricklayer|r1_desc=Collect profits of 2,500 cut stone|r1_gold=100|r1_exp=50
+|r2_name=Tiler|r2_desc=Collect profits of 5,000 cut stone|r2_gold=100|r2_exp=100
+|r3_name=Scabbler|r3_desc=Collect profits of 25,000 cut stone|r3_gold=200|r3_exp=200
+|r4_name=Lithotriptor|r4_desc=Collect profits of 50,000 cut stone|r4_gold=300|r4_exp=300
+|r5_name=Great Mason|r5_desc=Collect profits of 250,000 cut stone|r5_gold=500|r5_exp=500
+}}
+
+=== Collect marble ? ===
+The image does not correspond to the description, we have kept the presentation of the game{{achieve
+|img=Marble
+|r1_name=Polisher|r1_desc=Collect profits of 1,000 marble|r1_gold=200|r1_exp=200
+|r2_name=Marble Cutter|r2_desc=Collect profits of 3,000 marble|r2_gold=300|r2_exp=300
+|r3_name=Facer|r3_desc=Collect profits of 15,000 marble|r3_gold=500|r3_exp=500
+|r4_name=Sculptor|r4_desc=Collect profits of 30,000 marble|r4_gold=1,000|r4_exp=1,000
+|r5_name=Artist|r5_desc=Collect profits of 100,000 marble|r5_gold=1,500|r5_exp=1,500
+}}
+
+=== Investigate anomalies ===
+{{achieve
+|img=Airship
+|r1_name=Scout|r1_desc=Investigate the Airplane anomaly 1 times|r1_gold=300|r1_exp=100
+|r2_name=Aviation Enthusiast|r2_desc=Investigate the Airplane anomaly 5 times|r2_gold=1,000|r2_exp=200
+|r3_name=Aviation Historian|r3_desc=Investigate the Airplane anomaly 10 times|r3_gold=1,500|r3_exp=300
+|r4_name=Born to Fly|r4_desc=Investigate the Airplane anomaly 15 times|r4_gold=2,000|r4_exp=400
+|r5_name=Aeronautician|r5_desc=Investigate the Airplane anomaly 25 times|r5_gold=5,000|r5_exp=500
+}}
+{{achieve
+|img=Pirate_Ship
+|r1_name=Sea Romantic|r1_desc=Investigate the Pirate Ship anomaly 1 times|r1_gold=500|r1_exp=200
+|r2_name=Gentleman of Fortune|r2_desc=Investigate the Pirate Ship anomaly 5 times|r2_gold=1,000|r2_exp=300
+|r3_name=Filibuster|r3_desc=Investigate the Pirate Ship anomaly 10 times|r3_gold=1,500|r3_exp=400
+|r4_name=Jolly Roger|r4_desc=Investigate the Pirate Ship anomaly 15 times|r4_gold=2,500|r4_exp=500
+|r5_name=Blackbeard|r5_desc=Investigate the Pirate Ship anomaly 25 times|r5_gold=5,000|r5_exp=700
+}}
+{{achieve
+|img=UFO
+|r1_name=Science Fiction Fan|r1_desc=Investigate the UFO anomaly 1 times|r1_gold=1,000|r1_exp=300
+|r2_name=In Search of Martians|r2_desc=Investigate the UFO anomaly 5 times|r2_gold=2,000|r2_exp=500
+|r3_name=Contact Seeker|r3_desc=Investigate the UFO anomaly 10 times|r3_gold=3,500|r3_exp=700
+|r4_name=Alien Expert|r4_desc=Investigate the UFO anomaly 15 times|r4_gold=2,500|r4_exp=900
+|r5_name=Great Ufologist|r5_desc=Investigate the UFO anomaly 25 times|r5_gold=5,000|r5_exp=1,000
+}}
+
+=== Log in to the game ===
+{{achieve
+|img=GameDay
+|r1_name=Frequent Visitor|r1_desc=Log in to the game 5 days in a row|r1_gold=100|r1_exp=100
+|r2_name=Daily Visitor|r2_desc=Log in to the game 15 days in a row|r2_gold=700|r2_exp=200
+|r3_name=Attentive Leader|r3_desc=Log in to the game 30 days in a row|r3_gold=1,000|r3_exp=300
+|r4_name=Vigilant Ruler|r4_desc=Log in to the game 90 days in a row|r4_gold=3,000|r4_exp=500
+|r5_name=Bona Fide Native|r5_desc=Log in to the game 150 days in a row|r5_gold=10,000|r5_exp=1,000
+}}
+
+=== Use bonuses ===
+It means VIP bonuses{{achieve
+|img=Bonus
+|r1_name=Compensator|r1_desc=Use bonuses 5 times|r1_gold=200|r1_exp=100
+|r2_name=Benefactor|r2_desc=Use bonuses 10 times|r2_gold=700|r2_exp=200
+|r3_name=Gift Giver|r3_desc=Use bonuses 15 times|r3_gold=1,000|r3_exp=300
+|r4_name=Bestower|r4_desc=Use bonuses 25 times|r4_gold=3,000|r4_exp=500
+|r5_name=Summoner of Spirits|r5_desc=Use bonuses 35 times|r5_gold=10,000|r5_exp=1,000
+}}
+
+=== Accelerate any work ===
+{{achieve
+|img=Accelerate
+|r1_name=Fast as the Wind|r1_desc=Accelerate any work 10 times|r1_gold=50|r1_exp=50
+|r2_name=Efficient Ruler|r2_desc=Accelerate any work 50 times|r2_gold=10|r2_exp=100
+|r3_name=Capable Organizer|r3_desc=Accelerate any work 100 times|r3_gold=150|r3_exp=200
+|r4_name=Swift Executor|r4_desc=Accelerate any work 500 times|r4_gold=200|r4_exp=400
+|r5_name=Responsive Worker|r5_desc=Accelerate any work 1,000 times|r5_gold=500|r5_exp=1,000
+}}
+
+=== Spend hours online ===
+{{achieve
+|img=Online
+|r1_name=Caring Chief|r1_desc=Spend 1 hours online|r1_gold=50|r1_exp=30
+|r2_name=Native Sympathies|r2_desc=Spend 5 hours online|r2_gold=100|r2_exp=50
+|r3_name=Responsible Ruler|r3_desc=Spend 10 hours online|r3_gold=500|r3_exp=100
+|r4_name=Connected to the World|r4_desc=Spend 30 hours online|r4_gold=1,000|r4_exp=300
+|r5_name=Permanent Resident|r5_desc=Spend 100 hours online|r5_gold=3,000|r5_exp=1,000
+}}
+
+=== Post screenshots to Facebook ===
+(no longer exists)<!--
+{{achieve
+|img=zMessageFBook
+|r1_name=Sharer of Joy|r1_desc=Post 7 achievement messages to social sites|r1_gold=200|r1_exp=100
+|r2_name=Herald of News|r2_desc=Post 30 achievement messages to social sites|r2_gold=400|r2_exp=200
+|r3_name=Pigeon Post|r3_desc=Post 75 achievement messages to social sites|r3_gold=600|r3_exp=300
+|r4_name=Communicable|r4_desc=Post 150 achievement messages to social sites|r4_gold=800|r4_exp=400
+|r5_name=Extravert|r5_desc=Post 500 achievement messages to social sites|r5_gold=1,000|r5_exp=500
+}}-->
+{{achieve
+|img=ScreenShotFBook
+|r1_name=Photojournalist|r1_desc=Post 3 screenshots to Facebook|r1_gold=100|r1_exp=50
+|r2_name=In Remembrance|r2_desc=Post 15 screenshots to Facebook|r2_gold=100|r2_exp=100
+|r3_name=Blissful Moments|r3_desc=Post 30 screenshots to Facebook|r3_gold=200|r3_exp=100
+|r4_name=Superphoto|r4_desc=Post 60 screenshots to Facebook|r4_gold=500|r4_exp=200
+|r5_name=Top Photographer|r5_desc=Post 100 screenshots to Facebook|r5_gold=1,000|r5_exp=300
+}}
+
+=== Solo win a competition ===
+''Help : Keep 20 items at 5 competition points aside and you won't need  help from neighbours.''{{achieve
+|img=Loner
+|r1_name=Single-handed|r1_desc=Solo win a competition  1 times|r1_gems=1|r1_gold=|r1_exp=100
+|r2_name=Single-handed|r2_desc=Solo win a competition  5 times|r2_gems=2|r2_gold=|r2_exp=200
+|r3_name=Single-handed|r3_desc=Solo win a competition 15 times|r3_gems=3|r3_gold=|r3_exp=400
+|r4_name=Single-handed|r4_desc=Solo win a competition 25 times|r4_gems=4|r4_gold=|r4_exp=800
+|r5_name=Single-handed|r5_desc=Solo win a competition 45 times|r5_gems=5|r5_gold=|r5_exp=1000
+}}
+
+=== First place in a competition ===
+{{achieve
+|img=FirstAmongEquals
+|r1_name=First Among Equals|r1_desc=Take first place in a competition  1 times|r1_gems=1|r1_gold=|r1_exp=100
+|r2_name=First Among Equals|r2_desc=Take first place in a competition 10 times|r2_gems=2|r2_gold=|r2_exp=200
+|r3_name=First Among Equals|r3_desc=Take first place in a competition 25 times|r3_gems=3|r3_gold=|r3_exp=400
+|r4_name=First Among Equals|r4_desc=Take first place in a competition 45 times|r4_gems=4|r4_gold=|r4_exp=800
+|r5_name=First Among Equals|r5_desc=Take first place in a competition 70 times|r5_gems=5|r5_gold=|r5_exp=1000
+}}
+
+=== Win a competition ===
+{{achieve
+|img=SoulOfTheCompany
+|r1_name=Life of the Party|r1_desc=Win a competition   5 times|r1_gems=1|r1_gold=|r1_exp=100
+|r2_name=Life of the Party|r2_desc=Win a competition  15 times|r2_gems=2|r2_gold=|r2_exp=200
+|r3_name=Life of the Party|r3_desc=Win a competition  35 times|r3_gems=3|r3_gold=|r3_exp=400
+|r4_name=Life of the Party|r4_desc=Win a competition  69 times|r4_gems=4|r4_gold=|r4_exp=800
+|r5_name=Life of the Party|r5_desc=Win a competition 100 times|r5_gems=5|r5_gold=|r5_exp=1000
+}}
+
+=== Win Dino Snowman competition ===
+{{achieve
+|img=WinterJoy
+|r1_name=Winter Joy|r1_desc=Win the Dino Snowman competition|r1_gems=1|r1_gold=|r1_exp=250
+}}
+
+=== Snow Lord ===
+<div style="overflow:auto;">
+{{achieve
+|img=LordOfSnow
+|r1_name=Snow Lord|r1_desc=<span style="word-wrap:break-word;">Buy all the items listed below: Globamid, Holiday Arc, Gingerbread Man, Frozen Throne, Snow Fortress, Ice Rink</span>|r1_gems=20|r1_gold=|r1_exp=1500
+|
+|
+|
+|
+}}
+</div>Now changed : after update  {{Achieve|img = LordOfSnow|r1_gems = 10|r1_gold = |r1_desc = <span style="word-wrap:break-word;">Buy all the items listed below: Snowdino, Frozen Throne, Snow Fortress, Ice Rink</span>|r1_name = Lord of the Snow|r1_exp = 1000}}
+
+=== ''Upgrade the Shard of Heaven Mine'' ===
+{{Achieve|img = Pickaxe|r1_name = 1st shovel|r1_gems = 1|r1_exp = 20|r1_desc = Upgrade 1 time the Shard of heaven Mine|r2_name = ??|r2_gems = ??|r2_exp = ??|r2_desc = Upgrade ?? times the Shard of heaven Mine|r3_name = ??|r3_gems = ??|r3_exp = ??|r3_desc = Upgrade ?? times the Shard of heaven Mine|r4_name = ??|r4_gems = ??|r4_exp = ??|r4_desc = Upgrade ?? times the Shard of heaven Mine|r5_name = ??|r5_gems = ??|r5_exp = ??|r5_desc = Upgrade ?? times the Shard of heaven Mine}}
+
+=== ''Get gems in Sky Circle'' ===
+{{Achieve|img = HeavenCircle
+|r1_name = shaman's apprentice|r1_gems = 1|r1_exp = 20|r1_desc = Obtain 1 gem in Sky Circle
+|r2_name = ??|r2_gems = ??|r2_exp = ??|r2_desc = Obtain ?? gems in Sky Circle
+|r3_name = Shaman's Assistant|r3_gems = 3|r3_exp = 100|r3_desc = Obtain 50 gems in Sky Circle
+|r4_name = mighty shaman|r4_gems = 5|r4_exp = 200|r4_desc = Obtain 100 gems in Sky Circle
+|r5_name = ??|r5_gems = ??|r5_exp = ??|r5_desc = Obtain ?? gems in Sky Circle}}
+
+=== ''Collect Glassworks income'' ===
+{{Achieve|img = LavaGlassblowing|r1_name = Master glassblower|r1_gold = 1500|r1_exp = 500|r1_desc = Collect Glassworks incomes 20 times|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect Glassworks incomes ?? times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect Glassworks incomes ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect Glassworks incomes ?? times|r5_name = Master glass blower|r5_gold = 7500|r5_exp = 2000|r5_desc = Collect Glassworks incomes 500 times}}
+
+=== ''Satisfy Wishes at Fun House'' ===
+{{Achieve|img = Mirror|r1_name = Clown|r1_gold = 750|r1_exp = 500|r1_desc = Satisfy 15 Wishes at the Fun House|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Satisfy ?? Wishes at the Fun House|r3_name = Clown|r3_gold = 1750|r3_exp = 1000|r3_desc = Satisfy 100 Wishes at the Fun House|r4_name = Clown|r4_gold = 2500|r4_exp = 1500|r4_desc = Satisfy 200 Wishes at the Fun House|r5_name = ??|r5_gold = ??|r5_exp = ??|r5_desc = Satisfy ?? Wishes at the Fun House}}
+
+=== ''Bring back Flame Petro'' ===
+{{Achieve|img = Petro|r1_name = Blessing of the spirits|r1_gold = ??|r1_exp = ??|r1_desc = Bring back Flame Petro to the island of Murlods}}
+
+=== ''Product and collect {{Cost|lavaglass}} lavaglass'' ===
+{{Achieve|img = Lavaglass|r1_name = Fire retardant|r1_gold = 1500|r1_exp = 500|r1_desc = Product and collect 1000 Lavaglass units|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Product and collect ?? Lavaglass units|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Product and collect ?? Lavaglass units|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Product and collect ?? Lavaglass units|r5_name = ??|r5_gold = ??|r5_exp = ??|r5_desc = Product and collect ?? Lavaglass units}}
+
+=== Receive gifts from Flame Petro ===
+{{Achieve|img = Flame Petro's Gift|r1_name = a hell of a chance|r1_gold = 10000|r1_exp = 500|r1_desc = Receive gift from Flame Ptero 1 time|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Receive gift from Flame Ptero ?? times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Receive gift from Flame Ptero ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Receive gift from Flame Ptero ?? times|r5_name = a sacred vein|r5_gold = 50000|r5_exp = 1500|r5_desc = Receive gift from Flame Ptero 25 times}}
+
+=== ''Collect incomes from Amusement Ride'' ===
+{{Achieve|img = Amusement Ride|r1_name = Banknote collector|r1_gold = 3000|r1_exp = 500|r1_desc = Collect Amusement Ride 20 times|r2_name = Junior goalkeeper|r2_gold = 5000|r2_exp = 500|r2_desc = Collect Amusement Ride 50 times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect Amusement Ride ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect Amusement Ride ?? times|r5_name = ??|r5_gold = ??|r5_exp = ??|r5_desc = Collect Amusement Ride ?? times}}
+
+=== ''Satisfy Wishes at the Amusement Ride'' ===
+{{Achieve|img = AttractionWish|r1_name = Good soul|r1_gold = 1500|r1_exp = 500|r1_desc = Satisfy 15 wishes at the Amusement Ride|r2_name = Good comrade|r2_gold = 2500|r2_exp = 500|r2_desc = Satisfy 50 wishes at the Amusement Ride|r3_name = Joker|r3_gold = 3500|r3_exp = 1000|r3_desc = Satisfy 100 wishes at the Amusement Ride|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Satisfy ?? wishes at the Amusement Ride|r5_name = ??|r5_gold = ??|r5_exp = ??|r5_desc = Satisfy ?? wishes at the Amusement Ride}}
+
+=== Help Moon Dino ===
+{{Achieve|img =MoonHero
+|r1_name = Hero of the moon|r1_gems = 5|r1_exp = 2000|r1_desc = Help Moon Dino}}
+
+=== ''Product and recolt moon graphite units'' ===
+{{Achieve|img = Moon Graphite|r1_name = Frugal|r1_gold = 3000|r1_exp = 500|r1_desc = Product and collect 1000 units of Moon Graphite|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Product and collect ?? units of Moon Graphite|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Product and collect ?? units of Moon Graphite|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Product and collect ?? units of Moon Graphite|r5_name = Infinite reserve|r5_gold = 15000|r5_exp = 2000|r5_desc = Product and collect 100.000 units of Moon Graphite}}
+
+=== ''Investigate Anomalies'' ===
+''2nd bunker (Alien's Shore)''{{Achieve|img = Second Bunker|r1_name = Curiosity is not a bad thing|r1_gold = 2500|r1_exp = 500|r1_desc = Examine 1 time the anomaly of Second Bunker|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Examine ?? times the anomaly of Second Bunker|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Examine ?? times the anomaly of Second Bunker|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Examine ?? times the anomaly of Second Bunker|r5_name = Curiosity is not a bad thing|r5_gold = 10000|r5_exp = 1500|r5_desc = Examine 25 times the anomaly of Second Bunker}}''First Bunker (Alien's Shore)''{{Achieve|img = first Bunker|r1_name = Explore the unknown|r1_gold = 2500|r1_exp = 500|r1_desc = Examine first bunker 1 fois|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Examine first bunker ?? times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Examine first bunker ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Examine first bunker ?? times|r5_name = Explore the Unknown|r5_gold = 10000|r5_exp = 1500|r5_desc = Examine first bunker 25 times}}
+
+=== ''Upgrade buildings to exclusivity'' ===
+The column "gems" should be read as " {{Cost|mysticaldust}} Mystical Dust "{{Achieve|img = chest of gems|r1_name = ??|r1_gems = ??|r1_exp = ??|r1_desc = Upgrade 1 building to exclusivity|r2_name = Connoisseur of all things exclusively|r2_gems = 3|r2_exp = 500|r2_desc = Upgrade 5 buildings to exclusivity|r3_name = ??|r3_gems = ??|r3_exp = ??|r3_desc = Upgrade ?? buildings to exclusivity|r4_name = ??|r4_gems = ??|r4_exp = ??|r4_desc = Upgrade ?? buildings to exclusivity|r5_name = ??|r5_gems = ??|r5_exp = ??|r5_desc = Upgrade 50 buildings to exclusivity}}
+
+=== ''Collect Quokka's coins'' ===
+{{Achieve|img = Quokka'coins|r1_name = ??|r1_gold = ??|r1_exp = ??|r1_desc = Collect ?? Quokka's coins|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect ?? Quokka's coins|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect ?? Quokka's coins|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect ?? Quokka's coins|r5_name = Expert numismatist|r5_gold = ??|r5_exp = ??|r5_desc = Collect 500 Quokka's coins}}
+
+=== ''Collect Income from Flower Shop'' ===
+{{Achieve|img = Flower Shop|r1_name = Accomplished florist|r1_gold = 100|r1_exp = 50|r1_desc = Collect Flower Shop 20 times|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect Flower Shop ?? times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect Flower Shop ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect Flower Shop ?? times|r5_name = Accomplished florist|r5_gold = 500|r5_exp = 200|r5_desc = Collect Flower Shop 500 times}}
+
+=== ''Send villagers to the rainbow swing'' ===
+{{Achieve|img = Rainbow Swing|r1_name = Over the Rainbow|r1_gold = 75|r1_exp = 25|r1_desc = Send the villagers on the rainbow swing 15 times|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Send the villagers on the rainbow swing ?? times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Send the villagers on the rainbow swing ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Send the villagers on the rainbow swing ?? times|r5_name = ??|r5_gold = ??|r5_exp = ??|r5_desc = Send the villagers on the rainbow swing 500 times}}
+
+=== ''Restore the Cradle of the winds (in Marble Fjord)'' ===
+{{Achieve|img =RainbowIcePalace|r1_name = Wrapped in the winds|r1_gold = ??|r1_exp = ??|r1_desc = Restore the Cradle of the winds}}
+
+=== ''Collect a total of frozen rainbows'' ===
+{{Achieve|img = RainbowIce|r1_name = ??|r1_gold = ??|r1_exp = ??|r1_desc = Collect a total of ?? rainbows|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect a total of ?? rainbows|r3_name = Rainbow catcher|r3_gold = 375|r3_exp = 100|r3_desc = Collect a total of 15000 rainbows|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect a total of ?? rainbows
+|r5_name = Rainbow catcher|r5_gold = ??|r5_exp = ??|r5_desc = Collect a total of 100.000 rainbows}}
+
+=== ''Collect {{Cost|eternal ice}}Eternal Ice'' ===
+{{Achieve|img = IceEternalWorkshop|r1_name = Ice master|r1_gold = 1000|r1_exp = 450|r1_desc = Collect 1000 Eternal ice|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect ?? Eternal ice|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect ?? Eternal ice|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect ?? Eternal ice|r5_name = Ice master|r5_gold = ??|r5_exp = ??|r5_desc = Collect 100.000 Eternal ice}}
+
+=== ''Collect revenue generated by the Big ice rink'' ===
+{{Achieve|img = IceEternalRink|r1_name = Iice skating master|r1_gold = 1000|r1_exp = 200|r1_desc = Collect the big ice rink 20 times
+|r2_name = Master of Skates|r2_gold = 2500|r2_exp = 300|r2_desc = Collect the big ice rink 50 times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect the big ice rink ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect the big ice rink ?? times|r5_name = Iice skating master|r5_gold = 25000|r5_exp = 1000|r5_desc = Collect the big ice rink 500 times}}
+
+=== ''Satisfy wishes at Winter Swing'' ===
+{{Achieve|img = IceEternalSwing|r1_name = To the sky|r1_gold = 300|r1_exp = 200|r1_desc = Satisfy wishes of the villagers at the winter swing 15 times
+|r2_name = Fly to the Sky|r2_gold = 500|r2_exp = 350|r2_desc = Satisfy wishes of the villagers at the winter swing 50 times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Satisfy wishes of the villagers at the winter swing ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Satisfy wishes of the villagers at the winter swing ?? times
+|r5_name = To the sky|r5_gold = 1500|r5_exp = 3000|r5_desc = Satisfy wishes of the villagers at the winter swing 500 times}}
+
+=== ''Restore the Athlantean Pantheon'' ===
+{{Achieve|img = Athlantean Pantheon|r1_name = Lord of the cold|r1_gold = ??|r1_exp = ??|r1_desc = Restore the Athlantean Pantheon on marble Fjord}}
+
+=== ''Collect incomes from Zen Studio'' ===
+{{Achieve|img = SpiritRelaxation|r1_name = Harmony champion|r1_gold = 1000|r1_exp = 100|r1_desc = Collect income from zen studio 20 times|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect income from zen studio ?? times|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect income from zen studio ?? times|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect income from zen studio ?? times|r5_name = ??|r5_gold = ??|r5_exp = ??|r5_desc = Collect income from zen studio 500 times}}
+
+=== ''Perform a ritual before Grand Bonfire'' ===
+{{Achieve|img = SpiritBonfire|r1_name = Fire dancer|r1_gold = 750|r1_exp = 250|r1_desc = Perform 15 rituals before the Grand Bonfire|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Perform ?? rituals before the Grand Bonfire
+|r3_name = Fire Spinner|r3_gold = 1500|r3_exp = 500|r3_desc = Perform 75 rituals before the Grand Bonfire|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Perform ?? rituals before the Grand Bonfire|r5_name = Fire dancer|r5_gold = 3000|r5_exp = 1000|r5_desc = Perform 250 rituals before the Grand Bonfire}}
+
+=== ''Restore The Lady of the Seas '' ===
+{{Achieve|img = dame des mers|r1_name = Heritage Guardian|r1_gold = ??|r1_exp = ??|r1_desc = Restore the Lady of the Seas}}
+
+=== ''Collect  {{Cost|runestone}} Runestones'' ===
+{{Achieve|img = SpiritStone|r1_name = Rune master|r1_gold = 1500|r1_exp = 500|r1_desc = Collect 1000 runestones|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Collect ?? runestones|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Collect ?? runestones|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Collect ?? runestones
+|r5_name = ??|r5_gold = 5000|r5_exp = 2000|r5_desc = Collect 100.000 runestones}}
+
+=== ''Make Deals at the Antique Shell'' ===
+{{Achieve|img = NacreCompassBoost|r1_name = Great Seafarer
+|r1_gold = 2500|r1_exp = 150|r1_desc = Make 1 deal at antique shell
+|r2_name = ??|r2_gold = ??|r2_exp = ??|r2_desc = Make ?? deals at antique shell
+|r3_name = Great sailor|r3_gold = 3500|r3_exp = 200|r3_desc = Make 25 deals at antique shell
+|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Make ?? deals at antique shell|r5_name = ??
+|r5_gold = ??|r5_exp = ??|r5_desc = Make ?? deals at antique shell}}
+
+=== ''Get treasures when seafaring'' ===
+{{Achieve|img = Gold Chests|r1_name = ??|r1_gold = ??|r1_exp = ??|r1_desc = Get 1 treasure on the islands when seafaring|r2_name = Famous treasures hunter|r2_gold = 5500|r2_exp = 250|r2_desc = Get 5 treasures on the islands when seafaring|r3_name = ??|r3_gold = ??|r3_exp = ??|r3_desc = Get ?? treasures on the islands when seafaring|r4_name = ??|r4_gold = ??|r4_exp = ??|r4_desc = Get ?? treasures on the islands when seafaring|r5_name = Famous Treasure Seeker|r5_gold = 8000|r5_exp = 400|r5_desc = Get 100 treasures on the islands when seafaring}}
+
+=== ''Shelly's Savior '' ===
+{{Achieve|img = SaveShelley|r1_name = Shelly's Savior|r1_gems=3|r1_exp = 0|r1_desc = For saving Professor's niece from murlords}}
+
+=== ''Matthew's Savior '' ===
+{{Achieve|img = SaveMet|r1_name = Matthew's Savior|r1_gems=5|r1_exp = 0|r1_desc = For saving Professor's brother from the crashed plane}}
+
+=== ''Jessica's Savior '' ===
+{{Achieve|img = SaveJessica|r1_name = Jessica's Savior|r1_gold = ??|r1_exp = ??|r1_desc = For saving Professor's sister-in-law from petrification}}
+
+=== ''Finn's Savior '' ===
+{{Achieve|img = SaveFinn|r1_name = Finn's Savior|r1_gems=9|r1_exp = 0|r1_desc = For saving Professor's nephew from Sorcerer's prison}}
+
+
+== Localization ==
+{{L10n|en = Achievements|fr = Succès|de=Erfolge}}<!--
+{{achieve
+|img=
+|r1_name=|r1_desc=|r1_gems=|r1_gold=|r1_exp=
+|r2_name=|r2_desc=|r2_gems=|r2_gold=|r2_exp=
+|r3_name=|r3_desc=|r3_gems=|r3_gold=|r3_exp=
+|r4_name=|r4_desc=|r4_gems=|r4_gold=|r4_exp=
+|r5_name=|r5_desc=|r5_gems=|r5_gold=|r5_exp=
+}}
+-->
+[[Category:Others]]
+[[Category:Gameplay]]

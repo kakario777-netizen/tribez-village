@@ -1,0 +1,141 @@
+'''Turkey Farm''' produces {{cost|food}} Food.
+
+<gallery>
+TurkeyFarmRegularOnDeal.png|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 18
+*[[Main Building]]: Level 3
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! scope="col" style="width:220px;" |Build / Upgrade Cost
+! scope="col" style="width:100px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |30:00
+| align="left" |{{cost|gem}} 40 {{cost|worker}} 2
+| align="left" |{{cost|exp}} ??
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |2
+| align="right" |1:00
+| align="left" |{{cost|gem}}  2  {{cost|worker}} 2
+| align="left" |{{cost|food}} 20 {{cost|exp}} 20
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |2:00
+| align="left" |{{cost|gem}}  4  {{cost|worker}} 2
+| align="left" |{{cost|food}} 25 {{cost|exp}} 30  
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |3:00
+| align="left" |{{cost|gem}} 6 {{cost|worker}} 2
+| align="left" |{{cost|food}} 25 {{cost|exp}} 30 
+| align="left" |{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="row" width="60px" |Deal
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="2" scope="col" width="85px" |Cost
+! colspan="2" scope="col" width="100px" |Income
+! scope="col" width="85px" |Earn Rate*
+! scope="col" width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|food}} 200 /hr
+|{{cost|gem}} 5
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 100
+|{{cost|food}} 300 /hr
+|{{cost|gem}} 15
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 435
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 150
+|{{cost|food}} 217 /hr
+|{{cost|gem}} 24
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 570
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 220
+|{{cost|food}} 71 /hr
+|{{cost|gem}} 38
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|??
+|??
+|-
+| align="center" |2
+|??
+|??
+|-
+| align="center" |3
+|??
+|??
+|-
+| align="center" |4
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Released with the [[Thanksgiving Update 2013]]
+*Size: {{size|3x3}}
+*Maximum number per island: ??
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Turkey Farm
+|ru=
+|de=Truthahnzucht
+|fr=Élevage de dindes
+|es=Granja de pavos
+|it=Allevamento tacchini
+|pt=
+|ko = 칠면조 농장}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]

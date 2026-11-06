@@ -1,0 +1,223 @@
+[[File:spring.festival.2014.banner.png|center|670px]]
+''Available for Android March 15th 2014, v1.71''
+[[File:spring.festival.2014.update1.png|200px|right]]
+
+==Introduction==
+Take part in a new fascinating contest: help the tribezmen make friends with the leprechauns! Build the Garden and the magical people will reveal the secret of their treasure to you!
+With the addition of the Contest Map, it is now much easier to choose the contest you want to participate in.
+Do not miss out on a chance to get the Amazon Queen’s Magic Totem. It will allow you to house charming tribezwomen in your village!
+*Android launch on 3.15.14 with {{cost|time}} 14 Day Duration
+
+==What's New!==
+*Spring Garden ''(similar to both Winter Glade and Fire Mountain)''
+*New Currency: Clovers, Golden Dinos, and Flower Keys
+*New [[Decos|Decorations]]: Blooming Bush, Lake, Carousel, Congratulations, Flower Cart, Crystal Bush, Stone Machine, Statue of Liberty, Memorial, Pumpkin Quarry, Thinker, Pumpkin Carriage<gallery>
+Crystal bush.PNG
+Congratulations.PNG
+Carousel.PNG
+Lake.png
+Blooming bush.png
+Statue of liberty.PNG
+</gallery>
+*New [[Production]]: Rice Field and Orange Tree
+*New [[Social]]: Dino-Nursery, Bronze Bell
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:50px;"|Image
+! scope="col" style="width:300px;"|New Items for Spring Garden Contest*
+! scope="col" style="width:150px;"|Where to Find
+! scope="col" style="width:125px;"|Damage Points
+|-
+|
+|Snow Drop
+|[[Ancient Bar]]
+|1
+|-
+|
+|Lily of the Valley
+|[[House]]
+|2
+|-
+|
+|Tulip
+|[[Cozy House]]
+|3
+|-
+|
+|Violet
+|[[Mysterious Cave]]
+|4
+|-
+|
+|Narcissus
+|[[Airplane]]
+|5
+|-
+|colspan="4" style="font-size:10px"|*Note: These 5 items for the Spring Garden Contest are only available to drop on the {{cost|island1|20px}} [[Island of the Ancients]]
+|}
+
+==New ''Spring Festival'' Quests! for [[Island of the Ancients]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="145px"|Quest Title
+! scope="col" width="335px"|Requirements to Complete
+! scope="col" width="125px"|Rewards
+! scope="col" width="95px"|When it Appears
+|-
+|[[File:Foresters.hut.quest.png|40px]] Berry Treat
+|
+#Order 10 Long-Term Deals [[Forester's Hut]]
+#Gather food from a [[Berry Bush]] 15 times
+#Collect{{cost|houseincome}}profit from a [[Nice Hut]] 25 times
+|{{cost|gold}} 100<br />{{cost|exp}} 120
+|Launch of Spring Festival
+|-
+|The Secret of Joy
+|
+#Find 4 Blooming Branches in the [[Forester's Hut]]
+#Find 5 bottles with the Scent of Spring in the [[Patch|Fields]]
+#Find 6 Lucky Horseshoes in the [[Quarry]]
+|{{cost|gold}} 200<br />{{cost|exp}} 150
+|Launch of Spring Festival
+|-
+|[[File:Prettybush.png|40px|left]] Flower Fragrance
+|
+#Plant 4 Pretty Bushes
+|{{cost|gold}} 200<br />{{cost|exp}} 50
+|Launch of Spring Festival
+|-
+|[[File:Hats.and.cauldrons.quest.png|40px|left]] Food for Leprechauns
+|
+#Feed 15 Leprechauns
+#Find 5 keys to feeding the leprechauns
+|{{cost|gold}} 200<br />{{cost|exp}} 150<br />''(1 Leprechan Treasure)''
+|After placing pretty bushes
+|-
+|Leprechauns' Garden
+|
+#Complete the competition on the Spring Meadow
+|{{cost|gold}} 1,000<br />{{cost|exp}} 500
+|After The Secret of Joy
+|-
+|Vibrant Spring
+|
+#Find 5 Tulips in [[Cozy House]]
+#Find 5 Lilies of the Valley in a [[House]]
+#Find 5 Snowdrops at the [[Ancient Bar]]
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After The Secret of Joy
+|-
+|Tumult of Colors
+|
+#Find 3 Violets in the [[Mysterious Cave|cave]]
+#Find 3 Narcissus in the [[Airplane]]
+|{{cost|gold}} 300<br />{{cost|exp}} 150
+|After The Secret of Joy
+|-
+|[[File:Activate.commercial.bonus.quest.png|40px]] Spirit Smile
+|
+#Activate the [[Bonuses|Spirit of Affluence]]
+#Order 10 Long-Term Deals at the [[Dino's Lair]]
+|{{cost|gold}} 150<br />{{cost|exp}} 150<br />''(1 leprechaun house base)''
+|After Berry Treat
+|-
+|[[File:Hats.and.cauldrons.quest.png|40px]] Treats for all
+|
+#Feed 200 leprechauns
+|{{cost|exp}} 1,000<br />50 {{cost|magma ball}}<br />50 {{Cost|snowflake}}
+|After Berry Treat
+|-
+|Green House
+|
+#Build a Leprechaun's House
+#Upgrade the Leprechaun's House to level 4
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|After Spirit Smile
+|-
+|[[File:Patch.quest.png|40px|left]] Flower Fragrance
+|
+#Plant 15 [[Patch|Wheat Patches]]
+#Build 6 Flowerbeds
+#Plant 4 Pretty Bushes
+|{{cost|gold}} 160<br />{{cost|exp}} 160<br />''(1 Lily of the Valley)''
+|After Spirit Smile
+|-
+|Small Residence
+|
+#Upgrade the Leprechaun's House to level 2
+|{{cost|gold}} 300<br />{{cost|exp}} 250
+|After placing the Leprechaun House Base
+|-
+|Sparkling Stones
+|
+#Find 5 Topazes in the Leprechaun's Hat
+#Get a {{Cost|golden dino}} Golden Dino by completing the Garden competition
+#Get a {{cost|volcanic dino}} Volcano Dino by competing the Fire Mountain competition
+|{{cost|gold}} 800<br />{{cost|exp}} 300
+|After placing the Leprechaun House Base
+|-
+|[[File:Bushes.clearing.quest.png|40px|left]] People Are Partying
+|
+#Root out 15 bushes or patches of grass
+#Cut down 7 trees
+#Fulfill 25 [[Wish|wishes]] at the [[Ancient Bar]]
+|{{cost|gold}} 170<br />{{cost|exp}} 200<br />1 {{cost|flower key}}
+|After Flower Fragrance
+|-
+|[[File:Cave.quest.png|40px|left]] Hidden Treasure
+|
+#Explore the [[Mysterious Cave|cave]] 10 times
+|{{cost|gold}} 200<br />{{cost|exp}} 200<br />''(1 unknown)''
+|After People are Partying
+|-
+|[[File:House.quest.png|40px|left]] Everybody's Invited to the Party!
+|
+#Collect{{cost|houseincome}}from [[House]] 10 times
+#Collect{{cost|houseincome}}from [[Nice Hut]] 15 times
+|{{cost|gold}} 250<br />{{cost|exp}} 210<br />1 {{cost|flower key}}
+|After Hidden Treasure
+|-
+|[[File:plane.crash.quest.png|40px|left]] In Pursuit of Gold
+|
+#Explore the [[Airplane]] 10 times
+|{{cost|exp}} 230<br />''(2 Horseshoes)''
+|After Everyone is Invited
+|-
+|Walking with Butterflies
+|
+#Build a Lake<br />''(Cost: 350 {{cost|clover}})''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After Vibrant Spring
+|-
+|[[File:Patch.quest.png|40px|left]] Flower Fragrance
+|
+#Plant 3 [[Patch|corn patches]]
+|{{cost|gold}} 200<br />{{cost|exp}} 50
+|After Food for Leprechauns
+|-
+|Pot of Wonder
+|
+#Invite a Leprechaun over<br />''Cost:'' {{cost|gold}} 100 {{cost|time}} 30:00:00
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After 3 corn patches
+|-
+|Four Petals
+|
+#Stockpile {{cost|clover}} 200 Four-Leafed Clovers
+|{{cost|gold}} 2,000<br />{{cost|exp}} 230
+|After Pot of Wonder
+|}
+
+==In Game Dialogue==
+*''Aurora'': "Chief! Great news! A spring festival has come to the island!"
+*''Aurora'': "Even leprechauns have decided to quit their tomfoolery and join the fun on the [[Island of the Ancients]]!"
+*''Aurora'': "Help leprechauns take part in a new competition, celebrate the spring festival with us!"
+*''Aurora'': "Leprechauns get scared so easily! A lot of time pay pass before they show up again"
+*''Aurora'': "Leprechauns will come to your village no more than once every half hour, Chief. Also, they won't show up more than 3 times per day.
+*''Aurora'': "Use the power of Treasure - and the meek leprechauns will answer your call at once!"
+
+==Trivia==
+*This update will require new downloads from the GI server for each island.
+*Reward for updating the game {{cost|gem}} 3
+[[Category:Update]]
+[[Category:Quests]]

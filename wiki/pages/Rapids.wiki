@@ -1,0 +1,101 @@
+[[File:Fishermans_Cove_Rapids.jpg|275px|right]]'''Rapids.''' The place to catch some fish to make soup, caviar, and more.
+
+==Introduction==
+This building is in the starting area of Fisherman's Cove. It provides Perch, Minnows, and other fish needed to build and expand Fisherman's Cove. Increase your luck and raise your maximum bait number in order to catch more fish.
+
+==Requirements==
+*Starts off at level 1 without cost
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! align="center" width="43px" |{{cost|time}}
+! colspan="4" width="211px" |Upgrade Cost
+! colspan="2" width="88px" |Income
+! align="center" width="55px" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="right" |10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|marble}} 100
+| style="padding:6px 2px;" |{{cost|soup}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|marble}} 250
+| style="padding:6px 2px;" |{{cost|soup}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 5
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 450
+| style="padding:6px 2px;" |{{cost|starclay}} 500
+| style="padding:6px 2px;" |{{cost|soup}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! align="center" width="50px" |{{cost|time}}
+! colspan="3" width="92px" |Cost
+!Income*
+|-
+| align="center" |1
+|Harpoon
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 2px;" |{{cost|sand}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|perch}}
+|-
+| align="center" |2
+|Fish net
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|marble}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|minnow}}
+|-
+| align="center" |3
+|Fishing rod
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 120
+| style="padding:6px 2px;" |{{cost|cut marble}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|roach}}
+|-
+| align="center" |4
+|Reel Fishing rod
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|starclay}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|crucian carp}}
+|-
+| colspan="10" style="font-size:10px" |*Boots, cans, and rings may be found randomly. These are used for wishes.  {{Cost|beluga}} Beluga also drop randomly
+|}
+
+==Quests==
+
+==Localization==
+{{L10n|en = Rapids|de=Fischerbrücke}}
+
+==Trivia==
+*Size: {{size|4x4}}
+*Can be found on: {{cost|island9|50px}}
+*This unit is not movable.
+[[Category:Fisherman's Cove]]
+[[Category:Resource Production]]

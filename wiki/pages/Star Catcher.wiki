@@ -1,0 +1,36 @@
+'''Star Catcher''' produces {{cost|starclay}} Starclay.
+
+<gallery>
+StarCatcherRegular.jpg|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 38
+*[[Main Building]]: Level ??
+
+==Cost==
+This costs real money. U.S. $7.99
+
+==Income==
+*{{cost|starclay}} 60  and {{cost|exp}} ?? every 2:00:00.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 4
+
+==Trivia==
+*Size: {{size|2x2}}
+*Build Time: Instant
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} ??
+*Cannot be collected using the tax man, must be harvested manually.
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}} 
+
+==Localization==
+{{l10n
+|en=Star Catcher
+|ru=Уловитель звёздной пыли
+|de=
+|fr=Attrape-poussière d'étoile
+|es=
+|it=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Premium Building Options]]

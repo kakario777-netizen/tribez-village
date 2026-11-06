@@ -1,0 +1,24 @@
+[[File:Shaman.jpg|right|150px]] [[File:ShamanNoMask.png|right|150px]] This somewhat incomprehensible character welcomes you to the Ancestors' Atoll where he resides in a simple hut. He will help you with a drawing of the [[Light House]].
+
+He also turns the pirates into ghosts for stealing the Moon Goddess Necklace on [[Piedmont Lands]]. He also showed up in the [[April Fool's Update 2013|April Fool's Update]] and gives you the time limited quests of the God of Fun.
+
+In [[Island of the Ancients]], he is being chased by Murlods in far east and asks help to chase them away. He will also tell you that the spirits want a beautiful [[Chief's Residence]] and he is also responsible of making gems out of shards in [[Sky Circle]]. He presents these things as requirement for [[Concert Hall]]:<gallery widths="100">
+CostRose.png|Rose
+CostSpark.png|Spark
+CostIceSphere.png|Ice Sphere
+CostSeashell.png|Seashell
+</gallery>In South of the [[Mystery Shore]] he does everything possible to participate in [[Angeline]]'s researchIn [[Alien Shore]], he sets up a secret passage to the [[Mysterious Apparatus]] after you have a moon press. The part of unbreakable rock was removed and the [[Idol]] appeared that used to clear the mist. He also requests a [[Moon House]] and asked it's items required to unlock it.
+
+In [[Murlod Island]], he introduces the way to return [[Flame Petro]] and prevent Cataclysm in many ways, such as activating the Totem of Fiery Spirits.
+
+On almost all the islands, he oversees the construction of buildings where [[Islands of the Athlantis|Athlantis]] involved: The [[Temple of Wisdom]] and [[Pegasus]].
+
+== Trivia ==
+* The Shaman in [[Shaman Shop]] is mask that is exclusively related to Shaman.
+* The Shaman shop [[Wishes|Wish]] mask's texture is slightly different from that of the Shaman.
+* He also appears in [[Theater]] and [[Sky Circle]].
+* His idle animation on [[Alien Shore]] and [[Murlod Island]] is like when on deal on [[Theater]].
+
+== Localization ==
+{{L10n|en = Shaman|fr = Chamane}}
+[[Category:NPC]]

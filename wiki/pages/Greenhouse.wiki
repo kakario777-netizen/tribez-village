@@ -1,0 +1,123 @@
+'''Greenhouse''' produces {{cost|food}} Food. <gallery>
+GreenhouseLevel1.JPG|Level 1
+GreenHouseLevel2.png|Level 2
+</gallery> <gallery>
+
+</gallery> 
+
+==Requirements==
+*[[Level]]: 42
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:145px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:70px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 65
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |00:20
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|Free
+|-
+| align="center" |3
+| align="right" |00:20
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 6
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|Free
+|-
+| align="center" |4
+| align="right" |00:20
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 8
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|Free
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:77px;" |Earn Rate*
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 70
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 100
+|{{cost|food}} 93.3/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 200
+|{{cost|food}} 133.3/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 300
+|{{cost|food}} 100/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 24k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|food}} 66.7/hr
+|{{cost|gem}} ??
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{Cost|island8|30px}}
+*User Comments: Do not buy the Greenhouse when you are looking for quick cheap food.
+
+==Localization==
+{{l10n
+|en=Greenhouse
+|ru=
+|de=Treibhaus
+|fr=Serre
+|es=Invernadero
+|it=Serra
+|zh={{tip|温室|Wēnshì}}
+|ko=온실
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]

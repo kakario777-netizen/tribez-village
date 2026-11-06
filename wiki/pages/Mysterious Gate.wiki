@@ -1,0 +1,149 @@
+
+
+
+
+[[File:Mysteriousgate (2).png|thumb|220x220px|none]]
+
+== Requirements ==
+Level 28
+
+Advanced in [[Seafaring]] : ??
+
+=== Construction ===
+The supplies for this building come from [[Seafaring|Islands of&nbsp;Seafaring]]
+{| class="article-table"
+!Stage
+!{{cost|time}}
+!Restoration Cost
+!{{Cost|worker}}
+!Income
+!{{cost|speed up}}
+|-
+|Construction
+|1.00.00
+|{{Cost|powerbearer}} 30 {{Cost|converter}} 30 {{Cost|	astroscope}} 30
+|20
+|{{Cost|happiness}} 1500
+|{{cost|gem}}
+|-
+|Phase 1
+|2.00.00
+|{{Cost|	converter}} 40 {{Cost|astroscope}} 35 {{Cost|star chart}} 30
+|21
+|{{Cost|exp}} 2000
+|{{Cost|gem}} ??
+|-
+|Phase 2
+|3.00.00
+|{{Cost|astroscope}} 40 {{Cost|star chart}} 35 {{Cost|letter}} 30
+|22
+|{{Cost|exp}} 2500
+|{{Cost|gem}} ??
+|-
+|Phase 3
+|4.00.00
+|{{Cost|star chart}} 45 {{Cost|letter}} 40 {{Cost|symbol of wisdom}} 30
+|23
+|{{Cost|exp}} 3000
+|{{cost|gem}} 40
+|-
+|Phase 4
+|5.00.00
+|{{Cost|powerbearer}} 45 {{Cost|converter}} 45 {{Cost|letter}} 45
+|24
+|{{Cost|exp}} 3500
+|{{cost|gem}} 50
+|-
+|Phase 5
+|6.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|powerbearer}} 40 {{Cost|	athlantean anchor}} 30
+|25
+|{{Cost|exp}} 4000
+|{{Cost|gem}} 60
+|-
+|Phase 6
+|7.00.00
+|{{Cost|astroscope}} 45 {{Cost|symbol of wisdom}} 50 {{Cost|	athlantean anchor}} 30
+|26
+|{{Cost|exp}} ??
+|{{Cost|gem}} 70
+|-
+|Phase 7
+|8.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|mysterious amulet}} 50 {{Cost|	pegasus feather}} 35
+|27
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 80
+|-
+|Phase 8
+|9.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|mysterious amulet}} 50 {{Cost|	pegasus feather}} 40
+|28
+|{{Cost|exp}} ??
+|{{Cost|gem}} 90
+|-
+|Phase 9
+|10.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|mysterious amulet}} 50 {{Cost|	pegasus feather}} 45
+|29
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 100
+|-
+|Phase 10
+|10.00.00
+|{{Cost|	athlantean anchor}} 50 {{Cost|staff of power}} 50 {{Cost|astro compass}} 50
+|30
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 50
+|-
+|Phase 11
+|10.00.00
+|{{Cost|letter}} 50 {{Cost|	victory wreath}} 50 {{Cost|astro compass}} 55
+|31
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 100
+|-
+|Phase 12
+|10.00.00
+|{{Cost|star chart}} 50 {{Cost|staff of power}} 55 {{Cost|astro compass}} 60
+|32
+|{{Cost|exp}} 6000
+|{{Cost|gem}} 100
+|-
+|Phase 13
+|10.00.00
+|{{Cost|astroscope}} 55 {{Cost|	victory wreath}} 60 {{Cost|astro compass}} 60
+|33
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 100
+|-
+|Phase 14
+|10.00.00
+|{{Cost|	converter}} 60 {{Cost|staff of power}} 60 {{Cost|astro compass}} 60
+|34
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 100
+|-
+|Phase 15
+|10.00.00
+|{{Cost|powerbearer}} 100 {{Cost|	victory wreath}} 100 {{Cost|astro compass}} 100
+|35
+|{{Cost|exp}} 6000
+|{{Cost|gem}} 100
+|-
+|Final Quest
+|24.00.00
+|{{Cost|symbol of wisdom}} 40 {{Cost|	pegasus feather}} 40 {{Cost|astro compass}} 40
+|12
+|{{Cost|exp}} 1000
+|{{Cost|gem}} 238
+|}
+Total resources invested for this construction :
+
+{{Cost|powerbearer}} 215 {{Cost|converter}} 175 {{Cost|	astroscope}} 205 {{Cost|star chart}} 160 {{Cost|letter}} 150 {{Cost|symbol of wisdom}} 320 {{Cost|	athlantean anchor}} 110 {{Cost|mysterious amulet}} 150 {{Cost|	pegasus feather}} 160 {{Cost|staff of power}} 165 {{Cost|	victory wreath}} 210 {{Cost|astro compass}} 420
+
+== Localization ==
+{{L10n|en = Mysterious Gate|de = Rätselhaftes Tor|fr = Porte mystère}}
+[[Category:Seafaring]]
+[[Category:Advanced Monument]]
+[[Category:Social Buildings]]

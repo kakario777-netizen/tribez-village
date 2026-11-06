@@ -1,0 +1,36 @@
+'''School.'''<gallery width="250" orientation="[right]">
+SchoolRegular.jpg|Regular
+SchoolElite.png|Elite
+SchoolExclusive.png|Exclusive
+
+</gallery>
+
+==Requirements==
+*[[Level]]: 12
+*[[Main Building]]: Level 2
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Gather 5 tablets from [[Cozy House]] and [[Altar of Feelings]].
+
+==Construction==
+*Build: {{cost|time}} 2:00:00 {{cost|food}} 200 {{cost|stone}} 200 {{cost|gold}} 1,000 {{cost|worker}} 2 - {{cost|speed up}} Speed Up! {{cost|gem}} 4
+**Income: {{cost|happy}} 400 {{cost|exp}} 50
+
+==Trivia==
+*Size: {{size|3x2}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=School
+|ru=Школа
+|de=Schule
+|fr=École
+|es=Colegio
+|it=Scuola
+|zh=学校
+|ko=학교
+|ja=学校
+|pt=Escola
+}}
+[[Category:Social Buildings]]

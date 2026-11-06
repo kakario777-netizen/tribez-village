@@ -1,0 +1,322 @@
+'''Salmon House ''' Adds 1-5 villagers.
+<gallery width="250" orientation="[right]">
+SalmonHouseLevel1.png|right|Level 1
+SalmonHouseLevelElite.jpg|right|Elite
+SalmonHouseLevelExclusive.jpg|right|Exclusive
+</gallery>
+==Requirements==
+*[[Level]]: 76
+*[[Main Building]]: Level 1
+
+==Construction==
+The requirements to build Salmon Houses differ according to how many have been built. Second, third, etc, Salmon Houses cost more both to build and upgrade than the first one. The information in the table below applies only to the first Salmon House which you build.
+
+The number of Salmon Houses you can build is equal to the level of your Main Building on Fisherman's Cove. Similarly, in order to upgrade the Main House you must have the maximum allowed Salmon Houses all upgraded to Level 5.
+
+'''NOTE:'''  '''''Table below has one extra worker. A fully upgraded Salmon House only provides 4 workers.'''''
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:170px;" |Build / Upgrade Cost
+! scope="col" style="width:50px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 200
+| style="padding:6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px;" |{{cost|food}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 2
+| align="left" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 10
+|-
+| align="center" |2
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 100
+| style="padding:6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px;" |{{cost|food}} 125
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 5
+| align="left" | {{cost|worker}} 1 
+| align="left" |{{cost|gem}} 3
+|-
+| align="center" |3
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 150
+| style="padding:6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px;" |{{cost|food}} 225
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 15
+| align="left" |{{cost|worker}} 1 ??
+| align="left" |{{cost|gem}} 5
+|-
+| align="center" |4
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 200
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|food}} 225
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 15
+| align="left" |{{cost|worker}} 1 ??
+| align="left" |{{cost|gem}} 8
+|-
+| align="center" |5
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 250
+| style="padding:6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px;" |{{cost|food}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|soup}} 20
+| align="left" |{{cost|worker}} 1 ??
+| align="left" |{{cost|gem}} 10
+|-
+|Elite
+|{{cost|gem}} 33
+|
+|
+|
+|
+|{{cost|worker}} 1
+|
+|-
+|Exclusive
+|{{cost|gem}} 50
+|
+|
+|
+|
+|{{cost|worker}} 1
+|
+|}<br />
+{| class="wikitable"
+|+
+!LVL
+! rowspan="2" |1
+! rowspan="2" |2
+! rowspan="2" |3
+! rowspan="2" |4
+! rowspan="2" |5
+|-
+!House
+|-
+!#2
+|{{cost|worker}} 1
+|{{cost|food}} ?
+|{{cost|food}} ?
+|{{cost|food}} ?
+|{{cost|food}} ?
+|-
+!#3
+|{{cost|worker}} 1
+|{{cost|food}} ?
+|{{cost|food}} ?
+|{{cost|food}} ?
+|{{cost|food}} ?
+|-
+!#4
+|{{cost|worker}} 1
+|{{cost|food}} 500<br />
+{{cost|fabric}} 600<br />
+{{cost|soup}} 30
+|{{cost|food}} 550<br />
+{{cost|fabric}} 650<br />
+{{cost|soup}} 35
+|{{cost|food}} 650<br />
+{{cost|fabric}} 750<br />
+{{cost|soup}} 40
+|{{cost|food}} 750<br />
+{{cost|fabric}} 1.0k<br />
+{{cost|soup}} 50
+|-
+!#5
+|{{cost|worker}} 1
+|{{cost|food}} 600<br />
+{{cost|glass}} 650<br />
+{{cost|shellfish}} 25
+|{{cost|food}} 650<br />
+{{cost|glass}} 700<br />
+{{cost|shellfish}} 30
+|{{cost|food}} ?<br />
+{{cost|glass}} ?<br />
+{{cost|shellfish}} ?
+|{{cost|food}} 1.0k<br />
+{{cost|glass}} 1.2k<br />
+{{cost|shellfish}} 50
+|-
+!#6
+|{{cost|worker}} 1
+|{{cost|food}} 650<br />
+{{cost|wool}} 700<br />
+{{cost|shellfish}} 40
+|{{cost|food}} 700<br />
+{{cost|wool}} 750<br />
+{{cost|shellfish}} 45
+|{{cost|food}} 750<br />
+{{cost|wool}} 800<br />
+{{cost|shellfish}} 50
+|{{cost|food}} 1.1k<br />
+{{cost|wool}} 1.3k<br />
+{{cost|shellfish}} 60
+|-
+!#7
+|{{cost|worker}} 1
+|{{cost|food}} 650<br />
+{{Cost|copper}} 750<br />
+{{cost|shellfish}} 50
+|{{cost|food}} 700<br />
+{{Cost|copper}} 800<br />
+{{cost|shellfish}} 55
+|{{cost|food}} 850<br />
+{{cost|copper}} 850<br />
+{{cost|shellfish}} 60
+|{{cost|food}} 1.2k<br />
+{{Cost|copper}} 1.3k<br />
+{{cost|shellfish}} 75
+|-
+!#8
+| align="center" |{{cost|worker}} ?<br />
+{{cost|food}} ?<br />
+{{cost|paint}} ?<br />
+{{cost|caviar}} ?
+| align="center" |{{cost|worker}} ?<br />
+{{cost|food}} ?<br />
+{{cost|paint}} ?<br />
+{{cost|caviar}} ?
+| align="center" |{{cost|worker}} 9<br />
+{{cost|food}} 800<br />
+{{cost|paint}} 850<br />
+{{cost|caviar}} 40
+| align="center" |{{cost|worker}} 9<br />
+{{cost|food}} 850<br />
+{{cost|paint}} 900<br />
+{{cost|caviar}} 45
+| align="center" |{{cost|worker}} 10<br />
+{{cost|food}} 1300<br />
+{{cost|paint}} 1500<br />
+{{cost|caviar}} 50
+|-
+!#9
+| align="center" |{{cost|worker}} 9<br />
+{{cost|food}} 900<br />
+{{cost|coal}} 1000<br />
+{{cost|caviar}} 55
+| align="center" |{{cost|worker}} ?<br />
+{{cost|food}} ?<br />
+{{cost|coal}} ?<br />
+{{cost|caviar}} ?
+| align="center" |{{cost|worker}} ?<br />
+{{cost|food}} ?<br />
+{{cost|coal}} ?<br />
+{{cost|caviar}} ?
+| align="center" |{{cost|worker}} ?<br />
+{{cost|food}} ?<br />
+{{cost|coal}} ?<br />
+{{cost|caviar}} ?
+| align="center" |{{cost|worker}} ?<br />
+{{cost|food}} ?<br />
+{{cost|coal}} ?<br />
+{{cost|caviar}} ?
+|-
+!#10
+|{{cost|worker}} 1
+|
+|
+|
+|
+|-
+!#11
+|{{cost|worker}} 1
+|
+|
+|
+|
+|-
+!#12
+|{{cost|worker}} 1
+|
+|
+|
+|
+|-
+!#13
+|{{cost|worker}} 1
+|
+|
+|
+|
+|-
+!#14
+|{{cost|worker}} 1
+|{{cost|food}} 3000<br />
+{{cost|moon graphite}} 2500<br />
+{{cost|pearl}} 55
+|{{cost|food}} ?<br />
+{{cost|moon graphite}} ?<br />
+{{cost|pearl}} ?
+|{{cost|food}} ?<br />
+{{cost|moon graphite}} 3000<br />
+{{cost|pearl}} 65
+|{{cost|food}} 3500<br />
+{{cost|moon graphite}} 3500<br />
+{{cost|pearl}} 75
+|}<br />
+
+==Tax Income==
+All houses provide the same income, depending on their level
+{| class="article-table" cellspacing="1" cellpadding="1"
+!Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+!
+|-
+| align="center" |1
+| align="right" |1:00:00
+| align="left" |{{cost|bait}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{Cost|gold|20px}} 500
+|-
+| align="center" |2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|bait}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|{{Cost|gold|20px}} 500
+|-
+| align="center" |3
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|bait}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{Cost|gold|20px}} 500
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|bait}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 750
+|{{Cost|gold|20px}} 500
+|-
+| align="center" |5
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|bait}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+|{{Cost|gold|20px}} 500
+|-
+| align="center" |Elite
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|bait}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|
+|-
+| align="center" |Exclusive
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|bait}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|
+|}
+Since part of the income from the houses is in the form of baits, when your gauge is full you cannot collect the houses.
+
+To be able to collect you have to fish
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ??
+*Available on these islands: {{cost|island9|30px}}
+
+== Localization ==
+{{L10n|en = Salmon House|fr = Maison du saumon|de=Lachshaus}}
+[[Category:Fisherman's Cove]]
+[[Category:Houses]]

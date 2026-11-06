@@ -1,0 +1,157 @@
+'''Bay.''' The place to catch some fish to make shellfish at the [[Fish Shop]]
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''<gallery>
+Bay.png|Bay
+</gallery>
+
+==Introduction==
+This building is in the World Eye Bay of Fisherman's Cove. It provides Tuna, Salmon, Flounder, Codfish and Manta Ray needed to build and expand Fisherman's Cove. Increase your luck and raise your maximum bait number in order to catch more fish.
+
+==Requirements==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="95px" |Stage [[File:StepProgress_green.png|15px]][[File:StepProgress_blue.png|15px]][[File:StepProgress_gray.png|15px]]
+! width="43px" |{{cost|time}}
+! colspan="4" width="220px" |Bay Restoration Cost
+! width="49px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+|Phase 1
+|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|coral}} 500
+| style="padding:6px 2px;" |{{cost|soup}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+|{{cost|gem}} ?
+|-
+|Phase 2
+|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|coral}} 100
+| style="padding:6px 2px;" |{{cost|soup}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+|{{cost|gem}} ?
+|-
+|Phase 3
+|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|coral}} 100
+| style="padding:6px 2px;" |{{cost|soup}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+|{{cost|gem}} ?
+|- style="background-color:#aadd99;"
+|'''Total'''
+|3:00:00
+|{{cost|food}} 1,000
+|{{cost|coral}} 700
+|{{cost|soup}} 40
+|
+|{{cost|exp}} ?
+|{{cost|gem}} ?
+|}
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="43px" align="center" |{{cost|time}}
+! colspan="4" width="211px" |Upgrade Cost
+! colspan="2" width="88px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="right" |10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|fabric}} 750
+| style="padding:6px 2px;" |{{cost|shellfish}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 950
+| style="padding:6px 2px;" |{{cost|glass}} 1.0k
+| style="padding:6px 2px;" |{{cost|shellfish}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1.5k?
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1.3k
+| style="padding:6px 2px;" |{{cost|wool}} 1.1k
+| style="padding:6px 2px;" |{{cost|shellfish}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1.5k
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 0
+|{{cost|gem}} 40
+|- style="background-color:#aadd99;"
+|Total
+| align="right" |7:10:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 3.15k
+|
+| style="padding:6px 2px;" |{{cost|shellfish}} 30
+|
+|{{cost|exp}} ??
+|{{cost|gold}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+!|Deal
+! width="50px" align="center" |{{cost|time}}
+! colspan="3" width="92px" |Cost
+!Income*
+|-
+| align="center" |1
+|Harpoon
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 90
+| style="padding:6px 2px;" |{{cost|coral}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|tuna}}
+|-
+| align="center" |2
+|Fish net
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 120
+| style="padding:6px 2px;" |{{cost|fabric}} 90
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|salmon}}
+|-
+| align="center" |3
+|Fishing rod
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|glass}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|flounder}}
+|-
+| align="center" |4
+|Reel Fishing rod
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 180
+| style="padding:6px 2px;" |{{cost|wool}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|codfish}}
+|-
+| colspan="10" style="font-size:10px" |*Boots, cans, and rings may be found randomly. These are used for wishes. {{cost|manta ray}} Manta Rays also drop randomly
+|}
+
+==Quests==
+
+==Localization==
+{{L10n|en=Bay|de=Seitenarm}}
+==Trivia==
+*Size: {{size|4x4}}
+*Can be found on: {{cost|island9|50px}}
+*This unit is not movable.
+[[Category:Fisherman's Cove]]
+[[Category:Resource Production]]
+[[Category:Info needed]]

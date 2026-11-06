@@ -1,0 +1,462 @@
+{{islands}}
+
+==Introduction==
+*Home Base[[File:Island1 owned.png|right|400px]]
+*[[Island of the Ancients Quests]]
+*[[Aurora]] the daughter of the tribe starts off the quests to test if you are qualified to be chief of the tribe.
+
+== Initial Dialogues ==
+Aurora: Greetings, stranger! The Great Spirits have promised to send this tribe a new chief! Could it be you?
+
+Aurora: I am Aurora, daughter of Summer Wind, chief of the neighbouring tribe. I am tasked with verifying that you are indeed the one sent to us by the Spirits!
+
+Professor: Come in, come in, this is the professor. Are you on location? Excellent, then the crossing was successful! You should go ahead and make nice with the locals. I'm sure they'll be very useful.
+
+Aurora: Allow me to tell you about our life here. This way I'll also find out if you're capable of ruling over a whole tribe!
+
+''Tutorial for the basics continues - gathering food from berry bush, gathering wood by cutting trees, building residential buildings and collecting income, building a patch and growing food. ''
+
+==Initial Resources==
+*{{cost|gold|25px}} 800 Gold
+*{{cost|food|25px}} 80 Food
+*{{cost|gem|25px}} 10 Gems
+*{{cost|worker|25px}} 1
+* 150 Warehouse capacity
+
+<!-- report that starting gold is 500, not 800 -- needs confirmation -->
+==Territories==
+There are total of 31 (possibly more, needs to be updated) locked areas on this Island:
+[[File:Island of the Ancients territories.png|Island of  the Ancients hawk's eye view with territories.|650px|center|link=]]
+{| class="article-table"
+!align="center"|{{tip|#|Index}}
+!Name*
+!Coordinates**
+!Size
+!Cost: {{cost|gold}} 
+!{{Cost|worker}}
+!{{Cost|time}}
+!or {{cost|gem}}
+|-
+|align="center"|1
+|Airplane Area
+|(25, 0)
+|14x30
+|{{cost|gold}} 10,000
+|3
+|9:00:00
+|{{cost|gem}} 100
+|-
+|align="center"|2
+|Dark Forest
+|(25, 18)
+|10x12
+|{{cost|gold}} 5,500
+|2
+|3:00:00
+|{{cost|gem}} 70
+|-
+|align="center"|3
+|Tiger's Area
+|(6, 30)
+|10x25
+|{{cost|gold}} 10,000
+|5
+|21:00:00
+|{{cost|gem}} 90
+|-
+|align="center"|4
+|Murlod Forest
+|(35, 18)
+|10x12
+|{{cost|gold}} 7,500
+|2
+|6:00:00
+|{{cost|gem}} 80
+|-
+|align="center"|5
+|Sacred Grove
+|(16, 30)
+|9x11
+|{{cost|gold}} 30,000
+|4
+|15:00:00
+|{{cost|gem}} 120
+|-
+|align="center"|6
+|Hermit's Hut
+|(25, 30)
+|10x11
+|{{cost|gold}} 30,000
+|
+|
+|{{cost|gem}} 130
+|-
+|align="center"|7
+|Raft Area
+|(35, 30)
+|15x18
+|{{cost|gold}} 15,000
+|
+|
+|{{cost|gem}} 110
+|-
+|align="center"|8
+|Hunting Area
+|(16, 41)
+|9x13
+|{{cost|gold}} 45,000
+|5
+|24.00.00
+|{{cost|gem}} 130
+|-
+|align="center"|9
+|Murlod Area
+|(25, 41)
+|10x13
+|{{cost|gold}} 50,000
+|5
+|24.00.00
+|{{cost|gem}} 150
+|-
+|align="center"|10
+|Alien Statue Area
+|(39, 0)
+|13x8
+|{{cost|gold}} 1,500,000
+|5
+|24.00.00
+|{{cost|gem}} 150
+|-
+|align="center"|11
+|2 [[Mysterious Circle]] Area
+|(39, 8)
+|18x10
+|{{cost|gold}} 600,000
+|5
+|24.00.00
+|{{cost|gem}} 120
+|-
+|align="center"|12
+|Pilot's Camp Area
+|(45, 18)
+|16x12
+|{{cost|gold}} 400,000
+|5
+|24.00.00
+|{{cost|gem}} 120
+|-
+|align="center"|13
+|Circus Area
+|(50, 30)
+|10x18
+|{{cost|gold}} 500,000
+|5
+|24.00.00
+|{{cost|gem}} 120
+|-
+|align="center"|14
+|1 [[Mysterious Circle]] Area
+|(60, 30)
+|12x18
+|{{cost|gold}} 600,000
+|
+|
+|{{cost|gem}} 140
+|-
+|align="center"|15
+|Alchemist Area ''(fogged) /'' Territory west of the waterfall
+|(18, 54)
+|17x20
+|{{cost|gold}} 3,500,000
+|5
+|24.00.00
+|{{cost|gem}} 160
+|-
+|align="center"|16
+|Waterfall Area
+|(35, 48)
+|15x23
+|{{cost|gold}} 1,500,000
+|5
+|24.00.00
+|{{cost|gem}} 150
+|-
+|align="center"|18
+|''area 18''
+|(50, 48)
+|22x15
+|{{cost|gold}} 1,200,000
+|5
+|24.00.00
+|{{cost|gem}} 100
+|-
+|align="center"|19
+|Old Mine Area
+|(52, 0)
+|16x8
+|{{cost|gold}} 8,000,000
+|
+|
+|{{cost|gem}} 140
+|-
+|align="center"|20
+|''area 20''
+|(57, 8)
+|16x10
+|{{cost|gold}} 4,000,000
+|5
+|24.00.00
+|{{cost|gem}} 120
+|-
+|align="center"|21
+|Idol Area
+|(61, 18)
+|17x12
+|{{cost|gold}} 5,500,000
+|
+|
+|{{cost|gem}} 125
+|-
+|align="center"|22
+|Portal Area ''(semi-fogged)''
+|(72, 30)
+|13x21
+|{{cost|gold}} 6,500,000
+|
+|
+|{{cost|gem}} 135
+|-
+|23
+|Teleportation Area (exists south of territory 15)
+|
+|5x11
+|Complete quest ''"Packing for the Journey"''
+|
+|
+|None
+|-
+|24
+|Cherry Valley Territory (exists south of territory 16)
+|
+|13x14
+|{{Cost|coin}} 5000
+{{Cost|mercury}} 20 (from Patch)
+
+{{Cost|magnet}} 15 (from Mysterious Cave)
+|4
+|6.00.00
+|{{Cost|gem}} 150
+|-
+|25
+|Mysterious Woods Territory (exists south of territory 24)
+|
+|
+|{{Cost|coin}} 6000
+{{Cost|complex lens}} 25 (from Dino's Lair) 
+
+{{Cost|glass dust}} 40 (from Ancient Bars) 
+|5
+|20.00.00
+|{{Cost|gem}} 200
+|-
+|26
+|Lost Shore Territory
+(exists south of territory 25)
+|
+|
+|{{Cost|coin}} 100,000
+{{Cost|courage stone}} 25
+
+{{Cost|knowledge stone}} 15
+
+{{Cost|tenacity stone}} 10
+|5
+|3:00:00
+|{{Cost|gem}} 80
+|-
+|27
+|Ancient Forest
+(exists east of territory 26)
+|
+|
+|{{Cost|coin}} 200,000
+{{Cost|courage stone}} 75
+
+{{Cost|knowledge stone}} 60
+
+{{Cost|tenacity stone}} 50
+|8
+|
+|{{Cost|gem}} 250
+|-
+|28
+|Abandoned Valley
+(exists east of territory 26)
+|
+|
+|{{Cost|coin}} 250,000
+{{Cost|courage stone}} 150
+
+{{Cost|knowledge stone}} 100
+
+{{Cost|tenacity stone}} 75
+|7
+|5.00.00
+|{{Cost|gem}} 220
+|-
+|29
+|Forsaken Lands Territory (exists east of area 18)
+|
+|
+|{{Cost|coin}} 1,000,000
+|6
+|30:00:00
+|{{Cost|gem}} 130
+|-
+|30
+|River Country territory
+(exists east of territory 29)
+|
+|
+|{{Cost|coin}} 750,000
+{{Cost|stone of duty}} 25
+
+{{Cost|stone of comfort}} 20
+|
+|
+|{{Cost|gem}} 210
+|-
+|31
+|Thick Forest territory
+(exists south of territory 29)
+|
+|
+|{{Cost|stone of duty}} 250
+{{Cost|stone of comfort}} 300
+
+{{Cost|stone of defense}} 150
+|8
+|56:00:00
+|{{Cost|gem}} 150
+|-
+|32
+|Mild Slope 
+|
+|
+|{{Cost|stone of duty}} 30
+{{Cost|stone of comfort}} 45
+
+{{Cost|stone of defense}} 20
+|7
+|42:00:00
+|{{Cost|gem}} 140
+|-
+|33
+|Secret Shelter 
+|
+|
+|{{Cost|stone of duty}} 100
+{{Cost|stone of comfort}} 120
+
+{{Cost|stone of defense}} 50
+|7
+|49:00:00
+|{{Cost|gem}} 170
+|-
+|34
+|Evergreen Hills
+|
+|
+|{{Cost|stone of duty}} 1000
+{{Cost|stone of comfort}} 1000
+
+{{Cost|stone of defense}} 750
+|8
+|64:00:00
+|{{Cost|gem}} 140
+|-
+| 35?
+|Territory with the mist Idol 
+(beyond the horizon quest) 
+|
+|
+|{{Cost|coin}} 7,000,000<br />
+|5
+|24:00:00
+|{{Cost|gem}} 140
+|-
+! colspan="3" scope="row" align="right" |Total:
+|85x74
+|{{cost|gold}} 36,214,000
+|
+|
+|{{cost|gem}} 3,950
+|-
+| colspan="8" style="font-size:10px;" | *Italicized '''Name''' is based on it's index. Otherwise, they are based on events that happens in that area.<br />**'''Coordinates''' are based on the map's coordinates.
+|}
+
+==Indigenous Spawning Debris==
+<gallery orientation="square" widths="120" hideaddbutton="true">
+chop.down.trees.quest.png|Forest Fruit Trees
+big.tree.quest.png|Big Tree<br />(does not respawn after chop down)
+pick.berries.quest.png|Wild Berry Bushes
+mushrooms.quest.png|Wild Mushrooms
+</gallery>
+
+==Basic Monuments==
+Basic monuments can simply be explored or built once.<gallery orientation="square" widths="100" hideaddbutton="true">
+Cropcircle.PNG|Mysterious Circle|link=Mysterious Circle
+bridge.quest.png|Bridge|link=Bridge
+raft.quest.png|Raft|link=Raft
+idol.quest.png|Idol|link=Idol
+Air_Balloon.png|Hot Air Balloon<br /> ''(limited)''|link=Hot Air Balloon
+</gallery>
+
+==Advanced Monuments==
+Advanced Monuments can be explored several times, mostly in exchange for resources. These monuments may also provide you resources.<gallery orientation="square" widths="100" hideaddbutton="true" navigation="true">
+cave.quest.png|Mysterious Cave|link=Mysterious Cave
+plane.crash.quest.png|Airplane|link=Airplane
+alchemist.house.quest.png|Alchemist House|link=Alchemist House
+Alien_Statue2.jpg|Alien Statue (blue)|link=Alien Statue
+pilots.camp.quest.png|Pilot's Camp|link=Pilot's Camp
+portal.arch.quest.png|Portal Arch|link=Portal Arch
+giant.octopus.quest.png|Giant Octopus|link=Giant Octopus
+old.mine.quest.png|Old Mine|link=Old Mine
+sakura.quest.png|Sakura|link=Sakura
+</gallery>
+[[File:Locomotive.PNG|thumb|1x1px]]
+
+==Wonders==
+Deals can be ordered at Wonders after their restoration.<gallery orientation="square" widths="100" hideaddbutton="true" navigation="true">
+Circus.quest.png|Circus|link=Circus
+Stonehenge.quest.png|Stonehenge|link=Stonehenge
+alchemist.pit.quest.png|Alchemist Pit|link=Alchemist Pit
+Wishing_Fountain_final_phase_level_4.png |Wishing Fountain|link=Wishing Fountain
+Lady of the seas stage 15 level 4.png|Lady of the Seas|link=Lady of the Seas
+Forester shed.png|Forester's Shed|link=Forester's Shed
+</gallery>
+
+==Trivia==
+
+*Originally there were 22 locked areas on this island based on in-game data. For some reason, ''area 17'' is missing or merged to other areas.
+*More areas in different updates.
+* It is the only island that can produce the following resources:
+**Sun Tiles using [[Sun Tree]]
+**Rune stones using [[Tree of Dreaming]]
+**Jewels using [[Faceting Shop]]
+
+==Localization==
+{{l10n
+|en=Island of the Ancients
+|ru={{tip|Остров Древних|Ostrov Drevnikh}}
+|de=Insel der Antike
+|fr=Île des ancêtres
+|es=Isla de los Antiguos
+|it=Isola deglI Antichi
+|zh={{tip|古岛|Gǔ Dǎo}}
+|ko={{tip|고대 섬|Godae Seom}}
+|ja={{tip|古代の島|Kodai no Shima}}
+|pt=Ilha dos Anciãos
+}}
+[[Category:Island of the Ancients]]
+[[Category:Amber villas]]

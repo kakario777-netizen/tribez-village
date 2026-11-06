@@ -1,0 +1,113 @@
+[[File:Island1 owned.png|right|300px]]
+== {{cost|island1|25px}} '''[[Island of the Ancients]]'''==
+*[[Main Building]]: (lvl. 12) '''''(MAX)'''''
+*[[Warehouse]]: 4500
+*[[Expansions]]: 17 of 21
+*[[Zeppelin Harbor|Zeppelins]]: {{cost|zeppelin|20px}}{{cost|zeppelin|20px}}{{cost|zeppelin|20px}}
+*[[Bridge|Bridges Restored]]: 2 of 2 '''''(MAX)'''''
+*'''''Island Last Update: ''06.27.13'''
+
+==== [[File:Houses active.png|25px]] '''[[Houses]]'''====
+*3/3 [[Hut]] - 3x (lvl. 4)
+*3/3 [[Nice Hut]] - 3x (lvl. 4)
+*3/3 [[House]] - 3x (lvl. 4)
+*3/3 [[Cozy House]] - 3x (lvl. 4)
+*3/3 [[Cottage]] - 3x (lvl. 4)
+*3/3 [[Mansion]] - 3x (lvl. 4)
+*3/3 [[Villa]] - 3x (lvl. 4)
+*3/3 [[Household]] - 3x (lvl. 4)
+*3/3 [[Coral Household]] - 3x (lvl. 4)
+*3/3 [[Fortress House]] - 3x (lvl. 4)
+*3/3 [[Tower House]] - 3x (lvl. 4)
+*3/3 [[Mud House]] - 3x (lvl. 1)
+*2/3 [[Mushroom House]] - 2x (lvl. 1)
+
+==== [[File:Industry active.png|25px]] '''[[Production|Production Buildings]]'''====
+*5/6 [[Patch]] - 5x (lvl. 4)
+*5x [[Forester's Hut]] - 5x (lvl. 4)
+*18x [[Warehouse]] - 18x (lvl. 3)
+*6x [[Quarry]] - 6x (lvl. 4)
+*5/5 [[Coffee Tree]]
+*5x [[Lumber Mill]] - 5x (lvl. 4)
+*3x [[Stone Processing Mill]] - 3x (lvl. 4)
+*4x [[Pig Farm]] - 4x (lvl. 4)
+*1/1 [[Zeppelin Harbor]] - 1x (lvl. 3)
+*2x [[Marble Processing Mill]] - 2x (lvl. 4)
+*3x [[Defensive Tower]]
+*2x [[Laboratory]] - 2x (lvl. 4)
+*2x [[Paint Factory]] - 1x (lvl. 4) 1x IP
+
+==== [[File:Business active.png|25px]] '''[[Trade|Trade Buildings]]'''====
+*2x [[Ancient Bar]] - 2x (lvl. 4)
+*6x [[Dino's Lair]] - 6x (lvl. 4)
+*4x [[Bathhouse]] - 4x (lvl. 4)
+*8x [[Trading Post]] - 8x (lvl. 4)
+*4x [[Shaman Shop]] - 4x (lvl. 4)
+*2x [[Theater]] - 2x (lvl. 4)
+*4x [[Sweets Shop]] - 4x (lvl. 4)
+*2x [[Hotel]] - 2x (lvl. 4)
+*3x [[Volleyball Court]] - 3x (lvl. 4)
+*3x [[Coliseum]] - 3x (lvl. 4)
+*1x [[Spa]] - 1x (lvl. 4)
+
+==== [[File:Misc active.png|25px]] '''[[Social|Social Buildings]]'''====
+*21/21 [[Cauldron]]
+*3/3 [[Cafeteria]]
+*1/1 [[Altar of Feelings]]
+*2x [[School]]
+*3/3 [[Museum]]
+*1/1 [[Tax|Tax Building]] (lvl. 1)
+*1x [[Post Office]]
+*1x [[Police]]
+*2x [[Recruitment Office]]
+*1x [[Hospital]]
+*1x [[Observatory]]
+*3/3 [[Curia]]
+
+==== [[File:Stonehenge.png|25px]] '''Notable Wonders to Explore'''====
+*[[Mysterious Cave]]
+*[[Airplane]]
+*[[Stonehenge]] (lvl. 4)
+*[[Pilot's Camp]]
+*[[Mysterious Circle]]s - ''(complete)''
+*[[Circus]] (lvl. 4)
+*[[Hot Air Balloon]] ''(Launched and gone... )''
+*[[Idol]] ''(ritual complete, idol ACTIVE)''
+*[[Alien Statue]] ''(complete)''
+*[[Alchemist House]] ''(complete)''
+*[[Alchemist Pit]] ''(needs quest)''
+*[[Old Mine]] ''(needs quest)''
+*[[Giant Octopus]] ''(needs quest)''
+
+==== [[File:Decor active.png|25px]] '''Notable Decorations and Shops'''====
+*1x Pretty Flowerbed {{cost|gem}} 3
+*1x Well {{cost|gem}} 5
+*1x Statue {{cost|gem}} 5
+*1x Decorative Bush {{cost|gem}} 6
+*2x Scarecrow ''-70%'' {{cost|gem}} 2x2
+*1x Totem ''-70%'' {{cost|gem}} 5
+*1x Sun Lounger ''-70%'' {{cost|gem}} 4
+*1x Swimming Pool {{cost|gem}} 20
+*1x Star Street {{cost|gem}} 3
+*1x Sand Castle {{cost|gem}} 9
+*1x Champion's Flag {{cost|gem}} 9
+*1x Flower {{cost|gem}} 5
+*2x Lawn w/ Flowers ''-70%'' {{cost|gem}} 2x2
+*1x Champion's Cup {{cost|gem}} 15
+*1x Doghouse {{cost|gem}} 15
+*1x Statue of a Baseball Player {{cost|gem}} 15
+*1x Gargoyle {{cost|gem}} 10
+*1x Vase {{cost|gem}} 10
+*1x Statue UFO {{cost|gem}} 9
+*1x Alien Tree ''(blue) ''{{cost|gem}} 9
+*1x Park {{cost|gem}} 15
+*1x Crystal Statue {{cost|gold|15px}} 2M
+*1x Firefly Garden {{cost|gem}} 15
+*1x [[Mill]] ''-70%'' {{cost|gem}} 5
+*1x [[Athletes' Arena]] (lvl. 4) ''-70%'' {{cost|gem}} 11+4+6+8
+*1x [[Athletes' Arena]] (lvl. 1) ''-70%'' {{cost|gem}} 12
+*1x [[DinoPark]] (lvl. 4) ''-70%'' {{cost|gem}} 11+4+6+10
+*1x [[DinoPark]] (lvl. 1) ''-70%'' {{cost|gem}} 12
+*3x [[Expensive House]] (lvl. 1) ''-70%'' {{cost|gem}} 8x3
+*1x [[Carnival Platform]] (lvl. 4)
+*13x [[Berry Bush]] ''(all found in-game)''

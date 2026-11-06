@@ -1,0 +1,26 @@
+'''Emerald House.'''<gallery>
+EmeraldHouseLevel1.png|Level 1
+</gallery>
+
+== Requirements ==
+* Level: NA
+* Main Building: Level NA
+
+== Construction ==
+* This building costs real money
+** € 0.99
+
+== Income ==
+* Brings {{Cost|gem}} 5 every {{Cost|time}} 6:00:00 for first 3 days, then brings {{Cost|coin}} 300 every {{Cost|time}} 6:00:00.
+
+== Trivia ==
+* Size: {{Size|4x4}}
+* Maximum number per island: ??
+* Available on these islands: ??
+
+* Also called Gem Residence
+
+== Localization ==
+{{L10n|en = Emerald House|fr = }}
+[[Category:Houses]]
+[[Category:Premium Building Options]]

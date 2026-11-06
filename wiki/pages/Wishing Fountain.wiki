@@ -1,0 +1,338 @@
+'''Wishing Fountain.''' Restore this wonder on [[Island of the Ancients]] help you to repair the [[Chief's Residence]].
+
+This building and its territories appeared with [[Jewel Update 2018]], which you can consult to find the dedicated quests
+
+== Gallery ==
+[[File:Wishing Fountain final phase level 4.png|thumb|127x127px|centre]]
+
+== Construction ==
+{| class="article-table"
+!Stage
+!{{cost|time}}
+! colspan="4" |Cost
+!Income
+! align="center" |{{cost|speed up}}
+|-
+|Stage 1
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 300
+| style="padding:6px 2px;" |{{Cost|frrainbow}} 500
+| style="padding:6px 2px;" |{{Cost|courage stone}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 3
+|{{Cost|exp}} 50
+|{{Cost|gem}} 1
+|-
+|Stage 2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 500
+| style="padding:6px 2px;" |{{Cost|suntile}} 500
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 4
+|{{Cost|exp}} 75
+|{{Cost|gem}} 2
+|-
+|Stage 3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 750
+| style="padding:6px 2px;" |{{Cost|marble}} 500
+| style="padding:6px 2px;" |{{Cost|tenacity stone}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 5
+|{{Cost|exp}} 100
+|{{Cost|gem}} 4
+|-
+|Stage 4
+| align="right" |2:30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 800
+| style="padding:6px 2px;" |{{Cost|cut stone}} 500
+| style="padding:6px 2px;" |{{Cost|tenacity stone}} 40
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 6
+|{{Cost|exp}} 125
+|{{Cost|gem}} 5
+|-
+|Stage 5
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 900
+| style="padding:6px 2px;" |{{Cost|cut stone}} 1,000
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 100
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 7
+|{{Cost|exp}} 150
+|{{Cost|gem}} ??
+|-
+|Stage 6
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 1,000
+| style="padding:6px 2px;" |{{Cost|frrainbow}} 1,000
+| style="padding:6px 2px;" |{{Cost|courage stone}} 250
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 8
+|{{Cost|exp}} 175
+|{{Cost|gem}} ??
+|-
+|Stage 7
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 1,250
+| style="padding:6px 2px;" |{{Cost|frrainbow}} 1,000
+| style="padding:6px 2px;" |{{Cost|tenacity stone}} 50
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 9
+|{{Cost|exp}} 200
+|{{Cost|gem}} ??
+|-
+|Stage 8
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 1,300
+| style="padding:6px 2px;" |{{Cost|suntile}} 1,000
+| style="padding:6px 2px;" |{{Cost|courage stone}} 350
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 10
+|{{Cost|exp}} 225
+|{{Cost|gem}} ??
+|-
+|Stage 9
+| align="right" |9:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 1,500
+| style="padding:6px 2px;" |{{Cost|marble}} 1,000
+| style="padding:6px 2px;" |{{Cost|tenacity stone}} 65
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 12
+|{{Cost|exp}} 250
+|{{Cost|gem}} ??
+|-
+|Stage 10
+| align="right" |9:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 1,750
+| style="padding:6px 2px;" |{{Cost|cut stone}} 1,000
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 200
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 13
+|{{Cost|exp}} 275
+|{{Cost|gem}} ??
+|-
+|Stage 11
+|10:00:00
+|{{Cost|jewel}} 1,800
+|{{Cost|cut stone}} 1,500
+|{{Cost|tenacity stone}} 80
+|{{Cost|worker}} 14
+|{{Cost|exp}} 300
+|{{Cost|gem}} 20
+|-
+|Stage 12
+|12:00:00
+|{{Cost|jewel}} 1,900
+|{{Cost|frrainbow}} 1,500
+|{{Cost|courage stone}} 500
+|{{Cost|worker}} 15
+|{{Cost|exp}} 350
+|{{Cost|gem}} 24
+|-
+|Stage 13
+|2:00:00
+|{{Cost|jewel}} 2,000
+|{{Cost|frrainbow}} 1,500
+|{{Cost|tenacity stone}} 80
+|{{Cost|worker}} 15
+|{{Cost|exp}} 400
+|{{Cost|gem}} ??
+|-
+|Stage 14
+|1:00:00
+|{{Cost|jewel}} 2,300
+|{{Cost|suntile}} 1,500
+|{{Cost|knowledge stone}} 300
+|{{Cost|worker}} 15
+|{{Cost|exp}} 450
+|{{Cost|gem}} ??
+|-
+|Stage 15
+|30:00
+|{{Cost|jewel}} 2,500
+|{{Cost|marble}} 1,500
+|{{Cost|courage stone}} 500
+|{{Cost|worker}} 15
+|{{Cost|exp}} 500
+|{{Cost|gem}} 2
+|-
+|'''Total Restoration Cost'''
+|69:30:00
+|{{Cost|jewel}} 20550
+|{{Cost|frrainbow}} 5,500
+
+{{Cost|suntile}} 3,000
+
+{{Cost|marble}} 3,000
+
+{{Cost|cut stone}} 4,000
+|{{Cost|courage stone}} 1,625
+
+{{Cost|knowledge stone}} 625
+
+{{Cost|tenacity stone}} 340
+|806 worker-hours
+|{{Cost|exp}} 3,625
+|{{Cost|gem}} ??
+|}
+
+== Upgrading ==
+{| class="article-table"
+!Level
+!{{cost|time}}
+! colspan="4" |Cost
+! align="center" |{{cost|speed up}}
+|-
+|Level 2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 900
+| style="padding:6px 2px;" |{{Cost|marble}} 1,000
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 500
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 10
+|{{Cost|gem}} 6
+|-
+|Level 3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 1,800
+| style="padding:6px 2px;" |{{Cost|marble}} 1,000
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 750
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 10
+|{{Cost|gem}} 8
+|-
+|Level 4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|jewel}} 2,500
+| style="padding:6px 2px;" |{{Cost|marble}} 1,500
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 750
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 15
+|{{Cost|gem}} ??
+|-
+|Elite
+|{{Cost|gem}} 35
+|
+|
+|
+|
+|
+|-
+|Exclusive
+|{{Cost|gem}} ??
+|
+|
+|
+|
+|
+|}
+
+==Deals==
+{| class="article-table"
+!Level
+! align="center" |{{cost|time}}
+! colspan="5" |Cost
+!Income
+! align="center" |{{cost|speed up}}
+|-
+|1
+|30:00
+|{{Cost|jewel}} 100
+| style="padding:6px 2px 6px 12px;" |{{Cost|courage stone}} 50
+| style="padding:6px 2px;" |{{Cost|knowledge stone}} 35
+|
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 4
+|villagers help +50%
+|{{cost|gem}} ???
+|-
+|2
+|1:30:00
+|{{Cost|jewel}} 300
+|
+|{{Cost|knowledge stone}} 50
+|{{Cost|tenacity stone}} 30
+|{{Cost|worker}} 4
+|villagers help +50%
+|{{cost|gem}} ???
+|-
+|3
+|4:00:00
+|{{Cost|jewel}} 500
+|{{Cost|courage stone}} 100
+|
+|{{Cost|tenacity stone}} 40
+|{{Cost|worker}} 4
+|villagers help +50%
+|{{cost|gem}} ???
+|-
+|4
+|8:00:00
+|0
+|{{Cost|courage stone}} 300
+|{{Cost|knowledge stone}} 200
+|
+|{{Cost|worker}} 4
+|villagers help +50%
+|{{cost|gem}} ???
+|}
+* Villagers help is an increase in the tape measures rewarded when you provide tools to a villager to repair something in your [[Chief's Residence]] .
+* Elite accelerates contracts by 50%
+
+* Exclusive ???
+
+== Dedicated Quests ==
+To find this fountain you will have to pass in front of the sakura, continue a little south towards the totem, then turn to the east, cross a bridge again and find idols. Does this seem hazy?
+
+You found the quest "[[Island of the Ancients Quests#Forsaken Roads|Forsaken Roads]]" ? Then you are on the right track.
+{| class="article-table"
+!
+!Title
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Bush.blue.quest.png|thumb|40x40px|left]]
+|Beauty and Harmony
+|
+# Weed out 6 Bushes
+# Build 6 Luxurious Road
+# Decorate the village with a Tender Flower
+|{{Cost|gold}} 500
+{{Cost|exp}} 150
+|After expanding into Abandoned Valley Territory
+|-
+|[[File:Aurora.blue.quest.png|thumb|41x41px|left]]
+|Revival of the Legend
+|Restore the Wishing Fountain (15 quests)
+|{{Cost|gold}} 5000
+{{Cost|gem}} 1
+|After completing Forsaken Roads
+|-
+|[[File:Wishing.Fountain.pre.quest.png|left|thumb|40x40px]]
+|Down with the dirt (quest 1)
+|
+# Find 7 Cool Water by collecting income from [[Cottage|Cottages]]
+# Find 3 Cleaning Sand by exploring the [[Airplane]]
+# Find 5 Hard Brush by ordering deals at the [[Furniture Shop]]
+|{{Cost|gold}} 500
+{{Cost|food}} 50
+
+{{Cost|exp}} 150
+|After completing Forsaken Roads
+|-
+|[[File:Wishing.fountain.quest.png|thumb|41x41px|left]]
+|More Fun if you Sing (quest 2)
+|
+# Complete stage 1 of Wishing Fountain's restoration
+# Complete stage 2 of Wishing Fountain's restoration
+# Complete stage 3 of Wishing Fountain's restoration
+|{{Cost|gold}} 1200
+{{Cost|exp}} 250
+
+{{Cost|rbshaving}} 3
+|After completing Down with the Dirt
+|-
+|
+|
+|
+|
+|
+|-
+| colspan="5" |''Next quests coming as soon as possible'' 
+|}
+
+== Localization ==
+{{L10n|en = Wishing Fountain|fr = Fontaîne à voeux|de=Wunschbrunnen}}
+[[Category:Wonder]]
+[[Category:Island of the Ancients]]
+[[Category:Jewel Update 2018]]
+[[Category:Chief's Residence]]

@@ -1,0 +1,255 @@
+When a villager is not working, they will occasionally request something. This is referred to as a wish.  When the wish is satisfied ''(by tapping the indicator above the villagers head)'' you earn {{cost|gold}} Gold and {{cost|exp}} Experience.
+
+Please note:
+*That a wish can neither be requested or fulfilled if a deal is in progress in all the buildings of that type on that island.
+*If you have it set that all your buildings and decorations are invisible, any TribeZman sitting on a bench will also be invisible.
+
+There are some [[Quests]] that require villagers' wishes to be fulfilled.
+
+==Wish Locations==
+{| class="article-table sortable"
+!Icon
+!Location
+!Cost
+!colspan=2|Reward
+|-
+|[[File:Altar.of.feelings.wish.png|30px]]
+|[[Altar of Feelings]]
+|{{cost|food}} 10
+|{{cost|gold}} 17
+|{{cost|exp}} 3
+|-
+|
+|[[Amusement Ride]]
+|{{cost|moon graphite}} 10
+|{{cost|gold}} ?
+|{{cost|exp}} ?
+|-
+|[[File:Ancient.bar.wish.png|30px]]
+|[[Ancient Bar]]
+|{{cost|food}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1
+|-
+|[[File:Athlantean.swing.wish.png|30px]]
+|[[Athlantean Swing]]
+|{{cost|fury draw tube}} 1
+|{{cost|gold}} 25
+|{{cost|exp}} 5
+|-
+|[[File:Bathhouse.wish.png|30px]]
+|[[Bathhouse]]
+|{{cost|food}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 7
+|-
+|[[File:Big.ice.rink.wish.png|30px]]
+|[[Big Ice Rink]]
+|{{cost|eternal ice}} 7
+|{{cost|gold}} 275
+|{{cost|exp}} 45
+|-
+|[[File:Cafeteria.wish.png|30px]]
+|[[Cafeteria]]
+|{{cost|food}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2
+|-
+|[[File:Candy.store.wish.png|30px]]
+|[[Candy Store]]
+|{{cost|jewel}} 7
+|{{cost|gold}} 250
+|{{cost|exp}} 35
+|-
+|[[File:Caravan.wish.png|30px]]
+|[[Caravan]]
+|{{Cost|starclay}} 3
+| style="padding:6px 2px 6px 12px;" |{{Cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{Cost|exp}} ?
+|-
+|
+|[[Cat Condo]]
+|{{cost|food}} 2
+|{{cost|gold}} 6
+|{{cost|exp}} 1
+|-
+|[[File:Cheese.factory.wish.png|30px]]
+|[[Cheese Factory]]
+|{{cost|milk}} 7
+|{{cost|gold}} 1000
+|{{cost|exp}} 150
+|-
+|[[File:Coliseum.wish.png|30px]]
+|[[Coliseum]]
+|{{cost|food}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 220
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 35
+|-
+|
+|[[Comfy Swing]]
+|{{cost|food}} 2
+|{{cost|gold}} 12
+|{{cost|exp}} 1
+|-
+|
+|[[Dino Coaster]]
+|??
+|{{cost|gold}} ?
+|{{cost|exp}} ?
+|-
+|[[File:Dish.shop.wish.png|30px]]
+|[[Dish Shop]]
+|{{cost|starclay}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+|-
+|[[File:Flower.shop.wish.png|30px]]
+|[[Flower Shop]]
+|{{cost|frrainbow}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 75
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+|-
+|
+|[[Food Cart]]
+|{{cost|food}} 5
+|{{cost|gold}} 20
+|{{cost|exp}} 1
+|-
+|[[File:Fun.house.wish.png|30px]]
+|[[Fun House]]
+|{{cost|lavaglass}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|-
+|[[File:Furniture.shop.wish.png|30px]]
+|[[Furniture Shop]]
+|{{cost|suntile}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+|-
+|
+|[[Glassworks]]
+|{{cost|lavaglass}} 15
+|{{cost|gold}} 1200
+|{{cost|exp}} 0
+|-
+|[[File:Grand.bonfire.wish.png|30px]]
+|[[Grand Bonfire]]
+|{{cost|runestone}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 75
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 15
+|-
+|[[File:Hotel.wish.png|30px]]
+|[[Hotel]]
+|{{cost|food}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+|-
+|
+|[[Ice Cream Cafe]]
+|{{cost|milk}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|-
+|
+|[[Jewelry Shop]]
+|{{cost|amber}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|-
+|[[File:Minerals.museum.wish.png|30px]]
+|[[Minerals Museum]]
+|{{cost|jewel}} 5
+|{{cost|gold}} 200
+|{{cost|exp}} 30
+|-
+|
+|[[Movie Theater]]
+|??
+|{{cost|gold}} ?
+|{{Cost|exp}} ?
+|-
+|
+|[[Piano]]
+|{{cost|treble clef}} 1
+|{{cost|gold}} 600
+|{{Cost|exp}} 50
+|-
+|[[File:Rainbow.swing.wish.png|30px]]
+|[[Rainbow Swing]]
+|{{cost|frrainbow}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 5
+|-
+|[[File:Restaurant.wish.png|30px]]
+|[[Restaurant]]
+|{{cost|food}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 70
+|-
+|
+|[[Rocket]]
+|{{cost|polunarium}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|-
+|
+|[[Sewing Shop]]
+|{{cost|fabric}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ?
+|-
+|[[File:Shaman.shop.wish.png|30px]]
+|[[Shaman Shop]]
+|{{cost|food}} 10
+|{{cost|gold}} 50
+|{{cost|exp}} 10
+|-
+|[[File:Snail.farm.wish.png|30px]]
+|[[Snail Farm]]
+|{{cost|nacre}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+|-
+|[[File:Solarium.wish.png|30px]]
+|[[Solarium]]
+|{{cost|suntile}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 25
+|-
+|[[File:Spa.wish.png|30px]]
+|[[Spa]]
+|{{cost|food}} 40
+|{{cost|gold}} 500
+|{{cost|exp}} 50
+|-
+|[[File:Theater.wish.png|30px]]
+|[[Theater]]
+|{{cost|food}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 30
+|-
+|[[File:Volleyball.court.wish.png|30px]]
+|[[Volleyball Court]]
+|{{cost|food}} 35
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 30
+|-
+|
+|[[Wedding Arc]]
+|?
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 5
+|-
+|[[File:Winter.swing.wish.png|30px]]
+|Winter Swing
+|{{cost|eternal ice}} 5
+|{{cost|gold}} 100
+|{{cost|exp}} ?
+|-
+|[[File:Zen.studio.wish.png|30px]]
+|[[Zen Studio]]
+|{{cost|runestone}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 25
+|}[[Category:Satisfy Wishes]]

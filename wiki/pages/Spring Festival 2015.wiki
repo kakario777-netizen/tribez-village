@@ -1,0 +1,170 @@
+[[File:Trasure spring festival 2015.PNG|none|thumb|767x767px]]
+Available on Android March 13 2015
+
+== What's New ==
+# The tribezmen are ready for the Spring Celebration. Join in the fun! Catch the Leprechauns, take the stolen jewelry back from them and get a unique Tavern as a reward.
+# Our builders have learned to construct amazingly beautiful houses from Starclay and Amber Fragments. Adorn all your islands with these structures!
+# Create a Facebook account, and all your friends who play will become your neighbors automatically!
+# Now it is easier to save and restore your game progress
+
+== New ''Spring Festival'' Quests! for [[Island of the Ancients]] ==
+{| class="article-table article-table-selected"
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|-
+|Berry Treat
+|1. Order 10 Long-Term DealsForester's Hut<br>
+2. Gather food from a Berry Bush 15 times<br>
+3. Collectprofit from a Nice Hut25 times
+|100<br>
+ 120
+|Launch of Spring Festival
+|-
+|The Secret of Joy
+|1. Find 4 Blooming Branches in theForester's Hut<br>
+2. Find 5 bottles with the Scent of Spring in the Fields<br>
+3. Find 6 Lucky Horseshoes in theQuarry
+|200<br>
+ 150
+|Launch of Spring Festival
+|-
+|Flower Fragrance
+|1. Plant 4 Pretty Bushes
+|200<br>
+ 50
+|Launch of Spring Festival
+|-
+|Food for Leprechauns
+|1. Feed 15 Leprechauns<br>
+2. Find 5 keys to feeding the leprechauns
+|200<br>
+ 150<br>
+''(1 Leprechan Treasure)''
+|After placing pretty bushes
+|-
+|Leprechauns' Garden
+|1. Complete the competition on the Spring Meadow
+|1,000<br>
+ 500
+|After The Secret of Joy
+|-
+|Vibrant Spring
+|1. Find 5 Tulips in Cozy House<br>
+2. Find 5 Lilies of the Valley in aHouse<br>
+3. Find 5 Snowdrops at the Ancient Bar
+|500<br>
+ 200
+|After The Secret of Joy
+|-
+|Tumult of Colors
+|1. Find 3 Violets in the cave<br>
+2. Find 3 Narcissus in the Airplane
+|300<br>
+ 150
+|After The Secret of Joy
+|-
+|Spirit Smile
+|1. Activate the Spirit of Affluence<br>
+2. Order 10 Long-Term Deals at theDino's Lair
+|150<br>
+ 150<br>
+''(1 leprechaun house base)''
+|After Berry Treat
+|-
+|Treats for all
+|1. Feed 200 leprechauns
+|1,000<br>
+''(50 Magma Balls)''<br>
+''(50 Snowflakes)''
+|After Berry Treat
+|-
+|Green House
+|1. Build a Leprechaun's House<br>
+2. Upgrade the Leprechaun's House to level 4
+|5,000<br>
+ 1,000
+|After Spirit Smile
+|-
+|Flower Fragrance
+|1. Plant 15 Wheat Patches<br>
+2. Build 6 Flowerbeds<br>
+3. Plant 4 Pretty Bushes
+|160<br>
+ 160<br>
+''(1 Lily of the Valley)''
+|After Spirit Smile
+|-
+|Small Residence
+|1. Upgrade the Leprechaun's House to level 2
+|300<br>
+ 250
+|After placing the Leprechaun House Base
+|-
+|Sparkling Stones
+|1. Find 5 Topazes in the Leprechaun's Hat<br>
+2. Get a Golden Dino by completing the Garden competition<br>
+3. Get a Volcano Dino by competing the Fire Mountain competition
+|800<br>
+ 300
+|After placing the Leprechaun House Base
+|-
+|People Are Partying
+|1. Root out 15 bushes or patches of grass<br>
+2. Cut down 7 trees<br>
+3. Fulfill 25 wishes at the Ancient Bar
+|170<br>
+ 200<br>
+''(1 Flower Key)''
+|After Flower Fragrance
+|-
+|Hidden Treasure
+|1. Explore the cave 10 times
+|200<br>
+ 200<br>
+''(1 unknown)''
+|After People are Partying
+|-
+|Everybody's Invited to the Party!
+|1. Collectfrom House 10 times<br>
+2. Collectfrom Nice Hut 15 times
+|250<br>
+ 210<br>
+''(1 Flower Key)''
+|After Hidden Treasure
+|-
+|In Pursuit of Gold
+|1. Explore the Airplane 10 times
+|230<br>
+''(2 Horseshoes)''
+|After Everyone is Invited
+|-
+|Walking with Butterflies
+|1. Build a Lake<br>
+''(cost: 350 clovers)''
+|1,000<br>
+ 200
+|After Vibrant Spring
+|-
+|Flower Fragrance
+|1. Plant 3 corn patches
+|200<br>
+ 50
+|After Food for Leprechauns
+|-
+|Pot of Wonder
+|1. Invite a Leprechaun over<br>
+''cost: 100 duration: 30:00:00''
+|100<br>
+ 100
+|After 3 corn patches
+|-
+|Four Petals
+|1. Stockpile 200 Four-Leafed Clovers
+|2,000<br>
+ 230
+|After Pot of Wonder<br>
+<br>
+|}
+[[Category:Update]]

@@ -1,0 +1,37 @@
+'''Mill.'''
+
+<gallery>
+MillRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 40
+*[[Main Building]]: Level ??
+
+==Construction==
+*Build: {{cost|time}} Instant {{cost|gem}} 20 - {{cost|speed up}} Speed Up! {{cost|gem}} 1
+
+==Income==
+*{{cost|food}} 200 every 30:00 (food is collected first and then the mill starts working)
+
+==Trivia==
+*Size: {{Size|1x1}}
+*Known by other names: Windmill
+*Maximum number per island: ??
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Mill
+|ru=
+|de=Windmühle
+|fr=Moulin
+|es=Molino
+|it=Mulino
+|zh={{tip|工厂|Gōngchǎng}}
+|ko=방앗간
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]

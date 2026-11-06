@@ -1,0 +1,135 @@
+'''Amber Villa.''' Adds 1-4 villagers.
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''<gallery>
+AmberVillaLevel1.png|Level 1
+AmberVillaLevel2.png|Level 2
+AmberVillaLevel3.png|Level 3
+AmberVillaLevel4.png|Level 4
+AmberVillaLevelElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 42
+*[[Main Building]]: Level ??
+*[[File:Amber.villa.pre.quest.png|40x40px]] Requires quest completion on {{cost|island1|30px}}: 
+**Find 5 piles of amber blocks by making deals at the [[Starclay Factory]] 
+**Find 4 amber chalices by making deals at the [[Dish Shop]] 
+**Find 4 stacks of starclay tiles by making deals at the [[Jewelry Shop]] or [[Ice Cream Cafe]].
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:210px;" |Build /Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |16:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2000
+| style="padding:6px 2px;" |{{cost|starclay}} 450
+| style="padding:6px 2px;" |{{cost|amber}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|starclay}} 600
+| style="padding:6px 2px;" |{{cost|amber}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |3
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 950
+| style="padding:6px 2px;" |{{cost|starclay}} 700
+| style="padding:6px 2px;" |{{cost|amber}} 75
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}}  1600
+| style="padding:6px 2px;" |{{cost|starclay}} 800
+| style="padding:6px 2px;" |{{cost|amber}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} ??
+|- style="background-color:#aadd99;"
+|'''Total'''
+|40:00:00
+|{{cost|food}}  5150
+|{{cost|starclay}} 2550
+|{{cost|amber}} 325
+|
+|{{cost|gold}} ??
+|{{cost|exp}}??
+|
+|{{cost|gem}} ??
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{cost|gold}} 50 /hr
+|-
+| align="center" |2
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 75 /hr
+|-
+| align="center" |3
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 100 /hr
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+| align="left" |{{cost|gold}} 125 /hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.'''<nowiki/>'''
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}}{{cost|island2|30px}}{{cost|island3|30px}}{{cost|island4|30px}}{{cost|island5|30px}}{{cost|island6|30px}}{{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Amber Villa
+|ru=
+|de=Bernsteinvilla
+|fr=Villa en ambre
+|es=Villa de ámbar
+|it=Villa d'ambra
+|zh={{tip|琥珀别墅|Hǔpò biéshù}}
+|ko=호박 빌라
+|ja=
+|pt=
+}}[[Category:Houses]]
+[[Category:Info needed]]

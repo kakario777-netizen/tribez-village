@@ -1,0 +1,53 @@
+'''Magnat's House.'''<gallery>
+MagnatsHouseLevel1.png|Level 1
+</gallery>
+
+== Requirements ==
+* Level: ??
+* Main Building: Level ??
+
+== Construction ==
+{| class="article-table"
+!Level
+! colspan="3" |Cost Build/upgrade
+!Income
+!
+|-
+|1
+|US $ ??
+|€ 99.99
+|??
+|{{Cost|gold stack|25px}}20 Million
+|{{Cost|worker|20px
+}} 1 
+|}
+
+== Deals ==
+{| class="article-table"
+!Deal
+!
+! colspan="2" |Cost
+!
+! colspan="1" |Income
+!
+|-
+|1
+|1.00.00
+| colspan="2" |No cost
+|
+|{{Cost|gold|20px}} 30000
+|N/A
+|}
+
+== Trivia ==
+* Size: {{Size|4x4}}
+* Maximum number per island: ??
+* Available on these islands: ??
+
+* ATTENTION : the purchase price and the characteristics can change, maybe according to the level of the player, but maybe also according to their VIP level
+*Also called Mogul's House: "Mogul's House will yield untold treasure when finished - as much as 15.000.000 gold! Additionally, you will keep receiving 20.000 gold every hour! It can house two villagers."
+
+== Localization ==
+{{L10n|en = Magnat's House|fr = Maison du magnat}}
+[[Category:Houses]]
+[[Category:Premium Building Options]]

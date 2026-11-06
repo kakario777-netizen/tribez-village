@@ -1,0 +1,66 @@
+
+==NPCs or Non-Player Controlled (in-game) Characters==
+*[[Aero]]
+*[[Agar]]
+*[[Akugum]]
+*[[Amazon]]
+*[[Angeline]]
+*Animals
+**Critters: Bird, Butterfly, Crab, Eagle, Flying Fish, Frog, Hedgehog, Lizard, Rabbit, Penguin, Pterodactyl
+**[[Pig Farm]]: Chicken, Pig
+**T-Rex ''(or Dino)''
+**Tiger
+*[[Arcana]] la pirate
+*[[Aurora]]
+*[[Bedouin]]
+**[[Bedouin's House]]
+*[[Blado]]
+*[[Dzu]] from Nin Tribe
+*[[Father Frost]]
+*[[Floris]]
+*[[Ghost Captain]]
+*Greedy Chief
+**[[Greedy Chief's House]]
+*[[Hermit]]
+*[[Hermy]]
+*[[Hungry Neighbor]]
+*[[Hunter]]
+**Old Man Spear
+**Bull Spear
+*[[Jamboa]]
+*[[Kalani]]
+*[[Ki Hotty]]
+*[[Kuokki]]
+*Monsters
+**[[Fairy]]
+**[[Leprechaun|<nowiki/>Leprechaun]]
+**[[Vampire|<nowiki/>]][[Leprechaun|<nowiki/>]][[Vampire]]
+**[[Werewolf]]
+**[[Witch]]
+**[[Zombie|<nowiki/>Zombie]]
+* Murlod ''(or Enemy)''{{cost|murlod|25px}}
+**[[George the Murlod]]
+**[[Savage Murlod]]
+**[[Tim the Murlod]]
+**[[Invisible Murlod]] ''(found on [[Ancestors' Atoll]] and [[Murlod Island]])''
+*[[Olawu]]
+*[[Paolu]]
+*[[Pepeo]]
+*[[Professor]]
+**[[Young Professor]]
+**Professor's family
+***[[Shelly]]
+***[[Matthew]]
+***[[Jessica]]
+***[[Finn]]
+*[[Rose]]
+*[[Runnie]]
+*[[Shaman]]
+*Summer Wind ''(Chief of the Neighboring Tribe)''
+*Tornado ''(or Dirt Devil, or Vortex)''
+*[[Torvald]]
+*[[Trevolaze Chief]]
+*[[Villager]]
+*[[Yeti]]
+
+[[Category:NPC]]

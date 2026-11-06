@@ -1,0 +1,147 @@
+'''Cottage.''' Something to brag about before the neighbors. Adds 2 villagers.
+<gallery width="250" orientation="[right]">
+CottageLevel1.png|right|Level 1
+CottageLevel2.png|right|Level 2
+CottageLevel3.png|right|Level 3
+CottageLevel4.png|right|Level 4
+CottageLevelElite.png|right|Elite
+CottageLevelExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 18
+*[[Main Building]]: Level 5
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:200px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|cut stone}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 2px;" |{{cost|exp}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+|{{cost|gem}} 12
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|cut stone}} 70
+| style="padding:6px 2px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|cut stone}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 60
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|cut stone}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 70
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 4
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:90px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 40
+|{{cost|gold}} 35 /hr
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 70
+|{{cost|gold}} 60 /hr
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 90
+|{{cost|gold}} 100 /hr
+|-
+| align="center" |4
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 110
+|{{cost|gold}} 150 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|Brittle Tablet (15%)
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|Brittle Tablet (15%)
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|Brittle Tablet (15%)
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|Brittle Tablet (15%)
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Added exclusive version on 6.12.0 Update.
+
+==Localization==
+{{l10n
+|en=Cottage
+|ru=Коттедж
+|de=Kleines Landhaus
+|fr=Maisonnette
+|es=Casa de campo
+|it=Villetta
+|zh={{tip|村舍|Cūnshě}}
+|ko=별장
+|ja=コテージ
+|pt=Casa de verão
+}}
+[[Category:Houses]]

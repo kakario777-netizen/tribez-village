@@ -1,0 +1,137 @@
+'''Chief's Pavilion.''' An upscale dwelling for the greatest if chiefs. Can be moved easily. Adds up to 5 villagers when upgraded to the max!
+<gallery width="250" orientation="[right]">
+ChiefsPavilionLevel1.jpg|right|Level 1
+ChiefsPavilionLevel2.jpg|right|Level 2
+ChiefsPavilionLevel3.jpg|right|Level 3
+ChiefsPavilionLevel4.jpg|right|Level 4
+</gallery>
+
+==Requirements==
+*[[Level]]: 48
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:145px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:125px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+|{{cost|gem}} 2
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|gem}} 8
+|-
+| align="center" |4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|gem}} 10
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:110px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gold}} 700/hr
+|-
+| align="center" |2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 900
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gold}} 900/hr
+|-
+| align="center" |3
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gold}} 1,200/hr
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 350
+|{{cost|gold}} 1,500/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|Stone Tablet (30%)
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|Stone Tablet (30%)
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|Stone Tablet (30%)
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|Stone Tablet (30%)
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ??
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Chief's Pavilion
+|ru=
+|de=Häuptlingszeit
+|fr=Pavillon du chef
+|es=Pabellón de jefe
+|it=Tendone del capo
+|zh={{tip|长官亭|Zhǎngguān tíng}}
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Houses]]

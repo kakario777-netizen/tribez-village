@@ -1,0 +1,165 @@
+'''Stained-Glass House. '''The residents of this house always have sunny bright and colorful dispositions.
+<gallery width="250" orientation="[right]">
+StainedGlassHouseLevel1.png|right|Level 1
+StainedGlassHouseLevel2.png|right|Level 2
+StainedGlassHouseLevel3.png|right|Level 3
+StainedGlassHouseLevel4.png|right|Level 4
+StainedGlassHouseLevelElite.png|right|Elite
+StainedGlassHouseLevelExclusive.png|right|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 52
+*[[Main Building]]: Level ?
+
+== Construction ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |
+Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:220px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|lavaglass}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 50k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 900
+| style="padding:6px 2px;" |{{cost|exp}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|lavaglass}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 25k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 960
+| style="padding:6px 2px;" |{{cost|exp}} 250
+|
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 35k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,080
+| style="padding:6px 2px;" |{{cost|exp}} 250
+|
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,750
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 50k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 2px;" |{{cost|exp}} 250
+|
+|{{cost|gem}} 12
+|-
+| align="center" |Elite
+| align="right" |Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 39
+|
+|
+|
+|
+| style="padding:6px 2px;" |{{cost|exp}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|N/A
+|-
+| align="center" |Exclusive
+| align="right" |Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 70
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|mysticaldust}} 1
+| style="padding:6px 2px;" |{{cost|exp}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|N/A
+|}
+
+== Tax Income ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |
+Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:110px;" align="center" |{{cost|houseincome|35px}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 900
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| colspan="8" style="font-size:10px" |Elite and exclusive incomes are same as the level 4. 
+|}
+
+== Quest Items ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |
+Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}}  {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Stained-Glass House
+|ru=
+|de=Buntglas-Haus
+|fr=Maison vitrail
+|es=Casa de vidriera
+|it=Casa con vetrate
+|zh={{tip|彩色玻璃屋|Cǎisè bōlí wū}}
+|ko=색유리 집
+|ja=
+|pt=
+}}
+[[Category:Houses]]

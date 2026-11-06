@@ -1,0 +1,37 @@
+'''Recruitment Office.'''<gallery>
+RecruitmentOfficeRegular.jpg|Regular
+RecruitmentOfficeElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 44
+*[[Main Building]]: Level 10
+*{{cost|island5|35px}} [[Murlod Island Quests|Quest]] ''Find Item'' required to unlock:
+**Find 10 Recruit badges at the [[Marble Processing Mill]]
+**Find 2 Horns in [[Houses]]
+
+==Construction==
+*Build: {{cost|time}} 8:00:00 {{cost|food}} 1,200 {{cost|gold}} 20k {{cost|coral}} 300 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 16
+**Income: {{cost|happy}} 3,200 {{cost|exp}} 500
+*Elite upgrade: {{cost|gem}} 65
+**Income: {{cost|happy}} 960 {{cost|exp}} 300
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Recruitment Office
+|ru=Призывной пункт
+|de=Rekrutierungsbüro
+|fr=Bureau de recrutement
+|es=Oficina de reclutamiento
+|it=Ufficio di reclutamento
+|zh=招生办公室
+|ko=모병소
+|ja=リクルート室
+|pt=Posto de recrutamento
+}}
+[[Category:Social Buildings]]

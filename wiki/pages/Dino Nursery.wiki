@@ -1,0 +1,31 @@
+'''Dino Nursery'''
+[[File:DinoNursery.png|none|thumb|107x107px]]
+
+==Requirements==
+*[[Level]]: 17
+*[[Main Building]]: Level ??
+
+==Construction==
+*Build: {{cost|time}} 00:00:00 {{cost|gem}} 42  {{cost|worker}} 0 - {{cost|speed up}} Speed Up! {{cost|gem}} ??
+**Income: {{cost|happy}} 500 {{cost|exp}} 150
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{Cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Dino Nursery
+|ru=
+|de=Dino-Krippe
+|fr=Crèche de dinos
+|es=Guardería de Dinos
+|it=Asilo di Dino
+|zh=
+|ko=공룡 덤블
+|ja=
+|pt=
+}}
+[[Category:Social Buildings]]
+[[Category:Costs Gems]]

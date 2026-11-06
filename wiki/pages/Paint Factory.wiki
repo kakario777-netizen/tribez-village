@@ -1,0 +1,164 @@
+'''Paint Factory''' manufactures {{cost|paint}} Paint from  {{Cost|coral}} Coral and {{Cost|food}} Food.
+
+<gallery>
+PaintFactoryRegularOnDeal.jpg|Regular on Deal
+PaintFactoryElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 55
+*[[Main Building]]: Level 12
+*{{cost|island6|35px}} [[Alien Shore Quests|Quest]] ''Find Item'' required to unlock:
+**Find a mask at the [[Coliseum]]
+**Find a thermometer at the [[Spa]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="216px" |Build / Upgrade Cost
+! width="75px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |55
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|copper}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 100k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 3,000
+|{{cost|gem}} 36
+|-
+| align="center" |2
+| align="center" |55
+| align="right" |03:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|copper}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 35k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 200
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |55
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|copper}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 50k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 200
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="center" |57
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|copper}} 700
+| style="padding:6px 2px;" |{{cost|gold}} 120k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 200
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" align="center" |{{cost|time}}
+! colspan="3" width="120px" |Cost
+! colspan="2" width="90px" |Income
+! width="71px" |Earn Rate*
+! width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 80
+| style="padding:6px 2px;" |{{cost|food}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|paint}} 25
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 700
+|{{cost|paint}} 12/hr
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 160
+| style="padding:6px 2px;" |{{cost|food}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|paint}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 900
+|{{cost|paint}} 12/hr
+|{{cost|gem}} 4
+|-
+| align="center" |3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 320
+| style="padding:6px 2px;" |{{cost|food}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|paint}} 90
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,400
+|{{cost|paint}} 11/hr
+|{{cost|gem}} 7
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 640
+| style="padding:6px 2px;" |{{cost|food}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|paint}} 160
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,700
+|{{cost|paint}} 6/hr
+|{{cost|gem}} 14
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+<!--! scope="col" width="100px"|On Upgrade-->
+! scope="col" width="450px" |On Deal
+|-
+| align="center" |1
+|Oil Lamp (20%), Colorful Paint (??%)
+|-
+| align="center" |2
+|Oil Lamp (20%)<span>, Colorful Paint (??%)</span>
+|-
+| align="center" |3
+|Oil Lamp (20%)<span>, Colorful Paint (??%)</span>
+|-
+| align="center" |4
+|Oil Lamp (20%)<span>, Colorful Paint (??%)</span>
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Paint Factory
+|ru=Фабрика красок
+|de=Farbenwerk
+|fr=Usine de peinture
+|es=Fábrica de pintura
+|it=Fabbrica di vernici
+|zh={{tip|油漆工厂|Yóuqī gōngchǎng}}
+|ko=페인트 공장
+|ja=塗料工場
+|pt=Fábrica de Tinta
+}}
+[[Category:Resource Production]]

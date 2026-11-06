@@ -1,0 +1,29 @@
+'''Flaming Flower. '''A useful resource is born in the heart of this flower - {{Cost|coal}} Coal!<gallery>
+FlamingFlowerRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* Level: NA
+* Main Building: Level NA
+
+== Construction ==
+* This building costs real money
+* $9.99 € 9.99
+* Can be obtained via quest on Murlord Island
+
+== Income ==
+* Brings {{Cost|coal}} 100 every {{Cost|time}} 2:00:00 at level 1
+* Brings {{Cost|coal}} 120 every {{Cost|time}} 2:00:00 at level 2
+** Costs 50 Gems to upgrade
+*Brings {{Cost|coal}} 150 every {{Cost|time}} 2:00:00 at level 3
+** Costs 70 Gems to upgrade
+
+== Trivia ==
+* Size: {{Size|4x4}}
+* Maximum number per island: unlimited
+* Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{L10n|en = Flaming Flower|fr = }}
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]

@@ -1,0 +1,228 @@
+'''Temple of Wisdom.'''
+
+[[File:Temple of Wisdom.Level 2.png|none|thumb|220x220px]]
+The supplies for this building depend from [[Seafaring|Islands of&nbsp;Seafaring]]
+
+== Requirements ==
+[[Level|.Level]] : ??
+
+[[Main Building]]: Level ??
+
+Advanced in [[Seafaring]] : ?? 
+
+== Construction  ==
+Information in the current table either got changed in the game by the developers either varies for different islands. 
+{| class="article-table"
+!Stage
+!{{cost|time}}
+! colspan="4" |Cost
+!Income
+! align="center" |{{cost|speed up}}
+|-
+|Stage 1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|symbol of wisdom}} 35
+| style="padding:6px 2px;" |{{Cost|astroscope}} 35
+| style="padding:6px 2px;" |{{Cost|star chart}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 25
+|{{Cost|exp}} 2000
+|{{Cost|gem}} ??
+|-
+|Stage 2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|symbol of wisdom}} 35
+| style="padding:6px 2px;" |{{Cost|astroscope}} 35
+| style="padding:6px 2px;" |{{Cost|star chart}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 26
+|{{Cost|exp}} 2500
+|{{Cost|gem}} ??
+|-
+|Stage 3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|astroscope}} 35
+| style="padding:6px 2px;" |{{Cost|star chart}} 35
+| style="padding:6px 2px;" |{{Cost|letter}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 27
+|{{Cost|exp}} 3000
+|{{Cost|gem}} ??
+|-
+|Stage 4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|letter}} 35
+| style="padding:6px 2px;" |{{Cost|powerbearer}} 35
+| style="padding:6px 2px;" |{{Cost|converter}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 28
+|{{Cost|exp}} 4000
+|{{Cost|gem}} ??
+|-
+|Stage 5
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|symbol of wisdom}} 40
+| style="padding:6px 2px;" |{{Cost|powerbearer}} 45
+| style="padding:6px 2px;" |{{Cost|converter}} 45
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 30
+|{{Cost|exp}} 5000
+|{{Cost|gem}} ??
+|}
+Filled as for alien shore/ancestors' atoll:
+{| class="article-table"
+!Stage
+!{{cost|time}}
+! colspan="4" |Cost
+!Income
+! align="center" |{{cost|speed up}}
+|-
+|Stage 0
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|powerbearer}} 35
+| style="padding:6px 2px;" |{{Cost|converter}} 35
+| style="padding:6px 2px;" |{{Cost|letter}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 25
+|{{Cost|exp}} 1200
+|{{Cost|gem}} 2
+|-
+|Stage 1
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|converter}} 35
+| style="padding:6px 2px;" |{{Cost|astroscope}} 35
+| style="padding:6px 2px;" |{{Cost|star chart}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 26
+|{{Cost|exp}} 2000
+|{{Cost|gem}} 4
+|-
+|Stage 2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|astroscope}} 35
+| style="padding:6px 2px;" |{{Cost|star chart}} 35
+| style="padding:6px 2px;" |{{Cost|letter}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 27
+|{{Cost|exp}} 2500
+|{{Cost|gem}} 6
+|-
+|Stage 3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|star chart}} 40
+| style="padding:6px 2px;" |{{Cost|letter}} 40
+| style="padding:6px 2px;" |{{Cost|symbol of wisdom}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 28
+|{{Cost|exp}} 3000
+|{{Cost|gem}} 8
+|-
+|Stage 4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|powerbearer}} 40
+| style="padding:6px 2px;" |{{Cost|converter}} 40
+| style="padding:6px 2px;" |{{Cost|letter}} 40
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 29
+|{{Cost|exp}} 4000
+|{{Cost|gem}} 10
+|-
+|Stage 5
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|symbol of wisdom}} 40
+| style="padding:6px 2px;" |{{Cost|powerbearer}} 45
+| style="padding:6px 2px;" |{{Cost|converter}} 45
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 30
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 12
+|}
+
+== Upgrade ==
+{| class="article-table"
+!Stage
+!
+{{Cost|time}}
+! colspan="2" |Cost
+!
+{{Cost|worker}}
+!
+Income
+!{{Cost|speed up}}
+|-
+|construction
+| colspan="4" |see above
+|{{Cost|happy}} 500
+|??
+|-
+|Level 2
+|8.00.00
+|{{Cost|converter}} 50
+|{{Cost|symbol of wisdom}} 50
+|31
+|??
+|??
+|-
+|Level 3
+|9.00.00
+|{{Cost|letter}} 80
+|{{Cost|symbol of wisdom}} 80
+|32
+|??
+|??
+|-
+|Level 4
+|10.00.00
+|{{Cost|letter}} 100
+|{{Cost|symbol of wisdom}} 100
+|33
+|??
+|??
+|}
+
+== Deals ==
+{| class="article-table"
+!Lvl
+!Deal
+!
+! colspan="3" |Cost
+!{{Cost|worker}}
+!Income : {{Cost|exp}}
+|-
+|1
+|Quick
+|00.30.00
+|{{Cost|symbol of wisdom}} 20
+|{{Cost|converter}} 10
+|{{Cost|powerbearer}} 10
+|3
+|<nowiki>+ 20 %</nowiki>
+|-
+|2
+|Standard
+|01:00:00
+|{{Cost|symbol of wisdom}} 30
+|{{Cost|letter}} 25
+|{{Cost|star chart}} 25
+|6
+|<nowiki>+ 20 %</nowiki>
+|-
+|3
+|Lengthy
+|02:00:00
+|{{Cost|symbol of wisdom}} 50
+|{{Cost|letter}} 45
+|{{Cost|powerbearer}} 50
+|12
+|<nowiki>+ 20 %</nowiki>
+|-
+|4
+|Long-Term
+|03:00:00
+|{{Cost|symbol of wisdom}} 60
+|{{Cost|star chart}} 60
+|{{Cost|astroscope}} 60
+|18
+|<nowiki>+ 20 %</nowiki>
+|}
+''Note :The bonus only works on the island from which the deal is concluded''
+
+== Trivia ==
+{{Size|3x3}}
+* Dedicated quests
+* Available on {{Cost|island1}} {{Cost|island3}} {{Cost|island4}} {{Cost|island5}} {{Cost|island6}} {{Cost|island7}} {{Cost|island8}} {{Cost|island9}}
+* Maximum number per island: 1
+
+== Localization ==
+{{L10n|en = Temple of Wisdom|de = Tempel der Weisheit|fr = Temple sagesse|es = Templo del saber|it = Tempio saggio}}
+[[Category:Seafaring]]
+[[Category:Special object]]

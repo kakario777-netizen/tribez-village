@@ -1,0 +1,37 @@
+Eternal Monolith.  Eternal Monolith is an Exhaustible source of stone!
+
+==Requirements==
+*[[Level]]: N/A
+*[[Main Building]]: N/A
+==Construction==
+* Costs $4.99
+== Income ==
+{| class="article-table"
+! rowspan="2" |Level
+! rowspan="2" |Cost for upgrade
+(only once)
+! rowspan="2" |{{Cost|time}}
+!Income
+|-
+!{{Cost|stone}}
+|-
+|1
+|{{Cost|gem}} 15
+|2:00:00
+|80
+|-
+|2
+|{{Cost|gem}} 50
+|2:00:00
+|100
+|-
+|3
+|
+|2:00:00
+|120
+|}
+== Localization ==
+
+{{L10n|en = Eternal Monolith|fr = }}
+[[Category:Resource Production]]
+[[Category:Premium Building Options]]

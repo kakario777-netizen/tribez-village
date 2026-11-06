@@ -1,0 +1,30 @@
+[[File:Quest.minerals.museum|none|thumb|104x104px]]
+
+'''Minerals Museum.''' This social building highlights the many interesting and varied minerals which can be found on the islands (but above all with [[Faceting Shop]] at the [[Island of the Ancients]])<gallery width="250" orientation="[right]">
+</gallery>
+
+==Requirements==
+*[[Level]]: 27
+*[[Main Building]]: Level ??
+*[[Jewel Update 2018]]
+*Quest to unlock : [[Island of the Ancients Quests#Shiny Stones|Shiny Stones]] on [[Island of the Ancients]]
+# Order deals at Faceting Shop to find 6 Amethysts
+# Order deals at the Marble Pit to find 4 Emerald
+
+==Construction==
+*Build: {{cost|time}} 3:00:00 {{cost|marble}} 400 {{cost|jewel}} 750 {{cost|gold}} 30,000 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 6
+**Income: {{cost|happy}} 1,500 {{cost|exp}} 200
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Villager wishes [[File:Minerals.museum.wish.png|34x34px]] cost {{cost|jewel}} 5 and provide a reward of {{cost|gold}} 200 and {{cost|exp}} 30.
+
+==Localization==
+{{l10n
+|en = Minerals Museum
+|de = Mineralienmuseum|fr = Musée de minéraux|es = Museo mineral|it = Museo minerario}}
+[[Category:Jewel Update 2018]]
+[[Category:Satisfy Wishes]]
+[[Category:Social Buildings]]

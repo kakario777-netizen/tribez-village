@@ -1,0 +1,70 @@
+'''Agronomist's Hut''' waters wilted fruit plants (pineapple plant, Mango Trees) and restores them back to producing plants.  Once watered, they are as new and will continue to produce juice as usual, until they wilt again. Requires dressing and seeds to run.
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+
+<gallery>
+AgronomistsHutRegular.jpg|Regular
+AgronomistsHutRegularOnDeal.png|Regular - On Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: Level ??
+
+==Construction==
+* Costs USD $9.99 (2025).
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="3" scope="col" style="width:70px;" |Cost
+! colspan="1" scope="col" style="width:50px;" |Income
+! scope="col" style="width:45px;" align="center" |{{cost|speed up}}
+|-
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 4
+| style="padding:6px 2px;" |{{cost|seed}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gem}} N/A
+|-
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 8
+| style="padding:6px 2px;" |{{cost|seed}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+|{{cost|gem}} N/A
+|-
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 25
+| style="padding:6px 2px;" |{{cost|seed}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|{{cost|gem}} N/A
+|-
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 60
+| style="padding:6px 2px;" |{{cost|seed}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|gem}} N/A
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Agronomist's Hut|ko = 농학자의 오두막|fr = cabane de l'agronome}}
+
+[[Category:Resource Production]]
+[[Category:Premium Building Options]]
+[[Category:Farmer's Bay]]
+[[Category:Info needed]]

@@ -1,0 +1,37 @@
+'''Hospital.'''<gallery>
+HospitalRegular.jpg|Regular
+HospitalElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 49
+*[[Main Building]]: Level 11
+*{{cost|island5|35px}} [[Murlod Island Quests|Quest]] ''Find Item'' required to unlock:
+**Find 4 Bandages in the [[Coliseum]]
+**Find 2 medications in the [[Shaman Shop]]
+
+==Construction==
+*Build: {{cost|time}} 8:00:00 {{cost|food}} 1,200 {{cost|gold}} 40k {{cost|glass}} 300 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 16
+**Income: {{cost|happy}} 4,000 {{cost|exp}} 700
+*Elite upgrade: {{cost|gem}} 72
+**Income: {{cost|happy}} 1,200 {{cost|exp}} 500
+
+==Trivia==
+*Size: {{size|4x4}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Hospital
+|ru=Больница
+|de=Krankenhaus
+|fr=Hôpital
+|es=Hospital
+|it=Ospedale
+|zh=医院
+|ko=병원
+|ja=病院
+|pt=Hospital
+}}
+[[Category:Social Buildings]]

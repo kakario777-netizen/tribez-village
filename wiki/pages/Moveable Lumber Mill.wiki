@@ -1,0 +1,81 @@
+'''Movable Lumber Mill.''' Produces {{cost|lumber}} from {{cost|wood}} Wood cheaply.
+
+<gallery>
+MovableLumberMillRegular.jpg|Regular
+MovableLumberMillRegularBurnt.png|Regular - Burnt
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: Level ??
+*The building can only be bought when [[Hermy]] visits the player.
+*One is found on [[Marble Fjord]] {{cost|island2|25px}}, which is available on the {{cost|gold}} 250k {{cost|rbshaving}} 100 area. Once this land is purchased you must kill 6 tigers that appear around the building, then jamboa asks you to repair it and rewards you with {{Cost|gold}}150 and {{Cost|exp}}100.
+
+{| class="article-table article-table-selected" style="width:" cellspacing="1" cellpadding="1" border="0" 650px; "
+|+Moveable Lumber Mill Restoration Cost
+|-
+! scope="col" |Lvl
+! scope="col" align="center" |{{cost|time}}
+! colspan="4" scope="col" |Requirements
+! colspan="2" scope="col" |Income
+! scope="col" width="37px" align="center" |{{cost|speed up}}
+|-
+|Build
+|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|frrainbow}} 750
+| style="padding:6px 2px;" |{{cost|rbshaving}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 8
+|}
+
+==Construction==
+''Construction values will be available soon.''
+
+==Deals==
+*All deals cost {{cost|wood}} 300 {{cost|food}} 50 {{cost|worker}} 1 and produce {{cost|lumber}} 300 {{cost|exp}} 40.
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" |Deal #
+! scope="col" align="center" |{{cost|time}}
+! scope="col" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:00
+|{{cost|gem}} 1
+|-
+| align="center" |2
+| align="right" |6:00
+|{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |30:00
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |2:00:00
+|{{cost|gem}} 24
+|-
+| align="center" |5
+| align="right" |8:00:00
+|{{cost|gem}} 96
+|-
+| align="center" |6
+| align="right" |24:00:00
+|{{cost|gem}} 288
+|-
+| align="center" |7
+| align="right" |48:00:00
+|{{cost|gem}} 576
+|-
+| align="center" |8
+| align="right" |96:00:00
+|{{cost|gem}} 1,152
+|}
+After what it can't work no more and a quest enjoins to destroy it.
+
+== Localization ==
+{{L10n|en = Moveable Lumber Mill|fr = Scierie mobile}}[[Category:Resource Production]]
+[[Category:Costs Gems]]

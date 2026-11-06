@@ -1,0 +1,64 @@
+'''Grocery Store''' produces farming kits, fishing kits, seeds and dressing in exchange of resources<gallery>
+GroceryStoreRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* Level 33 ([[Farmer's Bay]])
+* Main Building: Level ??
+
+== Cost ==
+Costs real life money to purchase. U.S. $9.99
+
+Occasionally appears as one of the specials for purchase and will only be available for a limited time until it appears again.
+
+== Deals ==
+{| class="article-table"
+!Lvl
+!Deal
+!{{Cost|time}}
+!Cost
+!
+!Income
+!{{Cost|speed up}}
+|-
+|1
+|Farming Kits
+|1:00:00
+|{{Cost|marble}} 500
+|{{Cost|worker}} 2
+|{{Cost|farmkit}} 1 {{Cost|exp}} 200
+|{{Cost|gem}} 6
+|-
+|2
+|Fishing Kits
+|1:00:00
+|{{Cost|sand}} 500
+|{{Cost|worker}} 3
+|{{Cost|fishkit}} 1 {{Cost|exp}} 200
+|{{Cost|gem}} 6
+|-
+|3
+|Seeds
+|1:00:00
+|{{Cost|coral}} 500
+|{{Cost|worker}} 4
+|{{Cost|seed}} 1 {{Cost|exp}} 200
+|{{Cost|gem}} 6
+|-
+|4
+|Dressings
+
+|1:00:00
+|{{Cost|starclay}} 250
+|{{Cost|worker}} 5
+|{{Cost|dressing}} 1 {{Cost|exp}} 200
+|{{Cost|gem}} 6
+|}
+
+== Trivia ==
+* Size: {{Size|2x2}}
+* Available on these islands:{{Cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Grocery Store|fr = Epicerie}}[[Category:Premium Building Options]]
+[[Category:Resource Production]]

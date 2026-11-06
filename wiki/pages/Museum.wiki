@@ -1,0 +1,33 @@
+'''Museum.'''
+<gallery width="250" orientation="[right]">
+MuseumRegular.jpg|right|Regular
+MuseumElite.jpg|right|Elite
+MuseumExclusive.png|right|Exclusive
+</gallery>
+==Requirements==
+*[[Level]]: 18
+*[[Main Building]]: Level 6
+
+==Construction==
+*Build: {{cost|time}} 4:00:00 {{cost|food}} 400 {{cost|gold}} 2,000 {{cost|cut stone}} 150 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 8
+**Income: {{cost|happy}} 800 {{cost|exp}} 100
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Museum
+|ru=Музей
+|de=Museum
+|fr=Musée
+|es=Museo
+|it=Museo
+|zh={{tip|博物馆|Bówùguǎn}}
+|ko=박물관
+|ja=博物館
+|pt=Museu
+}}
+[[Category:Social Buildings]]

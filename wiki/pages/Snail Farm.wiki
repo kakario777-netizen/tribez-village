@@ -1,0 +1,137 @@
+'''Snail Farm.''' Snails prefer to live on special farms, where the villagers provide them with perfect conditions.
+<gallery width="250" orientation="[right]">
+SnailFarmRegular.jpg|Regular
+SnailFarmRegularOnDeal.png|Regular on deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 29
+*[[Main Building]]: Level ??
+*Quest: [[Island of the Ancients Quests - Part 2|Warmth and Light]]: Find items required to unlock
+**Find 5 Lava Lamps at the [[Alchemy Lab]].
+**Collect 6 Seaweed by launching [[Outsider's Bathyscaphe|Bathyscaphe]] immersions.
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:80px;" colspan=2|Income
+! align=center scope="col" style="width:37px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}} 600
+|style="padding:6px 2px;"|{{cost|nacre}} 850
+|style="padding:6px 2px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 75
+|align=left|{{cost|gem}} 6
+|-
+|align=center|2
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}} 400
+|style="padding:6px 2px;"|{{cost|nacre}} 650
+|style="padding:6px 2px;"|{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 8
+|-
+|align=center|3
+|align=right|5:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}} 500
+|style="padding:6px 2px;"|{{cost|nacre}} 750
+|style="padding:6px 2px;"|{{cost|gold}} 7,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 10
+|-
+|align=center|4
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|stone}} 750
+|style="padding:6px 2px;"|{{cost|nacre}} 1,000
+|style="padding:6px 2px;"|{{cost|gold}} 12k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 12
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:85px;"|Earn Rate*
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|nacre}} 160
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,600
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|gold}} 2,400/hr
+|{{cost|gem}} 24
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|nacre}} 240
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 150
+|{{cost|gold}} 1,250/hr
+|{{cost|gem}} ??
+|-
+|align=center|3
+|Lengthy
+|align=right|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|nacre}} 430
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 200
+|{{cost|gold}} 1,166 /hr
+|{{cost|gem}} 24
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|nacre}} 1,100
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 350
+|{{cost|gold}} 833/hr
+|{{cost|gem}} ??
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{size|4x3}}
+*Maximum number per island: ''unlimited''
+*Wish [[File:Snail.farm.wish.png|34x34px]] costs {{cost|nacre}} 5 and give you a reward of {{cost|gold}} 50 and {{cost|exp}} 20 
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Snail Farm
+|ru=
+|de=Schneckenfarm
+|fr=Ferme à escargots
+|es=Granja de caracoles
+|it=Lumachiera
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Trade Buildings]]
+[[Category:Satisfy Wishes]]

@@ -1,0 +1,121 @@
+'''House on Piles.''' Adds 2-5 villagers . These houses are the primary source of villagers for Farmers Bay.
+<gallery width="250" orientation="[right]">
+HouseOnPilesLevel1.jpg|right|Level 1
+HouseOnPilesLevel2.jpg|right|Level 2
+HouseOnPilesLevel3.jpg|right|Level 3
+HouseOnPilesLevel4.jpg|right|Level 4
+HouseOnPilesLevelElite.png|right|Elite
+</gallery>These houses provides cheese {{cost|cheese}}, but only during an [[Farmer's Bay  Quests#Cheesy Desert|initial quest]] (called Cheesy Desert) to get cheese from the House on Piles
+
+==Requirements==
+*[[Level]]: 42
+*[[Main Building]]: Level 3
+*Fishing Hut: Level 2
+*{{Cost|island8|30px}} [[Farmer's Bay Quests|Quest]] Restore the house on piles
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:190px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|amber}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| align="left" |{{cost|gem}} 6
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|marble}} 120
+| style="padding:6px 2px;" |{{cost|amber}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|amber}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 180
+| style="padding:6px 2px;" |{{cost|exp}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|marble}} 300
+| style="padding:6px 2px;" |{{cost|amber}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 4
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 130
+| align="left" |{{cost|gold}} 60/hr
+|-
+| align="center" |2
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 130
+| align="left" |{{cost|gold}} 80/hr
+|-
+| align="center" |3
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 180
+| align="left" |{{cost|gold}} 100/hr
+|-
+| align="center" |4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+| align="left" |{{cost|gold}} 140/hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 10
+*Available on these islands: {{cost|island8|30px}}
+
+== Localization ==
+{{l10n
+|en=House on Piles
+|ru=Домик на сваях
+|de=Pfahlbau
+|fr=Maison sur pilotis
+|es=Casa sobre pilotes
+|it=Palafitta
+|zh={{tip|吊脚楼|Diàojiǎolóu}}
+|ko=말뚝 위의 집
+|ja=
+|pt=
+}}[[Category:Farmer's Bay]]
+[[Category:Houses]]

@@ -1,0 +1,35 @@
+'''Ancient Campsite'''
+<gallery width="250" orientation="[right]">
+AncientCampsiteRegular.jpg|right|Regular
+AncientCampsiteElite.png|right|Elite
+</gallery>
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]]: Level ??
+*Completion of Succulent Mango quest in Farmer's Bay
+
+==Construction==
+*Build: {{cost|time}} 06:24:00 {{cost|food}} 2,000 {{cost|gold}} 50,000 {{cost|fabric}} 1,000 {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 13
+**Income: {{cost|happy}} 3,500 {{cost|exp}} 750
+*Elite upgrade: {{cost|gem}} 70
+**Income: {{cost|happy}} 1,050 {{cost|exp}} 500
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Ancient Campsite
+|ru=
+|de=Uralter Zeltplatz
+|fr=Campement ancestral
+|es=Camping milenario
+|it=Accampamento antica
+|zh={{tip|古营地|Gǔ yíngdì}}
+|ko=고대 야영지
+|ja=
+|pt=
+}}
+[[Category:Social Buildings]]

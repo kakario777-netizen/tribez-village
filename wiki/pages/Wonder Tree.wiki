@@ -1,0 +1,347 @@
+[[File:Wonder Tree.png|centre|thumb|177x177px]]
+
+==Introduction==
+
+*The Wonder Tree is on [[Farmers Bay]] and is found in the upper right [[Expansions|Expansion]].
+
+==Requirements==
+
+{| class="article-table article-table-selected" style="height: 100px; width:650px;" border="0" cellpadding="1" cellspacing="1"
+|+ 
+|-
+! scope="col" style="width:90px;" |Stage
+[[File:StepProgress_green.png|15px]][[File:StepProgress_blue.png|15px]][[File:StepProgress_gray.png|15px]]
+
+! scope="col" style="width:25px;" |{{cost|time}}
+! colspan="4" scope="col" |Wonder Tree Restoration Cost
+! scope="col" |Income
+! scope="col" align="center" |{{cost|speed up}}
+|-
+|1
+|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 500
+| style="padding:6px 2px;" |{{cost|lumber}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|{{cost|exp}} 100
+|{{cost|gem}} ??
+|-
+|2
+|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|cut stone}} 750
+| style="padding:6px 2px;" |{{cost|lumber}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+|{{cost|exp}} 200
+|{{cost|gem}} ??
+|-
+|3
+|3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|cut stone}} 1,000
+| style="padding:6px 2px;" |{{cost|marble}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+|{{cost|exp}} 300
+|{{cost|gem}} ??
+|-
+|4
+|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|marble}} 750
+| style="padding:6px 2px;" |{{cost|sand}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+|{{cost|exp}} 400
+|{{cost|gem}} ??
+|-
+|5
+|5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|cut marble}} 500
+| style="padding:6px 2px;" |{{cost|sand}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 9
+|{{cost|exp}} 500
+|{{cost|gem}} ??
+|-
+|6
+|6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,100
+| style="padding:6px 2px;" |{{cost|cut marble}} 750
+| style="padding:6px 2px;" |{{cost|coral}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 10
+|{{cost|exp}} 600
+|{{cost|gem}} ??
+|-
+|7
+|7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,150
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,000
+| style="padding:6px 2px;" |{{cost|coral}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 11
+|{{cost|exp}} 700
+|{{cost|gem}} ??
+|-
+|8
+|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|lumber}} 1,300
+| style="padding:6px 2px;" |{{cost|coral}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 12
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|9
+|9:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,300
+| style="padding:6px 2px;" |{{cost|cut stone}} 1,500
+| style="padding:6px 2px;" |{{cost|sand}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 13
+|{{cost|exp}} 1,200
+|{{cost|gem}} ??
+|-
+|10
+|10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,400
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,200
+| style="padding:6px 2px;" |{{cost|coral}} 1,250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 14
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|11
+|11:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|sand}} 1,500
+| style="padding:6px 2px;" |{{cost|coral}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 15
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|12
+|12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+| style="padding:6px 2px;" |{{cost|lumber}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 16
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|13
+|13:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{cost|coral}} 1.600
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 17
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|14
+|14:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{cost|cut stone}} 1,700
+| style="padding:6px 2px;" |{{cost|coral}} 1,700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 18
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|15
+|15:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,900
+| style="padding:6px 2px;" |{{cost|fabric}} 1,800
+| style="padding:6px 2px;" |{{cost|starclay}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 19
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|16
+|16:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|coral}} 1,800
+| style="padding:6px 2px;" |{{cost|starclay}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 20
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|17
+|17:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,100
+| style="padding:6px 2px;" |{{cost|coral}} 2,000
+| style="padding:6px 2px;" |{{cost|starclay}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 21
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|18
+|18:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,200
+| style="padding:6px 2px;" |{{cost|starclay}} 1,200
+| style="padding:6px 2px;" |{{cost|fabric}} 1,900
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 22
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|19
+|19:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,300
+| style="padding:6px 2px;" |{{cost|starclay}} 1,300
+| style="padding:6px 2px;" |{{cost|fabric}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 23
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|20
+|20:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,400
+| style="padding:6px 2px;" |{{cost|starclay}} 1,400
+| style="padding:6px 2px;" |{{cost|amber}} 650
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 24
+|{{cost|exp}} ??
+|{{cost|gem}} 60
+|-
+|21
+|21:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 1,500
+| style="padding:6px 2px;" |{{cost|glass}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 25
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|22
+|22:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 1,600
+| style="padding:6px 2px;" |{{cost|glass}} 1,600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 26
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|23
+|23:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 1,750
+| style="padding:6px 2px;" |{{cost|glass}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 27
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|24
+|24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 1,900
+| style="padding:6px 2px;" |{{cost|fabric}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 30
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|25
+|25:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 2,000
+| style="padding:6px 2px;" |{{cost|gold}}2.5M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 35
+|{{cost|exp}} 3,000
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! Deal
+! colspan="3" |Cost
+! colspan="1" |Income
+! align="center" |{{cost|speed up}}
+|-
+|Small Bud
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 550
+| style="padding:6px 2px 6px 12px;" |{{cost|seed}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10,000
+| style="padding:6px 12px 6px 2px;" |{{cost|gem}} 5 {{cost|exp}} 1,000
+|{{cost|gem}} ??
+|-
+|Large Bud
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 1,750
+| style="padding:6px 2px 6px 12px;" |{{cost|seed}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 75,000
+| style="padding:6px 12px 6px 2px;" |{{cost|gem}} 15 {{cost|exp}} 3,000
+|{{cost|gem}} ??
+|-
+|Lush Bud
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 6,000
+| style="padding:6px 2px 6px 12px;" |{{cost|seed}} 7,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 250,000
+| style="padding:6px 12px 6px 2px;" |{{cost|gem}} 30 {{cost|exp}} 6,000
+|{{cost|gem}} ??
+|-
+|All deals (for quests only)
+| style="padding:6px 2px 6px 12px;" |{{cost|dressing}} 8,300
+| style="padding:6px 2px 6px 12px;" |{{cost|seed}} 10,250
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 335,000
+| style="padding:6px 12px 6px 2px;" |{{cost|gem}} 50 {{cost|exp}} 10,000
+|
+|}
+
+Buds must be done in order within 24 hours, or they reset to the beginning. Random items are received.
+
+==Dedicated Quests==
+{| class="article-table"
+!
+!Title
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Expand.to.area.quest.png|centre|thumb|50x50px]]
+|In search of the giant tree
+|Acquire the territory where the tree is located
+|{{Cost|gold}} 7000
+{{Cost|exp}} 1000
+
+{{Cost|cut marble}} 50
+|When level 40 is reached
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|}
+
+After Level 8 of Tree upgrade, you receive 2 quests 1) Do second cobweb; 2) Find 8 Blowtorches in Ancient Market. After finding blowtorches, you can remove second cobweb. Then you are asked to resume upgrading tree ( level 9 on)
+
+Level 9 Rewards ; 3 Farm Kit, 1 Gold key + 1200 Stars
+
+Level 10 Rewards ; 5 Farm Kit, 1 Spring Garden key + 1200 Stars
+
+Level 11 Rewards ; 2 Fishing Kit, 1 Purple Key + 1200 Stars
+
+Level 12 Rewards ; 3 Fishing Kit, 1 Blue Key + 1200 Stars
+
+Level 13 Rewards ; 4 Fishing Kit, 2 Blue Keys + 1200 stars
+
+Level 14 Rewards ; 5 Fishing Kit, 2 Gold Keys + 1200 Stars
+
+Level 15 Rewards ; 8 Farm Kits, 2 Green Keys + 1200 Stars (XP)
+
+Level 16 Rewards ; 10 Farm Kits, 2 Purple Keys + 1200 XP
+
+After Level 16 a new Quest opens : Clear 3rd Cobweb - Collect 6 Gas Canisters from Ancient Market.
+
+
+
+==Trivia==
+
+*Size: {{Size|5x5}}
+**[[File:StepProgress_green.png|link=]] Complete [[File:StepProgress_blue.png|link=]] In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+
+*Can be found on: {{cost|island8|50px}}
+
+*This unit is not movable.
+
+== Localization ==
+{{L10n|en = Wonder Tree|fr = Arbre des merveilles|de=Wunderbaum}}[[Category:Wonder]]
+[[Category:Farmer's Bay]]

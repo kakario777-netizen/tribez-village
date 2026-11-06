@@ -1,0 +1,412 @@
+== Introduction ==
+[[File:Exclusive Flame Petro.PNG|thumb|226x226px|Exclusive Flame Ptero]]
+* '''Flame Ptero '''is on [[Murlod Island]] and in lower left expansion.
+* When you finish the [[Lava Well]] quest and you will get to this one. He is missing and needed to restore his lair and make him return to stop the cataclysm.
+==Requirements==
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="height: 100px; width: 600px;"
+! scope="col" style="width:90px;" |Stage [[File:StepProgress_green.png|15px|link=http://tribez.wikia.com/wiki/File:StepProgress_green.png]][[File:StepProgress_blue.png|15px|link=http://tribez.wikia.com/wiki/File:StepProgress_blue.png]][[File:StepProgress_gray.png|15px|link=http://tribez.wikia.com/wiki/File:StepProgress_gray.png]]
+! scope="col" style="width:25px;" |{{cost|time}}
+! colspan="4" scope="col" style="width:175px;" |Flame Ptero Restoration Cost
+! scope="col" style="width:45px;" |Income
+! scope="col" align="center" style="width:40px;" |{{cost|speed up}}
+|-
+|Phase 1
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|lavaglass}} 350
+| style="padding:6px 2px;" |{{cost|starclay}}300
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|Phase 2
+|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|lavaglass}} 400
+| style="padding:6px 2px;" |{{cost|copper}} 350
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|Phase 3
+|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|lavaglass}} 450
+| style="padding:6px 2px;" |{{cost|cut stone}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 7
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|Phase 4
+|3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|copper}} 450
+| style="padding:6px 2px;" |{{cost|lavaglass}} 500
+| style="padding:6px 2px;" |{{cost|fireproof branch}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 8
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+|Phase 5
+|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1000
+| style="padding:6px 2px;" |{{cost|lavaglass}} 750
+| style="padding:6px 2px;" |{{cost|glass}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 9
+|{{cost|exp}} ??
+|{{cost|gem}} 8
+|-
+|Phase 6
+|6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,250
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,000
+| style="padding:6px 2px;" |{{cost|sand}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 10
+|{{cost|exp}} ??
+|{{cost|gem}} 12
+|-
+|Phase 7
+|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 1,000
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,250
+| style="padding:6px 2px;" |{{cost|copper wire}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 11
+|{{cost|exp}} ??
+|{{cost|gem}} 16
+|-
+|Phase 8
+|10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,500
+| style="padding:6px 2px;" |{{cost|glass}} 1,250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 12
+|{{cost|exp}} ??
+|{{cost|gem}} 20
+|-
+|Phase 9
+|12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,750
+| style="padding:6px 2px;" |{{cost|amber}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 13
+|{{cost|exp}} ??
+|{{cost|gem}} 24
+|-
+|Phase 10
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1.5M
+| style="padding:6px 2px;" |{{cost|lavaglass}} 2,000
+| style="padding:6px 2px;" |{{cost|colored ball}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 15
+|{{cost|exp}} ??
+|{{cost|gem}} 1
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="108px" |Deal
+! colspan="3" width="92px" |Cost
+! colspan="2" width="92px" |Income
+! align="center" width="40px" |{{cost|speed up}}
+|-
+|Modest Gift
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+|Generous Gift
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+|Huge Gift
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|}
+
+== Possible Rewards ==
+This is the table where you can possibly get items from Flame Ptero's Gifts. Mentioned here are the highest rewards you can receive, but you can also recieve other common or rare items.
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="108px" |Gift
+!Possible Reward
+|-
+|Modest Gift
+|
+* Colorful Lampost
+* Magic Quokka
+* Fisher's Brazier
+* Pretty Flowerbed
+* Flower
+* Festive Fence
+* Expensive Fence
+* Fisher's Totem
+* 8 Seashell
+* 8 Crab
+* {{Cost|feed}} 23
+* {{Cost|comb}} 6
+* {{Cost|battery}} 8
+* {{Cost|wool}} 110
+* {{Cost|coral}} 300
+* {{Cost|seed}} 10
+* {{Cost|milk}} 20
+|-
+|Generous Gift
+|
+* Wonder Bird
+* Supergem
+* Pilot
+* Shells Decoration?
+* Pond
+* Podium
+* 2 Golden Road
+* Champion's Cup
+* 5 Fishing Kit
+* 5 Trebel Cleffs
+* Harp
+* Gold Pumpkin
+* Golden Mineral
+* 5 Tulip
+* 5 Drum
+* 5 Snowdrop
+* {{Cost|Fabric}} 150 
+* {{Cost|Glass}} 200
+* 12 Wool?
+* {{Cost|Trout}} 20
+|-
+|Huge Gift
+|
+* Organ
+* Movable Foundry
+* Movable Laboratory
+* Flower House
+* Stoninator Hand
+* Seahorse Statue?
+* Decoration?
+* Wonder Bird
+* Purple Giant - Key
+*Stone Idol - Bonus XP
+*15 Gem Shards
+*3 Gems
+* Turtle Stone
+*Hermit Crab Shell
+* 3 White Mineral - Fertilizer
+* 3 Dark Mineral - Fertilizer
+* 200 Glass
+*500 Sand
+*15 Cheese
+*15 Ostritch Egg
+|}
+
+==<nowiki/>==
+
+== Quests ==
+This quest list is exclusive for Flame Ptero only. To see full quest list go this page: [[Murlod Island Quests]]
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="width: 700px;"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="335px" |Requirements to Complete
+! scope="col" width="40px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Preparing for Evacuation"
+|[[File:Patch.quest.png|left|40px]] Preparing for Evacuation
+|
+#Harvest [[Patch]]es
+#Fulfill 3 Villager Wish at [[Cafeteria]]
+#Order 6 Quick Deals [[Pig Farm]]
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]]
+|- id="Reliable Means"
+|Reliable Means
+|
+#Find 3 Fire Extinguishers in [[Shuttle]]
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]]
+|- id="Ash and Vapors"
+|[[File:Idol.quest.png|left|40px]] Ash and Vapors
+|
+#Scatter the Mist<br />''Cost:'' {{cost|food}} 500 {{cost|lavaglass}} 150 {{cost|worker}} 10<br />{{cost|time}} 1:00:00
+#Purchase territory at Totem of Fiery Spirits<br />''Cost:'' {{cost|gold}} 3M {{cost|worker}} 5 or {{cost|gem}} 180
+|??
+|After [[Flame Petro#Preparing for Evacuation|<span style="color:#3A3A3A">Preparing for Evacuation</span>]]
+|- id="Cataclysm"
+|[[File:Murlod.island.visit.quest.png|left|40x40px]] Cataclysm
+|
+#Prevent a volcano eruption on [[Murlod Island]]
+|{{cost|gem}} 3
+{{cost|exp}} 1,000
+|After [[Flame Petro#Preparing for Evacuation|<span style="color:#3A3A3A">Preparing for Evacuation</span>]]
+|- id="Crime and Punishment"
+|Crime and Punishment
+|
+# Find an Ice Totem at [[Winter Tree]] ([[Marble Fjord]])
+# Find 15 Snowballs at Snowdrifts
+# Extinguish the Geyser of Flame
+|{{cost|exp}} 1,500<br />{{cost|food}} 150
+|After [[Flame Petro#Ash and Vapors|<span style="color:#3A3A3A">Ash and Vapors</span>]]
+|- id="Totem of Fiery Spirits"
+|Totem of Fiery Spirits
+|
+# Restore the Totem of Fiery Spirits
+''Cost:'' {{cost|food}} 500 {{cost|lavaglass}} 500 {{cost|worker}} 5 {{cost|time}} 30:00
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Flame Petro#Crime and Punishment|<span style="color:#3A3A3A">Crime and Punishment</span>]]
+|- id="Tracks leading to the Mist"
+|[[File:Idol.quest.png|left|40px]] Tracks leading to the Mist
+|
+#Scatter the Territory to Murlod Area (Cost: {{cost|gold}} 4.5 M to expand to Murlod Area)
+''Cost:'' {{cost|food}} 1,500 {{cost|lavaglass}} 2,500 {{cost|worker}} 25 {{cost|time}} 3:00:00
+|{{cost|exp}} 2,000<br />{{cost|sand}} 50
+|After [[Murlod Island Quests#Lesson in Etiquette|<span style="color:#3A3A3A">Lesson in Etiquette</span>]]
+|- id="Offerings to Fire"
+|Offerings to Fire
+|
+# Find a Ruby Heart at [[Sweets Shop]]
+# Find 3 Sweet Pomegranate at [[Stained-Glass House]]
+# Find 5 Spicy Peppers at [[Patch]]es
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Flame Petro#Totem of Fiery Spirits|<span style="color:#3A3A3A">Totem of Fiery Spirits</span>]]
+|- id="The Path to the Dream"
+|The Path to the Dream
+|
+# Restore the totem (''Cost:'' {{Cost|lavaglass}} 2,000 {{Cost|coin}} 25k {{Cost|worker}} 8 {{Cost|time}} 3:30:00
+# Extinguish 2 Geyser of Flame
+# Drain a Pool of Lava
+|??
+|After purchasing Totem Area
+|- id="The Guardian's Nest"
+|[[File:Idol.quest.png|left|40px]] The Guardian's Nest
+|
+# Scatter the Nist over Flame Ptero's Territory (''Cost:'' {{Cost|lavaglass}} 500 {{Cost|food}} 500 {{Cost|worker}} 10 {{Cost|time}} 1:30:00
+# Extinguish the Geyser of Flame (Required to Purchase the Flame Ptero Territory. Costs {{Cost|gold}} 3.5M to purchase territory).
+|{{Cost|exp}} 2,000<br />{{Cost|coral}} 10
+|After [[Flame Petro#Offerings to Fire|<span style="color:#3A3A3A">Offerings to Fire</span>]]
+|- id="Under Misty Cover"
+|[[File:Idol_quest.PNG|left|40px]] Under Misty Cover
+|
+# Build 5 Idols
+# Order 6 deals Shaman Shop
+# Build a Bridge (Cost: {{Cost|lavaglass}} 1,000 {{Cost|food}} 1,300 {{Cost|wood}} 850{{Cost|worker}} 8 {{Cost|time}} 4:00:00 (Required to purchase Bridge territory)
+|??
+|After [[Flame Petro#The Guardian's Nest|<span style="color:#3A3A3A">The Guardian's Nest</span>]]
+|- id="Wreaking Havoc in Pools"
+|Wreaking Havoc in Pools
+|
+# Drain 2 Pools of Lava
+# Extinguish the Geyser of Flame
+|{{Cost|exp}} 2,000
+|After Purchasing Territory
+|- id="Coveted Treasure"
+|Coveted Treasure
+|
+# Chop down the Big Tree
+# Demolish 4 Gold Veins
+# Clear 3 Frozen Lava Blockages
+|{{Cost|pipe}} 1<br />{{Cost|exp}} 2,000
+|After purchasing Territory
+|- id="Searching for Tracks"
+|Searching for Tracks
+|
+# Root out 8 bushes
+# Find Clue no.1
+# Find Clue no.2
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Flame Petro#Under Misty Cover|<span style="color:#3A3A3A">Under Misty Cover</span>]]
+|- id="A Good Trashing"
+|[[File:Murlod.quest.png|left|40px]] A Good Trashing
+|
+# Chase 6 Murlods
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Flame Petro#Searching for Tracks|<span style="color:#3A3A3A">Searching for Tracks</span>]]
+|- id="Reborn from the Flame"
+|Reborn from the Flame
+|
+# Complete stage 1 of Flame Ptero's Restoration
+# Complete stage 2 of Flame Ptero's Restoration
+# Complete stage 3 of Flame Ptero's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#A Good Trashing|<span style="color:#3A3A3A">A Good Trashing</span>]]
+|- id="The Finest Material"
+|The Finest Material
+|
+# Find a Fireproof Branch at [[Lumber Mill]]
+# Complete stage 4 of Flame Ptero's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#Reborn from the Flame|<span style="color:#3A3A3A">Reborn from the Flame</span>]]
+|- id="Triumphant Restoration"
+|Triumphant Restoration
+|
+# Complete stage 5 of Flame Ptero's Restoration
+# Complete stage 6 of Flame Ptero's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#The Finest Material|<span style="color:#3A3A3A">The Finest Material</span>]]
+|- id="Scientific Approach"
+|Scientific Approach
+|
+# Find 8 Copper Wires at [[Foundry]]
+# Complete stage 7 of Flame Ptero's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#Triumphant Restoration|<span style="color:#3A3A3A">Triumphant Restoration</span>]]
+|- id="Almost There"
+|Almost There
+|
+# Complete stage 8 of Flame Ptero's Restoration
+# Complete stage 9 of Flame Ptero's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#Scientific Approach|<span style="color:#3A3A3A">Scientific Approach</span>]]
+|- id="Cherry on Top"
+|Cherry on Top
+|
+# Find 12 Colored Balls on [[Glassworks]]
+# Complete stage 10 of Flame Ptero's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#Almost There|<span style="color:#3A3A3A">Almost There</span>]]
+|- id="A Time for Berries"
+|A Time for Berries
+|
+# Find 8 Berries on Geyser of Flame
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#Cherry on Top|<span style="color:#3A3A3A">Cherry on Top</span>]]
+|- id="Care and Treatment"
+|Care and Treatment
+|
+# Accumulate 50 {{cost|lavaglass}} Lava Glass
+# Accumulate 50 {{cost|juice}} Juice
+# Accept Flame Ptero's Modest Gift
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Flame Petro#A Time for Berries|<span style="color:#3A3A3A">A Time for Berries</span>]]
+|- id="Flame Petro's Gift"
+|Flame Ptero's Gift
+|
+# Place a Wonder Bird
+|{{cost|exp}}<span> 1,500 </span>{{cost|amber}} 3
+|After [[Flame Petro#Care and Treatment|<span style="color:#3A3A3A">Care and Treatment</span>]]
+|-
+|Cataclysm is Cancelled
+|
+# Accept Flame Ptero's Generous Gift
+# Accept Flame Ptero's Huge Gift
+# Obtain a Wonder Bird
+|{{cost|exp}}<span> 2,000</span>{{cost|coin}}<span> 1,000</span>
+|After [[Flame Petro#Care and Treatment|<span style="color:#3A3A3A">Care and Treatment</span>]]
+|}
+
+==Trivia==
+*Size: ??
+** [[File:StepProgress_green.png|link=]]Complete [[File:StepProgress_blue.png|link=]]In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+*Can be found on: {{cost|island5|50px}}
+*This unit is not movable.
+*Upgrade to Elite costs: {{cost|gem}} 80 and gives 30% more rewards.
+*Upgrade to Exclusive costs: {{cost|gem}} 130 and gives 50% more rewards.
+
+== Localization ==
+{{L10n|en = Flame Ptero|fr = Ptéroflamme|de=Flammenptero}}[[Category:Wonder]]
+[[Category:Murlod Island]]

@@ -1,0 +1,53 @@
+'''Fun House. '''Laughter is a best medicine for a frown!<gallery>
+FunHouseRegular.png|Regular
+FunHouseExclusive.png|Exclusive
+</gallery>
+==Requirements==
+*[[Level]]: 52
+*[[Main Building]]: Level ??.
+==Construction==
+
+*Build: {{cost|time}} 8:00:00 {{cost|food}} 1,750 {{cost|lavaglass}} 2,000 {{cost|gold}} 70k {{cost|worker}} 6 - {{cost|speed up}} Speed Up! {{cost|gem}} 16
+**Income: {{cost|happy}} 3,500 {{cost|exp}} 1,700
+
+== Upgrades ==
+{| class="article-table"
+!Level
+!Cost
+!{{cost|time}}
+!Reward
+!{{cost|speed up}}
+|-
+|Elite
+|{{cost|gem}} 72
+|Instant
+|{{cost|happy}} 3,500 + 1,050 = 4,550 {{cost|exp}} 2,500
+|None
+|-
+|Exclusive
+|{{cost|gem}} 130
+|Instant
+|{{cost|happy}} 4,550 + 1,050 = 5,600 {{cost|exp}} 3,000 {{Cost|mysticaldust}} 1
+|None
+|}
+==Trivia==
+*Size: {{size|4x4}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*A wish [[File:Fun.house.wish.png|30px]] costs {{cost|lavaglass}} 12 and rewards {{cost|gold}} 1,000 and {{cost|exp}} 300.
+
+== Localization ==
+{{l10n
+|en=Fun House
+|ru=
+|de=Lachkabinett
+|fr=Maison de rire
+|es=Casa de la risa
+|it=Casa infestata
+|zh={{tip|欢乐屋|Huānlè wū}}
+|ko=장난의 집
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Social Buildings]]

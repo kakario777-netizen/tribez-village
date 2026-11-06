@@ -1,0 +1,45 @@
+'''Alchemist House'''<gallery>
+Alchemist House.jpg|Alchemist House
+</gallery>
+
+==Introduction==
+[[File:Alchemist.house.quest.png|40px|left]] This is the house of [[Kuokki]], the alchemist, located at the lower left (area 15) of {{cost|island1|25px}} [[Island of the Ancients]].<br />There is a quest to clear the liana around this [[Anomalies|anomaly]].
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+
+==Exploration==
+*Initial Explore: {{cost|time}} 8:00:00 {{cost|food}} 1,500 {{cost|gold}} 300,000 {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 24
+**Reward: {{cost|exp}} 500 Experience Points
+*Explore: {{cost|time}} 4:00:00 {{cost|food}} 500 {{cost|gold}} 5,000 {{cost|worker}} 2 - {{cost|speed up}} Speed Up! {{cost|gem}} 12
+<!-- [10]{{cost|speed up}} Speed Up! {{cost|gem}} 36 -->
+**Income: {{cost|exp}} 50 Experience Points
+**When it's time, you can find 2 items requested to open new land ( fr : potion de ténacité et talisman de force)
+
+==Quest Items==
+{{multi col|h|entry=On Explore}}
+{{multi col|b|entry=Empty Flask (20%)}}
+{{multi col|b|entry=Full Flask (25%)}}
+{{multi col|f|entry=*'''Quest Item''' drop rate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''INACTIVE'''.}}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 15|Alchemist Area}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Alchemist House
+|ru={{tip|Дом алхимика|Dom alkhimika}}
+|de=Alchemistenhaus
+|fr=Maison de l'Alchimiste
+|es=Casa del alquimista
+|it=Casa dell'alchimista
+|zh={{tip|炼金术士楼|Liànjīn Shùshì Lóu}}
+|ko={{tip|연금술사의 집|Yeongeumsulsaui Jib}}
+|ja={{tip|錬金術師の家|Renkinjutsu-shi no Ie}}
+|pt=Casa do alquimista
+}}
+[[Category:Advanced Monument]]
+[[Category:Island of the Ancients]]

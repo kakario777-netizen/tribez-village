@@ -1,0 +1,23 @@
+'''Moon Bar.'''
+<gallery width="250" orientation="[right]">
+MoonBarRegular.jpg|right|Regular
+MoonBarElite.png|right|Elite
+</gallery>
+==Requirements==
+*[[Level]]: 70
+*[[Main Building]]: Level ??
+
+==Construction==
+*Build: {{cost|time}} 6:00:00 {{cost|food}} 1,800 {{cost|gold}} 5M {{cost|moon graphite}} 1,200 {{cost|worker}} 8 - {{cost|speed up}} Speed Up! {{cost|gem}} 12
+**Income: {{cost|happy}} 7,000 {{cost|exp}} 1,500
+*Elite upgrade: {{cost|gem}} 95
+**Income: {{cost|happy}} 2,100 {{cost|exp}} 1,500
+
+==Trivia==
+*Size: {{size|4x4}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|fr = Bar de la Lune|zh = 月球酒吧|en = Moon Bar|de = Mondbar|es = Bar lunar|it = Bar lunare|ko = 달 술집}}
+[[Category:Social Buildings]]

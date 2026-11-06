@@ -1,0 +1,1423 @@
+[[File:Banner Sandy Athlantean Island.jpg|250px|right]]''Available for the first time on iOS and Android on December 28, 2017. Event reappeared on August 17, 2018 and regularly after.''
+
+''The event has not reappeared for a very long time, and never in 2020, but the developers say they have not abandoned it.''
+
+__TOC__
+
+== Introduction ==
+[[Aero]] is back to take you to the lost island of Athlantis !
+
+You'll find below the current information about this event !
+
+== Description ==
+This is a 7 to 10 days event where you travel to one of the Athleantean Islands thanks to Aero's hot-air balloon (click on the balloon near your main building to fly to this exclusive area). There are two kinds of Athlantean Island - [[Athlantean Island#Sandy Athlantean Island|Sandy]] and [[Athlantean Island#Volcanic Athlantean Island|Volcanic]]. On each of them, you will have to complete a series of quests with the aim to restore the island to it's glory. Though they have distinctive quests, the fundamental mechanics are the same. 
+
+''Bonus'' : At the end of the Event, you can pay {{Cost|gem}} 149 to earn 7 days of extra time !  Or you can just wait. This is a repeating event and the game will remember your progress on an island if you do not finish it. In the event you do finish the island, some of the supplies in your backpack will carry-over while others will be cleared.
+
+== Athlantean Structures and Decos For Standard Islands ==
+Thanks to the Athlantean tubes you'll find, you will be able to build ancient Athlantean architecture and decos on the standard islands.
+
+=== '''Athlantean Temple''' ===
+Appeal to the spirits and they'll help you in everyday matters!
+
+Cost: {{Cost|gold}} 1200, {{Cost|fury draw tube}} 55, {{Cost|vig draw tube}} 25, {{Cost|worker}} 2, {{Cost|time}} 12:00:00
+
+'''Deals:'''
+{| class="article-table"
+! scope="col" width="180px" |Ritual
+! scope="col" width="70px" |Cost
+! scope="col" width="70px" |Time
+! scope="col" |Benefit
+|-
+|[[File:Athlantean temple nuts voyage.png|left|thumb|73x73px]]Nut's Voyage
+|{{Cost|insp draw tube}} 10
+{{Cost|vig draw tube}} 5
+
+{{Cost|worker}} 2
+|1:00:00
+|Doubles Airship speed n the island where the Temple is located
+|-
+|[[File:Athlantean temple zephyrs music.png|left|thumb|50x50px]]Zephyr's Music
+|{{Cost|fury draw tube}} 9
+{{Cost|vig draw tube}} 6
+
+{{Cost|worker}} 2
+|1:00:00
+|Increases construction speed by 25%
+|-
+|[[File:Athlantean temple etras whims.png|left|thumb|54x54px]]Etra's Whims
+|{{Cost|fury draw tube}} 11
+{{Cost|tranq draw tube}} 5
+
+{{Cost|worker}} 2
+|1:00:00
+|Halves research time for Anomalies
+|}
+
+=== '''Athlantean Treasury''' ===
+Give generous gifts to the Athlantean Treasury and you'll get a priceless gift.
+
+Cost: {{Cost|insp draw tube}} 35, {{Cost|vig draw tube}} 20, {{Cost|tranq draw tube}} 25, {{Cost|worker}} 4, {{Cost|time}} ??
+
+more details coming soon..
+
+=== '''Athlantean Labyrinth''' ===
+coming soon..
+
+=== '''Decorations''' ===
+{| class="article-table"
+!Name
+!Image
+!Cost
+!Income
+|-
+|Athlantean Fountain
+|[[File:Athlantean.fountain.deco|centre|thumb|100x100px]]
+|{{Cost|fury draw tube}} 10
+{{Cost|insp draw tube}} 15
+|{{Cost|happy}} 75
+|-
+|Bottle Monument
+|[[File:Bottle.monument|centre|thumb|104x104px]]
+|{{Cost|fury draw tube}} 25
+{{Cost|vig draw tube}} 20
+|{{Cost|happy}} 100
+|-
+|Athlantean Herald
+|[[File:Athlantean.herald|centre|thumb|119x119px]]
+|{{Cost|insp draw tube}} 15
+{{Cost|tranq draw tube}} 8
+|{{Cost|happy}} 100
+|-
+|Athlantean Swing
+|[[File:Athlantean.swing|centre|thumb|105x105px]]
+|{{Cost|insp draw tube}} 20
+{{Cost|vig draw tube}} 10
+|{{Cost|happy}} 100
+|-
+|Dolphin
+|[[File:Athlantean.dolphin|centre|thumb|138x138px]]
+|{{Cost|fury draw tube}} 20
+{{Cost|tranq draw tube}} 5
+|{{Cost|happy}} 75
+|}
+
+=== '''Advanced Monument on Marble Fjord''' ===
+The monument [[Athlantean Pantheon]] on Marble Fjord, which upon restoring gives items useful for Athlantean Islands!
+
+== Athlantean Quests on the standard Islands ''(PERMANENT)'' ==
+
+=== Athlantean Quests on the [[Island of the Ancients]] ===
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Water Element"
+|[[File:Seahorse.fountain.quest.png|left|40px]] Water Element
+|
+#Build an Athlantean Fountain on the [[Island of the Ancients]]
+#Build a Dolphin on the [[Island of the Ancients]]
+''Unlocks [[Athlantean Island#Athlantean Temple|Athlantean Temple]]''
+|{{Cost|gold}} 2000<br />{{Cost|exp}} 350
+|After going for the first time in Athlantis
+|-
+|[[File:Hut.quest.png|left|thumb|40x40px]]Secret Dreams
+|
+# Collect profits from [[Hut]] 4 times
+# Collect profits from [[Nice Hut]] 5 times
+# Collect profit from [[House]] 6 times
+|{{Cost|gold}} 200
+{{Cost|exp}} 150
+|Once you build the Athlantean Fountain
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|thumb|40x40px]]Instant Wish
+|
+# Fulfill 5 wishes at the [[Ancient Bar]]
+# Fulfill 6 wishes at the [[Cafeteria]]
+# Fulfill 5 wishes at the [[Bathhouse]]
+|{{Cost|gold}} 200
+{{Cost|exp}} 150
+|After Secret Dreams
+|-
+|[[File:Stone.quest.png|left|thumb|40x40px]]Work of Gratitude
+|
+# Order 4 Long-Term Deals at the [[Quarry]]
+# Order 5 Long-Term Deals at the [[Lumber Mill]]
+# Order 7 Long-Term Deals at the [[Forester's Hut]]
+|{{Cost|gold}} 200
+{{Cost|exp}}150
+|After Instant Wish
+|- id="Ancien temple"
+|[[File:Athlantean.temple.quest.png|left|40px]] Ancient temple
+|
+#Build an [[Athlantean Island#Athlantean Temple|Athlantean Temple]] on the [[Island of the Ancients]]
+|{{Cost|gold}} 2000<br />{{Cost|exp}} 350
+|After [[Athlantean Island#Water Element|<span style="color:#3A3A3A">Water Element</span>]]
+|- id="With all my heart"
+|[[File:Berry.bush.quest.png|left|40px]] With all my heart
+|
+#Harvest 8 times from a [[Berry Bush]]
+#Plant 8 wheat at a [[Patch]]
+|{{Cost|gold}} 200<br />{{Cost|exp}} 150
+|After [[Athlantean Island#Water Element|<span style="color:#3A3A3A">Water Element</span>]]
+|- id="Old paintings"
+|[[File:Cave.quest.png|left|40px]] Ancient paintings
+|
+#Explore 3 times the [[Mysterious Cave]]<br />''(Can be skipped using {{cost|gem}} 3)''
+|{{Cost|gold}} 200<br />{{Cost|exp}} 150
+|After [[Athlantean Island#With all my heart|<span style="color:#3A3A3A">With all my heart</span>]]
+|- id="Peace and contemptlation"
+|[[File:Lumber.stock.quest.png|left|40px]] Peace and contemptlation
+|
+#Order 3 long-term deals at the [[Lumber Mill]]
+#Place 3 benches<br />''(Can be skipped using {{cost|gem}} 2)''
+|{{Cost|gold}} 200<br />{{Cost|exp}} 150
+|After [[Athlantean Island#Old paintings|<span style="color:#3A3A3A">Old paintings</span>]]
+|- id="On the wings of the wind"
+|[[File:Nut.travel.quest.png|left|40px]] On the Wings of the Wind
+|
+# Use [[Athlantean Island#Athlantean Temple|Nut's Voyage Enhancement]]
+# Accumulate {{Cost|lumber}} 1000
+# Send {{Cost|lumber}} 1000 to [[Marble Fjord]]
+|{{Cost|gold}} 200<br />{{Cost|exp}} 150
+|After [[Athlantean Island#Ancient temple|<span style="color:#3A3A3A">Ancient temple</span>]]
+|-
+|[[File:Zephyrs music.png|left|thumb|40x40px]]Inspiration at Hand
+|
+# Use [[Athlantean Island#Athlantean Temple|Zephyr's Music Enhancement]]
+|{{Cost|gold}} 200
+{{Cost|exp}} 150
+|After On the Wings of the Wind
+|-
+|[[File:Etras whims.png|left|thumb|40x40px]]Nooks and Crannies
+|
+# Use [[Athlantean Island#Athlantean Temple|Etra's Whims Enhancement]]
+# Explore the [[Mysterious Cave]] twice
+# Explore the [[Airplane]] twice
+|{{Cost|gold}} 200
+{{Cost|exp}} 150
+|After Inspiration at Hand
+|- id="Ancestors' treasure"
+|[[File:Athlantean.treasury.quest.png|left|40px]] Ancestors' treasure
+|
+#Build an [[Athlantean Island#Athlantean Treasury|Athlantean Treasury]] on the [[Island of the Ancients]]
+|{{Cost|gold}} 2000<br />{{Cost|exp}} 350
+|After [[Athlantean Island#Explorers of the past|<span style="color:#3A3A3A">Explorers of the past</span>]]
+|}
+
+=== Athlantean Quests on the [[Marble Fjord]] ===
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Architectural mock-up"
+|[[File:Athlantean.dolphin.quest.png|left|40px]] Architectural mock-up
+|
+#Build a Dolphin
+#Explore 3 times the [[Pirate Ship|Pirate ship]]<br />''(Can be skipped using {{cost|gem}} 3)''
+#Fulfill 5 wishes at the [[Ancient Bar]]<br />''(Can be skipped using {{cost|gem}} 3)''
+|{{Cost|gold}} 1500<br />{{Cost|exp}} 150
+|After [[Athlantean Island#Water Element|<span style="color:#3A3A3A">Water Element</span>]]
+|- id="Explorers of the past"
+|[[File:bottle.monument.quest.png|left|40px]] Explorers of the past
+|
+#Build a Bottle Monument on the [[Marble Fjord]]
+#Build an Athlantean Herald on the [[Marble Fjord]]
+''Unlocks [[Athlantean Island#Athlantean Treasury|Athlantean Treasury]]''
+|{{Cost|gold}} 2000<br />{{Cost|exp}} 350
+|After [[Athlantean Island#Ancient temple|<span style="color:#3A3A3A">Ancient temple</span>]]
+|- id="Majestuous temple"
+|[[File:Athlantean.temple.quest.png|left|40px]] Majestic Temple
+|
+#Build an [[Athlantean Island#Athlantean Temple|Athlantean Temple]]
+|{{Cost|gold}} 1500<br />{{Cost|exp}} 150
+|After [[Athlantean Island#Ancient temple|<span style="color:#3A3A3A">Ancient temple</span>]]
+|-
+|[[File:Nut.travel.quest.png|left|40px]]Order for Stones
+|
+# Use Nut's Voyage Enhancement
+# Accumulate {{Cost|cut stone}} 500
+# Send {{Cost|cut stone}} 500 to [[Island of the Ancients]]
+|{{Cost|gold}} 1500
+{{Cost|exp}} 150
+|After Majestic Temple
+|}
+
+=== Athlantean Quests on the [[Mystery Shore]] ===
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Bedouin's legacy"
+|[[File:Athlantean.temple.quest.png|left|40px]] Bedouin's legacy
+|
+#Build an [[Athlantean Island#Athlantean Temple|Athlantean Temple]]
+|{{Cost|food}} 100<br />{{Cost|exp}} 250
+|After [[Athlantean Island#Ancient temple|<span style="color:#3A3A3A">Ancient temple</span>]]
+|- id=""
+|( bunch of quests )
+|
+
+|
+|
+|- id="Explorers of the past"
+|Reward for the Worthy
+|
+#3 Standard deals in the  [[Athlantean Island#Athlantean Labyrinth|Athlantean Labyrinth]]
+#3 Lengthy deals in the  [[Athlantean Island#Athlantean Labyrinth|Athlantean Labyrinth]]
+#5 Long-term deals in the  [[Athlantean Island#Athlantean Labyrinth|Athlantean Labyrinth]]
+|{{Cost|food}} 100<br />{{Cost|exp}} 250
+|After (<span style="color:#3A3A3A"> bunch of quests )</span>
+|-
+|[[File:Nut.travel.quest.png|left|40px]]Genuine Remorse
+|
+# Use Nut's Voyage Enhancement x3
+# Use Zephyr's Music Enhancement x3
+# Use Etra's Whims Enhancement x3
+|{{Cost|food}} 100<br />{{Cost|exp}} 250
+|After Reward for the Worthy
+|}
+
+== Athlantean food ==
+[[File:Athlantean.rolling.kitchen|thumb|248x248px|Rolling/Moving Kitchen in Volcanic Athlantean Island]]
+
+In Athlantean Island, every action (ordering a deal, cleaning a debris, chopping trees, etc.) will require Athlantean food. You will be able to collect 100 Athlantean Food from Paolu's Rolling Kitchen (also known as Moving Kitchen, though it can't be moved!) when you visit Athlantean Island for the first time. After that, the Moving Kitchen will produce 100 food every 1 hour. The first time you run out of Food, you get 100 Food for free.  
+
+The Moving Kitchen can be upgraded using Gems which will increase the food production rate to 150 and 250 per hour. The costs of these upgrades are {{Cost|gem}}30 and {{Cost|gem}}50. This upgrade will be saved and will be available during all future appearances of any of the Athlantean Islands. 
+
+You can also gain food by completing the collection '''Sea bounty''' in Sandy Athlantean Island. On the Volcanic Athlantean Island, the last collection '''Brilliant Venture''' provides 30 Athlantean Food. Some resource clearing and opening stashes or Athlantean chests may also yield some incidental Athlantean food.
+
+== Sandy Athlantean Island ==
+
+=== '''Structures''' ===
+'''Hermy the Elder's Shop'''[[File:Athlantean.hermy.elder|none|thumb|166x166px]]
+Deals:
+{| class="article-table"
+!Item Produced
+! colspan="4" |Requirements
+!Time taken
+|-
+|Shovel
+|1 Ancient Container {{cost|ath ancient container}}
+|1 Protective Amulet
+|1 Iron {{cost|ath iron}}
+|3 Athlantean Food {{cost|ath food}}
+|00:05:00
+|-
+|Hat
+|1 Ancient Container {{cost|ath ancient container}}
+|1 Gold Cup {{cost|ath gold cup}}
+|3 Fresh Grass {{cost|ath fresh grass}}
+|5 Athlantean Food {{cost|ath food}}
+|00:30:00
+|-
+|Bucket
+|1 Signet Ring with Rubies {{cost|ath signet ring}}
+|6 Protective Amulet
+|4 Iron {{cost|ath iron}}
+|10 Athlantean Food {{cost|ath food}}
+|01:00:00
+|-
+|Axe
+|2 Signet Ring with Rubies {{cost|ath signet ring}}
+|6 Gold Cup {{cost|ath gold cup}}
+|3 Grinding Wheel {{cost|ath grinding wheel}}
+|10 Athlantean Food {{cost|ath food}}
+|01:00:00
+|}
+'''Hermy the Younger's Shop'''[[File:Athlantean.hermy.younger|none|thumb|196x196px]]
+Deals:
+{| class="article-table"
+!Item Produced
+! colspan="4" |Requirements
+!Time taken
+|-
+|Trout
+|2 Silver Coin
+|4 Old Coin {{cost|old coin}}
+|1 Ancient Container {{cost|ath ancient container}}
+|5 Athlantean Food {{cost|ath food}}
+|00:30:00
+|-
+|Tasty Carrot
+|4 Old Coin {{cost|old coin}}
+|2 Gold Coin
+|2 Signet Ring with Rubies {{cost|ath signet ring}}
+|5 Athlantean Food {{cost|ath food}}
+|00:30:00
+|-
+|Crunchy Cabbage
+|3 Silver Coin
+|1 Ancient Coin
+|3 Antique Bracelet {{cost|ath antique bracelet}}
+|10 Athlantean Food {{cost|ath food}}
+|01:00:00
+|-
+|Sweet Berry
+|5 Old Coin {{cost|old coin}}
+|2 Gold Coin
+|2 Precious Necklace
+|10 Athlantean Food {{cost|ath food}}
+|01:00:00
+|}
+'''Fountain'''[[File:Athlantean.fountain|none|thumb|150x150px]]
+Gives Old Coins, Ancient Coins, Silver Coins, Sea Cups and Sea Claws in exchange for 10 Athlantean Food. Each deals takes 20 seconds to finish.
+
+'''Treasure Hunter's House'''[[File:Athlantean.treasure.hunters.house|none|thumb|150x150px]]
+Gives Copper Plate, Ruby, Sea Heart, Gold Coin, Signet with Rubies and Precious Necklace in exchange for 1 Archaeologist"s Kit and 10 Athlantean Food. Each Deal takes 30 seconds to finish.
+
+'''Amazon Totem'''[[File:Athlantean.amazon.totem|none|thumb|150x150px]]
+The Amazon Totem is initially covered by dust. After completing the quest Through the Fog..., you'll get a quest to clean the Amazon Totem. It costs 15 Athlantean Food and 1 Clean up Kit (See Collections) and takes 30 seconds to be cleared.
+
+After cleaning the Totem, you'll be able to get ?? in exchange for 50 Athlantean food, 1 Beaver's Gift, 1 Tiger's Gift and 1 Mammoth's Gift. The deal takes 30 seconds to complete.
+
+'''Beaver Pup in a Hut'''[[File:Athlantean.beaver.pup|none|thumb|279x279px]]
+Costs 4 Orchestra Collection and 10 Athlantean Food to summon the Beaver Pup. Gives 2 Beaver's Gifts when summoned.
+
+'''Tiger Statues'''
+
+There are 2 Tiger statues that are initially dusty. It costs 10 Athlantean Food, 1 Cleanup Kit, 1 Offering for the Spirits and 1 Signet with Rubies to clean each of them. After cleaning both statues, you have to complete [[Athlantean Island#Collections|Fish Feast Collection]] to feed the Tiger.
+
+'''Athlantean Chest'''[[File:Athlantean.chest|none|thumb|150x150px]]
+The Athlantean chest close to the Beaver Pup's Hut costs 1 Beaver's Gift, 10 Athlantean Food and 1 Orchestra Collection and takes 30 seconds to open. The chest close to the Tiger Statues costs 1 Tiger's Gift, 10 Athlantean Food and 2 Fish Feast Collection and takes 30 seconds to open.
+
+The Athlantean Chest contains map pieces, coins and gems. The structure disappears when the deal completes.
+
+'''Wharf (Also called the Pier)'''[[File:Athlantean.wharf|none|thumb|175x175px]]
+Costs 10 Athlantean Food, 2 Fishing Net, 1 Fishing Rod, 5 Bait. Each deal takes 30 minutes to complete. Gives ?? on completion.
+
+'''Fishing Hut'''
+[[File:Athlantean fishing hut.png|none|thumb|200x200px]]
+'''Deals:'''
+{| class="article-table"
+!Item Produced
+! colspan="4" |Cost
+!Time taken
+|-
+|Harpoon
+|5 Athlantean Food {{cost|ath food}}
+|4 Old Coin {{cost|old coin}}
+|2 Silver Coin
+|1 Tip
+|00:05:00
+|-
+|Fishing Net
+|5 Athlantean Food {{cost|ath food}}
+|4 Silver Coin
+|2 Gold Coin
+|2 Fishing Lure
+|00:30:00
+|-
+|Fishing Rod
+|10 Athlantean Food {{cost|ath food}}
+|5 Old Coin {{cost|old coin}}
+|2 Ancient Coin
+|1 Triple Hook
+|01:00:00
+|-
+|Fishing Reel Rod
+|10 Athlantean Food {{cost|ath food}}
+|2 Ancient Coin
+|2 Fishing Rod
+|5 Fish Food
+|01:00:00
+|}
+'''Fisherman's Bridge'''
+[[File:Athlantean bridge.png|none|thumb|200x200px]]
+Costs 10 Athlantean Food, 3 Harpoon, 2 Fishing Reel Rod and 5 Bait. Each deal takes 30 minutes to complete. Gives ?? on completion.
+
+(more info coming soon..)
+
+=== '''Debris''' ===
+
+Tap on a debris to remove it. A villager will take a few seconds to harvest it and you'll be rewarded random items for the list (one of each max). Every debris also give {{Cost|gold}} and {{Cost|exp}}. Note that bigger debris needs 5 actions to be cleared for {{Cost|ath food}} 4 each and drops the same items as smaller ones.
+{| class="article-table"
+! scope="col" width="100px" |Spawning Debris
+! scope="col" width="50px" |Cost
+! scope="col" width="600px" |Dropped resources
+|- id="Sand dune"
+| Sand dune
+| {{cost|ath food}} 1
+| {{cost|vig draw tube}}Vigor tube, {{cost|insp draw tube}}Inspiration tube, {{cost|fury draw tube}}Fury tube, [[File:Athlantean_handful_sand.png|30px]]Handful of sand,{{cost|ath iron}} Iron, {{cost|ath antique bracelet}}Antique bracelet, {{cost|ath ancient container}}Ancient container, [[File:Athlantean_small_brush.png|30px]]Small brush, [[File:Athlantean_maracas.png|30px]]Maracas, [[File:Athlantean_hammer.png|30px]]Hammer, [[File:Athlantean_mittens.png|30px]]Mittens, [[File:Athlantean_tip.png|30px]]Tip
+|- id="Stone"
+| Stone
+| {{cost|ath food}} 1
+| {{cost|vig draw tube}}Vigor tube, {{cost|insp draw tube}}Inspiration tube, [[File:Athlantean_archeologist_pickaxe.png|30px]]Archeologist pickaxe, [[File:Athlantean_harp.png|30px]]Harp, [[File:Athlantean_mittens.png|30px]]Mittens
+|- id="Trees"
+| Trees
+| {{cost|ath food}} 2<br />{{cost|ath food}} 2
+| {{cost|fury draw tube}}Fury tube, [[File:Athlantean_scrapper.png|30px]]Scrapper, [[File:Athlantean_incense.png|30px]]Incense, [[File:Athlantean_fig.png|30px]]Fig, [[File:Athlantean_soft_fabric.png|30px]]Soft fabric, [[File:Athlantean_branches.png|30px]]Branches, [[File:Athlantean_drum.png|30px]]Drum, [[File:Athlantean_guitar.png|30px]]Guitar, [[File:Athlantean_ladder.png|30px]]Ladder, [[File:Athlantean_net.png|30px]]Net, [[File:Athlantean_fish_food.png|30px]]Food for fish
+|- id="Bushes"
+| Bushes
+| {{cost|ath food}} 1
+| {{cost|fury draw tube}}Fury tube, [[File:Athlantean_protective_amulet.png|30px]]Protective amulet, {{cost|ath fresh grass}}Fresh grass, [[File:Athlantean_date.png|30px]]Date, [[File:Athlantean_ribbon.png|30px]]Ribbon, [[File:Athlantean_trumpet.png|30px]]Trumpet, [[File:Athlantean_nails.png|30px]]Nails, [[File:Athlantean_rope.png|30px]]Rope, [[File:Athlantean_waterlily.png|30px]]Water lily, [[File:Bait_tr.png|30px]]Bait, [[File:Athlantean_lure.png|30px]]Fishing lure
+|- id="Treasure"
+| Treasure
+| {{cost|ath food}} 2<br />{{cost|ath food}} 2
+| {{cost|vig draw tube}}Vigor tube, {{cost|insp draw tube}}Inspiration tube, {{cost|fury draw tube}}Fury tube, {{cost|ath gold cup}}Gold cup, [[File:Athlantean_paint.png|30px]]Paint, [[File:Athlantean_clear_water.png|30px]]Clear water, [[File:Athlantean_trident_sea.png|30px]]Trident of the sea, [[File:Athlantean_cup_sea.png|30px]]Cup of the sea, [[File:Athlantean_heart_sea.png|30px]]Heart of the sea
+|- id="Iron vein"
+| Iron vein
+| {{cost|ath food}} 2<br />{{cost|ath food}} 2
+| {{cost|ath iron}}Iron, [[File:Athlantean_chisel.png|30px]]Chisel, [[File:Athlantean_flute.png|30px]]Flute, {{cost|ath grinding wheel}}Grinding wheel, [[File:Athlantean_plans.png|30px]]Plans, [[File:Athlantean_staples.png|30px]]Staples, [[File:Athlantean_hook.png|30px]]Hook, [[File:Athlantean_triple_hook.png|30px]]Triple hook
+|- id="Blockage"
+| Blockage
+| {{cost|ath food}} 2
+| [[File:Athlantean_branches.png|30px]]Branches, [[File:Athlantean_log.png|30px]]Log
+|- id="Gold vein"
+| Gold vein
+| {{cost|ath food}} 5<br />{{cost|ath food}} 2
+| N/A
+|}
+
+=== '''Collections''' ===
+Collections become available successively with quest completion.
+
+{| class="article-table"
+! scope="col" width="145px" |Collection
+! colspan="5" scope="col" width="105px" |Required items
+|- id="Treasure map collection"
+|[[File:Treasure_map_collection.png|left|40px]]Treasure map
+|[[File:Piecemap_NE.png|left|30px]] Map Fragment
+|[[File:Piecemap_SE.png|left|30px]] Map Fragment
+|[[File:Piecemap_NO.png|left|30px]] Map Fragment
+|[[File:Piecemap_SO.png|left|30px]] Map Fragment
+|[[File:Piecemap_center.png|left|30px]] Map Fragment
+|- id="Sea Bounty collection"
+|[[File:Sea_Bounty_collection.png|left|40px]]Sea Bounty
+|[[File:Athlantean_crab.png|left|30px]] 1 Crab
+|[[File:Athlantean_scallop.png|left|30px]] 1 Scallop
+|[[File:Athlantean_Fish_tr.png|left|30px]] 1 Fish
+|[[File:Athlantean_calamari.png|left|30px]] 1 Calamari
+|[[File:Athlantean_kelp.png|left|30px]] 1 Kelp
+|- id="Archeologist kit collection"
+|[[File:Archeologist_kit_tr.png|left|40px]] Archeologist kit
+|[[File:Athlantean_hat.png|left|30px]] 1 Hat
+|[[File:Shovel_tr.png|left|25px]] 1 Shovel
+|[[File:Athlantean_small_brush.png|left|30px]] 4 Small brush
+|[[File:Athlantean_archeologist_pickaxe.png|left|30px]] 4 Archeologist pickaxe
+|[[File:Athlantean_scraper.png|left|30px]] 3 Scrapper
+|- id="Spirit offering collection"
+|[[File:Offering_for_the_spirits_tr.png|left|40px]] Spirit offering
+|[[File:Athlantean_copper_dish.png|left|30px]] 3 Copper Plate
+|[[File:Athlantean_fig.png|left|30px]] 4 Fig
+|[[File:Athlantean_date.png|left|30px]] 4 Dates
+|[[File:Athlantean_incense.png|left|30px]] 8 Incense
+|[[File:Athlantean_shell.png|left|30px]] 1 Seashell
+|- id="Shell collection"
+|[[File:Athlantean_shell.png|left|40px]] Seashell
+|[[File:Athlantean_ruby.png|left|30px]] 3 Ruby
+|[[File:Athlantean_handful_sand.png|left|30px]] 6 Handful of sand
+|[[File:Athlantean_paint.png|left|30px]] 3 Paints
+|[[File:Athlantean_heart_sea.png|left|30px]] 2 Sea Heart
+|[[File:Athlantean_cup_sea.png|left|30px]] 1 Sea Cup
+|- id="Cleanup kit collection"
+|[[File:Athlantean_cleaning_kit.png|left|40px]] Cleanup kit
+|[[File:Bucket_tr.png|left|30px]] 2 Bucket
+|[[File:Athlantean_handful_sand.png|left|30px]] 8 Handful of sand
+|[[File:Athlantean_clear_water.png|left|30px]] 6 Clear water
+|[[File:Athlantean_soft_fabric.png|left|30px]] 6 Soft fabric
+|[[File:Athlantean_broomstick.png|left|30px]] 1 Broomstick
+|- id="Broomstick collection"
+|[[File:Athlantean_broomstick.png|left|40px]] Broomstick
+|[[File:Athlantean_branches.png|left|30px]] 9 Branches
+|[[File:Athlantean_ribbon.png|left|30px]] 6 Ribbon
+|[[File:Athlantean_chisel.png|left|30px]] 5 Scissors
+|[[File:Athlantean_heart_sea.png|left|30px]] 1 Sea Heart
+|[[File:Athlantean_trident_sea.png|left|30px]] 1 Sea Claws
+|- id="Orchestra collection"
+|[[File:Athlantean_orchestra_collection.png|left|40px]] Orchestra
+|[[File:Athlantean_harp.png|left|30px]] 6 Harp
+|[[File:Athlantean_flute.png|left|30px]] 4 Pipe
+|[[File:Athlantean_guitar.png|left|30px]] 3 Guitar
+|[[File:Athlantean_trumpet.png|left|30px]] 2 Trumpet
+|[[File:Athlantean_drum.png|left|30px]] 4 Drum
+|- id="Bridge collection"
+|[[File:Athlantean_bridge.png|left|40px]] Bridge
+|[[File:Athlantean_plans.png|left|30px]] 3 Design
+|[[File:Athlantean_hammer.png|left|30px]] 5 Hammer
+|[[File:Athlantean_nails.png|left|30px]] 3 Nails
+|[[File:Athlantean_staples.png|left|30px]] 6 Staples
+|[[File:Athlantean_logs.png|left|30px]] 5 Logs
+|- id="Feast of fishes collection"
+|[[File:Athlantean_feast_fishes.png|left|40px]] Feast of fishes
+|[[File:Athlantean_trout.png|left|30px]] 6 Trout
+|[[File:Athlantean_sturgeon.png|left|30px]] 6 Sturgeon
+|[[File:Athlantean_pike.png|left|30px]] 8 Pike
+|[[File:Athlantean_catfish.png|left|30px]] 4 Catfish
+|[[File:Beluga_tr.png|left|30px]] 6 Beluga
+|- id="Crane collection"
+|[[File:Athlantean_crane_collection.png|left|40px]] Crane
+|[[File:Athlantean_hook.png|left|30px]] 5 Hook
+|[[File:Athlantean_ladder.png|left|30px]] 2 Stair
+|[[File:Athlantean_net.png|left|30px]] 4 Net
+|[[File:Athlantean_mitten.png|left|30px]] 6 Mitten
+|[[File:Athlantean_rope.png|left|30px]] 4 Rope
+|}
+Each time you complete a treasure map collection and use the map, an Athlantean Trove will be places on one of the islands. Opening the Trove costs {{Cost|food}} 900 {{Cost|worker}} 2 and takes {{Cost|time}} 2:00:00. You will be rewarded with an Athlantean chest when the deal completes. The Athlantean Chest will contain one of the following items.
+{| class="article-table"
+|[[File:Athlantean.trove|centre|thumb|263x263px|Athlantean Trove]]
+|[[File:Athlantean.trove.treasure|thumb|300x300px|Trove Treasures]]
+|}
+
+=== '''Sandy Athlantean Quests ''(Time Limited)''''' ===
+In addition to these quests, there will be quests periodically on visiting the Athlantean Island and clearing debris. You'll be rewarded with {{Cost|gold}} coins and {{Cost|exp}} experience on completion.
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Upwards and Downwards"
+|[[File:Hot.air.balloon.quest.png|left|40px]] Upwards and Downwards
+|
+#Travel to the Athlantean Island
+|{{Cost|gold}} 200<br />{{Cost|exp}} 50
+|At the beginnig of the Event
+|- id="Meticulous Preparation"
+|[[File:Archeologist.kit.quest.png|left|40px]] Meticulous Preparation
+|
+#Complete the Archeologist's Kit Collection
+#Find Treasure in the [[Athlantean Island#Structures|Treasure Hunter's House]]
+|{{Cost|gold}} 500<br />{{Cost|exp}} 100<br />{{cost|ath food}} 20
+|After [[Athlantean Island#Upwards and Downwards|<span style="color:#3A3A3A">Upwards and Downwards</span>]]
+|- id="Always Take a Spade"
+|[[File:Dino.treasure.silver.quest.png|left|40px]] Always Take a Spade
+|
+#Trade Relics for a Spade in [[Athlantean Island#Structures|Hermy the Elder's Shop]]
+#Open the Treasure<br />''Cost:'' {{cost|ath food}} 5<br />{{cost|old coin}} 2<br />{{cost|ath shovel}} 1
+#Find a Gold Cup<br />''(Can be skipped using {{cost|gem}} 1)''
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100<br />{{cost|ath food}} 10
+|After [[Athlantean Island#Upwards and Downwards|<span style="color:#3A3A3A">Upwards and Downwards</span>]]
+|-
+|[[File:Treasure.map.quest.png|left|thumb|40x40px]]Piece by Piece
+|
+# Assemble the Treasure Map
+|{{Cost|gold}} 1,000
+{{Cost|exp}} 500
+|After [[Athlantean Island#Upwards and Downwards|<span style="color:#3A3A3A">Upwards and Downwards</span>]]
+|- id="Sand Mining"
+|[[File:Sand.dune.quest.png|left|40px]] Sand Mining
+|
+#Clear out a Sand Dune
+#Find an Ancient Container<br />''(Can be skipped using {{cost|gem}} 3)''
+#Trade Relics for a Hat in [[Athlantean Island#Structures|Hermy the Elder's Shop]]
+|{{Cost|gold}} 400<br />{{Cost|exp}} 100<br />{{cost|ath food}} 15
+|After [[Athlantean Island#Always Take a Spade|<span style="color:#3A3A3A">Always Take a Spade</span>]]
+|- id="Through the Fog"
+|[[File:Idol.quest.png|left|40px]] Through the Fog...
+|
+#Dispel the mist over the [[Athlantean Island#Structures|Amazon Totem]]<br />''Cost:'' {{cost|ath spirit offering}} 1  {{cost|ath food}} 10  {{cost|time}} 2:00:00
+|{{Cost|gold}} 500<br />{{Cost|exp}} 200<br />{{cost|ath food}} 20
+|After [[Athlantean Island#Meticulous Preparation|<span style="color:#3A3A3A">Meticulous Preparation</span>]]
+|- id="In deep waters"
+|[[File:Bathyscaphe.window.quest.png|left|40px]] Deep Blue Sea
+|
+#Launch an immersion on [[the Bathyscaphe]]
+#Find the Sea Heart Talisman
+''Note: When you tap 'Find' next to task 2, it would tell you to go [[Island of the Ancients|Island of Ancients]]. However, the task will still complete if you find a Sea Heart in a treasure chest or at the [[Athlantean Island#Structures|Treasure Hunter's House]] in Athlantean Island''
+|{{Cost|gold}} 500<br />{{Cost|exp}} 250<br />1 Fish
+|After completing tasks 1 and 2 of Sand Mining
+|- id="Depth treasures"
+|[[File:Bathyscaphe.window.quest.png|left|40px]] Deep Sea Treasures
+|
+#Launch an immersion on [[the Bathyscaphe]] 5 times
+#Find 3 Sea Trident Talisman (Sea Claws)
+''Note: Similar to previous quest, Sea Claws can also be found in the [[Athlantean Island#Structures|Fountain]] in Athlantean Island''
+|{{Cost|gold}} 500<br />{{Cost|exp}} 250<br />1 Squid
+||After Deep Blue Sea
+|- id="Shiny Totem"
+|[[File:Zen.studio.pre.quest.png|left|40px]] Shiny Totem
+|
+#Complete the Cleanup Kit Collection once
+#Clean the [[Athlantean Island#Amazon Totem|Amazon Totem]]<br />''Cost:'' {{cost|ath food}} 15  {{cost|cleanup kit}}1  {{cost|time}} 00:30
+|{{Cost|gold}} 500<br />{{Cost|exp}} 300<br />{{cost|ath maracas}} 1
+|After [[Athlantean Island#Through the Fog|<span style="color:#3A3A3A">Through the Fog...</span>]]
+|- id="Gentle Care"
+|[[File:Big.tree.quest.png|left|40px]] Gentle Care
+|
+#Chop down a big tree
+#Chop down 5 trees
+#Find 3 Soft Fabric<br />''(Can be skipped using {{cost|gem}} 18)''
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150<br />{{cost|ath food}} 15
+|After [[Athlantean Island#Through the Fog|<span style="color:#3A3A3A">Through the Fog...</span>]]
+|- id="Hand-Made Broom"
+|[[File:Bush.sandy.athlantean.quest.png|left|40px]] Hand-Made Broom
+|
+#Remove 7 shrubs
+#Find 6 Ribbons<br />''(Can be skipped using {{cost|gem}} 6)''
+#Complete the Broomstick Collection once
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150<br />{{cost|ath food}} 20
+|After [[Athlantean Island#Gentle Care|<span style="color:#3A3A3A">Gentle Care</span>]]
+|- id="Some Utensils"
+|[[File:Iron.vein.quest.png|left|40px]] Some Utensils
+|
+#Remove 7 iron veins
+#Trade Relics for a Bucket in [[Athlantean Island#Structures|Hermy the Elder's Shop]]
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100<br />{{cost|ath food}} 15
+|After [[Athlantean Island#Hand-Made Broom|<span style="color:#3A3A3A">Hand-Made Broom</span>]]
+|- id="Generous Gifts"
+|[[File:Beaver's.gift.quest.png|left|40px]] Generous Gifts
+|
+#Obtain one Beaver's Gift
+#Obtain one Tiger's Gift
+#Obtain one Mammoth's Gift
+|{{Cost|gold}} 1,500<br />{{Cost|fury draw tube}} 2<br />{{cost|vig draw tube}} 2
+|After [[Athlantean Island#Shiny Totem|<span style="color:#3A3A3A">Shiny Totem</span>]]
+|- id="Beaver Pup in the Fog"
+|[[File:Idol.quest.png|left|40px]] Beaver Pup in the Fog
+|
+#Dispel the mist over the [[Athlantean Island#Structures|Beaver's Hut]]<br />''Cost:'' {{cost|ath spirit offering}} 1  {{cost|ath food}} 10  maracas 3 {{cost|time}} 2:00:00
+|{{Cost|gold}} 750<br />{{Cost|exp}} 300<br />{{cost|ath food}} 30
+|After [[Athlantean Island#Shiny Totem|<span style="color:#3A3A3A">Shiny Totem</span>]]
+|- id="Musical Interlude"
+|[[File:Orchestra.collection.quest.png|left|40px]] Musical Interlude
+|
+#Complete the Orchestra Collection Collection once
+#Summon the Beaver Pup<br />''Cost:'' {{cost|orchestra coll}} 4 {{cost|ath food}} 10
+|{{Cost|gold}} 1,500<br />{{Cost|exp}} 500<br />{{cost|ath kelp}} 1
+|After [[Athlantean Island#Beaver Pup in the Fog|<span style="color:#3A3A3A">Beaver Pup in the Fog</span>]]
+|- id="Drumsticks"
+|[[File:Clean.wood.blockage.quest.png|left|40px]] Drumsticks
+|
+#Clear up 10 blockages
+#Chop down 10 trees
+#Find 4 Drums<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{Cost|gold}} 400<br />{{Cost|exp}} 100<br />{{cost|ath food}} 20
+|After [[December 2017 Update#Beaver Pup in the Fog|<span style="color:#3A3A3A">Beaver Pup in the Fog</span>]]
+|- id="Sha-la-la"
+|[[File:Big.tree.quest.png|left|40px]] Sha-la-la
+|
+#Chop down 2 big trees
+#Remove 10 iron veins
+#Find 4 Flute<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{Cost|gold}} 300<br />{{Cost|exp}} 150<br />{{cost|ath food}} 20
+|After [[Athlantean Island#Drumsticks|<span style="color:#3A3A3A">Drumsticks</span>]]
+|- id="Sand Dune Treasure"
+|[[File:Sand.dune.quest.png|left|40px]] Sand Dune Treasure
+|
+#Clear out 5 big sand dunes
+#Clear out 10 small sand dunes
+#Find a Hammer<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|gold}} 450<br />{{Cost|exp}} 150<br />{{cost|ath food}} 25
+|After [[Athlantean Island#Sha-la-la|<span style="color:#3A3A3A">Sha-la-la</span>]]
+|- id="Choice Award"
+|[[File:Athlantean.chest.quest.png|left|40px]] Choice Award
+|
+#Open the [[Athlantean Island#Structures|Athlantean Chest]] (near the beaver pup)<br />''Cost:'' {{cost|beavers gift}} 1 {{cost|ath food}} 10 {{cost|orchestra coll}} 1 {{cost|time}} 00:30
+|{{Cost|gold}} 500<br />{{Cost|exp}} 300
+|After [[Athlantean Island#Musical Interlude|<span style="color:#3A3A3A">Musical Interlude</span>]]
+|- id="Roar"
+|[[File:Big.bridge.quest.png|left|40px]]Roar
+|
+#Repair the Big Bridge (Cost: ''{{cost|ath food}}'' 15, 1 Bridge Collection)
+#Dispel the mist over the [[Athlantean Island#Structures|Little Tiger's Statue]]<br />''Cost: {{cost|ath spirit offering}} 1 {{cost|ath food}} 10 {{cost|time}} 2:00:00''
+|{{Cost|gold}} 750<br />{{Cost|exp}} 400<br />{{cost|ath food}} 30
+|After [[Athlantean Island#Musical Interlude|<span style="color:#3A3A3A">Musical Interlude</span>]]
+|- id="Misty figures"
+|[[File:Idol.quest.png|left|40px]] Misty figures
+|
+#Dispel the mist over the [[Athlantean Island#Structures|Little Mammoth's Statue]]<br />''Cost:'' {{cost|ath spirit offering}} 1 {{cost|ath food}} 10 {{cost|time}} 2:00:00
+|{{Cost|gold}} 500<br />{{Cost|exp}} 300 <br />{{cost|ath food}} 25
+|After [[Athlantean Island#Musical Interlude|<span style="color:#3A3A3A">Musical Interlude</span>]]
+|- id="The cook feast"
+|[[File:Tree.sandy.athlantean.quest.png|left|40px]]Cook's Feast
+|
+#Chop down 10 trees
+#Complete the [[Athlantean Island#Collections|Sea Bounty]] collection
+|{{Cost|gold}} 1000<br />{{Cost|exp}} 500
+|After [[Athlantean Island#Misty figures|<span style="color:#3A3A3A">Misty figures</span>]]
+|- id="Spider hunt"
+|[[File:Find.dagger.quest.png|left|40px]]Spider Hunt
+|
+#Find 5 Daggers
+#Remove the Cobwebs 
+''Note: It costs'' {{cost|ath food}} ''10, 1 [[Athlantean Island#Structures|Axe]] and 5 Daggers and takes'' {{cost|time}} ''00:30 to remove the Cobwebs.'' 
+|{{Cost|gold}} 750<br />{{Cost|exp}} 300<br />{{cost|ath food}} 25
+|After [[Athlantean Island#Misty figures|<span style="color:#3A3A3A">Misty figures</span>]]
+|- id="A difficult task"
+|[[File:Stone.blockage.quest.png|left|40px]] Hard Task
+|
+#Remove 7 stone blockage
+#Remove 7 iron veins
+#Find 5 hooks<br />''(Can be skipped using {{cost|gem}} 5)''
+''Note: Hooks can be obtained only after finishing Spider Hunt.''
+|{{Cost|gold}} 200<br />{{Cost|exp}} 100<br />{{cost|ath food}} 10
+|After [[Athlantean Island#Misty figures|<span style="color:#3A3A3A">Misty figures</span>]]
+|- id="Rescue Mission"
+|[[File:Net.quest.png|left|40px]]Rescue Mission
+|
+# Make a net of Cobwebs (Clear 4 Giant Webs)
+# Complete the [[Athlantean Island#Collections|Crane]] collection
+# Take Little Mammoth out of the pit
+''Note: Clearing Cobwebs requires Axes, Shovels, Daggers and Food. It takes ''{{Cost|time}}'' 00:30 to clear each Cobweb''
+|{{Cost|gold}} 750<br />{{Cost|exp}} 300<br />{{cost|old coin}} 1
+|After [[Athlantean Island#Spider hunt|<span style="color:#3A3A3A">Spider Hunt</span>]]
+|- id="Stress test"
+|[[File:Bush.sandy.athlantean.quest.png|left|40px]]Endurance Test
+|
+# Remove 10 shrubs
+# Cut down 10 trees
+# Find 4 ropes<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{Cost|gold}} 200<br />{{Cost|exp}} 100<br />{{cost|ath food}} 15
+|After [[Athlantean Island#A difficult task|<span style="color:#3A3A3A">Hard Task</span>]]
+|- id="Complete cleaning"
+|[[File:Tiger.statue.quest.png|left|40px]]Complete cleaning
+|
+# Clean [[Athlantean Island#Structures|Little Tiger Statues]].<br />''Cost: {{cost|ath spirit offering}} 1 {{cost|cleanup kit}} 1 {{cost|ath signet ring}} 1 {{cost|ath food}} 10 {{cost|time}} 30:00''
+|{{Cost|gold}} 750<br />{{Cost|exp}} 400<br />{{cost|vig draw tube}} 1
+|After [[Athlantean Island#Roar|<span style="color:#3A3A3A">Roar</span>]]
+|- id="Extra bucket"
+|[[File:Bush.sandy.athlantean.quest.png|left|40px]]Extra bucket
+|
+# Remove 10 bushes
+# Find 2 protective amulet <br />''(Can be skipped using {{cost|gem}} 2)''
+# Trade relics for a bucket at [[Athlantean Island#Structures|Hermy's the Elder's shop]]
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150<br />{{cost|ath food}} 25
+|After <span style="color:#3A3A3A">Roar</span>
+|- id="Soup of stones"
+|[[File:Signet.ring.quest.png|left|40px]]Stone Soup
+|
+# Find a signet ring with ruby<br />''(Can be skipped using {{cost|gem}} 6)''
+# Trade relics for an Hatchet at [[Athlantean Island#Structures|Hermy the Elder's Shop]]
+''Note: Hatchet refers to Axe''
+|{{Cost|gold}} 250<br />{{Cost|exp}} 150<br />{{cost|ath food}} 15
+|After Endurance Test
+|- id="Big cleaning"
+|[[File:Find.oldcoin.quest.png|left|40px]]Big cleanup
+|
+# Find 3 Old coins
+# Clean the [[Athlantean Island#Structures|fountain]]
+''Note: For Task 1, the game asks to collect Ancient Coins, but you actually have to collect Old Coins.''
+|{{Cost|gold}} 500<br />{{Cost|exp}} 200<br />{{cost|ath food}} 20
+|After C[[Athlantean Island#The cook feast|<span style="color:#3A3A3A">ook's Feast</span>]]
+|- id="Crunchy food"
+|[[File:Sand.dune.quest.png|left|40px]]Crunchy food
+|
+# Clear out 15 sand dunes
+# Trade relics for a cabbage at [[Athlantean Island#Structures|Hermy the Younger's Shop]]
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100<br />{{cost|ath food}} 20
+|After Stone Soup
+|- id="Berries from the sky"
+|[[File:Find.oldcoin.quest.png|left|40px]]Heaven-sent Berries
+|
+# Find 5 old coins <br />''(Can be skipped using {{cost|gem}} 15)''
+# Trade relics for berries at [[Athlantean Island#Structures|Hermy the Younger's Shop]]
+|{{Cost|gold}} 450<br />{{Cost|exp}} 100<br />{{cost|ath food}} 25
+|After [[Athlantean Island#Crunchy food|<span style="color:#3A3A3A">Crunchy food</span>]]
+|- id="Fishing trip"
+|[[File:Idol.quest.png|left|40px]]Searching for Fish
+|
+# Dispel the mist over the lake<br />''Cost: {{cost|ath spirit offering}}1 {{cost|waterlily}}4 {{cost|ath food}}10 {{cost|time}} 2:00:00''
+# Get a fishing rod at the [[Athlantean Island#Structures|Fishing Hut]]
+|{{Cost|gold}} 750<br />{{Cost|exp}} 400<br />{{cost|ath food}} 25
+|After [[Athlantean Island#Complete cleaning|<span style="color:#3A3A3A">Complete cleaning</span>]]
+|- id="Numismatist's dream"
+|[[File:Athlantean.fountain.quest.png|left|40px]]Numismatist's dream
+|
+# Clean the [[Athlantean Island#Structures|fountain]] 3 times
+# Find 5 old coins <br />''(Can be skipped using {{cost|gem}} 15)''
+|{{Cost|gold}} 500<br />{{Cost|exp}} 100<br />{{cost|ath food}} 25
+|After [[Athlantean Island#Complete cleaning|<span style="color:#3A3A3A">Complete cleaning</span>]]
+|-
+|[[File:Treasure.hunter.house.quest.png|left|40px]]Gold hunt
+|
+# Find 3 treasures at the [[Athlantean Island#Structures|Treasure Hunter's House]]
+# Find 2 gold coins <br />''(Can be skipped using {{cost|gem}} 30)''
+|{{Cost|gold}} 500<br />{{Cost|exp}} 100<br />{{cost|ath food}} 30
+|After [[Athlantean Island#Numismatist's dream|<span style="color:#3A3A3A">Numismatist's dream</span>]]
+|- id="Fishy, fishy..."
+|[[File:Bait.athlantean.quest.png|left|40px]] Here, fishie...
+|
+#Collect 10 Baits
+#Catch fish on the [[Athlantean Island#Structures|Pier]]
+#Catch fish on the [[Athlantean Island#Structures|Bridge]]
+|{{Cost|exp}} 400<br />{{Cost|ath fish}} 1
+|After Searching for Fish
+|- id="Great projects"
+|[[File:Bush.sandy.athlantean.quest.png|left|40px]] Great Plans
+|
+#Remove 10 Shrubs
+#Chop down 15 trees
+#Find 10 baits
+|{{Cost|gold}} 450<br />{{Cost|exp}} 100<br />{{cost|ath food}} 30
+|After <span style="color:#3A3A3A">Searching for Fish </span>and [[Athlantean Island#Gold hunt|<span style="color:#3A3A3A">Gold hunt</span>]]
+|- id="Net"
+|[[File:Bush.sandy.athlantean.quest.png|left|40px]] Fishing Net
+|
+#Remove 15 Shrubs
+#Find 3 lures
+#Exchange relics at the [[Athlantean Island#Structures|Fishing Hut]] on Fishing Net
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150<br />{{cost|ath scallop}} 2
+|After [[Athlantean Island#Great projects|<span style="color:#3A3A3A">Great </span>]]<span style="color:#3A3A3A">Plans</span>
+|- id="The fish of my dreams"
+|[[File:Pier.quest.png|left|40px]] Fish of my Dream
+|
+#Fish on the [[Athlantean Island#Structures|Pier]]
+#Catch 5 catfishes
+|{{Cost|gold}} 500<br />{{Cost|exp}} 200<br />{{cost|ath food}} 20
+|After Fishing [[Athlantean Island#Net|<span style="color:#3A3A3A">Net</span>]]
+|- id="Fresh sweets"
+|[[File:Find.carrots.quest.png|left|40px]]Fresh sweets
+|
+# Find 3 carrots
+# Find 1 berry
+# Feed Little Mammoth <br />''Cost: 3 carrots, 1 berry, 5 cabbages, {{cost|ath food}} 10'' 
+|{{Cost|gold}} 1500<br />{{Cost|exp}} 500<br />{{cost|vig draw tube}} 1
+|After [[Athlantean Island#Rescue Mission|<span style="color:#3A3A3A">Rescue Mission</span>]]
+|- id="Feast for Little Tiger"
+|[[File:Fishes.collection.quest.png|left|40px]]Feast for Little Tiger
+|
+# Complete the [[Athlantean Island#Collections|Fish Feast]] collection
+# Feed Little Tiger <br />''Cost: Fish Feast 1, {{cost|ath food}} 10'' 
+|{{Cost|gold}} 1500<br />{{Cost|exp}} 500<br />{{cost|tranq draw tube}} 1
+|After Here, fishie...
+|- id="A grateful spirit"
+|[[File:Athlantean.chest.quest.png|left|40px]] Thankful Spirit
+|
+#Open the [[Athlantean Island#Structures|Athlantean Chest]] (near little mammoth)<br />''Cost:'' {{cost|mammoths gift}} 1 {{cost|ath food}} 10 {{cost|crane coll}} 2 {{cost|time}} 00:30
+|{{Cost|gold}} 500<br />{{Cost|exp}} 200
+|After Fresh Sweets
+|}
+
+=== Tips ===
+* Don't forget to harvest food from Paolu as he won't produce more after one hour. 
+* Optimize food consumption by spending extra food on removing debris or cleaning the fountain.
+* Hermy the Elder should always be working. You'll need many hats and shovels, so keep on ordering them even if you don't need them at the moment.
+* Above Hermy the Elder's Shop, between Huts, there is a stone debris which respawn each time you leave Athlantean Island. A similar stone debris can be found just to the left of Hermy the Younger's Shop behind the walls.
+
+== Volcanic Athlantean Island  ==
+
+=== '''Structures''' ===
+
+'''Shaman's Tent'''
+
+( good place for a picture)
+
+Deals:
+{| class="article-table"
+!Deal
+!''{{cost|time}}''
+! colspan="4" |Requirements
+|-
+|Fire Totem
+|10:00
+|3 wood blocks
+|2 paints
+|2 torches
+|{{cost|ath food}} 10
+|-
+|Water Totem
+|10:00
+|3 wood blocks
+|4 paints
+|4 spring water
+|{{cost|ath food}} 10
+|-
+|Air Totem
+|10:00
+|3 wood blocks
+|4 paints
+|2 albatross's spirit
+|{{cost|ath food}} 10
+|}
+
+'''Totem of Fiery Spirits'''
+
+( good place for a picture)
+
+Deals:
+{| class="article-table"
+!Deal
+!''{{cost|time}}''
+! colspan="2" |Requirements
+|-
+|Salamandar
+|15:00
+|1 Ruby
+|{{cost|ath food}} 10
+|}
+'''Watch Tower'''
+
+( good place for a picture)
+
+Costs 3 Live Rounds and {{cost|ath food}} 10 to charge.
+
+'''Workshop'''
+
+( good place for a picture)
+
+( maybe a little flavor text )
+{| class="article-table"
+!Deal
+!''{{cost|time}}''
+! colspan="4" |Requirements
+|-
+|Pitchfork
+|15:00
+|{{cost|ath food}} 5
+|2 handles
+|4 iron
+|2 iron rod
+|-
+|Shovel
+|15:00
+|{{cost|ath food}} 5
+|2 handles
+|4 iron
+|2 hammer
+|-
+|Broom
+|40:00
+|{{cost|ath food}} 10
+|3 handles
+|2 rope
+|3 branches
+|-
+|Brush
+|40:00
+|{{cost|ath food}} 10
+|3 handles
+|2 fur
+|2 rope
+|}
+
+=== '''Debris''' ===
+Tap on a debris to remove it. A villager will take a few seconds to harvest it and you'll be rewarded random items for the list (one of each max). Every debris also gives {{Cost|gold}} and {{Cost|exp}}. Note that bigger debris needs 5 actions to be cleared for {{Cost|ath food}} 4 each and drops the same items as smaller ones.
+
+(list is incomplete)
+{| class="article-table"
+!Spawning Debris
+!Cost
+!Dropped Resources
+|-
+|Trees
+|
+|Shaman's Mask, Bright Feathers, Pomogranate
+|-
+|Shrubs
+|
+|Beads, Charm, Rose,
+|-
+|Treasure
+|
+|Tambourine
+|-
+|Iron Ore
+|
+|
+|-
+|Gold Ore
+|
+|Rose
+|-
+|Lava Blockage
+|
+|Charm
+|-
+|Lava Pit
+|
+|Tambourine, Pomogranate
+|-
+|Walking Flowers
+|
+|Spicy Pepper, 
+|}
+
+=== '''Collections''' ===
+Collections become available successively with quest completion.
+{| class="article-table"
+!Collection
+! colspan="5" |Required items
+|-
+|Shaman's Garb
+|10 Shaman's Mask
+|8 Beads
+|4 Tambourine
+|4 Bright Feathers
+|6 Charm
+|-
+|Fiery Gifts
+|2 Fire Totem
+|10 spicy Pepper
+|1 Ruby
+|10 Pomegranate
+|4 Rose
+|-
+|Live Rounds
+|2 Iron Ball
+|4 Sulfur
+|8 Coal
+|6 Stone Shot
+|1 Salamander
+|-
+|Dzu Gear
+|8 Bow
+|10 Quiver
+|4 Spear
+|1 Bolas
+|6 Stone Dagger
+|-
+|Ruby
+|4 Tree Heart
+|5 Soft Fabric
+|3 Incense
+|2 Sea Heart
+|2 Sea Cup
+|-
+|Bolas
+|4 Nuts
+|8 Ribbon
+|4 Bright Feathers
+|2 Sea Heart
+|1 Sea Claws
+|-
+|Brilliant Venture
+(Reward: {{Cost|ath food}} 30)
+|10 Heart of the Flower Garden
+|8 Snowdrop Bouquet
+|5 Flower Arrangement
+|5 Rosebush
+|5 Lovely Beads
+|-
+|Sea Bounty
+(Reward: {{Cost|ath food}} 100)
+|1 Crab
+|1 Scallop
+|1 Fish
+|1 Squid
+|1 Kelp
+|}
+
+=== '''Volcanic Athlantean Island Quests (''Time'' ''Limited)''''' ===
+''The beginning of this quest line is being updated''
+
+In addition to these quests, there will be quests periodically on visiting the Athlantean Island and clearing debris. You'll be rewarded with {{Cost|gold}} coins and {{Cost|exp}} experience on completion.
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Upwards and Downwards"
+|[[File:Hot.air.balloon.quest.png|left|40px]] Upwards and Downwards
+|
+#Travel to the Athlantean Island
+|{{Cost|gold}} 200<br />{{Cost|exp}} 50
+|At the beginnig of the Event
+|-
+|[[File:Rolling.kitchen.quest.png|left|thumb|40x40px]]Good Food
+|
+# Gather food from a Rolling Kitchen
+|{{Cost|gold}} 100
+{{Cost|exp}} 20
+
+1 crab?
+|After [[Athlantean Island#Upwards and Downwards|<span style="color:#3A3A3A">Upwards and Downwards</span>]]
+|-
+|[[File:Athlantean.garbage.quest.png|left|thumb|40x40px]]It's Somewhere Close
+|
+# Clear out 5 Garbage
+|{{Cost|gold}} 250
+
+{{Cost|exp}} 50
+
+1 beet?
+|After Good Food
+|-
+|[[File:Athlantean.shrub.quest.png|left|thumb|40x40px]]Irretrievable Loss
+|
+# Remove 3 Shrubs
+# Remove 3 Gold veins
+# Find 2 Beads (by clearing Garbage)
+|{{Cost|gold}} 200
+{{Cost|exp}} 50
+|After Good Food
+|-
+|[[File:Shamans.ritual.garb.quest.png|left|thumb|40x40px]]Dangerous Ritual
+|
+# Complete the Shaman's Ritual Garb Collection
+# Make arrangements in the Shaman's Tent
+|{{Cost|gold}} 500
+{{Cost|exp}} 100
+
+1 beet?
+|After Good Food
+|-
+|[[File:Dino.treasure.silver.quest.png|left|40px]]Stroke of Luck
+|
+# Open the Treasure (tap Find to see which treasure it is referring to)
+|{{Cost|gold}} 200
+{{Cost|exp}} 50
+|After <span style="color:#3A3A3A">It's Somewhere Close</span>
+|-
+|[[File:Withered.tree.quest.png|left|thumb|40x40px]]Colorful Feathers
+|
+# Chop down 5 trees
+# Find 3 Bright Feathers (by chopping down trees)
+|{{Cost|gold}} 200
+{{Cost|exp}} 50
+
+{{cost|ath food}} 10
+|After Irretrievable Loss
+|-
+|[[File:Totem.of.fiery.spirits.quest.png|left|thumb|40x40px]]Totem Pieces
+|
+# Restore the Totem of Fiery Spirits
+# Perform the Ritual at the Totem of Fiery Spirits
+|{{Cost|gold}} 500
+{{Cost|exp}} 150
+
+{{cost|ath food}} 15
+|After Dangerous Ritual
+|-
+|[[File:Treasure.map.quest.png|left|thumb|40x40px]]Piece by Piece
+|
+# Assemble the Treasure Map
+|{{Cost|gold}} 1,000
+{{Cost|exp}} 500
+|After Stroke for Luck
+|-
+|Watching over Peace
+|
+# Charge the Watch Tower
+|{{Cost|gold}} 500
+{{Cost|happy}} 200
+
+{{cost|tranq draw tube}} 1
+|After Totem Pieces
+|-
+|[[File:Athlantean.shrub.quest.png|left|thumb|40x40px]]Suspicious Sounds
+|
+# Remove 5 Shrubs
+# Clear 3 Lava Blockage
+# Find 1 Stone Ball
+|{{Cost|gold}} 250
+
+{{Cost|exp}} 75
+|After Totem Pieces
+|- id="Sacred keys"
+|[[File:Ancient.key.quest.png|left|40px]] Sacred Keys
+|
+# Get the Ancient key
+# Get the Heroic key
+# Get the Mythical key
+|{{Cost|gold}} 5000<br />{{Cost|exp}} 1500<br />{{cost|fury draw tube}} 3<br />{{cost|insp draw tube}} 3
+|After Totem Pieces
+|-
+|Heavy Gift
+|
+# Drain 3 Pools of Lava
+# Dig out 3 Treasure Chests
+# Find 5 Iron Balls
+|{{Cost|gold}} 250
+{{Cost|exp}} 100
+
+{{cost|ath food}} 10
+|After Suspicious Sounds
+|-
+|[[File:Withered.tree.quest.png|left|thumb|40x40px]]Always on Guard
+|
+# Chop down 5 Trees
+# Complete the Live Rounds Collection once
+|{{Cost|gold}} 300
+{{Cost|exp}} 100
+
+{{cost|ath food}} 10
+|After Heavy Gift
+|-
+|[[File:Idol.quest.png|left|thumb|40x40px]]A Steeplechase
+|
+# Dispel the Mist over the Rise
+''Cost: 2 Water totem, 2 Shaman's Grab, 3 Brazier,'' ''{{cost|ath food}} 10''
+|{{Cost|gold}} 750
+{{Cost|exp}} 250
+|After Watching Over Peace
+|-
+|[[File:Find.3.treasure.quest.png|left|thumb|40x40px]]Risking Lives
+|
+# Dig out 5 Treasures
+# Find a Brazier
+|{{Cost|gold}} 250
+{{Cost|exp}} 50
+|After Always on Guard
+|-
+|
+|
+|
+|
+|- id="Ensure peace"
+|[[File:Watchtower.quest.png|left|40px]] Ensure peace
+|
+#Charge the Watchtower<br />''Cost:{{cost|combat projectile}}3 {{cost|ath food}} 10''
+|{{Cost|gold}} 500<br />{{Cost|happiness}} 200<br />{{cost|tranq draw tube}} 1
+|After ???
+|- id="Obstacle race"
+|[[File:Idol.quest.png|left|40px]] Obstacle race
+|
+#Dispel the mist over the Mist Totem<br />''Cost:'' {{cost|ath chaman costume}} 2 {{cost|ath food}} 10 {{cost|time}} 2:00:00
+|{{Cost|gold}} 750<br />{{Cost|exp}} 250
+|After [[Athlantean Island#Ensure peace|<span style="color:#3A3A3A">Ensure peace</span>]]
+|- id="Lives at threat"
+|[[File:Treasure.chest.quest.png|left|40px]] Lives at threat
+|
+# Unearth 5 treasure chests
+# Find a Brazier
+|{{Cost|gold}} 250<br />{{Cost|exp}} 50
+|After [[Athlantean Island#Ensure peace|<span style="color:#3A3A3A">Ensure peace</span>]]
+|- id="A serious request"
+|[[File:Treasure.chest.quest.png|left|40px]] A serious request
+|
+# Unearth 5 treasure chests
+# Find a Brazier
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100<br />{{Cost|ath food}} 10
+|After [[Athlantean Island#Lives at threat|<span style="color:#3A3A3A">Lives at threat</span>]]
+|- id="Beyond the wall"
+|[[File:Catapult.quest.png|left|40px]]Beyond the wall
+|
+# Charge the catapult ''Cost:''
+# Destroy the wall
+|{{Cost|gold}} 750<br />{{Cost|exp}} 250<br />{{Cost|ath kelp}} 1
+|After [[Athlantean Island#Obstacle race|<span style="color:#3A3A3A">Obstacle race</span>]]
+|-
+|Veiled Garden
+|
+# Dispel the Mist over the Garden
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150
+|After [[Athlantean Island#Beyond the wall|<span style="color:#3A3A3A">Beyond the wall</span>]]
+|-
+|Gardener's Dream
+|
+# Clear the Orchid Garden
+|
+{{Cost|gold}} 1,500<br />{{Cost|exp}} 350 <br />{{Cost|vig draw tube}} 1
+|After Veiled Garden
+|-
+|Heart of the Flower Garden
+|Complete the Royal Orchid Collection
+|
+{{Cost|gold}} 750<br />{{Cost|exp}} 200
+
+{{Cost|crab?}} 1
+|After Veiled Garden
+|-
+|(about a half-dozen quests gap)
+|
+|
+|
+|-
+|Watching the Enemy
+|
+# Complete the Dzu Gear Collection
+# Take the Gear to the Shelter of Dzu from Nin Tribe
+|{{Cost|gold}} 1,500<br />{{Cost|exp}} 350 <br />{{Cost|fury draw tube}} 1
+|after ???
+|-
+|Complete Renovation
+|
+# Restore the Ancient Temple
+|{{Cost|gold}} 1,500<br />{{Cost|exp}} 350 <br />{{Cost|green draw tube}} 1
+|after ???
+|-
+|Renovations
+|
+# Complete the Tools Collection
+# Clean the Ancient Temple
+|{{Cost|gold}} 400<br />{{Cost|exp}} 150
+|after ???
+|-
+|Sharp Nose
+|
+# Chop Down Trees (x15)
+# Find incense (x2)
+|{{Cost|gold}} 400<br />{{Cost|exp}} 100<br />{{Cost|ath food}} 15
+|after ???
+|-
+|Everything for Repairs
+|
+# Chop Down Trees (???)
+# Extinguish the Geysers of Flame (???)
+# Find Glue
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100
+|after ???
+|-
+|Striving for Comfort
+|
+# Remove Shrubs (x15)
+# Find Soft Fabric (x2)
+|{{Cost|gold}} 350<br />{{Cost|exp}} 100
+|After Sharp Nose
+|-
+|Treasure in the Fog
+|
+# Dispel the mist over the Athlantean Chest
+|{{Cost|gold}} 400<br />{{Cost|exp}} 100
+|After Watching the Enemy
+|-
+|Notable Chest
+|
+# Open the Athlantean Chest
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100
+|After Treasure in the Fog
+|-
+|Warrior's Gear
+|
+# Complete the Dzu Gear Collection
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150<br />{{Cost|fish dinner}} 1
+|After Treasure in the Fog
+|-
+|Small Mistake
+|
+# Complete the Athlantean Statue Collection
+|{{Cost|gold}} 500<br />{{Cost|exp}} 150
+|After Renovations
+|-
+|Safety Factor
+|
+# Find Fur (???)
+# Find a Wooden Bar (x3)
+# Produce a Brush in the Workshop
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100<br />{{Cost|green food collection item}} 1
+|After Everything for Repairs
+|-
+|Gold Hunt
+|
+# Remove Gold Veins (x10)
+# Dig Out Treasure Chests (x5)
+|{{Cost|gold}} 350<br />{{Cost|exp}} 100<br />{{Cost|ath food}} 15
+|After Safety Factor
+|-
+|Get to Work
+|
+# Chop Down Trees (x15)
+# Produce Shovels in the Workshop (x3)
+|{{Cost|gold}} 400<br />{{Cost|exp}} 100
+|After Gold Hunt
+|-
+|Stroke of Luck
+|
+# Dig Out Treasure Chests (x7)
+# Find a Rope (x2)
+|{{Cost|gold}} 400<br />{{Cost|exp}} 100<br />{{Cost|some food collection item}} 1
+|After Get to Work
+|-
+|Deep Gratitude
+|
+# Dispel the mist over the Athlantean Chest
+# Open the Athlantean Chest
+|{{Cost|gold}} 300<br />{{Cost|exp}} 100
+|After Complete Renovation
+|-
+|A Worthy Reward
+|
+# Open the Grand Athlantean Chest
+|{{Cost|gold}} 500<br />{{Cost|exp}} 100
+|After Sacred Keys
+|}
+
+=== Tips ===
+''Add content''
+
+== Localization ==
+{{L10n|en = Athlantean Island|fr = Iles Athlantéennes}}[[Category:Events]]
+[[Category:Quests]]

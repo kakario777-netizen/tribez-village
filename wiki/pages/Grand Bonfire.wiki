@@ -1,0 +1,43 @@
+'''Grand Bonfire.''' No holiday would be complete without a grand ritual bonfire! Fire is an important symbol!
+<gallery width="250" orientation="[right]">
+GrandBonfireRegularOnDeal.jpg|right|Regular on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 35
+*[[Main Building]]: Level ??
+
+==Construction==
+*Build: {{cost|time}} 7:00:00 {{cost|food}} 800 {{cost|gold}} 7,500 {{cost|runestone}} 750 {{cost|worker}} 6 - {{cost|speed up}} Speed Up! {{cost|gem}} 14
+**Income: {{cost|happy}} 2,000 {{cost|exp}} 2,500
+*Elite upgrade: {{cost|gem}} 54
+**Income: {{cost|happy}} 600 {{cost|exp}} 2,000
+
+*Exclusive upgrade: {{cost|gem}} 60
+**Income: {{cost|happy}} 600 {{cost|exp}} 5,000
+
+==Ritual==
+*Cost: {{cost|time}} 1:00:00 {{cost|food}} 100 {{cost|wood}} 100 {{cost|runestone}} 20 {{cost|worker}} 3 - {{cost|speed up}} Speed Up! {{cost|gem}} 2 
+**Income: {{cost|exp}} 500
+
+==Trivia==
+*Size: {{size|2x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*A wish [[File:Grand.bonfire.wish.png|30px]] costs {{cost|runestone}} 5 and rewards {{cost|gold}} 75 {{cost|exp}} 15.
+
+==Localization==
+{{l10n
+|en=Grand Bonfire
+|ru=
+|de=Großes Feuer
+|fr=Grand feu
+|es=Gran hoguera
+|it=Grande faló
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Halloween Update 2017]]
+[[Category:Satisfy Wishes]]
+[[Category:Social Buildings]]

@@ -1,0 +1,31 @@
+'''Pot with Punch'''<gallery>
+PotWithPunchRegular.jpg|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 19
+*[[Main Building]]: Level 1
+
+==Construction==
+*Build: {{cost|time}} 0:00 {{cost|food}} 600 {{cost|lumber}}20 {{cost|gold}} 200 {{cost|worker}} 0 - {{cost|speed up}} Speed Up! {{cost|gem}} 0
+**Income: {{cost|happy}} 45 {{cost|exp}} 5 
+
+==Trivia==
+*Size: {{size|1x1}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Pot with Punch
+|ru=Котелок с пуншем
+|de=Punschtopf
+|fr=Pichet de punch
+|es=Olla con ponche
+|it=Ciotola di punch
+|zh=有孔的壶
+|ko=펀치가 담긴 솥
+|ja=ポンチ入りポット
+|pt=Bacia com ponche
+}}
+[[Category:Social Buildings]]

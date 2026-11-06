@@ -1,0 +1,42 @@
+'''Blooming Garden.'''
+
+<gallery>
+BloomingGardenRegular.jpg|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]]:??
+* [[Main Building]]:??
+
+== Construction ==
+This building costs real money:
+* 2.99 € 
+* USD $ 4.99
+
+Construction Income : {{Cost|happy}} 1200, {{Cost|exp}} 1000.
+
+== Deals ==
+{| class="article-table"
+! align="center" |{{Cost|time}}
+! colspan="5" |Income*
+! align="center" |{{Cost|speed up}}
+|-
+|3:00:00
+|{{cost|narcissus}} 1-4
+|{{cost|violet}} 1-4
+|{{cost|tulip}} 1-4
+|{{cost|snowdrop}} 1-4
+|{{cost|lily valley}} 1-4
+|{{Cost|gem}} 6
+|-
+| colspan="7" style="font-size:10px" |*The resources produced are random.
+|}
+
+==Trivia==
+* Size: {{Size|3x3}}
+* Maximum number per island unlimited
+* Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Blooming Garden|fr = Jardin luxuriant}}[[Category:Resource Production]]
+[[Category:Premium Building Options]]

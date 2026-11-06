@@ -1,0 +1,29 @@
+Cafeteria.
+<gallery width="250" orientation="[right]">
+CafeteriaRegular1.jpg|Regular
+CafeteriaRegular2.jpg|Regular in the Mystery Shore
+CafeteriaElite.jpg|Elite
+CafeteriaExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 7
+*[[Main Building]]: Level 2
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find 3 Exotic Fruits in the Bushes.
+
+==Construction==
+*Build: {{cost|time}} 3:00 {{cost|food}} 50 {{cost|wood}}100 {{cost|gold}} 500 {{cost|worker}} 1 - {{cost|speed up}} Speed Up! {{cost|gem}} 1
+**Income: {{cost|happy}} 230 {{cost|exp}} 20
+
+==Trivia==
+*Size: {{size|2x2}}
+*The color of the cafeteria canopy is green in [[Mystery Shore]] and yellow in other Islands.
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+*If your idle workers feel hungry [[File:Cafeteria.wish.png|30px]] tap them and they will go here to fulfill their wish and you earn ''' {{cost|gold}}''' 12 and {{cost|exp}} 2.
+
+==Localization==
+{{L10n|en = Cafeteria|ko = 식당|de = Cafeteria|fr = Cafétéria|es = Cafertia|it = Tavola calda}}
+[[Category:Satisfy Wishes]]
+[[Category:Social Buildings]]

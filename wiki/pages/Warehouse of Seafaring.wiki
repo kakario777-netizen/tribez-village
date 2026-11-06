@@ -1,0 +1,150 @@
+[[File:Warehouse.Seafaring..png|centre|thumb|234x234px]]
+
+<p style="text-align:center;">'''Maritime Warehouse'''</p>
+
+It is an irremovable building that works in a similar way to the Larder in Fisherman’s cove. It stocks up all the items you may receive during your [[Seafaring|sea adventures]] and special offers from the mermaid's safe.
+
+== Resources : ==
+This warehouse can contain :
+
+{{Cost|converter}} converter
+
+{{Cost|powerbearer}} powerbearer
+
+{{Cost|astroscope}} astroscope
+
+{{Cost|symbol of wisdom}} symbol of wisdom
+
+{{Cost|staff of power}} staff of power
+
+{{Cost|astro compass}} astro compass
+
+{{Cost|athlantean anchor}} athlantean anchor
+
+{{Cost|victory wreath}} victory wreath
+
+{{Cost|letter}} letter
+
+{{Cost|mysterious amulet}} mysterious amulet
+
+{{Cost|pegasus feather}} pegasus feather
+
+{{Cost|star chart}} star chart
+
+----
+* When the warehouse is full the boats can travel but it is then impossible to collect the bonuses from the island (s). However the treasures of the mermaid are sent to the inventory.
+
+* Upgrade it regularly so that you don’t ever get stuck in your [[Seafaring|sailing adventures]]! It’s quite important to always have enough space to buy new territory or improve a building
+
+== Warehouse improvement ==
+You start with a Level 1 Warehouse with a capacity of 25. The maximum Warehouse is Level 25 with a total capacity of 625. All upgrades are instant.
+{| class="article-table"
+!Lvl
+!Upgradecost
+!Capacity
+|-
+| style="text-align:right;"|1
+| style="text-align:center;" |''free''
+| style="text-align:right;"|25
+|-
+| style="text-align:right;"|2
+| style="text-align:right;"|{{cost|powerbearer}} 15 {{cost|converter}} 5 {{cost|food}} 250 {{cost|lumber}} 100
+| style="text-align:right;"|50
+|-
+| style="text-align:right;"|3
+| style="text-align:right;"|{{cost|powerbearer}} 15 {{cost|converter}} 10 {{cost|food}} 250 {{cost|lumber}} 150
+| style="text-align:right;"|75
+|-
+| style="text-align:right;"|4
+| style="text-align:right;"|{{cost|powerbearer}} 20 {{cost|converter}} 20 {{cost|astroscope}} 10 {{cost|food}} 1,500
+| style="text-align:right;"|100
+|-
+| style="text-align:right;"|5
+| style="text-align:right;"|{{cost|powerbearer}} 30 {{cost|converter}} 20 {{cost|astroscope}} 15 {{cost|food}} 2.000
+| style="text-align:right;"|125
+|-
+| style="text-align:right;"|6
+| style="text-align:right;"|{{cost|powerbearer}} 30 {{cost|converter}} 20 {{cost|astroscope}} 15 {{Cost|star chart}} 15
+| style="text-align:right;"|150
+|-
+| style="text-align:right;"|7
+| style="text-align:right;"|{{cost|powerbearer}} 30 {{cost|converter}} 25 {{cost|astroscope}} 20 {{Cost|star chart}} 15
+| style="text-align:right;"|175
+|-
+| style="text-align:right;"|8
+| style="text-align:right;"|{{cost|converter}} 35 {{cost|astroscope}} 30 {{Cost|star chart}} 20 {{Cost|letter}} 15
+| style="text-align:right;"|200
+|-
+| style="text-align:right;"|9
+| style="text-align:right;"|{{cost|astroscope}} ?? {{Cost|star chart}} ?? {{Cost|letter}} ?? {{Cost|symbol of wisdom}} ??
+| style="text-align:right;"|225
+|-
+| style="text-align:right;"|10
+| style="text-align:right;"|{{cost|astroscope}} 35 {{Cost|star chart}} 35 {{Cost|letter}} 35 {{Cost|symbol of wisdom}} 20
+| style="text-align:right;"|250
+|-
+| style="text-align:right;"|11
+| style="text-align:right;"|{{cost|astroscope}} 50 {{Cost|star chart}} 40 {{Cost|letter}} 30 {{Cost|symbol of wisdom}} 20
+| style="text-align:right;"|275
+|-
+| style="text-align:right;"|12
+| style="text-align:right;"|{{cost|astroscope}} 50 {{Cost|star chart}} 40 {{Cost|letter}} 35 {{Cost|symbol of wisdom}} 25
+| style="text-align:right;"|300
+|-
+| style="text-align:right;"|13
+| style="text-align:right;"|{{cost|astroscope}} 50 {{Cost|star chart}} 45 {{Cost|letter}} 40 {{Cost|symbol of wisdom}} 30
+| style="text-align:right;"|325
+|-
+| style="text-align:right;"|14
+| style="text-align:right;"|{{cost|astroscope}} 50 {{Cost|star chart}} 45 {{Cost|letter}} 45 {{Cost|symbol of wisdom}} 35
+| style="text-align:right;"|350
+|-
+| style="text-align:right;"|15
+| style="text-align:right;"|{{Cost|star chart}} 50{{Cost|letter}} 50 {{Cost|symbol of wisdom}} 50 {{Cost|athlantean anchor}}40
+| style="text-align:right;"|375
+|-
+| style="text-align:right;"|16
+| style="text-align:right;"|{{Cost|star chart}} 60{{Cost|letter}} 50 {{Cost|symbol of wisdom}} 50 {{Cost|athlantean anchor}}40
+| style="text-align:right;"|400
+|-
+| style="text-align:right;"|17
+| style="text-align:right;"|{{Cost|letter}}65 {{Cost|symbol of wisdom}}55 {{Cost|athlantean anchor}}50 {{Cost|mysterious amulet}}40
+| style="text-align:right;"|425
+|-
+| style="text-align:right;"|18
+| style="text-align:right;"|{{Cost|letter}}70 {{Cost|symbol of wisdom}}55 {{Cost|athlantean anchor}}50 {{Cost|mysterious amulet}}45
+| style="text-align:right;"|450
+|-
+| style="text-align:right;"|19
+| style="text-align:right;"|{{Cost|letter}}75 {{Cost|symbol of wisdom}}60 {{Cost|athlantean anchor}}50 {{Cost|mysterious amulet}}40
+| style="text-align:right;"|475
+|-
+| style="text-align:right;"|20
+| style="text-align:right;"|{{Cost|symbol of wisdom}}80 {{Cost|athlantean anchor}} 65{{Cost|mysterious amulet}} 50{{Cost|pegasus feather}} 40
+| style="text-align:right;"|500
+|-
+| style="text-align:right;"|21
+| style="text-align:right;"|{{Cost|athlantean anchor}} 85 {{Cost|mysterious amulet}} 70 {{Cost|pegasus feather}} 50 {{Cost|staff of power}} 40
+| style="text-align:right;"|525
+|-
+| style="text-align:right;"|22
+| style="text-align:right;"|{{Cost|athlantean anchor}} 90 {{Cost|mysterious amulet}} 75 {{Cost|pegasus feather}} 50 {{Cost|staff of power}} 40
+| style="text-align:right;"|550
+|-
+| style="text-align:right;"|23
+| style="text-align:right;"|{{Cost|mysterious amulet}} 95 {{Cost|pegasus feather}} 80 {{Cost|staff of power}} 50 {{Cost|victory wreath}} 40
+| style="text-align:right;"|575
+|-
+| style="text-align:right;"|24
+| style="text-align:right;" |{{Cost|mysterious amulet}} 100 {{Cost|pegasus feather}} 85 {{Cost|staff of power}} 50 {{Cost|victory wreath}} 40
+| style="text-align:right;"|600
+|-
+| style="text-align:right;"|25
+| style="text-align:right;" |{{Cost|pegasus feather}} 100 {{Cost|staff of power}} 100 {{Cost|victory wreath}} 100 {{Cost|	astro compass}} 100
+| style="text-align:right;"|625
+|}
+
+== Localization ==
+{{L10n|en = Warehouse Of Seafaring|fr = Entrepôt maritime|de=Lagerschuppen}}
+[[Category:Seafaring]]
+[[Category:Resources]]

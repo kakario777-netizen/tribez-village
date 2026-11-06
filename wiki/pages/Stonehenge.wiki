@@ -1,0 +1,248 @@
+'''Stonehenge'''
+<gallery width="250" orientation=[right]>
+Stonehenge.png|Regular
+Elite Stonehenge.PNG|Elite
+</gallery>
+
+==Introduction==
+[[File:Stonehenge.quest.png|40px|left]] The foundation for Stonehenge is on the {{cost|island1|25px}} [[Island of the Ancients]] (18, 35) and have a series of [[Island of the Ancients Quests|Quests]] that encourage you to upgrade it.
+
+==Requirements==
+*You must first clear the 6 huge {{cost|blockage}} stone blockages around the Sanctuary before Stonehenge can be restored to its original glory.
+*You must also expand the land containing the Hermit, and complete a line of quests from him before [[Aurora]] will instruct you to Restore the Sanctuary.
+*After being restored, the Sanctuary is named Stonehenge.
+{|cellpadding="1" cellspacing="1" class="article-table"
+!scope="col" style="width:90px;"|Stage [[File:StepProgress_green.png|15px]][[File:StepProgress_blue.png|15px]][[File:StepProgress_gray.png|15px]]
+!scope="col" style="width:25px;"|{{cost|time}}
+!scope="col" style="width:200px;"|Sanctuary Restoration Cost
+!scope="col" style="width:95px;"|Income
+!align=center scope="col" style="width:55px;"|{{cost|speed up}}
+|-
+|Phases 1-5
+|8:00:00
+|{{cost|food}} 500 {{cost|cut stone}} 200 {{cost|gold}} 5,000 {{cost|worker}} 5
+|{{cost|gold}} 200 {{cost|exp}} 200
+|{{cost|gem}} 120
+|}
+
+==Construction==
+*[[Main Building]]: Level 8
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="17px"|{{cost|level}}
+!align=center width="43px"|{{cost|time}}
+!width="211px" colspan="4"|Upgrade Cost
+!width="88px" colspan="2"|Income
+!align=center width="55px"|{{cost|speed up}}
+|-
+|align="center"|2
+|align="center"|28
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 800
+|style="padding:6px 2px;"|{{cost|marble}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|{{cost|gem}} 16
+|-
+|align="center"|3
+|align="center"|31
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 800
+|style="padding:6px 2px;"|{{cost|marble}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|{{cost|gem}} 16
+|-
+|align="center"|4
+|align="center"|33
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,500
+|style="padding:6px 2px;"|{{cost|marblepro}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|{{cost|gem}} 16
+|-
+|Elite
+|<nowiki>--</nowiki>
+|<nowiki>--</nowiki>
+| colspan="4" |{{Cost|gem}} 20
+|{{cost|exp}} 100
+|{{Cost|time}} -30%
+|<nowiki>--</nowiki>
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! rowspan="2" width="19px" |Lvl
+! rowspan="2" width="70px" |Deal
+! colspan="2" align="center" width="50px" |{{cost|time}}
+! rowspan="2" colspan="2" width="92px" |Cost
+! rowspan="2" colspan="2" width="118px" |Income
+! rowspan="2" width="68px" |Earn Rate*
+! rowspan="2" align="center" width="38px" |{{cost|speed up}}
+|-
+|align="center"|Normal
+|align="center"|Elite
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| align="right" |1:24:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 625/hr
+|{{cost|gem}} 15
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| align="right" |4:12:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 9,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 375/hr
+|{{cost|gem}} 26
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| align="right" |8:24:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,300
+|{{cost|gold}} 250/hr
+|{{cost|gem}} 36
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| align="right" |16:48:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,500
+|{{cost|gold}} 208/hr
+|{{cost|gem}} 58
+|-
+| style="font-size:10px" colspan="10" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+== Dedicated quests ==
+{| class="article-table"
+!
+!Title
+!Action
+!Rewards
+!When it appears
+|-
+|[[File:Stonehenge.quest.png|centre|thumb|50x50px]]
+|Make your way to the Stonehenge
+|Expand into [[Island of the Ancients#Territories|Area 5]]  ({{Cost|gold}}  30,000)
+|{{Cost|exp}} 100
+|After building [[Raft]]
+|-
+|[[File:Massive.stone.blockage.quest.png|centre|thumb|50x50px]]
+|Clear out Massive Stone Blockages
+|Clear out 5 Massive Stone Blockages
+|{{Cost|exp}} 300
+|After Area 5 Expansion
+|-
+|[[File:Find.items.ironbird.png|centre|thumb|50x50px]]
+|Iron Bird
+|
+#Look for a Fan in the [[Airplane]]
+#Look for Perfume in the [[Airplane]]
+#Look for a Book in the [[Airplane]]
+|{{Cost|exp}} 500
+|After talking to the [[Hermit]]
+|-
+|[[File:Stonehenge.quest.png|centre|thumb|50x50px]]
+|Restore Stonehenge
+|
+# Restore Stonehenge
+# Collect the spirits' reward (=make a deal)
+|{{cost|gold}} 1000
+
+{{cost|exp}} 1000
+|After completing Iron Bird quest
+|-
+|[[File:Blooming.tree.png|centre|thumb|50x50px]]
+|Stonehenge
+|
+# Put up 5 Blooming Trees
+# Build 5 Braziers
+|{{Cost|exp}} 500
+|After completing Restore Stonehenge
+|-
+|[[File:Column.quest.png|centre|thumb|50x50px]]
+|A new Keeper
+|
+# Build 6 Columns
+# Plant 5 Watermelons Patches
+|{{cost|gold}} 200
+
+{{cost|exp}} 100
+|After completing Stonehenge (placing blooming trees and braziers)
+|-
+|[[File:Stonehenge.up.quest|centre|thumb|50x50px]]
+|Stonehenge Upgrade
+|
+# Upgrade the Stonehenge to level 2
+# Order the Standard Deal at Stonehenge
+|{{cost|gold}} 100
+{{cost|exp}} 75
+|After completing A new Keeper
+|-
+|[[File:Stonehenge.up.quest|centre|thumb|50x50px]]
+|The Spirits Will
+|
+# Upgrade Stonehenge to level 3
+# Order a Lengthy Deal in Stonehenge
+|{{cost|gold}} 120
+{{cost|exp}} 100
+|After upgrading Stonehenge (level 2)
+|-
+|[[File:Stonehenge.up.quest|centre|thumb|50x50px]]
+|It Couldn't be better
+|
+# Upgrade the Stonehenge to level 4
+# Order a Long Term Deal at Stonehenge
+|{{cost|gold}} 150
+{{cost|exp}} 120
+|After Stonehenge upgrade (level 3)
+|}
+
+==Trivia==
+*Size: {{size|3x4}}
+*When you tap on uncompleted '''Stonehenge''' a stone indicator will appear with each phase represented.
+**[[File:StepProgress_green.png|link=]] Complete [[File:StepProgress_blue.png|link=]] In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+*Stonehenge is the final monument you build after restoring the Sanctuary.
+*Can be found on: {{cost|island1|50px}} Area 5
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Stonehenge
+|ru=Каменный круг
+|de=Stonehenge
+|fr=Stonehenge
+|es=Stonehenge
+|it=Stonehenge
+|zh={{tip|巨石阵|Jùshí zhèn}}
+|ko=스톤헨지
+|ja=ストーンヘンジ
+|pt=Santuário
+}}
+[[Category:Wonder]]
+[[Category:Island of the Ancients]]

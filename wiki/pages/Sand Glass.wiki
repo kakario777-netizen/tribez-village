@@ -1,0 +1,25 @@
+'''Sand Glass. '''Chief don't miss out! The inexhaustible Sand Glass is in the World of Tribez for a short time!<gallery>
+SandGlassRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* Level: NA
+* Main Building: Level NA
+
+== Construction ==
+* This building costs real money
+** $9.99
+** €9.99
+
+== Income ==
+* Brings {{Cost|sand}} 150 every {{Cost|time}} 2:00:00
+
+== Trivia ==
+* Size: {{Size|4x4}}
+* Maximum number per island: ??
+* Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{Cost|island8|30px}}{{cost|island9|30px}}
+
+== Localization ==
+{{L10n|en = Sand Glass}}
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]

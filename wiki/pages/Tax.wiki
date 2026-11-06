@@ -1,0 +1,122 @@
+'''Tax''' or '''Taxation Office''' allows you to collect revenue from buildings while you're away.<gallery>
+TaxRegular.jpg|Regular
+TaxElite.jpg|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 18
+*[[Main Building]]: Level 4
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+!width="19px"|Lvl
+!align=center width="43px"|{{cost|time}}
+!width="194px" colspan="4"|Build / Upgrade Cost
+!width="137px" colspan="3"|Income
+!align=center width="40px"|{{cost|speed up}}
+|-
+|align="center"|1
+|align="right"|9:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 700
+|style="padding:6px 2px;"|{{cost|gold}} 3,000
+| style="padding:6px 2px;" |{{cost|stone}} 525
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 400
+|{{cost|gem}} 36
+|-
+|align="center"|2
+|align="right"|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 100
+|style="padding:6px 2px;"|{{cost|gold}} 200
+|style="padding:6px 2px;"|
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 1
+|-
+|align="center"|3
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 500
+|style="padding:6px 2px;"|
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 2
+|-
+|align="center"|4
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 2px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px;"|
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 4
+|}
+Elite upgrade for {{cost|gem}} 40 extends duration of deals by 50%. There is no Exclusive upgrade.
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+!width="19px"|Lvl
+!width="70px"|Deal
+!align=center width="50px"|{{cost|time}}
+!width="85px" colspan="2"|Cost
+!width="47px"|Income
+|-
+|align="center"|1
+|Quick
+| align="right" |6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 50
+|-
+|align="center"|2
+|Standard
+|align="right"|18:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 2
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 100
+|-
+|align="center"|3
+|Lengthy
+|align="right"|36:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 3
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|-
+|align="center"|4
+|Long-Term
+|align="right"|72:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 4
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 300
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Known by other names: Taxation Office
+*Maximum number per island: 1
+*This is the only building that starts the timer immediately. All the others start when the last tribesman reaches their respective workstations.
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Tax
+|ru=Налоговая
+|de=Steuer
+|fr=Taxes
+|es=Impuestos
+|it=Tassa
+|zh={{tip|税收|Shuìshōu}}
+|ko=세금
+|ja=税金
+|pt=Impostos}}
+[[Category:Social Buildings]]

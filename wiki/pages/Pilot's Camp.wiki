@@ -1,0 +1,55 @@
+'''Pilot's Camp'''[[File:Pilots_Camp.jpg|right|200px]]
+
+==Introduction==
+[[File:Pilots.camp.quest.png|left|60px]] This monument is found in Island of the Ancients. IT is hypothesised by the [[Professor]] to be the camp set up by the Pilot's from the [[Airplane]]. Several quest items are to be found in this [[Anomalies|anomaly]]..
+
+==Requirements==
+*Starts off with needing to expand to the area 12.
+
+==Exploration==
+*Initial Explore: {{cost|time}} 12:00:00 {{cost|food}} 1,500 {{cost|gold}} 40k {{cost|worker}} 5 - {{cost|speed up}} Speed up! {{cost|gem}} 36
+**Reward: {{cost|exp}} 600 Experience Points
+*Explore: {{cost|time}} 2:00:00 {{cost|food}} 400 {{cost|gold}} 4,000 {{cost|worker}} 2 - {{cost|speed up}} Speed up! {{cost|gem}} 6
+**Income: {{cost|exp}} 100 Experience Points
+
+==Quests==
+*Professor: By pilot's trail. (The scanner shows east. It is necessary to find the Pilot's Camp and find out what has happened to them.)
+**Buy the {{cost|gold}} 400k territory
+**Investigate the Pilot's Camp
+**Gather 5 Parts of Pilot's Diary
+
+==Quest Items==
+{{multi col|h|entry=On Initial Explore|col=4}}
+{{multi col|b|entry=Conjurer's hat (45%)}}
+{{multi col|b|entry=Part of pilot's diary (30%)}}
+{{multi col|f|entry='''Quest Item''' drop rate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''INACTIVE'''.}}
+
+{{multi col|h|entry=On Explore|col=4}}
+{{multi col|b|entry=Binoculars (13%)}}
+{{multi col|b|entry=Conjurer's hat (20%)}}
+{{multi col|b|entry=Empty Flask (20%)}}
+{{multi col|b|entry=Fishnet (20%)}}
+{{multi col|b|entry=Part of pilot's diary (30%)}}
+{{multi col|b|entry=Secret Notes (100%)}}
+{{multi col|f|entry='''Quest Item''' drop rate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''INACTIVE'''.}}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 12|Pilot's Camp Area}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Pilot's Camp
+|ru={{tip|Лагерь пилотов|Lager' pilotov}}
+|de=Pilotenlager
+|fr=Campement de pilote
+|es=Campamento de pilotos
+|it=Campo dei piloti
+|zh={{tip|飞行员的营地|Fēixíngyuán de Yíngdì}}
+|ko={{tip|파일럿 캠프|Pailleos Kaempeu}}
+|ja={{tip|パイロットキャンプ|Pairotto Kyanpu}}
+|pt=Acampamento do piloto
+}}
+[[Category:Advanced Monument]]
+[[Category:Island of the Ancients]]

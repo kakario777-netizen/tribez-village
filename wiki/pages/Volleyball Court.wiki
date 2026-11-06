@@ -1,0 +1,159 @@
+'''Volleyball Court.''' Sport guarantees health and lucrative business.<gallery>
+VolleyballCourtRegularOnDeal.png|Regular on Deal
+VolleyballCourtEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 41
+*[[Main Building]]: Level 9
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:170px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:100px;" colspan=2|Income
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+| align="right" |9:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,700
+|style="padding:6px 2px;"|{{cost|coral}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 100
+|align=left|{{cost|gem}} 24
+|-
+|align=center|2
+|align=right|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 2px;"|{{cost|coral}} 50
+|style="padding:6px 2px;"|{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 1
+|-
+|align=center|3
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+|style="padding:6px 2px;"|{{cost|coral}} 100
+|style="padding:6px 2px;"|{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 2
+|-
+|align=center|4
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,300
+|style="padding:6px 2px;"|{{cost|coral}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 4
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:70px;" colspan=2|Income
+! scope="col" style="width:85px;"|Earn Rate
+! align=center scope="col" style="width:45px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 2,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 6,000/hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 5,250/hr
+|{{cost|gem}} 14
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 16,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 4,000/hr
+|{{cost|gem}} 179
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 11,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 22,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,300
+|{{cost|gold}} 2,750/hr
+|{{cost|gem}} 245
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|??
+|-
+|align=center|2
+|??
+|??
+|-
+|align=center|3
+|??
+|??
+|-
+|align=center|4
+|??
+|??
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Each  [[Wishes|wish]] [[File:Volleyball.court.wish.png|30px]] satisfied costs {{cost|food}} 35 and earns {{cost|gold}} 200 and {{cost|exp}} 30.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Volleyball Court
+|ru=Волейбольная площадка
+|de=Volleyballfeld
+|fr=Terrain de volley
+|es=Campo de voleibol
+|it=Campo da pallavolo
+|zh={{tip|排球场|Páiqiú chǎng}}
+|ko=배구장
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

@@ -1,0 +1,239 @@
+'''Concert Hall. '''Music is the food of love, so play on! Everyone who loves the classical form of art will be happy to pay big money to hear it.
+
+This is the most certain place to get {{Cost|treble clef}} !<gallery width="250" orientation="[right]">
+ConcertHallPhase1_2.jpg|right|Phases 1 and 2
+ConcertHallPhase3_4.jpg|right|Phases 3 and 4
+ConcertHallPhase5_6.jpg|right|Phases 5 and 6
+ConcertHallPhase7_8.jpg|right|Phases 7 and 8
+ConcertHallRegular.jpg|right|Regular
+ConcertHallEliteOnDeal.png|right|Elite on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 50
+*[[Main Building]] Level: ??
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! align=center width="60px" |Lvl
+! align=center width="32px" |{{cost|time}}
+! colspan="5" width="168px" |Cost
+! colspan="1" width="75px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |Phase 1
+| align="right" |1:15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 10
+| style="padding:6px 2px;" |{{cost|spark}} 10
+| style="padding:6px 2px;" |{{cost|rose}} 5
+| style="padding:6px 2px;" |{{cost|seashell}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|{{cost|gem}} 3
+|-
+| align="center" |Phase 2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 11
+| style="padding:6px 2px;" |{{cost|spark}} 10
+| style="padding:6px 2px;" |{{cost|rose}} 7
+| style="padding:6px 2px;" |{{cost|seashell}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gem}} 12
+|-
+| align="center" |Phase 3
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 13
+| style="padding:6px 2px;" |{{cost|spark}} 11
+| style="padding:6px 2px;" |{{cost|rose}} 10
+| style="padding:6px 2px;" |{{cost|seashell}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|{{cost|gem}} 14
+|-
+| align="center" |Phase 4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 16
+| style="padding:6px 2px;" |{{cost|spark}} 13
+| style="padding:6px 2px;" |{{cost|rose}} 11
+| style="padding:6px 2px;" |{{cost|seashell}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 400
+|{{cost|gem}} 16
+|-
+| align="center" |Phase 5
+| align="right" |9:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 20
+| style="padding:6px 2px;" |{{cost|spark}} 17
+| style="padding:6px 2px;" |{{cost|rose}} 15
+| style="padding:6px 2px;" |{{cost|seashell}} 12
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|gem}} 18
+|-
+| align="center" |Phase 6
+| align="right" |10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 27
+| style="padding:6px 2px;" |{{cost|spark}} 23
+| style="padding:6px 2px;" |{{cost|rose}} 17
+| style="padding:6px 2px;" |{{cost|seashell}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 600
+|{{cost|gem}} 20
+|-
+| align="center" |Phase 7
+| align="right" |11:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 40
+| style="padding:6px 2px;" |{{cost|spark}} 27
+| style="padding:6px 2px;" |{{cost|rose}} 23
+| style="padding:6px 2px;" |{{cost|seashell}} 17
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 700
+|{{cost|gem}} 22
+|-
+| align="center" |Phase 8
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 60
+| style="padding:6px 2px;" |{{cost|spark}} 35
+| style="padding:6px 2px;" |{{cost|rose}} 27
+| style="padding:6px 2px;" |{{cost|seashell}} 23
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 11
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+|{{cost|gem}} 24
+|-
+| align="center" |Phase 9
+| align="right" |13:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 95
+| style="padding:6px 2px;" |{{cost|spark}} 70
+| style="padding:6px 2px;" |{{cost|rose}} 50
+| style="padding:6px 2px;" |{{cost|seashell}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 900
+|{{cost|gem}} 26
+|-
+| align="center" |Phase 10
+| align="right" |14:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 160
+| style="padding:6px 2px;" |{{cost|spark}} 110
+| style="padding:6px 2px;" |{{cost|rose}} 75
+| style="padding:6px 2px;" |{{cost|seashell}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 13
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1000
+|{{cost|gem}} 28
+|-
+| align="center" |2
+| align="right" |15:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 35
+| style="padding:6px 2px;" |{{cost|spark}} 25
+| style="padding:6px 2px;" |{{cost|rose}} 15
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 14
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 30
+|-
+| align="center" |3
+| align="right" |16:00:00
+|
+| style="padding:6px 2px;" |{{cost|spark}} 50
+| style="padding:6px 2px;" |{{cost|rose}} 40
+| style="padding:6px 2px;" |{{cost|seashell}} 30
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 14
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 32
+|-
+| align="center" |4
+| align="right" |17:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 75
+|
+| style="padding:6px 2px;" |{{cost|rose}} 60
+| style="padding:6px 2px;" |{{cost|seashell}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 34
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="4" width="90px" |Cost
+! colspan="2" width="81px" |Income
+! width="87px" |Earn Rate
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Crystalline
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 20
+| style="padding:6px 2px;" |{{cost|spark}} 10
+| style="padding:6px 2px;" |{{cost|rose}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50k
+| style="padding:6px 12px 6px 2px;" |{{cost|treble clef}} 5
+|{{cost|gold}} 66,666/hr
+|{{cost|gem}} 8
+|-
+| align="center" |2
+|Sultry
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 30
+| style="padding:6px 2px;" |{{cost|spark}} 20
+| style="padding:6px 2px;" |{{cost|seashell}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 65k
+| style="padding:6px 12px 6px 2px;" |{{cost|treble clef}} 6
+|{{cost|gold}} 65,000/hr
+|{{cost|gem}} 10
+|-
+| align="center" |3
+|Waltz
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|spark}} 35
+| style="padding:6px 2px;" |{{cost|rose}} 25
+| style="padding:6px 2px;" |{{cost|seashell}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 85k
+| style="padding:6px 12px 6px 2px;" |{{cost|treble clef}} 9
+|{{cost|gold}} 28,300/hr
+|{{cost|gem}} 30
+|-
+| align="center" |4
+|Oceanic
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|ice sphere}} 50
+| style="padding:6px 2px;" |{{cost|rose}} 40
+| style="padding:6px 2px;" |{{cost|seashell}} 30
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100k
+| style="padding:6px 12px 6px 2px;" |{{cost|treble clef}} 15
+|{{cost|gold}} 16,666/hr
+|{{cost|gem}} ??
+|-
+| style="font-size:10px" colspan="12" |
+|}
+
+==Trivia==
+*Size: {{size|5x5}}
+*Only 1 allowed on one island.
+*Cannot be deconstructed.
+*Available on one of these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Strategies ==
+* Only one Concert Hall is allowed on one island. Choose the island wisely where you want to build this.
+* The materials used for building and ordering deals at this building can be acquired from [[Competitions]] and [[Transformation Gate]].
+
+==Localization==
+{{l10n
+|en=Concert Hall
+|ru=
+|de=Konzerthalle
+|fr=Salle de concert
+|es=Sala de conciertos
+|it=Sala da concerto
+|zh={{tip|音乐厅|Yīnyuètīng}}
+|ko=콘서트 홀
+|ja=
+|pt=
+}}
+[[Category:Trade Buildings]]
+[[Category:Resource Production]]

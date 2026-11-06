@@ -1,0 +1,637 @@
+<gallery spacing="small" captionalign="center" orientation="square" widths="132">
+Oasis in Deal.PNG|elite
+Elite Oasis.PNG|elite on deal
+Oasis stage 14 .png|stage 14
+oasis stage 21 2020-05-01_214818.png|stage 21
+</gallery>
+==Introduction==
+
+*The Oasis is on [[Mystery Shore]] and is found in the upper right [[Expansions|Expansion]].
+*The villager will jump to the water every 10 seconds when on deal.
+*Quest: [[Mystery Shore Quests]]
+
+
+==Requirements==
+
+{| style="height: 100px; width: 650px;" class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="width:90px;" |Stage [[File:StepProgress_green.png|15px]][[File:StepProgress_blue.png|15px]][[File:StepProgress_gray.png|15px]]
+
+! scope="col" style="width:25px;" |{{cost|time}}
+
+! scope="col" style="width:200px;" colspan="4" |Oasis Restoration Cost
+
+! scope="col" style="width:45px;" |Income
+
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+|Restore
+
+|12:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+
+| style="padding:6px 2px;" |{{cost|starclay}} 1,500
+
+| style="padding:6px 2px;" |{{cost|fabric}} 1,000
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 20
+
+|{{cost|exp}} ??
+
+|{{cost|gem}} ??
+|-
+|1
+
+|1:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+
+| style="padding:6px 2px;" |{{cost|cut stone}} 500
+
+| style="padding:6px 2px;" |{{cost|wool}} 250
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+
+|{{cost|exp}} 100
+
+|{{cost|gem}} ??
+|-
+|2
+
+|2:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+
+| style="padding:6px 2px;" |{{cost|marble}} 300
+
+| style="padding:6px 2px;" |{{cost|lumber}} 750
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+
+|{{cost|exp}} 200
+
+|{{cost|gem}} ??
+|-
+|3
+
+|3:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+
+| style="padding:6px 2px;" |{{cost|sand}} 750
+
+| style="padding:6px 2px;" |{{cost|wool}} 500
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+
+|{{cost|exp}} 300
+
+|{{cost|gem}} ??
+|-
+|4
+
+|4:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,000
+
+| style="padding:6px 2px;" |{{cost|starclay}} 750
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+
+|{{cost|exp}} 400
+
+|{{cost|gem}} ??
+|-
+|5
+
+|5:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+
+| style="padding:6px 2px;" |{{cost|cut stone}} 1,000
+
+| style="padding:6px 2px;" |{{cost|milk}} 300
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 9
+
+|{{cost|exp}} 500
+
+|{{cost|gem}} ??
+|-
+|6
+
+|6:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+
+| style="padding:6px 2px;" |{{cost|wool}} 750
+
+| style="padding:6px 2px;" |{{cost|ostrich}} 150
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 10
+
+|{{cost|exp}} 600
+
+|{{cost|gem}} ??
+|-
+|7
+
+|7:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,100
+
+| style="padding:6px 2px;" |{{cost|fabric}} 1,250
+
+| style="padding:6px 2px;" |{{cost|juice}} 500
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 11
+
+|{{cost|exp}} 700
+
+|{{cost|gem}} ??
+|-
+|8
+
+|8:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+
+| style="padding:6px 2px;" |{{cost|lumber}} 1,500
+
+| style="padding:6px 2px;" |{{cost|wool}} 1,000
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 12
+
+|{{cost|exp}} 800
+
+|{{cost|gem}} ??
+|-
+|9
+
+|9:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,300
+
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+
+| style="padding:6px 2px;" |{{cost|amber}} 150
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 13
+
+|{{cost|exp}} 900
+
+|{{cost|gem}} ??
+|-
+|10
+
+|10:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,400
+
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,500
+
+| style="padding:6px 2px;" |{{cost|wool}} 1,250
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 14
+
+|{{cost|exp}}1000
+
+|{{cost|gem}} ??
+|-
+|11
+
+|11:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+
+| style="padding:6px 2px;" |{{cost|gold}} 5M
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 15
+
+|{{cost|exp}}1100
+
+|{{cost|gem}} ??
+|-
+|12
+
+|12:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+
+| style="padding:6px 2px;" |{{cost|starclay}} 1,500
+
+| style="padding:6px 2px;" |{{cost|wool}} 1,500
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 16
+
+|{{cost|exp}}1200
+
+|{{cost|gem}} ??
+|-
+|13
+
+|13:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+
+| style="padding:6px 2px;" |{{cost|milk}} 600
+
+| style="padding:6px 2px;" |{{Cost|cut stone}} 1600
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 17
+
+|{{cost|exp}}1300
+
+|{{cost|gem}} ??
+|-
+|14
+
+|14:00:00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+
+| style="padding:6px 2px;" |{{cost|fabric}} 1,700
+
+| style="padding:6px 2px;" |{{cost|coral}} 1,700
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 18
+
+|{{cost|exp}}1400
+
+|{{cost|gem}} ??
+|-
+|15
+
+|15.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,900
+
+| style="padding:6px 2px;" |{{cost|lumber}} 1,800
+
+| style="padding:6px 2px;" |{{cost|starclay}} 1,750
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 19
+
+|{{cost|exp}}1800
+
+|{{cost|gem}} 45
+|-
+|16
+
+|16.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,900
+
+| style="padding:6px 2px;" |{{cost|wool}} 1,600
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 20
+
+|{{cost|exp}}1920
+
+|{{cost|gem}} ??
+|-
+|17
+
+|17.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,100
+
+| style="padding:6px 2px;" |{{cost|coral}} 2,000
+
+| style="padding:6px 2px;" |{{cost|amber}} 200
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 21
+
+|{{cost|exp}}1700
+
+|{{cost|gem}} ??
+|-
+|18
+
+|18.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,200
+
+| style="padding:6px 2px;" |{{cost|wood}} 1,700
+
+| style="padding:6px 2px;" |{{cost|fabric}} 1,800
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 22
+
+|{{cost|exp}}1800
+
+|{{cost|gem}} ??
+|-
+|19
+
+|19.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,300
+
+| style="padding:6px 2px;" |{{cost|marble}} 1,900
+
+| style="padding:6px 2px;" |{{cost|gold}} 10M
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 23
+
+|{{cost|exp}}1900
+
+|{{cost|gem}} ??
+|-
+|20
+
+|20.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,400
+
+| style="padding:6px 2px;" |{{cost|sand}} 2,000
+
+| style="padding:6px 2px;" |{{cost|coral}} 1,900
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 24
+
+|{{cost|exp}}2000
+
+|{{cost|gem}} 60
+|-
+|21
+
+|21.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+
+| style="padding:6px 2px;" |{{cost|wood}} 1,750
+
+| style="padding:6px 2px;" |{{cost|milk}} 1,500
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 25
+
+|{{cost|exp}}2100
+
+|{{cost|gem}} 63
+|-
+|22
+
+|22.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+
+| style="padding:6px 2px;" |{{cost|wool}} 1,800
+
+| style="padding:6px 2px;" |{{cost|glass}} 2,100
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 26
+
+|{{cost|exp}}2200
+
+|{{cost|gem}} 66
+|-
+|23
+
+|23.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+
+| style="padding:6px 2px;" |{{cost|starclay}} 2,200
+
+| style="padding:6px 2px;" |{{cost|juice}} 800
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 27
+
+|{{cost|exp}}2300
+
+|{{cost|gem}} 69
+|-
+|24
+
+|24.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+
+| style="padding:6px 2px;" |{{cost|wool}} 2,000
+
+| style="padding:6px 2px;" |{{cost|glass}} 2,200
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 30
+
+|{{cost|exp}}2400
+
+|{{cost|gem}} ??
+|-
+|25*
+
+|25.00.00
+
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+
+| style="padding:6px 2px;" |{{cost|copper}} 2,000
+
+| style="padding:6px 2px;" |{{cost|amber}} 500
+
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 35
+
+|{{cost|exp}}3000
+
+|{{cost|gem}} ??
+|}
+<nowiki>*</nowiki>Stage 25 in named level 6/9 in game.
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! width="19" |Lvl
+! width="43" align="center" |{{cost|time}}
+
+! width="211" colspan="4" |Upgrade Cost
+! width="88" colspan="2" |Income
+! width="55" align="center" |{{cost|speed up}}
+|-
+| align="center" |2*
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|milk}} 1500
+| style="padding:6px 2px;" |{{cost|gold}} 10M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |3**
+| align="right" |18:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,750
+| style="padding:6px 2px;" |{{cost|milk}} 2500
+| style="padding:6px 2px;" |{{cost|gold}} 15M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 54
+|-
+| align="center" |4***
+| align="right" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 3,000
+| style="padding:6px 2px;" |{{cost|milk}} 3500
+| style="padding:6px 2px;" |{{cost|gold}} 20M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} ?
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|}
+<nowiki>*</nowiki>Level 2 is named level 7/9 in game
+
+<nowiki>**</nowiki>Level 3 is named level 8/9 in game.
+
+<nowiki>***level 4 </nowiki>: is named level 9 in game
+
+==Deals==
+
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! width="19" |Lvl
+! width="70" |Deal
+! width="50" align="center" |{{cost|time}}
+
+! width="92" colspan="4" |Cost
+! width="117" colspan="2" |Income
+! width="40" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 15
+| style="padding:6px 2px 6px 12px;" |Bronze Amphora
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gem}} 30
+|-
+| align="center" |2
+|Standard
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 20
+| style="padding:6px 2px 6px 12px;" |Silver Amphora
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 25
+| style="padding:6px 2px 6px 12px;" |Gold Amphora
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |9:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 3.000
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 3.000
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 3.000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 30
+| style="padding:6px 2px 6px 12px;" |Platinum Amphora
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,000
+|{{cost|gem}} ??
+|}
+
+== Amphora ==
+You can earn amphora by ordering deals at oasis.
+
+Amphora can provide random goods. Earning these goods varies with luck, the examples below are maximums
+
+You need Competition's keys to open all Amphora.
+
+=== Bronze Amphora ===
+Bronze Amphora costs 10 {{cost|ice key|30px}} to open and may contain
+* 1 Piglet
+* 1 Gazebo
+* 1 Fountain
+* 1 weird statue
+* 1 Expensive Fence
+* 3 {{Cost|gem}}
+* 1 Flowerbed
+* 300{{Cost|polunarium}} (Or any other resource)
+* 1 Itinerant Shaman Camp
+* 1 Explorer's Tent
+* 20 {{Cost|amber}}
+* 1 Golden Flowerbed
+* 3 Octopus (Or any other competition Item)
+* 1 Scarecrow
+* Random amount of {{Cost|gold}} gold
+* 1{{cost|dino egg}}
+
+=== Silver Amphora ===
+Silver Amphora costs 9 {{cost|volcano key|30px}} to open and may contain
+* 1 Idol
+
+* 1 Decorative Tree
+* 1 Pond
+* 10 {{Cost|ff}} Fresh Fish
+* 1 Moveable Paint Factory
+* 15 {{cost|badge}} Badge
+* 4 {{Cost|gem}}
+* 1 Moveable Laboratory
+* 1 Corncoupia
+* 1 Golden Bench
+* 10 {{cost|feed}} Feed
+* 1-5 {{cost|pipe}} Pipes (Or any other pet item)
+* 30 {{cost|amber}}
+* Random amount of {{Cost|gold}} gold
+* Random amount of {{Cost|exp}} experience
+* Random amount of resources (Varies in your current level)
+* Random amount of competition Item
+
+=== Gold Amphora ===
+Gold Amphora costs 8 {{cost|flower key|30px}} to open and may contain
+* 1 [[Orange Tree]]
+* 1 Memorial
+* 1 Stone Machine
+* 5 {{cost|gem}}
+* 15 {{cost|badge}} Badges
+* 1 Thinker
+* 40 {{cost|amber}}
+* 1 Flower
+* 1 Lantern
+* 10 {{Cost|trout}} Trout
+* 5 Narcissus (Or any other competition Item)
+* 1 Lake
+* Random amount of {{Cost|gold}} gold
+* Random amount of {{Cost|exp}} experience
+* Random amount of resources (Varies in your current level)
+
+=== Platinum Amphora ===
+Platinum Amphora costs 5 {{Cost|sea key|30px}} to open and may contain
+* 1 Explorer's Kit
+* 20 {{Cost|ff}} or Fresh Fish
+* 1 [[Caravan]]
+* 1 [[Sculptor]]
+* 1 [[Athletes' Arena]]
+* 1 [[Rice Field]]
+* 20 {{Cost|trout}} Trout
+* 25 {{cost|badge}} Badges
+* 50 {{cost|amber}}
+* 6 {{cost|gem}}
+* 20 {{cost|feed}} Feed
+* 1 [[Jewelry Shop]]
+* 1 [[Berry Bush]]
+* 1 Moon Bunny
+* Random amount of {{Cost|gold}} gold
+* Random amount of {{Cost|exp}} experience
+* Random amount of resources (Varies in your current level)
+* Random amount of competition Item
+
+== Localization  ==
+{{L10n|en = Oasis|fr = Oasis|de=Oase}}[[Category:Wonder]]
+[[Category:Mystery Shore]]

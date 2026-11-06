@@ -1,0 +1,228 @@
+[[File:Sakura_Update_2018.png|250px|right]]Available on iOS and on Android at August 8, 2018.
+''Note: I use a non-english version of the game. Thus, there is probably differences between the quest and items names written here and the official english game. Please feel free to correct any mistake.''
+
+
+
+==What's New!==
+*New Quests for the [[Island of the Ancients]]!
+*New territories in [[Island of the Ancients]].
+*New Wonders in [[Island of the Ancients]]: The [[Sakura]] and the [[Forester's Shed]]
+*Some structures get redesigned.
+<gallery width="200" orientation="[right]">
+Flowerbed_redisigned.png|A Flowerbed 
+</gallery>
+
+
+==New Sakura Quests for the [[Island of the Ancients]]==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Plan ahead"
+|[[File:Pumpkin.harvest.quest.png|left|40px]]Plan ahead
+|
+#Plant pumpking at the [[Patch]]
+#Cut trees
+#Order 5 long deals at the [[Ancient Bar]]
+|{{Cost|gold}} 50<br />{{cost|exp}} 50
+|After the Update and having reached level 9
+|- id="Non rational fears"
+|[[File:Hut.quest.png|left|40px]]Non rational fears
+|
+#Collect 4 times from the [[Hut|Huts]]
+#Collect 5 times from the [[Nice Hut|Nice Huts]]
+|{{Cost|food}} 30<br />{{cost|exp}} 30
+|After [[Sakura Update 2018#Plan ahead|<span style="color:#3A3A3A">Plan ahead</span>]]
+|- id="Scientific research"
+|[[File:Magnet.quest.png|left|40px]]Scientific research
+|
+#Find 4 powerful magnet in the [[Mysterious Cave]]
+#Find 5 complex lens in [[Dino's Lair]]
+|{{Cost|gold}} 30<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Non rational fears|<span style="color:#3A3A3A">Non rational fears</span>]]
+|- id="Search security"
+|[[File:Glass.dust.quest.png|left|40px]]Search security
+|
+#Find 5 glass dust at the [[Ancient Bar]]
+#Find 5 mercury in the [[Patch|Patches]]
+#Find 3 stone disk in the [[Mysterious Cave|Cave]]
+|{{Cost|wood}} 20<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Scientific research|<span style="color:#3A3A3A">Scientific research</span>]]
+|- id="Travel preparations"
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Travel preparations
+|
+#Order standard deals at [[Dino's Lair]]
+#Cut 3 trees
+#Harvest berries
+|{{Cost|stone}} 30<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Search security|<span style="color:#3A3A3A">Search security</span>]]
+|- id="Ancient wisdom"
+|[[File:House.quest.png|left|40px]]Ancient wisdom
+|
+#Collect 4 times from [[House|Houses]]
+#Plant 5 watermelons at the [[Patch|Patches]]
+#Order 4 long deals at the [[Ancient Bar]]
+|{{Cost|gold}} 30<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Search security|<span style="color:#3A3A3A">Search security</span>]]
+|- id="Emergency exit"
+|[[File:Wooden.disk.quest.png|left|40px]]Emergency exit
+|
+#Find 4 wooden disks by cutting trees
+#Find 6 stone dust in the [[Mysterious Cave]]
+#Find 3 silver essence at the [[Patch|Patches]]
+|{{Cost|gold}} 50<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Ancient wisdom|<span style="color:#3A3A3A">Ancient wisdom</span>]]
+|- id="Long-term plans"
+|[[File:Idol.quest.png|left|40px]]Long-term plans
+|
+#Clear the mist on the Sakura
+#Buy the Cherry trees Valley territory ''(Costs: {{Cost|gold}}6000 ''{{Cost|magnet}}''15  ''{{Cost|mercury}}''20  {{Cost|worker}}4 ''{{Cost|time}}''6h)''
+#Order 6 long deals at the [[Forester's Hut]]
+|{{Cost|food}} 20<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Ancient wisdom|<span style="color:#3A3A3A">Ancient wisdom</span>]]
+|- id="Mischievous wind"
+|[[File:Find.notes.quest.png|left|40px]]Mischievous wind
+|
+#Find the 6 recovery recipes in the trees and bushes
+|{{Cost|wood}} 30<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Long-term plans|<span style="color:#3A3A3A">Long-term plans</span>]]
+|- id="Doubts and clues"
+|Doubts and clues
+|
+#Cut down 3 trees
+#Weed out 4 bushes
+|{{Cost|stone}} 30<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Ancient wisdom|<span style="color:#3A3A3A">Ancient wisdom</span>]]
+|- id="Within reach"
+|[[File:Cave.quest.png|left|40px]]Within reach
+|
+#Explore the [[Mysterious Cave]]
+#Find a Nice comb in the [[Mysterious Cave]]
+|{{Cost|gold}} 50<br />{{cost|exp}} 30
+|After [[Sakura Update 2018#Ancient wisdom|<span style="color:#3A3A3A">Ancient wisdom</span>]]
+|- id="Work for a Gardener"
+|[[File:Gardener.kit.quest.png|left|40px]]Work for a Gardener
+|
+#Find 2 gardening kit in the bushes
+#Find 4 fork in the trees
+#Find 3 wheelbarrow in a [[Patch]]
+|{{cost|exp}} 50
+|After [[Sakura Update 2018#Mischievous wind|<span style="color:#3A3A3A">Mischievous wind</span>]]
+|- id="Young leaves"
+|[[File:Sakura.update.quest.png|left|40px]]Young leaves
+|
+#Restore the [[Sakura]] to stage 2
+|{{cost|exp}} 50<br />{{Cost|sakura sprout}} 1 
+|After [[Sakura Update 2018#Work for a Gardener|<span style="color:#3A3A3A">Work for a Gardener</span>]]
+|- id="Check the theory"
+|[[File:Elegant.feather.quest.png|left|40px]]Check the theory
+|
+#Find 3 elegant feathers in the [[Berry Bush]]
+|{{Cost|food}} 20<br />{{cost|stone}} 30
+|After [[Sakura Update 2018#Within reach|<span style="color:#3A3A3A">Within reach</span>]]
+|- id="Gather datas"
+|[[File:Garden.quest.png|left|40px]]Gather datas
+|
+#Collect 6 times from the [[Patch|Patches]]
+#Collect 4 times from the [[Hut|Huts]]
+#Collect 6 times from the [[Nice Hut|Nice Huts]]
+|{{Cost|stone}} 20<br />{{cost|exp}} 40
+|After [[Sakura Update 2018#Within reach|<span style="color:#3A3A3A">Within reach</span>]]
+|- id="Great miracle"
+|[[File:Sakura.update.quest.png|left|40px]]Great miracle
+|
+#Restore the [[Sakura]] to stage 4
+|{{cost|exp}} 50<br />{{Cost|sakura flower}} 1 
+|After [[Sakura Update 2018#Young leaves|<span style="color:#3A3A3A">Young leaves</span>]]
+|- id="A little magic"
+|[[File:Sakura.update.quest.png|left|40px]]A little magic
+|
+#Restore the [[Sakura]] to stage 6
+|{{cost|exp}} 40<br />{{Cost|sakura blossoms}} 1 
+|After [[Sakura Update 2018#Great miracle|<span style="color:#3A3A3A">Great miracle</span>]]
+|- id="Years of abundance"
+|[[File:Sakura.update.quest.png|left|40px]]Years of abundance
+|
+#Restore completely the [[Sakura]]
+|{{cost|gold}} 50<br />{{cost|exp}} 60
+|After [[Sakura Update 2018#A little magic|<span style="color:#3A3A3A">A little magic</span>]]
+|- id="Farther than mist"
+|[[File:Idol.quest.png|left|40px]]A little magic
+|
+#Clear the mist above the [[Forester's Shed]]<br />''(Cost: {{cost|time}}3h {{cost|gold}}1500 {{cost|wood}}300 {{cost|stone}}250 {{cost|worker}}4''
+#Buy the Mysterious Forest territory<br />''(Cost: {{cost|time}}20h {{cost|gold}}6000 [[File:Complex_lens.png|18px]]25 [[File:Glass_dust.png|18px]]40 {{cost|worker}}5)''
+|{{cost|gold}} 35<br />{{cost|exp}} 50
+|After [[Sakura Update 2018#A little magic|<span style="color:#3A3A3A">A little magic</span>]]
+|- id="First fruit"
+|[[File:Sakura.quest.png|left|40px]] First fruit
+|
+#Collect 2 times [[Sakura]]'s fruits
+#Decorate the village with the Gentle Flower
+|{{cost|exp}} 40
+|After [[Sakura Update 2018#Years of abundance|<span style="color:#3A3A3A">Years of abundance</span>]]
+|- id="United and stronger"
+|[[File:Bonzai.quest.png|left|40px]]United and stronger
+|
+#Place a Bonzai
+|{{cost|exp}} 30
+|After [[Sakura Update 2018#Years of abundance|<span style="color:#3A3A3A">Years of abundance</span>]]
+|- id="An irresitible offer"
+|[[File:Fairy.Lantern.quest.png|left|thumb|40x40px]]An irresitible offer
+|
+#Place a Fairy Lantern
+#Collect 5 times [[House]]'s income <br />''(Can be skipped using {{cost|gem}} 6)''
+|{{cost|exp}} 50
+|After [[Sakura Update 2018#United and stronger|<span style="color:#3A3A3A">United and stronger</span>]]
+|- id="Haste repairs"
+|[[File:Forestshelter.quest.png|left|40px]]Haste repairs
+|
+#Restore the [[Forester's Shed]]
+|{{cost|exp}} 50
+|After [[Sakura Update 2018#A little magic|<span style="color:#3A3A3A">A little magic</span>]]
+|- id="First deal"
+|[[File:Pixie.box.quest.png|left|40px]]First deal
+|
+#Open a Pixie Box at the [[Forester's Shed]]
+|{{cost|exp}} 50 <br />{{cost|sakura sprout}} 1
+|After [[Sakura Update 2018#Haste repairs|<span style="color:#3A3A3A">Haste repairs</span>]]
+|- id="So magic"
+|[[File:Deal.booster.quest.png|left|40px]]So magic
+|
+#Order a long deal at the [[Forester's Hut]]
+#Use a Deal booster <br />''(Can be skipped using {{cost|gem}} 5)''
+|{{cost|exp}} 50 <br />{{cost|dealboost 30}} 1
+|After [[Sakura Update 2018#First deal|<span style="color:#3A3A3A">First deal</span>]]
+|- id="New level of mastery"
+|[[File:Forestshelter.upgrade.quest.png|left|40px]]New level of mastery
+|
+#Upgrade the [[Forester's Shed]] to level 2
+#Open a Pixie Strongbox at the [[Forester's Shed]]
+|{{cost|exp}} 50
+|After [[Sakura Update 2018#So magic|<span style="color:#3A3A3A">So magic</span>]]
+|- id="Fast repairs"
+|[[File:Construction.Booster.quest.png|left|thumb|40x40px]]Fast repairs
+|
+#Use 2 Building booster <br />''(Can be skipped using {{cost|gem}} 10)''
+|{{cost|exp}} 50<br />{{cost|buildboost 30}} 1
+|After [[Sakura Update 2018#New level of mastery|<span style="color:#3A3A3A">New level of mastery</span>]]
+|- id="A test costs nothing"
+|[[File:Forestshelter.upgrade.quest.png|left|40px]]A test costs nothing
+|
+#Upgrade the [[Forester's Shed]] to level 3
+#Open a Pixie Chest at the [[Forester's Shed]]
+|{{cost|exp}} 50
+|After [[Sakura Update 2018#Fast repairs|<span style="color:#3A3A3A">Fast repairs</span>]]
+|- id="Unexplored mysteries"
+|[[File:Research.booster.quest.png|left|thumb|40x40px]]Unexplored mysteries
+|
+#Use 2 Research boosters <br />''(Can be skipped using {{cost|gem}} 10)''
+|{{cost|exp}} 50<br />{{cost|searchboost 30}} 1
+|After [[Sakura Update 2018#A test costs nothing|<span style="color:#3A3A3A">A test costs nothing</span>]]
+|-
+| colspan="6" style="font-size:10px;" |End of Quest Line. The quests line is rebooted
+|}
+[[Category:Update]]
+[[Category:Quests]]
+[[Category:Island of the Ancients]]

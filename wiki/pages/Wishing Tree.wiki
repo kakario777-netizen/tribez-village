@@ -1,0 +1,39 @@
+'''Wishing Tree''' produces various items and resources (resource based on current level)<gallery>
+WishingTreeRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 12
+*[[Main Building]]: Level ??
+
+==Cost==
+*{{cost|gem}} 60
+* Build: {{cost|worker}} 6 {{cost|time}} 1:20:00
+
+==Income==
+*Deal: {{cost|dino egg}}5 {{cost|gold}} 2,500 {{cost|food}} 320 {{cost|worker}} 5 {{cost|time}} 1:00:00
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 9
+
+This item has dropped resources, gold, dino competition items, and pet items. The resource dropped depends on your current level. It is a way to use up excess Dino Eggs acquired by searching caves.
+
+Once you level far enough, it is a much cheaper way of getting Moon Graphite than the Moon Press if you have the eggs.
+
+==Trivia==
+*Size: {{Size|2x2}}
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Wishing Tree
+|ru=
+|de=Wunschbaum
+|fr=Arbre à souhait
+|es=Árbol de los deseos
+|it=Albero dei desideri
+|zh={{tip|许愿树|Xǔyuàn shù}}
+|ko=소원의 나무
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Premium Building Options]]

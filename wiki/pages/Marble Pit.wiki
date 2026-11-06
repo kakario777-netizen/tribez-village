@@ -1,0 +1,163 @@
+'''Marble Pit''' produces {{cost|marble}} Marble.<gallery>
+MarblePitRegularOnDeal.jpg|Regular on Deal
+MarblePitEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 25
+*[[Main Building]]: Level 8
+*{{cost|island2|35px}} [[Marble Fiord Quests|Quest]] ''Find Item'' required to unlock:
+**Find 3 Picks from enemies, [[Lumber Mill]] or [[Stone Processing Mill]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" width="17px" align="center" |{{cost|level}}
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="194px" |Build / Upgrade Cost
+! scope="col" width="49px" |Income
+! width="37px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |25
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|cut stone}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|{{cost|exp}} 300
+|{{cost|gem}} 12
+|-
+| align="center" |2
+| align="center" |25
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|cut stone}} 140
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| align="center" | 
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |25
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 180
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| align="center" | 
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="center" |27
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|cut stone}} 220
+| style="padding:6px 2px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| align="center" | 
+|{{cost|gem}} 2
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="row" width="70px" |Deal
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="2" scope="col" width="86px" |Cost
+! colspan="2" scope="col" width="100px" |Income
+! scope="col" width="85px" |Earn Rate*
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{Cost|marble}}40
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 240
+|{{cost|marble}} 13.33/hr
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 400
+|{{cost|marble}} 13.33/hr
+|{{cost|gem}} 17
+|-
+| align="center" |3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,400
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 140
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|marble}} 11.67/hr
+|{{cost|gem}} 29
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|marble}} 10.42/hr
+|{{cost|gem}} 53
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+<!--! scope="col" width="300px"|On Upgrade-->
+! scope="col" width="600px" |On Deal
+|-
+| align="center" |1
+|Shovel (20%), Ore Sample (10%)
+|-
+| align="center" |2
+|Shovel (20%), Ore Sample (10%)
+|-
+| align="center" |3
+|Shovel (20%), Ore Sample (10%)
+|-
+| align="center" |4
+|Shovel (20%), Ore Sample (10%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}}
+
+== Strategies ==
+* For people who have not yet got the Marble Pit quest, you have to complete quest "Flower Seller" in [[Marble Fjord]].
+* Since the 2016 Halloween Update, the coral now costs marble in production. You have to get more marble in Ancestors' Atoll since Marble is also needed in production of other resources. You can also ship marble to Ancestors' Atoll.
+* Marble Pit is not available on [[Island of the Ancients |Island of the Ancients]], [[Piedmont Lands]] and [[Farmers Bay]]. Shipping marble to these islands is needed.
+
+==Localization==
+{{l10n
+|en=Marble Pit
+|ru=Мраморная копь
+|de=Marmorgrube
+|fr=Carrière de marbre
+|es=Cantera de mármol
+|it=Cava di marmo
+|zh=大理石坑
+|ko=대리석 채석장
+|ja=大理石採掘場
+|pt=Fosso de mármore
+}}
+[[Category:Resource Production]]
+[[Category:Marble Fjord]]

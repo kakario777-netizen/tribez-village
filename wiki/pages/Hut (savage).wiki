@@ -1,0 +1,50 @@
+'''Hut''' or '''savage hut'''.
+
+==Repair cost==
+===Jamboa's Hut===
+*{{cost|time}} 3:00
+*{{cost|food}} 50
+*{{cost|stone}} 60
+*{{cost|gold}} 200
+*{{cost|worker}} 1
+
+==Income==
+*{{cost|exp}} 30
+
+==Earning information==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:19px"|Lvl
+! scope="col" align="center" style="width:15px"|{{cost|time}}
+! scope="col" colspan=2 style="width:60px"|Income
+! scope="col" style="width:71px"|Earn Rate
+! scope="col"|Quest Item
+|-
+|1
+|5:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 2
+|{{cost|gold}} 180/hr
+|Map Fragment (30%)
+|-
+|colspan="6" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Location: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}}
+
+==Localization==
+{{l10n
+|en=Hut
+|ru=Хижина
+|de=Hütte
+|fr=Cabane
+|es=Cabaña
+|it=Capanna
+|zh=小屋
+|ko=오두막
+|ja=小屋
+|pt=Cabana
+}}
+[[Category:Houses]]
+[[Category:Special object]]

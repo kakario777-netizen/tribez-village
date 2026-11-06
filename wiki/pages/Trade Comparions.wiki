@@ -1,0 +1,210 @@
+THIS PAGE IS A WORK IN PROGRESS - Friday, 10 May, 2019 12:43AM  
+
+Its intention is show the value of trade builds
+{| class="article-table"
+!
+!
+!
+!
+!
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="90px" |Earn Rate*
+! width="40px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gold}} 3,750/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 65
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 600
+|{{cost|gold}} 1,875/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 700
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+|{{cost|gold}} 1,562.5/hr
+|{{cost|gem}} ??
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+
+{| style="font-size:10px" |
+ 
+  |Building
+  |Requirements
+  |Available at Experience Level
+  |Deal Level
+  |Deal Type
+  |Time
+  |Gold Cost
+  |Workers
+  |Gold Income
+  |Experience Income
+  |Earn Rate - Earn Rate /hr assumes
+<nowiki> </nowiki> perfect collection by a single worker (excludes collection and preparation
+<nowiki> </nowiki> time).
+  |Gem Cost to complete
+ 
+ |-
+  |Ancient Bar
+  |Main Building Level: 1
+  |Level: 4
+  |1
+  |Quick
+  |
+{|
+   
+    |3:00
+   
+  |}
+  
+  |
+{|
+   
+    |15
+   
+  |}
+  
+  |
+{|
+   
+    |1
+   
+  |}
+  
+  |
+{|
+   
+    |80
+   
+  |}
+  
+  |
+{|
+   
+    |5
+   
+  |}
+  
+  |
+{|
+   
+    |1,300 /hr
+   
+  |}
+  
+  |
+{|
+   
+    |2
+   
+  |}  
+ 
+ |-
+  |Ancient Bar
+  |Main Building Level: 1
+  |Level: 4
+  |2
+  |Standard
+  |15:00
+  |40
+  |1
+  |160
+  |
+{|
+   
+    |10
+   
+  |}
+  
+  |480 /hr
+  |3
+ 
+ |-
+  |Ancient
+<nowiki> </nowiki> Bar
+  |Main
+<nowiki> </nowiki> Building Level: 1
+  |Level: 4
+  |3
+  |Lengthy
+  |30:00:00
+  |80
+  |1
+  |300
+  |20
+  |440 /hr
+  |5
+ 
+ |-
+  |Ancient
+<nowiki> </nowiki> Bar
+  |Main
+<nowiki> </nowiki> Building Level: 1
+  |Level: 4
+  |4
+  |Long-Term
+  |1:00:00
+  |120
+  |1
+  |420
+  |30
+  |300 /hr
+  |6
+ |}
+
+== Localization ==
+{{L10n|en = Trade Comparions|fr = Comparaisons des commerces}}
+[[Category:Trade Buildings]]

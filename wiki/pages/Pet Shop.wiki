@@ -1,0 +1,226 @@
+[[File:Pet Shop.PNG|250px|right]]'''Pet Shop.''' It produces pet kits but costs [[Resources|resources]] to produce. It is unlocked on Level 23.
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! align=center scope="col" style="width:20px;" |Lvl
+! align="center" scope="col" style="width:20px;" |{{cost|time}}
+! colspan="4" scope="col" style="width:137px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:60px;" |Income
+! align="center" scope="col" style="width:38px;" |{{cost|speed up}}
+|-
+| align="center" |1 (first time)
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|gem}} 16
+|-
+|1 (After building the first one)
+|8:00:00
+|
+|
+|style="padding:6px 2px;"|{{cost|badge}} 450
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 150
+|{{cost|gem}} 16
+|-
+| align="center" |2
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |5:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |10:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 1
+|-
+| align="center" |5
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 1
+|-
+| align="center" |6
+| align="right" |25:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 11
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 1
+|-
+| align="center" |7
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 1
+|-
+| align="center" |8
+| align="right" |35:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 35
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 2
+|-
+| align="center" |9
+| align="right" |40:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 2
+|-
+| align="center" |10
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |{{cost|badge}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 2
+|-
+| colspan="8" style="font-size:10px" |'''Note:''' The level 2-10 upgrades are kit upgrades, not direct Pet Shop upgrade. When you upgrade a particular kit, The particular kit will only be upgraded and not the other kits.
+|}
+
+==Deals==
+There are three kits that can be ordered: Little Tiger Kit, Little Beaver Kit and Little Mammoth Kit
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:45px;" |Deal
+! align="center" scope="col" style="width:15px;" |{{cost|time}}
+! colspan="2" |Cost
+!Income
+! align="center" scope="col" style="width:38px;" |{{cost|speed up}}
+|-
+| align="center" |1
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut stone}} 160
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|marble}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |3
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 175
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |4
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}}100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |5
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |6
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|glass}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |7
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|copper}} 170
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |8
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|paint}} 115
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |9
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coal}} 220
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|-
+| align="center" |10
+|Any Kit
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|polunarium}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|Pet Items
+|{{cost|gem}} 9
+|}
+
+== Trivia ==
+* Size: {{size|2x2}}
+* Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}} {{cost|island9|30px}}
+* Maximum number is ''3 (for entire game, not per island)''
+* You can only upgrade one kit at the time.
+* When you execute a deal about a certain kit (e.g. Little Tiger Kit), It will bring items fit for the particular pet (e.g. tiger). This includes feed, grooming, balls and musical items. 
+
+==Localization==
+{{l10n
+|en=Pet Shop
+|ru=
+|de=Zoohandlung
+|fr=Animalerie
+|es=
+|it=
+|zh={{tip|宠物店|Chǒngwù diàn}}
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Pets]]
+[[Category:Special object]]

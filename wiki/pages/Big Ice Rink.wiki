@@ -1,0 +1,188 @@
+'''Big Ice Rink.''' Fabulous wintertime fun. Grab your skates!
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''<gallery>
+BigIceRinkRegular.png|Regular
+BigIceRinkElite.png|Elite
+BigIceRinkExclusive.png|Exclusive
+BigIceRinkRegularOnDeal.png|Regular on deal
+BigIceRinkEliteOnDeal.png|Elite on deal
+BigIceRinkExclusiveOnDeal.png|Exclusive on deal
+
+</gallery>
+
+==Requirements==
+*[[Level]]: 31
+*[[Main Building]]: Level 8
+*Quest to complete:
+*[[File:Big.ice.rink.pre.quest.png|40x40px]] '''''[[Marble Fjord Quests#NecessaryAccessories|Necessary Accessories]]''''' on {{cost|island2|35px}} 
+**Find 6 Skates in the Trading Posts
+**Find 5 Pucks in the Mysterious Cave
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:220px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:100px;" |Income
+! scope="col" style="width:38x;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |3:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|eternal ice}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 120
+| align="left" |{{cost|gem}} 7
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|eternal ice}} 900
+| style="padding:6px 2px;" |{{cost|gold}} 7,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gem}} 8
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{cost|eternal ice}} 1,200
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|eternal ice}} 1,600
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gem}} ??
+|- style="background-color:#aadd99;"
+|'''Total'''
+|21:00:00
+|{{cost|food}} 7,050
+|{{cost|eternal ice}} 4,700
+|{{cost|gold}} 37.5k
+|
+|{{cost|gold}} ??
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:71px;" |Earn Rate*
+! scope="col" style="width:45px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|eternal ice}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1000
+|{{cost|gold}} 2,666/hr
+|{{cost|gem}} ?? 
+|-
+| align="center" |2
+|Standard
+| align="right" |3:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|eternal ice}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2300
+|{{cost|gold}} 2,285/hr
+|{{cost|gem}} ?? 
+|-
+| align="center" |3
+|Lengthy
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|eternal ice}} 290
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3300
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} ?? 
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|eternal ice}} 475
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15.5k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 5000
+|{{cost|gold}} 1,937/hr
+|{{cost|gem}} ?? 
+|-
+| colspan="9" style="font-size:10px" |
+|}
+== Deal Analysis ==
+{| class="article-table"
+!Deal
+!{{cost|time}} (minutes)
+!Cost
+{{cost|eternal ice}}
+!Income
+{{cost|gold}}
+!Income
+per {{cost|eternal ice}}
+!{{cost|gold}} produced
+per minute
+|-
+|Quick
+|90
+|80
+|4000
+|50*
+|44.44<sup>#</sup>
+|-
+|Standard
+|210
+|200
+|8000
+|40
+|38.095
+|-
+|Lengthy
+|300
+|290
+|10k
+|34.483
+|33.333
+|-
+|Long-Term
+|480
+|475
+|15.5k
+|32.632
+|32.292
+|-
+| colspan="6" style="font-size:10px" |* indicates the deal with highest multiplication factor
+<nowiki>#</nowiki> indicates the best return with respect to time
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Each [[File:Big.ice.rink.wish.png|30x30px]] [[Wishes|wish]] satisfied costs {{cost|eternal ice}} 7 and earns {{cost|gold}} 275 and {{cost|exp}} 45.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|ko = |en = Big Ice Rink|ru = |de = Große Eislaufbahn|fr = Grande Patinoire|es = Pista de hielo|it = Pista grande}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]
+[[Category:Info needed]]

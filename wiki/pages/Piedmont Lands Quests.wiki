@@ -1,0 +1,707 @@
+[[File:Island7 owned.png|right|200px]]
+
+Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general, do '''not''' build structures before you get the quest, else it will not count and you will have to build another one. The exception to this is if you've already built the total number limit for that structure (for example, one [[Tax|Tax Office]] or three of a certain type of residential building). Also, please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable. Swipe up and down to see all that are active. It is also helpful not to rush and clear all bushes, grass and trees because for some quests, you either have to clear a certain number of trees/bushes or find quest items in them.
+
+Island: {{cost|island7|25px}} [[Piedmont Lands]]
+
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |Preceding quests(s)
+!Succeeding quest(s)
+|- id="makeAScreenshot"
+|[[File:screenshot.quest.png|40px|left]] Make a screenshot
+|
+#Take a Screenshot {{cost|screenshot}}
+|{{cost|exp}} 400
+|Initial Visit
+|[[Piedmont_Lands_Quests#purchaseTerritory1|<span style="color:#0000ff">Purchase Territory</span>]]<span style="color:#0000ff"> 1</span>
+
+[[Piedmont_Lands_Quests#establishLightingInTheDungeon|<span style="color:#0000ff">Establish Lighting in the Dungeon</span>]] 
+|- id="clearTheTerritory"
+|[[File:Clear.spikes.quest.png|40px|left]] Clear the territory
+|
+#Remove 10 Spikes
+#Remove 5 Bushes and Moss
+#Remove 5 Fallen Trees
+|{{cost|gold}} 250<br />{{cost|exp}} 350
+|Initial Visit
+|[[Piedmont_Lands_Quests#mineGoldDeposits|<span style="color:#0000ff">Mine Gold Deposits</span>]]
+|- id="pickBerriesAndMushrooms"
+|[[File:Pick.berries.quest.png|40px|left]] Pick berries and Mushrooms
+|
+#Pick 10 Berry Bushes
+#Pick 5 Mushrooms
+|{{cost|exp}} 75<br />{{cost|food}} 300
+|Initial Visit
+|
+|- id="increasePopulation"
+|[[File:Increase.population.quest.png|40px|left]] Increase Population
+|
+#Bring your Population to 8 Villagers
+|{{cost|gold}} 200<br />{{cost|food}} 350
+|Initial Visit
+|[[Piedmont_Lands_Quests#purchaseTerritory6|<span style="color:#0000ff">Purchase Territory</span>]]<span style="color:#0000ff"> 6</span>
+|- id="buildAnObservationTower"
+|[[File:Observation.tower.Piedmont.lands.quest.png|left|40px]] Build an [[Observation Tower]]
+|
+# Build an [[Observation Tower]]
+|{{cost|gold}} 6,000<br />{{cost|exp}} 1,500<br />{{cost|coal}} 50
+|Upon reaching level 35
+|
+|- id="theGreatPathToTheStars"
+|[[File:Observation.tower.Piedmont.lands.quest.png|left|40px]] The great path to the stars
+|
+#Build 1 [[Observation Tower]] on each islands (7 islands) 
+|{{Cost|gold}} 15k<br />{{cost|food}} 1,000<br />1 [[Star Observatory]]
+|Upon reaching level 35
+|
+|- id="placeAndCompleteAPlanetarium"
+|[[File:Star.observatory.up.quest.png|left|40px]] Place and Compete a [[Star Observatory|Planetarium]]
+|
+# Place and complete a [[Star Observatory|Planetarium]]
+|{{cost|gold}} 35k<br />{{cost|food}} 1,000<br />{{cost|exp}} 7,500
+|Upon reaching level 35
+|
+|- id="purchaseTerritory1"
+|[[File:Expand.to.area.blue.quest|thumb|40x40px|left]]Purchase territory 1
+|
+# Purchase [[Piedmont Lands#Territories|Territory 1]] (Northwestern Most Corner with [[Mysterious Circle]])
+|{{cost|exp}} 800
+|[[Piedmont_Lands_Quests#makeAScreenshot|<span style="color:#0000ff">Make a Screenshot</span>]]
+|[[Piedmont_Lands_Quests#makeSenseOfTheMysteriousCircle|<span style="color:#0000ff">Make Sense of the Mysterious Circle</span>]]
+|- id="establishLightingInTheDungeon"
+|[[File:Brazier.png|40px|left]] Establish lighting in the dungeon
+|
+#Build 5 torches
+#Build 3 bonfires
+|{{cost|exp}} 450
+|[[Piedmont_Lands_Quests#makeAScreenshot|<span style="color:#0000ff">Make a Screenshot</span>]]
+|[[Piedmont_Lands_Quests#buildMoreHouses|<span style="color:#0000ff">Build more Houses</span>]]
+
+[[Piedmont_Lands_Quests#buildDinosLair|<span style="color:#0000ff">Build Dino's Lair</span>]]
+
+|- id="mineGoldDeposits"
+|[[File:Gold.vien.quest.png|40px|left]] Mine Gold Deposits
+|
+#Mine 10 Gold Deposits
+|{{cost|gold}} 350<br />{{cost|exp}} 250
+|[[Piedmont_Lands_Quests#clearTheTerritory|<span style="color:#0000ff">Clear the Territory</span>]]
+|[[Piedmont_Lands_Quests#learnTheCauseBehindTheRockfalls|<span style="color:#0000ff">Learn the cause behind the Rockfalls</span>]]
+|- id="buildMoreHouses"
+|[[File:Cozy.house.quest.png|40px|left]] Build more<br />[[Houses]]
+|
+#Build 2 [[Cozy House|Cozy Houses]]
+#Upgrade 2 [[Cozy House|Cozy Houses]] to level 3
+#Upgrade 2 [[Nice Hut|Nice Huts]] to Level 4
+|{{cost|gold}} 500<br />{{cost|exp}} 250
+|[[Piedmont_Lands_Quests#establishLightingInTheDungeon|<span style="color:#0000ff">Establish Lighting in the Dungeon</span>]]
+|[[Piedmont_Lands_Quests#buildHospitals|<span style="color:#0000ff">Build Hospitals</span>]]
+|- id="buildDinosLair"
+|[[File:Dinos.lair.quest.png|left|40px]] Build [[Dino's Lair]]
+|
+#Build a [[Dino's Lair]]
+#Order a Standard Deal at [[Dino's Lair]]
+|{{cost|gold}} 750<br />{{cost|exp}} 100
+|[[Piedmont_Lands_Quests#establishLightingInTheDungeon|<span style="color:#0000ff">Establish Lighting in the Dungeon</span>]]
+|[[Piedmont_Lands_Quests#trackingTheSun|<span style="color:#0000ff">Tracking the Sun</span>]]
+|- id="purchaseTerritory6"
+|[[File:Expand.to.area.png|40px|left]] Purchase Territory 6
+|
+# Purchase [[Piedmont Lands#Territories|Territory 6]] (Pioneer Mountain Area)
+|{{cost|exp}} 450
+|[[Piedmont_Lands_Quests#increasePopulation|<span style="color:#0000ff">Increase Population</span>]]
+|[[Piedmont_Lands_Quests#holdARitualNearTheIdol|<span style="color:#0000ff">Hold a Ritual near the Idol</span>]]
+|- id="buildHospitals"
+|[[File:Hospital.quest.png|left|40px]] Build [[Hospital|Hospitals]]
+|
+#Build 2 [[Hospital|Hospitals]]
+|{{cost|gold}} 750<br />{{cost|exp}} 100
+|[[Piedmont_Lands_Quests#buildMoreHouses|<span style="color:#0000ff">Build more Houses</span>]]
+|[[Piedmont_Lands_Quests#buildAndUpgradeTowerHouse|<span style="color:#0000ff">Build and Upgrade Tower House</span>]]
+
+|- id="trackingTheSun"
+|[[File:Sun.tile.quest.png|left|thumb|40x40px]]Tracking the Sun
+|
+# Accumulate {{cost|suntile}} 1,200
+# Build 2 [[Sun Dial|Sun Dials]]
+# Build 2 [[Sun House|Sun Houses]]
+|{{cost|exp}} 2,500
+{{cost|gear}} 1
+|[[Piedmont_Lands_Quests#buildDinosLair|<span style="color:#0000ff">Build Dino's Lair</span>]]
+|[[Piedmont_Lands_Quests#yourWishes|<span style="color:#0000ff">Your Wishes?</span>]]
+|- id="grillParty"
+|[[File:Grill.quest.png|left|thumb|40x40px]]Grill Party
+|
+# Build 3 Grills
+|{{cost|gold}} 2,500
+{{cost|exp}} 200
+|On reaching level 38
+|
+|-
+|[[File:Sabertooth.quest|left|thumb|40x40px]]Memory
+|Build 1 [[Decos#Sabertooth|Sabertooth]]
+|{{cost|gold}} 1,000
+{{cost|exp}} 200
+|On reaching level 38
+|
+|- id="shiftingWithTheWind"
+|[[File:Starclay Quest.PNG|left|thumb|40x40px]]Shifting with the Wind
+|
+# Stockpile {{cost|starclay}} 2600
+|{{cost|gold}} 2,500
+{{cost|exp}} 500
+|On reaching level 38
+|
+|- id="makeSenseOfTheMysteriousCircle"
+|[[File:Cropcircle.PNG|40px|left]] Make sense of the [[Mysterious Circle]]
+|
+# Make sense of the [[Mysterious Circle]]. ''(Cost: {{cost|time}} 12:00:00 {{cost|food}} 1,000 {{cost|gold}} 20k {{cost|worker}} 3)''
+|{{cost|gold}} 350<br />{{cost|copper}} 50
+|[[Piedmont Lands Quests#Purchase territory 1|Purchase territory 1]] 
+|
+|- id="learnTheCauseBehindTheRockfalls"
+|[[File:Expand.to.area.png|left|40px]] Learn the cause behind the rockfalls
+|
+#Purchase the territory with rockfalls ([[Piedmont Lands#Territories|Territory 3]])
+#Remove 10 rockfalls
+#Remove 5 huge rockfalls
+|{{cost|gold}} 500<br />{{cost|exp}} 300
+|[[Piedmont_Lands_Quests#mineGoldDeposits|<span style="color:#0000ff">Mine Gold Deposits</span>]]
+|[[Piedmont_Lands_Quests#restorePropsInTheCave|<span style="color:#0000ff">Restore Props in the Cave</span>]]
+
+[[Piedmont_Lands_Quests#findMaterialsToRepairTheProps|<span style="color:#0000ff">Find materials to repair the Props</span>]]
+|- id="holdARitualNearTheIdol"
+|[[File:idol.quest.png|left|40px]] Hold a ritual near the [[Idol]]
+|
+# Hold a ritual near the [[Idol]]. ''Cost:'' {{cost|time}} ''12:00:00'' {{cost|food}} ''500'' {{cost|coral}} ''200'' {{cost|gold}} ''10k'' {{cost|worker}} ''5''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 500
+|[[Piedmont_Lands_Quests#purchaseTerritory6|<span style="color:#0000ff">Purchase Territory</span>]]
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|- id="clearTheTerritoryOfRockfallsAndSpikes"
+|[[File:Rockfalls.quest.png|left|thumb|40x40px]]Clear the territory of rockfalls and spikes
+|
+#Clear 8 Rockfalls
+#Clear 6 spikes
+#Clear 3 Fallen Trees
+|{{cost|gold}} 750<br />{{cost|exp}} 100
+|[[Piedmont_Lands_Quests#holdARitualNearTheIdol|<span style="color:#0000ff">Hold a ritual near the idol</span>]]
+|[[Piedmont_Lands_Quests#subterraneanGloom|<span style="color:#0000ff">Subterranean Gloom</span>]]
+
+[[Piedmont_Lands_Quests#theProfessorsAdvice|<span style="color:#0000ff">The Professor's Advice</span>]]
+
+[[Piedmont_Lands_Quests#procureMarbleAtTheMarbleFjord|<span style="color:#0000ff">Procure Marble at the Marble Fjord</span>]]
+
+[[Piedmont_Lands_Quests#procureCoralOnTheAncestorsAtoll|<span style="color:#0000ff">Procure Coral on the Ancestors' Atoll</span>]]
+
+[[Piedmont_Lands_Quests#procureGlassOnTheMysteryShore|<span style="color:#0000ff">Procure Marble on the Mystery Shore</span>]]
+
+[[Piedmont_Lands_Quests#procureCopperOnTheMurlodIsland|<span style="color:#0000ff">Procure Copper on the Murlod Island</span>]]
+|- id="subterraneanGloom"
+|[[File:Magic.lamp.quest.png|left|40px]] Subterranean Gloom
+|
+#Collect {{cost|magic lamp}} 10 Magic Lamps by ordering deals at the [[Paint Factory]]<br />''(Can be skipped using {{cost|gem}} 5)''
+#Collect {{cost|projector}} 5 Projectors by ordering deals at the [[Rocket]]<br />''(Can be skipped using {{cost|gem}} 4)''
+#Collect {{cost|candles}} 2 Candles by ordering deals at the Dino Coaster<br />''(Can be skipped using {{cost|gem}} 3)''
+|{{cost|exp}} 1,500
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|
+|- id="theProfessorsAdvice"
+|[[File:Rocket.quest.png|40px|left]] The Professor's Advice
+|
+#Order 5 Long-Term Deals in the [[Rocket]]
+#Order 5 Long-Term Deals in the [[Dino Coaster]]
+#Order 5 Long-Term Deals in the [[Paint Factory]]
+|{{cost|exp}} 1,600
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|
+|- id="procureMarbleAtTheMarbleFjord"
+|[[File:Marble.fiord.visit.quest.png|40px|left]] Procure {{cost|marble}} Marble at the Marble Fjord
+|
+#Visit {{cost|island2|25px}} [[Marble Fiord]]
+#Stockpile {{cost|marble}} 2,000 Marble
+#Build a [[Stone Patron]]: {{cost|time}} 8:00:00<br />{{cost|food}} 1,500 {{cost|marble}} 2,000 {{cost|gold}} 500k {{cost|worker}} 5
+|{{cost|exp}} 5,000
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|
+|- id="procureCoralOnTheAncestorsAtoll"
+|[[File:Ancestors.atoll.visit.quest.png|40px|left]] Procure {{cost|coral}} Coral on the Ancestors' Atoll
+|
+#Visit {{cost|island4|25px}} [[Ancestors' Atoll]]
+#Stockpile {{cost|coral}} 2,000 Coral
+#Build a [[Water Patron]]: {{cost|time}} 8:00:00<br />{{cost|food}} 1,500 {{cost|coral}} 2,000 {{cost|gold}} 2M {{cost|worker}} 5
+|{{cost|exp}} 5,000
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|
+|- id="procureGlassOnTheMysteryShore"
+|[[File:Mystery.shore.visit.quest.png|40px|left]] Procure {{cost|glass}} Glass on the Mystery Shore
+|
+#Visit {{cost|island3|25px}} [[Mystery Shore]]
+#Stockpile {{cost|glass}} 2,000 Glass<br />''(Can be skipped using {{cost|gem}} 110)''
+#Build a [[Wind Patron]]: {{cost|time}} 8:00:00<br />{{cost|food}} 1,500 {{cost|glass}} 2,000 {{cost|gold}} 1M {{cost|worker}} 5
+|{{cost|exp}} 5,000
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|
+|- id="procureCopperOnTheMurlodIsland"
+|[[File:Murlod.island.visit.quest.png|40px|left]] Procure {{cost|copper}} Copper on the Murlod Island
+|
+#Visit {{cost|island5|25px}} [[Murlod Island]]
+#Stockpile {{cost|copper}} 2,000 Copper<br />''(Can be skipped using {{cost|gem}} 110)''
+#Build a [[Fire Patron]]: {{cost|time}} 8:00:00<br />{{cost|food}} 1,500 {{cost|copper}} 2,000 {{cost|gold}} 3M {{cost|worker}} 5
+|{{cost|exp}} 5,000
+|[[Piedmont_Lands_Quests#clearTheTerritoryOfRockfallsAndSpikes|<span style="color:#0000ff">Clear the territory of rockfalls and spikes</span>]]
+|
+|- id="restorePropsInTheCave"
+|[[File:Restore.props.quest.png|40px|left]] Restore Props in the Cave 
+|
+#Restore 3 [[Large Prop|Large Props]]
+#Restore 4 [[Small Prop|Small Props]]<br />''Cost (each):'' {{cost|time}} 3:00:00 {{cost|glass}} 50 {{cost|paint}} 50 {{cost|food}} 500 {{cost|worker}} 2 (materials to be found first)
+|{{cost|cut marble}} 250 <br />{{cost|exp}} 300
+|[[Piedmont_Lands_Quests#learnTheCauseBehindTheRockfalls|<span style="color:#0000ff">Learn the cause behind the Rockfalls</span>]]
+|[[Piedmont_Lands_Quests#chaseAway6Ghosts|<span style="color:#0000ff">Chase away 6 Ghosts</span>]]
+|- id="findMaterialsToRepairTheProps"
+|[[File:find.items.repair.the.props.png|40px|left]] Find materials to repair the props
+|
+#Find a beam at [[Lumber Mill]]<br />''(Can be skipped using {{cost|gem}} 16)''
+#Find 5 large nails in [[Coliseum]]<br />''(Can be skipped using {{cost|gem}} 16)''
+#Find 2 buckets of tar in [[Laboratory]]<br />''(Can be skipped using {{cost|gem}} 16)''
+|{{cost|food}} 750<br />{{cost|copper}} 150
+|[[Piedmont_Lands_Quests#learnTheCauseBehindTheRockfalls|<span style="color:#0000ff">Learn the cause behind the Rockfalls</span>]]
+|[[Piedmont_Lands_Quests#investigateAnomaly|<span style="color:#0000ff">Investigate Anomaly</span>]]
+
+[[Piedmont_Lands_Quests#establishProductionOfResources|<span style="color:#0000ff">Establish Production of Resources</span>]]
+|- id="buildAndUpgradeTowerHouse"
+|[[File:Tower.house.quest.png|left|40px]] Build and Upgrade Tower House
+|
+#Build a [[Tower House]]
+#Upgrade Tower House to level 3
+|{{cost|marble}} 100<br />{{cost|exp}} 250
+|[[Piedmont_Lands_Quests#buildHospitals|<span style="color:#0000ff">Build Hospitals</span>]]
+|Establish production of resources
+[[Piedmont_Lands_Quests#buildACuria|<span style="color:#0000ff"><s>Build a Curia</s></span>]]
+
+[[Piedmont_Lands_Quests#findTheSymbolsOfPowerAndLaw|<span style="color:#0000ff"><s>Find the symbols of Power and Law</s></span>]]
+
+[[Piedmont_Lands_Quests#findAndRestoreMushroomHouse|<span style="color:#0000ff"><s>Find and</s> <s>restore Mushroom House</s></span>]]
+
+[[Piedmont_Lands_Quests#buildStructuresForRestAndRecreation|<span style="color:#0000ff"><s>Build Structures for Rest and Recreation</s></span>]]
+|- id="investigateAnomaly"
+|[[File:Subway.cart.quest.png|40px|left]] Investigate Anomaly in form of a Subway Cart.
+|
+#Investigate the anomaly in form of a [[Subway Cart]]
+|{{cost|exp}} 3,500
+|[[Piedmont_Lands_Quests#findMaterialsToRepairTheProps|<span style="color:#0000ff">Find Materials to repair the Props</span>]]
+|[[Piedmont_Lands_Quests#restoreTheRail|<span style="color:#0000ff">Restore the Rail</span>]]
+
+[[Piedmont_Lands_Quests#onlyStonesAreOlder|<span style="color:#0000ff">Only Stones are Older</span>]]
+|- id="establishProductionOfResources"
+|[[File:laboratory.quest.png|40px|left]] Establish production of resources
+|
+#Build a [[Laboratory]]
+#Build a [[Paint Factory]]
+|{{cost|food}} 300<br />{{cost|glass}} 100
+|Build and Upgrade Tower House
+[[Piedmont_Lands_Quests#findMaterialsToRepairTheProps|<span style="color:#0000ff"><s>Find materials to repair</s> <s>the Props</s></span>]]
+|Find symbols of power and law.
+|- id="restoreTheRail"
+|[[File:Rail.horizontal.png|40px|left]] Restore the Rail
+|
+#Build 3 sectors (horizontal) of rail
+#Build 3 sectors (vertical) of rail
+#Build a Rail Crossing
+|{{cost|food}} 750<br />{{cost|exp}} 400
+|[[Piedmont_Lands_Quests#investigateAnomaly|<span style="color:#0000ff">Investigate Anomaly</span>]]
+|[[Piedmont_Lands_Quests#find3GoldNuggetsInTheSubway|<span style="color:#0000ff">Find 3 Gold Nuggets in the Subway</span>]]
+|- id="onlyStonesAreOlder"
+|[[File:Expand.to.area.png|left|thumb|40x40px]]Only Stones are Older
+|
+# Unlock the Stony Barrens Territory
+# Dispel the mist over the Stony Barrens
+|{{cost|exp}} 1,500
+{{cost|feather}} 1
+|[[Piedmont_Lands_Quests#investigateAnomaly|<span style="color:#0000ff">Investigate Anomaly</span>]]
+|
+|- id="yourWishes"
+|[[File:Sun.house.quest.png|left|thumb|40x40px]]Your Wishes?
+|
+# Collect profits from Sun Houses 10 times
+# Build 8 Sunny Road
+# Fulfill 8 villagers' wishes at the Furniture Shop
+|{{cost|duct tape}} 1<br />{{cost|exp}} 2,300
+|[[Piedmont_Lands_Quests#trackingTheSun|<span style="color:#0000ff">Tracking the Sun</span>]]
+|[[Piedmont_Lands_Quests#aroundTheCampfire|<span style="color:#0000ff">Around the Campfire</span>]]
+
+[[Piedmont_Lands_Quests#whatDoWeStartWith|<span style="color:#0000ff">What do we start with?</span>]]
+|- id="chaseAway6Ghosts"
+|[[File:Ghost.Murlod.quest.png|left|thumb|40x40px]]Chase away 6 Ghosts
+|
+#Chase away 6 Ghosts (Ghost Murlods)
+|{{cost|gold}} 750
+|[[Piedmont_Lands_Quests#restorePropsInTheCave|<span style="color:#0000ff">Restore Props in the Cave</span>]]
+|[[Piedmont_Lands_Quests#returnTheStolenTreasureToTheShaman|<span style="color:#0000ff">Return the stolen treasure to the Shaman</span>]]
+|- id="returnTheStolenTreasureToTheShaman"
+|[[File:ghost.lair.quest.png|40px|left]] Return the stolen treasure to the Shaman
+|
+#Capture the [[Ghost Lair]]
+#Find the Moon Goddess Necklace in the [[Ghost Lair]] 
+''(Need to purchase Territory 2)''
+|{{cost|gold}} 2,500<br />{{cost|exp}} 500
+|[[Piedmont_Lands_Quests#chaseAway6Ghosts|<span style="color:#0000ff">Chase away 6 Ghosts</span>]]
+|
+|- id="aroundTheCampfire"
+|[[File:Gold.pile.small.deal.quest.png|left|thumb|40x40px]]Around the Campfire
+|
+# Order 6 Quick Deals at the Furniture Shop
+# Order 5 Lengthy Deals at the Furniture Shop
+# Deliver {{cost|suntile}} 2,000 to Piedmont Lands
+|{{cost|tape measure}} 1<br />{{cost|exp}} 1,500
+|[[Piedmont_Lands_Quests#yourWishes|<span style="color:#0000ff">Your Wishes?</span>]]
+|
+|- id="whatDoWeStartWith"
+|[[File:Art.gallery.quest.png|left|thumb|40x40px]]What do we start with?
+|
+# Build 2 Art Gallery
+# Stockpile {{cost|frrainbow}} 1,500
+|{{cost|exp}} 2,500
+{{cost|fabric}} 8
+|[[Piedmont_Lands_Quests#yourWishes|<span style="color:#0000ff">Your Wishes?</span>]]
+|Rainbow Wishes
+|-
+|Rainbow Wishes
+|
+# Build 2/3 Art Gallery
+# Build 2 a Rainbow Swing 
+# Fullfill the villagers' wishes at the Rainbow Swing
+|{{cost|exp}} 2,400
+{{cost|treble clef}} 1
+|What do we start with?
+|?
+|-
+|What Frightens Ghost
+|
+# Build a Rainbow House
+# Upgrade the Rainbow House to level 3
+# Build 2 Puppet Cart
+|{{cost|exp}} 2,500
+{{cost|gear}} 1
+|?
+|?
+|- id="findTheSymbolsOfPowerAndLaw"
+|[[File:Find.items.symbols.of.power.and.law.png|40px|left]] Find symbols of power and law.
+<s>Find the symbols of power and law</s>
+|
+#Find 3 Codes of Law at the [[Marble Processing Mill]]
+#Find 2 Keys to the City at the [[Laboratory]]
+#Find a Symbol of Power at the [[Coliseum]]
+''(Note:  Completing this quest unlocks the [[Curia]].)''
+|{{cost|gold}} 4,000<br />{{cost|coral}} 200
+|[[Piedmont_Lands_Quests#buildAndUpgradeTowerHouse|<span style="color:#0000ff">Establish production of resources</span>]]
+|
+|- id="buildACuria"
+|[[File:Curia.quest.png|40px|left]] Build a [[Curia]]
+|
+#Build a [[Curia]]
+|{{cost|food}} 450<br />{{cost|coral}} 250 
+|[[Piedmont_Lands_Quests#buildAndUpgradeTowerHouse|<span style="color:#0000ff">Establish production of resources</span>]]
+|
+|- id="findAndRestoreMushroomHouse"
+|[[File:Mushroom.house.quest.png|40px|left]] Find and restore  [[Mushroom House|the Mushroom House]]
+|
+#Purchase territory [[Piedmont Lands#Territories|Area 5]]
+#Restore the [[Mushroom House]]. (''Cost:'' {{cost|food}}750 {{cost|paint}}125 {{cost|gold}}37,500 {{cost|worker}}4 12:30:00. ''You can speep up only by gems.)''
+|{{cost|gold}} 4,000<br />{{cost|exp}} 250
+|[[Piedmont_Lands_Quests#buildAndUpgradeTowerHouse|<span style="color:#0000ff">Establish production of resources</span>]]
+|[[Piedmont_Lands_Quests#buildAMushroomHouse|<span style="color:#0000ff">Build a Mushroom House</span>]]
+
+[[Piedmont_Lands_Quests#findItemsToBuildMushroomHouse|<span style="color:#0000ff">Find items to build Mushroom House</span>]]
+|- id="buildStructuresForRestAndRecreation"
+|[[File:Volleyball.quest.png|40px|left]] Build structures for rest and recreation
+|
+#Build a [[Volleyball Court]]
+#Build a [[Restaurant]]
+|{{cost|gold}} 800<br />{{cost|coral}} 150
+|[[Piedmont_Lands_Quests#buildAndUpgradeTowerHouse|<span style="color:#0000ff">Establish production of resources</span>]]
+|[[Piedmont_Lands_Quests#giveTheVillagersADayOff|<span style="color:#0000ff">Give the villagers a day off</span>]]
+
+[[Piedmont_Lands_Quests#fulfillTheVillagersWishes|<span style="color:#0000ff">Fulfill the villagers wishes</span>]]
+|- id="find3GoldNuggetsInTheSubway"
+|[[File:find.items.subway.gold.nuggets.png|40px|left]] Find 3 Gold Nuggets in the [[Subway Cart]]
+|
+#Find 3 Gold Nuggets in the [[Subway Cart]]
+|{{cost|gold}} 10k
+|[[Piedmont_Lands_Quests#restoreTheRail|<span style="color:#0000ff">Restore the Rail</span>]]
+|None
+|- id="buildAMushroomHouse"
+|[[File:Mushroom.house.quest.png|40px|left]] Build a Mushroom House
+|
+#Build a [[Mushroom House]]
+|{{cost|gold}} 30k
+|[[Piedmont_Lands_Quests#findAndRestoreMushroomHouse|<span style="color:#0000ff">Find and restore Mushroom House</span>]]
+|[[Piedmont_Lands_Quests#findEquipmentForTheLaundromat|<span style="color:#0000ff">Find equipment for the Laundromat</span>]]
+
+[[Piedmont_Lands_Quests#buildALaundromat|<span style="color:#0000ff">Build a Laundromat</span>]]
+|- id="findItemsToBuildMushroomHouse"
+|[[File:Find.items.mushroom.house.png|40px|left]] Find the items required to build Mushroom House
+|
+#Find a Mushroom Spawn on the [[Patch]]
+#Find 5 Fertilizer Bags at the [[Marble Processing Mill]]
+#Find 3 Props at the [[Lumber Mill]]
+''Completing this quest unlocks Mushroom House!''
+|{{cost|wood}} 500<br />{{cost|sand}} 300
+|[[Piedmont_Lands_Quests#findAndRestoreMushroomHouse|<span style="color:#0000ff">Find and restore Mushroom House</span>]]
+|None
+|- id="giveTheVillagersADayOff"
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Give the villagers a day off
+|
+#Order 4 Lengthy deals at the [[Hotel]]
+#Order 4 Lengthy deals [[Volleyball Court]]
+#Order 2 Lengthy deals at the [[Restaurant]]
+|{{cost|gold}} 10k<br />{{cost|glass}} 600
+|[[Piedmont_Lands_Quests#buildStructuresForRestAndRecreation|<span style="color:#0000ff">Build structures for rest and recreation</span>]]
+|
+|- id="fulfillTheVillagersWishes"
+|[[File:Volleyball.fulfill.wishes.png|left|40px]] Fulfill the villagers' wishes
+|
+#Fulfill 12 wishes at the [[Volleyball Court]]
+#Fulfill 7 wishes at the [[Restaurant]]
+|{{cost|gold}} 7,000<br />{{cost|food}} 200
+|[[Piedmont_Lands_Quests#buildStructuresForRestAndRecreation|<span style="color:#0000ff">Build structures for rest and recreation</span>]]
+|None
+|- id="workingWithCoal"
+|[[File:Working.with.coal.quest.png|left|thumb|40x40px]]Working with Coal
+|
+# Find 3 Fire Irons in the [[Restaurant]]
+# Find 6 Bellows in the [[Laboratory]]
+''Completing this quest unlocks [[Coal Workshop]]!''
+|{{cost|gold}} 5,000<br />{{cost|exp}} 800
+|On reaching Level 60
+|None
+|- id="expertAdvice"
+|[[File:Coal.workshop.quest.png|left|thumb|40x40px]]Expert Advice
+|
+# Build a [[Coal Workshop]]
+|{{cost|exp}} 750
+{{cost|copper}} 100
+|On reaching Level 60
+|
+|- id="findEquipmentForTheLaundromat"
+|[[File:Laundromat.pre.quest.png|40px|left]] Find equipment for the Laundromat
+|
+#Find a washboard at the [[Marble Processing Mill]]<br />''Skip Cost: {{cost|gem}} 17''
+#Find 2 Troughs at the [[Lumber Mill]]. ''Skip Cost: {{cost|gem}} 17''
+#Find 3 Bleaches at the [[Laboratory]]. ''Skip Cost: {{cost|gem}} 17''
+''Note: Completing this quest unlocks [[Laundromat]]!''
+|{{cost|food}} 400<br />{{cost|glass}} 150
+|[[Piedmont_Lands_Quests#buildAMushroomHouse|<span style="color:#0000ff">Build a Mushroom House</span>]]
+|None
+|- id="buildALaundromat"
+|[[File:Laundromat.quest.png|40px|left]] Build a Laundromat
+|
+#Build a [[Laundromat]]
+|{{cost|gold}} 25k<br />{{cost|exp}} 350
+|[[Piedmont_Lands_Quests#buildAMushroomHouse|<span style="color:#0000ff">Build a Mushroom House</span>]]
+|Laundry Day
+|-
+|[[File:Rocket.quest.png|left|40px]] Kill the Boredom
+|
+#Build 2 [[Rocket|Rockets]]
+#Upgrade 2 [[Rocket|Rockets]] to level 4
+#Order 30 Long-Term Deals at the [[Rocket]]
+|{{cost|gold}} 5,500<br />{{cost|exp}} 1,000
+|Upon reaching level 63
+|
+|-
+|[[File:Pioneer.mountain.quest.png|40px|left]] Perform a ritual at the [[Pioneer Mountain]]
+|
+#Hold a ritual at the [[Pioneer Mountain]]<br />''Cost:'' {{cost|time}} 8:00:00 {{cost|food}} 1,500 {{cost|paint}} 250{{cost|gold}} 5M {{cost|worker}} 5
+|{{cost|gold}} 50k<br />{{cost|exp}} 5,000
+|After building the 4 Patrons
+|
+|-
+|
+|
+|
+|
+|
+|- id="Music Versus Cobwebs"
+|[[File:Conservatory.quest.png|left|40px]] Music Versus Cobwebs
+|
+#Build a [[Composing House]]
+|{{cost|exp}} 2,200
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|
+|-
+|Improvements and Renovations
+|
+# Upgrade a Composing House to level 5
+# Collect ? income from a Composing House
+|{{cost|exp}} 2,100
+|?Music Versus Cobwebs?
+|?
+|- id="Musty as a Grave"
+|[[File:Conservatory.quest.png|left|40px]] Music Versus Cobwebs
+|
+#Build a [[Conservatory]]
+#Accumulate {{cost|treble clef}} 5 Treble Clefs by completing deals at the [[Concert Hall]]
+|{{cost|exp}} 2,000
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|
+|-
+|A Piano for a Musician
+|Build a Piano
+|{{cost|exp}} 1,500
+|?
+|?
+|-
+|[[File:Pioneer.mountain.quest.png|40px|left]] Hold rituals at the Pionner Mountain
+|
+#Order a quick deal at the [[Pioneer Mountain]]
+#Upgrade the [[Pioneer Mountain]] to level 2
+|{{cost|exp}} 1,000
+|After holding a ritual at the Pioneer mountain
+|
+|-
+|Upgrade the pioneer statue to level 4
+|
+#Upgrade the pioneer statue to level 4
+|{{cost|exp}} 750
+|After holding rituals at the pioneer mountain
+|
+|- id="Laundry Day"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Laundry Day
+|
+#Order 3 Quick Deals at the [[Laundromat]]
+#Order 2 Standard Deals at the [[Laundromat]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100
+|After guilding a Laundromat
+|None
+|- id="All Hands on Deck!"
+|[[File:Fun.house.quest.PNG|left|40px]] All Hands on Deck!
+|
+#Build 2 [[Fun House|Fun Houses]]
+#Accumulate {{cost|lavaglass}} 2,000 Lava Glass<br />''(Can be skipped using {{cost|gem}} 70)''
+#Fulfill 4 [[Wish|wishes]] at the [[Fun House]]<br />''(Can be skipped using {{cost|gem}} 8)''
+|{{cost|exp}} 2,000<br />{{cost|glass}} 100
+|After returning stolen treasure to the Shaman
+|
+|-
+|Mighty Press
+|
+# Build a [[Moon Press]]
+# Order a Quick Deal
+|{{cost|exp}} 2,500
+{{cost|polunarium}} 150
+|?
+|?
+|-
+|No More War
+|
+# Build a [[Fun House]]
+# Fulfill 2 wishes at [[Fun House]]  ''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|exp}} 1,800
+
+{{cost|amber}} 4
+|?
+|?
+|-
+|Peace is only found in the graveyard
+|
+# Build a Temple of Wisdom
+# Upgrade the Temple of Wisdom to level 4
+# Order 5 Long-Term Deals at the Temple of Wisdom
+|{{cost|gold}} 5,000
+{{cost|exp}} 1,000
+|?
+|?
+|-
+|Golden Sparkle
+|
+# Build a Jewelry Shop
+# Fulfill 5 wishes at Jewelry Shop 
+|{{cost|gold}} 6,000
+{{cost|exp}} 800
+{{cost|sand}} 30
+|?
+|?
+|-
+|Seaside Delight
+|Build a Mermaid
+|{{cost|gold}} 2,500
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 120
+|?
+|?
+|-
+|Beauty from the Depths
+|Build an Aquarium
+|{{cost|gold}} 3,000
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 90
+|?
+|?
+|-
+|Friendship with the Sea
+|Build a Mermaid
+|{{cost|gold}} 2,000
+
+{{cost|exp}} 800
+
+{{cost|coral}} 80
+|?
+|?
+|-
+| colspan="7" style="font-size:10px;" |*The Main quest chain appears to have ended here, however new quests appear with some of the new [[:Category:Update|updates]].
+|}
+
+==Additional Quest Chains==
+*[[April Fool's Update 2013]] - featuring new Totems ''(Limited)''
+*[[Legacy of the Moon Shamans]] - featuring the Moon Smithy and Sage Tower ''(Semi-Limited)''
+*[[Christmas Update 2013#New Quests! for Piedmont Lands|Christmas Update 2013]] - featuring new resources {{cost|coal}} Coal and {{cost|polunarium}} Polunarium ''(Permanent)''
+*[[Christmas Update 2016#New Quests! for Piedmont Lands|Christmas Update 2016]] - featuring structures made of Sun Tiles. ''(Permanent)''
+*[[Rainbow Update 2017#New Quests! for Piedmont Lands|Rainbow Update 2016]] - ''(Permanent)''
+
+== More Quests ==
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Light and Gold"
+|Light and Gold
+|
+#Purchase the territory with the Gravestone<br />(''Cost:'' {{cost|gold}} 4M {{cost|magic lamp}} 100 {{cost|projector}} 50 {{cost|candles}} 5)
+#Build 2 Sections of Golden Road
+|{{cost|exp}} 1,700
+|
+|- id="Light Disperse the Darkness"
+|Light Disperse the Darkness
+|
+#Defeat 5 Ghosts
+|{{cost|exp}} 1,800
+|After [[Piedmont Lands Quests#Light and Gold|<span style="color:#3A3A3A">Light and Gold</span>]]
+|- id="Dispensing with the Extras"
+|Dispensing with the Extras
+|
+#Cut down 5 Trees
+#Remove 5 Bushes
+#Demolish 5 Gold Veins
+|{{cost|exp}} 1,500
+|After [[Piedmont Lands Quests#Light and Gold|<span style="color:#3A3A3A">Light and Gold</span>]]
+|- id="Sadness, Begone!"
+|Sadness, Begone!
+|
+#Clear out 3 Massive Blockages
+|{{cost|exp}} 1,500
+|After [[Piedmont Lands Quests#Light and Gold|<span style="color:#3A3A3A">Light and Gold</span>]]
+|}
+[[Category:Quests]]
+[[Category:Piedmont Lands]]

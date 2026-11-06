@@ -1,0 +1,379 @@
+[[File:Tribez.october.update.jpg|right|175px]]
+
+'''The Great Friday Celebration!'''<br />Launched with the October 4<sup>th</sup>, 2013 Update<br />
+Dear friends,
+Please update #Tribez #Android! Complete exciting new quests in the Marble Fiord, Mystery Shore, and Ancestors Atoll locations! Prepare to throw a generous Harvest Day celebration! And try a new amazing attraction: "Rarities Collector's Wonder Drum"
+
+==Ancestral Thanksgiving Quests for [[Island of the Ancients]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="365px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="120px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Festive Dishes"
+|[[File:Festive.dishes.quest.png|left|40px]] Festive Dishes
+|
+#Find 7 Pouches of Rice in the [[Patch|Fields]]
+#Find 5 Dishes of Sweet Beans at [[Pig Farm]]
+#Find 4 Bundles of Chestnuts at [[Trading Post]]
+|{{cost|gold}} 750<br />{{cost|exp}} 300
+|Appeared Oct 7<sup>th</sup> with {{cost|time}} 7 days to complete
+|- id="Berry Infusion"
+|[[File:Berry.infusion.quest.png|left|40px]] Berry Infusion
+|
+#Find 6 Skins of Spring Water by ordering deals at the [[Bathhouse]]
+#Find 3 Baskets of Forest Berries by ordering deals at the [[Lumber Mill]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 450<br />{{cost|marble}} 75
+|After [[Friday Celebration#Festive Dishes|<span style="color:#3A3A3A">Festive Dishes</span>]]
+|- id="Big Feast"
+|[[File:Ancient.bar.quest.png|40px|left]] Big Feast
+|
+#Order 15 Lengthy Deals from [[Ancient Bar]]
+#Fulfill 12 [[Wishes]] at [[Ancient Bar]]
+#Fulfill 10 [[Wishes]] at the [[Cafeteria]]
+|{{cost|gold}} 1,200<br />{{cost|exp}} 500
+|After [[Friday Celebration#Berry Infusion|<span style="color:#3A3A3A">Berry Infusion</span>]]
+|- id="Festive Entertainment"
+|[[File:Bathhouse.quest.png|40px|left]] Festive Entertainment
+|
+#Order 20 Long-Term deals at [[Bathhouse]]
+#Order 15 Long-Term Deals at [[Dino's Lair]]
+#Order 10 Lengthy Deals at [[Theater]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 600
+|After [[Friday Celebration#Big Feast|<span style="color:#3A3A3A">Big Feast</span>]]
+|- id="Final Reward"
+|Final Reward
+|You have been awarded a Big Festive Cauldron<br />Earns: {{cost|food}} 120 {{cost|exp}} 5  {{cost|time}} 30:00
+|N/A
+|After [[Friday Celebration#Festive Entertainment|<span style="color:#3A3A3A">Festive Entertainment</span>]]
+|}
+
+==New Quests for [[Island of the Ancients]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="365px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="120px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Pie for Friday"
+|[[File:Bushes.clearing.quest.png|40px|left]] Pie for Friday
+|
+#Weed out 4 bushes and patches of grass
+#Gather food from a [[Berry Bush]] 2 times
+|{{cost|gold}} 50<br />{{cost|exp}} 20
+|After October 4<sup>th</sup> update
+|- id="Baking Biscuits"
+|[[File:Patch.quest.png|40px|left]] Baking Biscuits
+|
+#Plant 5 wheat [[Patch|fields]]
+#Build a Festive Fireplace
+|{{cost|gold}} 60<br />{{cost|exp}} 30
+|After [[Friday Celebration#Pie for Friday|<span style="color:#3A3A3A">Pie for Friday</span>]]
+|- id="Cocktail Mix"
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|40px]] Cocktail Mix
+|
+#Fulfill 3 drink [[Wishes]] in an [[Ancient Bar]]
+#Order Lengthy Deals in an [[Ancient Bar]]
+|{{cost|gold}} 50<br />{{cost|exp}} 30
+|After [[Friday Celebration#Baking Biscuits|<span style="color:#3A3A3A">Baking Biscuits</span>]]
+|- id="Spices for Grog"
+|[[File:Trading.Post.quest.png|40px|left]] Spices for Grog
+|
+#Build a [[Trading Post]]
+#Order Long-term Deals in a [[Trading Post]]
+|{{cost|gold}} 70<br />{{cost|exp}} 40
+|After [[Friday Celebration#Cocktail Mix|<span style="color:#3A3A3A">Cocktail Mix</span>]]
+|- id="Punch for Friends"
+|[[File:Pot.with.punch.png|40px|left]] Punch for Friends
+|
+#Build a Pot with Punch*
+|{{cost|gold}} 100<br />{{cost|food}} 50<br />{{cost|exp}} 50
+|After Building the [[Trading Post]]
+|-
+|colspan="6" style="font-size:10px;"|*There was a reference to building the [[Altar of Feelings]] in the game dialog after this quest, but I didn't notice it in any of the new quest requirements. Quest chain appears to have ended after building the Pot with Punch.
+|}
+
+==New Quests for [[Marble Fjord]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="365px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="120px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Work that Shovel"
+|[[File:Snowdrifts.quest.png|40px|left]] Work that Shovel
+|
+#Clear out 6 snowdrifts
+|{{cost|gold}} 30<br />{{cost|exp}} 30
+|After October 4<sup>th</sup> update
+|- id="Gluttonous Beast"
+|[[File:Jackolantern.png|40px|left]] Gluttonous Beast
+|
+#Build 6 Jack-o-lanters
+#Build a [[Pig Farm]]
+#Order 4 Quick Deals at the [[Pig Farm]]
+|{{cost|food}} 100<br />{{cost|exp}} 1,000
+|After October 4<sup>th</sup> update
+|- id="Great Thirst"
+|[[File:Ancient.bar.quest.png|40px|left]] Great Thirst
+|
+#Build an [[Ancient Bar]]
+#Order 6 Quick Deals at the [[Ancient Bar]]
+|{{cost|gold}} 500<br />{{cost|food}} 50<br />{{cost|exp}} 800
+|After October 4<sup>th</sup> update
+|- id="Frozen Ice Rink"
+|[[File:Bathhouse.quest.png|40px|left]] Frozen Ice Rink
+|
+#Build a [[Bathhouse]]
+|{{cost|gold}} 30<br />{{cost|exp}} 30
+|After clearing snowdrifts
+|- id="Candlelight"
+|[[File:Festive.candles.png|left|40px]] Candlelight
+|
+#Build Festive Candles
+|N/A
+|After clearing snowdrifts
+|- id="Road to the Cave"
+|[[File:Sign.snow.quest.png|40px|left]] Road to the Cave
+|
+#Excellent, my friend, simply excellent<br />''(build a sign)''
+|{{cost|exp}} 300
+|After [[Friday Celebration#Great Thirst|<span style="color:#3A3A3A">Great Thirst</span>]]
+|- id="Excavation"
+|[[File:Quarry.snow.quest.png|left|40px]] Excavation
+|
+#Build a [[Quarry]]
+#Order 6 Quick Deals at the [[Quarry]]
+|{{cost|gold}} 900<br />{{cost|exp}} 800
+|After [[Friday Celebration#Great Thirst|<span style="color:#3A3A3A">Great Thirst</span>]]
+|- id="A Friend for Swinosaurus"
+|[[File:Dinos.lair.quest.png|40px|left]] A Friend for Swinosaurus
+|
+#Build a [[Dino's Lair]]
+|{{cost|exp}} 1,000
+|After [[Friday Celebration#Great Thirst|<span style="color:#3A3A3A">Great Thirst</span>]]
+|- id="Mission Liberation"
+|[[File:Mysterious.tunnel.png|40px|left]] Mission "Liberation"
+|
+#Investigate the [[Mysterious Cave|Cave]] anomaly 3 times
+|{{cost|wood}} 200<br />{{cost|stone}} 200<br />{{cost|exp}} 2,000
+|After Building the [[Dino's Lair]]
+|- id="Home for the Shaman"
+|[[File:Shaman.shop.quest.png|40px|left]] Home for the Shaman
+|
+#Build a [[Shaman Shop]]
+|{{cost|gold}} 50<br />{{cost|exp}} 50<br />{{cost|marble}} 10
+|After Building a [[Bathhouse]]
+|- id="Watermelons for the Road"
+|[[File:Harvest.cart.snow.quest.png|40px|left]] Watermelons for the Road
+|
+#Build 2 Harvest Carts
+|{{cost|food}} 200<br />{{cost|exp}} 1,500
+|After Exploring the [[Mysterious Cave|Cave]]
+|- id="Dainties for Swinosaurus"
+|[[File:Pig.farm.up.snow.quest.png|40px|left]] Dainties for Swinosaurus
+|
+#Upgrade the [[Pig Farm]] to level 4
+#Order 5 Long-Term Deals at the [[Pig Farm]]*
+|{{cost|food}} 200<br />{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After Exploring the [[Mysterious Cave|Cave]]
+|-
+|colspan="6" style="font-size:10px;"|*New Quest chain appears to have ended after running Deals at the [[Pig Farm]].
+Aurora : We will remember this day as the day we bid farewell to Swinosaurus. We've made great efforts to liberate him from his stone capivitiy, Chief!
+|}
+
+==New Quests for [[Mystery Shore]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="365px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="120px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Bustling Trade"
+|[[File:Coffee.tree.quest.png|40px|left]] Bustling Trade
+|
+#Plant 2 [[Coffee Tree|Coffee Trees]]
+#Order 3 Lengthy Deals at the [[Pig Farm]]
+#Order 4 Lengthy Deals at the [[Sweets Shop]]
+|{{cost|gold}} 60<br />{{cost|exp}} 30
+|After October 4<sup>th</sup> update
+|- id="VIP Numbers"
+|[[File:Hotel.quest.png|40px|left]] VIP Numbers
+|
+#Build a [[Hotel]]
+#Upgrade the [[Hotel]] to level 4
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After October 4<sup>th</sup> update
+|- id="Terrible Secret"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Terrible Secret
+|
+#Order 5 Quick Deals at the [[Stone Guardian]]
+|{{cost|exp}} 700
+|After October 4<sup>th</sup> update
+|- id="In Search of Treasure"
+|[[File:Palmtree.quest.png|40px|left]] In Search of Treasure
+|
+#Chop down 20 trees
+|{{cost|gold}} 2,000<br />{{cost|wood}} 200<br />{{cost|exp}} 300
+|After [[Friday Celebration#Terrible Secret|<span style="color:#3A3A3A">Terrible Secret</span>]]
+|- id="Deadly Predators"
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Deadly Predators
+|
+#Order 5 Lengthy Deals at the [[Theater]]
+|{{cost|gold}} 500<br />{{cost|exp}} 900
+|After [[Friday Celebration#In Search of Treasure|<span style="color:#3A3A3A">Chopping down Trees</span>]]
+|- id="Hidden Chest"
+|[[File:Patch.quest.png|40px|left]] Hidden Chest
+|
+#Plant 5 Wheat [[Patch|Patches]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000
+|After [[Friday Celebration#Deadly Predators|<span style="color:#3A3A3A">Deadly Predators</span>]]
+|- id="The Guardian's Secret"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] The Guardian's Secret
+|
+#Order 3 Quick Deals at the [[Stone Guardian]]
+#Order 2 Standard Deals at the [[Stone Guardian]]
+#Order 1 Lengthy Deal at the [[Stone Guardian]]
+|{{cost|exp}} 1,000
+|After [[Friday Celebration#Hidden Chest|<span style="color:#3A3A3A">Hidden Chest</span>]]
+|- id="A New Search"
+|[[File:Brazier.png|40px|left]] A New Search
+|
+#Build 10 Braziers
+#Build 3 Jack-o'-Lanterns
+#Build 10 Bonfires
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After [[Friday Celebration#The Guardian's Secret|<span style="color:#3A3A3A">The Guardian's Secret</span>]]
+|- id="Metal Detector"
+|[[File:UFO.quest.png|40px|left]] Metal Detector
+|
+#Investigate the [[UFO]] anomaly 3 times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 500
+|After the Guardian's Secret[[Friday Celebration#Quest|<span style="color:#3A3A3A">Quest</span>]]
+|- id="Enchanted Ring"
+|[[File:Lawn.png|40px|left]] Enchanted Ring
+|
+#Plant 3 Lawns*
+|{{cost|exp}} 1,000
+|After [[Friday Celebration#Metal Detector|<span style="color:#3A3A3A">Metal Detector</span>]]
+|-
+|colspan="6" style="font-size:10px;"|*New Quest chain appears to have ended after placing 3 Lawns.
+|}
+
+==New Quests for [[Ancestors' Atoll]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="365px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="120px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Meditation House"
+|[[File:Shaman.shop.quest.png|40px|left]] Meditation House
+|
+#Build a [[Shaman Shop]]
+#Upgrade the [[Shaman Shop]] to level 4
+#Order 4 Long-Term Deals at the [[Shaman Shop]]
+|{{cost|exp}} 500<br />{{cost|coral}} 20
+|After October 4<sup>th</sup> update
+|- id="Coral Lure"
+|[[File:Coral.tree.png|40px|left]] Coral Lure
+|
+#Plant 10 Coral Trees
+#Stockpile {{cost|coral}} 300 Corals
+|{{cost|exp}} 800
+|After Deals at [[Shaman Shop]]
+|- id="Fish Porridge"
+|[[File:Cauldron.quest.png|left|40px]] Fish Porridge
+|
+#Build a Pot ''(or Cauldron)''
+#Order 3 Long-Term Deals at the [[Shaman Shop]]
+|{{cost|gold}} 900<br />{{cost|exp}} 900
+|After [[Friday Celebration#Coral Lure|<span style="color:#3A3A3A">Coral Lure</span>]]
+|- id="Friendly Help"
+|[[File:Increase.population.quest.png|left|40px]] Friendly Help
+|
+#Raise the Population to 8 citizens
+#Order 5 Long-Term Deals in the [[Hotel]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,000
+|After [[Friday Celebration#Coral Lure|<span style="color:#3A3A3A">Coral Lure</span>]]
+|- id="Underwater World"
+|[[File:Bathyscaphe.quest.png|40px|left]] Underwater World
+|
+#Explore the [[Bathyscaphe|Submarine]] ''(or Bathyscape)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000<br />{{cost|marble}} 100
+|After [[Friday Celebration#Friendly Help|<span style="color:#3A3A3A">Friendly Help</span>]]
+|- id="Swimming Practice"
+|[[File:Bathhouse.quest.png|40px|left]] Swimming Practice
+|
+#Build a [[Bathhouse]]
+#Order 5 Standard Deals at the [[Bathhouse]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 900<br />{{cost|coral}} 50
+|After [[Friday Celebration#Underwater World|<span style="color:#3A3A3A">Underwater World</span>]]
+|- id="Awarding the Champion"
+|[[File:Podium.png|40px|left]] Awarding the Champion
+|
+#Build a Pedestal ''(or Podium)''
+|{{cost|exp}} 1,500
+|After [[Friday Celebration#Swimming Practice|<span style="color:#3A3A3A">QuSwimming Practicest</span>]]
+|- id="Fishing"
+|[[File:Shaman.shop.quest.png|40px|left]] Fishing
+|
+#Order 5 Long-Term Deals from [[Shaman Shop]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 2,000<br />{{cost|marble}} 200
+|After [[Friday Celebration#Swimming Practice|<span style="color:#3A3A3A">Swimming Practice</span>]]
+|- id="Underwater Beauty"
+|[[File:Accumulate.corals.quest.png|left|40px]] Underwater Beauty
+|
+#Stockpile {{cost|coral}} 500 Corals<br/>''Skipped if the player already has 500 Corals.''
+|{{cost|gold}} 500<br/>{{cost|exp}} 1,200
+|After [[Friday Celebration#Fishing|<span style="color:#3A3A3A">Fishing</span>]]
+|- id="Gone Fishing"
+|[[File:Shaman.shop.quest.png|left|40px]] Gone Fishing
+|
+#Order 3 Long-Term Deals at the [[Shaman Shop]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000<br />{{cost|coral}} 50
+|After [[Friday Celebration#Fishing|<span style="color:#3A3A3A">Fishing</span>]]
+|- id="Nice to Visit"
+|[[File:Bathhouse.quest.png|left|40px]] Nice to Visit
+|
+#Build a [[Bathhouse]]
+#Upgrade the [[Bathhouse]] to level 4
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,200
+|After [[Friday Celebration#Gone Fishing|<span style="color:#3A3A3A">Gone Fishing</span>]]
+|- id="Friends Forever"
+|[[File:Bathhouse.fulfill.wishes.quest.png|40px|left]] Friends Forever
+|
+#Fulfill 10 [[Wishes]] at the [[Bathhouse]]*
+|{{cost|gold}} 5,000<br />{{cost|exp}} 3,000
+|After Building a new [[Bathhouse]]
+|-
+|colspan="6" style="font-size:10px;"|*New Quest chain appears to have ended after fulfilling [[wishes]] at the [[Bathhouse]].
+|}
+[[Category:Update]]
+[[Category:Quests]]

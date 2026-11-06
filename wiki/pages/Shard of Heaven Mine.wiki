@@ -1,0 +1,339 @@
+'''Shard of Heaven Mine.''' Produces {{cost|shard}} Gem Shards.
+
+<gallery>
+ShardOfHeavenMineRegular.png|Regular
+ShardOfHeavenMineRegularOnDeal.png|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]] Level: ??
+*{{Cost|island1|30px}} ''Quest'' "Special Tools" quest required to unlock
+**Find 5 gemstone pickaxes in [[Stone Processing  Mill|Stone Processing Mills]]
+**Find 3 gemstone drills at [[Quarry|Quarries]]
+
+==Construction==
+*All builds cost {{cost|worker}} 6 and {{cost|time}} 4:00:00
+*All deals cost {{cost|worker}} 5 and {{cost|time}} 2:00:00
+*All deals produce {{cost|shard}} 10
+*5 deals can be run at each level, after which the mine must be upgraded.
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! colspan="2" width="150px" |Build
+! width="75px" |Cost for a deal
+!Income
+|-
+| align="center" |1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 270k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 330k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 380k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1.3M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 430k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |7
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1.7M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 480k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |9
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |10
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3.2M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 620k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |11
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3.7M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 660k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |12
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4.1M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |13
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4.6M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 740k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |14
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 780k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |15
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5.5M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 820k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |16
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6.0M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 860k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |17
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6.5M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 900k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |18
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7.0M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 940k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |19
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7.5M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 970k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |20
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8.1M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1.0M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+| align="center" |21
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8.7M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1.0M
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|-
+|22
+|{{cost|gold}} 9.1M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.0M
+|{{cost|exp}} 500
+|-
+|23
+|{{cost|gold}} 10.0M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.1M
+|{{cost|exp}} 500
+|-
+|24
+|{{cost|gold}} 10.3M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.1M
+|{{cost|exp}} 500
+|-
+|25
+|{{cost|gold}} 10.8M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.1M
+|{{cost|exp}} 500
+|-
+|26
+|{{cost|gold}} 11.3M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.2M
+|{{cost|exp}} 500
+|-
+|27
+|{{cost|gold}} 11.8M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.2M
+|{{cost|exp}} 500
+|-
+|28
+|{{cost|gold}} 12.5M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.2M
+|{{cost|exp}} 500
+|-
+|29
+|{{cost|gold}} 13.1M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.3M
+|{{cost|exp}} 500
+|-
+|30
+|{{cost|gold}} 13.6M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.3M
+|{{cost|exp}} 500
+|-
+|31
+|{{cost|gold}} 14.1M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.3M
+|{{cost|exp}} 500
+|-
+|32
+|{{cost|gold}} 14.8M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.4M
+|{{cost|exp}} 500
+|-
+|33
+|{{cost|gold}} 15.3M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.4M
+|{{cost|exp}} 500
+|-
+|34
+|{{cost|gold}} 16.0M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.4M
+|{{cost|exp}} 500
+|-
+|35
+|{{cost|gold}} 16.6M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.5M
+|{{cost|exp}} 500
+|-
+|36
+|{{cost|gold}} 17.2M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.5M
+|{{cost|exp}} 500
+|-
+|37
+|{{cost|gold}} 17.7M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.5M
+|{{cost|exp}} 500
+|-
+|38
+|{{cost|gold}} 18.5M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.6M
+|{{cost|exp}} 500
+|-
+|39
+|{{cost|gold}} 19.1M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.6M
+|{{cost|exp}} 500
+|-
+|40
+|{{cost|gold}} 19.7M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.6M
+|{{cost|exp}} 500
+|-
+|41
+|{{cost|gold}} 20.2M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.6M
+|{{cost|exp}} 500
+|-
+|42
+|{{cost|gold}} 20.8M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.7M
+|{{cost|exp}} 500
+|-
+|43
+|{{cost|gold}} 21.6M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.7M
+|{{cost|exp}} 500
+|-
+|44
+|{{cost|gold}} 22.2M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.7M
+|{{cost|exp}} 500
+|-
+|45
+|{{cost|gold}} 22.8M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.8M
+|{{cost|exp}} 500
+|-
+|46
+|{{cost|gold}} 23.5M
+|{{cost|exp}} 1,000
+|{{cost|gold}} 1.8M
+|{{cost|exp}} 500
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Once the mine is built, it can be moved but not demolished. (Like warehouses)
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="100px" |On Upgrade
+! scope="col" width="500px" |On Deal
+|-
+| align="center" |Any Level
+|??
+|Strong Chain (??%), Energy Cube (??%), Diamond Disk (??%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+==Strategies==
+* The Shard of Heaven Mine produces gem shards which can be used to build decorations or processed into gems using the [[Sky Circle]].
+* Since you can build it in other islands, except for few ones, it is not entirely a problem to get enough shards, just make sure you have enough gold.
+* It is needed in some quest chains, like finding items.
+
+==Localization==
+{{l10n
+|en=Shard of Heaven Mine
+|ru=
+|de=Mine Himmelssplitter
+|fr=Mine d'éclats de ciel
+|es=Mina Fragmento de cielo
+|it=Miniera Paradiso
+|zh={{tip|天堂碎片矿场|Tiāntáng suìpiàn kuàngchǎng}}
+|ko=하늘의 조각 광산
+|ja=
+|pt=
+}}[[Category:Resource Production]]

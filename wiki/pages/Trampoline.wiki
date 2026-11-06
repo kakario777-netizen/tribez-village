@@ -1,0 +1,131 @@
+'''Trampoline.''' Jumping on a trampoline yields lots of gold.<gallery>
+File:TrampolineOnDeal.png|Trampoline on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 7
+*[[Main Building]] Level: 1 (to build and upgrade to level 2), 2 (to upgrade to levels 3 & 4)
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="15px"|{{cost|level}}
+!width="43px"|{{cost|time}}
+!width="67px" colspan="2"|Cost
+!width="123px" colspan="3"|Reward
+!width="37px"|{{cost|speed up}}
+|-
+|align="center"|1
+|align="center"|7
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 25
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 100
+|style="padding:6px 2px;"|{{cost|gold}} 50
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 15
+|{{cost|gem}} 4
+|-
+|align="center"|2
+|align="center"|7
+|align="right"|01:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 2
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|style="padding:6px 2px;"|{{cost|gold}} 10
+|style="padding:6px 12px 6px 2px;"|
+|Free
+|-
+|align="center"|3
+|align="center"|10
+|align="right"|01:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 4
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|style="padding:6px 2px;"|{{cost|gold}} 10
+|style="padding:6px 12px 6px 2px;"|
+|Free
+|-
+|align="center"|4
+|align="center"|14
+|align="right"|01:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 6
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|style="padding:6px 2px;"|{{cost|gold}} 10
+|style="padding:6px 12px 6px 2px;"|
+|Free
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="70px"|Deal
+!width="43px"|{{cost|time}}
+!width="74px" colspan="2"|Cost
+!width="99px" colspan="2"|Income
+!width="74px"|Earn Rate*
+!width="37px"|{{cost|speed up}}
+|-
+|align="center"|1
+|Quick
+|align="right"|03:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 20
+|{{cost|gold}} 4,000/hr
+|{{cost|gem}} 3
+|-
+|align="center"|2
+|Standard
+|align="right"|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|gold}} 1,000/hr
+|{{cost|gem}} 6
+|-
+|align="center"|3
+|Lengthy
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 350
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|gold}} 800/hr
+|{{cost|gem}} 9
+|-
+|align="center"|4
+|Long-Term
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 550
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 100
+|{{cost|gold}} 325/hr
+|{{cost|gem}} 15
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}{{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Trampoline
+|ru={{tip|Батут|Batut}}
+|de=Trampolin
+|fr=Trampoline
+|es=Trampolín
+|it=Trampolino
+|zh={{tip|蹦床|Bèngchuáng}}
+|ko={{tip|트램폴린|Teulaempollin}}
+|ja={{tip|トランポリン|Toranporin}}
+|pt=Trampolim
+}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

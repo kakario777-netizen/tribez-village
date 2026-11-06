@@ -1,0 +1,121 @@
+'''DinoPark.''' Tickets to ride with dinosaurs are sure to bring in lots of money.<gallery>
+DinoParkRegularOnDeal.jpg|right|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 44
+*[[Main Building]]: Level ??
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:140px;" colspan=2|Build / Upgrade Cost
+! scope="col" style="width:120px;" colspan=2|Income
+! align=center scope="col" style="width:55px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|5:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 40
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 500
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 300
+|align=left|{{cost|gem}} 2
+|-
+|align=center|2
+|align=right|1:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 100
+|align=left|{{cost|gem}} 1
+|-
+|align=center|3
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 6
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 100
+|align=left|{{cost|gem}} 1
+|-
+|align=center|4
+|align=right|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 10
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 100
+|align=left|{{cost|gem}} 1
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=1|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:85px;"|Earn Rate
+! align=center scope="col" style="width:40px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,000
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 8,000/hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 13k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 6,500/hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 11k
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 22k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 5,500/hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14k
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 27k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 2,000
+|{{cost|gold}} 3,375/hr
+|{{cost|gem}} 39
+|-
+|colspan="8" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{size|4x4}}
+*The construction time consists of 1h building and 4h hatching egg
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*This park does NOT require villagers to run the deals, a great advantage over other gem costing items that require villagers.
+
+==Localization==
+{{l10n
+|en=Dino Park
+|ru=
+|de=DinoPark
+|fr=Dinoland
+|es=Dinoparque
+|it=Dinoparco
+|zh={{tip|恐龙公园|Kǒnglóng gōngyuán}}
+|ko=공룡 공원
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

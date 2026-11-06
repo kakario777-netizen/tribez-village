@@ -1,0 +1,1334 @@
+[[File:Island3 owned.png|right|200px]]
+
+Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general, do '''not''' build structures before you get the quest, else it will not count and you will have to build another one. The exception to this is if you've already built the total number limit for that structure (for example, one Tax Office or three of a certain type of residential building). Also, please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable. Swipe up and down to see all that are active. It is also helpful not to rush and clear all debris and trees because for some quests, you either have to clear a certain number of them or find quest items in them.
+
+Island:{{cost|island3|25px}} [[Mystery Shore]]
+
+__TOC__
+
+== Main Quests ==
+
+<nowiki/><nowiki/>
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="320px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+!Succeeding Quests
+|-
+|[[File:House.quest.png|40px|left]] Settle in the new place
+|
+#Build a [[House]]
+#Build a [[Cafeteria]]
+#Plant 2 Blooming Trees
+|{{cost|exp}} 500<br />{{cost|lumber}} 300
+|Initial quest
+|[[Mystery Shore Quests#Increase Population|Increase Population]],
+[[Mystery Shore Quests#Build 5 Benches|Build 5 Benches]]
+|-
+|[[File:Patch.quest.png|40px|left]] Build several patches and a farm
+|
+#Build 5 [[Patch|Patches]]
+#Build a [[Pig Farm]]
+|{{cost|gold}} 1,000<br />{{cost|stone}} 300<br />{{cost|exp}} 600
+|Initial quest
+|[[Mystery Shore Quests#Chase away a pack of tigers|Chase away a pack of tigers]]
+|-
+|[[File:Foresters.hut.quest.png|40px|left]] Build 3 [[Forester's Hut|Forester's Huts]]
+|
+#Build 3 [[Forester's Hut|Forester's Huts]]
+|{{cost|stone}} 200<br />{{cost|exp}} 400
+|Initial quest
+|
+|-
+|[[File:Screenshot.quest.png|40px|left]] Make a screenshot
+|
+#Make a Screenshot 
+''Note: this quest no longer exists in the new versions of the game''
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|Initial quest
+|
+|-
+|[[File:Expand.to.area.png|40px|left]] Buy territory
+|
+# Buy [[Mystery Shore#Territories|Territory 2]]
+|{{cost|gold}} 600<br />{{cost|exp}} 300
+|Shortly after arriving on island
+|[[Mystery Shore Quests#Build 5 Benches|Build 5 Benches]],
+
+[[Mystery Shore Quests#Rebuild the village|Rebuild the village]],
+
+[[Mystery Shore Quests#Destroy the enemy's Hut|Destroy the enemy's Hut]]
+|-
+|[[File:Find.items.blackberry.syrup.png|40px|left]] Find 3 cups of blackberry syrup
+|
+#Find 3 cups of blackberry syrup (from Murlods or [[Ancient Bar|Ancient Bars]])
+''Note: Completing this quest unlocks [[Sweets Shop]]''
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|Shortly after arriving on island
+|
+|-
+|[[File:Sweets.shop.quest.png|left|thumb|40x40px]]Building a [[Sweets Shop]]
+|
+#Build a [[Sweets Shop]]
+#Make a quick deal [[Sweets Shop]]
+#Upgrade the [[Sweets Shop]] to level 2
+|{{cost|gold}} 200 <br />{{cost|exp}} 100
+|Shortly after arriving on island
+|
+|-
+|[[File:Burned.cozy.house.quest.png|left|40px]] Rebuild the village
+|
+#Rebuild houses (2 [[Cozy House|Cozy Houses]])
+#Rebuild the [[Pig Farm]]
+#Rebuild the [[School]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|After expanding into Territory 2 ??
+|[[Mystery Shore Quests#Buy territory with the Oasis'Stone Guardian|Buy territory with the Oasis']] [[Stone Guardian]]
+|-
+|[[File:Jamboas.house.quest.png|40px|left]] Destroy the enemy's Hut
+|
+#Destroy the enemy's Hut
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After expanding into Territory 2 ??
+|
+|-
+|[[File:Increase.population.quest.png|left|40px]] Increase Population
+|
+#Bring your population to 12 people
+|{{cost|gold}} 900<br />{{cost|exp}} 1,800
+|After [[Mystery Shore Quests#Settle in the new place|Settle in the new place]]
+|[[Mystery Shore Quests#Build structures to yield profits|Build structures to yield profits]]
+|-
+|[[File:Bench.png|left|40px]] Build 5 Benches
+|
+#Build 5 Benches
+|{{cost|food}} 300<br />{{cost|exp}} 200
+|After [[Mystery Shore Quests#Settle in the new place|Settle in the new place]] and expanding into Territory 2 ??
+|
+|-
+|[[File:Quarry.quest.png|40px|left]] Build stone-processing structures
+|
+#Build a [[Quarry]]
+#Build a [[Stone Processing Mill]]
+#Build a [[Marble Pit]]
+|{{cost|exp}} 300<br />{{cost|marble}} 200<br />{{cost|cut stone}} 200
+|After [[Mystery Shore Quests#Settle in the new place|Settle in the new place]]  and expanding into Territory 2 ??
+|[[Mystery Shore Quests#Build 3 columns|Build 3 columns]]
+|-
+|[[File:Idol.png|left|40px]] Build 4 Idols
+|
+#Build 4 Idols
+|{{cost|food}} 300<br />{{cost|exp}} 200
+|After [[Mystery Shore Quests#Settle in the new place|Settle in the new place]]  and expanding into Territory 2 ??
+|[[Mystery Shore Quests#Build structures to yield profits|Build structures to yield profits]],
+
+[[Mystery Shore Quests#Build 2 Ice Statues|Build 2 Ice Statues]]
+|-
+|[[File:Observation.tower.Mystery.Shore.quest.png|left|40px]] Build an [[Observation Tower]]
+|
+# Build an [[Observation Tower]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,200<br />{{cost|sand}} 150
+|Upon reaching level 35
+|
+|-
+|[[File:Observation.tower.Mystery.Shore.quest.png|left|40px]] The great path to the stars
+|
+# Build 1 [[Observation Tower]] on each island (7 islands)
+|{{cost|gold}} 15k<br />{{cost|food}} 1,000<br />1 [[Star Observatory]]
+|Upon reaching level 35
+|
+|-
+|[[File:Star.observatory.up.quest.png|left|40px]] Place and complete a [[Star Observatory|Planetarium]]
+|
+# Place and complete a [[Star Observatory|Planetarium]]
+|{{cost|gold}} 35k<br />{{cost|exp}} 7,500<br />{{cost|food}} 1,000
+|Upon reaching level 35
+|
+|-
+|[[File:Starclay.factory.quest.png|left|thumb|40x40px]]Fabulous Wealth
+|
+# Build 3 [[Starclay Factory|Starclay Factories]]
+# Upgrade 3 [[Starclay Factory|Starclay Factories]] to level 4
+# Order 17 Long-Term Deals at the [[Starclay Factory]]
+|{{cost|gold}} 500
+{{cost|exp}} 500
+|Upon reaching Level 38
+|
+|-
+|[[File:Stone.Guardian.quest.png|40px|left]] Buy territory with the Oasis' [[Stone Guardian]]
+|
+# Buy the territory with Oasis' [[Stone Guardian]] ([[Mystery Shore#Territories|Territory 4]])
+|{{cost|gold}} 5,000
+{{cost|exp}} 500
+|After [[Mystery Shore Quests#Rebuild the village|Rebuild the village]]
+|[[Mystery Shore Quests#Clear up massive stone blockages|Clear up massive stone blockages]]
+
+[[Mystery Shore Quests#Destroy the enemy's Hut|Destroy the enemy's Hut]]
+
+[[Mystery Shore Quests#Investigate the UFO anomaly|Investigate the UFO anomaly]]
+|-
+|[[File:Withered.tree.quest.png|40px|left]]Chase away a pack of tigers
+|
+#Cut down 10 withered trees
+#Chase away 5 tigers
+''Note: Tigers appear once you start clearing the bunch of trees northeast of the main building''
+|{{cost|gold}} 400
+{{cost|stone}} 300
+
+{{cost|exp}} 900
+|After [[Mystery Shore Quests#Build several patches and a farm|Build several patches and a farm]]
+|[[Mystery Shore Quests#Build 4 Dino's Lair|Build 4 Dino's Lairs]]
+|-
+|[[File:Massive.stone.blockage.quest.png|40px|left]] Clear up massive stone blockages
+|
+#Clear 2 {{cost|blockage}} massive stone blockages
+|{{cost|gold}} 4,000<br />{{cost|exp}} 500
+|After expanding into [[Mystery Shore#Territories|Territory 4]] (Stone Gardian area)
+|[[Mystery Shore Quests#Speak with Bedouin|Speak with Bedouin]]
+|-
+|[[File:Jamboas.house.quest.png|40px|left]] Destroy the enemy's Hut
+|
+#Destroy the enemy's Hut
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After expanding into [[Mystery Shore#Territories|Territory 4]] (Stone Gardian area)
+|
+|-
+|[[File:UFO.quest.png|left|thumb|40x40px]]Investigate the [[UFO]] anomaly
+|
+# Investigate the [[UFO]] Anomaly (in [[Mystery Shore#Territories|Territory ]]1)
+|{{cost|exp}} 3,000
+|After expanding into [[Mystery Shore#Territories|Territory 4]] (Stone Gardian area)
+|[[Mystery Shore Quests#Find items to Repair the Bathyscaphe|Find items to Repair the Bathyscaphe]]
+|-
+|[[File:Cave.quest.png|40px|left]] Build 4 [[Dino's Lair|Dino's Lairs]] 
+|
+#Find a Dino's Egg in the [[Mysterious Cave|cave]]
+#Build 4 [[Dino's Lair|Dino's Lairs]]
+''Note: You have to build 4 Dino's Lairs even though the task says 3.''
+|{{cost|gold}} 400<br />{{cost|exp}} 900
+|After [[Mystery Shore Quests#Chase away a pack of tigers|Chase away a pack of tigers]]
+|[[Mystery Shore Quests#Clear Sky|Clear Sky]]
+|-
+|[[File:Bedouin.quest.png|40px|left]] Speak with [[Bedouin]]
+|
+#Speak with [[Bedouin]] (Expand into [[Mystery Shore#Territories|Territory ]]5)
+|{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#Clear up massive stone blockages|Clear up massive stone blockages]] 
+|[[Mystery Shore Quests#Collect gold for the Bedouin|Collect gold for the Bedouin]]
+|-
+|[[File:Column.png|left|40px]]Build 3 columns
+|
+# Build 3 columns
+|{{cost|exp}} 600
+|After [[Mystery Shore Quests#Build stone-processing structures|Build stone-processing structures]]
+|
+|-
+|[[File:Sundial.quest.png|left|thumb|40x40px]]Clear Sky
+|
+# Build 3 [[Sun Dial|Sun Dials]]
+# Build 2 [[Sun House|Sun Houses]]
+# Accumulate {{cost|suntile}} 750
+|{{cost|gold}} 500
+{{cost|exp}} 500
+|After [[Mystery Shore Quests#Build 4 Dino's Lair|Build 4 Dino's Lairs]]
+|[[Sun Tile Update 2016#New Quests! for Mystery Shore|Sun Tile Road]]
+|-
+|[[File:Blue.diamond.quest.png|40px|left]] Find the item's for the Professor's Research 
+|
+#Find 3 Shiny Diamonds in {{cost|goldmine}} Gold Veins
+#Find a Data Disc from the [[UFO]]
+#Take 5 Primitive Spears from the {{cost|murlod}} Murlods
+|{{cost|exp}} 3,000
+|After expanding into [[Mystery Shore#Territories|Territory ]]5
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|40px|left]] Collect gold for the [[Bedouin]]
+|
+#Collect {{cost|gold}} 50,000 for the [[Bedouin]]
+#Give [[Bedouin]] the gold
+|{{cost|exp}}1,000
+|After [[Mystery Shore Quests#Speak with Bedouin|Speak with Bedouin]]
+|[[Mystery Shore Quests#Repair Bedouin's House|Repair Bedouin's House]]
+|-
+|[[File:Murlod.Hut.quest.png|40px|left]]Destroy the enemy's Hut
+|
+# Destroy the enemy's Hut
+|{{cost|gold}} 50
+{{cost|exp}} 50
+|After expanding into [[Mystery Shore#Territories|Territory ]]1 (UFO area)
+|
+|-
+|[[File:Bedouin.repair.house.quest.png|left|thumb|40x40px]]Repair [[Bedouin's House]]   
+|
+#Repair [[Bedouin's House]] (''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 425 {{cost|marble}} 300<br />{{cost|gold}} 3,000 {{cost|worker}} 5)
+Note: You first have to expand into [[Mystery Shore#Territories|Territory ]]3
+|{{cost|exp}} 600
+|[[Mystery Shore Quests#Collect gold for the Bedouin|Collect gold for the Bedouin]]
+|[[Mystery Shore Quests#Collect Gifts for Bedouin's Wife|Collect Gifts for Bedouin's Wife]]
+|-
+|[[File:Trading.Post.quest.png|40px|left]] Build structures to yield profits
+|
+#Build 5 [[Trading Post|Trading Posts]]
+#Build 3 [[Shaman Shop|Shaman Shops]]
+#Build a [[Theater]]
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|After increasing population to 12 and
+[[Mystery Shore Quests#Build 4 Idols|Build 4 Idols]]
+|[[Mystery Shore Quests#Build 3 level 3 Villas|Build 3 level 3 Villas]],
+
+[[Mystery Shore Quests#Order Deals|Order Deals]]
+|-
+|[[File:Ice.statue.png|left|40px]] Build 2 Ice Statues
+|
+#Build 2 Ice Statues
+|{{cost|gold}} 300<br />{{cost|exp}} 200
+|After increasing population to 12 and
+[[Mystery Shore Quests#Build 4 Idols|Build 4 Idols]]
+|[[Mystery Shore Quests#Build 3 level 3 Villas|Build 3 level 3 Villas]]
+
+[[Mystery Shore Quests#Order Deals|Order Deals]]
+|-
+|[[File:Murlod.Hut.quest.png|40px|left]] Destroy the [[Enemy's House|Enemy's Hut]]
+|
+#Destroy the [[Enemy's House|Enemy's Hut]]
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After expanding into Territory 3 (Bedouin's home area)
+|
+|-
+|[[File:Beads.quest.png|40px|left]] Collect Gifts for Bedouin's Wife
+|
+#Find Beads in the [[UFO]]
+#Find a Doll in the [[UFO]]
+#Find a Teddy Bear in the [[UFO]]
+|{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#Repair Bedouin's House|Repair Bedouin's House]]
+|[[Mystery Shore Quests#Restore the Oasis' Stone Guardian|Restore the Oasis' Stone Guardian]]
+|-
+|[[File:Villa.quest.png|left|40px]] Build 3 level 3 [[Villa|Villas]]
+|
+#Build 3 [[Villa|Villas]]
+#Upgrade 3 [[Villa|Villas]] to Level 3
+|{{cost|gold}} 10K<br />{{cost|exp}} 2,000
+|After building ice statues and trade buildings
+|[[Mystery Shore Quests#Get Building Sand Pit|Get Building Sand Pit]],
+
+[[Mystery Shore Quests#Find items to build Sand Pit|Find items to build Sand Pit]],
+
+[[Mystery Shore Quests#Build a Post Office|Build a Post Office]]
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 5 Long-Term Deals from [[Theater]]
+|{{cost|exp}} 1,000
+|After building ice statues and trade buildings
+|
+|-
+|[[File:Increase.population.quest.png|left|thumb|40x40px]]Bring your population to 22 people
+|
+# Bring your population to 22 people
+|{{cost|gold}} 500
+{{cost|exp}} 500
+|After building Trade Buildings
+|
+|-
+|[[File:Coffee.tree.quest.png|left|thumb|40x40px]]Bustling Trade
+|
+# Plant 2 Coffee Trees
+# Order 3 Lengthy Deals at the Pig Farm
+# Order 4 Lengthy Deals at the Sweets Shop
+|{{cost|gold}} 60
+{{cost|exp}} 30
+|After building Trade Buildings
+|
+|-
+|[[File:Hotel.quest.png|left|thumb|40x40px]]VIP Numbers
+|
+# Build a Hotel
+# Upgrade the Hotel to level 4
+|{{cost|gold}} 50
+{{cost|exp}} 50
+|After building Trade Buildings
+|[[Mystery Shore Quests#Trade Route|Trade Route]]
+|-
+|[[File:Gravisnacth.quest.png|40px|left]] Find items to Repair the [[Bathyscaphe]]
+|
+#Find a Gravisnacth in the [[UFO]]
+#Find a Translocator in the [[UFO]]
+#Find 5 Mutaplasm Containers [[UFO]]
+|{{cost|exp}} 3,000
+|After initial exploration of the UFO
+|
+|-
+|[[File:Stone.Guardian.quest.png|left|40px]] Restore the Oasis' [[Stone Guardian]]
+|
+#Restore the Oasis' [[Stone Guardian]]
+|{{cost|exp}} 3,000
+|After [[Mystery Shore Quests#Collect Gifts for Bedouin's Wife|Collect Gifts for Bedouin's Wife]]
+|[[Mystery Shore Quests#Upgrade the Stone Guardian and launch him|Upgrade the Stone Guardian (to lvl 2)  and launch him]]
+|-
+|[[File:sand.pit.quest.png|left|40px]] Get Building Sand Pit
+|
+#Build a [[Sand Pit]]
+#Order a Quick Deal at the [[Sand Pit]]
+|{{cost|gold}} 1,200<br />{{cost|exp}} 200
+|[[Mystery Shore Quests#Build 3 level 3 Villas|After Build 3 level 3 Villas]]
+|[[Mystery Shore Quests#Find Items for Marble Processing|Find Items for Marble Processing]],
+
+[[Mystery Shore Quests#Produce Cut Marble|Produce Cut Marble]]
+|-
+|[[File:find.items.for.sand.pit.png|40px|left]] Find items to build [[Sand Pit]]
+|
+#Find 3 shovels from mines
+#Find a Wheel Barrow at the [[Lumber Mill]]
+''Note: Mines refer to [[Quarry|Quarries]] and [[Marble Pit|Marble Pits]]. Completing this quest unlocks [[Sand Pit]].''
+|{{cost|gold}} 300<br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#Build 3 level 3 Villas| Build 3 level 3 Villas]]
+|
+|-
+|[[File:Post.office.quest.png|left|40px]] Build a [[Post Office]]
+|
+#Build a [[Post Office]]
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After [[Mystery Shore Quests#Build 3 level 3 Villas| Build 3 level 3 Villas]]
+|
+|-
+|[[File:find.items.for.postoffice.png|40px|left]] Find items to Build [[Post Office]]
+|
+#Find 7 Envelopes in the [[Trading Post|Trading Posts]]
+#Find 5 Parcels in the [[Houses]]<br />''(Unlocks [[Post Office]])''
+|{{cost|gold}} 500<br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#Build 3 level 3 Villas| Build 3 level 3 Villas]]
+|
+|-
+|[[File:Household.quest.png|left|40px]] Build a [[Household]] (first one)
+|
+#Build a [[Household]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#Build 3 level 3 Villas| Build 3 level 3 Villas]]
+|[[Mystery Shore Quests#Build a Hotel|Build a Hotel]]
+|-
+|[[File:find.items.for.marble.processing.png|40px|left]] Find Items for [[Marble Processing Mill|Marble Processing]]
+|
+#Find 5 Wedges in the [[Trading Post]]
+#Find a Lever in the [[Mysterious Cave|Cave]]
+|{{cost|exp}} 200<br />{{cost|food}} 500
+|After [[Mystery Shore Quests#Get Building Sand Pit|Get Building Sand Pit]]
+|[[Mystery Shore Quests#Produce Cut Marble|Produce Cut Marble]]
+|-
+|[[File:marble.processing.quest.png|40px|left]] Produce Cut Marble
+|
+#Build a [[Marble Processing Mill]]
+#Order a Quick Deal in the [[Marble Processing Mill]]
+|{{cost|gold}} 200<br />{{cost|exp}} 200
+|After [[Mystery Shore Quests#Get Building Sand Pit|Get Building Sand Pit]]
+|[[Mystery Shore Quests#Build a Zeppelin Harbor|Build a Zeppelin Harbor]]
+|-
+|[[File:Stone.Guardian.quest.png|left|40px|left]] Upgrade the [[Stone Guardian]] and launch him
+|
+#Upgrade the [[Stone Guardian]] (to level 2)
+#Order the Standard Deal at the [[Stone Guardian]]
+|{{cost|gold}} 3,000 <br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#Restore the Oasis' Stone Guardian|Restore the Oasis' Stone Guardian]]
+|Upgrade Stone Guardian to level 3
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Terrible Secret
+|
+# Order 5 Quick Deals at the [[Stone Guardian]]
+|{{cost|exp}} 700
+|After [[Mystery Shore Quests#Restore the Oasis' Stone Guardian|Restore the Oasis' Stone Guardian]]
+|[[Mystery Shore Quests#In Search of Treasure|In Search of Treasure]]
+|-
+|[[File:Idol.png|left|40px]] Build 2 Idols
+|
+#Build 2 Idols
+|{{cost|exp}} 800
+|After [[Mystery Shore Quests#Restore the Oasis' Stone Guardian|Restore the Oasis' Stone Guardian]]
+|[[Mystery Shore Quests#Order Deals|Order Deals]]
+
+(10 at Trading Post)
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 10 Long-Term Deals at the [[Trading Post]]
+|{{cost|gold}} 1,500
+{{cost|exp}} 500
+|After [[Mystery Shore Quests#Build 2 Idols|Build 2 Idols]]
+|[[Mystery Shore Quests#In Search of Treasure|In Search of Treasure]]
+|-
+|[[File:Stone.Guardian.quest.png|left|40px]] Upgrade the [[Stone Guardian]] and launch him
+|
+#Upgrade the [[Stone Guardian]] (to level 3)
+#Order the Lengthy Deal at the [[Stone Guardian]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 100
+|After upgrading the Stone Guardian to level 2
+|Upgrade Stone Gardian to level 4
+|-
+|[[File:Palm.tree.quest.png|left|thumb|40x40px]]In Search of Treasure
+|
+# Chop down 20 Trees
+|{{cost|gold}} 2,000
+{{cost|wood}} 200
+
+{{cost|exp}} 300
+|After [[Mystery Shore Quests#Terrible Secret|Terrible Secret]]
+|[[Mystery Shore Quests#Deadly Predators|Deadly Predators]]
+|-
+|[[File:Zeppelin.harbor.quest.png|left|thumb|40x40px]]Build a Zeppelin Harbor
+|
+# Build a Zeppelin Harbor
+|{{cost|gold}} 1,000
+{{cost|exp}} 100
+|After [[Mystery Shore Quests#Produce Cut Marble|Produce Cut Marble]]
+|[[Mystery Shore Quests#Find items to make solid Zeppelin|Find items to make solid Zeppelin]]
+|-
+|[[File:Zeppelin.harbor.quest.png|left|thumb|40x40px]]Upgrade the Zeppelin Harbor
+|
+# Upgrade the Zeppelin Harbor (to level 2)
+|{{cost|gold}} 3,000<br />{{cost|exp}} 300
+|After [[Mystery Shore Quests#Build a Zeppelin Harbor|Build a Zeppelin Harbor]]
+|
+|-
+|[[File:Find.items.for.solid.zeppelin.png|40px|left]] Find items to make solid [[Zeppelin Harbor|Zeppelin]]
+|
+#Find 6 Sandbags in the [[Sand Pit]]
+#Find an Anchor in the [[Mysterious Cave|Cave]]
+#Find 4 Boxes in the [[Lumber Mill]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 400
+|After [[Mystery Shore Quests#Build a Zeppelin Harbor|Build a Zeppelin Harbor]]
+|[[Mystery Shore Quests#Stockpile Resources|Stockpile Resources]]
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Deadly Predators
+|
+# Order 5 Lengthy deals at the Theater
+|{{cost|gold}} 500<br />{{cost|exp}} 900
+|After [[Mystery Shore Quests#In Search of Treasure|In Search of Treasure]]
+|[[Mystery Shore Quests#Hidden Chest|Hidden Chest]]
+|-
+|[[File:Sand.stockpile.quest.png|40px|left]] Stockpile Resources
+|
+#Stockpile 300 Sand {{cost|sand}}
+#Stockpile 300 Cut Marble {{cost|cut marble}}
+#Stockpile 600 Food {{cost|food}}
+|{{cost|gold}} 2,000<br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#Find items to make solid Zeppelin|Find items to make solid Zeppelin]]
+|Order Deals (3 Long-Term deals at Shaman Shop)
+|-
+|[[File:Stone.Guardian.quest.png|left|40px]] Upgrade the [[Stone Guardian]] and launch him
+|
+#Upgrade [[Stone Guardian]]  (to level 4)
+#Order the Long-Term Deal
+|{{cost|gold}} 2,000<br />{{cost|exp}} 100
+|After upgrading the Stone Guardian to level 3
+|
+|-
+|[[File:Golden.road.quest.png|left|thumb|40x40px]]Road to Riches
+|
+# Build 15 sections of Golden Road
+|{{cost|food}} 150
+{{cost|exp}} 1,500
+|On reaching level 40
+|
+|-
+|[[File:Golden.road.quest.png|left|thumb|40x40px]]Road to Success
+|
+# Build 6 Golden Road
+|{{cost|food}} 150
+{{cost|exp}} 1,500
+|?
+|?
+|-
+|Nice Surprise
+|
+# Build 2 Summer House
+# Decorate the village with a Jug of Jewels
+# Decorate the village with a Pretty Bush
+|{{cost|exp}} 400<br />{{cost|sand}} 10
+|?
+|Striving for Luxury
+|-
+|Striving for Luxury
+|
+# Upgrade 2 Summer House to level 3
+# Collect income from 4 Summer House
+# Weed out 7 Bushes
+|{{cost|gold}} 1k
+{{cost|exp}}350
+|After Nice Surprise
+|?
+|-
+|Hidden Chest
+|
+# Plant 5 Wheat [[Patch|Patches]]
+|{{cost|gold}} 3,000
+{{cost|exp}} 1,000
+|After  [[Mystery Shore Quests#Deadly Predators|Deadly Predators]]
+|[[Mystery Shore Quests#The Guardian's Secret|The Guardian's Secret]]
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]The Guardian's Secret
+|
+# Order 3 Quick Deals at the [[Stone Guardian]]
+# Order 2 Standard Deals at the [[Stone Guardian]]
+# Order a Length Deal at the [[Stone Guardian]]
+|{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#Hidden Chest|Hidden Chest]]
+|[[Mystery Shore Quests#Metal Detector|Metal Detector]],
+
+[[Mystery Shore Quests#A New Search|A New Search]]
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 3 Long-Term deals at [[Shaman Shop]]
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After [[Mystery Shore Quests#Stockpile Resources|Stockpile Resources]]
+|[[Mystery Shore Quests#Visit the Ancestors' Atoll|'''Visit the Ancestors' Atoll''']]([[Mystery Shore Quests#Affiliated Branches|Affiliated Branches]])
+|-
+|[[File:Brazier.png|left|thumb|40x40px]]A New Search
+|
+# Build 10 Braziers
+# Build 3 Jack-o'-Lanterns
+# Build 10 Bonfires
+|{{cost|gold}} 1,000
+{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#The Guardian's Secret|The Guardian's Secret]]
+|
+|-
+|[[File:UFO.quest.png|left|thumb|40x40px]]Metal Detector
+|
+# Investigate the UFO anomaly 3 times
+|{{cost|gold}} 1,000
+{{cost|exp}} 500
+|After [[Mystery Shore Quests#The Guardian's Secret|The Guardian's Secret]]
+|[[Mystery Shore Quests#Enchanted Ring|Enchanted Ring]]
+|-
+|[[File:coral.tree.png|40px|left]] Enchanted Ring
+|
+# Build 3 Coral Trees
+|{{cost|exp}} 1,000
+|After completing [[Mystery Shore Quests#Metal Detector|Metal Detector]]
+|[[Mystery Shore Quests#Magic Round Dance|Magic Round Dance]]
+|-
+|[[File:Increase.population.quest.png|left|thumb|40x40px]]Magic Round Dance
+|
+# Raise the population to 20 citizens
+# Build 3 Cafeterias
+|{{cost|gold}} 500
+{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#Enchanted Ring|Enchanted Ring]]
+|[[Mystery Shore Quests#Mysterious Disappearance|Mysterious Disappearance]],
+
+[[Angeline#One Way Out|One Way Out]]
+|-
+|[[File:Angeline.quest.png|left|40px]] '''Mysterious Disappearance'''
+|
+#Rescue Angeline.
+''Note: see [[Angeline#Dedicated Quests|Angeline quests]]''
+|{{cost|gem}} 3<br />{{cost|exp}} 500
+|After [[Mystery Shore Quests#Magic Round Dance|Magic Round Dance]]
+|None
+|-
+|[[File:Ancestors.atoll.visit.quest.png|left|40px]] Visit the Ancestors' Atoll
+|
+#Visit {{cost|island4|30px}} [[Ancestors' Atoll]]
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After Long-Term Deals at [[Shaman Shop]]
+|[[Mystery Shore Quests#Accumulate 300 Coral|Accumulate 300 Coral]]
+|-
+|[[File:Accumulate.corals.quest.png|40px|left]] Accumulate 300 Coral 
+|
+#Accumulate {{cost|coral}} 300
+|{{cost|gold}} 750<br />{{cost|exp}} 50
+|After [[Mystery Shore Quests#Visit the Ancestors' Atoll|Visit the Ancestors' Atoll]]
+|[[Mystery Shore Quests#Plant 5 Coral Trees|Plant 5 Coral Trees]]
+|-
+|[[File:find.items.for.hotel.png|40px|left]] Find items to build [[Hotel]]
+|
+#Find 3 Pearls in the [[Shaman Shop]]
+#Find 5 Sea-Stars in the [[Bathhouse]]
+''Note: Completing this quest unlocks [[Hotel]]''
+|{{cost|gold}} 300<br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#Build a Household (first one)|Build a Household (first one)]]
+|
+|-
+|[[File:hotel.quest.png|left|40px]] Build a [[Hotel]]
+|
+#Build a [[Hotel]]
+#Order a Quick Deal at the [[Hotel]]
+|{{cost|gold}} 500<br />{{cost|exp}} 1,000
+|After [[Mystery Shore Quests#Build a Household (first one)|Build a Household (first one)]]
+|
+|-
+|[[File:Sand.pit.quest.png|40px|left]] Preparing for construction
+|
+#Order 2 Lengthy Deals at [[Sand Pit]]
+#Order 2 Lengthy Deals at the [[Marble Processing Mill]]
+|{{cost|gold}} 2,500<br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#Build Household for new citizens|Build Household for new citizens]]
+|[[Mystery Shore Quests#Build a Post Office and Mailboxes|Build a Post Office and Mailboxes]]
+|-
+|[[File:Post.office.quest.png|40px|left]] Build a [[Post Office]] and Mailboxes
+|
+#Build 2 [[Post Office|Post Offices]] (Have 2 in total)
+#Build 5 Mailboxes
+|{{cost|gold}} 4,000<br />{{cost|exp}} 400
+|After completing Preparing for Construction
+|
+|-
+|[[File:expand.to.area.png|left|40px]] Purchase Territory
+|
+# Purchase [[Mystery Shore#Territories|Territory 8]]
+|{{cost|gold}} 500
+|After completing Preparing for Construction and unlocking Ancestor's Atoll
+|[[Mystery Shore Quests#Restore the Laboratory|Restore the Laboratory]]
+|-
+|[[File:Household.quest.png|left|40px]]Build Household for new citizens
+|
+# Build 2 [[Household|Households]] (Have 2 in total)
+# Upgrade 2 [[Household|Households]] to level 2
+|{{cost|gold}} 2,500
+{{cost|exp}} 250
+|After  [[Mystery Shore Quests#Build a Hotel|Build a Hotel]]
+|[[Mystery Shore Quests#Build Entertainment & Sports Facilities|Build Entertainment & Sports Facilities]]
+|-
+|[[File:theater.quest.png|40px|left]] Build Entertainment & Sports Facilities
+|
+#Build a [[Theater]] (Have 1 Theater)
+#Build a [[Volleyball Court]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 450
+|After completing Build Household for new citizens
+|
+|-
+|[[File:Road.wide.quest|left|thumb|41x41px]]Trade Route
+|
+# Build 3 Wide Roads
+# Build 5 Braziers
+# Build a Sign
+|{{cost|gold}} 70<br />{{cost|exp}} 100
+|After [[Mystery Shore Quests#VIP Numbers|VIP Numbers]]
+|[[Mystery Shore Quests#Watermelon for Breakfast|Watermelon for Breakfast]]
+|-
+|[[File:Patch.quest.png|left|thumb|40x40px]]Watermelon for Breakfast
+|
+# Build 5 Patches
+# Upgrade 5 Patches to level 4
+# Plant Watermelons in Patches 5 times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+{{cost|wool}} 10
+|After [[Mystery Shore Quests#Trade Route|Trade Route]]
+|[[Mystery Shore Quests#VeggiesSoup|Veggies]]
+
+[[Mystery Shore Quests#VeggiesSoup|Soup]]
+|-
+|[[File:Pumpkin.harvest.quest.png|left|thumb|40x40px]]Veggies Soup
+|
+# Plant Pumpkins in Patches 5 times
+# Plant Corn in Patches 4 times
+# Plant Wheat in Patches 3 times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 350
+{{cost|wool}} 10
+|After  [[Mystery Shore Quests#Watermelon for Breakfast|Watermelon for Breakfast]]
+|[[Mystery Shore Quests#Questions and Answers|Questions and Answers]]
+|-
+|[[File:Shaman.shop.quest.png|left|thumb|40x40px]]Questions and Answers
+|
+# Build a Shamans Shop
+# Upgrade a Shaman Shop to level 4
+# Order 5 Long-Term Deals at the Shaman Shop
+|{{cost|gold}} 1,200<br />{{cost|exp}} 350
+{{cost|thread}} 10
+|After [[mystery Shore Quests#Veggies Soup|Veggies Soup]]
+|[[Mystery Shore Quests#Be On Your Way|Be On Your Way]]
+|-
+|[[File:Pig.farm.quest.png|left|thumb|40x40px]]Be On Your Way
+|
+# Order 4 Standard Deals at Pig Farms
+# Order 3 Lengthy Deals at Trading Posts
+# Order 2 Long-Term deals at Dish Shops
+|{{cost|gold}} 1,300<br />{{cost|exp}} 350
+{{cost|thread}} 10
+|After [[Mystery Shore Quests#Questions and Answers|Questions and Answers]]
+|
+|-
+|[[File:laboratory.quest.png|40px|left]] Restore the [[Laboratory]]
+|
+# Restore the [[Laboratory]].
+''Note: You first have to expand into Territory 10 to complete this quest''
+|{{cost|gold}} 600
+|After expanding into Territory 8
+|
+|- id="Cheese and Food"
+|[[File:Cheese.quest.png|left|40px]] Cheese and Food
+|
+#Accumulate {{cost|cheese}} 200 Cheese by ordering deals at the [[Cheese Factory]]
+#Accumulate {{cost|food}} 2,000 Food
+|{{Cost|exp}} 1,200
+|Upon reaching level 47
+|
+|- id="An Edible Structure"
+|[[File:Four_Cheeses_Quest.PNG|left|40px]] An Edible Structure
+|
+#Build Four Cheeses
+|{{cost|exp}} 700
+|Upon reaching level 47
+|
+|-
+|[[File:Furniture.Shop.up.quest.png|left|thumb|40x40px]]Living Room Furnishings
+|
+# Upgrade 2 [[Furniture Shop]]s to level 2
+# Order 5 Standard Deals at the [[Furniture Shop]]<nowiki/>s
+# Order 8 Quick Deals at the [[Furniture Shop]]<nowiki/>s
+|{{cost|exp}} 750
+{{cost|lumber}} 15
+|After completing Sun Tile Road
+|- id="Plant 5 Coral Trees"
+|[[File:coral.tree.png|40px|left]] Plant 5 Coral Trees
+|
+#Plant 5 Coral Trees
+|{{cost|gold}} 400<br />{{cost|exp}} 200
+|After Accumulating {{cost|coral}} 300 Coral
+|
+|- id="Build a Coral Household"
+|[[File:coral.household.quest.png|40px|left]] Build a [[Coral Household]]
+|
+#Build a [[Coral Household]]
+|{{cost|gold}} 10K<br />{{cost|exp}} 750
+|After Accumulating {{cost|coral}} 300 Coral
+|
+|-
+|[[File:Police.quest.png|left|thumb|40x40px]]Build a Police Precinct
+|
+# Build a Police Precinct
+|{{cost|gold}} 6,000
+{{cost|exp}} 500
+|After Accumulating {{cost|coral}} 300 Coral
+|
+|- id="Shard of Heaven Mine"
+|[[File:Shard.of.heaven.mine.quest.png|left|40px]] Shard of Heaven Mine
+|
+#Build a [[Shard of Heaven Mine]]
+#Order the mining of Gem Shards in the [[Shard of Heaven Mine]]
+|{{cost|gold}} 1,800<br />{{cost|exp}} 750
+|Upon reaching level 45 and having done [[Island of the Ancients Quests#Responsible Ruler|Responsible Ruler]] quest in [[Island of the Ancients]] {{cost|island1|25px}}
+|
+|- id="Affiliated Branches"
+|[[File:Ancestors.atoll.visit.quest.png|left|40px]] Affiliated Branches
+|
+#Visit the [[Ancestors' Atoll]] {{Cost|island4|25px}}
+|{{cost|gold}} 1,800<br />{{cost|exp}} 750
+|Shard of Heaven Mine
+|
+|-
+|[[File:coliseum.quest.png|40px|left]] Restore the [[Coliseum]]
+|
+#Restore the [[Coliseum]]. ''Cost: ''{{cost|food}}''1000, ''{{cost|glass}}''100, ''{{cost|gold}}''15k, ''{{cost|worker}}''5, ''{{cost|time}}''12:00:00''
+|{{cost|gold}} 100<br />{{cost|exp}} 50
+|After restoring the [[Laboratory]]
+|
+|-
+|[[File:Piedmont.lands.visit.quest.png|left|thumb|40x40px]]Secrets of Polunarium
+|
+# Visit the [[Piedmont Lands]]
+''Note: You have to complete the quest chain in Piedmont Lands also to unlock Polunarium!''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+|After restoring the [[Coliseum]]
+|
+|-
+|[[File:Rock.house.quest.png|left|thumb|40x40px]]Cool Houses
+|
+# Build 3 [[Rock House|Rock Houses]]
+# Upgrade 3 [[Rock House|Rock Houses]] to level 4
+# Build a [[Coal Workshop]]
+|{{cost|exp}} 1,000
+{{cost|lumber}} 100
+
+{{cost|cut stone}} 100
+|After completing Secrets of Polunarium
+|
+|-
+|[[File:Fire.station.quest.png|left|thumb|40x40px]]Fire Alarm
+|
+# Build a [[Fire Station]]
+# Build 3 Water Pumps
+# Build a Fire Bell
+|{{cost|exp}} 700
+
+{{cost|glass}} 100
+
+{{cost|paint}} 50
+|After completing Secrets of Polunarium
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]The Volleyball Match
+|
+# Order 3 Lengthy Deals at the Volleyball Court
+|{{cost|gold}} 4000<br />{{cost|exp}} 400
+|Build Entertainment & Sports Facilities
+|
+|-
+|[[File:Tax.quest.png|40px|left]] The Chief rests, revenue grows
+|
+#Build the [[Tax|Taxation Office]]
+#Order 1 Quick Deal
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After building a [[Coral Household]]
+|
+|-
+|[[File:Recruitment.office.quest.png|40px|left]] Build a [[Recruitment Office]]
+|
+#Build a [[Recruitment Office]]
+|{{cost|gold}} 800
+|After completing The Chief rests, revenue grows
+|
+|-
+|[[File:dinos.lair.quest.png|40px|left]] Walking Dino
+|
+#Build 3 [[Dino's Lair|Dino's Lairs]]
+#Order 5 Long-Term Deals
+|{{cost|gold}} 1000<br />{{cost|exp}} 250
+|After completing The Chief rests, revenue grows
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Jamboa's Rest
+|
+#Order 3 Long-term Deals at the [[Bathhouse]]
+#Order 5 Long-Term Deals at the [[Hotel]]
+|{{cost|exp}} 500<br />{{cost|food}} 350
+|After completing [[Mystery Shore Quests#Walking Dino|<span style="color:#3A3A3A">Walking Dino</span>]]
+|
+|-
+|[[File:Expand.to.area.quest.png|left|thumb|40x40px]]Mist over the Chasm
+|
+# Unlock the Forgotten Canyon
+# Dispel the mist above the Forgotten Canyon. ''Cost: ''{{cost|gold}}''3000 ''{{cost|eternal ice}}''150 ''{{cost|food}}''300 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00. Income: ''{{cost|frrainbow}}''15 ''{{cost|exp}}''500''
+# Clear out 3 Sand dunes. ''Cost (each): ''{{cost|eternal ice}}100 {{cost|jewel}}''50 ''{{cost|food}}''150 ''{{cost|worker}}''3 ''{{cost|time}}''1:00:00. Income: ''{{cost|sand}}''10 ''{{cost|suntile}}''3''
+|{{cost|gold}} 1500<br />{{cost|exp}} 500
+|After [[Mystery Shore Quests#Searching for the Potion|<span style="color:#3A3A3A">Searching for the Potion</span>]]<span style="color:#3A3A3A"> Angeline</span>
+|
+|- id="A Rich Harvest"
+|[[File:Berry.bush.quest.png|left|40px]] A Rich Harvest
+|
+#Harvest [[Berry Bush]]es 10 times
+#Weed out 10 Bushes. ''Skip Cost: {{cost|gem}} 4''
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After buying territory 15
+|Excellent Wood*
+
+Caravanserai*
+|- id="Excellent Wood"
+|[[File:Palm.tree.quest.png|left|40px]] Excellent Wood
+|
+#Cut down 5 trees. ''Skip Cost: {{cost|gem}} 3''
+#Order 4 Long-Term Deals at the [[Lumber Mill]]
+#Order 4 Standard Deals at the [[Furniture Shop]]
+|{{cost|wood}} 15<br />{{cost|exp}} 100
+|[[Angeline#A Rich Harvest|<span style="color:#0000ff">A Rich Harvest</span>]] and [[Christmas Update 2016#Living Room Furnishings|Living Room Furnishings]]?
+|None
+|- id="Caravanserai"
+|[[File:Trough.quest.png|left|40px]] Caravanserai
+|
+#Build 2 Troughs
+#Build 4 Stacks of Hay
+#Build 8 Ice Statues
+|{{cost|exp}} 100<br />{{cost|gear}} 1
+|[[Angeline#A Rich Harvest|<span style="color:#0000ff">A Rich Harvest</span>]] and [[Christmas Update 2016#Living Room Furnishings|Living Room Furnishings]]?
+|Hungry Dzu
+|- id="Hungry Dzu"
+|[[File:Pig.farm.quest.png|left|40px]] Hungry Dzu
+|
+#Order 5 Lengthy Deals at the [[Pig Farm]]
+#Order Wheat at the [[Patch]]es 5 times
+#Harvest [[Coffee Tree]] 5 times
+|{{cost|exp}} 150<br />{{cost|frrainbow}} 10
+|[[Angeline#Caravanserai|<span style="color:#0000ff">Caravanserai</span>]]
+|None
+|-
+|[[File:Pixies.red.quest.png|left|40px]] Big Grudge
+|
+# Chase away 10 Pixies. ''Cost (each): ''{{cost|gold}} ''275 ''
+# Restore 2 Athlantean Heralds. ''Cost (each): ''{{cost|gold}}''5000 ''{{cost|eternal ice}}''250 ''{{cost|frrainbow}}''150 ''{{cost|worker}}''4 ''{{cost|time}}''2:00:00. Income: ''{{cost|jewel}}''10 ''{{cost|exp}}''500''
+# Weed out 10 Bushes
+|{{cost|construct boost 15}} 1<br />{{cost|exp}} 450
+|Mist Over the Chasm
+|
+|-
+|[[File:Old.key.quest.png|left|40px]] One of a Hundred
+|
+# Find 3 Old Keys in the [[Old Mine]]
+# Explore the [[Old Mine]] 3 times
+|{{cost|eternal ice}} 15<br />{{cost|exp}} 500
+|Big Grudge
+|
+|-
+|[[File:Rocket.quest.png|left|40px]] Torvald's Friends
+|
+#Build 2 [[Rocket|Rockets]]
+#Upgrade 2 [[Rocket|Rockets]] to level 4
+#Order 14 Long-Term Deals at the [[Rocket]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000
+|Upon reaching level 63
+|
+|-
+|[[File:fortress.house.quest.png|40px|left]] Build 2 [[Fortress House|Fortress Houses]]
+|
+#Build 2 [[Fortress House|Fortress Houses]]
+|{{cost|gold}} 800<br />{{cost|exp}} 150
+|After building a [[Recruitment Office]]
+|
+|-
+|[[File:Leaning.tower.quest.png|left|thumb|43x43px]]Staircase to the Sky
+|
+# Restore the [[Leaning Tower]]. 
+|{{cost|gold}} 1500<br />{{cost|exp}} 500
+|After One of a Hundred
+|
+|-
+|[[File:Expand.to.area.quest.png|left|thumb|40x40px]]A Path through the Fog
+|
+# Buy the territory with a Hammock(''Cost: {{cost|gold}} 7,000,000{{cost|worker}}15'')
+# Build 5 Wide Road Sections
+|{{cost|exp}} 1000
+{{cost|wool}} 10
+|After Be On Your Way
+|
+|-
+|[[File:Massive.stone.blockage.quest.png|left|thumb|40x40px]]Help is on the Way
+|
+# Clear out a Massive Stone Blockage
+# Clear out a Massive Stone Blockage
+# Clear out a Massive Stone Blockage
+''Cost: ''{{cost|food}}''1000 ''{{cost|gold}}''50k ''{{cost|worker}}''5 ''{{cost|time}}''3:00:00. Income: ''{{cost|stone}}''60 ''{{cost|exp}}''20. Click on the quest to see which blockage to clear. Clearing other blockages do not count!''
+|{{cost|gold}} 1,500<br />{{cost|exp}} 350
+{{cost|wool}} 10
+|After A Path through the Fog
+|
+|-
+|[[File:Massive.stone.blockage.quest.png|left|thumb|40x40px]]Stones in the Desert
+|
+# Clear out a Massive Stone Blockage
+# Clear out a Massive Stone Blockage
+# Clear out a Massive Stone Blockage
+''Cost: ''{{cost|food}}''1100 ''{{cost|gold}}''60k ''{{cost|worker}}''6 ''{{cost|time}}''4:00:00. Income: ''{{cost|stone}}''60 ''{{cost|exp}}''20. Click on the quest to see which blockage to clear. Clearing other blockages do not count!''
+|{{cost|gold}} 1,500<br />{{cost|exp}} 350
+{{cost|wool}} 10
+|After Help is on the Way
+|
+|-
+|[[File:Tiger.quest.png|left|thumb|40x40px]]Predators Among the Rocks
+|
+# Chase away 5 Tigers. ''Each tiger must be hit 12 times. Cost (each hit): ''{{cost|food}}''25 ''{{cost|gold}}''5000. Reward (each tiger): ''{{cost|exp}}''500 ''{{cost|sand}}''50 ''{{cost|food}}''100 ''{{cost|fabric}}''10''
+# Clear out a Massive Blockage.
+# Clear out a Massive Blockage.
+''Cost for clearing blockages: ''{{cost|food}}''1200 ''{{cost|gold}}''70k ''{{cost|worker}}''7 ''{{cost|time}}''5:00:00. Income: ''{{cost|stone}}''60 ''{{cost|exp}}''20. Click on the quest to see which blockage to clear. Clearing other blockages do not count!''
+|{{cost|exp}} 400
+{{cost|wool}} 10
+
+{{cost|fabric}} 50
+|After Help is on the Way
+|
+|-
+|[[File:Tiger.blue.quest.png|left|thumb|40x40px]]Gold Rush
+|
+# Chase away 5 tigers. ''Cost and income same as previous quest''
+# Clear out a Massive Blockage
+# Clear out 2 Massive Blockages
+''Cost for clearing blockages: ''{{cost|food}}''1300 ''{{cost|gold}}''80k ''{{cost|worker}}''8 ''{{cost|time}}6'':00:00. Income: ''{{cost|stone}}''60 ''{{cost|exp}}''20. Click on the quest to see which blockage to clear. Clearing other blockages do not count!''
+|{{cost|gold}} 1,500
+{{cost|exp}} 350
+
+{{cost|wool}} 10
+|After Predator among the Rocks
+|
+|-
+|[[File:Murlod.hut.quest.png|left|thumb|43x43px]]Murlod Hut
+|
+# Destroy the Enemy's House. ''Cost: ''{{cost|food}}''1500 ''{{cost|gold}}''500k ''{{cost|worker}}''10 ''{{cost|time}}''8:00:00''
+# Defeat 5 Murlods. Each murlod must be hit 8 times. ''Cost (each hit): ''{{cost|gold}}''5000 ''{{cost|food}}''50 ''{{cost|sand}}''10. Income: ''{{cost|exp}}''500 ''{{cost|paint}}''50''
+|{{cost|gold}} 1,500
+{{cost|exp}} 400
+
+{{cost|wool}} 10
+|After Predator among the Rocks
+|
+|-
+|[[File:Murlod.hut.quest.png|left|thumb|43x43px]]The Enemy's Hut
+|
+# Destroy the Enemy's House
+# Defeat 5 Murlods
+''Note: Costs are same as previous quest.''
+|{{cost|gold}} 1,500
+{{cost|exp}} 400
+
+{{cost|wool}} 10
+|After Murlod Hut
+|
+|-
+|[[File:Murlod.hut.quest.png|left|thumb|43x43px]]Arsonist's Guild
+|
+# Destroy the Enemy's House
+# Defeat 5 Murlods
+''Note: Costs are same as previous quest.''
+|{{cost|gold}} 1,500
+{{cost|exp}} 400
+
+{{cost|wool}} 10
+|After The Enemy's Hut
+|
+|-
+|[[File:Massive.stone.blockage.quest.png|left|thumb|42x42px]]Oasis Hotel
+|
+# Clear out a Massive Blockage. ''Cost: ''{{cost|food}}''''1400 ''''{{cost|gold}}''''90k ''''{{cost|worker}}''''9 ''''{{cost|time}}''7:00:00. Income: ''{{cost|stone}}''''60 ''''{{cost|exp}}''''20.''''
+# Build a [[Hotel]]
+# Mine 5 Gold Veins
+|{{cost|gold}} 10
+{{cost|wool}} 10
+|After Arsonist's Guild
+|
+|-
+|[[File:Coliseum.fulfill.wish.quest.png|left|thumb|40x40px]]Fulfill 12 wishes at the Coliseum
+|
+# Fulfill 12 wishes at the Coliseum
+|{{cost|gold}} 200<br />{{cost|food}} 50
+|After building 2 [[Fortress House|Fortress Houses]]
+|
+|-
+|[[File:Tiger.quest.png|left|thumb|40x40px]]Beasts in the Rocks
+|
+# Chase away 5 tigers. ''Chase cost same as previous. Skip Cost: ''{{cost|gem}}''5''
+# Clear out a Massive Blockage
+# Clear out a Massive Blockage
+''Cost for clearing blockage: ''{{cost|food}}''''1500 ''''{{cost|gold}}''''100k ''''{{cost|worker}}''''10 ''''{{cost|time}}''8:00:00. Income: ''{{cost|stone}}''''60 ''''{{cost|exp}}''''20.''''
+|{{cost|exp}} 400
+{{cost|wool}} 10
+|After Oasis Hotel
+|
+|-
+|[[File:Palm.tree.quest.png|left|thumb|40x40px]]Clearing up
+|
+# Chop down 5 trees
+# Clear out a Massive Blockage
+# Clear out a Massive Blockage
+''Cost for clearing blockage: ''{{cost|food}}''''1500 ''''{{cost|gold}}''''110k ''''{{cost|worker}}''''11 ''''{{cost|time}}''9:00:00. Income: ''{{cost|stone}}''''60 ''''{{cost|exp}}''''20.''''
+|{{cost|exp}} 500
+{{cost|wool}} 10
+|After Beasts in the Rocks
+|
+|-
+|[[File:Ancient.bar.quest.png|left|thumb|40x40px]]Classy Relaxation
+|
+# Restore the [[Ancient Bar]]. ''Cost: ''{{cost|food}}''2500 ''{{cost|gold}}''1M ''{{cost|worker}}''10 ''{{cost|time}}''8:00:00. Skip Cost: ''{{cost|gem}} 3
+# Upgrade the [[Ancient Bar]] to level 4
+|{{cost|gem}} 1
+{{cost|exp}} 500
+
+{{cost|wool}} 10
+|After Clearing up
+|
+|-
+|[[File:Safe.quest.png|left|thumb|40x40px]]Treasure for Sale
+|
+# Open 5 Safes on the Mystery Shore
+# Find 3 chests
+|{{cost|exp}} 450
+{{cost|wool}} 10
+|After Classy Relaxation
+|
+|-
+|[[File:Jewelry.shop.quest.png|left|thumb|42x42px]]Expensive Taste
+|
+# Build 3 [[Jewelry Shop|Jewelry Shops]]. ''Skip Cost: ''{{cost|gem}}''5''
+# Upgrade 2 [[Jewelry Shop|Jewelry Shops]] to level 2. ''Skip Cost: ''{{cost|gem}} 6
+# Upgrade 2 [[Jewelry Shop|Jewelry Shops]] to level 3.''Skip Cost: ''{{cost|gem}} 7
+|{{cost|exp}} 500
+{{cost|wool}} 10
+|After Classy Relaxation
+|
+|-
+|[[File:Idol.quest.png|left|thumb|40x40px]]Eastern Treasure
+|
+# Dispel the mist above Wasteland
+# Unlock the Wasteland
+''Note: This idol is located in Singing Sands territory!''
+|{{cost|exp}} 400
+{{cost|stone}} 50
+|After Staircase to the Sky
+|
+|-
+|
+|
+|
+|
+|
+|- id="Gold from Clay"
+|[[File:Dish.shop.quest.png|left|40px]] Gold from Clay
+|
+#Build a [[Dish Shop]]
+#Upgrade the [[Dish Shop]] to level 4
+#Order 22 Long-Term deals at the [[Dish Shop]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 600
+|After [[Mystery Shore Quests#Fabulous Wealth|<span style="color:#3A3A3A">Fabulous Wealth</span>]]
+|Good Intension
+|-
+|Good Intension
+|Fullfill 60 wishes at a Dish Shop
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300
+|After Gold from Clay
+|None
+|- id="Everything's Going According to Plan"
+|[[File:Starclay.factory.quest.png|left|40px]] Everything's Going According to Plan
+|
+#Order 12 Long-Term deals at the [[Starclay Factory]]
+#Build 3 Grills
+|{{cost|gold}} 600<br />{{cost|exp}} 200
+|After [[Mystery Shore Quests#Fabulous Wealth|<span style="color:#3A3A3A">Fabulous Wealth</span>]]
+|
+|-
+|Double the Rate
+|
+# Order ?? Long-Term deals at the [[Starclay Factory]]
+#Build 3 Sabertooths
+|{{cost|gold}} 700<br />{{cost|exp}} 250
+|After ?Everything's Going According to Plan ?
+| -
+|-
+|Luxurious Decorations
+|Build 3 Pyramids
+|{{cost|gold}} 700<br />{{cost|exp}} 250
+|?
+|None
+|- id="The Music's Hot"
+|[[File:Conservatory.quest.png|left|40px]] The Music's Hot
+|
+#Build a [[Conservatory]]
+#Accumulate {{cost|treble clef}} 5 Treble Clefs by completing deals at the [[Concert Hall]]
+|{{cost|exp}} 1,200
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|
+|-
+|Gold and Music
+|Build a Piano
+|{{cost|exp}} 1,500
+|?
+|?
+|- id="Chase Away Tigers"
+|[[File:tiger.png|40px|left]] Chase away the Tigers
+|
+#Chase away 5 Tigers*
+|{{cost|food}} 150
+|After {{cost|gold}} 2.5M [[Mystery_Shore#Territories|Area 6]] Expansion
+|
+|-
+|Villa for a Bedouin
+|Build an Amber Villa
+|{{cost|gold}}3,500<br />{{cost|exp}}400
+|?
+|?
+|-
+|Library Business
+|Build an Ancient Library
+|{{cost|gold}}3,500<br />{{cost|exp}}800
+{{cost|cut marble}}75
+|?
+|?
+|-
+|Drowning in Luxury
+|
+# Build 2 Amber vases
+# Build 1 Star Clock
+|{{cost|gold}}1,750<br />{{cost|exp}}275
+|?
+|?
+|-
+|No More War
+|
+# Build a [[Fun House]]
+# Fulfill 2 wishes at [[Fun House]]  ''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|exp}} 1,800
+
+{{cost|amber}} 4
+|?
+|?
+|-
+|Wisdom Tax
+|
+# Build a Temple of Wisdom
+# Upgrade the Temple of Wisdom to level 4
+# Order 5 Long-Term Deals at the Temple of Wisdom
+|{{cost|gold}} 5,000
+
+{{cost|exp}} 1,000
+|?
+|?
+|-
+|Bouquet for the Chief
+|
+# Upgrade 2 Crystalline House to level 4
+# Build ? Crystalline Swan
+|{{cost|exp}} 120
+{{cost|gear}} 1
+|?
+|?
+|-
+|More Luxury
+|
+# Deliver 1200 {{cost|moon graphite}}Moon Graphite to the Mystery Shore
+# Build a Moon Bunny
+|{{cost|exp}} 1,100
+{{Cost|battery}} 1
+|?
+|?
+|-
+|Seaside Delight
+|Build a Mermaid
+|{{cost|gold}} 2,500
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 120
+|?
+|?
+|-
+|Beauty from the Depths
+|Build an Aquarium
+|{{cost|gold}} 3,000
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 90
+|?
+|?
+|-
+|Friendship with the Sea
+|Build a Mermaid
+|{{cost|gold}} 2,000
+
+{{cost|exp}} 800
+
+{{cost|coral}} 80
+|?
+|?
+|- id="Beauty Worth Its Weight in Gold"
+|[[File:Lava.butterfly.quest.png|left|40px]] Beauty Worth Its Weight in Gold
+|
+#Build a Lava Butterfly
+#Accumulate {{cost|lavaglass}} 1,800 Lava Glass ''(68 gem to skip)''
+|{{cost|exp}} 1,200<br />{{cost|screw}} 1
+|After [[Murlod Island Quests#Casting and Rolling|Casting and Rolling]]
+|?
+|-
+| colspan="7" style="font-size:10px;" |*The Main quest chain is being updated.
+|}
+
+== Additional quest chains ==
+*[[Friday Celebration#New Quests for Mystery Shore|Friday Celebration]] - featuring the Guardian's Secret and the Curse of the Ring ''(Event)''
+*[[Legacy of the Moon Shamans]] - featuring the Moon Smithy and Sage Tower ''(Semi-Limited Event))''
+
+*[[April Fool's Update 2013]] - featuring new Totems ''(Limited)''
+*[[Coal Polunarium Update 2013#New Quests! for Mystery Shore|Coal Polunarium Update 2013]] 
+*[[Sun Tile Update 2016#New Quests! for Mystery Shore|Sun Tile Update 2016]]
+*[[Oasis Quests|Oasis quests]]
+*[[Angeline#Dedicated Quests|Angeline Quests]]
+[[Category:Quests]]
+[[Category:Mystery Shore]]

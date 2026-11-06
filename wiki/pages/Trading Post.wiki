@@ -1,0 +1,156 @@
+'''Trading Post.''' Brisk trade is highly lucrative.
+<gallery width="250" orientation="[right]">
+TradingPostElite.jpg|Elite
+TradingPostRegularOnDeal.png|Regular on Deal
+TradingPostEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 17
+*[[Main Building]]: Level 5
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find a calculator in the [[Airplane]]
+**Find 5 Statuettes of Wealth in the [[Ancient Bar|Bar]], [[Dino's Lair]] or [[Bathhouse]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:80px;" colspan=2|Income
+! align=center scope="col" style="width:35px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 400
+|style="padding:6px 2px;"|{{cost|lumber}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 600
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 70
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 30
+|align=left|{{cost|gem}} 8
+|-
+|align=center|2
+|align=right|3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|lumber}} 75
+| style="padding:6px 2px;" |{{cost|gold}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 1
+|-
+|align=center|3
+|align=right|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|lumber}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 600
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 2
+|-
+|align=center|4
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|lumber}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 4
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:85px;"|Earn Rate*
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 180
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 10
+|{{cost|gold}} 1,000/hr
+|{{cost|gem}} 12
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,800
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 50
+|{{cost|gold}} 900/hr
+|{{cost|gem}} 21
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,700
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 70
+|{{cost|gold}} 675/hr
+|{{cost|gem}} 32
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,400
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 90
+|{{cost|gold}} 733/hr
+|{{cost|gem}} 54
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|Lovely Bead (??%), Lock Pick (??%), Flask (??%) Fan (??%), Feather Pillow (??%)
+|-
+|align=center|2
+|??
+|L<span>ovely Bead (??%), Lock Pick (??%), Flask (??%) Fan (??%), Feather Pillow (??%)</span>
+|-
+|align=center|3
+|??
+|Lovely<span> Bead (??%), Lock Pick (??%), Flask (??%) Fan (??%), Feather Pillow (??%)</span>
+|-
+|align=center|4
+|??
+|L<span>ovely Bead (??%), Lock Pick (??%), Flask (??%) Fan (??%), Feather Pillow (??%)</span>
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Trading Post
+|de=Handelsposten
+|fr=Comptoir
+|zh={{tip|商栈|Shāngzhàn}}
+|ko = 거래소|ru = Лавка торговца|es = Puesto comercial|it = Stazione commerciale}}
+[[Category:Trade Buildings]]

@@ -1,0 +1,226 @@
+'''Bathhouse.''' Hydrotherapeutic procedures done in the Bathhouse yield lots of gold.<gallery width="250" orientation="[right]">
+BathhouseRegular.png|Regular
+BathhouseElite.png|Elite
+BathhouseExclusive.png|Exclusive
+BathhouseRegularOnDeal.png|Regular on Deal
+BathhouseEliteOnDeal.png|Elite on Deal
+BathhouseExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 11
+*[[Main Building]]: Level 3
+*Quest to complete:
+**[[File:Find.items.bamboo.png|50px]] '''''[[Island of the Ancients Quests#Find5BambooPipes|Find 5 Bamboo Pipes]]''''' on {{cost|island1|35px}}
+***Find 5 Bamboo Pipes from Enemies or chopping down Trees.
+*Adds {{cost|happy}} 20
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:200px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:70px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|stone}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 20
+| align="left" |{{cost|gem}} 4
+|-
+| align="center" |2
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 120
+| style="padding:6px 2px;" |{{cost|stone}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 15
+| align="left" |Free
+|-
+| align="center" |3
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|stone}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 15
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|stone}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 15
+| align="left" |{{cost|gem}} 2
+|- style="background-color:#aadd99;"
+|'''Total'''
+|3:04:00
+|{{cost|food}} 670
+|{{cost|stone}} 650
+|{{cost|gold}} 1250
+|
+|{{cost|gold}} 45
+|{{cost|exp}} 75
+|{{cost|gem}} 7
+|-
+|Elite
+|Instant
+| colspan="2" |1<sup>st</sup> upgrade: {{cost|gem}}15
+| colspan="2" |From 2<sup>nd</sup>: {{cost|gem}}20
+|
+|
+|
+|-
+|Exclusive
+|Instant
+| colspan="2" |1<sup>st</sup> upgrade: {{cost|gem}}25
+| colspan="2" |From 2<sup>nd</sup>: {{cost|gem}}35
+|
+|
+|
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 10
+|{{cost|gold}} 800 /hr
+|{{cost|gem}} 3
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|gold}} 600/hr
+|{{cost|gem}} 9
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,100
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 70
+|{{cost|gold}} 550/hr
+|{{cost|gem}} 15
+|-
+| align="center" |4
+|Long-Term
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,800
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 90
+|{{cost|gold}} 450/hr
+|{{cost|gem}} 25
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+== Deal Analysis ==
+{| class="article-table"
+!Deal
+!{{cost|time}} (minutes)
+!Cost
+{{cost|gold}}
+!Income
+{{cost|gold}}
+!Multiplication 
+factor
+!{{cost|gold}} produced
+per minute
+|-
+|Quick
+|15
+|50
+|200
+|4*
+|13.33<sup>#</sup>
+|-
+|Standard
+|60
+|200
+|600
+|3
+|10
+|-
+|Lengthy
+|120
+|400
+|1100
+|2.75
+|9.167
+|-
+|Long-Term
+|240
+|700
+|1800
+|2.571
+|7.5
+|-
+| colspan="6" style="font-size:10px" |* indicates the deal with highest multiplication factor
+<nowiki>#</nowiki> indicates the best return with respect to time
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|??
+|??
+|-
+| align="center" |2
+|??
+|??
+|-
+| align="center" |3
+|??
+|??
+|-
+| align="center" |4
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Each [[File:Bathhouse.wish.png|30px]] [[Wishes|wish]] satisfied earns {{cost|gold}} 25 and {{cost|exp}} 7.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|ko = 목욕탕|en = Bathhouse|ru = Купальня|de = Badehaus|fr = Bains publics|es = Baños|it = Centro termale}}[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

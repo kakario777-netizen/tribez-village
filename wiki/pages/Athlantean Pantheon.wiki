@@ -1,0 +1,221 @@
+Athlantean Pantheon can provide useful material for the event [[Athlantean Island]]. It is located in one of the southern territories of the [[Marble Fjord]].<gallery>
+AthlanteanPantheonPhase0_2.png|Phase 0 - 2
+AthlanteanPantheonPhase3_5.png|Phase 3 - 5
+AthlanteanPantheonPhase6.jpg|Phase 6
+AthlanteanPantheon.png|Restored
+</gallery>
+
+== Construction ==
+{| class="article-table"
+!Level
+!{{Cost|time}}
+! colspan="2" |
+Cost
+!
+{{Cost|worker}}
+!Income
+|-
+|1
+|0:30:00
+|{{Cost|eternal ice}} 300 {{Cost|frrainbow}} 500
+|{{Cost|	resilience stone}} 25
+|4
+|{{Cost|exp}} 50
+|-
+|2
+|1:00:00
+|{{Cost|eternal ice}} 500 {{Cost|suntile}} 500
+|{{Cost|	resilience stone}} 25
+|5
+|{{Cost|exp}} 75
+|-
+|3
+|2:00:00
+|{{Cost|eternal ice}} 750 {{Cost|marble}} 500
+|{{Cost|	resilience stone}} 25
+|6
+|{{Cost|exp}} 100
+|-
+|4
+|2:30:00
+|{{Cost|eternal ice}} 800 {{Cost|cut stone}} 500
+|{{Cost|	resilience stone}} 40
+|6
+|{{Cost|exp}} 125
+|-
+|5
+|3:00:00
+|{{Cost|eternal ice}} 900 {{Cost|	jewel}} 1000
+|{{Cost|	knowledge stone}} 100
+|7
+|{{Cost|exp}} 150
+|-
+|6
+|4:00:00
+|{{Cost|eternal ice}} 1000 {{Cost|frrainbow}} 1000
+|{{Cost|	courage stone}} 250
+|8
+|{{Cost|exp}} 175
+|-
+|7
+|5:00:00
+|{{Cost|eternal ice}} 1250 {{Cost|frrainbow}} 1000
+|{{Cost|tenacity stone}} 50
+|9
+|{{Cost|exp}} 200
+|-
+|8
+|8:00:00
+|{{Cost|eternal ice}} 1300 {{Cost|suntile}} 1000
+|{{Cost|	resilience stone}} 350
+|10
+|{{Cost|exp}} 225
+|-
+|9
+|9:00:00
+|{{Cost|eternal ice}} 1500 {{Cost|marble}} 1000
+|{{Cost|tenacity stone}} 65
+|12
+|{{Cost|exp}} 250
+|-
+|10
+|9:00:00
+|{{Cost|eternal ice}} 1750 {{Cost|cut stone}} 1000
+|{{Cost|	knowledge stone}} 200
+|13
+|{{Cost|exp}} 275
+|-
+|11
+|10:00:00
+|{{Cost|eternal ice}} 1800 {{Cost|cut stone}} 1500
+|{{Cost|	resilience stone}} 80
+|14
+|{{Cost|exp}} 300
+|-
+|12
+|12:00:00
+|{{Cost|eternal ice}} 1900 {{Cost|frrainbow}} 1500
+|{{Cost|	resilience stone}} 500
+|15
+|{{Cost|exp}} 350
+|-
+|13
+|2:00:00
+|{{Cost|eternal ice}} 2000 {{Cost|frrainbow}} 1500
+|{{Cost|tenacity stone}} 100
+|15
+|{{Cost|exp}} 400
+|-
+|14
+|1:00:00
+|{{Cost|eternal ice}} 2300 {{Cost|	jewel}} 1500
+|{{Cost|	knowledge stone}} 300
+|15
+|{{Cost|exp}} 450
+|-
+|15
+|0:30:00
+|{{Cost|eternal ice}} 2500 {{Cost|marble}} 1500
+|{{Cost|	courage stone}} 750
+|15
+|{{Cost|exp}} 500
+|- style="background-color:#aadd99;"
+|'''Total'''
+|69:30:00
+|{{Cost|eternal ice}} 20,550
+{{Cost|frrainbow}} 5,500
+
+{{Cost|suntile}} 1,500
+
+{{Cost|marble}} 3,000
+
+{{Cost|cut stone}} 3,000
+
+{{Cost|	jewel}} 2,500
+|{{Cost|	resilience stone}} 1,045
+{{Cost|	knowledge stone}} 600
+
+{{Cost|	courage stone}} 1,000
+
+{{Cost|tenacity stone}} 210
+|
+|{{Cost|exp}} 3,620
+|}
+
+== Upgrade ==
+{| class="article-table"
+!Level
+!{{Cost|time}}
+!Cost
+!
+!{{Cost|worker}}
+!Income
+|-
+|1
+| colspan="5" |see Construction
+|-
+|2
+|3:00:00
+|{{Cost|eternal ice}} 900 {{Cost|marble}} 750
+|{{Cost|	resilience stone}} 150
+|10
+|??
+|-
+|3
+|4:00:00
+|{{Cost|eternal ice}} 1250 {{Cost|marble}} 900
+|{{Cost|	resilience stone}} 200
+|10
+|??
+|- style="background-color:#aadd99;"
+|'''Total'''
+|7:00:00
+|{{Cost|eternal ice}} 2150 {{Cost|marble}} 1650
+|{{Cost|	resilience stone}} 350
+|
+|??
+|}
+
+== Deals ==
+{| class="article-table"
+! rowspan="2" |{{Cost|time}}
+! rowspan="2" |{{Cost|worker}}
+! colspan="3" |Cost
+!
+|-
+!{{Cost|eternal ice}}
+!{{Cost|frrainbow}}
+!{{Cost|	resilience stone}}
+!Income
+|-
+|1:00:00
+|4
+|150
+|50
+|20
+|Sea Heart
+|-
+|2:00:00
+|5
+|300
+|75
+|30
+|Sea Cup
+|-
+|3:00:00
+|6
+|500
+|100
+|75
+|Sea Claws
+|}
+
+== Trivia ==
+* This monument is available only on {{Cost|island2|30px}}
+* Immovable Monument
+* All required stones can be found in [[The Bathyscaphe]] of [[Island of the Ancients]]  
+* The resilience stone {{Cost|	resilience stone}} appears later, when the quest named "[[Marble Fjord Quests#Magic Clearing|Magic Clearing]]" on [[Marble Fjord]] appears.  
+
+== Localization ==
+{{L10n|en = Athlantean Pantheon|fr = Pantheon atlante|de=Aslanten-Pantheon}}[[Category:Marble Fjord]]
+[[Category:Advanced Monument]]

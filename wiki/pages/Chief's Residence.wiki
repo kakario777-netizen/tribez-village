@@ -1,0 +1,671 @@
+{{Components}}
+
+[[File:Chief's Residence.Building|thumb|200x200px|none]]'''Chief's Residence.''' This is your house! Decorate and upgrade it, and get rewards! Click/tap [[Chief's Residence Quest|'''here''']] for quests.__TOC__
+
+==Requirements==
+*[[Level]]: 20
+*[[Main Building]]: Level 5 (available after mission)
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" align="center" |{{Cost|chief res lvl}}
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+!Requirements
+! colspan="4" scope="col" style="width:210px;" |Build / Upgrade Cost
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |3:00:00
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|lumber}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 12
+|{{cost|gem}} 6
+|-
+| align="center" |2
+| align="right" |Instant
+|Outhose, Ball, Rosebush
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 25
+| style="padding:6px 2px;" |{{cost|marble}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 500
+| style="padding:6px 2px 6px 12px;" |
+|
+|-
+| align="center" |3
+| align="right" |Instant
+|Pig Totem, Boombox, Birdhouse
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 50
+| style="padding:6px 2px;" |{{cost|sand}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 750
+| style="padding:6px 2px 6px 12px;" |
+|
+|-
+| align="center" |4
+| align="right" |Instant
+|Mailbox, Swimming Pool, Doghouse
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 80
+| style="padding:6px 2px;" |{{cost|sand}} 750
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,000
+| style="padding:6px 2px 6px 12px;" |
+|
+|-
+| align="center" |5
+| align="right" |Instant
+|Fountain, Garden Gnome, Lawn Mower
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 200
+| style="padding:6px 2px;" |{{cost|cut marble}} 1,500
+| style="padding:6px 2px;" |{{cost|starclay}} 1,000
+| style="padding:6px 2px 6px 12px;" |
+|
+|-
+| align="center" |6
+| align="right" |Instant
+|Ox Totem, Rug, Chaise Lounge
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 300
+| style="padding:6px 2px;" |{{cost|coral}} 1,250
+| style="padding:6px 2px;" |{{cost|starclay}} 1,500
+| style="padding:6px 2px 6px 12px;" |
+|
+|-
+| align="center" |7
+| align="right" |Instant
+|Bicycle, Radio, Umbrella
+|{{cost|tape measure}} 500
+|{{Cost|glass}} 1500
+|{{Cost|copper}} 1500
+|
+|
+|-
+| align="center"|8
+|Instant
+|Basketball Hoop, Laptop, Refrigerator
+|{{cost|tape measure}} 600
+|{{Cost|copper}} 1750
+|{{Cost|fabric}} 1500
+|
+|
+|-
+| align="center" |9
+|Instant
+|Owl Totem, Grill, TV
+|{{cost|tape measure}} 900
+|{{cost|paint}} 2000
+|{{cost|wool}} 1750
+|
+|
+|-
+| align="center" |10
+|Instant
+|Eagle Owl Totem, Kite, Air Conditioner
+|{{cost|tape measure}} 1500
+|{{cost|coal}} 3000
+|{{cost|polunarium}} 2000
+|
+|
+|-
+| align="center" |11
+|Instant
+|Ducky, Satellite Dash, Car
+|{{cost|tape measure}} 3000
+|{{cost|polunarium}} 3000
+|{{cost|moon graphite}} 3000
+|
+|
+|-
+| colspan="8" style="font-size:10px" |*To upgrade the Chief's Residence to the next level, the residence has to have the furnishings available at that level.
+|}
+
+=== Strategic Advice ===
+Build it up to level 2 then you will get the Pterodactyl chests showing up in there and you can open the free ones, once a day. They will sometimes pop out gems, so worth it. 
+
+Once the resources are all available to you and you have a well established game, then is the time to upgrade the Chief's Residence fully so that you open the cart of gems. Then, you will get gems and/or gem shards from that once or twice a week so long as you keep it repaired. And you want to gather the gold nuts to trade with Hermy the Younger for boosters.
+
+Tips from Mapho: Rewards from the Pterodactyl (he usually shows up every few hours, half the time you can watch an ad for his prizes) that don't fit in your workshop will be stored in your bag as overflow.  This means you can actually use having a full inventory to your advantage.  If you need a specific resource, and don't have it, the traditional strategy is to throw away your current inventory and keep trading until you finally get the drop you need.  ''This wastes a lot of resources for a lottery drop of things you might also need to toss!''  Use this strategy instead:  Keep inventory space full, and '''only''' collect from the Pterodactyl until that resource you need drops.  Once it shows up, toss 1 item from your warehouse, then pull the needed item out of your bag, and trade it in. Keep pulling and trading one at a time, and hopefully the next repair item will be something you already have in your warehouse.  Repairing the next item will give you enough room to trade some minions for more materials without having to throw anything more away.
+
+The rewards are the same, regardless of the types of resources traded, so talking to minions asking for difficult resources (without trading) will cause them to ask for something else.  They'll restart their timers of 5, 10, 15, and 30 minutes, so that you're not bleeding your difficult resources to build up your chief's residence.  They can all reward you with as little as 0 repair items too, so you might just be throwing resources away sometimes, so you might as well only trade when they ask for easy items, like wood or food, rather than polonium or starclay.  By stocking up with the Pterodactyl chests, I build up extras of any repair material I need, instead of throwing away endless materials when all of my repair items need the same thing and the minions are dropping everything but.  The Pterodactyl seems to show up every few hours with a free chest you can collect for watching an ad, and since you can store his drops in your bag, they always go towards future good use, even if you can't use them now, instead of the trash.  It seems random as to what (if anything) the minions will drop, and what material is needed to repair each broken item.
+
+This area is meant to be a resource sink. If you're like me and play for free and for fun, then prioritize resources towards the other areas of the game and walk to the finish line, rather than run.  The Pterodactyl's chest which has a chance to have free gems, so he's worth visiting a few times a day for that, and you can slowly progress towards the finish line only using resources that you're already abundant in.
+
+My personal strategy now to minimize excess resource spend and reduce the tossing of building materials:
+
+# Leave warehouse full most of the time
+# Rotate minions asking for difficult resources until I have at least 2-4 minions asking for easy resources (things I can replenish easily, like food, stone, wood, and not bothering with the ones that take several steps to make, like runestones or starclay.)
+# Collect from the Pterodactyl regularly
+# Select the highest Tape Measures{{cost|tape measure|30px}}  rewarding repair, and repair until you have enough free for to trade with a single minion without risk of losing the rewards. The reason you want to stay mostly full, is if you ever need to pull an item from your bag, you'll pull as many as you can hold.
+# I like to keep my warehouse close to full, because if you spend down your entire warehouse, and you suddenly need something from your bag, and you have 30 free space, you'll grab 30 items from your bag, or you'll need to wait until you've farmed up more resources before you pull from your bag again to be strategic, otherwise you're potentially opening yourself to eventually need to throw something away again.
+#Early on, I recommend visiting neighbors that can give you marble for your first house upgrade and getting to level 2 so the Pterodactyl shows up.  Then I did the warehouse expansion because 30 space isn't a lot to work with.  After that, you can rely on the Pterodactyl to eventually get you the drops you need to move onto the next repair to keep moving.  As you level up the house, the types of materials and quantities will increase, and I know eventually I got a 4th minion.
+Minions
+
+possible rewards and quantities are different per repair item.  getting no repair items as a reward is pretty common. Gear results in the smallest reward limit (typically only needs 3 to repair the lower level furnishings), screw and nails next, duct tape next, then battery, bolt highest possible limit.
+
+Level 1 - (2 or 3 minions) asks for wood, stone, food
+
+Level 2 - 3 minions. asks for the above and 20 marble (reward limit 3-5), 70 rainbow (reward limit 4-9), 200 stone (3-15), 20 lumber (3-5), 50 suntile (4, 6, 6, 8, 8, 9), 50 wood (3, 4, 4, 4, 5, 5)
+
+Level 5 - 4 minions, asks for all of the above and marble
+
+Level 6 - 5 minions, started asking for Coral, 20 jewels (reward quantity maxes at 3-5), 40 suntile (reward quantity maxes at 3-6), 50 starclay (4-9), 10 Runestone (3-5), 150 Frozen Rainbow (5-15), 60 Frozen Rainbow (3-6), 80 Runestone (4, 7, 7, 10, 10, 10)
+
+==Workshop==
+In order to store items to repair things, your residence has to have a Workshop. You start with a level 1 Workshop with a capacity of 30.
+
+Tape Measures {{cost|tape measure|30px}} and Golden Nuts{{Cost|golden nut|30px}} are stored in your inventory.
+{| class="article-table"
+|-
+! scope="col" width="10px" |Lvl
+! scope="col" width="158px" |Upgrade Cost
+! scope="col" |Capacity
+|-
+| align="center" |2
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 50
+| align="right" |40
+|-
+| align="center" |3
+| style="padding:6px 2px 6px 12px;" |{{cost|tape measure}} 100
+| align="right" |50
+|-
+| align="center" |4
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 150
+| align="right" |60
+|-
+| align="center" |5
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 200
+| align="right" |70
+|-
+| align="center" |6
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 300
+| align="right" |80
+|-
+| align="center" |7
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 500
+| align="right" |90
+|-
+| align="center" |8
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 650
+| align="right" |100
+|-
+| align="center" |9
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 1000
+| align="right" |110
+|-
+| align="center" |10
+| style="padding:6px 2px 6px 12px;" |{{Cost|tape measure}} 1500
+| align="right" |120
+|-
+| align="center" |11
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 20
+| align="right" |140
+|-
+| align="center" |12
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 25
+| align="right" |170
+|-
+| align="center" |13
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 30
+| align="right" |200
+|-
+| align="center" |14
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 35
+| align="right" |240
+|-
+| align="center" |15
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 40
+| align="right" |280
+|}
+
+==Resources==
+Resources can be found in these ways.
+*Batteries {{cost|battery}}, Bolts {{cost|bolt}}, Screws {{cost|screw}}, Nails {{cost|nails}}, Gears {{cost|gear}}, and Duct Tapes {{cost|duct tape}} can be obtained by trading resources (e.g. Wood, Marble, etc.) to villagers in your residence or buying at the store.
+*Tape Measures {{cost|tape measure}} are obtained by repairing furnishings in your residence. They can be used to build Furnishings for your residence.
+
+* Golden Nuts {{cost|golden nut}} are obtained from collecting income from furnishings in your residence. They can be used to buy stuff, like bonuses and buildings, when [[Hermy|Hermy the Younger]] arrives at your residence.
+
+* All of this resources can be randomly provided by the Pterodactyl  when  open its treasure.
+==Furnishings==
+When they are not broken, furnishings will give you some gold {{cost|gold}} and experience {{cost|exp}} in a certain period of time. Sometimes, they will also give you competition items, golden nuts {{cost|golden nut}}, and pet feed.
+{| class="article-table article-table-selected" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" |Image
+! scope="col" |Name
+! scope="col" |{{cost|chief res lvl}}
+! scope="col" |Cost
+!Rewards for
+reparation
+!Income when 
+building
+!Income time
+{{Cost|time}}
+|-
+| rowspan="2" |[[File:Chief.Residence.Porch|centre|thumb|53x53px]]
+| rowspan="2" |Porch
+|1
+|{{cost|furnish lvl}} 1 : nothing
+|{{cost|tape measure}} 1 - 2
+|??
+|00.10.00
+|-
+|
+|{{cost|furnish lvl}} 2 : ??
+|
+|
+|
+|-
+| rowspan="2" |[[File:Chief.Residence.Roof|centre|thumb|40x40px]]
+| rowspan="2" |Roof
+|1
+|{{cost|furnish lvl}} 1 : nothing
+|{{cost|tape measure}} 1 - 2
+|??
+|00.15.00
+|-
+|
+|{{cost|furnish lvl}} 2 : ??
+|
+|
+|
+|-
+| rowspan="2" |[[File:Chief.Residence.Fender.png|centre|thumb|50x50px]]
+| rowspan="2" |Fender
+|1
+|{{cost|furnish lvl}} 1 : nothing
+|{{cost|tape measure}} 1 - 2
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|0.30.00
+|-
+|7
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 300
+|{{cost|tape measure}} 1 - 14
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|0.30.00
+|-
+| rowspan="2" valign="center" |[[File:Chiefs.residence.outhouse|centre|51x51px]]
+| rowspan="2" valign="top" |Outhouse
+|1
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 5
+|{{cost|tape measure}} 1 - 3
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|1.00.00
+|-
+|7
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 450
+|{{cost|tape measure}} 1 - 17
+|{{Cost|exp}} 100 {{Cost|gold}} 1000
+{{Cost|golden nut}}
+|1.00.00
+|-
+| rowspan="2" valign="center" |[[File:Ball_tr.png|center|40px]]
+| rowspan="2" valign="top" |Ball
+|1
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 10
+|{{cost|tape measure}} 1 - 3
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|1.00.00
+|-
+|7
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 350
+|{{cost|tape measure}} 1 - 15
+|{{Cost|exp}} 100 {{Cost|gold}} 1000 
+|1.00.00
+|-
+| rowspan="2" valign="center" |[[File:Rosebush_tr.png|center|40px]]
+| rowspan="2" valign="top" |Rosebush
+|1
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 15
+|{{cost|tape measure}} 1 - 3
+|{{Cost|exp}} 3 {{Cost|gold}} 55
+|1.00.00
+|-
+|8
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 400
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 100 {{Cost|gold}}1000
+|1.00.00
+|-
+| rowspan="2" |[[File:Chief.Residence.PigTotem|centre|thumb|51x51px]]
+| rowspan="2" |Pig Totem
+|2
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 20
+|{{cost|tape measure}} 1 - 4
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|2.00.00
+|-
+|5
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 180
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|5.00.00
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.Boombox.png|center|40px]]
+| rowspan="2" valign="top" |Boombox
+|2
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 30
+|{{cost|tape measure}} 1 - 5
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|2.00.00
+|-
+|8
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 500
+|{{cost|tape measure}} 1 - 18
+|{{Cost|exp}} 200 {{Cost|gold}} 2000
+|2.00.00
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.Birdhouse.png|center|40px]]
+| rowspan="2" valign="top" |Birdhouse
+|2
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 40
+|{{cost|tape measure}} 1 - 6
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|2.00.00
+|-
+|8
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 550
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 200 {{Cost|gold}} 2000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.Mailbox.png|center|30px]]
+| rowspan="2" valign="top" |Mailbox
+|3
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 50
+|{{cost|tape measure}} 1 - 7
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|3.00.00
+|-
+|9
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 600
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 300 {{Cost|gold}} 3000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.SwimmingPool.png|center|50px]]
+| rowspan="2" valign="top" |Swimming Pool
+|3
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 40
+|{{cost|tape measure}} 1 - 8
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|3.00.00
+|-
+|9
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 650
+|{{cost|tape measure}} 1 - 21
+|{{Cost|exp}} 300 {{Cost|gold}} 3000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.Doghouse.png|center|50px]]
+| rowspan="2" valign="top" |Doghouse
+|3
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 70
+|{{cost|tape measure}} 1 - 9
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|3.00.00
+|-
+|9
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 700
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 300 {{Cost|gold}} 3000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.Fountain.png|center|40px]]
+| rowspan="2" valign="top" |Fountain
+|4
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 80
+|{{cost|tape measure}} 1 - 10
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|4.00.00
+|-
+|??
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 750
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 400 {{Cost|gold}} 4000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.GardenGnome.png|center|30px]]
+| rowspan="2" valign="top" |Garden Gnome
+|4
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 130
+|{{cost|tape measure}} 1 - 11
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|4.00.00
+|-
+|10
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 800
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 400 {{Cost|gold}} 4000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.LawnMower.png|center|50px]]
+| rowspan="2" valign="top" |Lawn Mower
+|4
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 150
+|{{cost|tape measure}} 1 - 12
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|4.00.00
+|-
+|10
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 850
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 400 {{Cost|gold}} 4000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.OxTotem.png|center|50px]]
+| rowspan="2" |Ox Totem
+|5
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 180
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|??
+|-
+|??
+|
+|
+|
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.Rug.png|center|50px]]
+| rowspan="2" valign="top" |Rug
+|5
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 200
+|{{cost|tape measure}} 1 - 14
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|5.00.00
+|-
+|9 ou 10
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 900
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 500 {{Cost|gold}} 5000
+|
+|-
+| rowspan="2" valign="center" |[[File:Chief.Residence.ChaiseLounge.png|center|50px]]
+| rowspan="2" valign="top" |Chaise Lounge
+|5
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 220
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|5.00.00
+|-
+|9 ou 10
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} 950
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} 500 {{Cost|gold}} 5000
+|
+|-
+| rowspan="2" |[[File:Chief.Residence.Bicycle.png|centre|thumb|51x51px]]
+| rowspan="2" |Bicycle
+|6
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 250
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|6.00.00
+|-
+|??
+|{{cost|furnish lvl}} 2:
+{{cost|tape measure}} 1000
+|{{cost|tape measure}} 1 - 16
+|{{Cost|exp}} 500 {{Cost|gold}} 5000
+|
+|-
+| rowspan="2" |[[File:Chief.Residence.Radio.png|centre|thumb|42x42px]]
+| rowspan="2" |Radio
+|6
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 350
+|{{cost|tape measure}} 1 - 17
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|6.00.00
+|-
+|??
+|{{cost|furnish lvl}} 2: {{cost|tape measure}} ??
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|[[File:Chief.Residence.Umbrella.png|centre|thumb|44x44px]]
+|Umbrella
+|6
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 400
+|{{cost|tape measure}} 1 - 18
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|6.00.00
+|-
+|[[File:Chief.Residence.BasketballHoop.png|centre|thumb|43x43px]]
+|Basketball Hoop
+|7
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 450
+|{{cost|tape measure}} 1 - 19
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|7.00.00
+|-
+|[[File:Chief.Residence.Laptop.png|centre|thumb|43x43px]]
+|Laptop
+|7
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 500
+|{{cost|tape measure}} 1 - 20
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|7.00.00
+|-
+|[[File:Chief.Residence.Refrigerator.png|centre|thumb|41x41px]]
+|Refrigerator
+|7
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 550
+|{{cost|tape measure}} 1 - 21
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|7.00.00
+|-
+||[[File:Chief.Residence.OwlTotem.png|centre|thumb|43x43px]]
+|Owl Totem
+|8
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 600
+|{{cost|tape measure}} 1 - 22
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|8.00.00
+|-
+|
+|Grill
+|8
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 750
+|{{cost|tape measure}} 1 - 23
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|8.00.00
+|-
+|
+|TV
+|8
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 800
+|{{cost|tape measure}} 1 - 24
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|8.00.00
+|-
+|
+|Eagle Owl Totem
+|9
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 850
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Kite
+|9
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 870
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Air Conditioner
+|9
+|{{cost|furnish lvl}} 1; {{cost|tape measure}} 900
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Ducky
+|10
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 950
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Satellite Dish
+|10
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 980
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Car
+|10
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 1000
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Scooter
+|11
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 1500
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Picnic Basket
+|11
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 2000
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|-
+|
+|Cart of Many Gems
+|11
+|{{cost|furnish lvl}} 1: {{cost|tape measure}} 2500
+|{{cost|tape measure}} 1 - ?
+|{{Cost|exp}} ?? {{Cost|gold}} ??
+|
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}}
+
+==Localization==
+{{l10n
+|en=Chief's Residence
+|ru=
+|de=Häuptlingshaus
+|fr=Residence du Chef
+|es=Casa del jefe
+|it=Casa del capo
+|zh={{tip|长官住所|Zhǎngguān zhùsuǒ}}
+|ko=족장의 저택
+|ja=
+|pt=
+}}
+[[Category:Chief's Residence]]
+[[Category:Island of the Ancients]]
+[[Category:Special object]]

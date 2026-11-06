@@ -1,0 +1,188 @@
+'''Ancestral Altar. '''Conduct a  ritual over {{Cost|stone}} stones and {{Cost|cut stone}} cut stones and get {{Cost|runestone}} Runestones!
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''<gallery>
+AncestralAltarRegular.jpg|Regular
+AncestralAltarRegularOnDeal.jpg|Regular on deal
+</gallery>
+
+==Requirements==
+*[https://tribez.fandom.com/wiki/Level Level]: 35
+*[https://tribez.fandom.com/wiki/Main_Building Main Building]: Level 8?
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |
+Lvl
+! scope="col" width="15px" align="center" |{{cost|level}}
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="158px" |Build / Upgrade Cost
+! scope="col" width="49px" |Income
+! scope="col" width="40px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |35
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 60
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |<br>
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="center" |??
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|food}} 500
+| style="padding:6px 2px;" |{{Cost|cut stone}} 1,000
+| style="padding:6px 2px;" |{{cost|runestone}} 350
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |3
+| align="center" |??
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|food}} 750
+| style="padding:6px 2px;" |{{Cost|cut stone}} 1,500
+| style="padding:6px 2px;" |{{cost|runestone}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="center" |??
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|food}} 1000
+| style="padding:6px 2px;" |{{Cost|cut stone}} 1,800
+| style="padding:6px 2px;" |{{cost|runestone}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|- style="background-color:#aadd99;"
+|'''Total'''
+|
+|19:30:00
+|colspan="4" | {{Cost|gem}} 60 {{Cost|food}} 2,250 {{Cost|cut stone}} 4,300 {{cost|runestone}} 1,600
+|{{cost|exp}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |
+Lvl
+! scope="col" width="70px" |Deal
+! scope="col" width="20px" align="center" |{{cost|time}}
+! colspan="3" scope="col" width="125px" |Cost
+! colspan="2" scope="col" width="84px" |Income
+! scope="col" width="71px" |Earn Rate*
+! scope="col" width="45px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 15
+| style="padding:6px 2px;" |{{cost|cut stone}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|runestone}} 26.6/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 60
+| style="padding:6px 2px;" |{{cost|cut stone}} 57
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|runestone}} 23.3/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 200
+| style="padding:6px 2px;" |{{cost|cut stone}} 180
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|runestone}} 22.2/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 550
+| style="padding:6px 2px;" |{{cost|cut stone}} 350
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|runestone}} 420
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+|{{cost|runestone}} 17.5/hr
+|{{cost|gem}} ??
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+{| cellspacing="1" cellpadding="1" dsr   " : [ 2303,4311,55,2]}
+|- startTagSrc   " : |- , autoInsertedEnd :true, dsr [ 4148,4308,2,0]}
+
+|}
+
+== Deal Analysis ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! rowspan="2" |Deal
+! rowspan="2" |{{cost|time}} (minutes)
+! rowspan="2" |Income
+{{cost|runestone}}
+! colspan="2" |Cost per {{cost|runestone}}
+! rowspan="2" |{{cost|runestone}} produced
+per minute
+|-
+!{{cost|stone}}
+!{{cost|cut stone}}
+|-
+|Quick
+|15
+|20
+|0.75*
+|0.6*
+|1.333<sup>#</sup>
+|-
+|Standard
+|60
+|70
+|0.857
+|0.814
+|1.167
+|-
+|Lengthy
+|180
+|200
+|1
+|0.9
+|1.111
+|-
+|Long-Term
+|480
+|420
+|1.309
+|0.833
+|0.875
+|-
+| colspan="6" style="font-size:10px" |* indicates the best return with respect to input cost.
+<nowiki>#</nowiki> indicates the best return with respect to time.
+|}
+
+==Trivia==
+*Size: {{Size|2x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{Cost|island1|30px}}, {{Cost|island2|30px}},{{Cost|island3|30px}}, {{Cost|island4|30px}}, {{Cost|island5|30px}}, {{Cost|island6|30px}}, {{Cost|island7|30px}}
+== Localization ==
+{{L10n|fr = Autel ancestral|en = Ancestral Altar|de = Altar der Ahnen|es = Altar ancestral|it = Altare avito}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]
+[[Category:Island of the Ancients]]
+[[Category:Halloween Update 2017]]
+[[Category:Info needed]]

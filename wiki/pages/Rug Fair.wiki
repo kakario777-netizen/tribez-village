@@ -1,0 +1,155 @@
+'''Rug Fair.''' These patterned rugs are selling like hotcakes<gallery>
+RugFairRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]] : 1
+* [[Main Building]] level : 1 
+== Construction ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" |Cost
+! colspan="3" width="75px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |2:30:00
+| style="padding:6px 2px;" |{{Cost|gem}} 60
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{Cost|happiness|20px}} 150
+|{{cost|gold}}250
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|{{cost|gem}}  ?
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px;" |{{Cost|food}}1250
+|{{Cost|gold}}2500
+|{{Cost|jewel}}500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |
+|
+|
+|{{cost|gem}} ?
+|-
+| align="center" |3
+| align="right" |
+| style="padding:6px 2px;" |
+|
+|
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |
+|
+|
+|
+|-
+| align="center" |4
+| align="right" |
+| style="padding:6px 2px;" |
+|
+|
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |
+|
+|
+|
+|}
+== Deals ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="38px" |{{cost|speed up}}    
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1750
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 3,500/hr
+|{{cost|gem}} 26
+|-
+| align="center" |2
+|Standard
+| align="right" |01:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |04:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 85
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gold}} 2,500/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |08:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|jewel}} 180
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 350
+|{{cost|gold}} 1,875/hr
+|{{cost|gem}} ??
+|-
+| colspan="9" |
+|}
+
+== Dedicated quests ==
+{| class="article-table"
+! width="180px" |Quest Title
+! width="230px" |Requirements to complete
+!Rewards
+!When it appears
+|-
+|[[File:Rug.fair.quest.png|left|thumb|40x40px]]Warmer Floor
+|
+# Order 4 Quick Deals at the Rug Fair
+# Collect income from the Rug Fair 5 times
+|{{cost|gold}} 500
+{{cost|exp}} 200
+
+{{cost|frrainbow}} 20
+|Upon building Rug Fair
+|-
+|[[File:Rug.fair.quest.png|left|thumb|40x40px]]Everybody's Soft Spot
+|
+# Order 3 Quick Deals at the Rug Fair
+# Order 2 Standard Deals at the Rug Fair
+|{{cost|gold}} 500
+{{cost|exp}} 200
+
+{{cost|gear}} 2
+|After completing Warmer Floor
+|-
+|
+|
+|
+|
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+== Localization ==
+{{L10n|en = Rug Fair|fr = Foire aux tapis|de = Teppichmesse|es = Alfombreria|it = Fiera di tappeti}}
+[[Category:Trade Buildings]]
+[[Category:Costs Gems]]

@@ -1,0 +1,374 @@
+Lady of the Seas seems to have appeared on October 26, 2017, during an event.
+[[File:ToTheRescue. event.26 octobre 2017|left|thumb|110x110px]]
+
+If the monsters, werewolves, ghosts and murlods have since disappeared, they unfortunately took with them the archives concerning this elegant lady. Only one statue remained and we have to restore it so that it helps us during our sea trips !!
+
+<gallery widths="185">
+LadyOfTheSeasPhase4.png|Phase 4
+LadyOfTheSeasLevel4.png|Restored - Level 4
+Yeti1.png|GRRRR
+Yeti1.png|GRRRR
+</gallery>
+
+It does effect only with [[Seafaring|'''Seafaring''']], not other progress in game ;)
+
+== Requirements ==
+2 quests in [[Island of the Ancients]] :must be completed : 
+[[File:Tree.of.dreaming.pre.quest.png|left|thumb|40x40px]]
+Moon Fairytale :
+
+1. Find 5 Moon Seedlings by ordering deals at the Sun Tree 
+(Can be skipped using 15 gems)
+
+2. Find 3 Moondust in the Airplane on the Island of the Ancients
+(Can be skipped using 15 gems)
+[[File:Tree.of.dreaming.quest.png|left|thumb|40x40px]]
+Dream come true :
+
+1. Build the Tree of Dreaming
+
+2. Order a Quick Deal at the [[Tree of Dreaming]]
+
+== Construction ==
+{| class="article-table"
+!Stage
+!{{cost|time}}
+! colspan="4" |Cost
+!Income
+! align="center" |{{cost|speed up}}
+|-
+|Stage 1
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 300
+| style="padding:6px 2px;" |{{Cost|frrainbow}} 500
+| style="padding:6px 2px;" |{{Cost|stone of comfort}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 5
+|{{Cost|exp}} 500
+|{{Cost|gem}} 2
+|-
+|Stage 2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 500
+| style="padding:6px 2px;" |{{cost|suntile}} 500
+| style="padding:6px 2px;" |{{cost|stone of duty}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 6
+|{{Cost|exp}} 600
+|{{Cost|gem}} 3
+|-
+|Stage 3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 750
+| style="padding:6px 2px;" |{{cost|marble}} 500
+| style="padding:6px 2px;" |{{cost|stone of defense}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 7
+|{{Cost|exp}} 700
+|{{Cost|gem}} 4
+|-
+|Quests
+| colspan="7" |Angry Ghosts
+Rest in Peace
+|-
+|Stage 4
+| align="right" |2:30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 800
+| style="padding:6px 2px;" |{{cost|cut marble}} 500
+| style="padding:6px 2px;" |{{cost|stone of defense}} 40
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 8
+|{{Cost|exp}} 800
+|{{Cost|gem}} 5
+|-
+|Stage 5
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 900
+| style="padding:6px 2px;" |{{cost|cut stone}} 1000 
+| style="padding:6px 2px;" |{{cost|stone of duty}} 100
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 9
+|{{Cost|exp}} 900
+|{{Cost|gem}} 6
+|-
+|Quest
+| colspan="7" |Murlod Stashes
+|-
+|Stage 6
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 1000
+| style="padding:6px 2px;" |{{cost|sand}} 1000
+| style="padding:6px 2px;" |{{Cost|stone of comfort}} 250
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 10
+|{{Cost|exp}}1000
+|{{Cost|gem}} 8 
+|-
+|Stage 7
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 1250
+| style="padding:6px 2px;" |{{Cost|frrainbow}} 1000
+| style="padding:6px 2px;" |{{cost|stone of defense}} 50
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 11
+|{{Cost|exp}} 1100
+|{{Cost|gem}}10 
+|-
+|Quests
+| colspan="7" |Smart Deal
+Fair Barter
+|-
+|Stage 8
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 1300
+| style="padding:6px 2px;" |{{cost|suntile}} 1000
+| style="padding:6px 2px;" |{{Cost|stone of comfort}} 350
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 12
+|{{Cost|exp}}1200
+|{{Cost|gem}}16
+|-
+|Stage 9
+| align="right" |9:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 1500
+| style="padding:6px 2px;" |{{cost|marble}}1000
+| style="padding:6px 2px;" |{{cost|stone of defense}} 65
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 13
+|{{Cost|exp}}1300
+|{{Cost|gem}}18
+|-
+|Quest
+| colspan="7" |Feast for the Belly
+|-
+|Stage 10
+| align="right" |10:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 1750
+| style="padding:6px 2px;" |{{cost|cut marble}} 1000
+| style="padding:6px 2px;" |{{cost|stone of duty}} 200
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 14
+|{{Cost|exp}}1400
+|{{Cost|gem}}20
+|-
+|Stage 11
+|11:00:00
+|{{Cost|runestone}}1800
+|{{cost|cut stone}}1500
+|{{cost|stone of defense}} 80
+|{{Cost|worker}}15
+|{{Cost|exp}}1500
+|{{Cost|gem}}22
+|-
+|Stage 12
+|12:00:00
+|{{Cost|runestone}}1900
+|{{cost|sand}}1500
+|{{Cost|stone of comfort}}500
+|{{Cost|worker}}15
+|{{Cost|exp}}1600
+|{{Cost|gem}} 24
+|-
+|Quest
+| colspan="7" |Business Talk
+|-
+|Stage 13
+|2:00:00
+|{{Cost|runestone}} 2000
+|{{Cost|frrainbow}} 1500
+|{{cost|stone of defense}} 100
+|{{Cost|worker}}15
+|{{Cost|exp}} 1700
+|{{Cost|gem}} 4
+|-
+|Stage 14
+|1:00:00
+|{{Cost|runestone}} 2300
+|{{cost|suntile}} 1500
+|{{cost|stone of duty}} 300
+|{{Cost|worker}}15
+|{{Cost|exp}} 1800
+|{{Cost|gem}} 2
+|-
+|Stage 15
+|00:30:00
+|{{Cost|runestone}}2500
+|{{cost|marble}}1500
+|{{Cost|stone of comfort}}750
+|{{Cost|worker}}15
+|{{Cost|exp}} 2000
+|{{Cost|gem}} 2
+|-
+|'''Total Restoration Cost'''
+|71.5 Hrs
+|{{Cost|runestone}}20,550
+|??
+|??
+|155
+|{{Cost|exp}} 18,100
+|{{Cost|gem}} 146
+|}
+
+== Upgrading ==
+{| class="article-table"
+!Level
+!{{cost|time}}
+! colspan="4" |Cost
+! align="center" |{{cost|speed up}}
+|-
+|Level 2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px 6px 12px;" |
+|{{Cost|gem}} 4
+|-
+|Level 3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 1750
+| style="padding:6px 2px;" |{{cost|cut stone}} 1000
+| style="padding:6px 2px;" |{{cost|stone of duty}} 750
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}}15
+|{{Cost|gem}} 8
+|-
+|Level 4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|runestone}} 2500
+| style="padding:6px 2px;" |{{cost|cut stone}} 1500
+| style="padding:6px 2px;" |{{cost|stone of duty}} 1000
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}}20
+|{{Cost|gem}} 16
+|-
+|Elite
+|{{Cost|gem}} 35
+| colspan="5" |Speed up contracts by 50%
+|-
+|Exclusive
+|{{Cost|gem}} ??
+|
+|
+|
+|
+|
+|}
+
+==Deals==
+{| class="article-table"
+!Level
+! align="center" |{{cost|time}}
+! colspan="4" |Cost
+!Income
+! align="center" |{{cost|speed up}}
+|-
+|1
+|30:00
+|{{Cost|runestone}}100
+| style="padding:6px 2px 6px 12px;" |{{Cost|stone of comfort}}50
+| style="padding:6px 2px;" |{{cost|stone of duty}} 35
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 5
+|Sailing [[ships]] 50% off resource cost
+|{{cost|gem}} ???
+|-
+|2
+|1.30.00
+|{{Cost|runestone}}300
+|{{cost|stone of duty}} 50
+|{{cost|stone of defense}}50
+|{{Cost|worker}}5
+|Sailing [[ships]] 50% off resource cost
+|{{cost|gem}} ???
+|-
+|3
+|4.00.00
+|{{Cost|runestone}} 500
+|{{cost|stone of defense}}40
+|{{Cost|stone of comfort}}100
+|{{Cost|worker}}5
+|Sailing [[ships]] 50% off resource cost
+|{{cost|gem}} ???
+|-
+|4
+|8.00.00
+|{{Cost|stone of comfort}} 300
+|{{cost|stone of duty}} 200
+|{{cost|stone of defense}}50
+|{{Cost|worker}}5
+|Sailing [[ships]] 50% off resource cost
+|{{cost|gem}} ??
+|}
+It give you 50% off RSS to sail to [[Islands of Seafaring]]
+
+== Lady of the Seas Dedicated Quests ==
+{| class="article-table"
+!
+Image
+!Title
+!When it appears
+!Actions 
+!Rewards
+|-
+|
+|Angry Ghosts
+| rowspan="2" |After Building Phase 3
+|Chase away 5 Ghosts
+|{{Cost|exp}} 350
+
+{{Cost|maracas}} 1
+|-
+|
+|Rest in Peace
+|
+# Find 7 Provider's Spears at the [[Trading Post]]
+# Find 3 Mogul's Cups from a [[Villa]]
+# Find 6 Builder's Hammers at the [[Stone Processing Mill]]
+|{{Cost|gold}} 2000
+
+{{Cost|exp}} 380
+|-
+|
+|Murlod Stashes
+|After building Phase 5
+|
+# Find 7 Strong Hard Hats in the Bushes
+# Find 5 Sharp Saws by cutting down Trees
+# Find 6 Reliable Chiesels in the [[Mysterious Cave]]
+|{{Cost|gold}} 1850
+
+{{Cost|exp}} 350
+|-
+|
+|Smart Deal
+| rowspan="2" |After Building Phase 7
+|
+# Order 7 Deals at the [[Marble Processing Mill]]
+# Trade 500 Cut Marble for Stones of Comfort
+|{{Cost|gold}} 2250
+
+{{Cost|exp}} 450
+|-
+|
+|Fair Barter
+|
+# Order 7 Deals at the [[Sun Tree]]
+# trade 500 Sun iles for Stones of Defense 
+|{{Cost|gold}} 2250
+
+{{Cost|exp}} 450
+|-
+|
+|Feast for the Belly
+|After Building Phase 9
+|
+# Find 4 Bowls of Berries by Deals on [[Patch|Patches]]
+# Find 5 Choco-Desserts by Deals at the [[Sweets Shop]]
+# Find 3 Savory Chickens by Deals at the [[Pig Farm]]
+|{{Cost|gold}} 2350
+|-
+|
+|Business Talk
+|After Building Phase 12
+|
+# Order 6 Deals at the [[Stone Processing Mill]]
+# Order 5 Deals at the [[Tree of Dreaming]]
+# Deliver 1000 [[Alchemy Lab|Frozen Rainbows]] to the Island of the Ancients
+|{{Cost|exp}} 450
+
+{{Cost|duct tape}} 1
+|}
+
+== Localization ==
+{{L10n|en = Lady of the Seas|fr = Dame des mers|de=Herrin der Meere}}
+[[Category:Wonder]]
+[[Category:Island of the Ancients]]
+[[Category:Seafaring]]

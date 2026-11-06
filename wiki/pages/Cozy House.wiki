@@ -1,0 +1,146 @@
+'''Cozy House.''' Great for anyone who appreciates comfort. Adds 2 villagers.
+<gallery width="250" orientation="[right]">
+CozyHouseLevel1.png|right|Level 1
+CozyHouseLevel2.png|right|Level 2
+CozyHouseLevel3.png|right|Level 3
+CozyHouseLevel4.png|right|Level 4
+CozyHouseLevelElite.png|right|Elite
+CozyHouseLevelExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 12
+*[[Main Building]]: Level 3
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:190px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|lumber}} 80
+| style="padding:6px 2px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 80
+| style="padding:6px 2px;" |{{cost|exp}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|lumber}} 20
+| style="padding:6px 2px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 2px;" |{{cost|exp}} 60
+|
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|lumber}} 30
+| style="padding:6px 2px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 2px;" |{{cost|exp}} 60
+|
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|lumber}} 30
+| style="padding:6px 2px;" |{{cost|gold}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 2px;" |{{cost|exp}} 60
+|
+|{{cost|gem}} ??
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+|{{cost|gold}} 50 /hr
+|-
+| align="center" |2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 30
+|{{cost|gold}} 100 /hr
+|-
+| align="center" |3
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 40
+|{{cost|gold}} 150 /hr
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+|{{cost|gold}} 200 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Tax Collection
+|-
+| align="center" |1
+|Tablet with Symbols (100%), Parcel (30%), Horn (10%)
+|Tablet with Symbols (20%), Holiday Doll (20%), Christmas Socks (25%)
+|-
+| align="center" |2
+|Tablet with Symbols (40%), Parcel (30%), Horn (10%), Christmas Socks (25%)
+|Tablet with Symbols (20%), Holiday Doll (20%), Christmas Socks (25%)
+|-
+| align="center" |3
+|Tablet with Symbols (40%), Parcel (30%), Horn (10%), Christmas Socks (25%)
+|Tablet with Symbols (20%), Holiday Doll (20%), Christmas Socks (25%)
+|-
+| align="center" |4
+|Tablet with Symbols (40%), Parcel (30%), Horn (10%), Christmas Socks (25%)
+|Tablet with Symbols (20%), Holiday Doll (20%), Christmas Socks (25%)
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Cozy House
+|ru=Уютный дом
+|de=Gemütliches Haus
+|fr=Maison douillette
+|es=Casa acogedora
+|it=Casa accogliente
+|zh={{tip|舒适的房子|Shūshì de fángzi}}
+|ko=아늑한 집
+|ja=居心地のいい家
+|pt=Casa aconchegante
+}}
+[[Category:Houses]]

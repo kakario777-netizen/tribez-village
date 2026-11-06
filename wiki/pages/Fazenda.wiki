@@ -1,0 +1,118 @@
+'''Fazenda.''' Sophisticated, elite accommodations for only the wealthiest! Designed by a well known architect from the exotic land of Prasillia. Adds 1-4 villagers.
+<gallery>
+FazendaLevel4.png|Level 4
+FazendaLevelElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 48
+*[[Main Building]]: Level ??
+*[[File:Fazenda Items Quest.PNG|left|thumb|50px]]{{Cost|island1 |30px}} [[Island of the Ancients Quests|Quest]]: The Interior of the Fazenda<br />Find 5 Carpets at [[Hotel]]<br />Find 5 Feather Pillows at [[Trading Post]]<br />Find 4 Padlocks at [[Coliseum]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:200px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |16:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|wool}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 35,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 32
+|-
+| align="center" |2
+| align="right" |10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 675
+| style="padding:6px 2px;" |{{cost|wool}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 15,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 20
+|-
+| align="center" |3
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 945
+| style="padding:6px 2px;" |{{cost|wool}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 25,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} 16
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1650
+| style="padding:6px 2px;" |{{cost|wool}} 1000
+| style="padding:6px 2px;" |{{cost|gold}} 35,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| align="left" |{{cost|gem}} ??
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 62 /hr
+|-
+| align="center" |2
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 75 /hr
+|-
+| align="center" |3
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gold}} 100 /hr
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 350
+| align="left" |{{cost|gold}} 125 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}}  {{cost|island3|30px}} {{cost|island4|30px}}{{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Fazenda
+|ru=
+|de=Hazienda
+|fr=Fazenda
+|es=Hacienda
+|it=Hacienda
+|zh={{tip|庄园牧场|Zhuāngyuán mùchǎng}}
+|ko=대농장
+|ja=
+|pt=
+}}
+{{L10n|en = |ko = }}
+[[Category:Houses]]

@@ -1,0 +1,158 @@
+'''Caravan. '''You can find anything at the caravan, and always at the excellent price!<gallery>
+CaravanRegular.jpg|Regular
+</gallery>
+==Requirements==
+*[[Level]]: 36
+*[[Main Building]] Level: ??
+
+*Adds {{cost|happy}} 160
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |40:00
+|style="padding:6px 2px 6px 12px;"|
+|style="padding:6px 2px;"|
+|style="padding:6px 2px;"|{{Cost|gem}} 45
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|{{cost|gem}} 2
+|-
+| align="center" |2
+| align="right" |40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|starclay}} 2,000
+|style="padding:6px 2px;"|{{Cost|gold}} 40,000
+|style="padding:6px 2px;"|{{Cost|food}} 1,700
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|starclay}} 2,250
+|style="padding:6px 2px;"|{{Cost|gold}} 80,000
+|style="padding:6px 2px;"|{{Cost|food}} 1,800
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|{{cost|gem}} 2
+|-
+| align="center" |4
+| align="right" |1:30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|starclay}} 2,500
+|style="padding:6px 2px;"|{{Cost|gold}} 99,000
+|style="padding:6px 2px;"|{{Cost|food}} 1,900
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|{{cost|gem}} 3
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="90px" |Earn Rate
+! width="40px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gold}} 7,500/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 65
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 600
+|{{cost|gold}} 4,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 700
+|{{cost|gold}} 4,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+|{{cost|gold}} 3,125/hr
+|{{cost|gem}} ??
+|-
+| style="font-size:10px" colspan="9" |
+|}
+
+==Caravan Quests==
+When a Caravan has been built, then  quests appears.
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Southern Guests"
+|[[File:Caravan.quest.png|left|40px]] Southern Guests
+|
+#Build a Caravan
+#Upgrade the Caravan to level 4
+#Order 10 Long-Term Deals at the Caravan
+|{{Cost|gold}} 250<br/>{{Cost|exp}} 250
+|After the construction of the Caravan has finished
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*[[Wishes|Wish]] Cost: {{Cost|starclay}} 3 Reward {{Cost|gold}} 500 {{Cost|exp}} ??
+*Maximum number per island: ''unlimited''
+*Added within [[December 2014 Update]]
+*Satisfy a [[File:Caravan.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Caravan.wish.png]] wish for {{Cost|starclay}} 3 to get a reward of {{Cost|gold}} 500 and {{Cost|exp}} ?.
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Caravan
+|ru=
+|de=Handelszeit
+|fr=Caravane
+|es=Caravana
+|it=Bazar
+|zh={{tip|商用车|Shāngyòng chē}}
+|ko=대상
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

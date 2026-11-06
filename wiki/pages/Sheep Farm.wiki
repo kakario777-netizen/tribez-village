@@ -1,0 +1,147 @@
+'''Sheep Farm''' produces {{cost|wool}} Wool from {{Cost|food}} food and {{Cost|milk}} milk.
+
+<gallery>
+SheepFarmRegular.jpg|Regular
+SheepFarmElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 48
+*[[Main Building]]: Level 11
+*Purchase territory 18
+*Dispel the fog by performing ritual on the idol [https://tribez.fandom.com/wiki/Farmer's_Bay#Territories territory 20] (quest)
+*Complete the quest <nowiki>''</nowiki>[[Farmer's Bay Quests|Shearing Has Begun]]<nowiki>''</nowiki>, after it is complete, Sheep farm will be available to both restore and build. 
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:60px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |16:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 20k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 32
+|-
+| align="center" |2
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|fabric}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|fabric}} 1,200
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 25k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 12
+|}
+Restoring sheep farm's ruins on territory #18 costs: 
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 874
+| style="padding:6px 2px;" |{{cost|fabric}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 12
+|{{cost|time}} 16 h
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="3" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:75px;" |Income
+! scope="col" style="width:75px;" |Earn Rate
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|milk}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 450
+|{{cost|wool}} 60/hr
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Standard
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|milk}} 35
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|wool}} 93.3/hr
+|{{cost|gem}} 39
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|milk}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 160
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 700
+|{{cost|wool}} 106.6/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|milk}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|wool}} 240
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+|{{cost|wool}} 120/hr
+|{{cost|gem}} ??
+|-
+| colspan="10" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 6
+*Available on these islands: {{cost|island8|30px}}
+*To get this building, you have to complete these series of quests found in [[Farmer's Bay Quests#Dairy Farm and Sheep Quests|this]] section. (Except for accumulating Wool, and building series of decos in that section)
+
+==Localization==
+{{l10n
+|en=Sheep Farm
+|ru=
+|de=Schafsfarm
+|fr=Élevage de moutons
+|es=Granja de ovejas
+|it=Allevamento di pecore
+|zh={{tip|养羊场|Yǎngyáng chǎng}}
+|ko=양 농장
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Farmer's Bay]]

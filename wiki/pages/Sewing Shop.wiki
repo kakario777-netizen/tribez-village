@@ -1,0 +1,131 @@
+'''Sewing Shop. '''Take orders for clothes for all the villagers and earn great profits!<gallery>
+SewingShopRegularOnDeal.png|right|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 43
+*[[Main Building]] Level: ??
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19" |Lvl
+! width="32" |{{cost|time}}
+! width="168" colspan="4" |Cost
+! width="75" colspan="2" |Reward
+! width="38" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 35k
+| style="padding:6px 2px;" |{{cost|fabric}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 10
+|-
+| align="center" |2
+| align="right" |2:15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,650
+| style="padding:6px 2px;" |{{cost|gold}} 20k
+| style="padding:6px 2px;" |{{cost|fabric}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 5
+|-
+| align="center" |3
+| align="right" |2:24:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{cost|gold}} 40k
+| style="padding:6px 2px;" |{{cost|fabric}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 5
+|-
+| align="center" |4
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|gold}} 60k
+| style="padding:6px 2px;" |{{cost|fabric}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 6
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19" |Lvl
+! width="70" |Deal
+! width="43" |{{cost|time}}
+! width="74" colspan="2" |Cost
+! width="81" colspan="2" |Income
+! width="85" |Earn Rate
+! width="45" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |6:40
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 85
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|gold}} 90,000/hr
+|{{cost|gem}} 59
+|-
+| align="center" |2
+|Standard
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 280
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 24k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 250
+|{{cost|gold}} 72,000/hr
+|{{cost|gem}} 126
+|-
+| align="center" |3
+|Lengthy
+| align="right" |40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 35k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 52,500k/hr
+|{{cost|gem}} 148
+|-
+| align="center" |4
+|Long-Term
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 1,280
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 42k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 750
+|{{cost|gold}} 31,500/hr
+|{{cost|gem}} ??
+|-
+| style="font-size:10px" colspan="9" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*[[Wish]] Cost: {{cost|fabric}} 5 Reward: {{cost|gold}} 1,300 {{cost|exp}} 300
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Sewing Shop
+|ru=
+|de=Schneiderladen
+|fr=Atelier de confection
+|es=Tienda de costura
+|it=Sartoria
+|zh={{tip|裁缝店|Cáiféngdiàn}}
+|ko=재봉점
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

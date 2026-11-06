@@ -1,0 +1,150 @@
+'''Starclay Factory''' produces {{cost|starclay}} Starclay from {{Cost|cut marble}}, {{Cost|sand}} and {{Cost|food}}.
+<gallery width="250" orientation="[right]">
+StarclayFactory.png
+StarclayFactoryElite.png|Elite
+StarclayFactoryEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 38
+*[[Main Building]]: Level 8
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find 5 Magnets by arranging Long-Term deals at the [[Stone Processing Mill]]
+**Find 5 Telescopes by arranging any deals at [[Hotel]]
+**Find 3 Antennae by arranging Long-Term deals at the [[Lumber Mill]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:70px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 35,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 45,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 55,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:15px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:85px;" |Income
+! scope="col" style="width:77px;" |Earn Rate*
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 70
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 300
+|{{cost|starclay}} 15/hr
+|{{cost|gem}} 8
+|-
+| align="center" |2
+|Standard
+| align="right" |40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 90
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|starclay}}15/hr
+|{{cost|gem}} 16
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|starclay}}12.5/hr
+|{{cost|gem}} 20
+|-
+| align="center" |4
+|Long-Term
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|cut marble}} 270
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 450
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 90
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|starclay}} 9/hr
+|{{cost|gem}} 36
+|-
+| colspan="11" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} 
+*Added within [[December 2014 Update]] 
+
+== Strategies ==
+* In most situations, starclay is not easy to produce. You need to have a number of sand pits and marble mines to produce starclay. And don't forget you also need cut marble.
+* Since it doesn't produce starclay in high amounts, it is not advised to order deals on Dish Shop or any other starclay-cost buildings that generate gold, such as [[Caravan]] and [[Sculptor]] except if you want to complete quest referring to those buildings since you are netting negative amount of gold because the gold cost to produce items that are needed to produce starclay costs much gold than the gold generated by these buildings.
+* Building decos made of starclay is not advised, unless you need it, since it costs a lot starclay for low happiness cost.
+
+==Localization==
+{{l10n
+|en=Starclay Factory
+|ru=
+|de=Sternenlehmfabrik
+|fr=Fabrique d'argilétoile
+|es=Taller de Arcilla estela
+|it=Fabbrica di argilla stellare
+|zh={{tip|星星粘土工厂|Xīngxīngniántǔ gōngchǎng}}
+|ko=스타클레이 공장
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Island of the Ancients]]
+[[Category:Marble Fjord]]
+[[Category:Mystery Shore]]

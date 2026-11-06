@@ -1,0 +1,128 @@
+''Ancient shell''
+
+'''Ancient Shell''' helps you to open treasures when [[Seafaring]].
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+
+The in-game description on this definitely needs work.  When you active one of the deals, you can then go to your "Activated effects" and see how much time you have left.  While the Antique Shell deal last, if you go to Seafaring, you'll see that half of the islands now sparkle. Sparkling islands give 30% more treasure if you "Set sail!" on that island.  It seems that all the deals "sparkle" 50% of the islands and sparkling  islands give 30% more treasure.  The only thing the more expensive deals you is a longer timer in "Activated effects".<gallery>
+Ancient Shell.Seafaring|Ancient Shell
+</gallery>
+
+== Requirements ==
+* Level : ??
+* Main Building : ??
+* Quest to unlock : ??
+
+==Construction==
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="height: 100px;"
+|-
+! scope="col" width="20px" |Lvl
+! align="center" scope="col" width="20px" |{{cost|time}}
+! colspan="3" scope="col" width="158px" |Build / Upgrade Cost
+!{{Cost|worker}}
+! scope="col" width="30px" |Income
+! align="center" scope="col" width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|suntile}}500
+| style="padding:6px 2px;" |{{Cost|nacre}}1,9k
+| style="padding:6px 2px;" |{{Cost|gold}}10k
+| style="padding:6px 12px 6px 2px;" |4
+|
+|
+|-
+| align="center" |2
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|suntile}}400
+| style="padding:6px 2px;" |{{Cost|nacre}}1,6k
+| style="padding:6px 2px;" |{{Cost|gold}}7,5k
+| style="padding:6px 12px 6px 2px;" |4
+|
+|
+|-
+| align="center" |3
+| align="right" |16:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|suntile}}450
+| style="padding:6px 2px;" |{{Cost|nacre}}1,8k
+| style="padding:6px 2px;" |{{Cost|gold}}9,0k
+| style="padding:6px 12px 6px 2px;" |4
+|
+|
+|-
+| align="center" |4
+| align="right" |18:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|suntile}}600
+| style="padding:6px 2px;" |{{Cost|nacre}}2,5k
+| style="padding:6px 2px;" |{{Cost|gold}}12,0k
+| style="padding:6px 12px 6px 2px;" |4
+|
+|}
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! rowspan="2" width="19px" |Lvl
+! rowspan="2" width="60px" |Deal
+! rowspan="2" align="center" width="50px" |{{cost|time}}
+! colspan="3" width="92px" |Cost
+!Income
+! rowspan="2" align="center" width="35px" |{{cost|speed up}}
+|-
+!{{Cost|food}}
+!{{Cost|nacre}}
+!{{Cost|worker}}
+!?
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |800
+|900
+| style="padding:6px 12px 6px 2px;" |2
+|
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |1000
+|1200
+| style="padding:6px 12px 6px 2px;" |3
+|
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |1200
+|1800
+| style="padding:6px 12px 6px 2px;" |4
+|
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |1400
+|3000
+| style="padding:6px 12px 6px 2px;" |6
+|
+|{{cost|gem}} ??
+|}
+
+All deals open 50% of the treasury.
+
+== Trivia ==
+* Size: ?? 
+* Available on {{Cost|island1|40px}}
+
+== Dedicated quests ==
+
+==<nowiki/>==
+
+== Localization ==
+{{L10n|en = Ancient Shell|fr = Carapace antique}}
+[[Category:Island of the Ancients‏‎]]
+[[Category:Seafaring]]
+[[Category:Special object]]
+[[Category:Info needed]]

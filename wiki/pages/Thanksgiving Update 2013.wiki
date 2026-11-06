@@ -1,0 +1,253 @@
+[[File:thanksgiving.update.banner.png|center|670px]]
+''Available for Android Nov 28th 2013, v1.53''
+[[File:thanksgiving.update.icon.png|140px|right]]
+
+==Introduction==
+*Android launch on 11.28.13 and has {{cost|time}} 10 Day Duration, must be at least {{cost|level}} Level 10 to participate.
+*The natives are celebrating Turkey Day! Help them build a Big Brazier so they can cook up a delicious turkey!
+*Dont Miss Black Friday -- a day of promotional sales and unique discounts like no other!
+**A huge fair will be held on this day
+
+==What's New!==
+*New [[NPCs|NPC]] - [[Paolu]] (chef traveling the world)
+*Theres a new building at the store -- the [[Turkey Farm]]!
+
+==New Quests! for [[Island of the Ancients]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="195px"|Quest Title
+! scope="col" width="305px"|Requirements to Complete
+! scope="col" width="75px"|Rewards
+! scope="col" width="125px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Big.brazier.quest.png|60px|left]] Assemble the components of a Big Brazier
+|1. Find [[File:BigTurkeyDay.Crossbeams.png|25px]] 5 Crossbeams by<br />Ordering Deals in the [[Patch|Fields]]<br />2. Find [[File:BigTurkeyDay.BrazierComponents.png|25px]] 6 Brazier Components by Ordering Deals in the [[Ancient Bar]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 600<br />{{cost|marble}} 30
+|After Thanksgiving Update
+|-
+|[[File:select.firewood.quest.png|60px|left]]Find firewood and a spit for the Big Brazier
+|1. Find 10 bundles of Select Firewood by ordering deals in the [[Forester's Hut]]<br />2. Find [[File:BigTurkeyDay.Spit.png|25px]] 4 Spits by ordering deals<br />at the [[Lumber Mill]]
+|{{cost|gold}} 1,800<br />{{cost|exp}} 750<br />{{cost|lumber}} 75<br /><span title="Big Brazier">[[File:big.brazier.png|30px]] 1*</span>''
+|After assembling the Components of Big Brazier
+|-
+|[[File:Find.products.to.cook.big.turkey.quest.png|60px|left]] Find products to cook the Big Turkey
+|1. Find 8 Bowls of Spices by ordering deals in the [[Trading Post]]<br />2. Find 5 servings of Cranberry Sauce by ordering deals at the [[Bathhouse]] <br />
+|{{cost|gold}} 2,000<br />{{cost|exp}} 900<br />{{cost|cut stone}} 50
+|After finding firewood and a spit for the Big Brazier
+|-
+|[[File:Big.turkey.quest.png|60px]] Big Turkey
+|1. Find 3 Whole Turkeys by ordering deals at [[Dino's Lair]]<br/> 2. Find 10 servings of Veggies for Stuffing by ordering deals in the [[Patch|Fields]] <br />
+|{{cost|gold}} 2,500<br />{{cost|exp}} 1,000<br />{{cost|sand}} 40
+|After finding firewood and a spit for the Big Brazier
+|-
+|[[File:Big.brazier.png|60px|left]] Prep the Big Brazier to roast the turkey
+|1. Prep the Big Brazier to roast the Turkey<br />''(will require all items from Big Turkey)''<br />''(roasting the turkey takes {{cost|time}} 24:00:00)''
+|{{cost|gold}} 3,500<br />{{cost|exp}} 1,500<br />{{cost|marblepro}} 150<br />{{cost|coral}} 100
+|After finding all items
+|-
+|colspan="6" style="font-size:10px;"|[[File:Big.brazier.png|25px]] *Big Brazier is placed into [[Warehouse]]. You'll need to place it out on your island.
+|}
+
+==Big Turkey Bake ==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 405px;"
+|-
+! scope="col" width="50px"|Lvl
+! scope="col" width="55px"|{{cost|time}}
+! scope="col" width="300px"|{{cost|houseincome|35px}}
+|-
+|align=center|1
+|align=right|24:00:00
+|align=left|{{cost|gold}} 500-750 {{cost|exp}} ?? {{cost|cut stone}} 10-100<br />{{cost|marble}} 10-100 {{cost|sand}} 5-50 {{cost|coral}} 5-50
+|-
+|align=center|2
+|align=right|24:00:00
+|??
+|}
+For items received, this may vary. Exact quantity or range not yet determined.<br />
+
+Big Turkey acts likes a Berry or Coffee Tree - collect items, then initiate another 24 hour cycle.
+It is not yet known if the Big Turkey will reamin permanently or remains for a limited time only.
+
+It would appear after the event it will Cost: {{cost|food}} 2,000 {{cost|lumber}} 500 {{cost|gold}} 10,000 to Roast!
+
+==Black Friday Deals ''(ENDED)''==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 375px;"
+|-
+! scope="col" width="30px"|Image
+! scope="col" width="195px"|Name
+! scope="col" width="75px"|-70% Price
+! scope="col" width="75px"|Original Price
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|{{cost|copper}}
+|300 Copper
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|glass}}
+|200 Glass
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|paint}}
+|200 Paint
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|coral}}
+|300 Coral
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|marblepro}}
+|200 Cut Marble
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|sand}}
+|500 Sand
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|marble}}
+|300 Marble
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|stone}}
+|500 Stone
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|worker}}
+|15 Guest Workers
+|{{cost|gem}} 6
+|{{cost|gem}} <s> 20 </s>
+|-
+|{{cost|lumber}}
+|300 Lumber
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|brick}}
+|240 Cut Stone
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|{{cost|food}}
+|2000 Food
+|{{cost|gem}} 15
+|{{cost|gem}} <s> 50 </s>
+|-
+|[[File:Turkey.farm.png|25px]]
+|[[Turkey Farm]] ''{{new}}''
+|{{cost|gem}} 12
+|{{cost|gem}} <s> 40 </s>
+|-
+|[[File:Sun.lounger.png|25px]]
+|[[Decos|Sun Lounger]]
+|{{cost|gem}} 4
+|{{cost|gem}} <s> 15 </s>
+|-
+|[[File:Swimming.pool.png|25px]]
+|[[Decos|Swimming Pool]]
+|{{cost|gem}} 6
+|{{cost|gem}} <s> 20 </s>
+|-
+|[[File:Fountain.png|25px]]
+|[[Decos|Fountain]]
+|{{cost|gem}} 3
+|{{cost|gem}} <s> 9 </s>
+|-
+|[[File:Pond.png|25px]]
+|[[Decos|Pond]]
+|{{cost|gem}} 4
+|{{cost|gem}} <s> 14 </s>
+|-
+|[[File:Pagoda.png|25px]] 
+|[[Pagoda]] ''{{new}}''
+|{{cost|gem}} 12
+|{{cost|gem}} <s> 40 </s>
+|-
+|[[File:Dojo.quest.png|25px]]
+|[[Dojo]] ''{{new}}''
+|{{cost|gem}} 13
+|{{cost|gem}} <s> 45 </s>
+|-
+|[[File:Gazebo.png|25px]]
+|[[Decos|Gazebo]]
+|{{cost|gem}} 5
+|{{cost|gem}} <s> 17 </s>
+|-
+|[[File:Ice.hill.png|25px]]
+|[[Decos|Ice Hill]]
+|{{cost|gem}} 7
+|{{cost|gem}} <s> 25 </s>
+|-
+|[[File:Expensive.house.quest.png|25px]]
+|[[Expensive House]]
+|{{cost|gem}} 9
+|{{cost|gem}} <s> 30 </s>
+|-
+|[[File:Dinopark.quest.png|25px]]
+|[[DinoPark]]
+|{{cost|gem}} 12
+|{{cost|gem}} <s> 40 </s>
+|-
+|[[File:Athletes.area.quest.png|25px]]
+|[[Athletes' Arena]]
+|{{cost|gem}} 12
+|{{cost|gem}} <s> 40 </s>
+|-
+|[[File:Mill.quest.png|25px]]
+|[[Mill]]
+|{{cost|gem}} 6
+|{{cost|gem}} <s> 20 </s>
+|-
+|[[File:Scarecrow.png|25px]]
+|[[Decos|Scarecrow]]
+|{{cost|gem}} 3
+|{{cost|gem}} <s> 9 </s>
+|-
+|[[File:Berry.bush.quest.png|25px]]
+|[[Berry Bush]]
+|{{cost|gem}} 6
+|{{cost|gem}} <s> 20 </s>
+|-
+|[[File:Trampoline.quest.png|25px]]
+|[[Trampoline]]
+|{{cost|gem}} 7
+|{{cost|gem}} <s> 25 </s>
+|}
+
+==In Game Dialogue==
+Aurora: ''"Chief, Big Turkey Day is coming! The villagers want to celebrate it on the Island of the Ancients. Help them!"''<br/>
+Aurora: ''"Our villagers love Big Turkey Day!"''<br/>
+Aurora: ''"Let's help them celebrate it properly by preparing a big turkey!"''<br/>
+Aurora: ''"We won't make it without your help!"''<br/>
+Paolu : ''"Good day! My name is Paolu. I am a chef, traveling the world in search of new recipes."''<br/>
+Paolu : ''"I heard about the Big Turkey holiday, and I just couldn't stay away!"''<br/>
+Aurora : ''"Well met, Paolu! We could definitely use some help!"''<br/>
+Paolu : ''"Please, allow me to take part in preparing this special dish!"''<br/>
+Paolu : ''"For starters, let's build as big a brazier as we can, and stock up on select firewood as well!"''<br/>
+Aurora: ''"I had no idea that a dish's taste begins with selection of firewood!"''<br/>
+
+Activates quest "Assemble the components of a Big Brazier"
+Paolu: To truly cook a big turkey, you need a big brazier!
+
+==Trivia==
+*Players will receive {{cost|gem}} 1 free gem for loading the game today.
+*This update will require new downloads from the GI server for each island.
+*The [[Idol]] ''(mysterious obelisk)'' in the New Expansion Area on [[Marble Fiord]] is now accessible.
+**Quest chain can be found here [[Halloween_Update_2013#New_Quests.21_for_Marble_Fiord|Halloween Update - New Quests for Marble Fiord]]
+[[Category:Update]]
+[[Category:Quests]]

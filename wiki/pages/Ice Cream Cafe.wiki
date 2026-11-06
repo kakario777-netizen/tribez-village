@@ -1,0 +1,135 @@
+'''Ice Cream Cafe. '''A fun and profitable business! Make delicious Ice Cream from fresh milk!<gallery>
+IceCreamCafeRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]] Level: 11
+*{{Cost|island1|30px}} [[Island of the Ancients Quests|Quest]]: Ice Cream Salesman's Kit
+**Find 5 Ice Cream Spoons at [[Dish Shop]]
+**Find 5 Waffle Cones at [[Hotel]]
+**Find 5 Bowls of Sweet Syrup at [[Sweets Shop]]
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 35,000
+| style="padding:6px 2px;" |{{cost|starclay}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 10
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+| style="padding:6px 2px;" |{{cost|gold}} 20,000
+| style="padding:6px 2px;" |{{cost|starclay}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{cost|gold}} 40,000
+| style="padding:6px 2px;" |{{cost|starclay}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 8
+|-
+| align="center" |4
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|gold}} 60,000
+| style="padding:6px 2px;" |{{cost|starclay}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 10
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="85px" |Earn Rate
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 75
+|{{cost|gold}} 12,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 45
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7 k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 250
+|{{cost|gold}} 7,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 8,333/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 45 k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 750
+|{{cost|gold}} 9,000/hr
+|{{cost|gem}} ??
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*[[Wish]] Cost: {{cost|milk}} 7 Reward: {{cost|gold}} 1000 {{cost|exp}} ??
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Ice Cream Cafe
+|ru=
+|de=Eisdiele
+|fr=Café glacier
+|es=Heladeria
+|it=Gelateria
+|zh={{tip|冰激凌屋|Bīngjīlíng wū}}
+|ko=아이스크림 카페
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

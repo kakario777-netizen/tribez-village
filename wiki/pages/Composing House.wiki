@@ -1,0 +1,137 @@
+'''Composing House.''' Provides accommodation for one worker. When it is upgraded to level 5, it may produce {{cost|treble clef}} Treble Clefs along with its regular profit!
+<gallery width="250" orientation="[right]">
+ComposingHouseLevel1.jpg|Level 1
+ComposingHouseLevel2.png|Level 2
+ComposingHouseLevel3.jpg|Level 3
+ComposingHouseLevel4.jpg|Level 4
+ComposingHouseLevelElite.png|Elite
+ComposingHouseLevelExclusive.png|Exclusive
+</gallery>
+==Requirements==
+*[[Level]]: 50
+*[[Main Building]]: Level 12
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:190px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|treble clef}} 50
+| style="padding:6px 2px;" |{{cost|gold}} 500k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30
+| style="padding:6px 2px;" |{{cost|exp}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|gem}} 6
+|-
+| align="center" |2
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|treble clef}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 700K
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|treble clef}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 1.2M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 14
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,100
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|treble clef}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 1.5M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 16
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 6
+|-
+| align="center" |5
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|treble clef}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 1.7M
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 18
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1.200
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|{{cost|treble clef}} 1r
+|{{cost|gem}} 8
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:75px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{cost|gold}} 266.7/hr
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 900
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{cost|gold}} 300/hr
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{cost|gold}} 333.3/hr
+|-
+| align="center" |4
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,100
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 120
+| align="left" |{{cost|gold}} 366.7/hr
+|-
+| align="center" |5
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{cost|gold}} 400/hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Maximum number per island: 3
+*Dedicated quests appears after Conservatories quests (when Conservatories are built), they are a little different according to the islands.
+*once upgraded to level 5 this structure can produce treble clefs in addition to standard benefits[[File:Treble clef.PNG|none|thumb|27x27px]]
+
+== Localization ==
+{{l10n
+|en=Composing House
+|ru=
+|de=Komponistenhaus
+|fr=Maison musicale
+|es=Casa del músico
+|it=Casa musicale
+|zh={{tip|作曲室|Zuòqǔ shì}}
+|ko=작곡실
+|ja=
+|pt=
+}}[[Category:Houses]]

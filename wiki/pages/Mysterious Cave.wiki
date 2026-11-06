@@ -1,0 +1,64 @@
+'''Mysterious Cave '''is the first [[Anomalies|anomalie]] you can explore [[File:cave.quest.png|right]]
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]]: Level 1
+
+==Exploration==
+*Initial Explore: {{cost|time}} 4:00:00 {{cost|food}} 100 {{cost|gold}} 800 {{cost|worker}} 1 - {{cost|speed up}} Speed Up! {{cost|gem}} 2
+**Income: {{cost|exp}} 10
+*Explore: {{cost|time}} 1:00:00 {{cost|food}} 40 {{cost|gold}} 100 {{cost|worker}} 1
+**Income: {{cost|exp}} 10 
+**Competition Keys 
+**Competition Items 
+*A second Mysterious Cave present in [[Ancestors' Atoll]] costs different resources to explore:
+** First exploration: {{Cost|food}} 500 {{Cost|gold}} 5,000 {{Cost|starclay}} 100 {{Cost|worker}} 1 {{Cost|time}} 30:00
+**Exploration: {{Cost|food}} 100 {{Cost|gold}} 1000 {{Cost|starclay}} 20 {{Cost|worker}} 1 {{Cost|time}} 20:00
+
+==Quest Items==
+*On Initial Explore:
+**Dino's Egg (100%)
+*On Explore:
+**Dino's Egg (100%)
+**Shimmering Mushroom (30%)
+**Clown mask (25%)
+**Damage Analyzer (20%)
+**Waterskin (100%)
+**Theatrical Mask (30%)
+**Spacious Thermos (30%)
+**Mysterious Mask (40%)
+**Boomerang (30%)
+**Small brush (10%)
+**Stairs (30%)
+**Old jug (25%)
+**Shower pouf (20%)
+**Construction measuring tape (15%)
+**Lever (10%)
+**Airship's anchor (20%)
+**Wedding ring (15%)
+**Sulfur (20%)
+**Gift Basket (20%)
+
+==Trivia==
+*Size: {{size|2x2}}
+*Can be found on these islands: {{cost|island1|50px}} {{cost|island2|50px}} {{cost|island3|50px}} {{cost|island4|50px}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Mysterious Cave
+|ru={{tip|Таинственная пещера|Tainstvennaya peshchera}}
+|de=Geheimnisvolle Höhle
+|fr=Grotte mystérieuse
+|es=Cueva misteriosa
+|it=Cava misteriosa
+|zh={{tip|神秘洞穴|Shénmì Dòngxué}}
+|ko={{tip|신비한 동굴|Sinbihan Dong-gul}}
+|ja={{tip|謎の洞窟|Nazo no Dōkutsu}}
+|pt=Caverna misteriosa
+}}
+[[Category:Advanced Monument]]
+[[Category:Island of the Ancients]]
+[[Category:Marble Fjord]]
+[[Category:Mystery Shore]]
+[[Category:Ancestors' Atoll]]

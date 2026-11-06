@@ -1,0 +1,31 @@
+'''Aurora''' is one of the non-playable characters (or [[NPCs|NPC]]) in [[Main Page|The TribeZ.]] She is the daughter of Summer Wind, chief of the neighboring tribe. She is tasked with verifying that you are indeed the one sent to them by the Spirits!<gallery widths="185">
+Aurora.jpg
+Aurora.big.png
+SnowAurora.png
+Valentine's Day Aurora.png|Valentine's Day Aurora 2021
+Spring_Aurora.png
+</gallery>
+
+==In Game Dialogue==
+===Congratulation===
+"How wonderful, oh, Wise One."<br/ >
+"How do you manage to do this?"<br/ >
+"It came out so great!"<br/ >
+"The tribe is grateful to you."<br/ >
+
+===Greetings===
+"Greetings!"<br/ >
+"Chief, you're back with us!"<br/ >
+"We have to work really hard."<br/ >
+===Neutral===
+"We happen to try to please the Chief."<br/ >
+"Great job, Chief!"<br/ >
+"It's such a wonderful morning, isn't it?"<br/ >
+===Wait===
+"You need to try later."<br/ >
+"We do not know what to do with this."<br/ >
+"We have to work really hard."(not enough resources)<br/ >
+"We do not have the required building." (building required)<br/ >
+"The time for this hasn't come yet." (level required)<br/ >
+"There is something else you need to do." (quest required)<br/ >
+[[Category:NPC]]

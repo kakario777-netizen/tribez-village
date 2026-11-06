@@ -1,0 +1,359 @@
+== Quests for [https://tribez.fandom.com/wiki/Islands_of_Seafaring Islands of Seafaring] ==
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Visit Athlantis"
+|[[File:Ship.quest.png|left|40px]] O Captain! My Captain!
+|
+#Visit the [[Islands of Seafaring]]
+|{{Cost|gold}} 5,000<br />{{Cost|exp}} 1,000
+|Upon reaching level 28
+|- id="Coconut Docks"
+|[[File:Ship.quest.png|left|40px]] Coconut Docks
+|
+#Build a [[Ships|Ship]] at [[Islands of the Athlantis#Port|Port]]
+''Note: Build Grace Canoe''
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Visit Athlantis|<span style="color:#3A3A3A">O Captain! My Captain!</span>]]
+|- id="A Favorable Wind"
+|[[File:Seafaring.island.quest.png|left|40px]] A Favorable Wind
+|
+#Dispatch a ship to [[Islands of Seafaring#Coconut Land|Coconut Land]]
+|{{cost|sailing exp}} 5<br />{{Cost|powerbearer}} 1
+|After [[Athlantean Quests#Coconut Docks|<span style="color:#3A3A3A">Coconut Docks</span>]]
+|- id="Legacy of the Ancients"
+| [[File:Seafaring.profit.quest.png|left|thumb|40x40px]]Legacy of the Ancients
+|
+#Collect profits from [[Islands of the Athlantis#Coconut Land|Coconut Land]]
+|{{cost|sailing exp}} 9
+|After A Favorable Wind
+|-
+|[[File:Seafaring.spirit.lighthouse.up.quest.png|left|thumb|40x40px]]Eye of the Owl
+|
+# Restore the [[Islands of the Athlantis#Spirit Lighthouse|Spirit Lighthouse]]
+|{{cost|sailing exp}} 5
+{{Cost|powerbearer}} 23
+|After Legacy of the Ancients
+|- id="Through the Fog"
+|[[File:Athlantis.expand.to.area.quest.png|left|40px]] Through the Fog (Appears in standard islands)
+|
+#Unlock [[Islands of Seafaring|territory]]: Two Twins
+|{{Cost|gold}} 5,000<br />{{Cost|exp}} 1,000
+|After [[Athlantean Quests#Visit Athlantis|<span style="color:#3A3A3A">O Captain! My Captain!</span>]]<span style="color:#3A3A3A"> (If it doesn't appear, travel to another island and return here)</span>
+|-
+|[[File:Seafaring.expand.to.area.quest.png|left|40px]]To distant shores! (Appears in I[[Islands of Seafaring|slands of Seafaring]])
+|
+# Unlock [[Islands of Seafaring|territory]]: Two Twins
+|{{cost|sailing exp}} 5
+|After Eye of the Owl
+|-
+|[[File:Athlantis.expand.to.area.quest.png|left|40px]]Athlantean Triangle (Appears in standard islands)
+|
+# Unlock [[Islands of Seafaring|territory]]: Azure Sea
+|{{Cost|gold}} 5,000
+{{Cost|exp}} 1,000
+|After unlocking Two twins [[Islands of Seafaring|territory]]
+|-
+|[[File:Athlantis.expand.to.area.quest.png|left|40px]]Explore Two Twins [[Islands of Seafaring|Territory]]
+|
+# Explore Two Twins [[Islands of Seafaring|Territory]]
+|{{cost|sailing exp}} 5
+{{Cost|powerbearer}} 15
+|After To distant shores!
+|-
+|[[File:Seafaring.port.up.quest.png|left|thumb|40x40px]]Sailing Far
+|
+# Upgrade the [[Islands of the Athlantis#Port|Port]] to level 2
+|{{cost|sailing exp}} 5
+{{Cost|powerbearer}} 15
+|After exploring Two Twins [[Islands of Seafaring|territory]]
+|-
+|[[File:Ship.quest.png|left|40px]]Pitched Sides
+|
+# Build a ship at the [[Islands of the Athlantis#Port|Port]]
+''Note: Build Whale Canoe''
+|{{cost|sailing exp}} 5
+|After Sailing Far
+|-
+|[[File:Seafaring.island.quest.png|left|40px]]Smell of the Sea
+|
+# Dispatch a ship to the Dancing Island
+# Dispatch a ship to the Green Forests
+|{{cost|sailing exp}} 5
+{{Cost|powerbearer}} 5
+|After Pitched Sides
+|-
+|[[File:Mermaid.treasure.quest.png|left|thumb|40x40px]]Are you worthy?
+|
+# Get the mermaid's treasure
+|{{cost|sailing exp}} 5
+{{cost|converter}} 5
+|When mermaid treasure appears for the first time
+|-
+|[[File:Converter.quest.png|left|thumb|40x40px]]Come in!
+|
+# Find 5 Converters by exploring the Green Forests
+# Find 15 Powerbearers by exploring Dancing island or Coconut island
+|{{cost|sailing exp}} 5
+|After dispatching a ship to one of the islands in Smell of the Sea quest
+|-
+|[[File:Seafaring.warehouse.up.quest.png|left|40px]]Unloading
+|
+# Upgrade the Warehouse to level 2
+|{{cost|sailing exp}} 5
+|After dispatching a ship to one of the islands in Smell of the Sea quest
+|-
+|[[File:Seafaring.island.quest.png|left|40px]]Dancing on the Waves
+|
+# Dispatch a ship to Coconut Island
+|{{cost|sailing exp}} 5
+{{Cost|powerbearer}} 5
+|After Unloading
+|-
+|[[File:Seafaring.island.quest.png|left|40px]]Dig Deeper!
+|
+# Upgrade Coconut Island to level 3
+|{{cost|sailing exp}} 5
+|After Unloading
+|-
+|[[File:Seafaring.island.quest.png|left|40px]]Seas' Storm
+|
+# Dispatch a ship to Coconut Island
+# Dispatch a ship to Dancing Island
+|{{cost|sailing exp}} 10
+|After Dancing on the Waves
+|-
+|[[File:Seafaring.warehouse.up.quest.png|left|40px]]Who lives under the sea?
+|
+# Upgrade the Warehouse to level 3
+|{{cost|sailing exp}} 5
+|After Seas' Storm
+|-
+|[[File:Seafaring.treasure.quest.png|left|thumb|40x40px]]Unprecedented Adventure
+|
+# Dispatch a ship to the island where the treasure is buried
+''Note: This quest is optional and time limited''
+|{{cost|sailing exp}} 5
+|After Who lives under the sea
+|-
+|[[File:Sailing.skill.quest|left|thumb|40x40px]]Lord of the Oceans
+|
+# Increase your sailing skill to level 5
+''Note: This quest still appear even if you were unable to complete Unprecedented Adventure within the time''
+|{{cost|sailing exp}} 5
+|After Unprecedented Adventure ''(see note)''
+|-
+|[[File:Seafaring.spirit.lighthouse.up.quest.png|left|thumb|40x40px]]Gifted Navigator
+|
+# Upgrade the Spirit Lighthouse to level 2
+|{{cost|sailing exp}} 5
+|After Lord of the Oceans
+|- id="Adventure Calls"
+|[[File:Seafaring.expand.to.area.quest.png|left|40px]] Adventure Calls
+|
+#Unlock [[Islands of Seafaring|territory]]: Azure Sea
+#Explore [[Islands of Seafaring|territory]]: Azure Sea
+|{{cost|sailing exp}} 5
+|After Gifted Navigator
+|-
+|[[File:Seafaring.expand.to.area.quest.png|left|40px]]Fortune, Honor, Glory! (Appears in standard islands)
+|
+# Unlock [[Islands of Seafaring|territory]]: Ocean's Edge
+|{{Cost|gold}} 5,000
+{{Cost|exp}} 1,000
+|After Athlantean Triangle
+|- id="Packing for the Road"
+|[[File:Seafaring.island.quest.png|left|40px]] Packing for the Road
+|
+#Dispatch a ship to [[Islands of Seafaring|Dino's Head]]
+#Dispatch a ship to the [[Islands of Seafaring|Mountain Range]]
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Adventure Calls|<span style="color:#3A3A3A">Adventure Calls</span>]]
+|- id="Sea Calls!"
+|[[File:Seafaring.port.up.quest.png|left|40px]] Sea Calls!
+|
+#Upgrade the [[Islands of the Athlantis#Port|Port]] to level 3
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Packing for the Road|<span style="color:#3A3A3A">Packing for the Road</span>]]
+|- id="More Trophies are always a good thing"
+|[[File:Seafaring.warehouse.up.quest.png|left|40px]] More Trophies are always a good thing
+|
+#Upgrade the [[Islands of the Athlantis#Warehouse|Warehouse]] to level 4
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Packing for the Road|<span style="color:#3A3A3A">Packing for the Road</span>]]
+|-
+|[[File:Seafaring.island.quest.png|left|40px]]Courageous Sailors
+|
+# Order 5 deals on Clouds over the Sea island
+# Collect profits from [[Islands of the Athlantis#Ptero.27s Tail|Petro's Tail Island]] 8 times
+|{{Cost|gold}} 2,500
+|After completing secret resources on Island of the Ancients
+|-
+|[[File:Ship.quest.png|left|40px]]Dreams of the Sea
+|
+# Build a [[Ships|Ship]] at [[Islands of the Athlantis#Port|Port]]
+|{{cost|sailing exp}} 5
+|After Sea Calls!
+|- id="Loose sails!"
+|[[File:Seafaring.island.quest.png|left|40px]] Loose sails!
+|
+#Dispatch a ship to [[Islands of the Athlantis#Dancing Island|Dancing Island]] three times
+#Dispatch a ship to the [[Islands of the Athlantis#Green Forests|Green Forests]] twice
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#More Trophies are always a good thing|<span style="color:#3A3A3A">More Trophies are always a good thing</span>]]
+|- id="Further Development"
+|[[File:Seafaring.warehouse.up.quest.png|left|40px]] Further Development
+|
+#Upgrade the [[Islands of the Athlantis#Warehouse|Warehouse]] to level 5
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Loose sails!|<span style="color:#3A3A3A">Loose sails!</span>]]
+|- id="Temple of Wisdom"
+|[[File:Temple.of.wisdom.quest.png|left|40px]] Temple of Wisdom
+|
+#Build a [[Temple of Wisdom ]]on any of the Ancient Islands
+#Unlock [[Islands of Seafaring|territory]]: The Triplet
+#Dispatch a ship to the House of Wisdom
+|{{cost|sailing exp}} 50
+|After [[Athlantean Quests#Dreams of the Sea|<span style="color:#3A3A3A">Dreams of the Sea</span>]]
+|- id="Leviathan Island!"
+|[[File:Seafaring.leviathan.island.quest.png|left|40px]] Leviathan Island!
+|
+#Dispatch a ship to go see the Leviathan Island
+''Limited within an hour. Cost: ''{{cost|ship}}''2 ''{{cost|food}}''100 ''{{cost|marble}}''50 ''{{cost|suntile}}50 {{cost|cut stone}}50 {{cost|lumber}}50. ''Income: ''{{cost|sailing exp}}''15 ''{{cost|converter}}''3 ''{{cost|powerbearer}}''1 ''{{cost|astroscope}}''6 ''{{cost|star chart}}''10 ''{{cost|coin}}''3000''
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Further Development|<span style="color:#3A3A3A">Further Development</span>]]
+|- id="Secrets of the Sea"
+|[[File:Seafaring.profit.quest.png|left|40px]] Secrets of the Sea
+|
+#Collect 5 profits from the Athlantean Islands
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Further Development|<span style="color:#3A3A3A">Further Development</span>]]
+|- id="Ancient Tentacles"
+|[[File:Seafaring.kraken.quest.png|left|40px]] Ancient Tentacles
+|
+#Banish the kraken controlling the Athlantean Island. ''Cost: ''{{cost|ship}}''2 ''{{cost|food}}''350 ''{{cost|suntile}}''190 ''{{cost|cut stone}}''110 ''{{cost|stone}}''140 ''{{cost|lumber}}''110''
+|{{cost|sailing exp}} 5
+|After [[Athlantean Quests#Secrets of the Sea|<span style="color:#3A3A3A">Secrets of the Sea</span>]]
+|-
+|[[File:Sailing.skill.quest|left|thumb|40x40px]]Experienced Sailor
+|
+# Increase your sailing skill to level 10
+# Upgrade the Spirit Lighthouse to level 3
+|{{cost|sailing exp}} 10
+|After [[Athlantean Quests#Secrets of the Sea|<span style="color:#3A3A3A">Secrets of the Sea</span>]]
+|- id="Wonder of Wonders"
+|[[File:Seafaring.expand.to.area.quest.png|left|40px]] Wonder of Wonders
+|
+#Unlock territory: Ocean's Edge
+|{{cost|sailing exp}} 10
+|After [[Athlantean Quests#Secrets of the Sea|<span style="color:#3A3A3A">Secrets of the Sea</span>]]
+|- id="Locating the Unusual"
+|[[File:Seafaring.island.quest.png|left|40px]] Locating the Unusual
+|
+#Dispatch a ship to [[Islands of the Athlantis#Ptero's Tail|Ptero's Tail]] five times
+#Dispatch a ship to the [[Islands of the Athlantis#Phoenix Feather|Phoenix Feather]] five times
+|{{cost|sailing exp}} 10
+|After [[Athlantean Quests#Wonder of Wonders|<span style="color:#3A3A3A">Wonder of Wonders</span>]]
+|-
+|[[File:Seafaring.warehouse.up.quest.png|left|40px]]Bathyscaphe Garage
+|
+# Upgrade the [[Islands of the Athlantis#Warehouse|Warehouse]] to level 7
+|{{cost|sailing exp}} 10
+|After Locating the Unusual
+|-
+|[[File:Seafaring.port.up.quest.png|left|40px]]Mysteries of the Ocean
+|
+# Upgrade the [[Port]] to level 4
+# Build a ship at the [[Port]]
+|{{cost|sailing exp}} 10
+|After Bathyscaphe Garage
+|-
+|
+|
+|
+|
+|-
+|more quests will be updated soon...
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+== Quests for [[Pegasus]] ==
+They have different titles and are presented by different [[NPCs]] but appear to be the same on all islands.
+{| class="article-table"
+!
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|-
+|[[File:Pegasus.quest.png|centre|thumb|40x40px]]
+|
+|
+# Build a Pegase
+# Upgrade the Pegase to level 4
+# Conclude 5 long-term deals at Pegase
+|{{Cost|gold}} 5000
+
+{{Cost|exp
+}} 1000
+|when territory n ° 9 reached and released on the [[Islands of Seafaring]]
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|}
+
+== Quests for [[Temple of Wisdom]] ==
+They have different titles and are presented by different [[NPCs]] but appear to be the same on all islands.
+{| class="article-table"
+!
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|-
+|
+|
+|
+* Build a temple of Wisdom
+* Upgrade it to level 4
+* Conclude 5 long-term deals at the Temple of Wisdom
+|{{Cost|gold}} 5000
+
+{{Cost|exp
+}} 1000
+|??
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|}
+__FORCETOC__
+[[Category:Quests]]
+[[Category:Seafaring]]

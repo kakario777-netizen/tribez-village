@@ -1,0 +1,515 @@
+Build these '''Production Buildings''' to generate food, wood, stone and other resources.[[File:Industry_active.png|right]]
+
+==Production Building Options==
+{| class="article-table" style="width: 650px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" style="width:40px"| Image
+! scope="col" style="width:155px"| Structure
+! scope="col" style="width:155px"| Resource Produced
+! scope="col" style="width:255px"| Resources Required
+!Cost to Construct/Upgrade
+!Available on
+|-
+|[[File:Patch.quest.png|40px]]
+|[[Patch]]
+|{{cost|food}} Food
+|{{cost|gold}} Gold
+|{{cost|gold}} Gold
+|All islands except [[Marble Fjord]] Fisherman's Cove
+|-
+|[[File:Foresters.hut.quest.png|40px]]
+|[[Forester's Hut]]
+|{{cost|wood}} Wood
+|{{cost|gold}} Gold
+|{{cost|food}} Food
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Berry.bush.quest.png|40px]]
+|[[Berry Bush]]
+|{{cost|food}} Food
+|
+|{{cost|gem}} Gems
+|All islands except Fisherman's Cove
+|-
+|[[File:Warehouse.quest.png|40px]]
+|[[Warehouse]]
+|Stores main Resources
+|
+|{{cost|wood}} Wood (Levels 1 & 2)<br />{{cost|lumber}} Lumber (Level 3)<br />{{cost|gem}} Gems (Level 4 to Level 7)
+|All islands
+|-
+|[[File:E6AD0DEF-352B-44C2-91CB-ADBF1D39DA6B.JPG|thumb|left|40x40px]]
+|[[Rice Field]]
+|{{cost|food}} Food
+|
+|{{cost|gem}} Gems
+|All islands except Fisherman's Cove
+|-
+|[[File:Quarry.quest.png|40px]]
+|[[Quarry]]
+|{{cost|stone}} Stone
+|{{cost|gold}} Gold
+|{{cost|wood}} Wood
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Coffee.tree.quest.png|40px]]
+|[[Coffee Tree]]
+|{{cost|food}} Food
+|
+|{{cost|gold}} Gold
+|All islands except Marble Fjord, Piedmont Lands, Fisherman's Cove
+|-
+|[[File:WishingTree.png|thumb|left|40px]]
+|[[Wishing Tree]]
+|Various
+|{{cost|dino egg}} Dino Eggs
+|{{cost|gem}} Gems
+|All islands except Fisherman's Cove
+|-
+|[[File:Lumber.mill.quest.png|40px]]
+|[[Lumber Mill]]
+|{{cost|lumber}} Lumber
+|{{cost|wood}} Wood and<br />{{cost|food}} Food
+|{{cost|stone}} Stone
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Sun.tree.quest.png|40px]]
+|[[Sun Tree]]
+|{{Cost|suntile}} Sun Tile
+|{{cost|lumber}} Lumber, {{cost|wood}} Wood and {{cost|food}} Food
+|{{cost|lumber}} Lumber
+|Only on Island of the Ancients
+|-
+|[[File:5FBADEC0-59F3-4F73-9ECA-FA939C5C555A.JPG|thumb|left|40px]]
+|[[Orange Tree]]
+|{{cost|food}} Food
+|
+|{{cost|gem}} Gems
+|All islands except Fisherman's Cove
+|-
+|[[File:Stone.processing.mill.quest.png|40px]]
+|[[Stone Processing Mill]]
+|{{cost|cut stone}} Cut Stone
+|{{cost|stone}} Stone and<br />{{cost|food}} Food
+|{{cost|lumber}} Lumber
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Pig.farm.quest.png|40px]]
+|[[Pig Farm]]
+|{{cost|food}} Food
+|{{cost|gold}} Gold
+|{{cost|lumber}} Lumber
+|All islands except Fisherman's Cove
+|-
+|[[File:Turkey.farm.png|40px]]
+|[[Turkey Farm]]
+|{{cost|food}} Food
+|{{cost|gold}} Gold
+|{{cost|gem}} Gems
+|All islands except Fisherman's Cove
+|-
+|[[File:Alchemy.lab.snow.quest.png|40px]]
+|[[Alchemy Lab]]
+|{{cost|frrainbow}} Frozen Rainbow and {{Cost|rbshaving}} Rainbow Shavings
+|{{cost|suntile}} Sun Tiles and<br />{{cost|cut stone}} Cut Stone
+|{{cost|suntile}} Sun Tiles, {{cost|cut stone}} Cut Stone, and {{cost|frrainbow}} Frozen Rainbow (for Levels 2, 3 & 4)
+|Only on Marble Fjord
+|-
+|[[File:Zeppelin.harbor.quest.png|40px]]
+|[[Zeppelin Harbor]]
+|Provides {{cost|zeppelin}} Airships
+|
+|{{cost|cut stone}} Cut Stone
+|All islands except Fisherman's Cove
+|-
+|[[File:Apiary.quest.png|40px]]
+|[[Apiary]]
+|{{cost|food}} Food
+|{{cost|gold}} Gold
+|{{cost|gem}} Gems
+|All islands except Fisherman's Cove
+|-
+|[[File:Marble.pit.quest.png|40px]]
+|[[Marble Pit]]
+|{{cost|marble}} Marble
+|{{cost|gold}} Gold
+|{{cost|cut stone}} Cut Stone
+|Marble Fjord, Mystery Shore, Ancestors' Atoll, Murlod Island, Alien Shore
+|-
+|[[File:Quest.faceting.shop|left|thumb|40x40px]]
+|[[Faceting Shop]]
+|{{Cost|jewel}} Jewels
+|{{cost|marble}} Marble and<br />{{cost|frrainbow}} Frozen Rainbows
+|{{cost|marble}} Marble and<br />{{cost|frrainbow}} Frozen Rainbows and
+{{Cost|jewel}} Jewels
+|Only on Island of the Ancients
+|-
+|[[File:Ice.factory.quest|left|thumb|40x40px]]
+|[[Ice Factory]]
+|{{Cost|eternal ice}} Eternal Ice
+|{{Cost|food}} Food, {{Cost|wood}} Wood and {{Cost|lumber}} Lumber
+|{{Cost|food}} Food, {{Cost|lumber}} Lumber and {{Cost|eternal ice}} Eternal Ice (for levels 2-4)
+|Only on Marble Fjord
+|-
+|[[File:Sand.pit.quest.png|40px]]
+|[[Sand Pit]]
+|{{cost|sand}} Sand
+|{{cost|gold}} Gold
+|{{cost|cut stone}} Cut Stone
+|Only on Mystery Shore
+|-
+|[[File:Marble.processing.quest.png|40px]]
+|[[Marble Processing Mill]]
+|{{cost|cut marble}} Cut Marble
+|{{cost|marble}} Marble, {{cost|sand}} Sand and {{cost|food|20px}} Food
+|{{cost|marble}} Marble
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:AncestralAltarRegular.jpg|left|thumb|40x40px]]
+|[[Ancestral Altar]]
+|{{cost|runestone}} Runestone
+|[[File:CostStone.png|left|thumb|24x24px]]Stone and [[File:CostCutStone.png|left|thumb|24x24px]]CutStone
+|{{cost|gem}} Gems
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Nacre.factory.quest.png|left|thumb|38x38px]]
+|[[Nacre Factory]]
+|[[File:CostNacre.png|left|thumb|24x24px]]Nacre
+|Stones from [[The Bathyscaphe]]
+|??
+|All islands except Marble Fjord, Farmers Bay, Fisherman's Cove
+|-
+|[[File:Tree.of.dreaming.quest.png|40px]]
+|[[Tree of Dreaming]]
+|{{cost|runestone}} Runestone
+|{{cost|stone}} Stone and<br />{{cost|cut stone}} Cut Stone
+|{{cost|cut stone}} Cut Stone
+|Only on Island of the Ancients
+|-
+|[[File:Starclay.factory.quest.png|left|40px]]
+|[[Starclay Factory]]
+|{{cost|starclay}} Starclay
+|{{cost|sand}} Sand, {{cost|cut marble}} Cut Marble and {{cost|food}} Food
+|{{cost|sand}} Sand (Level 1)<br />{{cost|starclay}} Starclay (Levels 2, 3 & 4)
+|Only on Island of the Ancients, Marble Fjord and Mystery Shore
+|-
+|[[File:Coral.mining.quest.png|40px]]
+|[[Coral Mining]]
+|{{cost|coral}} Coral
+|{{cost|marble}} Marble<br />and {{cost|gold}} Gold
+|{{cost|cut marble}} Cut Marble
+|Only on Ancestors' Atoll
+|-
+|[[File:Mill.quest.png|40px]]
+|[[Mill]]
+|{{cost|food}} Food
+|
+|{{cost|gem}} Gems
+|All islands except Marble Fjord, Farmers Bay and Fisherman's Cove
+|-
+|[[File:4773B358-5C84-4293-B97E-1B54FE2DE652.JPG|thumb|left|40px]]
+|[[Greenhouse]]
+|{{cost|food}} Food
+|{{cost|gold}} Gold
+|{{cost|gem}} Gems
+|
+{| class="article-table" style="width: 650px;" cellspacing="1" cellpadding="1" border="0"
+|-
+|All except Farmers Bay, Fisherman's Cove
+|}
+|-
+|[[File:Cheese Factory Quest.PNG|left|thumb|44x44px]]
+|[[Cheese Factory]]
+|{{cost|gold}} Gold
+and[[File:CostCheese.png|left|thumb|21x21px]]Cheese
+|[[File:CostMilk.png|left|thumb|28x28px]]Milk
+|??
+|All islands except Marble Fjord, Farmers Bay and Fisherman's Cove
+|-
+|[[File:Laboratory.quest.png|40px]]
+|[[Laboratory]]
+|{{cost|glass}} Glass
+|{{cost|sand}} Sand and {{cost|food}}Food
+|{{cost|coral}} Coral
+|All islands except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Shard.of.heaven.mine.quest.png|40px]]
+|[[Shard of Heaven Mine]]
+|{{cost|shard}} Gem Shards
+|{{cost|gold}} Gold
+|{{cost|gold}} Gold
+|All except Marble Fjord, Farmers Bay, Fisherman's Cove
+|-
+|[[File:Sky_Circle_quest.PNG|40px]]
+|[[Sky Circle]]
+|{{cost|gem}} Gems
+|{{cost|shard}} Gem Shards
+|{{cost|gold}} Gold
+|Only on Island of the Ancients
+|-
+|[[File:Foundry.quest.png|40px]]
+|[[Foundry]]
+|{{cost|copper}} Copper
+|{{cost|gold}} Gold
+|{{cost|glass}} Glass
+|Only on Murlod Island
+|-
+|[[File:Lava_Well_quest.PNG|40px]]
+|[[Lava Well]]
+|{{cost|lavaglass}} Lava Glass
+|{{cost|glass}} Glass and {{cost|coral}} Coral
+|{{cost|glass}} Glass (Level 1)<br />{{cost|lavaglass}} Lava Glass (Levels 2, 3 & 4)
+|Only on Murlod Island
+|-
+|[[File:Paint.factory.png|40px]]
+|[[Paint Factory]]
+|{{cost|paint}} Paint
+|{{cost|coral}} Coral and {{cost|food}} Food
+|{{cost|copper}} Copper
+|All except Marble Fjord, Farmers Bay, Fisherman's Cove
+|-
+|[[File:Coal.workshop.quest.png|40px]]
+|[[Coal Workshop]]
+|{{cost|coal}} Coal
+|{{cost|lumber}} Lumber and {{cost|food}} Food
+|{{cost|paint}} Paint
+|All except Farmers Bay, Fisherman's Cove
+|-
+|[[File:Polunarium.foundry.quest.png|40px]]
+|[[Polunarium Foundry]]
+|{{cost|polunarium}} Polunarium
+|{{cost|coal}} Coal, {{cost|copper}} Copper and {{cost|food}} Food
+|{{cost|coal}} Coal
+|Only on Piedmont Lands
+|-
+|[[File:Moon.press.quest.3.PNG|left|40px]]
+|[[Moon Press]]
+|{{cost|moon graphite}} Moon Graphite
+|{{cost|coal}} Coal, {{cost|polunarium}} Polunarium and {{cost|food}} Food
+|{{cost|polunarium}} Polunarium (Level 1)
+{{cost|moon graphite}} Moon Graphite (Levels 2, 3 & 4)
+|Only on Ancestors' Atoll, Murlod Island, Alien Shore
+|}
+
+==Farmer's Bay Production Building Options==
+{| class="article-table" style="width: 650px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" style="width:40px" | Image
+! scope="col" style="width:155px" | Structure
+! scope="col" style="width:155px" | Resource Produced
+! scope="col" style="width:255px" | Resources Required
+!Cost to Construct/Upgrade
+|-
+|[[File:Ancient.market.quest.png|40px]]
+|[[Ancient Market]]
+|{{cost|fishkit}} Fishing Kits, {{cost|farmkit}}Farming Kits, {{cost|seed}}Seeds and {{cost|dressing}}Dressing
+|various (see listing)
+|various (see listing)
+|-
+|[[File:Garden.quest.png|40px]]
+|[[Garden]]
+|{{cost|food}} Food
+|{{cost|gold}} Gold
+|{{cost|gold}} Gold and {{cost|food}} Food
+|-
+|[[File:Fishing.hut.quest.png|left|40px]]
+|[[Fishing Hut]]
+|{{cost|trout}} Fish
+|{{cost|fishkit}} Fishing Kits
+|{{cost|cut stone}} Cut Stone '''(1)'''
+|-
+|[[File:Ostrich.farm.quest.png|40px]]
+|[[Ostrich Farm]]
+|{{cost|ostrich}} Ostrich Eggs
+|{{cost|farmkit}} Farming Kits
+|{{cost|wood}} Wood '''(1)'''
+|-
+|[[File:Pineapple.bush.quest.png|40px]]
+|[[Pineapple Bush]]
+|{{Cost|food}} Food, {{Cost|juice}} Juice and {{cost|silkworm}} Silkworms
+|{{cost|seed}} Seeds and {{cost|dressing}} Dressing
+|Seeds and Dressing
+|-
+|[[File:Mango.tree.quest.2.PNG|40px]]
+|[[Mango Tree]]
+|{{Cost|food}} Food, {{Cost|juice}} Juice and {{cost|silkworm}} Silkworms
+|{{cost|seed}} Seeds and {{cost|dressing}} Dressing
+|Seeds and Dressing
+|-
+|[[File:Cherry.tree.quest.png|40px]]
+|[[Cherry Tree]]
+|{{Cost|food}} Food, {{Cost|juice}} Juice and {{cost|silkworm}} Silkworms
+|{{cost|seed}} Seeds and {{cost|dressing}} Dressing
+|Seeds and Dressing
+|-
+|[[File:SilkwormFarmRegular.jpg|40px]]
+|[[Silkworm Farm]]
+|{{Cost|silk}} Silk
+|{{cost|silkworm}} Silkworms, {{cost|food}}Food
+|{{cost|marble}} Marble '''(1)'''
+|-
+|[[File:SpinneryRegular.jpg|40px]]
+|[[Spinnery]]
+|{{Cost|fabric}} Fabric
+|{{cost|silk}} Silk, {{cost|food}}Food
+|{{cost|cut marble}} Cut Marble '''(1)'''
+|-
+|[[File:Dairy_Farm_Quest.png|40px]]
+|[[Dairy Farm]]
+|{{Cost|milk}} Milk
+|{{cost|farmkit}} Farming Kits, {{Cost|juice}}Juice, {{cost|food}} Food
+|{{Cost|fabric}} Fabric '''(1)'''
+|-
+|[[File:SheepFarmRegular.jpg|40px]]
+|[[Sheep Farm]]
+|{{Cost|wool}} Wool
+|{{cost|milk}} Milk, {{cost|food}}Food
+|{{Cost|fabric}} Fabric
+|}
+
+==Fisherman's Cove Production Building Options==
+{| class="article-table" style="width: 650px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" style="width:40px" | Image
+! scope="col" style="width:155px" | Structure
+! scope="col" style="width:155px" | Resource Produced
+! scope="col" style="width:255px" | Resources Required
+|-
+|[[File:Larder.quest.png|left|thumb|50x50px]]
+|[[Larder]]
+| colspan="2" |Fishing storage
+|-
+|[[File:Pot.of.fish.soup.quest.png|50x50px]]
+|[[Pot of Fish Soup]]
+|{{cost|soup}} Fish Soup
+{{Cost|gold}} Gold
+|{{cost|perch}} Perch,
+{{cost|minnow}} Minnow, <br />{{cost|roach}} Roach
+|-
+|[[File:FishShopRegular.png|left|thumb|50x50px]]
+|[[Fish Shop]]
+|{{Cost|shellfish}} Shellfish
+{{Cost|gold}} Gold
+|{{Cost|tuna}} Tuna,
+{{Cost|	salmon}} Salmon, 
+
+{{Cost|flounder}} Flounder
+|-
+|[[File:CaviarFactory.JPG|left|thumb|50x50px]]
+|[[Caviar Factory]]
+|{{Cost|caviar}} Caviar
+{{Cost|gold}} Gold
+|{{Cost|pike}} Pike, 
+{{Cost|catfish}} Catfish,
+
+{{Cost|golden pike}} Golden pike
+|-
+|[[File:Smokehouse.JPG|left|thumb|50x50px]]
+|[[Smokehouse]]
+|{{Cost|lobster}}Lobster
+{{Cost|gold}} Gold
+|{{Cost|square tail}} Square Tail,
+{{Cost|sturgeon}} Sturgeon,
+
+{{Cost|trout2}} Trout
+|-
+|[[File:FishRestaurant.JPG|left|thumb|50x50px]]
+|[[Fish Restaurant]]
+|{{Cost|pearl}} Pearl,
+{{Cost|gold}} Gold
+|{{Cost|mirror carp}} Mirror Carp,
+{{Cost|aspfish}} Aspfish,
+
+{{Cost|codfish}} Codfish,
+
+{{Cost|crucian carp}} Crucian Carp
+|}
+
+==Premium Building Options==
+
+The buildings in this section cost real money.
+
+{| class="article-table" style="width: 650px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" style="width:40px" |Image
+! scope="col" style="width:155px" |Structure
+! scope="col" style="width:155px" |Resource Produced
+! scope="col" style="width:255px" |Resources Required
+|-
+|[[File:Amber_workshop.png|thumb|left|50px]]
+|[[Amber Workshop]]
+|{{Cost|amber}} Amber
+|{{Cost|food}} Food
+|-
+|[[File:Gardeners_hut_cleaning.png|thumb|left|50px]]
+|[[Gardners Hut (Restoration)]]
+|Restores Plants
+|Seeds and Dressing
+|-
+|[[File:Grocery_store.png|thumb|left|50px]]
+|[[Grocery Store]]
+|{{cost|fishkit}} Fishing Kit {{cost|farmkit}} Farming Kit {{cost|dressing}} Dressings {{cost|seed}} Seeds
+|{{cost|marble}} Marble {{cost|sand}} Sand {{cost|coral}} Coral {{cost|starclay}} Starclay
+|-
+|[[File:Milkmans_hut.png|thumb|left|50px]]
+|[[Milkmans Hut]]
+|{{Cost|milk}} Milk
+|Gold
+|-
+|[[File:FBC45361-777B-4135-B2E9-6BF4AAAFEE6B.JPG|thumb|left|50px]]
+|[[Star Catcher]]
+|{{Cost|starclay}} Starclay
+|No cost
+|-
+|[[File:Treasure_hunters_House.png|thumb|left|50px]]
+|[[Treasure Hunters House]]
+|Various
+|{{cost|food}} Food
+|-
+|[[File:Keymakers_workshop.png|thumb|left|50px]]
+|[[Keymaker Workshop]]
+|Competition keys
+{{cost|ice key}} Ice Keys {{cost|volcano key}} Volcano Keys {{cost|flower key}} Flower Keys {{cost|sea key}} Sea Keys,
+|{{Cost|lumber}} Lumber {{Cost|cut stone}} Cut Stone {{Cost|marble}} Marble {{Cost|sand}} Sand
+|-
+|[[File:Bud_banquet.png|thumb|left|50px]]
+|[[Bud Boutique]]
+|{{Test|fairy Lyre}} Fairy Lyre, {{Test|fairy Prince Lyre}} Fairy Prince Lyre, {{Test|laurel Wreath}} Laurel Wreath, {{Test|golden victory wreath}} Golden Victory Wreath, {{Test|quill}} Quill, {{Test|peacock feather}} Peacock Feather, {{Test|fairy Lyre}} Fairy Belt, {{Test|fairy prince belt}} Fairy Prince's Belt,
+|{{Cost|marble}} Marble {{Cost|sand}} Sand {{Cost|cut marble}} Cut Marble {{Cost|coral}} Coral
+|-
+|[[File:Transformation_Gate.png|thumb|left|50px]]
+|[[Transformation Gate]]
+|{{Cost|ice sphere}} Ice Sphere, {{Cost|spark}} Spark, {{Cost|rose}} Rose, {{Cost|seashell}} Seashell
+|{{cost|snowflake}} Snowflakes, {{cost|clover}} Clover, {{cost|magma ball}} Magma Balls, {{cost|starfish}} Starfish
+|-
+|[[File:Bazaar.png|thumb|left|50px]]
+|[[Bazaar]]
+|Random drops of Seeds Dressings between 1-20
+|{{Cost|gold}} Gold
+|-
+|[[File:Blooming_Garden.png|thumb|left|50px]]
+|[[Blooming Garden]]
+|{{Cost|narcissus}}Narcissus/Daffodil, {{Cost|violet}}Violet, {{Cost|tulip}} Tulip, {{Cost|snowdrop}} Snow drop, {{Cost|lily valley}} Lily of the Valley<br />
+|'''No Cost'''
+|-
+|[[File:Reserve_loom.png|thumb|left|50px]]
+|[[Reserve Loom]]
+|{{cost|fabric}} Fabric
+|'''No Cost'''
+|-
+|[[File:Large_warehouse.png|thumb|left|50px]]
+|[[Large Warehouse]]
+|Stores Resources
+|
+|-
+|[[File:VolcanoOfDestiny.png|left|thumb|55x55px]]
+|[[Volcano of Destiny]]
+|{{Cost|lavaglass|25px}} Lava Glass
+|'''No Cost'''
+|}
+
+== Notes ==
+# In the Production Building Options Farmer's Bay, in the Cost to Construct/Upgrade column, you will see some that has '''(1)'''. On that building it refers, it costs amber and the resource it produces to upgrade. That only applies to buildings that in Cost to Construct/Upgrade column, that has '''(1).'''
+
+== Localization ==
+{{L10n|en = Production|fr = Production}}[[Category:Resource Production]]

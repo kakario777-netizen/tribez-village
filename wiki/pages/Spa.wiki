@@ -1,0 +1,147 @@
+'''Spa.''' Relaxing and medicinal procedures. A lucrative business.<gallery>
+SpaElite.png|Elite
+SpaRegularOnDeal.jpg|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 51
+*[[Main Building]]: Level 11
+*{{cost|island5|35px}} [[Murlod Island Quests|Quest]] ''Find Item'' required to unlock:
+**Find 2 warm stones at the [[Laboratory]]
+**Find therapeutic mud at the [[Marble Processing Mill]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:220px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:100px;"|Income
+! align=center scope="col" style="width:37px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|copper}} 300
+|style="padding:6px 2px;"|{{cost|gold}} 50k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|align=left|{{cost|exp}} 400 {{cost|happy}} 300
+|align=left|{{cost|gem}} 24
+|-
+|align=center|2
+|align=right|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|copper}} 175
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 2
+|-
+|align=center|3
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|copper}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 35k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 4
+|-
+|align=center|4
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|copper}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 60k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 16
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:75px;"|Earn Rate
+! align=center scope="col" style="width:45px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 600
+|{{cost|gold}} 9,000/hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 800
+|{{cost|gold}} 7,500/hr
+|{{cost|gem}} 14
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 23k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 5,750/hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 28k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 3,500/hr
+|{{cost|gem}} 288
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|??
+|-
+|align=center|2
+|??
+|??
+|-
+|align=center|3
+|??
+|??
+|-
+|align=center|4
+|??
+|??
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|4x4}}
+*Each [[File:Spa.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Spa.wish.png]] [[Wishes|wish]] satisfied costs {{cost|food}} 40 and earns {{cost|gold}} 500 and {{cost|exp}} 50.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|en = Spa|ko = 스파|de = Spa|fr = Spa|es = Spa|it = Spa}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

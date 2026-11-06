@@ -1,0 +1,42 @@
+[[File:Dzu.png|right|150px]]'''Dzu''' the tracker is from Nin tribe. He is a great hunter and the only thing that travels faster than his fame are his arrows.
+
+His [[Cottage]] is on [[Ancestors' Atoll]] and will need to be restored.
+[[File:Dzu Cottage.png|none|thumb|220x220px]]
+
+Dedicated quest on Ancestors' Atoll : 
+{| class="article-table"
+!
+!Titlle
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Cottage.blue.quest.png|thumb|40x40px|left]]
+|Buid a Cottage for Dzu
+|Build a cottage for Dzu ''(restore the ruined cottage, cost : {{Cost|time}} 6.00.00, {{Cost|food}} 200, {{Cost|cut stone }} 50, {{Cost|coin}} 250, {{Cost|worker}} 2)''
+|{{Cost|gold}} 5000
+{{Cost|food}} 200
+
+{{Cost|exp}} 300
+|??
+|-
+|[[File:Boomerang.quest.png|left|thumb|40x40px]]
+|Return Dzu's Collections
+|
+# Find 5 Boomerangs in the [[Mysterious Cave|Cave]]
+# Take away 3 Daggers from Murlods
+# Find 1 Lasso in the [[Shaman Shop]]
+|{{Cost|gold}} 2000
+
+{{Cost|exp}} 800
+|When Dzu's cottage is built
+|-
+|
+|
+|
+|
+|
+|}
+
+He follows you to all the islands and has quests for you to perform. He almost only whispers because "tigers are close". His middle name is "Shadow".
+[[Category:NPC]]

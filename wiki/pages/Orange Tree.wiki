@@ -1,0 +1,31 @@
+'''Orange Tree''' produces {{cost|food}} Food<gallery>
+OrangeTreeRegular.jpg
+</gallery>
+==Requirements==
+*[[Level]]: 16
+*[[Main Building]]: Level ??
+
+==Cost==
+*{{cost|gem}} 40
+
+==Income==
+*{{cost|food}} 75 {{cost|exp}} 5 every 00.30:00.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 1
+
+==Trivia==
+*Size: {{Size|1x1}}
+*Build Time: Instant
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Orange Tree
+|ru=
+|de=Orangenbaum
+|fr=Oranger
+|es=Naranjo
+|it=Albero di arance
+|pt=
+|ko = 오렌지 나무}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]

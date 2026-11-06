@@ -1,0 +1,192 @@
+'''Movie Theater.''' Your people have never seen such a thing! Entertainment always promises an excellent income!
+<gallery>
+MovieTheaterRegular.png|Regular
+MovieTheaterExclusive.png|Exclusive
+</gallery>
+
+== Requirements ==
+* [[Level|Level:]] 20
+* [[Main Building]]: Level ??
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{cost|time}}
+! colspan="4" |Build / Upgrade Cost
+! colspan="3" |Income
+!{{cost|speed up}}
+|-
+|1
+|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 60
+| style="padding:6px 2px;" |{{cost|worker}} 3
+|style="padding:6px 2px;"|
+|style="padding:6px 2px 6px 12px;"|
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 2px;"|{{cost|exp}} 250
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 100
+|{{cost|gem}} 4
+|-
+|2
+|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+|style="padding:6px 2px;"|{{cost|frrainbow}} 500
+|style="padding:6px 2px;"|{{cost|gold}} 2,500
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 6
+|-
+|3
+|5:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 750
+|style="padding:6px 2px;"|{{cost|frrainbow}} 350
+|style="padding:6px 2px;"|{{cost|gold}} 1,500
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 10
+|-
+|4
+|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,250
+|style="padding:6px 2px;"|{{cost|frrainbow}} 750
+|style="padding:6px 2px;"|{{cost|gold}} 3,000
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px;"|{{cost|exp}} ??
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 16
+|}
+
+== Deals ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|coin}} 800
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|gold}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|gold}} 1,666/hr
+|{{cost|gem}} 27
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 50
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+|{{cost|gold}} 1,500/hr
+|{{cost|gem}} 55
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 85
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|gold}} 4,500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 450
+|{{cost|gold}} 1,500/hr
+|{{cost|gem}} 62
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 180
+| style="padding:6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|gold}} 1,333/hr
+|{{cost|gem}} 75
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+== Trivia ==
+*Size: {{size|4x4}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*[[File:Movie.Theater.wish.png|left|thumb|40x40px]]Wish costs {{Cost|frrainbow}} 7 and provides {{cost|gold}} 100,  {{cost|exp}} 35
+*
+*Can be compared with the [[Flower Shop|Florist]] for the last 3 deals.
+
+== Quests ==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Moving Pictures"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Moving Pictures
+|
+# Order 4 Quick Deals at the Movie Theater
+# Order 5 deals at [[Shaman Shop]]
+|{{Cost|frrainbow}} 8<br />{{cost|exp}} 80
+|After Building Movie Theater
+|- id="Walrus's Joy"
+|[[File:Movie.Theater.up.quest.png|left|thumb|40x40px]]Come on, again
+(quest appear june 2020 on Windows app)
+|
+# Upgrade Movie Theater to Level 2
+# Order 5 Standard Deals
+# Collect {{Cost|frrainbow}} ??
+|{{Cost|feed}}5<br />{{cost|exp}} 80
+|After [[Movie Theater#Moving Pictures|<span style="color:#3A3A3A">Moving Pictures</span>]]
+|-
+|[[File:Gold.pile.medium.quest.png|left|thumb|40x40px]]Great commotion
+(quest appear june 2020 on Windows app)
+|
+# Order 10 Long-Term Deals at Movie Theater
+# Fulfill 10 Movie Theater wishes
+# Deliver {{Cost|frrainbow}} 1000 on the Island of the Ancients
+|{{Cost|exp}} 100
+{{Cost|shovel}}1
+|After Come on again
+|- id="All the Joys of Right"
+|All the Joys of Right
+|
+# Fulfill 5 Movie Theater wishes
+# Fulfill 7 [[Shaman Shop]] wishes
+# Fulfill 9 [[Bathhouse]] wishes
+|{{cost|battery}} 1<br />{{cost|exp}} 90
+|After [[Movie Theater#Moving Pictures|<span style="color:#3A3A3A">Moving Pictures</span>]]
+|- id="Weekend Whirl"
+|Weekend Whirl
+|
+# Order 4 Standard Deals at Movie Theater
+# Order 5 Lengthy Deals at Movie Theater
+# Order 6 Long-Term Deals at Movie Theater
+|{{cost|crystal glass}} 1<br />{{cost|exp}} 115
+|After [[Movie Theater#Walrus's Joy|<span style="color:#3A3A3A">Walrus's Joy</span>]]
+|}
+
+== Localization ==
+{{l10n
+|en=Movie Theater
+|ru=
+|de=Kino
+|fr=Cinéma
+|es=Cine
+|it=Cinema
+|zh={{tip|剧院|Jùyuàn}}
+|ko=영화관
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Rainbow Update 2017]]
+[[Category:Trade Buildings]]
+[[Category:Costs Gems]]

@@ -1,0 +1,23 @@
+Water Mill.<gallery>
+WaterMillRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]]: 21
+* Main Building: Level ?
+
+== Construction ==
+* This item is available as a [[Updates and Offers|limited offer]] or 2.99€ when [[level |level 20]] is reached
+* Build: 00:00  ??
+* Income: {{Cost|happy}} 500 {{Cost|exp}} 200
+
+== Trivia ==
+* Size: 
+* Maximum number per island: ?
+* Available on these islands: ? 
+* It may be called Lake House
+
+== Localization ==
+{{L10n|en = Water Mill|fr = Moulin à eau}}
+[[Category:Social Buildings]]
+[[Category:Premium Building Options]]

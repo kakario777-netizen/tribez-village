@@ -1,0 +1,40 @@
+'''Mango Tree''' produces {{cost|food}} Food, {{cost|silkworm}} Silkworms, and {{cost|juice}} Juice.<gallery>
+Mango.tree.quest.2.PNG
+</gallery>
+==Requirements==
+*[[Level]]: 34
+*[[Main Building]]: Level 3
+*Quest to unlock : Buy the [[Farmer's Bay#Mango Tree Area|Mango Tree Area]] and Restore the Mango Tree.
+
+==Cost==
+*{{cost|seed}} 8
+*{{cost|dressing}} 8
+*{{cost|gold}} 2,500
+
+==Income==
+*{{cost|food}} 30, {{cost|silkworm}} 5, {{cost|juice}} 6 and {{cost|exp}} 5 every {{cost|time}} 4:00:00.
+*Does not always give juice and doesn't give silkworms unless you have the silk farm building.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 8
+
+==Trivia==
+*Size: {{Size|1x1}}
+*Build Time: Instant
+*After harvesting 3 times, 1 hour is needed to rejuvenate the plant
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 8
+*Available on these islands: {{cost|island8|30px}}
+*Maximum allowed:  20
+
+==Localization==
+{{l10n
+|en=Mango Tree
+|ru=
+|de=Mangobaum
+|fr=Manguier
+|es=Árbol del mango
+|it=Albero di Mango
+|zh={{tip|芒果树|Mángguǒ shù}}
+|ko=망고 나무
+|ja=
+|pt=
+}}[[Category:Farmer's Bay]]
+[[Category:Resource Production]]

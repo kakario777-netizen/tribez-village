@@ -1,0 +1,41 @@
+'''Berry Bush''' produces {{cost|food}} Food. (berries)
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+
+<gallery>
+BerryBush.jpg
+</gallery>
+
+==Requirements==
+*[[Level]]: 6
+*[[Main Building]]: Level ??
+
+==Cost==
+*{{cost|gem}} 20
+
+==Income==
+*{{cost|food}} 30 and {{cost|exp}} 2 every 30:00.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 1
+
+==Trivia==
+*Size: {{size|1x1}}
+*Build Time: ??
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Berry Bush
+|ru=Ягодный куст
+|de=Beerenstrauch
+|fr=Arbre fruitier
+|es=Arbusto de bayas
+|it=Cespuglio di bacche
+|zh={{tip|浆果灌木丛|Jiāngguǒ guànmùcóng}}
+|ko=딸기 덤블
+|ja=
+|pt=Arbusto de frutos
+}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]
+[[Category:Info needed]]

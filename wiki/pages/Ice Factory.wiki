@@ -1,0 +1,133 @@
+'''Ice Factory''' produces {{Cost|eternal ice}} Eternal Ice from {{cost|food}} Food, {{cost|wood}} Wood and {{cost|lumber}} Lumber.
+<gallery>
+IceFactoryRegular.png|Regular
+IceFactoryRegularOnDeal.png|Regular on Deal
+</gallery>
+
+== Requirements ==
+* [[Level]]: 31 ? 
+* [[Main Building]]: Level 8
+* {{Cost|island2|30px}} Quest to unlock: Building Contract (in [[Marble Fjord Quests|Marble Fjord]])
+** Find 5 Construction Cranes by ordering deals at the [[Lumber Mill]] 
+** Find 4 Ladders by exploring the [[Pirate Ship]] 
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{cost|level}}
+!{{Cost|time}}
+! colspan="4" | Build / Upgrade Cost
+!Income
+!{{cost|speed up}}
+|-
+|1
+|?
+|4:00:00
+|{{cost|food}} 800
+|{{cost|lumber}} 750
+|
+|{{cost|worker}} 6
+|{{cost|exp}} ?
+|{{cost|gem}} ?
+|-
+|2
+|?
+|5:00:00
+|{{cost|food}} 300
+|{{cost|lumber}} 500
+|{{Cost|eternal ice}} 400
+|{{cost|worker}} 7
+|{{cost|exp}} ?
+|{{cost|gem}} ?
+|-
+|3
+|?
+|6:00:00
+|{{cost|food}} 500
+|{{cost|lumber}} 600
+|{{Cost|eternal ice}} 500
+|{{cost|worker}} 8
+|{{cost|exp}} ?
+|{{cost|gem}} ?
+|-
+|4
+|?
+|8:00:00
+|{{cost|food}} 1000
+|{{cost|lumber}} 1000
+|{{Cost|eternal ice}} 600
+|{{cost|worker}} 9
+|{{cost|exp}} ?
+|{{cost|gem}} ?
+|}
+
+== Deals ==
+{| class="article-table"
+!Lvl
+!Deal
+!{{Cost|time}}
+! colspan="4" | Cost
+! colspan="2" | Income
+!Earn Rate*
+!{{Cost|speed up}}
+|-
+|1
+|Quick
+|1:00:00
+|{{Cost|food}} 120
+|{{Cost|wood}} 80
+|{{Cost|lumber}} 50
+|{{cost|worker}} 4
+|{{Cost|eternal ice}} 55
+|{{cost|exp}} 750
+|{{Cost|eternal ice}} 13.75/h
+|{{cost|gem}} 21
+|-
+|2
+|Standard
+|2:00:00
+|{{Cost|food}} 230
+|{{Cost|wood}} 150
+|{{Cost|lumber}} 110
+|{{cost|worker}} 4
+|{{Cost|eternal ice}} 100
+|{{cost|exp}} 1500
+|{{Cost|eternal ice}} 12.5/h
+|{{cost|gem}} 37
+|-
+|3
+|Lengthy
+|3:30:00
+|{{Cost|food}} 420
+|{{Cost|wood}} 280
+|{{Cost|lumber}} 200
+|{{cost|worker}} 4
+|{{Cost|eternal ice}} 170
+|{{cost|exp}} 2600
+|{{Cost|eternal ice}} 12.14/h
+|{{cost|gem}} 59
+|-
+|4
+|Long-Term
+|5:00:00
+|{{Cost|food}} 600
+|{{Cost|wood}} 420
+|{{Cost|lumber}} 300
+|{{cost|worker}} 5
+|{{Cost|eternal ice}} 230
+|{{cost|exp}} 3500
+|{{Cost|eternal ice}} 9.2/h
+|{{cost|gem}} 76
+|-
+| colspan="11" style="font-size:10px" | *'''Earn Rate''' /h assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+== Trivia ==
+* Size {{Size|3x3}}
+* Maximum number per island: ''unlimited''
+* Available on this island: {{Cost|island2|30px}}
+
+== Localization ==
+{{L10n|en = Ice Factory|de = Eisfabrik|fr = Usine à glace|es = Fabrica de hielo|it = Ghiacciaia}}
+[[Category:Resource Production]]
+[[Category:Marble Fjord]]

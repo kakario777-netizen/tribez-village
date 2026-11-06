@@ -1,0 +1,202 @@
+Hermy the Youngster, street vendor like [[Hermy]] the Oldest, shows up from time to time in front of the [[Chief's Residence]] and offers various items to buy for {{Cost|golden nut}} golden nuts.
+<gallery>
+Hermy the Younger.png
+Hermy itinerant shop .png
+</gallery>
+
+== Quest ==
+When he comes he offers you to exchange with a timed quest proposed by Aurora :[[File:Hermy.the.younger.quest.png|centre|thumb|40x40px]]
+<<Hurry to make a purchase at his shop before he leaves>>  to receive {{Cost|exp}} ?? and few repair tools.
+
+== Offers ==
+You can acquire [[bonuses]], decorations, timed buildings or resources (in the piggy bank).
+Click the info button ("i") on each item for more details.
+
+=== Piggy Bank ===
+{|class="article-table"
+![[File:Piggy Bank.png|centre|thumb|40x40px]]
+|Piggy Bank
+|Cost {{Cost|golden nut}} 150
+|Contains random prizes like bonuses, decorations or resources. Click the info button ("i") for more details.
+It seems different for each player.
+|}
+
+=== Bonuses ===
+{|class="article-table"
+! colspan="2" | Item
+!Cost
+!Description / Income
+|-
+|
+|Ancient Ancestral Totem
+|{{Cost|golden nut}} 550
+|Increases experience gained by 70% for 6 hours.
+|-
+|
+|Chronometer
+|{{Cost|golden nut}} 550
+|Increases the speed of Dirigibles by 4 times for 96 hours.
+|-
+|
+|Cornucopia
+|{{Cost|golden nut}} 550
+|Increases food production by 40% for 12 hours.
+|-
+|
+|Explorer's Kit
+|{{Cost|golden nut}} 550
+|Decreases the time of Anomaly research by 3 times for 96 hours.
+|-
+|[[File:Boost12.png|75px|link=]]
+|Goddess' Blessing
+|{{Cost|golden nut}} 70
+|Reduces Anomaly research time by half for 24 hours.
+|-
+|
+|Golden Bull
+|{{Cost|golden nut}} 500
+|Increases income from all businesses by 60% for 8 hours.
+|-
+|
+|Golden Pumpkin
+|{{Cost|golden nut}} 500
+|Increases commercial income by 70% for 8 hours.
+|-
+|
+|Inexhaustible Ore Cart
+|{{Cost|golden nut}} 550
+|Increases income from the Stone Mine, the Stone Processing Mill and the Marble Mine by 60% for 48 hours.
+|-
+|
+|Love Elixir
+|{{Cost|golden nut}} 70
+|Increases experience gained and resources procured by 10% for 72 hours.
+|-
+|
+|Magic Crucible
+|{{Cost|golden nut}} 550
+|Increases income from the Laboratory and the Foundry by 70% for 48 hours.
+|-
+|
+|Spirit of Fortune
+|{{Cost|golden nut}} 550
+|Increases item drop rate by 50% for 2 days.
+|-
+|{{Cost|spirit of gathering|75px}}
+|Spirit of Gathering
+|{{Cost|golden nut}} 70
+|Increases resources gathered by 20% for 24 hours.
+|-
+|
+|Spirit of Rich Haul
+|{{Cost|golden nut}} 550
+|Increases the production of resources and gold by 75% for 2 days.
+|-
+|{{Cost|spirit of speed|75px}}
+|Spirit of Speed
+|{{Cost|golden nut}} 70
+|Expedites construction time by 2 for 24 hours.
+|-
+|{{Cost|spirit of wealth|75px}}
+|Spirit of Wealth
+|{{Cost|golden nut}} 550
+|Increases trade income by 20% for 24 hours.
+|-
+|{{Cost|spirit of wisdom|75px}}
+|Spirit of Wisdom
+|{{Cost|golden nut}} 70
+|Increases experience gained by 20% for 24 hours.
+|-
+|[[File:Travel Ticket.Bonus|centre|thumb|40x40px]]
+|Travel Ticket
+|{{Cost|golden nut}} 550
+|For 168 hours trips are possible on all the islands, whether you have unlocked them or not{{Islands}}
+|}
+
+=== Buildings ===
+{|class="article-table"
+! colspan="2" | Item
+!Cost
+!Description
+|-
+|
+|[[DinoPark]]
+|{{Cost|golden nut}} 600
+|Trade building that doesn't require villagers to operate.
+|-
+|
+|[[Hat Workshop]]
+|{{Cost|golden nut}} 900
+|Trade building that exchanges {{Cost|fabric}} fabric for {{Cost|gold}} gold.
+|-
+|
+|[[Jewelry Shop]]
+|{{Cost|golden nut}} 1800
+|Trade building that exchanges {{Cost|amber}} amber for {{Cost|gold}} gold.
+|-
+|
+|[[Lava Lamp Shop]]
+|{{Cost|golden nut}} 2000
+|Trade building that exchanges {{Cost|lavaglass}} lava glass for {{Cost|gold}} gold.
+|-
+|
+|[[Observation Wheel]]
+|{{Cost|golden nut}} 1800
+|Trade building that exchanges {{Cost|amber}} amber for {{Cost|gold}} gold.
+|-
+|
+|[[Organ]]
+|{{Cost|golden nut}} 2200
+|Building that produces {{Cost|treble clef}} treble clefs.
+|-
+|
+|[[Sculptor]]
+|{{Cost|golden nut}} 1800
+|Trade building that exchanges {{Cost|starclay}} starclay for {{Cost|gold}} gold.
+|-
+|
+|[[Stuffed Animal Factory]]
+|{{Cost|golden nut}} 900
+|Trade building that exchanges {{Cost|wool}} wool for {{Cost|gold}} gold.
+|-
+|
+|[[Trampoline]]
+|{{Cost|golden nut}} 350
+|Trade building. Exchange {{Cost|gold}} gold for more {{Cost|gold}} gold.
+|}
+
+=== Decorations ===
+{|class="article-table"
+! colspan="2" | Item
+!Cost
+!Description / Income
+|-
+|
+|Flower Cart
+|{{Cost|golden nut}} 500
+|{{Cost|happy}} 100 {{Cost|exp}} 50
+|-
+|[[File:LimitedStoneCar.png|centre|thumb|40x40px]]
+|Limited Stone Car
+|{{Cost|golden nut}} 500
+|{{Cost|happy}} 200  {{Cost|exp}} 60
+|-
+|
+|Piglet
+|{{Cost|golden nut}} 500
+|{{Cost|happy}} 220 {{Cost|gold}} 50,000 {{Cost|exp}} 650
+|-
+|
+|Stone Machine
+|{{Cost|golden nut}} 500
+|{{Cost|happy}} 200 {{Cost|exp}} 60
+|-
+|
+|Werewolf Statue
+|{{Cost|golden nut}} 1,100
+|{{Cost|happy}} 1,200
+|}
+[[Category:NPC]]
+[[Category:Chief's Residence]]
+__FORCETOC__
+[[Category:Events]]

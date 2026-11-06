@@ -1,0 +1,170 @@
+'''Quarry''' produces {{cost|stone}} Stone.
+<gallery>
+QuarryRegular.jpg|Regular
+QuarryElite.jpg|Elite
+QuarryExclusive.png|Exclusive
+QuarryRegularOnDeal.png|Regular on Deal
+QuarryEliteOnDeal.png|Elite on Deal
+QuarryExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 9
+*[[Main Building]]: Level  2
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock: Safe Stone Mining
+**Find 4 picks in the [[Forester's Hut]] or take them from enemies.
+**Find 4 helmets by upgrading [[Hut|huts]], clearing blockages and bushes.
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="15px" align="center" |{{cost|level}}
+! scope="col" width="20px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="158px" |Build / Upgrade Cost
+! scope="col" width="49px" |Income
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |4
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 120
+| style="padding:6px 2px;" |{{cost|wood}}120
+| style="padding:6px 2px;" |{{cost|gold}} 200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 10
+|{{cost|gem}} 4
+|-
+| align="center" |2
+| align="center" |5
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 2px;" |{{cost|wood}}100
+| style="padding:6px 2px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 5
+|Free
+|-
+| align="center" |3
+| align="center" |8
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|wood}}150
+| style="padding:6px 2px;" |{{cost|gold}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 5
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="center" |11
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}}150
+| style="padding:6px 2px;" |{{cost|wood}}200
+| style="padding:6px 2px;" |{{cost|gold}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 5
+|{{cost|gem}} 1
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="70px" |Deal
+! scope="col" width="20px" align="center" |{{cost|time}}
+! colspan="2" scope="col" width="70px" |Cost
+! colspan="2" scope="col" width="77px" |Income
+! scope="col" width="71px" |Earn Rate*
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}20
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 10
+|{{cost|stone}} 80/hr
+|{{cost|gem}} 3
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 125
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}45
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 30
+|{{cost|stone}} 45/hr
+|{{cost|gem}} 6
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 280
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}90
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|stone}} 45/hr
+|{{cost|gem}} 12
+|-
+| align="center" |4
+|Long-Term
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}150
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 70
+|{{cost|stone}} 50/hr
+|{{cost|gem}} 18
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="175px" |On Upgrade
+! scope="col" width="350px" |On Deal
+|-
+| align="center" |1
+|Primitive Hammer (40%)
+|Primitive Hammer (20%), Shovel (20%), Coal (15%), Silver Chain (12%) Gem Pickaxe (16%)
+|-
+| align="center" |2
+|Primitive Hammer (40%)
+|Primitive Hammer (20%), Shovel (20%), Coal (15%), Silver Chain (12%)  Gem Pickaxe (16%)
+|-
+| align="center" |3
+|Primitive Hammer (40%)
+|Primitive Hammer (20%), Shovel (20%), Coal (15%), Silver Chain (12%)  Gem Pickaxe (16%)
+|-
+| align="center" |4
+|Primitive Hammer (40%)
+|Primitive Hammer (20%), Shovel (20%), Coal (15%), Silver Chain (12%)  Gem Pickaxe (16%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Strategies ==
+* It is much needed for building usage and processing into cut stone. At least 3 or more is enough to sustain stone needs and for cut stone production.
+* In higher levels, it is less needed since it can only processed into cut stone (unless GI adds a resource that costs stone or cut stone). It is still needed for building purposes in some buildings.
+
+==Localization==
+{{l10n
+|en=Quarry
+|ru=Каменная шахта
+|de=Steinbruch
+|fr=Carrière
+|es=Cantera
+|it=Cava
+|zh={{tip|采石场|Cǎi shí chǎng}}
+|ko=채석장
+|ja=採石場
+|pt=Pedreira
+}}
+[[Category:Resource Production]]

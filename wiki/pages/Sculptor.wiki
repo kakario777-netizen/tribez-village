@@ -1,0 +1,133 @@
+'''Sculptor. '''Very lucrative business opportunity. Incredible offer to earn gold on the market!<gallery>
+SculptorRegular.jpg|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 38
+*[[Main Building]] Level: ??
+
+*Adds {{cost|happy}} 200
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |??
+|
+|
+| style="padding:6px 2px;" |{{cost|gem}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,600
+| style="padding:6px 2px;" |{{cost|gold}} 30,000
+| style="padding:6px 2px;" |{{cost|starclay}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}}1,700  
+| style="padding:6px 2px;" |{{cost|gold}} 60,000
+| style="padding:6px 2px;" |{{cost|starclay}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px;" |{{cost|gold}} 90,000
+| style="padding:6px 2px;" |{{cost|starclay}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="60px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="75px" |Earn Rate
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 25
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 9,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 6,000/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 130
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 9,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 4,500/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|starclay}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 3,750/hr
+|{{cost|gem}} ??
+|-
+| style="font-size:10px" colspan="9" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Added within [[December 2014 Update]].
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Sculptor
+|ru=
+|de=Bildhauer
+|fr=Sculpteur
+|es=Escultor
+|it=Scultore
+|zh={{tip|雕刻家|Diāokèjiā}}
+|ko=조각가
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

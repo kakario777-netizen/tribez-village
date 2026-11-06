@@ -1,0 +1,217 @@
+<gallery>
+Portal Arch.jpg
+Portal Arch inactive.png
+</gallery>Strange strangers have been there !
+
+== On Island of the Ancients ==
+All data are missing sorry, you can contribute if you have more informations ;)
+
+== On Ancestor's Atoll ==
+
+=== Requirements ===
+*[[Level]]: ?
+*[[Main Building]] Level: ?
+
+=== Exploration ===
+*On Initial Exploration: {{cost|time}} 12:00:00 {{cost|food}} 2,000 {{cost|coral}} 500 {{cost|gold}} 300,000 {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 36
+**Reward: {{cost|exp}} 500 Experience Points
+*On Exploration: {{cost|time}} 1:00:00 {{cost|food}} 200 {{cost|gold}} 2,000 {{cost|worker}} 1 - {{cost|speed up}} Speed Up! {{cost|gem}} 3
+**Income: {{cost|exp}} 50 Experience Points
+
+=== Quest Items ===
+''No quest items.''
+
+=== Trivia ===
+*Size: {{size|2x2}}
+*Can be found on: {{cost|island1|50px}} Area 22 {{cost|island4|50px}} Area ?? {{Cost|island9|50px}} Area ??
+*This unit is not movable.
+
+== On Fisherman's Cove ==
+
+=== Requirements ===
+*[[Level]]: 75
+*[[Main Building]] Level: 
+
+=== Exploration ===
+Quest <<[[Fisherman's Cove Quests#The treasure of foreigners|The Treasure of Foreigners]]>> request to examine the first Portal Arch. It takes 5 steps :
+
+Quest <<[[Portal Arch#Arch on the beach|Arch on the beach]]>> request to examine the second Portal Arch.It's possible when the quest "[[Portal Arch#Doors and Keys|doors and keys]]" is finished. 
+{| class="article-table"
+!
+!Step
+!Cost
+!{{Cost|time}}
+!{{Cost|worker}}
+!Rewards
+|-
+| rowspan="6" |First Portal Arch
+(South West)
+|1
+|{{Cost|pearl}} 25 {{Cost|	manta ray}}10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 6000
+|-
+|2
+|{{Cost|pearl}} 25 {{Cost|	manta ray}}10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|3
+|{{Cost|pearl}} 25 {{Cost|	manta ray}}10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|4
+|{{Cost|pearl}} 25 {{Cost|	manta ray}}10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|5
+|{{Cost|pearl}} 25 {{Cost|	manta ray}}10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|Demolition
+|{{Cost|pearl}} 25 {{Cost|	manta ray}}10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+| rowspan="6" |Second Portal Arch
+(Near Waterfall)
+|1
+|{{Cost|pearl}} 25 {{Cost|pufferfish}} 10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|2
+|{{Cost|pearl}} 25 {{Cost|pufferfish}} 10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|3
+|{{Cost|pearl}} 25 {{Cost|pufferfish}} 10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|4
+|{{Cost|pearl}} 25 {{Cost|pufferfish}} 10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|5
+|{{Cost|pearl}} 25 {{Cost|pufferfish}} 10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+|Demolition
+|{{Cost|pearl}} 25 {{Cost|pufferfish}} 10
+|8.00.00
+|20
+|{{Cost|bait}}10 {{Cost|exp}} 5000
+|-
+| rowspan="6" |Third Portal Arch
+(Near the Whale)
+|1
+|
+|
+|
+|
+|-
+|2
+|
+|
+|
+|
+|-
+|3
+|
+|
+|
+|
+|-
+|4
+|
+|
+|
+|
+|-
+|5
+|
+|
+|
+|
+|-
+|Demolition
+|
+|
+|
+|
+|}
+
+=== Dedicated Quests   ===
+They appear following quests concerning [[Alien Statue|Alien Statues]]
+{| class="article-table"
+!
+!Title
+!Requirements to Complete
+!Rewards
+!When it appears
+|-
+|[[File:Portal.arch.quest.png|centre|thumb|50x50px]]
+|The treasure of foreigners
+|Examine the [[Portal Arch#On Fisherman's Cove|Portal Arch]] (follow the link to see the 5 stages)
+|{{Cost|exp}} 5000
+|When almost all the statues have disappeared
+|-
+|[[File:Tiger.blue.png|centre|thumb|50x50px]]
+|we accept combat
+|Clear 5 Tigers ''(cost : 5 x12 {{Cost|sturgeon}})''
+|{{Cost|exp}} 5000
+|After Treasure of foreigners
+|-
+|[[File:Key.quest.png|centre|thumb|50x50px]]
+|Doors and keys
+|Find 2 portal keys by opening river, sea and ocean shells
+|{{Cost|exp}} 5000
+|After "we accept combat"
+|-
+|[[File:Portal.arch.quest.png|centre|thumb|50x50px]]
+|Arch on the beach
+|Examine the [[Portal Arch#On Fisherman's Cove|Portal Arch ]](follow the link to see the 5 stages)
+|{{Cost|exp}} 5000
+|After "we accept combat"
+|}
+
+=== Trivia ===
+*Size: {{size|2x2}}
+*There are 3 arches in this island : first one can be found on: South of the Bay, the 2nd is north towards the waterfall, and the 3rd is near the whale.
+*Those units can be destroy after exploration. Don't know yet if there are quests for that ?We can explore the second Portal arch even the first one is still standing.
+
+==Localization==
+{{l10n
+|en=Portal Arch
+|ru={{tip|Арка портала|Arka portala}}
+|de=Bogenportal
+|fr=Arche
+|es=Portal
+|it=Arco portale
+|zh={{tip|门户拱|Ménhù Gǒng}}
+|ko={{tip|아치형 입구|Achihyeong Ibgu}}
+|ja={{tip|ポータルアーチ|Pōtaru Āchi}}
+|pt=Arco do portal
+}}
+[[Category:Advanced Monument]]
+[[Category:Ancestors' Atoll]]
+[[Category:Island of the Ancients]]
+[[Category:Fisherman's Cove]]

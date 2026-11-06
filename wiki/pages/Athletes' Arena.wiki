@@ -1,0 +1,179 @@
+'''Athletes' Arena.''' Sports brings profit to the village, and good health and vigor to its people!
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''<gallery>
+AthletesArenaRegular.jpg|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 28
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:145px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:100px;" |Income
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 150
+| align="left" |{{cost|gem}} 2
+|-
+| align="center" |2
+| align="right" |00:30
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |Free
+|-
+| align="center" |3
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 60
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="left" |{{cost|gem}} 2
+|- style="background-color:#aadd99;"
+|'''Total'''
+|2:30:30
+|{{cost|gem}} 58
+|
+|{{cost|gold}} ??
+|{{cost|exp}} ??
+|{{cost|gem}} 5
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+! scope="col" style="width:45px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 150
+|{{cost|gold}} 5,000/hr
+|{{cost|gem}} 38
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 300
+|{{cost|gold}} 3,500/hr
+|{{cost|gem}} 41
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 2,666/hr
+|{{cost|gem}} 100
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} 134
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+== Deal Analysis ==
+{| class="article-table"
+!Deal
+!{{cost|time}} (minutes)
+!Cost
+{{cost|gold}}
+!Income
+{{cost|gold}}
+!Multiplication 
+factor
+!{{cost|gold}} produced
+per minute
+|-
+|Quick
+|30
+|800
+|2500
+|3.125*
+|83.33<sup>#</sup>
+|-
+|Standard
+|60
+|1700
+|3500
+|2.059
+|58.33
+|-
+|Lengthy
+|180
+|3500
+|8000
+|2.286
+|44.44
+|-
+|Long-Term
+|360
+|6000
+|12000
+|2
+|33.33
+|-
+| colspan="6" style="font-size:10px" |* indicates the deal with highest multiplication factor
+<nowiki>#</nowiki> indicates the best return with respect to time
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Athletes' Arena
+|ru=
+|de=Sportarena
+|fr=Salle de gym
+|es=Gimnasio
+|it=Palestra
+|zh={{tip|运动员的竞技场|Yùndòngyuán de jìngjìchǎng}}
+|ko=육상 경기장
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]
+[[Category:Info needed]]

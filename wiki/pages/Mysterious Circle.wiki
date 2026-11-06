@@ -1,0 +1,119 @@
+[[File:Cropcircle.PNG]] 
+==Introduction==
+*Mysterious circles present in various islands are used in Quests.
+*It starts off on {{cost|island1|25px}} [[Island of the Ancients]].
+
+==Cost==
+===[[Island of the Ancients]]===
+*There are three (or more?) circles in this Island - 2 in Territory 11, 1 in Territory 14
+*Investigation of each circle 
+**takes {{cost|time}} 12:00:00 
+**costs {{cost|food}} 1000 {{cost|gold}} 20,000 {{cost|worker}} 3 - {{cost|speed up}} Speed up! {{cost|gem}} 36
+**income {{cost|exp}} 300
+
+===[[Murlod Island]]===
+*more info coming soon!
+
+===[[Alien Shore]]===
+*more info coming soon!
+
+===[[Piedmont Lands]]===
+*There is one Mysterious Circle in the Territory 1 on [[Piedmont Lands]]
+*Investigation 
+**takes {{cost|time}} 12:00:00 
+**costs {{cost|food}} 1000 {{cost|gold}} 20,000 {{cost|worker}} 3 - {{cost|speed up}} Speed up! {{cost|gem}} ??
+**income ??
+
+==Dedicated Quests==
+===[[Island of the Ancients]]===
+After the  first investigation  of the [[Pilot's Camp]]  Professor read the logbook notes and  declares: Mysterious Circles. "There are no pilots in the camp, but we know for sure that they have investigated these mysterious circles. It is necessary to follow their example." and before the 3th circle he says :  "The river is blocking the path to the last Mysterious Circle. It is necessary to build a bridge in order to investigate it!"
+{| class="article-table"
+!
+!Title
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Mysterious.circle.quest.png|left|thumb|41x41px]]
+|Investigate the Circles
+|
+# Investigate the Circle (1)
+# Investigate the Circle (2)
+# Investigate the Circle (3)
+|'' {{Cost|gold}} 1000''
+
+''{{Cost|exp}} 200''
+|After the  first investigation  of the [[Pilot's Camp]]
+|-
+|
+|Build a bridge over the river
+|
+|
+|
+|-
+|
+|
+|}
+
+===[[Murlod Island]] ===
+*
+
+===[[Alien Shore]]===
+*more info coming soon!
+
+===[[Piedmont Lands]]===
+Professor: Make sense of the Mysterious Circles. "Hmm, we've seen similar circles on the Island of the Ancients. We must examine it."
+{| class="article-table"
+!
+!Title
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Expand.to.area.blue.quest|left|thumb|40x40px]]
+|Buy the territory
+|Buy the territory ''(extreme North West)''
+|{{Cost|exp}} 800
+|??
+|-
+|[[File:Mysterious.circle.quest.png|left|thumb|41x41px]]
+|Make sense of the Mysterious Circle.
+|Investigate the Mysterious Circle (North West territory) ''(Cost : {{Cost|time}} 12.00.00, {{Cost|food}} 1000, {{Cost|gold}} 20000, {{Cost|worker}} 3, Income {{Cost|exp}}300)''
+|??
+|after buying the territory in the far north west
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Also known as ''Crop Circle'' or ''Argoglyph''.
+*Can be found on: {{cost|island1|50px}}  {{cost|island5|50px}}  {{cost|island6|50px}} {{cost|island7|50px}} 
+
+==Localization==
+{{l10n
+|en=Mysterious circle
+|ru={{tip|Загадочный круг|Zagadochnyy krug}}
+|de=Mysteriöser Kreis
+|fr=Cercle mystérieux
+|es=Círculo misterioso
+|it=Cerchio misterioso
+|zh={{tip|神秘圈|Shénmì Quān}}
+|ko={{tip|불가사의한 원|Bulgasauihan Won}}
+|ja={{tip|神秘のサークル|Shinpi no Sākuru}}
+|pt=Círculo do Mistério
+}}
+[[Category:Basic Monument]]
+[[Category:Island of the Ancients]]
+[[Category:Murlod Island]]
+[[Category:Alien Shore]]
+[[Category:Piedmont Lands]]

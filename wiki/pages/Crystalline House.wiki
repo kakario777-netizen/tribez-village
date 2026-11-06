@@ -1,0 +1,143 @@
+'''Crystalline.''' House a surprisingly sturdy structure, but nevertheless, don't throw stones in it! It's a marvel of modern architecture! Adds 3 villagers.<gallery width="250" orientation="[right]">
+CrystallineHouseLevel4.png|Level 4
+</gallery>
+
+==Requirements==
+*[[Level]]: 24
+*[[Main Building]]: Level ??
+*quest to unlock :??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:225px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:145px;" |Income
+! scope="col" style="width:37px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|crystal glass}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|gem}} 
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 350
+| style="padding:6px 2px;" |{{cost|crystal glass}} 80
+| style="padding:6px 2px;" |{{cost|gold}} 750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 250 
+| style="padding:6px 2px;" |{{cost|exp}} 85
+|
+|{{cost|gem}} 
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 550
+| style="padding:6px 2px;" |{{cost|crystal glass}} 120
+| style="padding:6px 2px;" |{{cost|gold}} 1000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 450
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1000
+| style="padding:6px 2px;" |{{cost|crystal glass}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 650
+| style="padding:6px 2px;" |{{cost|exp}} 125
+|
+|{{cost|gem}} 
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:60px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:73px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 175
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 
+|{{cost|gold}} 43.75/hr
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 85
+|{{cost|gold}} 62.5/hr
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 450
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 112.5/hr
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}}650 
+| style="padding:6px 2px 6px 12px;" |??
+|{{cost|gold}} 162.5/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Crystalline House
+|ru=
+|de=Kristallhaus
+|fr=Maison cristalline
+|es=Casa de cristal
+|it=Casa di cristallo
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+
+[[Category:Houses]]
+[[Category:Rainbow Update 2017]]

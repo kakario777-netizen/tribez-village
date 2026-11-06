@@ -1,0 +1,217 @@
+Build these '''Social Buildings '''to increase the level of happiness in your village.[[File:Misc_active.png|right]]
+
+==Social Building Options==
+Proposed classification by quantity of happiness obtained
+{| class="article-table" border="0" cellpadding="1" cellspacing="1" style="width: 350px;"
+|-
+! scope="col" style="width:15px" | Image
+! scope="col" style="width:315px" | Structure
+! align="right" scope="col" style="width:20px" | {{cost|happy}}
+! style="text-align:center;"|Cost {{Cost|gold}} & resources
+!Cost {{Cost|gem}}
+|-
+|[[File:Defensive.tower.quest.png|none|thumb|40x40px]]
+|[[Defensive Tower]]
+| style="text-align:right;"|     00
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Cauldron.quest.png|40px]]
+|[[Cauldron]]
+| style="text-align:right;"|30
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Pot.with.punch.png|none|thumb|40x40px]]
+|[[Pot with Punch]]
+| style="text-align:right;"|     45
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Cafeteria.quest.png|40px]]
+|[[Cafeteria]]
+| align="right" |230
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Altar.of.feelings.quest.png|40px]]
+|[[Altar of Feelings]]
+| align="right" |250
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Tax.quest.png|none|thumb|40x40px]]
+|[[Tax]]
+| style="text-align:right;"|400
+| style="text-align:center;"|yes
+|
+|-
+|[[File:School.quest.png|40px]]
+|[[School]]
+| align="right" |400
+| style="text-align:center;"|yes
+|
+|-
+|[[File:DinoNursery.png|none|thumb|40x40px]]
+|[[Dino Nursery]]
+| style="text-align:right;"|500
+|
+| style="text-align:center;"|{{Cost|gem}} 42
+|-
+|[[File:Temple.of.wisdom.quest.png|none|thumb|40x40px]]
+|[[Temple of Wisdom]]
+| style="text-align:right;"|500
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Sundial.quest.png|40px]]
+|[[Sun Dial]]
+| align="right" |600
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Museum.quest.png|none|thumb|40x40px]]
+|[[Museum]]
+| style="text-align:right;"|800
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Art.gallery.quest.png|none|thumb|40x40px]]
+|[[Art Gallery]]
+|1,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Pegasus quest.png|none|thumb|40x40px]]
+|[[Pegasus]]
+|1,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:BronzeBellRegular.png|none|thumb|40x40px]]
+|[[Bronze Bell]]
+| align="right" |1,200
+|
+|{{Cost|gem}} 48
+|-
+|[[File:Mollusk.salon.quest.png|none|thumb|40x40px]]
+|[[Mollusk Salon]]
+|1,200
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Ice.chamber.quest.png|none|thumb|40x40px]]
+|[[Ice Chamber]]
+|1,400
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Holiday.palace.quest.png|none|thumb|40x40px]]
+|[[Holiday Palace]]
+|1,500
+| style="text-align:center;"|yes
+|
+|-
+|
+|[[Minerals Museum]]
+|1,500
+| style="text-align:center;"|yes
+|
+|-
+|
+|[[Mysterious Gate]]
+|1,500
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Post.office.quest.png|40px]]
+|[[Post Office]]
+| align="right" |1,600
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Wedding guardian.PNG|none|thumb|40x40px]]
+|[[Wedding Arc]]
+|1.800
+|
+| style="text-align:center;"|premium
+|-
+|[[File:Grand.bonfire.quest.png|40px]]
+|[[Grand Bonfire]] 
+| align="right" |2,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Police.quest.png|40px]]
+|[[Police]]
+| align="right" |2,400
+| style="text-align:center;"|yes
+|
+|-
+|[[File:AncientLibraryRegular.png|none|thumb|42x42px]]
+|[[Ancient Library]]
+| align="right" |3,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Recruitment.office.quest.png|40px]]
+|[[Recruitment Office]]
+| align="right" |3,200
+| style="text-align:center;"|yes
+|
+|-
+|[[File:AncientCampsiteRegular.jpg|none|thumb|40x40px]]
+|[[Ancient Campsite]]
+|3,500
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Hospital.quest.png|40px]]
+|[[Hospital]]
+| align="right" |4,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Conservatory.quest.png|none|thumb|40x40px]]
+|[[Conservatory]]
+|4,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Observatory.quest.png|40px]]
+|[[Observatory]]
+| align="right" |4,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:KindergartenRegular.png|none|thumb|40x40px]]
+|[[Kindergarten]]
+|4,500
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Fun.house.quest.PNG|40px]]
+|[[Fun House]]
+| align="right" |5,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Curia.quest.png|40px]]
+|[[Curia]]
+| align="right" |5,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Fire.station.quest.png|40px]]
+|[[Fire Station]]
+| align="right" |6,000
+| style="text-align:center;"|yes
+|
+|-
+|[[File:Moon.bar.quest.3.PNG|none|thumb|40x40px]]
+|[[Moon Bar]]
+| align="right" |7,000
+| style="text-align:center;"|yes
+|
+|}
+[[Category:Social Buildings]]

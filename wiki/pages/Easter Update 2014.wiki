@@ -1,0 +1,381 @@
+''Available for Android April 18<sup>th</sup> 2014, v1.73''
+
+==Introduction==
+
+==What's New!==
+*New fascinating quests at the Island of the Ancients, Marble Fjord and Ancestors' Atoll
+*Unique Easter buildings
+*Great deal: a discount for the Amazon Queen’s Magic Totem
+*Various improvements in accordance with the players’ comments
+
+==New Quests! for [[Island of the Ancients]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="175px"|Quest Title
+! scope="col" width="300px"|Requirements to Complete
+! scope="col" width="125px"|Rewards
+! scope="col" width="100px"|When it Appears
+|-
+|[[File:Hut.quest.png|left|40px]] Helping Jamboa
+|
+#Collect profits from [[Hut|Huts]] 7 times
+#Collect profits from [[Nice Hut|Nice Huts]] 5 times
+#Collect profits from [[House|Houses]] 3 times
+|{{cost|gold}} 100<br />{{cost|exp}} 30
+|Launch of Easter Update
+|-
+|[[File:Dzu.quest.png|40px|left]] Embarking on the Path of the Warrior!
+|
+#Order 3 Lengthy Deals at the [[Lumber Mill]]
+#Oder 6 Standard Deals at the [[Lumber Mill]]
+#Order 12 Quick Deals at the [[Forester's Hut]]
+|{{cost|wood}} 200<br />{{cost|exp}} 200<br />{{cost|lumber}} 100
+|Launch of Easter Update
+|-
+|[[File:Berry.bush.quest.png|40px|left]] Rejuvenating Berries
+|
+#Harvest [[Berry Bush|Berry Bushes]] 20 times
+|{{cost|food}} 50<br />{{cost|exp}} 50
+|After Helping Jamboa
+|-
+|[[File:Coffee.tree.quest.png|40px|left]] Tonic Coffee
+|
+#Harvest the [[Coffee Tree]] 15 times
+|{{cost|food}} 60<br />{{cost|exp}} 15
+|After Harvesting Berries
+|-
+|[[File:Quarry.quest.png|40px|left]] The Path of the Warrior, Step Two
+|
+#Order 10 Quick Deals at the [[Quarry]]
+|{{cost|stone}} 100<br />{{cost|exp}} 150
+|After Path Step 1
+|-
+|[[File:Pumpkin.harvest.quest.png|40px|left]] Stocking Up on Supplies
+|
+#Plant 5 [[Patch|Pumpkin Patches]]
+#Plant 5 [[Patch|Corn Patches]]
+#Plant 5 [[Patch|Wheat Patches]]
+|{{cost|food}} 300<br />{{cost|exp}} 200
+|After Path Step 2
+|-
+|[[File:Cave.quest.png|40px|left]] In Pursuit of the Ancient Bear
+|
+#Explore the [[Mysterious Cave]] 5 times
+|{{cost|exp}} 200
+|After Stocking Up
+|-
+|[[File:Berry.bush.quest.png|left|40px]] Younger Still
+|
+#Harvest [[Berry Bush]] 10 times<br/>''(Can be skipped using {{cost|gem}} 8)''
+#Satisfy 15 [[Wishes]] for the [[Ancient Bar]]<br/>''(Can be skipped using {{cost|gem}} 6)''
+#Satisfy 15 [[Wishes]] for the [[Cafeteria]]<br/>''(Can be skipped using {{cost|gem}} 6)''
+|{{cost|food}} 30<br />{{cost|exp}} 80
+|After Tonic Coffee
+|-
+|[[File:Bathhouse.fulfill.wishes.quest.png|left|40px]] Slight Fatigue
+|
+#Satisfy 10 [[Wishes]] at the [[Bathhouse]]
+|{{cost|exp}} 100
+|After Younger Still
+|-
+|[[File:Plane.crash.quest.png|left|40px]] Sweet Scents
+|
+#Explore the [[Airplane]] 5 times
+|{{cost|exp}} 80
+|After Slight Fatigue
+|-
+|[[File:Warehouse.quest.png|40px|left]] The Path of the Warrior, Step Three
+|
+#Build 2 [[Warehouse|Warehouse]]
+|{{cost|exp}} 100
+|After Pursuit of Ancient Bear
+|-
+|[[File:Cave.quest.png|40px|left]] Another Try
+|
+#Explore the [[Mysterious Cave]] 8 times
+|{{cost|exp}} 150
+|After Sweet Scents
+|-
+|[[File:Foresters.hut.quest.png|40px|left]] The Path of the Warrior, Step Four
+|
+#Order 8 Standard Deals from [[Forester's Hut]]
+#Order 4 Lengthy Deals from [[Forester's Hut]]
+#Order 2 Long-Term Deals from [[Forester's Hut]]
+|{{cost|wood}} 180<br />{{cost|exp}} 210
+|After Path, Step Three
+|-
+|[[File:Lumber.mill.quest.png|40px|left]] The Path of the Warrior, Step Five
+|
+#Order 15 Standard Deals from [[Lumber Mill]]
+|{{cost|exp}} 150<br />{{cost|lumber}} 100
+|After Path, Step Four
+|-
+|[[File:Cave.quest.png|40px|left]] Tracking the Ancient Beast
+|
+#Explore the [[Mysterious Cave]] 3 times
+|{{cost|exp}} 150
+|After Path, Step Five
+|-
+|[[File:Pig.farm.quest.png|40px|left]] A Feast to Celebrate
+|
+#Build 2 [[Pig Farm|Pig Farms]]
+#Upgrade 2 [[Pig Farm|Pig Farms]] to level 2
+#Order 5 Standard Deals at the [[Pig Farm]]
+|{{cost|food}} 100<br />{{cost|exp}} 100
+|After Tracking the Beast
+|-
+|[[File:Cauldron.quest.png|40px|left]] Drinks for the Feast
+|
+#Build 5 [[Cauldron|Cauldron]]
+#Harvest [[Berry Bush|Berry Bushes]] 10 times
+#Harvest the [[Coffee Tree]] 10 times
+|{{cost|exp}} 250
+|After A Feast to Celebrate
+|-
+|[[File:Hut.quest.png|40px|left]] To Learn More!
+|
+#Collect profits from [[Hut|Huts]] 30 times
+|{{cost|gold}} 500<br />{{cost|exp}} 70
+|After Another Try
+|-
+|[[File:Theater.quest.png|40px|left]] Glorious Victory
+|
+#Order 3 Long-Term Deals at the [[Theater]]
+#Order 5 Long-Term Deals at the [[Shaman Shop]]
+#Order 10 Long-Term Deals at the [[Ancient Bar]]
+|{{cost|exp}} 300
+|After Drinks for the Feast
+|-
+|[[File:Foresters.hut.quest.png|40px|left]] A Proven Recipe
+|
+#Order 6 Quick Deals at the [[Forester's Hut]]
+#Order 4 Standard Deals at the [[Forester's Hut]]
+#Order 2 Lengthy Deals at the [[Forester's Hut]]
+|{{cost|wood}} 80<br />{{cost|exp}} 110
+|After Learning More!
+|-
+|[[File:Lumber.mill.quest.png|40px|left]] Refinement!
+|
+#Order 5 Quick Deals at the [[Lumber Mill]]
+#Order 3 Standard Deals at the [[Lumber Mill]]
+#Order 2 Lengthy Deals at the [[Lumber Mill]]
+|{{cost|exp}} 100<br />{{cost|lumber}} 50
+|After A Proven Recipe
+|}
+
+==New Quests! for [[Marble Fiord|Marble Fjord]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="175px"|Quest Title
+! scope="col" width="300px"|Requirements to Complete
+! scope="col" width="125px"|Rewards
+! scope="col" width="100px"|When it Appears
+|-
+|[[File:Snowdrifts.quest.png|40px|left]] Suspicions
+|
+#Clear out 5 Big Snowdrifts
+#Cut down 8 Trees
+|{{cost|exp}} 20
+|Launch of Easter Update
+|-
+|[[File:Foresters.hut.quest.png|40px|left]] Musical Instruments
+|
+#Order 4 Long-Term Deals at the [[Forester's Hut]]
+#Order 4 Lengthy Deals at the [[Forester's Hut]]
+#Order a Long-Term Deal at the [[Lumber Mill]]
+|{{cost|exp}} 30
+|After Suspicions
+|-
+|[[File:Mysterious.tunnel.png|40px|left]] Musical Musings
+|
+#Explore the [[Mysterious Cave]] 3 times
+|{{cost|exp}} 50
+|After Musical Instruments
+|-
+|[[File:Snowman.png|40px|left]] Torvald's Fan Base
+|
+#Build 3 Snowmen
+#Build 4 Ice Statues
+#Build 5 Christmas Gnomes
+|{{cost|exp}} 50
+|After Musical Musings
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|40px|left]] A Musical Feast
+|
+#Satisfy 15 [[Wishes]] for the [[Ancient Bar]]
+#Satisfy 15 [[Wishes]] for the [[Cafeteria]]
+#Order 4 Lengthy Deals at [[Pig Farm]]
+|{{cost|gold}} 100<br />{{cost|exp}} 40
+|After Fan Base
+|-
+|[[File:Bench.snow.quest.png|40px|left]] Everything for the Public
+|
+#Build 4 Benches
+#Build 5 Flowerbeds
+#Build 10 Wide Road sections
+|{{cost|gold}} 100<br />{{cost|exp}} 20
+|After Musical Feast
+|-
+|[[File:Pirate.ship.quest.png|40px|left]] Searching for Rarities!
+|
+#Explore the [[Pirate Ship]] 3 times
+#Explore the [[Mysterious Cave]] 3 times
+|{{cost|exp}} 60
+|After Building Decos
+|-
+|[[File:Idol quest.PNG|40px|left]] Concert Preparations
+|
+#Build 3 Idols
+#Build an [[Ancient Bar]]
+#Upgrade the [[Ancient Bar]] to level 4
+|{{cost|gold}} 50<br />{{cost|food}} 50<br />{{cost|exp}} 50
+|After Searching for Rarities
+|-
+|[[File:House.snow.quest.png|40px|left]] Torvald's Concert
+|
+#Collect profits from 10 [[House|Houses]]
+#Collect profits from 10 [[Cozy House|Cozy Houses]]
+|{{cost|exp}} 80
+|After Concert Prep
+|-
+|[[File:Berry.bush.snow.quest.png|40px|left]] A Star's Caprice
+|
+#Harvest the [[Berry Bush|Berry Bushes]] 10 times
+|{{cost|food}} 20<br />{{cost|exp}} 40
+|After the Concert
+|-
+|[[File:Warehouse.snow.quest.png|40px|left]] Warehouse for a Musician
+|
+#Build a [[Warehouse]]
+#Upgrade the [[Warehouse]] to level 2
+#Order 6 Standard Deals from [[Ancient Bar]]
+|{{cost|exp}} 30
+|After A Star's Caprice
+|-
+|[[File:Snowdrifts.quest.png|40px|left]] Torvald's Fears
+|
+#Clear out 3 Big Snowdrifts
+#Cut down 5 Trees
+|{{cost|exp}} 70
+|After Warehouse
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|40px|left]] Treats for All*
+|
+#Satisfy 30 [[Wishes]] for the [[Ancient Bar]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After Torvald's Fears
+|-
+|colspan="6" style="font-size:10px;"|*New Quest chain appears to have ended after Treats for All.
+|}
+
+==New Quests! for [[Ancestors' Atoll]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="175px"|Quest Title
+! scope="col" width="300px"|Requirements to Complete
+! scope="col" width="125px"|Rewards
+! scope="col" width="100px"|When it Appears
+|- id="Ceremonial Dishware"
+|[[File:cut.down.fruit.tree.quest.png|40px|left]] Ceremonial Dishware
+|
+#Cut down 10 Fruit Trees
+#Root out 10 Bushes
+|{{cost|exp}} 100
+|Launch of Easter Update
+|- id="Steamy Weather"
+|[[File:Ancient.bar.satisfy.wishes.quest.png|40px|left]] Steamy Weather
+|
+#Satisfy 20 [[Wish|wishes]] for the [[Ancient Bar]]
+|{{cost|exp}} 120
+|After [[Easter Update 2014#Ceremonial Dishware|<span style="color:#3A3A3A">Ceremonial Dishware</span>]]
+|- id="Feeling Nature"
+|[[File:Bathhouse.fulfill.wishes.quest.png|40px|left]] Feeling Nature
+|
+#Satisfy 15 [[Wish|wishes]] for the [[Bathhouse]]
+#Satisfy 15 [[Wish|wishes]] for the [[Ancient Bar]]
+#Satisfy 15 [[Wish|wishes]] for the [[Cafeteria]]
+|{{cost|exp}} 200
+|After [[Easter Update 2014#Steamy Weather|<span style="color:#3A3A3A">Steamy Weather</span>]]
+|- id="Communing with the Ancestors 1"
+|[[File:Cave.quest.png|40px|left]] Communing with the Ancestors
+|
+#Explore the [[Mysterious Cave]] 5 times
+|{{cost|gold}} 1,500<br />{{cost|exp}} 300
+|After [[Easter Update 2014#Feeling Nature|<span style="color:#3A3A3A">Feeling Nature</span>]]
+|- id="Ancestral Totems"
+|[[File:Lumber.mill.quest.png|40px|left]] Ancestral Totems
+|
+#Order 4 Quick Deals at the [[Lumber Mill]]
+#Order 2 Standard Deals at the [[Lumber Mill]]
+#Order a Lengthy Deal at the [[Lumber Mill]]
+|{{cost|gold}} 1,000<br />{{cost|exp}}90
+|After [[Easter Update 2014#Communing with the Ancestors 1|<span style="color:#3A3A3A">Communing with the Ancestors</span>]]
+|- id="Connecting with the Ancestors"
+|[[File:Cave.quest.png|40px|left]] Connecting with the Ancestors
+|
+#Explore the [[Mysterious Cave]] 3 times
+|{{cost|food}} 200<br />{{cost|exp}} 260
+|After [[Easter Update 2014#Ancestral Totems|<span style="color:#3A3A3A">Ancestral Totems</span>]]
+|- id="Gold for the Ancients"
+|[[File:Hut.quest.png|left|40px]] Gold for the Ancients
+|
+#Collect profits from [[Hut|Huts]] 15 times
+#Collect profits from [[Nice Hut|Nice Huts]] 10 times
+|{{cost|gold}} 2,000<br/>{{cost|exp}} 300
+|After [[Easter Update 2014#Connecting with the Ancestors|<span style="color:#3A3A3A">Connecting with the Ancestors</span>]]
+|- id="New Shop for the Shaman"
+|[[File:Shaman.shop.quest.png|left|40px]] New Shop for the Shaman
+|
+#Build a [[Shaman Shop]]
+#Upgrade the [[Shaman Shop]] to level 2
+#Order a Quick Deal at the [[Shaman Shop]]
+|{{cost|gold}} 1,000<br/>{{cost|exp}} 150
+|After [[Easter Update 2014#Gold for the Ancients|<span style="color:#3A3A3A">Gold for the Ancients</span>]]
+|- id="Stone Figurines"
+|[[File:Stone.processing.mill.quest.png|40px|left]] Stone Figurines
+|
+#Order 4 Quick Deals from [[Stone Processing Mill]]
+#Order 2 Standard Deals from [[Stone Processing Mill]]
+#Order a Lengthy Deal from [[Stone Processing Mill]]
+|{{cost|exp}} 300<br />{{cost|brick}} 100
+|After [[Easter Update 2014#New Shop for the Shaman|<span style="color:#3A3A3A">New Shop for the Shaman</span>]]
+|- id="Incense and Drinks"
+|[[File:Ancient.bar.satisfy.wishes.quest.png|40px|left]] Incense and Drinks
+|
+#Satisfy 10 [[Wishes]] for the [[Ancient Bar]]
+#Order 10 Standard Deals at the [[Ancient Bar]]
+#Order 4 Long-Term Deals at the [[Ancient Bar]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 200
+|After [[Easter Update 2014#Stone Figurines|<span style="color:#3A3A3A">Stone Figurines</span>]]
+|- id="The Finest Idols"
+|[[File:Lumber.stock.quest.png|left|40px]] The Finest Idols
+|
+#Order 10 Long-Term Deals at the [[Lumber Mill]]
+#Order 10 Long-Term Deals at the [[Stone Processing Mill]]
+#Build 10 Idols
+|{{cost|exp}} 300<br/>{{cost|lumber}} 150<br/>{{cost|cut stone}} 150
+|After [[Easter Update 2014#Incense and Drinks|<span style="color:#3A3A3A">Incense and Drinks</span>]]
+|- id="Food for the Ancients"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Food for the Ancients
+|
+#Order 10 Quick Deals at the [[Ancient Bar]]
+#Satisfy 15 [[Wishes|wishes]] at the [[Ancient Bar]]
+#Plant 15 [[Patch|Watermelon Patches]]
+|{{Cost|food}} 400<br/>{{Cost|exp}} 300
+|After [[Easter Update 2014#The Finest Idols|<span style="color:#3A3A3A">The Finest Idols</span>]]
+|- id="Communing with the Ancestors2"
+|[[File:Cave.quest.png|left|40px]] Communing with the Ancestors
+|
+#Explore the [[Mysterious Cave]] once
+|{{cost|gold}} 1,000<br/>{{cost|exp}} 1,000
+|After [[Easter Update 2014#Food for the Ancients|<span style="color:#3A3A3A">Food for the Ancients</span>]]
+|}
+
+==In Game Dialogue==
+*''Dzu'':
+
+==Trivia==
+*This update will require new downloads from the GI server for each island.
+*Reward for updating the game {{cost|gem}} 3
+[[Category:Update]]
+[[Category:Quests]]

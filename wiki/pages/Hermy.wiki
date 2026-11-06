@@ -1,0 +1,106 @@
+== This page is obsolete, we hope to be able to update it soon;) ==
+[[File:Hermy.png|150px|right]]
+Hermy arrived May 23 2013 on Android platforms with the [[Big Fair]] offering many items for a nominal price.
+
+The items he sells expire after 20 days.
+
+Host of the [[Big Fair]] Return on July 11th, 2013 for {{cost|time}} 3 days!
+
+[[Hermy The Youger]] returns from time to time to visit the [[Chief's Residence]], and then offers different treasures, buildings and [[Bonuses]] to buy in his trailer :
+
+== New Items ==
+{| class="article-table"
+! colspan="2" |Items''  (limited)''
+!Cost
+!Income
+!Description
+|-
+|[[File:Moveable Lumber Mill.jpg|centre|thumb|50x50px]]
+|Moveable Lumber Mill
+|??
+|??
+|Produces  {{Cost|lumber}}Lumber.
+|-
+|
+|Moveable Paint Factory
+|15
+|350<br />
+300
+|Produces  Paint.
+|-
+|
+|Moveable Laboratory
+|20
+|350<br />
+300
+|Produces  Glass.
+|-
+|
+|Moveable Marble Processing Mill
+|25
+|300<br />
+marblepro300
+|Produces marblepro Cut Marble.
+|-
+|
+|Moveable Stone Processing Mill
+|30
+|300<br />
+brick300
+|Produces brick Cut Stone.
+|-
+|
+|Itinerant Shaman Camp
+|35
+|500
+|Exchanges rare items for  Gold.<br />
+''(make sure you have a FIND ITEMS quest active, or you will only get dino eggs)''''Production time: 5 min Cost: 50k'''''
+|-
+|
+|Explorer's Tent
+|40
+|450
+|Exchanges rare items for  Gold.<br />
+''(make sure you have a FIND ITEMS quest active, or you will only get dino eggs)''
+|-
+|
+|Chronometer
+|40
+|N/A
+|Triples the speed of  Dirigibles for  96:00:00.
+|-
+|
+|Explorer's Kit
+|40
+|N/A
+|Halves the time at which Anomalies are researched for  96:00:00 by 3 times.
+|-
+|
+|Ancient Ancestral Totem
+|40
+|N/A
+|Increaes  experience gained<br />
+by '''70%''' for  6:00:00.
+|-
+|
+|Magic Crucible
+|40
+|N/A
+|Increases income from Laboratory and Foundry<br />
+by '''70%''' for  48:00:00.
+|-
+|
+|Golden Calf
+|40
+|N/A
+|Increases  income from all business<br />
+by '''60%''' for  8:00:00.
+|-
+|
+|Cornucopia
+|40
+|N/A
+|Increases  Food income<br />
+by '''40%''' for  12:00:00.
+|}
+[[Category:NPC]]

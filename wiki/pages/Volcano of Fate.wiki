@@ -1,0 +1,80 @@
+The villagers have learned to use the power of the majestic volcano to their advantage: this production building gives {{Cost|lavaglass|25px}} Lava Glass.<gallery>
+VolcanoOfFateRegularOnDeal.png| Regular on Deal
+</gallery>
+
+== Requirements ==
+* [[Level]]:??
+* [[Main Building]]:??
+== Construction ==
+{| class="article-table"
+!
+!{{Cost|time|30px}}
+!{{Cost|worker|30px}}
+! colspan="4" |Build / Upgrade Cost
+|-
+|1
+|00:00:00
+|??
+|
+|9.89 €
+|
+|
+|-
+|2
+|00:00:00
+|1
+|
+|{{Cost|gem|20px}} 60
+|
+|
+|-
+|3
+|00:00:00
+|1
+|
+|{{Cost|gem|20px}} 100
+|
+|
+|}
+== Deals ==
+{| class="article-table"
+!Level
+! align="center" |{{Cost|time}}
+!Cost
+! colspan="2" |Income
+! scope="col" width="71px" |Earn Rate*
+! align="center" |{{Cost|speed up}}
+|-
+|1
+| align="right" |02:00:00
+|nothing
+| style="padding:6px 2px 6px 12px;" |{{Cost|lavaglass|20px}} 80
+| style="padding:6px 2px 6px 12px;" |{{Cost|exp}} ??
+|{{Cost|lavaglass|20px}} 40/hr
+|{{Cost|gem}} 12
+|-
+|2
+|02:00:00
+|nothing
+|{{Cost|lavaglass|20px}} 100
+|{{Cost|exp|20px}} 120
+|{{Cost|lavaglass|20px}} 50/hr
+|{{Cost|gem|20px}} 14
+|-
+|3
+|02:00:00
+|nothing
+|{{Cost|lavaglass|20px}} 130
+|{{Cost|exp|20px}} 150
+|{{Cost|lavaglass|20px}} 65/hr
+|{{Cost|gem|20px}} ??
+|}
+== Trivia ==
+
+* Size: {{Size|3x3}}
+* Maximum number per island unlimited:
+* Available on these islands: {{Cost|island1|30px}} {{Cost|island2|30px}} {{Cost|island3|30px}} {{Cost|island4|30px}} {{Cost|island5|30px}} {{Cost|island6|30px}} {{Cost|island7|30px}} {{Cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Volcano of Fate|fr = Volcan du destin}}[[Category:Resource Production]]
+[[Category:Premium Building Options]]

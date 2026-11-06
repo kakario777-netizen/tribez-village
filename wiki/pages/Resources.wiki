@@ -1,0 +1,1746 @@
+'''Resources '''are things that needed to develop a village.
+[[File:Building.png|none|thumb|184x184px]]
+'''F Note: This section is under construction. You can contribute to complete this page.'''
+
+== Basic Resources ==
+{| class="article-table"
+! colspan="2" |Image
+!Name
+!Obtaining
+|-
+| colspan="2" rowspan="3" |
+{{Cost|food}}  
+| rowspan="3" |'''FOOD'''
+| colspan="2" |
+* '''COLLECTING INCOME FROM:'''
+**[[Patch|'''Patch''']] - An easy and quick source of {{Cost|food}} food. Available at all islands except Marble Fjord. Limited to 6.
+** [[Berry Bush|'''Berry Bush''']]''' '''- Gives {{Cost|food}} 30 Food every 30 minutes. '''(PREMIUM)''' Spawns in abundance in the Island of the Ancients. 
+**[[Coffee Tree|'''Coffee Tree''']] - Gives {{Cost|food}} 10 Food every 1 hour.
+** [[Rice Field|'''Rice Field''']]- Gives {{Cost|food}} 50 Food every 30 minutes. '''(PREMIUM)''' Slightly better than Berry Bush.
+** [[Pig Farm|'''Pig Farm''']]- One of the best sources of food. Costs more gold than patch to run, but this is negligible at higher levels.
+** [[Orange Tree|'''Orange Tree''']]- Gives {{Cost|food}} 75 Food every 30 minutes. '''(PREMIUM)''' Much better than Rice Field but is highly outclassed by Mill.
+** [[Turkey Farm|'''Turkey Farm''']]- A direct upgrade to the pig farm. '''(PREMIUM)''' 
+**'''[[Apiary]]'''- A slightly improved Pig Farm for quick deals, but a worse counterpart for standard deals and above. '''(PREMIUM).''' 
+**'''[[Mill]]''' - Gives {{Cost|food}} 200 Food every 30 minutes. A great deal but only unlocked at level 40. '''(PREMIUM)'''  Best deal!
+**'''[[Greenhouse]]'''- Purely aesthetic. '''(PREMIUM)''' Currently not worth purchasing for food production.
+** [[Pineapple Bush|'''Pineapple Bush''']]- Gives {{Cost|food}} 15 Food every 45 minutes. Exclusive to Farmer's bay
+** [[Cherry Tree|'''Cherry Tree''']]- Gives {{Cost|food}} 60 Food every 6 hours. Exclusive to Farmer's bay
+** [[Mango Tree|'''Mango Tree''']]- Gives {{Cost|food}} 30 Food every 4 hours. Exclusive to Farmer's bay
+**'''[[Garden]]''' - A highly expensive version of Patch. Exclusive to Farmer's Bay.
+*'''UPGRADING:'''
+** [[Patch|'''Patch''']]''' '''- Gives a little chunk of {{Cost|food}} Food.
+** [[Pig Farm|'''Pig Farm''']]''' '''- Gives a little chunk of {{Cost|food}} Food.
+** '''[[Garden]] '''- Gives a little chunk of {{Cost|food}} Food.
+*'''REMOVING:'''
+** '''Wild Berry Bushes '''- Gives a little chunk of {{Cost|food}} Food.
+** '''Mushrooms '''- Gives a little chunk of {{Cost|food}} Food.
+** '''Fruit Trees''' - Gives a little chunk of {{Cost|food}} Food.
+|-
+! colspan="2" |Uses
+|-
+| colspan="2" |
+*'''Satisfying [[Wishes]], EXCEPT FOR THESE BUILDINGS:'''
+** [[Caravan|'''Caravan''']]
+** [[Dish Shop|'''Dish Shop''']]
+** [[Sewing Shop|'''Sewing Shop''']]
+** [[Observation Wheel|'''Observation Wheel''']]
+** [[Hat Workshop|'''Hat Workshop''']]
+** [[Stuffed Animal Factory|'''Stuffed Animal Factory''']]
+** [[Jewelry Shop|'''Jewelry Shop''']]
+** [[Rocket|'''Rocket''']]
+** [[Cheese Factory|'''Cheese Factory''']]
+** [[Ice Cream Cafe|'''Ice Cream Cafe''']]
+** [[Lava Lamp Shop|'''Lava Lamp Shop''']]
+** [[Piano|'''Piano''']]
+** [[Furniture Shop|'''Furniture Shop''']]
+
+*'''Important resource to build ALMOST all structures.'''
+*'''Investigating anomalies.'''
+*'''Clearing debris, such as trees, bushes, blockages, snowdrifts, and many more.'''
+*'''Ordering deals on [[Production]] buildings.'''
+*'''Fulfilling wishes on chief's residence.'''
+*'''Clearing Murlod Huts and other enemies' lair.'''
+|-
+| colspan="2" rowspan="4" |{{Cost|wood}}
+| rowspan="4" |'''WOOD'''
+! colspan="2" |Obtaining
+|-
+| colspan="2" |
+*'''COLLECTING INCOME FROM:'''
+** [[Forester's Hut|'''Forester's Hut''']]''' '''- Only source of long-lasting {{Cost|wood}} Wood production. Wood is generally easy to produce here, costing few gold and one villager only. Due to very easy production, demand is extremely high, especially in processing. It is recommended that at least 6 or more Forester's Hut at maximum level are being built.
+*'''REMOVING:'''
+** '''Treasure chests''' - Gives a little chunk of {{Cost|wood}} Wood.
+** '''Trees''' - Gives some {{Cost|wood}} Wood. The amount depends on how big a tree is. A big tree can give up to 80 wood.
+** '''Stumps''' - Gives a little chunk of {{Cost|wood}} Wood.
+|-
+! colspan="2" |Uses
+|-
+| colspan="2" |
+*'''BUILDING VARIOUS STRUCTURES, SUCH AS:'''
+** [[Hut|'''Hut''']]''' '''- Costs little {{Cost|wood}} Wood.
+** [[Nice Hut|'''Nice Hut''']]''' '''- Costs little {{Cost|wood}} Wood.
+** [[Cauldron|'''Cauldron''']]''' '''- Costs little {{Cost|wood}} Wood.
+** [[Cafeteria|'''Cafeteria''']]''' '''- Costs some {{Cost|wood}} Wood.
+** [[Altar of Feelings|'''Altar of Feelings''']]''' '''- Costs some {{Cost|wood}} Wood.
+** [[Ancient Bar|'''Ancient Bar''']]''' '''- Costs little {{Cost|wood}} Wood.
+** [[Quarry|'''Quarry''']]''' '''- Costs some {{Cost|wood}} Wood.
+** [[Warehouse|'''Warehouse''']] (Level 1 and 2)
+** [[Defensive Tower|'''Defensive Tower''']]''' '''- Costs a lot of {{Cost|wood}} Wood. It may take up to 10 long-term deals in Forester's Hut to supply the amount of wood needed to construct this building.
+** [[Main Building|'''Main Building''']] (Level 1,2 and 3)
+*'''PROCESSING INTO:'''
+** {{Cost|lumber}} '''Lumber''' - Through [[Lumber Mill]]. 
+** {{cost|suntile}} '''Sun Tile''' - Through [[Sun Tree]].
+** {{cost|eternal ice}} '''Eternal Ice''' - Through [[Ice Factory]].
+|-
+| colspan="2" rowspan="4" |{{Cost|stone}}
+| rowspan="4" |'''STONE'''
+! colspan="2" |Obtaining
+|-
+| colspan="2" |
+*'''COLLECTING INCOME FROM:'''
+** [[Quarry|'''Quarry''']]''' '''- Quarries are the only production source of {{Cost|stone}} Stone. A quarry can produce {{Cost|stone}} 150 Stone in long-term deal. The demand of stone is rising as well, especially in the Ancients and Marble Fjord. At least 6 Quarries are recommended to build.
+*'''Removing:'''
+** '''Stone blockages '''- Gives small amount of {{Cost|stone}} Stone.
+** '''Big stone blockages '''- Gives minimal amount of {{Cost|stone}} Stone.
+** '''Blockages '''- Gives moderate amount of {{Cost|stone}} Stone.
+** '''Massive blockages '''- Gives high amount of {{Cost|stone}} Stone.
+|-
+! colspan="2" |Uses
+|-
+| colspan="2" |
+*'''BUILDING VARIOUS STRUCTURES, SUCH AS:'''
+** [[House|'''House''']]''' '''- Costs small amount of {{Cost|stone}} Stone.
+** [[Dino's Lair|'''Dino's Lair''']]''' '''- Costs small amount of {{Cost|stone}} Stone.
+** [[Bathhouse|'''Bathhouse''']]''' '''- Costs moderate amount of {{Cost|stone}} Stone.
+** [[Lumber Mill|'''Lumber Mill''']]''' '''- Costs high amount of {{Cost|stone}} Stone.
+** [[School|'''School''']]''' '''- Costs moderate amount of {{Cost|stone}} Stone.
+** [[Main Building|'''Main Building''']] (Level 4 and 5)
+*'''PROCESSING INTO:'''
+** {{Cost|cut stone}} '''Cut Stone''' - Through [[Stone Processing Mill]] 
+** {{cost|runestone}} '''Runestone''' - Through [[Tree of Dreaming]]. 
+|}
+
+<div style="overflow:auto;">
+<nowiki/>''<nowiki/>''
+{| class="article-table"
+!Image
+!Name
+!Obtaining
+!Uses
+|-
+|{{Cost|wood}}
+|Wood
+|
+*'''COLLECTING INCOME FROM:'''
+** [[Forester's Hut|'''Forester's Hut''']]''' '''
+<nowiki> </nowiki>Only source of long-lasting {{Cost|wood}} Wood production. 
+
+*'''REMOVING:'''
+** '''Treasure chests''' - Gives a little chunk of {{Cost|wood}} Wood.
+** '''Trees''' - Gives some {{Cost|wood}} Wood. The amount depends on how big a tree is. A big tree can give up to 80 wood.
+** '''Stumps''' - Gives a little chunk of {{Cost|wood}} Wood.
+|Building various structures, such as:
+* [[Hut]] - Costs little {{Cost|wood}} Wood.
+* [[Nice Hut]]''' '''- Costs little {{Cost|wood}} Wood.
+* [[Cauldron]]''' '''- Costs little {{Cost|wood}} Wood.
+* [[Cafeteria]]''' '''- Costs some {{Cost|wood}} Wood.
+* [[Altar of Feelings]]''' '''- Costs some {{Cost|wood}} Wood.
+* [[Ancient Bar]]''' '''- Costs little {{Cost|wood}} Wood.
+* [[Quarry]]''' '''- Costs some {{Cost|wood}} Wood.
+* [[Warehouse]] (Level 1 and 2)
+* [[Defensive Tower]] - Costs a lot of {{Cost|wood}} Wood. It may took up to 10 long-term deals in Forester's Hut to supply the amount of wood needed to construct this building.
+* [[Main Building]] (Level 1,2 and 3)
+
+Processing into
+* {{Cost|lumber}} Lumber   
+* {{cost|suntile}} Sun Tile 
+* {{cost|eternal ice}} Eternal Ice 
+|-
+|{{Cost|stone}}
+|Stone
+|Collecting income from
+
+
+* [[Quarry|'''Quarry''']]
+* [https://tribez.fandom.com/wiki/Eternal_Monolith Eternal Monolith] 
+
+
+
+
+Removing
+* '''Stone blockages '''- Gives small amount of {{Cost|stone}} Stone.
+* '''Big stone blockages '''- Gives minimal amount of {{Cost|stone}} Stone.
+* '''Blockages '''- Gives moderate amount of {{Cost|stone}} Stone.
+* '''Massive blockages '''- Gives high amount of {{Cost|stone}} Stone
+|Building various structures, such as:
+* [[House]]  
+* [[Dino's Lair]] 
+* [[Bathhouse]] 
+* [[Lumber Mill]]
+* [[School]]  
+* [[Main Building]] (Level 4 and 5)
+
+Processing into
+* {{Cost|cut stone}} Cut Stone
+* {{Cost|runestone}} Runestone 
+|-
+|{{Cost|lumber}}
+|Lumber
+|Collecting income from
+
+
+* [[Lumber Mill]]
+* Moveable Lumber Mill
+
+
+
+
+Removing
+* Treasure Chests
+
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Cozy House]]
+* [[Stone Processing Mill]]
+* [[Pig Farm]]
+* [[Warehouse]] (Level 3)
+* [[Trading Post]]
+* [[Sweets Shop]]
+* [[Pot with Punch]]
+* [[Main Building]] (Level 6 and 7)
+
+
+
+
+Processing into
+* {{Cost|coal}} Coal
+* {{Cost|suntile}} Sun Tile
+* {{Cost|eternal ice}} Eternal Ice
+
+
+
+
+Fulfilling wishes on chief's residence
+|-
+|{{Cost|cut stone}}
+|Cut Stone
+|Collecting income from
+
+
+* [[Stone Processing Mill]]
+* Moveable Stone Processing Mill
+* [https://tribez.fandom.com/wiki/Crusher Crusher]
+
+
+
+
+Removing
+* Treasure chests
+
+Ordering deal at
+* Lv 1 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+100 Cut Stone per deal.
+
+
+
+Completing quests
+
+Collecting gifts from [[Big Walrus]]
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Cottage]]
+* [[Mansion]]
+* [[Zeppelin Harbor]] (Level 1 and 2)
+* [[Marble Pit]]
+* [[Sand Pit]]
+* [[Shaman Shop]]
+* [[Museum]]
+* [[Tax]]
+* [[Fishing Hut (Farmer's Bay)]] (restoration only)
+* [[Stonehenge]] (restoration only)
+* [[Main Building]] (Level 8)
+* [https://tribez.fandom.com/wiki/Pet_Shop Pet Shop]
+
+
+
+Processing into
+* {{Cost|runestone}} Runestone
+
+Fulfilling wishes on Chief's residence
+|-
+|{{Cost|marble}}
+|Marble
+|Collecting income from
+
+
+* [[Marble Pit]]
+* [https://tribez.fandom.com/wiki/Marble_Cave Marble Cave]
+
+
+
+
+Removing
+* Treasure chests
+
+Ordering deal at
+* Lv 2 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+80 Marble per deal
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Villa]]
+* [[Marble Processing Mill]]
+* [[Theater]]
+* [[Post Office]]
+* [[Stone Guardian]] (restoration, level 2)
+* [[Broken Idol]] (restoration, level 2 and 3)
+* [[Stone Patron]]
+* [[Silkworm Farm]]
+* [[Zeppelin Harbor]] (level 3)
+
+
+
+
+Processing into
+* {{Cost|cut marble}} Cut marble
+* {{Cost|coral}} Coral
+|-
+|{{Cost|sand}}
+|Sand
+|Collecting income from
+
+
+* [[Sand Pit]]
+Sand Pit is exclusive to [https://tribez.fandom.com/wiki/Mystery_Shore Mystery Shore].
+
+* [https://tribez.fandom.com/wiki/Sand_Glass Sand Glass]
+
+
+
+
+Removing
+* Treasure chests
+
+Ordering deal at
+* Lv 3 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+120 Sand per deal
+
+
+Completing quests
+
+Visiting Neighbors
+
+Collecting gifts from [[Big Walrus]]
+|Building only few structures, such as:
+
+
+* [[Bridge]]
+* [[Starclay Factory]]
+
+
+
+
+Processing into
+* {{Cost|cut marble}} Cut Marble
+* {{Cost|glass}} Glass
+* {{Cost|starclay}} Starclay
+|-
+|{{Cost|cut marble}}
+|Cut Marble
+|Collecting income from
+
+
+* [[Marble Processing Mill]]
+* Moveable Marble Processing Mill
+* [https://tribez.fandom.com/wiki/Marble_Pyramid Marble Pyramid]
+
+
+
+
+Removing
+* Treasure chests
+
+Ordering deal at
+* Lv 4 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+120 Cut Marble per deal
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Household]]
+* [[Coral Mining]]
+* [[Hotel]]
+* [[Police]]
+* [[Stonehenge]] (Level 4)
+* [[Broken Idol]] (Level 3)
+* [[Stone Guardian]] (Level 3,4)
+* [[Alchemist Pit]] (Level 2,3,4)
+* [[Circus]] (All levels and restoration)
+* [[Big Bath House]] (All levels and restoration)
+* [[Light House]] (All levels and restoration)
+* [[Main Building]] (Level 9)
+* [[Pioneer Mountain]] (Level 2,3,4)
+
+
+
+
+Processing into
+* {{Cost|starclay}} Starclay
+|-
+|{{Cost|coral}}
+|Coral
+|Collecting income from
+
+
+* [[Coral Mining]]
+Coral Mining is exclusive to [https://tribez.fandom.com/wiki/Ancestors%27_Atoll Ancestors' Atoll]
+
+* [https://tribez.fandom.com/wiki/Coral_Garden Coral garden]
+
+
+
+
+
+Removing
+* Treasure Chests
+
+Ordering deal at
+* Lv 6 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+80 Coral per deal
+
+
+Completing quests
+
+Visiting Neighbors
+
+('''Note: Building coral trees does not give corals. Only for decoration)'''
+|Building various structures, such as:
+
+
+
+* [[Coral Household]]
+* [[Volleyball Court]]
+* [[Recruitment Office]]
+* [[Laboratory]]
+* [[Alchemist Pit]] (restoration)
+* [[Water Patron]]
+* [[Main Building]] (Level 11)
+
+
+
+
+Activating
+* [[Idol]]
+* [[Portal Arch]]
+
+
+
+
+Exploring
+* [[Alien Statue]]
+
+
+
+
+Processing into
+* {{Cost|paint}} Paint
+* {{Cost|lavaglass}} Lava Glass
+|-
+|{{Cost|glass}}
+|Glass
+|Collecting income from
+
+
+* [[Laboratory]]
+* Moveable Laboratory
+
+
+
+
+
+Removing
+* Treasure Chests
+
+Ordering deal at
+* Lv 7 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+150 Glass per deal
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Fortress House]]
+* [[Foundry]]
+* [[Hospital]]
+* [[Coliseum]]
+* [[Catapult]]
+* [[Main Building]] (Level 11)
+
+* [[Wind Patron]]
+
+* Pipes (Alien Shore)
+* [[Large Prop]]
+* [[Small Prop]]
+
+
+
+
+Processing into
+* {{Cost|lavaglass}} Lava Glass
+|-
+|{{Cost|copper}}
+|Copper
+|Collecting income from
+
+
+* [[Foundry]]
+* [https://tribez.fandom.com/wiki/Smelting_Center?venotify=created Smelting Center (Premium)]
+
+
+
+
+Removing
+* Treasure Chests
+
+Ordering deal at
+* Lv 8 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+120 Copper per deal
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Spa]]
+
+* [[Paint Factory]]
+* [[Observatory]]
+* [[Tower House]]
+* [[Main Building]] (Level 12)
+
+
+
+
+Processed into
+* {{Cost|polunarium}} Polunarium
+|-
+|{{Cost|paint}}
+|Paint
+|Collecting income from
+
+
+* [[Paint Factory]]
+* Moveable Paint Factory
+
+
+
+
+Removing
+* Treasure Chests
+
+
+Ordering deal at
+* Lv 9 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+60 Paint per deal
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Coal Workshop]]
+* [[Mud House]]
+* [[Laundromat]]
+* [[Curia]]
+* [[Mushroom House]]
+* [[Restaurant]]
+* Pipes (Alien Shore)
+* [[Large Prop]]
+* [[Small Prop]]
+* [[Main Building]] (Level 13)
+* [[Pioneer Mountain]] (restoration only)
+|}
+</div>
+
+== Added Resources ==
+Those resources are not here at release, but added in updates.
+{| class="article-table"
+!Image
+!Name
+!Obtaining
+!Uses
+!Added
+|-
+|{{Cost|starclay}}
+|Starclay
+|Collecting income from
+
+
+* [[Starclay Factory]]
+* [[Star Catcher]]
+
+
+
+Removing
+* Treasure Chests
+
+
+Ordering deal at
+* Lv 5 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+130 Starclay per deal
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures such as:
+
+* [[Amber villa]]
+* [[Jewelry Shop]]
+* [[Dish Shop]]
+* [[Sculptor]] (Level 2,3,4)
+* [[Caravan]] (Level 2,3,4)
+* [[Ancient Library]]
+* [[Rocket]] (Level 2,3,4)
+* [[Starclay Factory]] (Level 2,3,4)
+* [[Idol]] (Only at [[Ancestors' Atoll]])
+* [[Ice Cream Cafe]]
+
+
+
+Ordering deals and satisfying wishes
+* [[Caravan]]
+* [[Sculptor]]
+* [[Dish Shop]]
+
+
+
+Chasing some ghosts on [[Piedmont Lands]] may require starclay
+
+As well as building:
+* [[Oasis]]
+*[[Flame Ptero|Flame Petro]]
+* [[Wonder Tree]] (stages 15-25)
+* [[Moon Dino]]
+|[[Starclay Update 2014]]
+
+Building Deco such as
+* Grill (135 Happiness)
+* Sabertooth (140 Happiness)
+* Pyramid (165 Happiness)
+* Amber Vase (140 Happiness)
+* Star Clock (150 Happiness)
+* Rider (270 Happiness)
+* Pilot (270 Happiness)
+|-
+|{{Cost|fabric}}
+|Fabric
+|Collecting income from
+
+
+* [[Spinnery]]
+Spinnery is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+* [[Reserve Loom]]
+
+
+
+Removing
+* Treasure Chests
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures such as:
+
+
+* [[Wigwam]]
+* [[Ancient Campsite]]
+* [[Sewing Shop]]
+* [[Dairy Farm]]
+* [[Sheep Farm]]
+
+
+
+Ordering deals and satisfying wishes
+* [[Hat Workshop]]
+* [[Sewing Shop]]
+|[[Fabric Update 2016]]
+
+Building Deco such as
+* Dino Banner (110 Happiness)
+* Tent (125 Happiness)
+* Toy Bunny (250 Happiness)
+* Dino Toy (265 Happiness)
+* Rider (270 Happiness)
+* Pilot (270 Happiness)
+|-
+|{{Cost|wool}}
+|Wool
+|Collecting Income from
+
+* [[Sheep Farm]]
+
+Sheep Farm is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+Removing
+* Treasure Chests
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Fazenda]]
+* [[Kindergarten]]
+
+* [[Cheese Factory]]
+* Used to upgrade [[Oasis]] (Not the stone guardian)
+
+
+
+Ordering deals and satisfying wishes
+* [[Stuffed Animal Factory]]
+|Probably Late 2015 update that features Dairy farm
+
+Building Deco such as
+* Toy Bunny (250 Happiness)
+* Dino Toy (265 happiness)
+* Sheep Statue (130 Happiness)
+* Rider (270 Happiness)
+* Pilot (270 Happiness)
+|-
+|{{Cost|coal}}
+|Coal
+|Collecting income from
+
+
+* [[Coal Workshop]]
+* [https://tribez.fandom.com/wiki/Flaming_Flower Flaming Flower]
+
+Removing
+* Treasure Chests
+
+Ordering deal at
+* Lv 10 [https://tribez.fandom.com/wiki/Ancient_Market Ancient Market]
+120 Coal per deal
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Fire Station]]
+* [[Polunarium Foundry]]
+
+
+
+Processed into
+* {{Cost|polunarium}} Polunarium
+* {{Cost|moon graphite}} Moon Graphite
+|[[Coal Polunarium Update 2013]]
+|-
+|{{Cost|polunarium}}
+|Polunarium
+|Collecting income from
+* [[Polunarium Foundry]]
+
+Polunarium Foundry is exclusive to [https://tribez.fandom.com/wiki/Piedmont_Lands Piedmont Lands]
+
+
+
+Removing
+* Treasure Chests
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Dino Coaster]]
+* [[Rock House]]
+* [[Moon Press]] (Only level 1)
+* [[Rocket]]
+
+
+
+Processed into
+* {{Cost|moon graphite}} Moon Graphite
+
+
+
+Can be used to
+* Chase some enemies in [[Piedmont Lands]]
+
+
+
+Ordering deals and satisfying wishes:
+* [[Rocket]]
+|[[Coal Polunarium Update 2013]]
+|-
+|{{Cost|moon graphite}}
+|Moon Graphite
+|Collecting income from
+
+
+* [[Moon Press]]
+
+
+
+Removing
+* Treasure Chests
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Amusement Ride]]
+* [[Moon House]]
+* [[Moon Bar]]
+* [[Mysterious Apparatus]]
+
+
+
+Essential to activating:
+* [https://tribez.fandom.com/wiki/Moon_Dino Moon Dino]
+
+
+
+Ordering deals and satisfying wishes:
+* [[Amusement Ride]]
+* [[Moon Hotel]]
+* [[Water Slide]]
+|Added within late 2015 update
+
+Building Deco such as
+* Moon Bunny (700 Happiness)
+* UFO Swing (650 Happiness)
+* Strength Master (750 Happiness)
+|-
+|{{cost|lavaglass}}
+|Lava Glass
+|Collecting income from
+
+
+* [[Lava Well]]
+Lava Well is exclusive to [https://tribez.fandom.com/wiki/Murlod_Island Murlod Island]
+* [https://tribez.fandom.com/wiki/Volcano_of_Fate Volcano of Fate]
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Stained-Glass House]]
+* [[Lava Well]] (Levels 2-4)
+* [[Glassworks]]
+* [[Fun House]]
+* [[Lava Lamp Shop]] (Levels 2-4)
+* [https://tribez.fandom.com/wiki/Flame_Ptero Flame Petro]
+
+
+Removing
+* Big Trees (Murlod Island)
+* Lava Pool
+* Murlod Huts (Murlod Island)
+* Geyser
+
+Ordering deals and Satisfying Wishes at
+* [[Glassworks]]
+* [[Lava Lamp Shop]]
+* [https://tribez.fandom.com/wiki/Flame_Ptero Flame Petro]
+|2016 Halloween Update ?
+
+Building Deco such as
+* Colorful Lamppost (200 Happiness)
+* lava Butterfly (400 Happiness)
+|-
+|{{cost|suntile}}
+|Sun Tile
+|Collecting income from
+
+
+* [[Sun Tree]]
+
+Sun Tree is exclusive to [[Island of the Ancients]]
+
+*[[Sun Lamp]]
+
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Sun Tree]] (Levels 2-4)
+* [[Sun House]]
+* [[Sun Dial]]
+* [[Furniture Shop]]
+* [[Solarium]] (Levels 2-4)
+* Sun Road
+
+
+Can be processed into
+* {{Cost|frrainbow}} Frozen Rainbow
+* {{Cost|rbshaving}} Rainbow Shaving
+
+Ordering deals and Satisfying Wishes at
+* [[Solarium]]
+* [[Furniture Shop]]
+|[[Sun Tile Update 2016]]
+|-
+|{{cost|frrainbow}}
+|Frozen Rainbow
+|Collecting income from
+
+
+* [[Alchemy Lab]]
+
+Alchemy lab is exclusive to [[Marble Fjord]]
+
+*[https://tribez.fandom.com/wiki/Alchemy_pot Alchemy Pot]
+
+
+
+
+Completing quests
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [[Alchemy Lab]] (Level 2-4)
+* [[Rainbow House]]
+* [[Flower Shop]]
+* [[Art Gallery]]
+* [[Cradle of the Winds]]
+* [[Movie Theater]] (Level 2-4)
+
+
+Removing:
+* Huge Snowdrifts
+* Special Blockages
+
+Can be processed into
+* {{Cost|jewel}} Jewel
+
+Ordering deals and Satisfying Wishes at
+* [[Flower Shop]]
+* [[Movie Theater]] 
+|[[Rainbow Update 2017]]
+
+Level 28 required
+
+Building Deco such as
+* Rainbow Swing (125 Happiness)
+* Puppet Cart (120 Happiness)
+* Crystalline Swan (135 Happiness)
+* Jug of Jewels (170 Happiness)
+* Gleaming Figures (200 Happiness)
+|-
+|{{cost|runestone}}
+|Runestone
+|Collecting income from
+
+
+* [[Tree of Dreaming]]
+
+Tree of Dreaming is exclusive to [[Island of the Ancients]]
+
+*[[Ancestral Altar]]
+
+
+
+Visiting Neighbors
+|Building various structures, such as:
+* [[Runic House]]
+
+* [[Zen Studio]]
+* [[Grand Bonfire]]
+
+Ordering deals at
+* [[Zen Studio]]
+
+Satisfying Wishes at:
+* [[Zen Studio]]
+
+* [[Grand Bonfire]]
+|[[Runestone Update 2017]]
+
+Building Deco such as 
+* Gate Guardian (200 Happiness)
+* Ancestors' Voice (260 Happiness)
+|-
+|{{Cost|nacre}}
+|Nacre
+|Collecting income from
+* [https://tribez.fandom.com/wiki/Nacre_Factory Nacre Factory]
+|Building various structures, such as 
+* [https://tribez.fandom.com/wiki/Nacre_House Nacre House]
+* [https://tribez.fandom.com/wiki/Snail_Farm Snail Farm]
+* [https://tribez.fandom.com/wiki/Mollusk_Salon Mollusk Salon]
+
+Ordering deals at
+* [https://tribez.fandom.com/wiki/Snail_Farm Snail Farm]
+|[https://tribez.fandom.com/wiki/Nacre_Update_2017 Nacre Update 2017]
+
+Building Deco such as
+* Nacre Dino (250 Happiness)
+* Nacre Butterfly (300 Happiness)
+* Ice Tree (300 Happiness)
+|-
+|{{Cost|eternal ice}}
+|Eternal Ice
+|Collecting income from
+
+
+* [[Ice Factory]]
+
+Ice Factory is exclusive to [[Marble Fjord]]
+
+
+Visiting Neighbors
+|Building various structures, such as:
+
+
+* [https://tribez.fandom.com/wiki/Northern_House Northern House]
+* [https://tribez.fandom.com/wiki/Big_Ice_Rink Big Ice Rink]
+* [https://tribez.fandom.com/wiki/Ice_Chamber Ice Chamber]
+
+Ordering deals and Satisfying Wishes at
+* [https://tribez.fandom.com/wiki/Big_Ice_Rink Big Ice Rink]
+|[[Eternal Ice Update 2018]]
+
+Building Deco such as
+* Ice Fence (50 Happiness)
+* Northern Arch (75 Happiness)
+* Winter Swing (220 Happiness)
+* Ice Tree (300 Happiness)
+|-
+|{{Cost|jewel}}
+|Jewel
+|Collecting Income from
+
+* [https://tribez.fandom.com/wiki/Faceting_Shop Faceting Shop]
+
+Faceting Shop is exclusive to [[Island of the Ancients]]
+
+*[https://tribez.fandom.com/wiki/Golden_Lizard Golden Lizard]
+|Building various structures, such as
+* [https://tribez.fandom.com/wiki/Summer_House Summer House]
+* [https://tribez.fandom.com/wiki/Candy_Store Candy Store]
+* [https://tribez.fandom.com/wiki/Rug_Fair Rug Fair]
+* [https://tribez.fandom.com/wiki/Minerals_Museum Minerals Museum]
+
+Ordering deals at
+* [https://tribez.fandom.com/wiki/Candy_Store Candy Store]
+* [https://tribez.fandom.com/wiki/Rug_Fair Rug Fair]
+|[https://tribez.fandom.com/wiki/Jewel_Update_2018 Jewel Update 2018]
+
+Building Deco such as
+* Luxurious Road (5 Happiness)
+* Fairytale Bird (150 Happiness)
+* Jug of Jewels (170 Happiness)
+* Gleaming Figures (200 Happiness)
+* Ice Tree (300 Happiness)
+|}
+
+== Resources that are stored in Inventory ==
+Those are not stockpiled at warehouses, but instead inventory.
+{| class="article-table"
+!Image
+!Name
+!Obtaining
+!Uses
+|-
+|[[File:Dinos.lair.egg.in.nest.quest.png|centre|thumb|35x35px]]
+|Dino's Egg
+|Exploring [[Mysterious Cave]]
+|Used to build
+
+
+* [[Dino's Lair]]
+
+
+
+
+Used to order deals at
+* [[Wishing Tree]]
+
+
+
+
+Used to activate
+* Grand Cannon
+|-
+|{{Cost|amber}}
+|Amber
+|Deploying [[Mammoth]] on journeys
+
+Collecting income from
+* [[Amber Workshop]]
+* Opening amphora which is found on [[Oasis]]
+
+
+
+
+Completing quests
+|Building various structures such as:
+
+
+
+* [[Amber villa]]
+* [[Ancient Library]]
+* Building more [[Fishing Hut (Farmer's Bay)|Fishing Huts]] and [[Ostrich Farm (Farmer's Bay)|Ostrich Farms]] if you have 1
+* Building and upgrading [[Oasis]]
+
+
+
+
+Upgrading buildings such as:
+* [[Ostrich Farm (Farmer's Bay)|Ostrich Farm ]]
+* [[Fishing Hut (Farmer's Bay)|Fishing Hut ]]
+* [[Dairy Farm]]
+* [[Silkworm Farm]]
+
+
+
+
+Ordering deals and satisfying wishes:
+* [[Observation Wheel]]
+* [[Jewelry Shop]]
+* [https://tribez.fandom.com/wiki/Flame_Ptero Flame Petro]
+
+Building Deco such as
+* Amber Vase (140 Happiness)
+* Star Clock (150 Happiness)
+* Rider (270 Happiness)
+* Pilot (270 Happiness)
+* Colorful Lamppost (200 Happiness)
+* Lava Butterfly (400 Happiness)
+|-
+|{{Cost|ostrich }}
+|Ostrich Egg
+|Collecting income from:
+
+
+* [[Ostrich Farm (Farmer's Bay)|Ostrich Farm ]]
+
+Ostrich Farm is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Removing treasure chests
+
+Completing quests
+|Exploring various [[Expansions]] on [[Farmers Bay]]
+
+Building various structures such as
+* Building and upgrading [[Oasis]]
+* Upgrading current [[Ostrich Farm (Farmer's Bay)|Ostrich Farm ]]
+
+
+
+
+Deploying [[Mammoth]] on journeys
+|-
+|{{Cost|trout}}
+|Trout
+|Collecting income from
+
+
+* [[Fishing Hut (Farmer's Bay)|Fishing Hut ]]
+
+Fishing Hut is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Removing treasure chests
+
+Completing quests
+|Exploring various [[Expansions]] on [[Farmers Bay]] Building various structures such as
+* Building and upgrading [[Oasis]] ??
+* Upgrading current [[Fishing Hut (Farmer's Bay)|Fishing Hut ]]
+
+
+
+
+Deploying [[Mammoth]] on journeys
+|-
+|{{Cost|juice}}
+|Juice
+|Collecting income from
+
+
+* [[Pineapple Bush]]
+* [[Cherry Tree]]
+* [[Mango Tree]]
+
+All three above are exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Removing treasure chests
+
+Completing quests
+|Exploring various [[Expansions]] on [[Farmers Bay]] Building various structures such as
+* Building and upgrading [[Oasis]]
+
+
+
+
+Deploying [[Mammoth]] on journeys
+
+Ordering deals at
+* [[Dairy Farm]]
+|-
+|{{Cost|silkworm}}
+|Silkworm
+|Collecting income from
+
+
+* [[Pineapple Bush]]
+* [[Cherry Tree]]
+* [[Mango Tree]]
+
+All three above are exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]Needs to be unlocked before silkworm can drop.
+
+
+Removing treasure chests
+
+Completing quests
+|Ordering deals at
+
+
+* [[Silkworm Farm]]
+|-
+|{{Cost|silk}}
+|Silk
+|Collecting income from
+
+
+* [[Silkworm Farm]]
+
+Silkworm Farm is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Removing treasure chests
+
+Completing quests
+|Ordering deals at
+
+
+* [[Spinnery]]
+|-
+|{{Cost|milk}}
+|Milk
+|Collecting income from
+
+
+* [[Dairy Farm]]
+
+Dairy Farm is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+*[[Milkmans Hut]]
+
+
+
+
+
+Removing treasure chests
+
+Completing quests
+|Exploring various [[Expansions]] on [[Farmers Bay]] Building various structures such as
+* Building and upgrading [[Oasis]]
+
+
+
+
+Deploying [[Mammoth]] on journeys
+
+Ordering deals at
+* [[Sheep Farm]]
+* [[Ice Cream Cafe]]
+* [[Cheese Factory]]
+
+Building Deco such as
+* Four Cheeses (165 Happiness)
+|-
+|{{Cost|mysticaldust}}
+|Mystical Dust
+|
+* Upgrading buildings to [[Elite and Exclusivity|Exclusivity]]
+
+* Got 1 mystical dust when complete quest "A unique substance"
+
+* Completing [[Achievements]]
+|Building a decoration called Mystic Pillar that grants {{Cost|happy}}550
+|-
+|{{Cost|farmkit}}
+|Farming Kit
+|Collecting income from
+
+
+* [[Grocery Store]]
+
+* [[Ancient Market (Farmer's Bay)|Ancient Market ]]
+
+Ancient Market is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Completing quests
+|Ordering deals at
+
+
+* [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]
+* [[Dairy Farm]]
+|-
+|{{Cost|fishkit}}
+|Fishing Kit
+|Collecting income from
+
+
+* [[Grocery Store]]
+
+* [[Ancient Market (Farmer's Bay)|Ancient Market ]]
+
+Ancient market is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Completing quests
+|Ordering deals at
+
+
+* [[Fishing Hut (Farmer's Bay)|Fishing Hut ]]
+|-
+|{{Cost|seed}}
+|Seeds
+|Collecting income from
+
+
+* [[Grocery Store]]
+
+* [[Ancient Market (Farmer's Bay)|Ancient Market ]]
+
+Ancient market is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Completing quests
+|Ordering deals at
+
+
+* [[Wonder Tree]]
+* [[Gardners Hut (Restoration)]]
+
+
+
+
+Building various structures, such as
+* [[Pineapple Bush]]
+* [[Cherry Tree]]
+* [[Mango Tree]]
+|-
+|{{Cost|dressing}}
+|Dressing
+|Collecting income from
+
+
+* [[Grocery Store]]
+
+* [[Ancient Market (Farmer's Bay)|Ancient Market ]]
+
+Ancient Market is exclusive to [https://tribez.fandom.com/wiki/Farmer%27s_Bay Farmer's Bay]
+
+
+Completing quests
+|Ordering deals at
+
+
+* [[Wonder Tree]]
+* [[Gardners Hut (Restoration)]]
+
+
+
+
+Building various structures, such as
+* [[Pineapple Bush]]
+* [[Cherry Tree]]
+* [[Mango Tree]]
+|-
+|{{Cost|badge}}
+|Badge
+|Leveling your pet up
+Completing quests
+|Building various structures, such as
+
+
+* More [https://tribez.fandom.com/wiki/Pet_Shop pet shops]
+
+* Upgrading kits to higher level (Not the pet shop)
+* Little Beaver Statue decoration
+* Little Mammoth Statue decoration
+* Little Tiger statue decoration
+|-
+|{{Cost|rbshaving}}
+|Rainbow Shaving
+|Collecting income from:
+
+
+* [[Alchemy Lab]]
+
+Alchemy Lab is exclusive to [[Marble Fjord]]
+|Ordering deals at:
+* [[Cradle of the Winds]]
+
+Building Deco such as 
+* Rainbow Swing (125 Happiness)
+* Puppet Cart (120 Happiness)
+* Crystalline Swan (135 Happiness)
+* Fairytale Bird (150 Happiness)
+* Jug of Jewels (170 Happiness)
+|-
+|{{cost|crystal glass}}
+|Crystalline Glass
+|Collecting income from:
+
+
+* [[Cradle of the Winds]]
+
+Cradle of Winds is exclusive to [[Marble Fjord]]
+|Building structures such as:
+* [[Crystalline House]]
+
+Build deco such as
+* Crystalline Swan (135 Happiness)
+* Gleaming Figures (200 Happiness)
+|-
+|{{Cost|mercury}}
+|Mercury
+|Collecting income from [[Patch]]
+|Exploring various [[Expansions]] on [[Island of the Ancients|Islands of the Ancients]]
+|-
+|{{Cost|magnet}}
+|Magnet
+|Exploring [[Mysterious Cave]]
+|Exploring various [[Expansions]] on [[Island of the Ancients]]
+|-
+|{{Cost|treble clef}}
+|Treble Clef
+|
+Building various structures, such as
+
+Collecting Income from
+* [[Concert Hall]]
+
+* [[Organ]]
+|
+Building various structures, such as
+* [[Piano]]
+* [[Composing House]]
+
+* [[Organ]]
+
+* [[Conservatory]] (4000 Happiness)
+
+|}
+
+== Competition Items ==
+These resources are exclusive only on [[competitions]].
+
+All of these - except  dino statues - may be provided in the competition chests but it is random. Chests appear from time to time after 10 points have been spent in a competition and can be opened quite often without spending gems.
+
+{| class="article-table"
+!Image
+!Name
+!Obtaining
+!Uses
+|-
+|{{Cost|ice key|40px}}
+|Ice Key
+|Exploring [[Mysterious Cave]]
+|Required item to join competitions
+Used to open  boxes from [[Cradle of the Winds|cradle of the winds]]
+|-
+|{{Cost|volcano key|40px}}
+|Fire Key
+|Exploring [[Mysterious Cave]]
+|Required item to join competitions
+|-
+|{{Cost|flower key|40px}}
+|Flower Key
+|Exploring [[Airplane]]
+|Required item to join competitions
+|-
+|{{Cost|	sea key|40px}}
+|Sea Key
+|Exploring [[Pirate Ship]]
+|Required item to join competitions
+|-
+|{{Cost|	shovel|40px}}
+|Shovel
+|Finding at [[Patch]]
+|Adds 1 point on Dino-snowman competition
+|-
+|{{Cost|mittens|40px}}
+|Mittens
+|Finding at [[Nice Hut]]
+|Adds 2 point on Dino-snowman competition
+|-
+|{{Cost|snow sculpt|40px}}
+|Snow Sculpting tool
+|Finding at [[House]]
+|Adds 3 point on Dino-snowman competition
+|-
+|{{Cost|snow baller|40px}}
+|Snow baller
+|Finding at [[Mysterious Cave]]
+|Adds 4 point on Dino-snowman competition
+|-
+|{{Cost|bucket|40px}}
+|Bucket
+|Finding at [[Airplane]]
+|Adds 5 point on Dino-snowman competition
+|-
+|{{Cost|snowflake|40px}}
+|Snowflake
+|Completing dino snowman competition
+|Building decos such as
+* Snow Fortress (180 Happiness)
+
+* Frozen Throne (300 Happiness)
+* Ice Rink (500 Happiness)
+* Dino snowman (700 Happiness)
+
+
+
+Processes into {{Cost|	ice sphere|40px}} ice sphere through [[Transformation Gate]]
+|-
+|{{Cost|	ice sphere|40px}}
+|Ice Sphere
+|Completing dino snowman competition
+Collecting from
+* [[Transformation Gate]]
+|Building, upgrading and ordering deals at
+* [[Concert Hall]]
+|-
+|{{Cost|ice dino|40px}}
+|Ice Dino
+|Completing dino snowman competition
+|Building decos such as
+* Frozen Throne
+* Ice Rink
+
+* Dino Snowman
+|-
+|{{Cost|cig lighter|40px}}
+|Cigarette Lighter
+|Finding at [[Patch]]
+|Adds 1 point on Fire Mountain Awakening
+|-
+|{{Cost|torch|40px}}
+|Torch
+|Finding at [[Nice Hut]]
+|Adds 2 points on Fire Mountain Awakening
+|-
+|{{Cost|fire amulet|40px}}
+|Fire Amulet
+|Finding at [[House]]
+|Adds 3 points on Fire Mountain Awakening
+|-
+|{{Cost|fire tambourine|40px}}
+|Fire Shaman's Tambourine
+|Finding at [[Mysterious Cave]]
+|Adds 4 points on Fire Mountain Awakening
+|-
+|{{Cost|fire totem|40px}}
+|Fire Totem
+|Finding at [[Airplane]]
+|Adds 5 points on Fire Mountain Awakening
+|-
+|{{Cost|spark|40px}}
+|Spark
+|Completing Fire Mountain competition
+|
+
+Building, upgrading and ordering deals at
+* [[Concert Hall]]
+
+|-
+|{{Cost|magma ball|40px}}
+|Magma Ball
+|Completing Fire Mountain competition
+
+Collecting from
+* [[Transformation Gate]]
+|Building decos such as
+* Fruity Gift (60 Happiness)
+* Fire Flower (150 Happiness)
+* Statue of Revelation (300 Happiness)
+* Flaming Tree (500 Happiness)
+
+Processes into {{Cost|spark|40px}} Spark through [[Transformation Gate]]
+|-
+|{{Cost|volcanic dino|40px}}
+|Volcanic Dino
+|Completing Fire Mountain Competition
+|Building decos such as
+* Statue of Revelation
+* Flaming Tree
+|-
+|{{Cost|snowdrop|40px}}
+|Snowdrop
+|Finding at [[Ancient Bar]]
+|Adds 1 point on Spring garden competition
+|-
+|{{Cost|	lily valley|40px}}
+|Lily Valley
+|Finding at [[House]]
+|Adds 2 points on Spring garden competition
+|-
+|{{Cost|	tulip|40px}}
+|Tulip
+|Finding at [[Cozy House]]
+|Adds 3 points on Spring garden competition
+|-
+|{{Cost|violet|40px}}
+|Violet
+|Finding at [[Mysterious Cave]]
+|Adds 4 points on Spring garden competition
+|-
+|{{Cost|narcissus|40px}}
+|Narcissus
+|Finding at [[Airplane]]
+|Adds 5 points on Spring garden competition
+|-
+|{{Cost|	clover|40px}}
+|Clover
+|Completing Spring Garden competition
+|Building decos such as
+
+*Blooming Bush (60 Happiness)
+*Lake (150 Happoiness)
+*Carousel (300 Happiness)
+*Congratulations (500 Happiness)
+
+
+
+Processes into {{Cost|rose|40px}} Rose  through [[Transformation Gate]]
+|-
+|{{Cost|rose|40px}}
+|Rose
+|Completing Spring Garden competition
+
+Collecting from
+* [[Transformation Gate]]
+|Building, upgrading and ordering deals at
+
+
+* [[Concert Hall]]
+|-
+|{{Cost|golden dino|40px}}
+|Golden Dino
+|Completing Spring Garden competition
+|Building deco such as
+* Carousel
+* Congratulations
+|-
+|{{Cost|oyster|40px}}
+|Oyster
+|Finding at [[Lumber Mill]]
+|Adds 1 point on Purple Giant competition
+|-
+|{{Cost|shrimp|40px}}
+|Shrimp
+|Finding at [[Pig Farm]]
+|Adds 2 points on Purple Giant competition
+|-
+|{{Cost|crab|40px}}
+|Crab
+|Finding at [[Stone Processing Mill]]
+|Adds 3 points on Purple Giant competition
+|-
+|{{Cost|comp fish|40px}}
+|Comp fish (=Tuna ?)
+|Finding at [[Marble Pit]] 
+|Adds 4 points on Purple Giant competition
+|-
+|{{Cost|octopus|40px}}
+|Octopus
+|Finding at [[Sand Pit]]
+|Adds 5 points on Purple Giant competition
+|-
+|{{Cost|starfish|40px}}
+|Starfish
+|Completing Purple Giant competition
+|Building decos such as
+
+*Seashell (150 Happiness)
+*Mermaid (300 Happiness)
+*Aquarium (500 Happiness)
+
+
+
+Processes into {{Cost|seashell|40px}} Seashell through [[Transformation Gate]]
+|-
+|{{Cost|seashell|40px}}
+|Seashell
+|Completing Purple Giant competition
+
+Collecting from
+* [[Transformation Gate]]
+|Building, upgrading and ordering deals at
+
+
+* [[Concert Hall]]
+|-
+|{{Cost|coral dino|40px}}
+|Coral Dino
+|Completing Purple Giant competition
+|Building deco such as
+* Mermaid
+* Aquarium
+|}
+
+== Localization ==
+{{L10n|en = Resources|fr = Ressources}}[[Category:Resource Production]]
+[[Category:Resources]]

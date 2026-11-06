@@ -1,0 +1,169 @@
+'''Stone Processing Mill''' produces {{cost|cut stone}} Cut Stone from {{cost|stone}} Stone.
+<gallery width="250" orientation="[right]">
+StoneProcessingMillRegular.jpg|Regular
+StoneProcessingMillExclusive.png|Exclusive
+StoneProcessingMillRegularOnDeal.png|Regular on Deal
+StoneProcessingMillEliteOnDeal.png|Elite on Deal
+StoneProcessingMillExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 17
+*[[Main Building]]: Level 5
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find 5 Hammers in the [[Quarry]] or take from Murlods
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" width="15px" align="center" |{{cost|level}}
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="190px" |Build / Upgrade Cost
+! scope="col" width="49px" |Income
+! scope="col" width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |17
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|lumber}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 200
+|{{cost|gem}} 12
+|-
+| align="center" |2
+| align="center" |17
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|lumber}} 140
+| style="padding:6px 2px;" |{{cost|gold}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 30
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |18
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|lumber}} 180
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 30
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="center" |21
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|lumber}} 220
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 30
+|{{cost|gem}} 2
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="row" width="19px" |Lvl
+! scope="row" width="70px" |Deal
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="3" scope="col" width="110px" |Cost
+! colspan="2" scope="col" width="80px" |Income
+! scope="col" width="71px" |Earn Rate*
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}50
+| style="padding:6px 2px;" |{{cost|food}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|cut stone}} 25
+| style="padding:5px 12px 9px 2px;" |{{cost|exp}} 40
+|{{cost|cut stone}} 50/hr
+|{{cost|gem}} 6
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}120
+| style="padding:6px 2px;" |{{cost|food}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|cut stone}} 50
+| style="padding:5px 12px 9px 2px;" |{{cost|exp}} 120
+|{{cost|cut stone}} 50/hr
+|{{cost|gem}} 12
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}250
+| style="padding:6px 2px;" |{{cost|food}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|cut stone}} 90
+| style="padding:5px 12px 9px 2px;" |{{cost|exp}} 200
+|{{cost|cut stone}} 45/hr
+|{{cost|gem}} 24
+|-
+| align="center" |4
+|Long-Term
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}}450
+| style="padding:6px 2px;" |{{cost|food}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|cut stone}} 160
+| style="padding:5px 12px 9px 2px;" |{{cost|exp}} 300
+|{{cost|cut stone}} 40/hr
+|{{cost|gem}} 41
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+<!--! scope="col" width="300px"|On Upgrade-->
+! scope="col" width="600px" |On Deal
+|-
+| align="center" |1
+|Heavy Pick (40%), Hammer (30%), Christmas Lantern (25%), Icebreaker (15%), Carnival Trumpet (17%), Flag Garland (15%), Marching Drum (12%) Gem Drill (35%)
+|-
+| align="center" |2
+|Heavy Pick (40%), Hammer (30%), Christmas Lantern (25%), Icebreaker (15%), Carnival Trumpet (17%), Flag Garland (15%), Marching Drum (12%) Gem Drill (35%)
+|-
+| align="center" |3
+|Heavy Pick (40%), Hammer (30%), Christmas Lantern (25%), Icebreaker (15%), Carnival Trumpet (17%), Flag Garland (15%), Marching Drum (12%) Gem Drill (35%)
+|-
+| align="center" |4
+|Heavy Pick (40%), Hammer (30%), Christmas Lantern (25%), Icebreaker (15%), Carnival Trumpet (17%), Flag Garland (15%), Marching Drum (12%) Gem Drill (35%) Magnet (24%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Strategies ==
+* Less needed in very high levels, but demand in this resource are high in levels 20 - 35. That is just an estimate. It depends on your game on where cut stone is in demand in some time. At least 2 is recommended to sustain cut stone needs.
+* The [[Sand Pit]] costs a lot of cut stone and it's upgrade to level 4 costs 1000 cut stone. Shipping cut stone to [[Mystery Shore]] from other islands can help address the huge demand of cut stone.
+
+==Localization==
+{{l10n
+|en=Stone Processing Mill
+|ru=Обработка камня
+|de=Steinmühle
+|fr=Usine de taille de pierres
+|es=Fábrica de piedra
+|it=Laboratorio della pietra
+|zh=石材加工厂
+|ko=석재 가공소
+|ja=石材加工場
+|pt=Granitaria
+}}
+[[Category:Resource Production]]

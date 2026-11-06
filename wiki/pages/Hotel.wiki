@@ -1,0 +1,153 @@
+'''Hotel.''' Tourism provides good income.
+<gallery width="250" orientation="[right]">
+HotelElite.png|Elite
+HotelRegularOnDeal.jpg|Regular on Deal
+HotelEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 34
+*[[Main Building]]: Level 8
+*{{cost|island3|35px}} [[Mystery Shore Quests|Quest]] ''Find Item'' required to unlock:
+**Find 3 Pearls in the [[Shaman Shop]]
+**Find 5 Sea-Stars in the [[Bathhouse]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:220px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:100px;" colspan=2|Income
+! align=center scope="col" style="width:38x;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 250
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 200
+|align=left|{{cost|gem}} 24
+|-
+|align=center|2
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|cut marble}} 150
+|style="padding:6px 2px;"|{{cost|gold}} 3,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+| align="left" |{{cost|gem}} 2
+|-
+|align=center|3
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|cut marble}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 4
+|-
+|align=center|4
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} ??
+|align=left|{{cost|gem}} 16
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:71px;"|Earn Rate
+! align=center scope="col" style="width:45px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|gold}} 3,500/hr
+|{{cost|gem}} 15
+|-
+|align=center|2
+|Standard
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 2,375/hr
+|{{cost|gem}} 24
+|-
+|align=center|3
+|Lengthy
+|align=right|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 2,333/hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 18k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,300
+|{{cost|gold}} 1,500/hr
+|{{cost|gem}} 200
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1 
+|(Coral ??%) (Swimming Mask ??%)
+|(Coral ??%) (Swimming Mask ??%) Telescope (18%)
+|-
+|align=center|2
+|(Coral ??%) (Swimming Mask ??%)
+|(Coral ??%) (Swimming Mask ??%) Telescope (18%)
+|-
+|align=center|3
+|(Coral ??%) (Swimming Mask ??%)
+|(Coral ??%) (Swimming Mask ??%) Telescope (18%)
+|-
+|align=center|4
+|(Coral ??%) (Swimming Mask ??%)
+|(Coral ??%) (Swimming Mask ??%) Telescope (18%)
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|4x3}}
+*Each [[File:Hotel.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Hotel.wish.png]] [[Wishes|wish]] satisfied costs {{cost|food}} 30 and earns {{cost|gold}} 100 and {{cost|exp}} 20.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|ko = 호텔|en = Hotel|ru = Отель|de = Hotel|fr = Hôtel|es = Hotel|it = Albergo}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

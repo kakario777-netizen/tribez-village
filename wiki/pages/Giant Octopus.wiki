@@ -1,0 +1,154 @@
+[[File:Giant_Octopus.jpg|270px|right]]'''Giant Octopus'''.
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+
+==Exploration==
+*Initial Explore: {{cost|time}} 2:00:00 {{cost|food}} 2,000 {{cost|gold}} 500,000 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 6
+**Reward: {{cost|exp}} 500 Experience Points
+*Explore: {{cost|time}} 5:00:00 {{cost|food}} 2,000 {{cost|gold}} 500,000 {{cost|worker}} 1 - {{cost|speed up}} Speed Up! {{cost|gem}} 15
+**Income: {{cost|exp}} 80 Experience Points
+
+== Kroaken ==
+* It is found on [[Fisherman's Cove]]. It reused the graphics of Giant Octopus.
+
+=== Chasing Away 1 ===
+* This can be chased by feeding fishes and fish soups.for the first one :
+{| class="article-table"
+!Stage
+!align=center|{{cost|time}}
+!colspan=4|Cost
+!{{cost|speed up}}
+|-
+|One (Explore)
+|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|soup}} 3
+|style="padding:6px 2px;"|{{cost|perch}} 10
+|style="padding:6px 2px;"|{{cost|minnow}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 5
+|{{cost|gem}} 5
+|-
+|Two (Explore)
+|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|soup}} 5
+|style="padding:6px 2px;"|{{cost|perch}} 10
+|style="padding:6px 2px;"|{{cost|minnow}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 7
+|{{cost|gem}} 10
+|-
+|Three (Intimidate)
+|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|soup}} 7
+|style="padding:6px 2px;"|{{cost|roach}} 5
+|style="padding:6px 2px;"|{{cost|minnow}} 10
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 8
+|{{cost|gem}} 20
+|-
+|Four (Make contact)
+|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|soup}} 10
+|style="padding:6px 2px;"|{{cost|roach}} 10
+|style="padding:6px 2px;"|{{cost|crucian carp}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 10
+|{{cost|gem}} 30
+|-
+|Five (Chase away)
+|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|soup}} 15
+|style="padding:6px 2px;"|{{cost|crucian carp}} 10
+|style="padding:6px 2px;"|{{cost|beluga}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 12
+|{{cost|gem}} 40
+|-
+|Six (Feed)
+|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|soup}} 20
+|style="padding:6px 2px;"|{{cost|crucian carp}} 10
+|style="padding:6px 2px;"|{{cost|beluga}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 15
+|{{cost|gem}} 80
+|}
+
+=== Others chasing away possibles : ===
+
+{| class="article-table"
+!Stage
+!{{Cost|time
+}}
+!Cost
+!
+!
+!
+!
+|-
+|One (Explore)
+|
+|
+|
+|
+|
+|
+|-
+|Two (Explore)
+|
+|
+|
+|
+|
+|
+|-
+|Three (Intimidate)
+|
+|
+|
+|
+|
+|
+|-
+|Four (Make contact)
+|3.00.00
+|{{Cost|	pearl}} 10
+|{{Cost|shark}} 10
+|{{Cost|	codfish}} 15
+|{{Cost|worker}} 20
+|{{Cost|speed up
+}}??
+|-
+|Five (Chase away)
+|
+|
+|
+|
+|
+|
+|-
+|Six (Feed)
+|
+|
+|
+|
+|
+|
+|}
+
+== Trivia ==
+*Size: {{size|4x4}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 7|}}
+
+==Localization==
+{{l10n
+|en=Giant Octopus
+|ru={{tip|Большой Осьминог|Bol'shoy Os'minog}}
+|de=Riesiger Oktopus
+|fr=Pieuvre géante
+|es=Pulpo gigante
+|it=Piovra gigante
+|zh={{tip|巨大章鱼|Jùdà Zhāngyú}}
+|ko={{tip|거대한 문어|Geodaehan Mun-eo}}
+|ja={{tip|巨大だこ|Kyodai-dako}}
+|pt=Polvo gigante
+}}
+[[Category:Advanced Monument]]
+[[Category:Island of the Ancients]]
+[[Category:Fisherman's Cove]]

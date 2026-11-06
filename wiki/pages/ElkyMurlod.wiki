@@ -1,0 +1,60 @@
+[[File:Island5 owned.png|right|300px]]
+== {{cost|island5|25px}} '''[[Murlod Island]]'''==
+*[[Main Building]]: (lvl. 11)
+*[[Warehouse]]: 2000
+*[[Expansions]]: 4 of 11
+*[[Zeppelin Harbor|Zeppelins]]: {{cost|zeppelin|20px}}{{cost|zeppelin|20px}}{{cost|zeppelin|20px}}
+*[[Idol]]s Restored: 3
+*'''''Island Last Update: ''06.27.13'''
+
+==== [[File:Houses active.png|25px]] '''[[Houses]]'''====
+*3/3 [[Hut]] - 3x (lvl. 1)
+*3/3 [[Nice Hut]] - 3x (lvl. 1)
+*0/3 [[House]] - 0x (lvl. 1)
+*0/3 [[Cozy House]] - 0x (lvl. 1)
+*0/3 [[Mansion]] - 0x (lvl. 1)
+*2/3 [[Cottage]] - 2x (lvl. 4)
+*2/3 [[Villa]] - 2x (lvl. 4)
+*2/3 [[Household]] - 2x (lvl. 4)
+*3/3 [[Coral Household]] - 3x (lvl. 4)
+*3/3 [[Fortress House]] - 3x (lvl. 4)
+*3/3 [[Tower House]] - 3x (lvl. 4)
+
+==== [[File:Industry active.png|25px]] '''[[Production|Production Buildings]]'''====
+*0/6 [[Patch]] - 0x (lvl. 4)
+*0x [[Forester's Hut]] - 0x (lvl. 4)
+*8x [[Warehouse]] - 8x (lvl. 3)
+*1x [[Pig Farm]] - 1x (lvl. 4)
+*1x [[Zeppelin Harbor]] - 1x (lvl. 3)
+*1x [[Marble Pit]] - 1x (lvl. 4)
+*1x [[Marble Processing Mill]] - 1x (lvl. 4)
+*6x [[Defensive Tower]]
+*1x [[Laboratory]] - 1x (lvl. 4)
+*3x [[Foundry]] - 3x (lvl. 4)
+
+==== [[File:Business active.png|25px]] '''[[Trade|Trade Buildings]]'''====
+*3x [[Dino's Lair]] - 3x (lvl. 4)
+*1x [[Bathhouse]] - 1x (lvl. 4)
+*1x [[Trading Post]] - 1x (lvl. 4)
+*2x [[Shaman Shop]] - 2x (lvl. 4)
+*1x [[Theater]] - 1x (lvl. 4)
+*1x [[Sweets Shop]] - 1x (lvl. 4)
+*1x [[Hotel]] - 1x (lvl. 4)
+*4x [[Volleyball Court]] - 4x (lvl. 4)
+*5x [[Coliseum]] - 5x (lvl. 4)
+*2x [[Spa]] - 2x (lvl. 4)
+
+==== [[File:Misc active.png|25px]] '''[[Social|Social Buildings]]'''====
+*0/21 [[Cauldron]]
+*0/3 [[Cafeteria]]
+*0/1 [[Altar of Feelings]]
+*1x [[Police]]
+*1x [[Recruitment Office]]
+*1x [[Hospital]]
+
+==== [[File:Info.png|25px]] '''Notable Wonders to Explore'''====
+*[[Idol]] -'' (3x activated)''
+*[[Prison]] - ''(torn down)''
+
+==== [[File:Decor active.png|25px]] '''Notable Decorations and Shops'''====
+*

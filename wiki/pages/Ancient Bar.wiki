@@ -1,0 +1,240 @@
+'''Ancient Bar.''' Deals made in the Ancient Bar yield gold.<gallery width="250" orientation="[right]">
+AncientBarRegular.png|Regular
+AncientBarElite.png|Elite
+AncientBarExclusive.png|Exclusive
+AncientBarRegularOnDeal.png|Regular on Deal
+AncientBarEliteOnDeal.png|Elite on Deal
+AncientBarExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 4
+*[[Main Building]] Level: 1
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="17px" |{{cost|level}}
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |4
+| align="right" |01:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 2px;" |{{cost|gold}} 100
+| style="padding:6px 2px;" |{{cost|wood}} 30
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20
+|''Free''
+|-
+| align="center" |2
+| align="center" |5
+| align="right" |01:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 20
+| style="padding:6px 2px;" |{{cost|gold}} 50
+| style="padding:6px 2px;" |{{cost|wood}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7
+|''Free''
+|-
+| align="center" |3
+| align="center" |7
+| align="right" |01:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 30
+| style="padding:6px 2px;" |{{cost|gold}} 100
+| style="padding:6px 2px;" |{{cost|wood}} 30
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7
+|''Free''
+|-
+| align="center" |4
+| align="center" |14
+| align="right" |03:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 2px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|wood}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7
+|{{cost|gem}} 1
+|- style="background-color:#aadd99;"
+|'''Total'''
+|
+|06:00
+|{{cost|food}} 150
+|{{cost|gold}} 450
+|{{cost|wood}} 130
+|
+|{{cost|exp}} 35
+|{{cost|gold}} 41
+|{{cost|gem}} 1
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="85px" |Earn Rate*
+! width="40px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |03:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 5
+|{{cost|gold}} 1,600 /hr
+|{{cost|gem}} 2
+|-
+| align="center" |2
+|Standard
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 160
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 10
+|{{cost|gold}} 640/hr
+|{{cost|gem}} 3
+|-
+| align="center" |3
+|Lengthy
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 20
+|{{cost|gold}} 600/hr
+|{{cost|gem}} 5
+|-
+| align="center" |4
+|Long-Term
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 120
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 420
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 30
+|{{cost|gold}} 420 /hr
+|{{cost|gem}} 6
+|-
+| colspan="9" style="font-size:10px" |
+|}
+== Deal Analysis ==
+{| class="article-table"
+!Deal
+!{{cost|time}} (minutes)
+!Cost
+{{cost|gold}}
+!Income
+{{cost|gold}}
+!Multiplication 
+factor
+!{{cost|gold}} produced
+per minute
+|-
+|Quick
+|3
+|15
+|80
+|5.333*
+|26.667<sup>#</sup>
+|-
+|Standard
+|15
+|40
+|160
+|4
+|10.667
+|-
+|Lengthy
+|30
+|80
+|300
+|3.75
+|10
+|-
+|Long-Term
+|60
+|120
+|420
+|3.5
+|7
+|-
+| colspan="6" style="font-size:10px" |* indicates the deal with highest multiplication factor
+<nowiki>#</nowiki> indicates the best return with respect to time
+|}
+==Quest Items==
+
+
+{{multi col|h|entry=Build:|col=3}}
+{{multi col|b|entry=Cup of blackberry syrup (30%)}}
+{{multi col|b|entry=Orange Helmet (20%)}}
+{{multi col|b|entry=Wild Berry (50%)}}
+{{multi col|f}}
+
+{{multi col|h|entry=Level 3-4 Upgrade:}}
+{{multi col|b|entry=Festive Tape (25%)}}
+{{multi col|f}}
+
+{{multi col|h|entry=Quick Deal:|col=3}}
+{{multi col|b|entry=Cup of blackberry syrup (15%)}}
+{{multi col|b|entry=Festive Tape (25%)}}
+{{multi col|b|entry=Gift (30%)}}
+{{multi col|b|entry=Golden Statue (25%)}}
+{{multi col|b|entry=Guitar (25%)}}
+{{multi col|b|entry=Wild Berry (30%)}}
+{{multi col|f}}
+
+{{multi col|h|entry=Standard and Lengthy Deal:|col=3}}
+{{multi col|b|entry=Cup of blackberry syrup (15%)}}
+{{multi col|b|entry=Festive Tape (25%)}}
+{{multi col|b|entry=Gift (30%)}}
+{{multi col|b|entry=Golden Statue (25%)}}
+{{multi col|b|entry=Guitar (25%)}}
+{{multi col|b|entry=Wild Berry (40%)}}
+{{multi col|f}}
+
+{{multi col|h|entry=Long-Term Deal:|col=3}}
+{{multi col|b|entry=Cup of blackberry syrup (15%)}}
+{{multi col|b|entry=Festive Tape (25%)}}
+{{multi col|b|entry=Gift (30%)}}
+{{multi col|b|entry=Golden Statue (25%)}}
+{{multi col|b|entry=Guitar (35%)}}
+{{multi col|b|entry=Wild Berry (40%)}}
+{{multi col|f}}
+
+{{multi col|h|entry=Wish Granted:|col=3}}
+{{multi col|b|entry=Cup of blackberry syrup (25%)}}
+{{multi col|f}}
+
+==Trivia==
+*Size: {{size|2x2}}
+*[[File:Ancient.bar.wish.png|30px]] [[Wish]] Reward: {{cost|gold}} 6 {{cost|exp}} 1
+*Maximum number per island: ''unlimited''
+*Having 1 per villager and running quick deals is the best way to generate gold early in the game.
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}{{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Ancient Bar
+|ru={{tip|Древний бар|Drevniy bar}}
+|de=Schänke
+|fr=Bar antique
+|es=Bar Milenario
+|it=Bar antico
+|zh={{tip|老式酒吧|Lǎoshì Jiǔbā}}
+|ko={{tip|고대 술집|Godae Suljib}}
+|ja={{tip|古代のバー|Kodai no Bā}}
+|pt=Bar Ancestral
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

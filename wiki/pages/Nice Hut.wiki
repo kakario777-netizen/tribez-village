@@ -1,0 +1,146 @@
+'''Nice Hut.''' A comfortable house for 1 villager.
+<gallery width="250" orientation="[right]">
+NiceHutLevel1.png|right|Level 1
+NiceHutLevel2.png|right|Level 2
+NiceHutLevel3.png|right|Level 3
+NiceHutLevel4.png|right|Level 4
+NiceHutLevelElite.png|right|Elite
+NiceHutLevelExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 5
+*[[Main Building]]: Level 1
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:170px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:120px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 40
+| style="padding:6px 2px;" |{{cost|wood}} 40
+| style="padding:6px 2px;" |{{cost|gold}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20
+| style="padding:6px 2px;" |{{cost|exp}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+|{{cost|gem}} 1
+|-
+| align="center" |2
+| align="right" |2:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 20
+| style="padding:6px 2px;" |{{cost|wood}} 20
+| style="padding:6px 2px;" |{{cost|gold}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10
+| style="padding:6px 2px;" |{{cost|exp}} 20
+|
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |2:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 40
+| style="padding:6px 2px;" |{{cost|wood}} 30
+| style="padding:6px 2px;" |{{cost|gold}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20
+| style="padding:6px 2px;" |{{cost|exp}} 20
+|
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 60
+| style="padding:6px 2px;" |{{cost|wood}} 40
+| style="padding:6px 2px;" |{{cost|gold}} 70
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30
+| style="padding:6px 2px;" |{{cost|exp}} 20
+|
+|{{cost|gem}} 1
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:85px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |6:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 4
+|{{cost|gold}} 100 /hr
+|-
+| align="center" |2
+| align="right" |6:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 7
+|{{cost|gold}} 200 /hr
+|-
+| align="center" |3
+| align="right" |6:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 10
+|{{cost|gold}} 300 /hr
+|-
+| align="center" |4
+| align="right" |6:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 12
+|{{cost|gold}} 400 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Tax Collection
+|-
+| align="center" |1
+|Stone Tablet (30%), Parcel (30%), Horn (10%)
+|Stone Tablet (30%), Hat (25%)
+|-
+| align="center" |2
+|Stone Tablet (60%), Orange Helmet (50%), Parcel (30%), Horn (10%)
+|Stone Tablet (30%), Hat (25%)
+|-
+| align="center" |3
+|Stone Tablet (60%), Orange Helmet (50%), Parcel (30%), Horn (10%)
+|Stone Tablet (30%), Hat (25%)
+|-
+| align="center" |4
+|Stone Tablet (60%), Orange Helmet (50%), Parcel (30%), Horn (10%)
+|Stone Tablet (30%), Hat (25%)
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Max number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Nice Hut
+|ru=Дорогая лачуга
+|de=Moderne Hütte
+|fr=Jolie cabane
+|es=Cabaña bonita
+|it=Casetta
+|zh={{tip|漂亮的小屋|Piàoliang de xiǎowū}}
+|ko=멋진 오두막
+|ja=いい小屋
+|pt=Cabana boa
+}}
+[[Category:Houses]]

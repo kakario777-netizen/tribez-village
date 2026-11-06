@@ -1,0 +1,138 @@
+'''Altar of Feelings.''' A place to conduct marriage rituals.<gallery width="250" orientation="[right]">
+AltarOfFeelingsRegularOnDeal.jpg|right|Regular on Deal
+AltarOfFeelingsEliteOnDeal.jpg|right|Elite on Deal
+AltarOfFeelingsExclusiveOnDeal.png|right|Exclusive on Deal
+</gallery>
+==Requirements==
+
+*[[Level]]: 13
+*[[Main Building]]: Level 1
+
+==Construction==
+{| class="article-table"
+! Level
+!{{Cost|time}}
+!Cost
+!{{Cost|worker}}
+!{{Cost|speed up}}
+!Income
+|-
+|Regular
+|4:00:00
+|{{cost|food}} 100 {{cost|gold}} 500 {{cost|wood}} 200
+|1
+|{{Cost|gem}} 8
+|{{cost|happy}} 250 {{cost|exp}} 20
+|-
+|Elite
+|''Instant''
+|first: {{Cost|gem}} 8
+every additional: +{{Cost|gem}} 2
+|0
+|
+|{{cost|happy}} +75
+|-
+|Exclusive
+|''Instant''
+|first {{Cost|gem}} 15
+every additional: +{{Cost|gem}}10
+|0
+|
+|{{cost|happy}} +75
+|}
+
+==Ritual==
+*Cost: {{cost|time}} 1:00:00 {{cost|gold}} 30 - {{cost|speed up}} Speed Up! {{cost|gem}} 2 
+**Income: {{cost|exp}} 10
+
+==Dedicated Quests==
+
+=== Construction and Deals===
+{| class="article-table"
+!Quest
+!Island
+!Requirements to Complete
+!Rewards
+!Preceding quest(s)
+|-
+|[[File:Altar.of.feelings.quest.png|left|thumb|40x40px]]Build an<br>
+Altar of Feelings
+|{{Cost|island1|30px}}
+| 
+#Build an [[Altar of Feelings]]!
+|{{cost|gold}} 50
+{{cost|exp}} 20
+|After upgrading 2 Warehouses to level 2
+|-
+|[[File:Altar.of.feelings.quest.png|left|thumb|40x40px]]Altar of Love
+|{{Cost|island1|30px}}
+|
+# Build an Altar of Feelings
+#Hold 3 Rituals at the Altar of Feelings
+|{{cost|gold}} 50
+{{cost|exp}} 20
+|After completing Pie for Friday
+|-
+|[[File:Altar.of.feelings.satisfy.wishes.quest.png|left|thumb|40x40px]]Hold the Festival
+|{{Cost|island1|30px}}
+| 
+#Hold a wedding ritual 5 times
+#Collect profit from residential houses 10 times
+#Make a wedding screenshot
+|{{cost|gold}} 200
+{{cost|exp}} 10
+|After building an Altar of Feelings
+|-
+|[[File:Altar.of.feelings.satisfy.wishes.quest.png|left|thumb|40x40px]]Fulfill 10 wishes for a ritual on the Altar of Feelings
+|{{Cost|island1|30px}}
+|
+#Fulfill 10 wishes for a ritual on the Altar of Feelings
+|{{cost|gold}} 50
+{{cost|exp}} 100
+|After Dino Crisis
+|-
+|[[File:Altar.of.feelings.satisfy.wishes.quest.png|left|thumb|40x40px]]Hold 10 Rituals
+|{{Cost|island4|30px}}
+|
+# Hold 10 Rituals at the [[Altar of Feelings]]
+|{{cost|gold}} 15k
+{{cost|exp}} 2,000
+|After finding items for Dzu to propose with
+|}
+
+===Find items ===
+{| class="article-table"
+!Quest
+!Island
+!Item to find at Alchemy Lab
+|-
+|[[File:School.pre.quest.png|left|thumb|40x40px]]Find items ''(to unlock [[School]])''
+|{{Cost|island1|30px}}
+|5 x Tablet (35%)*
+|-
+| colspan="3" style="font-size:10px" |
+|}
+
+==Trivia==
+
+*Size: {{size|2x2}}
+* Maximum number per island: 1
+*This is the only building that can be moved while active, probably because no workers are used.
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+*If your idle workers wish love [[File:Altar.of.feelings.wish.png|30px]]  tap them and they will go here ([[Wish]] Reward: {{cost|gold}} 17 {{cost|exp}} 3)
+
+==Localization==
+{{l10n
+|en=Altar of Feelings
+|ru=Алтарь чувств
+|de=Altar der Gefühle
+|fr=Autel des sentiments
+|es=Altar de sentimientos
+|it=Altare dei sentimenti
+|zh=情绪的祭坛
+|ko=감정 제단
+|ja=想いの祭壇
+|pt=Altar dos sentimentos
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Social Buildings]]

@@ -1,0 +1,48 @@
+This might be called Runnie's Farm.  The merge side game found under the hot air balloon that sometimes appears next to the ship on Island of the Ancients)
+
+Just trying to record my findings for now. The formatting isn't here yet and I don't have photos as I play on mobile.
+
+Mapho Tips: Starting a page to describe the Dino Merge game that sometimes appears on the main island.
+
+As you merge items, they level up. 3 items will become 1 improved item. As a slight bonus, combining 5 items will create 2 improved items.  (This efficiency bonus does not get stronger.  Combining 9 items for example will be calculated as a group of 5 (2 improved items) + group of 3 (1 improved item) + 1 (not enough to improve), so you'll end up getting a total of 3 improved items and 1 base item.
+
+The last time I saw this game appear, it did not have a recipe book so I tried to memorize what I could. This time, it has a recipe book, and is also on the navigation panel - I'm not sure if it's now a permanent side game? (I can't find the timer anymore for how much longer I have left in the game.)
+
+Various things to merge and break down.
+You get 1 energy every 90 seconds. Periodically there's an ad you can watch for a bonus 25 energy
+The store refreshes every 4 hours. It sells, among other things, a "Small Chest" you can purchase ''for free'' once per store refresh.  Collect this every time.
+
+Break down:
+
+Tree Stumps - 6 stages. 
+
+3, 5, 7, 10 (drops a Lv1 Withered Oak Tree stump and other stuff), 12 (2 Lv2 Runnie's Greenhouse, 2 Lv1 Runnie's Greenhouse soil, 1 Lv1 banana, 1 Lv1 peach , 1 Lv1 mushroom , 1 Lv1 Crocus (blue flower), 1 Lv2 Rexie Egg, 15 energy
+
+3 energy stage: drops 2 soil blocks
+
+12 energy stage: 
+
+15 energy stage: drops a Lv2 Flower Chest chest (no other items)
+
+Logs - 10 stages
+
+3, 3 (2 soil), _, 10, _, 15 (copper bar, banana plant base, square sprout x2, soil x2, peach x1, mushroom, blue flower bud), 17 (1 Lv1 Runnie's Greenhouse, 1 Lv2 Runnie's Greenhouse, 1 Lv3 grey Runnie's Greenhouse, 1 trunk), 20 (3 Lv2 Runnie's Greenhouse, 2 Lv1 Runnie's Greenhouse, 1x Lv1 Magic Opal), 22, 25 energy
+
+Roots - 3 stages
+
+3 (2 soil), 5 (1 Lv1 Peach, 1 copper bar, 2 soil, 1 blue flower, 1 purpole egg, 1 green egg, 1 mushroom, 1 potted plant), _
+
+Marble Piles
+
+
+Definitions (describing in words because I don't have photos yet)
+
+Runnie's Greenhouse: flower bushes
+
+<br />Coins and Amulets can be merged. Received by trading foods (peach, banana, mushroom, crocus) to the dinosaurs. Food trees can be harvested 3x, then requires 15 energy to disassemble for parts.  Occasionally you'll see 3 yellow/orange leaves floating pass the screen which will have level 1 trees (initially peach and banana. mushrooms showed up after the first or second map expansions (Either the greenhouse, or the one before or after it). I think crocus showed up after the "Pretty Fountain" or Marble Mine area was unlocked.
+
+The first time this area appeared for me, I only had peach and banana trees, and I ran out of amulets because I didn't realize they could be merged until nearly the end.  It also didn't have a recipe book so it helps this time to see which items upgrade to what.
+
+Removing the grey from Runnie's Greenhouse can be done partially (don't need the full energy to clean it), everything else (so far for me) needs the full energy to perform (such as breaking down a rock/tree)
+
+The quests right now (I have pretty fountain area unlocked) won't allow me to restore the greenhouse

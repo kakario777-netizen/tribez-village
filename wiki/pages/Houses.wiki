@@ -1,0 +1,104 @@
+Build these '''Houses''' to increase your population. [[File:Houses_active.png|right]]
+
+==Villager Housing Options==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="width: 625px;"
+|-
+! scope="col" style="width:185px"| Adds {{cost|worker}} 1
+! scope="col" style="width:200px"| Adds {{cost|worker}} 2
+! scope="col" style="width:220px"| Adds {{cost|worker}} 3
+|-
+|[[File:hut.quest.png|40px]]  [[Hut]]
+|[[File:house.quest.png|40px]]  [[House]]
+|[[File:villa.quest.png|40px]]  [[Villa]]
+|-
+|[[File:nice.hut.quest.png|40px]]  [[Nice Hut]]
+|[[File:cozy.house.quest.png|40px]]  [[Cozy House]]
+|[[File:household.quest.png|40px]]  [[Household]]
+|-
+|[[File:Expensive.house.quest.png|40px]]  [[Expensive House]]
+|[[File:cottage.quest.png|40px]]  [[Cottage]]
+|[[File:Coral.household.quest.png|40px]]  [[Coral Household]]
+|-
+|[[File:Composing.house.quest.PNG|40px]]  [[Composing House]]
+|[[File:mansion.quest.png|40px]]  [[Mansion]]
+|[[File:Fortress.house.quest.png|40px]]  [[Fortress House]]
+|-
+|[[Magnat's House]]
+|[[File:Sun.house.quest.png|40px]]  [[Sun House]]
+|[[File:Tower.house.quest.png|40px]]  [[Tower House]]
+|-
+|
+|[[File:Antique.house.quest.png|40px]]  [[Antique House]]
+|[[File:mud.house.png|40px]]  [[Mud House]]
+|-
+|
+|[[File:Rainbow.house.quest.png|40px]]  [[Rainbow House]]
+|[[File:Mushroom.house.quest.png|40px]]  [[Mushroom House]]
+|-
+|
+|
+|[[File:pagoda.png|40px]]  [[Pagoda]]
+|-
+|
+|
+|[[File:Rock.house.quest.png|40px]]  [[Rock House]]
+|-
+|
+|
+|[[Stained-Glass House]]
+|-
+|
+|
+|[[Crystalline House]]
+|-
+|
+|
+|[[Nacre House]]
+|}
+
+{| class="article-table" style="width: 625px;" border="0" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="width:185px" | Adds {{cost|worker}} 4
+! scope="col" style="width:200px" | Adds {{cost|worker}} 1-2
+! scope="col" style="width:200px" | Adds {{cost|worker}} 1-3
+|-
+|[[File:Moon.house.quest.3.PNG|40px]]  [[Moon House]]
+|
+|[[Northern House]]
+|-
+|
+|
+|[[File:Runic.house.quest.png|40px]]  [[Runic House]]
+|-
+|
+|
+|[[Summer House]]
+|}
+
+{| class="article-table" style="width: 625px;" border="0" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="width:220px" | Adds {{cost|worker}} 1-4
+! scope="col" style="width:185px" | Adds {{cost|worker}} 2-5
+! scope="col" style="width:220px" |
+|-
+|[[Amber villa]]
+|[[File:House.on.piles.quest.png|40px]]  [[House on Piles]] {{Cost|island8|30px}}
+|
+|-
+|[[Wigwam]]
+|[[Amber Palace]]
+|
+|-
+|[[Fazenda]]
+|[[Chief's Pavilion]]
+|
+|
+|-
+|[[File:Salmon.house.quest.png|40px]]  [[Salmon House]] {{Cost|island9|30px}}
+|
+|
+|}
+
+== Localization ==
+{{L10n|en = Houses|fr = Logements résidentiels}}'''German'''  Wohngebäude
+[[Category:Houses]]

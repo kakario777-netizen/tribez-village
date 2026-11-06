@@ -1,0 +1,54 @@
+'''Bud Boutique''' produces Activators for flower bloom. The items produced are random. It is used during an event called [[The Miraculous Bloom]].<gallery>
+BudBoutiqueRegular.JPG|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]]:??
+* [[Main Building]]:??
+
+== Construction ==
+This building costs real money
+
+== Deals ==
+{| class="article-table"
+!Deal
+!align=center|{{Cost|time}}
+! colspan="2" |Cost
+!Income
+!align=center|{{Cost|speed up}}
+|-
+|Quick Deal
+|1:00:00
+|{{Cost|marble}} 500
+|{{Cost|worker}} 2
+|{{Cost|exp}} 200
+|{{Cost|gem}} 6
+|-
+|Standard
+|1:00:00
+|{{Cost|sand}} 500
+|{{Cost|worker}} 3
+|{{Cost|exp}} 300
+|{{Cost|gem}} 6
+|-
+|Lengthy
+|1:00:00
+|{{Cost|cut marble}} 500
+|{{Cost|worker}} 4
+|{{Cost|exp}} 400
+|{{Cost|gem}} 6
+|-
+|Long-Term
+|1:00:00
+|{{Cost|coral}} 500
+|{{Cost|worker}} 5
+|{{Cost|exp}} 500
+|{{Cost|gem}} 6
+|}
+
+== Trivia ==
+* Size:{{Size|3x3}}
+* Maximum number per island unlimited
+* Available on these islands: {{Cost|island1|30px}} {{Cost|island2|30px}} {{Cost|island3|30px}} {{Cost|island4|30px}} {{Cost|island5|30px}} {{Cost|island6|30px}} {{Cost|island7|30px}} {{Cost|island8|30px}}
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]

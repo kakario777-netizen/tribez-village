@@ -1,0 +1,168 @@
+'''Lava Well. '''It's not easy to get {{Cost|lavaglass}} lava glass from {{Cost|glass}} and {{Cost|coral}}coral, but it can be done on [[Murlod Island]].
+
+<gallery width="250" orientation="[right]">
+LavaWellRegularOnDeal.jpg|right|Regular on Deal
+LavaWellEliteOnDeal.png|right|Elite on Deal
+LavaWellExclusive.png|right|Exclusive
+</gallery>
+
+== Requirements ==
+*[[Level]]: 52
+*[[Main Building]]: Level 11
+*{{Cost|island5|30px}} Quest: Production Secret 
+**Find 5 Powdered Copper at [[Foundry]]
+**Find 2 Strong Chains at [[Shard of Heaven Mine]]
+**Find 3 Precise Thermometer at [[Shuttle]], [[UFO]] or [[Alien Bunker]]
+
+== Construction ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" align="center" |Level
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:70px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{Cost|glass}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 75k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 9
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,000
+|
+|{{cost|gem}} 20
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{Cost|lavaglass}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 40k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|
+|{{cost|gem}} 8
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{Cost|lavaglass}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 50k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|
+|{{cost|gem}} 12
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{Cost|lavaglass}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 80k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2,000
+|
+|{{cost|gem}} 16
+|-
+| align="center" |Elite
+| align="right" |Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 20
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 3,000
+|
+|
+|-
+| align="center" |Exclusive
+| align="right" |Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 55
+|
+|
+|
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{Cost|mysticaldust}}1
+|
+|}
+
+== Deals ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |
+Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="3" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:73px;" |Earn Rate*
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|glass}} 20
+| style="padding:6px 2px;" |{{Cost|coral}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{Cost|lavaglass}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|lavaglass}} 14 /hr
+|{{cost|gem}} 6
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|glass}} 35
+| style="padding:6px 2px;" |{{Cost|coral}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{Cost|lavaglass}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|lavaglass}} 12 /hr
+|{{cost|gem}} 12
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|glass}} 80
+| style="padding:6px 2px;" |{{Cost|coral}} 240
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{Cost|lavaglass}} 130
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,300
+|{{cost|lavaglass}} 10.4 /hr
+|{{cost|gem}} 25
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|glass}} 150
+| style="padding:6px 2px;" |{{Cost|coral}} 550
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{Cost|lavaglass}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,600
+|{{cost|lavaglass}} 6.94 /hr
+|{{cost|gem}} 51
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on this island: {{cost|island5|30px}}
+
+== Strategies ==
+* Before you set up lava glass production, you have to increase production of marble and sand as lava glass costs coral and glass. Coral costs marble and Glass costs sand. 
+* Lava Glass is often needed mostly at construction, clearing lava debris like blockage, geyser and lava pool and building decos. However, lava production is not easy. It may take many months or even years to complete lava production. Do not worry and do the progress step by step.
+
+==Localization==
+{{l10n
+|en=Lava Well
+|ru=Лавовый колодец
+|de=Lavabrunnen
+|fr=Puits de lave
+|es=Pozo de lava
+|it=Pozzo di lava
+|zh={{tip|溶岩井|Róngyán jǐng}}
+|ko=용암 우물
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Murlod Island]]

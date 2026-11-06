@@ -1,0 +1,31 @@
+'''Police.''' A place for the reeducation of Murlods.
+<gallery width="250" orientation="[right]">
+PoliceRegular.jpg|right|Regular
+PoliceElite.jpg|right|Elite
+</gallery>
+==Requirements==
+*[[Level]]: 41
+*[[Main Building]]: Level 9
+
+==Construction==
+*Build: {{cost|time}} 8:00:00 {{cost|food}} 1,000 {{cost|cut marble}}300 {{cost|gold}} 10k {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 16
+**Income: {{cost|happy}} 2,400 {{cost|exp}} 300
+*Elite upgrade: {{cost|gem}} 65
+**Income: {{cost|happy}} 720 {{cost|exp}} 100
+
+==Rehabilitate==
+*Cost: {{cost|time}} 3:00:00 {{cost|food}} 200 {{cost|murlod}} 1 {{cost|worker}} 2 - {{cost|speed up}} Speed Up! {{cost|gem}} 6
+**Income: {{cost|gold}} 1,000 {{cost|exp}} 100
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*After a Murlod is captured by tapping or by a dino he will go here.
+*In Island of the Ancients, building this will spawn many murlods. However, if an island does not spawn murlods, it will only serve as a regular social building and increase happiness.
+*'''''<u>NOT</u>''''' affected by Spirit of Affluence or Spirit of Knowledge!
+*'''<u>''Cannot ''</u>''' be sped up using Deal Boosters!
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{L10n|en = Police|ko = 경찰서|de = Polizeirevier|fr = Police|es = Policia|it = Polizia}}
+[[Category:Social Buildings]]

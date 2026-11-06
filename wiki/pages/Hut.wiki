@@ -1,0 +1,161 @@
+'''Hut.''' A cheap house. Adds 1 villager.
+<gallery width="250" orientation="[right]">
+HutLevel1.png|right|Level 1
+HutLevel2.png|right|Level 2
+HutLevel3.png|right|Level 3
+HutLevel4.png|right|Level 4
+HutLevelElite.png|right|Elite
+HutLevelExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]]: Level 1
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:40px"|Lvl
+! align=center scope="col" style="width:20px"|{{cost|time}}
+! scope="col" style="width:150px" colspan=3|Build / Upgrade Cost
+! align=center scope="col" style="width:125px" colspan=3|Income
+! align=center scope="col" style="width:35px"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|1:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 20
+|style="padding:6px 2px;"|{{cost|wood}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 10
+|style="padding:6px 2px;"|{{cost|exp}} 10
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|{{cost|gem}} 1
+|-
+|align=center|2
+|align=right|1:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 10
+|style="padding:6px 2px;"|{{cost|wood}} 10
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5
+|style="padding:6px 2px;"|{{cost|exp}} 10
+|
+|{{cost|gem}} 1
+|-
+|align=center|3
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 20
+|style="padding:6px 2px;"|{{cost|wood}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5
+|style="padding:6px 2px;"|{{cost|exp}} 10
+|
+|{{cost|gem}} 1
+|-
+|align=center|4
+|align=right|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 30
+|style="padding:6px 2px;"|{{cost|wood}}30
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 5
+|style="padding:6px 2px;"|{{cost|exp}} 10
+|
+|{{cost|gem}} 1
+|-
+|align=center|Elite
+|align=right|
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 39
+|style="padding:6px 2px;"|
+|style="padding:6px 2px 6px 12px;"|
+|style="padding:6px 2px 6px 12px;"|
+|style="padding:6px 2px;"|{{cost|exp}} 100
+|
+|-
+|align=center|Exclusive
+|align=right|
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 50
+|style="padding:6px 2px;"|
+|style="padding:6px 2px 6px 12px;"|
+|style="padding:6px 2px 6px 12px;"|
+|style="padding:6px 2px;"|{{cost|exp}} 200
+|
+|}
+
+==Tax Income==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! align=center scope="col" style="width:70px;" colspan=2|{{cost|houseincome|35px}}
+! scope="col" style="width:120px;"|Earn Rate*
+|-
+|align=center|1
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1
+|{{cost|gold}} 120 /hr
+|-
+|align=center|2
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 2
+|{{cost|gold}} 270 /hr
+|-
+|align=center|3
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 12
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 3
+|{{cost|gold}} 360 /hr
+|-
+|align=center|4
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 4
+|{{cost|gold}} 450 /hr
+|-
+|colspan="9" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Tax Collection
+|-
+|align=center|1
+|Stone Tablet (30%), Parcel (30%), Horn (10%)
+|Stone Tablet (30%), Parcel (30%), Ball (20%)
+|-
+|align=center|2
+|Stone Tablet (60%), Orange Helmet (50%), Parcel (30%), Horn (10%)
+|Stone Tablet (30%), Parcel (30%), Ball (20%)
+|-
+|align=center|3
+|Stone Tablet (60%), Orange Helmet (50%), Parcel (30%)
+|Stone Tablet (30%), Parcel (30%), Ball (20%)
+|-
+|align=center|4
+|Stone Tablet (60%), Orange Helmet (50%), Parcel (30%)
+|Stone Tablet (30%), Parcel (30%), Ball (20%)
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Max number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Hut
+|ru=Лачуга
+|de=Einfache Hütte
+|fr=Cabane
+|es=Cabaña
+|it=Capanna
+|zh={{tip|小屋|Xiǎowū}}
+|ko=오두막
+|ja=小屋
+|pt=Cabana
+}}
+[[Category:Houses]]

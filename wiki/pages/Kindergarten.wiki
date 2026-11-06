@@ -1,0 +1,34 @@
+'''Kindergarten.'''<gallery>
+KindergartenRegular.png|Regular
+KindergartenElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 48
+*[[Main Building]]: Level ??
+
+==Construction==
+*Build: {{cost|time}} 10:00:00 {{cost|food}} 1,200 {{cost|gold}} 45,000 {{cost|wool}} 1,800 {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 20
+**Income: {{cost|happy}} 4,500 {{cost|exp}} 500
+*Elite upgrade: {{cost|gem}} 75
+**Income: {{cost|happy}} 1,350 {{cost|exp}} 500
+
+==Trivia==
+*Size: {{size|4x4}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}}  {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Kindergarten
+|ru=
+|de=Kindergarten
+|fr=Maternelle
+|es=Guarderia
+|it=Parco giochi
+|zh=
+|ko=유치원
+|ja=
+|pt=
+}}
+[[Category:Social Buildings]]

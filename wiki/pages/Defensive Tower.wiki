@@ -1,0 +1,44 @@
+'''Defensive Tower'''.
+<gallery>
+DefensiveTowerEliteOnDeal.png|Elite (Activated)
+</gallery>
+
+==Introduction==
+*There is a blue perimeter that surrounds this building wherever it is placed. Missiles shoot any enemy ''(including Tornados)'' that enter this blue perimeter, slow them down to capture or destroy them. The tower works for {{cost|time}} 1:00:00 and then needs 80 {{cost|food}}  and {{Cost|coin
+}}1000 to reload.
+*When upgraded to elite, the tower works for {{cost|time}} 2:00:00 instead of {{cost|time}} 1:00:00.
+
+==Requirements==
+*[[Level]]: 43
+*[[Main Building]] Level: 9
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**5 Bundles of Rope in the [[Airplane|Plane]]
+**3 Pairs of Binoculars [[Pilot's Camp]]
+
+==Construction==
+*{{cost|time}} 3:00:00 {{cost|food}} 700 {{cost|wood}}1,500 {{cost|worker}} 2 - {{cost|speed up}} Speed up! {{cost|gem}} 6
+*Elite upgrade: {{cost|gem}} 20
+**Income: {{cost|exp}} 250
+
+==Trivia==
+*Size: {{size|1x1}}
+*Range: 3
+*Speed: 1
+*Damage: 1
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Defensive Tower
+|ru={{tip|Защитная башня|Zashchitnaya bashnya}}
+|de=Verteidigungsturm
+|fr=Tour de défense
+|es=Torre de defensa
+|it=Torre difensiva
+|zh={{tip|防守塔|Fángshǒu Tǎ}}
+|ko={{tip|방어탑|Bang-eotab}}
+|ja={{tip|物見やぐら|Monomi ya Gura}}
+|pt=Torre de defesa
+}}
+[[Category:Social Buildings]]

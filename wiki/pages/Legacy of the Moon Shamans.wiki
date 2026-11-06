@@ -1,0 +1,425 @@
+[[File:Banner Legacy of the Moon Shamans.png|225px|right]][[File:Banner Legacy of the Moon Shamans 2.png|100px|right]]
+
+==Introduction==
+*The Great Moon has risen and awakened hordes of monsters! Wage battle against them, rebuild the Moon Shamans' structures and get the Crystal Chest of Happiness.
+*Recorded appearances: (not being updated anymore):
+**This Event has reappeared on June 11th, 2014 for ''ALL'' platforms with {{cost|time}} 10 days Duration. '''''(ENDED)'''''
+** This Event has reappeared on Febuary 10th, 2014 for Android with {{cost|time}} 10 days Duration. '''''(ENDED)'''''
+**This Event has reappeared on January 17th, 2014 for Android with {{cost|time}} 10 days Duration. '''''(ENDED)'''''
+**This Event launched on November 11th, 2013 for Android with {{cost|time}} 10 days Duration. '''''(ENDED)'''''
+*There are several quests with a time countdown running on both sides of the screen
+
+==New Quests!*==
+{| class="article-table article-table-selected" style="width: 685px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="150px" |Quest Title
+! scope="col" width="345px" |Requirements to Complete
+! scope="col" width="70px" |Rewards
+! scope="col" width="120px" |When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Fairy.quest.png|40px]] Fairy Charms
+|1. Chase away 20 [[Fairy|Fairies]].<br />''{{cost|moon energy}} 300 Total Moon Energy Required''
+|{{cost|gold}} 350<br />{{cost|exp}} 150 <br />''1 Amulet''
+|After the Conclusion of [[Halloween Update 2013|Halloween Update]]
+|-
+|[[File:Fairy.rod.quest.png|40px|left]] Complete the Fairy Collection
+|1. Find a Fairy Rod.<br />2. Find a Fairy Hairpin.<br />3. Find a Fairy Ring.<br />4. Find a Fairy Prince's Crown.<br />''(these drop when chasing away Fairies)''
+|{{cost|gold}} 150<br />{{cost|exp}} 75<br />
+|After the Conclusion of [[Halloween Update 2013|Halloween Update]]
+|-
+|[[File:charge.the.fairy.collection.quest.png|40px|left]] Charge the Fairy Collection 
+|1. Get Fairy Treasurs and an Enchanted Armor by charging the Fairy Collection.<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 250<br />{{cost|exp}} 100
+|After the Conclusion of [[Halloween Update 2013|Halloween Update]]
+|-
+|[[File:Moon.smithy.quest.png|40px|left]] Build the Moon Smithy
+|1. Build the Moon Smithy.<br />''(requires all items from charging the Fairy, Werewolf and Zombies Collections)'' 
+|{{cost|gold}} 2,000<br />{{cost|exp}} 800<br />
+|After the Conclusion of [[Halloween Update 2013|Halloween Update]]
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Wolf.plague.quest.png|40px]] Wolf Plague!
+|1. Chase away 17 [[Werewolf|Werewolves]].<br />''{{cost|moon energy}} 255 Total Moon Energy Required''
+|{{cost|gold}} 500<br />{{cost|exp}} 200<br />''1 Amulet''
+|After Chasing away 20 Fairies
+|-
+|[[File:Complete.the.werewolf.collection.quest.png|40px|left]] Complete the Werewolf Collection
+|1. Find a Werewolf Hide.<br />2. Find a Werewolf Collar.<br />3. Find a Bone.<br />4. Find a Wolf Flower.<br />''(these drop when chasing away Werewolves.)''
+|{{cost|gold}} 300<br />{{cost|exp}} 120
+|After Completing the Fairy Collection
+|-
+|[[File:Foolish.bones.quest.png|40px|left]] Foolish Bones!
+|1. Chase away 15 [[Zombie|Zombies]].<br />''{{cost|moon energy}} 225 Total Moon Energy Required''
+|{{cost|gold}} 650<br />{{cost|exp}} 250<br />''1 Amulet''
+|After Chasing away 17 Werewolves
+|-
+|[[File:Complete.the.zombie.collection.quest.png|40px|left]] Complete the Zombie Collection
+|1. Find Needle and Thread.<br />2. Find a Dried Head.<br />3. Find a Glass Eye.<br />4. Find a Gravestone.<br />''(these drop when chasing away Zombies.)''
+|{{cost|gold}} 600<br />{{cost|exp}} 250
+|After Completing the Werewolf Collection
+|-
+|[[File:Hunting.witches.quest.png|40px|left]] Hunting Witches!
+|1. Chase away 12 [[Witch|Witches]].<br />''{{cost|moon energy}} 360 Total Moon Energy Required''
+|{{cost|gold}} 800<br />{{cost|exp}} 350<br />''1 Amulet''
+|After Chasing away 15 Zombies
+|-
+|[[File:Complete.the.witch.collection.quest.png|40px|left]] Complete the Witch Collection
+|1. Find a Spell Book.<br />2. Find A Witch's Bracelet.<br />3. Find an Old Lamp.<br />4. Find a Lampshade.<br />''(these drop when chasing away Witches.)''
+|{{cost|gold}} 900<br />{{cost|exp}} 350
+|After Completing the Zombie Collection
+|-
+|[[File:Hats.and.cauldrons.quest.png|40px|left]] Hats and Cauldrons
+|1. Chase away 10 [[Leprechaun|Leprechauns]].<br />''{{cost|moon energy}} 300 Total Moon Energy Required''
+|{{cost|gold}} 900<br />{{cost|exp}} 400<br />''1 Amulet''
+|After Chasing away 12 Witches
+|-
+|[[File:Complete.the.leprechaun.collection.png|40px|left]] Complete the Leprechaun Collection
+|1. Find Fragrant Oil.<br />2. Find a Magic Lamp.<br />3. Find a Will-o'-the-Wisp.<br />4. Find a Leprechaun's Boot.<br />''(these drop when chasing away Leprechauns.)''
+|{{cost|gold}} 1,200<br />{{cost|exp}} 480
+|After Completing the Witch Collection
+|-
+|[[File:Masters.of.the.night.quest.png|40px|left]] Masters of the Night
+|1. Chase away 7 [[Vampire|Vampires]].<br />''{{cost|moon energy}} 350 Total Moon Energy Required''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 450<br />''1 Amulet''
+|After Chasing away 10 Leprechauns
+|-
+|[[File:Complete.the.vampire.collection.quest.png|40px|left]] Complete the Vampire Collection
+|1. Golden Toothbrush<br />2. Aristocrat Costume<br />3. Stylish Can<br />4. Tamed Bat<br />''(these drop when chasing away Vampires.)''
+|{{cost|gold}} 1,500<br />{{cost|exp}} 600
+|After Completing the Leprechaun Collection
+|-
+|[[File:Sage.tower.quest.png|40px|left]] Build the Sage Tower
+|1. Build the Sage Tower
+|{{cost|gold}} 3,500<br />{{cost|exp}} 1,200<br />''1 crystal chest''
+|After Building the Moon Smithy
+|-
+|[[File:complete.the.monster.vanquisher.collection.quest.png|40px|left]] Complete the Monster Vanquishers Collection
+|1. Get an Enchanted Armor by charging the Fairy Collection<br />2. Get a Magic Cloak by charging the Werewolf Collection<br />3. Get an Ancient Helm by charging the Zombie Collection<br />4. Get the Shoes of Swiftness by charging the Witch Collection
+|{{cost|gold}} 2,000<br />{{cost|exp}} 750
+|After Building the Moon Smithy
+|-
+|[[File:Charge.the.werewolf.collection.quest.png|40px|left]] Charge the Werewolf Collection 
+|1. Get a Wolf Necklace and a Magic Cloak by charging the Werewolf Collection.<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After charging the Fairy Collection
+|-
+|[[File:charge.the.zombie.collection.quest.png|40px|left]] Charge the Zombie Collection 
+|1. Get an Ancient Coin and an Ancient Helm by charging the Zombie Collection.<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 750<br />{{cost|exp}} 300
+|After charging the Werewolf Collection
+|-
+|[[File:Charge.the.witch.collection.quest.png|40px|left]] Charge the Witch Collection 
+|1. Get the Shoes of Swiftness by charging the Witch Collection.<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 400
+|After charging the Zombie Collection
+|-
+|[[File:charge.the.leprechaun.collection.quest.png|40px|left]] Charge the Leprechaun Collection
+|1. Get a Pot of Gold by charging the Leprechaun Collection<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 1,250<br />{{cost|exp}} 500
+|After charging the Witch Collection
+|-
+|[[File:Charge.the.vampire.collection.quest.png|40px|left]] Charge the Vampire Collection
+|1. Get a Vampire Ring by charging the Vampire Collection<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 1,500<br />{{cost|exp}} 600
+|After charging the Leprechaun Collection
+|-
+|[[File:Charge.the.monster.vanquisher.collection.quest.png|40px|left]] Charge the Monster Vanquisher Collection
+|1. Get Monster Vanquisher's Armor by charging the Monster Vanquisher Collection<br />''(must find required activators, which will drop when chasing away Monsters.)''
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000
+|After charging the Vampire Collection
+|-
+|[[File:Fairy.quest.png|40px]] Fairy Charms
+|1. Chase away 20 [[Fairy|Fairies]].<br />''(quest chain cycles back through monsters)''
+|{{cost|gold}} 350<br />{{cost|exp}} 150 <br />''1 Amulet''
+|After completing Masters of the Night Quest
+|-
+|[[File:Fairy.rod.quest.png|40px|left]] Complete the Fairy Collection
+|1. Find a Fairy Rod.<br />2. Find a Fairy Hairpin.<br />3. Find a Fairy Ring.<br />4. Find a Fairy Prince's Crown.<br />''(these drop when chasing away Fairies)''<br />''(quest chain cycles back through monsters)''
+|{{cost|gold}} 150<br />{{cost|exp}} 75<br />
+|After completing Masters of the Night Quest
+|-
+|[[File:charge.the.fairy.collection.quest.png|40px|left]] Charge the Fairy Collection 
+|1. Get Fairy Treasurs and an Enchanted Armor by charging the Fairy Collection.<br />''(must find required activators, which will drop when chasing away Monsters.)''<br />''(quest chain cycles back through monsters)''
+|{{cost|gold}} 250<br />{{cost|exp}} 100
+|After charging the Vampire Collection
+|-
+|[[File:Silver.moon.key.quest.png|40px|left]] Get a Silver Moon Key
+|1. Get a Silver Moon Key<br />''(reopens Moon Smithy)''
+|{{cost|gold}} 2,500<br />{{cost|exp}} 1,000
+|After Building Moon Shaman Structures
+|-
+|Get a Golden Moon Key
+|1. Get a Golden Moon Key<br />''(reopens Sage Tower)''
+|{{cost|gold}} 4,000<br />{{cost|exp}} 1,750
+|After Building Moon Shaman Structures
+|-
+| colspan="6" style="font-size:10px;" |[[File:Add.neighbor.quest.png|25px]]*The Add Neighbor quest chain continues into this event, the info can be found here --> [[Halloween_Update_2013#New_Quests.21_for_Island_of_the_Ancients|Halloween Update 2013]]
+|}
+
+==Moon Energy== 
+[[File:CostMoonBlossom.png|75px|right]]
+*Moon energy is required to kill all monsters.
+*Moon energy can also be used to ''unfreeze'' any tribezman, Requires 3 taps, and 3 Moon Energy
+*You have a maximum of 150 Moon Energy. 
+**It replenishes one unit every {{cost|time}} 3:00 or Full 150 in {{cost|time}} 7:30:00
+*Additional moon energy can be purchased from the Moon Store; 50 for {{cost|gem}} 5, 100 for {{cost|gem}} 10, 150 for {{cost|gem}} 15.
+*One Time Offer - 50 Moon Energy for {{cost|gem}} 1
+*One Time Offer - 100 Moon Energy for {{cost|gem}} 3 ; After buying 50 for {{cost|gem}} 1
+*One Time Offer - 50 Moon Energy for {{cost|gem}} 1 ; Re-offered after buying 100 for {{cost|gem}} 3
+*One Time Offer - 50 Moon Energy for {{cost|gem}} 1 ; Re-offered again after 2nd lot of  50 for {{cost|gem}} 1
+*One Time Offer - 50 Moon Energy for {{cost|gem}} 1 ; Re-offered yet again after 3nd lot of  50 for {{cost|gem}} 1
+*One Time Offer - 100 Moon Energy for {{cost|gem}} 3 ; Re-offered after buying all previous Offers
+*For more information and requirements ''(See monster chart below)''
+
+==Monsters==
+* GameInsight's description of Monsters available [https://www.facebook.com/notes/the-tribez-community/great-moon-monsters/529195560499960 The Tribez Community Facebook - Monsters]
+{| class="article-table article-table-selected" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="135px" |Monster Name
+! scope="col" width="125px" |Moon Energy Required
+! scope="col" width="175px" |Weapon Required*
+! scope="col" width="135px" |Reward
+|-
+|[[File:Fairy.from.fb.png|35px]] [[Fairy]]
+|''{{cost|moon energy}}'' 15
+|[[File:Boleadoras.from.fb.png|35px]] Boleadoras
+|Fairy Artifact<br />and/or Activators
+|-
+|[[File:Werewolf.from.fb.png|35px]] [[Werewolf]]
+|''{{cost|moon energy}}'' 15
+|[[File:Silver.dagger.from.fb.png|35px]] Silver Dagger
+|Werewolf Artifact<br />and/or Activators
+|-
+|[[File:Zombie.from.fb.png|35px]] [[Zombie]]
+|''{{cost|moon energy}}'' 15
+|[[File:Burning.torch.from.fb.png|35px]] Burning Torch
+|Zombie Artifact<br />and/or Activators
+|-
+|[[File:Witch.from.fb.png|35px]] [[Witch]]
+|''{{cost|moon energy}}'' 30
+|[[File:Slingshot.from.fb.png|35px]] Slingshot
+|Witch Artifact<br />and/or Activators
+|-
+|[[File:Leprechaun.from.fb.png|35px]] [[Leprechaun]]
+|''{{cost|moon energy}}'' 30
+|[[File:Trap.from.fb.png|35px]] Trap
+|Leprechaun Artifact<br />and/or Activators
+|-
+|[[File:Vampire.from.fb.png|35px]] [[Vampire]]
+|''{{cost|moon energy}}'' 50
+|[[File:Stake.from.fb.png|35px]] Stake
+|Vampire Artifact<br />and/or Activators
+|-
+| colspan="6" style="font-size:10px;" |*Weapons will drop from any [[Trade]] or [[Production]] building, Also available in the Moon Store for {{cost|gem|15px}}
+|}
+* If you do not have sufficient Moon Energy, you are prompted ''To defeat this enemy you will need: Required''
+|<nowiki>&lt;nowiki&gt;&lt;nowiki&gt;{{</nowiki>&lt;/nowiki&gt;</nowiki>cost|g. Buy urchase amou''. However the suggested purchase amount of moon energy is more than actually needed. It is rounded up to the '''next''' multiple of 10 Moon Energy.  15 becomes 20, 30 becomes 40, 50 becomes 60. See Moon Store for other purchase options.''
+
+==Blado Chests==
+*Tribesmen keep saying that the monsters of the Great Moon can’t be completely defeated. But you, the Great Chief, are capable of any task! You must use Blado’s helping hand if you want to succeed in your mission. He’ll provide you with useful Chests that will help you become wealthy and experienced in no time. Let’s see the detailed descriptions of these Chests and how to obtain them.
+*Please note that after collecting any of the Chests, your progress resets, and the hunt starts from the beginning. But Blado is very generous and has vast reserves of chests, so until the Great Moon ceases to shine in the sky, you can try to get them any time while the Great Moon event is active.
+*Also, please, note that the Great Moon is unusual event. It happens monthly. If you don't complete it this time you will have a chance to continue next time when the Great Moon will return. Your event progress will be saved, and all you will need is staying tuned with events occurring in Tribez!
+* GameInsight description of Baldo's chests can be found at [https://www.facebook.com/notes/the-tribez-community/great-moon-blados-chests/529637747122408 The Tribez Community Facebook - Blado's Chest]
+
+{| class="article-table article-table-selected" style="width: 685px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="190px" |Chest
+! scope="col" width="150px" |Monsters Required*
+! scope="col" width="200px" |Amulets Required
+! scope="col" width="135px" |Reward
+|-
+|[[File:Wooden.chest.from.fb.png|45px|left]] Wooden<br />Chest
+|[[File:Fairy.from.fb.png|25px]] 20 Fairies
+|[[File:Fairy.amulet.from.fb.png|25px]] 1 Fairy Amulet
+|''{{cost|moon energy}}'' 100<br />''(various amounts of activators)''
+|-
+|[[File:Iron.chest.from.fb.png|80px|left]] Iron<br />Chest
+|[[File:Fairy.from.fb.png|25px]] 20 Fairies<br />[[File:Werewolf.from.fb.png|25px]] 17 Werewolves<br />[[File:Zombie.from.fb.png|25px]] 15 Zombies
+|[[File:Fairy.amulet.from.fb.png|25px]] 1 Fairy Amulet<br />[[File:Werewolf.amulet.from.fb.png|25px]] 1 Werewolf Amulet<br />[[File:Zombie.amulet.from.fb.png|25px]] 1 Zombie Amulet
+|''{{cost|moon energy}}'' 150<br />''{{cost|magic powder}}'' ''{{cost|wonder mixture}}'' ''{{cost|secret recipe}}''7<br />''{{cost|blue moonstone}}'' 4<br />''{{cost|enhancement powders}}'' ''{{cost|alchemical mixture}}'' ''{{cost|alchemical recipe}}'' 4<br />''{{cost|purple moonstone}}'' 2<br />''(various amounts of weapons)''
+|-
+|[[File:Golden.chest.from.fb.png|110px|left]] Golden Chest
+|[[File:Fairy.from.fb.png|25px]] 20 Fairies<br />[[File:Werewolf.from.fb.png|25px]] 17 Werewolves<br />[[File:Zombie.from.fb.png|25px]] 15 Zombies<br />[[File:witch.from.fb.png|25px]] 12 Witches<br />[[File:leprechaun.from.fb.png|25px]] 10 Leprechauns<br />[[File:vampire.from.fb.png|25px]] 7 Vampires
+|[[File:Fairy.amulet.from.fb.png|25px]] 1 Fairy Amulet<br />[[File:Werewolf.amulet.from.fb.png|25px]] 1 Werewolf Amulet<br />[[File:Zombie.amulet.from.fb.png|25px]] 1 Zombie Amulet<br />[[File:witch.amulet.from.fb.png|25px]] 1 Witch Amulet<br />[[File:leprechaun.amulet.from.fb.png|25px]] 1 Leprechaun Amulet<br />[[File:vampire.amulet.from.fb.png|25px]] 1 Vampire Amulet
+|''{{cost|moon energy}}'' 300<br />''{{cost|magic powder}}'' ''{{cost|wonder mixture}}'' ''{{cost|secret recipe}}'' 10<br />''{{cost|blue moonstone}}'' 5<br />''{{cost|enhancement powders}}'' ''{{cost|alchemical mixture}}'' ''{{cost|alchemical recipe}}'' 7<br />''{{cost|purple moonstone}}'' 4<br />''(various amounts of weapons)''
+|-
+|-
+| colspan="6" style="font-size:10px;" |*Monsters Vanquished only accumulate when the appropriate quest is active.
+|}
+
+==Shaman Structures==
+Requirements and Rewards for the Shaman structures is described by GameInsight at this facebook page. [https://www.facebook.com/notes/the-tribez-community/great-moon-legacy-of-moon-shamans/530063973746452 The Tribez Community Facebook - Shaman Structures]
+
+----
+
+===Moon Smithy===
+*The Moon Smithy has expired; Aurora: "Chief, at this time we don't have access to the Moon Smithy! We need a Silver Moon Key to get back in there. Wait for the Next ascension of the Great Moon, banish monsters and collect Moon Keys!"
+
+''Smithy <strike>expires</strike> locks (not disappears) after 20 days but can be reopened with the Silver Moon Key.''
+[[File:GreatMoon.MoonSmithy.fb.png|225px|right]]
+
+Required to build : 5 special artifacts
+*Fairy Treasure
+*Enchanted Armor
+*Wolf Necklace
+*Magic Cloak
+*Ancient Coin
+
+Enables:<br />
+[[File:CostSilverElixir.png|25px]] Silver Elixir ''(increase income by 50% for 2 hours)''<br />
+[[File:CostAzureElixir.png|25px]] Azure Elixir ''(increase resources by 20% for 2 hours)''<br />
+[[File:CostRainbowElixir.png|25px]] Rainbow Elixir ''(increase experience by 50% for 4 hours)''
+
+----
+
+===Sage Tower===
+*The Sage Tower has expired; Aurora: "Chief, at this time we don't have access to the Sage Tower! We need a Golden Moon Key to get back in there. Wait for the Next ascension of the Great Moon, banish monsters and collect Moon Keys!"
+
+''Tower <strike>expires</strike> locks (not disappears) after 20 days but can be reopened with the Golden Moon Key.'' [[File:GreatMoon.SageTower.fb.png|right|225px]]
+
+Required to build : 5 special artifacts
+*Ancient Helm
+*Shoes of Swiftness
+*Pot of Gold
+*Vampire Ring
+*Monsters Vanquishing Armor
+
+Enables:<br />
+[[File:CostGoldenElixir.png|25px]] Golden Elixir ''(increase income by 100% for 2 hours)''<br />
+[[File:CostWonderousElixir.png|25px]] Wondrous Elixir ''(increase resources by 50% for 2 hours)''<br />
+[[File:CostCelestialElixir.png|25px]] Celestial Elixir ''(increase experience by 100% for 3 hours)''
+
+----
+
+==Collections==
+{| class="article-table article-table-selected" style="width: 685px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="85px" |Collection
+! scope="col" width="235px" |Artifacts Required
+! scope="col" width="245px" |Activators Required
+! scope="col" width="40px" |Charge
+! scope="Col" width="80px" |Reward
+|- <!--  FAIRIES -->
+|[[File:Fairy.from.fb.png|left|65px]] Fairy<br />Collection
+|[[File:GreatMoon_FairyRod.png|25px]] Fairy Rod<br />[[File:GreatMoon_FairyHairpin.png|25px]] Fairy Hairpin<br />[[File:GreatMoon_FairyRing.png|25px]] Fairy Ring<br />[[File:GreatMoon_FairyPrinceCrown.png|25px]] Fairy Prince's Crown
+|''{{cost|magic powder}}'' 5 Magic Powders<br />''{{cost|wonder mixture}}'' 5 Wonder Mixtures<br />''{{cost|secret recipe}}'' 5 Secret Recipes<br />''{{cost|blue moonstone}}'' 2 Blue Moonstones
+|Fairy Treasure
+|{{cost|exp}} 150<br />{{cost|gold}} 300<br />[[File:GreatMoon_EnchantedArmor.png|25px]] Enchanted Armor<br />''{{cost|slingshot}}''Slingshot<br />''{{cost|trap}}''Trap
+|- <!--  WEREWOLF -->
+|[[File:Werewolf.from.fb.png|65px]] Werewolf<br />Collection
+|[[File:GreatMoon_WerewolfHide.png|25px]] Werewolf Hide<br />[[File:GreatMoon_WolfCollar.png|25px]] Werewolf Collar<br />[[File:GreatMoon_Wolf_Bone.png|25px]] Bone<br />[[File:GreatMoon_WolfFlower.png|25px]] Wolf Flower
+|''{{cost|magic powder}}'' 5 Magic Powders<br />''{{cost|wonder mixture}}'' 5 Wonder Mixtures<br />''{{cost|secret recipe}}'' 5 Secret Recipes<br />''{{cost|blue moonstone}}'' 2 Blue Moonstones
+|Wolf Necklace
+|{{cost|exp}} 200<br />{{cost|gold}} 400<br />[[File:GreatMoon_MagicCloak.png|25px]] Magic Cloak<br />''{{cost|slingshot}}''Slingshot<br />''{{cost|trap}}''Trap
+|- <!--  ZOMBIES  -->
+|[[File:Zombie.from.fb.png|65px]] Zombie<br />Collection
+|[[File:GreatMoon_NeedleandThread.png|25px]] Needle and Thread<br />[[File:GreatMoon_DriedHead.png|25px]] Dried Head<br />[[File:GreatMoon_ZombieGlassEye.png|25px]] Glass Eye<br />[[File:GreatMoon_PieceOfGravestone.png|25px]] Piece of Gravestone
+|''{{cost|magic powder}}'' 5 Magic Powders<br />''{{cost|wonder mixture}}'' 5 Wonder Mixtures<br />''{{cost|secret recipe}}'' 5 Secret Recipes<br />''{{cost|blue moonstone}}'' 2 Blue Moonstones
+|Ancient Coin
+|{{cost|exp}} 350<br />{{cost|gold}} 700<br />[[File:GreatMoon_AncientHelmSml.png|25px]] Ancient Helmet<br />''{{cost|slingshot}}''Slingshot<br />''{{cost|trap}}''
+Trap
+|- <!--  WITCHES -->
+|[[File:Witch.from.fb.png|65px]] Witch<br />Collection
+|[[File:GreatMoon SpellBook.png|25px]] Spell Book<br />[[File:GreatMoon_WitchsBracelet.png|25px]] Witch's Bracelet<br />[[File:GreatMoon_Witch_OldLamp.png|25px]] Old Lamp<br />[[File:GreatMoon_Lampshade.png|25px]] Lampshade
+|''{{cost|magic powder}}'' 5 Magic Powders<br />''{{cost|wonder mixture}}'' 5 Wonder Mixtures<br />''{{cost|secret recipe}}'' 5 Secret Recipes<br />''{{cost|blue moonstone}}'' 2 Blue Moonstones
+|[[File:GreatMoon_ShoesOfSwiftness.png|25px]]Shoes of Swiftness
+|{{cost|exp}} 450<br />{{cost|gold}} 900
+|-
+|[[File:Leprechaun.from.fb.png|65px]] Leprechaun<br />Collection
+|[[File:GreatMoon_FragrantOil.png|25px]] Fragrant Oil<br />
+[[File:GreatMoon_MagicLamp.png|25px]] Magic Lamp<br />
+[[File:GreatMoon WillotheWisp.png|25px]] Will-o'-the-wisp<br />[[File:GreatMoon_LeprechaunBoots.png|25px]] Leprechaun's Boot
+|''{{cost|enhancement powders}}'' 4 Enhancement Powders<br />''{{cost|alchemical mixture}}'' 4 Alchemical Mixtures<br />''{{cost|alchemical recipe}}'' 4 Alchemical Recipes<br />''{{cost|purple moonstone}}'' 2 Purple Moonstones
+|[[File:GreatMoon_PotofGld.png|25px]] Pot of Gold
+|{{cost|exp}} 500<br />{{cost|gold}} 1000<br />''{{cost|stake}}'' Stake
+|-
+|[[File:Vampire.from.fb.png|65px]] Vampire<br />Collection
+|[[File:GreatMoon_GoldenToothbrush.png|25px]] Golden Toothbrush<br />
+[[File:GreatMoon_AristocratCostume.png|25px]] Aristocrat Costume<br />
+[[File:GreatMoon_Vampire_StylishCane.png|25px]] Stylish Cane<br />
+[[File:GreatMoon_TamedBat.png|25px]] Tamed Bat
+|''{{cost|enhancement powders}}'' 4 Enhancement Powders<br />''{{cost|alchemical mixture}}'' 4 Alchemical Mixtures<br />''{{cost|alchemical recipe}}'' 4 Alchemical Recipes<br />''{{cost|purple moonstone}}'' 2 Purple Moonstones
+|Vampire Ring
+|{{cost|exp}} 600<br />{{cost|gold}} 1200
+|-
+|Hunter Collection<br />''may be an the item as reward or charge from one of the above collections''
+|[[File:GreatMoon_EnchantedArmor.png|25px]] Enchanted Armor<br />
+[[File:GreatMoon_MagicCloak.png|25px]] Magic Cloak<br />
+[[File:GreatMoon_AncientHelmSml.png|25px]] Ancient Helmet<br />[[File:GreatMoon_ShoesOfSwiftness.png|25px]] Shoes of Swiftness
+|''{{cost|enhancement powders}}'' 4 Enhancement Powders<br />''{{cost|alchemical mixture}}'' 4 Alchemical Mixtures<br />''{{cost|alchemical recipe}}'' 4 Alchemical Recipes<br />''{{cost|purple moonstone}}'' 2 Purple Moonstones
+|Monster Vanquisher's Armor
+|{{cost|exp}} 700<br />{{cost|food}} 1500<br />
+|}
+For collections that are "For Sale" allow you to purchase artifacts and activators. If you do not have sufficient activators, you can acquire them two ways. Options are from the offer when attempting to Charge the Collection, or from the Moon Store. Costs differ depending on which option used. Refer to the Moon Store for costs.
+If you decline to purchase, you might get the One Time Offer: 5 Enchancement Powders -70% off - Normally {{cost|gem}} 40, now {{cost|gem}} 12.
+
+==In-game Dialogue==
+Aurora ''"Chief! the long night has come!"''<br />
+Aurora ''"The Great Moon has ascended! it has awoken hordes of monsters!"''<br />
+Blado ''"This will be a very long night... Greetings!"''<br />
+Aurora ''"Who goes there? Stop where you are! Phew, you scared me!"''<br />
+Blado ''"You mustn't be afraid! I am Blado, wandering vanquisher of monsters."''<br />
+Blado ''"I'll be happy to help - both with action and good advise (sic)."''<br />
+Aurora ''"Your assistance will be quite welcome in these troubled times."''<br />
+Blado ''"Chief! Monsters are near!"''<br />
+Blado ''"We won't be able to chase them off without Weapons!"''<br />
+Blado ''"Pay attention! Look for it in industrial and commercial structures"''<br />
+Blado ''"Also, you won't be able to make do without Moon Energy."''<br />
+Blado ''"You will need it to chase away monsters."''<br />
+Blado ''"Keep an eye on how much of it you've got and replenish in the Store as needed."''<br />
+Blado ''"You will get Amulets by chasing away monsters."''<br />
+Blado ''"I am willing to exchange them for Chests, which you can probably use."''<br />
+Blado ''"Inside you will find Weapons, Charges and Moon Energy - all the things you need to fight monsters!"''
+
+==Moon Store==
+New tab available to purchase with gems the weapons to defeat monsters and some activators to complete collections.
+{| class="article-table article-table-selected" style="width: 500px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="300px" |Item to purchase
+! scope="col" width="50px" |Cost
+! scope="col" width="50px" |per unit cost
+! scope="col" width="100px" |(Cost at charge if available)
+|-
+|{{cost|moon energy}} 50 Moon Energy||{{cost|gem}} 5 || ||
+|-
+|{{cost|moon energy}} 100 Moon Energy||{{cost|gem}} 10 || ||
+|-
+|{{cost|moon energy}} 150 Moon Energy||{{cost|gem}} 15 || ||
+|-
+|{{cost|boleadoras}} 5 Boleadoras||{{cost|gem}} 15 || ||
+|-
+|{{cost|silver dagger}} 5 Silver Daggers||{{cost|gem}} 15 || ||
+|-
+|{{cost|burning torch}} 5 Burning Torches||{{cost|gem}} 15 || ||
+|-
+|{{cost|slingshot}} 5 Slingshots||{{cost|gem}} 20 || ||
+|-
+|{{cost|trap}} 5 Traps||{{cost|gem}} 40 || ||
+|-
+|{{cost|stake}} 5 Stakes||{{cost|gem}} 40 || ||
+|-
+|{{cost|magic powder}} 5 Magic Powders||{{cost|gem}} 40 || 8 each ||{{cost|gem}} 5
+|-
+|{{cost|wonder mixture}} 5 Wonder Mixtures||{{cost|gem}} 40 || 8 each ||{{cost|gem}} 5
+|-
+|{{cost|blue moonstone}} 5 Blue Moonstones||{{cost|gem}} 40 || 8 each ||{{cost|gem}} 15
+|-
+|{{cost|purple moonstone}} 5 Purple Moonstones||{{cost|gem}} 40 || ||
+|-
+|{{cost|enhancement powders}} 5 Enhancement Powders||{{cost|gem}} 40 || ||
+|-
+|{{cost|alchemical mixture}} 5 Alchemical Mixtures||{{cost|gem}} 40 || ||
+|-
+|{{cost|alchemical recipe}} 5 Alchemical Recipes||{{cost|gem}} 40|| 8 each ||{{cost|gem}} 10
+|}
+[[Category:Quests]]
+[[Category:Events]]

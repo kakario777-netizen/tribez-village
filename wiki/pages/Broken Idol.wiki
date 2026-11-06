@@ -1,0 +1,270 @@
+'''Broken Idol.'''<gallery>
+BrokenIdolRegular.jpg|Regular
+BrokenIdolElite.png|Elite
+BrokenIdolRegularOnDeal.jpg|Regular on deal
+BrokenIdolEliteOnDeal.png|Elite on deal
+</gallery>
+
+==Introduction==
+*The foundation for the Broken Idol is on the [[Marble Fjord]] in the bottom left expansion and has a series of [[Marble Fiord Quests|Quests]] that encourage you clear the way and upgrade it.
+*Clear some {{cost|blockage}} stone blockages.
+*[[Main Building]]: Level 8
+
+==Requirements==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="95px" |Stage [[File:StepProgress_green.png|15px]][[File:StepProgress_blue.png|15px]][[File:StepProgress_gray.png|15px]]
+! width="43px" |{{cost|time}}
+! colspan="4" width="220px" |Broken Idol Restoration Cost
+! width="49px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+|Phases 1-5
+|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gem}} 24
+|- style="background-color:#aadd99;"
+|'''Total'''
+|40:00:00
+|{{cost|food}} 4000
+|{{cost|marble}} 1000
+|{{cost|gold}} 50k
+|
+|{{cost|exp}}1000
+|{{cost|gem}} 120
+|}
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="17px" |{{cost|level}}
+! width="43px" align="center" |{{cost|time}}
+! colspan="4" width="211px" |Upgrade Cost
+! colspan="2" width="88px" |Income
+! width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="center" |30
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 16
+|-
+| align="center" |3
+| align="center" |32
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 16
+|-
+| align="center" |4
+| align="center" |34
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 20k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 16
+|- style="background-color:#aadd99;"
+|'''Total'''
+|
+|24:00:00
+|{{cost|food}}3,300
+|{{cost|marble}} 400
+{{cost|cut marble}} 200
+|{{cost|gold}} 35k
+|
+|{{cost|exp}} 600
+|{{cost|gold}} 600
+|{{cost|gem}} 48
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:71px;" |Earn Rate*
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 750 /hr
+|{{cost|gem}} 16
+|-
+| align="center" |2
+|Standard
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 11,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 458 /hr
+|{{cost|gem}} 29
+|-
+| align="center" |3
+|Lengthy
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,600
+|{{cost|gold}} 291 /hr
+|{{cost|gem}} 44
+|-
+| align="center" |4
+|Long-Term
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 24,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3,000
+|{{cost|gold}} 166 /hr
+|{{cost|gem}} 72
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+== Deal Analysis ==
+{| class="article-table"
+!Deal
+!{{cost|time}} (minutes)
+!Cost
+{{cost|gold}}
+!Income
+{{cost|gold}}
+!Multiplication 
+factor
+!{{cost|gold}} produced
+per minute
+|-
+|Quick
+|120
+|2.5k
+|5.5k
+|2.2*
+|45.83<sup>#</sup>
+|-
+|Standard
+|360
+|5.5k
+|11k
+|2
+|30.556
+|-
+|Lengthy
+|720
+|7k
+|14k
+|2
+|19.444
+|-
+|Long-Term
+|1440
+|12k
+|24k
+|2
+|16.667
+|-
+| colspan="6" style="font-size:10px" |* indicates the deal with highest multiplication factor
+<nowiki>#</nowiki> indicates the best return with respect to time
+|}
+
+==Dedicated Quests==
+{| class="article-table"
+!
+!Title
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Broken.idol.quest.png|centre|thumb|50x50px]]
+|Purchase territory
+|Purchase [[Marble Fjord#Territories|Territory 6]] ({{Cost|gold}}  80,000)
+|{{Cost|gold}} 500<br>
+{{Cost|exp}} 50
+|After expanding into Territory 3
+|-
+|[[File:Massive.stone.blockage.quest.png|centre|thumb|50x50px]]
+|Clear up the path to the Idol
+|Clear up the path to the Broken Idol
+|{{Cost|stone}} 300
+|After expanding into Territory 6
+|-
+|[[File:Broken.idol.quest.png|centre|thumb|50x50px]]
+|Restore the Broken Idol
+|Build an Idol (5 phases, see requirements for cost)
+|{{Cost|exp}} 5000
+|After finding old items from the [[Pirate Ship]]
+|-
+|[[File:Broken.Idol.up.quest|centre|thumb|51x51px]]
+|Upgrade & Start the Broken Idol
+|
+# Upgrade the Broken Idol (to level 2)
+# Order a Standard Deal in the Broken Idol
+|{{Cost|exp}} 300
+{{Cost|gold}} 5000
+|After restoring the Broken Idol
+|-
+|[[File:Broken.Idol.up.quest|centre|thumb|51x51px]]
+|Upgrade & Start the Broken Idol
+|
+# Upgrade the Broken Idol (to level 3)
+# Order a Lengthy Deal in the Broken Idol
+|{{Cost|exp}} 300
+{{Cost|gold}} 5000
+|After upgrading Broken Idol to level 2 and ordering a Standard Deal
+|-
+|[[File:Broken.Idol.up.quest|centre|thumb|51x51px]]
+|Upgrade & Start the Broken Idol
+|
+# Upgrade the Broken Idol (to level 4)
+# Order a Long-term Deal in the Broken Idol
+|{{Cost|exp}} 300
+{{Cost|gold}} 5000
+|After upgrading Broken Idol to level 3 and ordering a Lengthy Deal
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*When you tap on uncompleted '''Broken Idol''' a stone indicator will appear with each phase represented.
+**[[File:StepProgress_green.png|link=]] Complete [[File:StepProgress_blue.png|link=]] In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+*Can be found on: {{cost|island2|50px}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Broken Idol
+|ru=Сломанный идол
+|de=Zerbrochener Götze
+|fr=Idole brisée
+|es=Ídolo roto
+|it=Idolo rotto
+|zh={{tip|破败的神像|Pòbài de shénxiàng}}
+|ko=부서진 우상
+|ja=壊れた偶像
+|pt=Ídolo Quebrado
+}}
+[[Category:Wonder]]
+[[Category:Marble Fjord]]

@@ -1,0 +1,117 @@
+Caviar Factory is the place to do {{Cost|caviar}} caviar in [[Fisherman's Cove]]
+[[File:CaviarFactory.JPG|thumb|200x200px|none]]
+
+== Requirement ==
+* Level: 76
+* Main Building: Level ?
+* Unlock Sunset Plains region
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{Cost|time}}
+! colspan="4" |Build / Upgrade Cost
+! colspan="1" |Income
+!
+|-
+|1
+|?
+|{{Cost|copper}} 500
+|{{Cost|pike}} 25
+|{{Cost|shellfish}} 30
+|{{Cost|worker}} 6
+|?
+|?
+|-
+|2
+|2:00:00
+|{{Cost|copper}} 750
+|{{Cost|pike}} 25
+|{{Cost|caviar}} 15
+|{{Cost|worker}} 7
+|?
+|?
+|-
+|3
+|3:00:00
+|{{Cost|copper}} 1.0k
+|{{Cost|pike}} 25
+|{{Cost|caviar}} 25
+|{{Cost|worker}} 8
+|?
+|?
+|-
+|4
+|4:00:00
+|{{Cost|copper}} 1.2k
+|{{Cost|pike}} 25
+|{{Cost|caviar}} 40
+|{{Cost|worker}} 9
+|?
+|?
+|}
+
+==Deals ==
+{| class="article-table"
+!Lvl
+!Deal
+!
+! colspan="3" |Cost
+!{{Cost|worker}}
+! colspan="2" |Income
+|-
+|1
+|Quick
+|45:00
+|{{Cost|	pike}} 12
+|<nowiki>--</nowiki>
+|<nowiki>--</nowiki>
+|5
+|{{Cost|caviar}} 4
+|{{Cost|gold}} 25 K
+|-
+|2
+|Standard
+|1.30.00
+|{{Cost|pike}} 24
+|{{Cost|catfish}}8
+|<nowiki>--</nowiki>
+|5
+|{{Cost|caviar}} 10
+|{{Cost|gold}} 45 K
+|-
+|3
+|Lengthy
+|3.00.00
+|{{Cost|pike	}} 30
+|{{Cost|golden pike}} 8
+|<nowiki>--</nowiki>
+|5
+|{{Cost|caviar}} 20
+|{{Cost|gold}} 100 K
+|-
+|4
+|Long-Term
+|6.00.00
+|{{Cost|pike}} 38
+|{{Cost|catfish}}12
+|{{Cost|golden pike}} 12
+|7
+|{{Cost|caviar}} 30
+|{{Cost|gold}} 130 K
+|-
+| colspan="9" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+
+*Maximum number per island: ''unlimited''
+
+*Available on these islands: {{Cost|island9}}
+
+==Localization==
+{{L10n|en = Caviar Factory|fr = Fabrique de caviar}}
+[[Category:Fisherman's Cove]]
+[[Category:Resource Production]]
+[[Category:Trade Buildings]]

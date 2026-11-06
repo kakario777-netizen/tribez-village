@@ -1,0 +1,141 @@
+'''Moon Press''' produces {{cost|moon graphite}} Moon Graphite from {{Cost|food}} Food, {{Cost|coal}} Coal and {{Cost|polunarium}} Polunarium.
+<gallery width="250" orientation="[right]">
+MoonPressRegular.jpg|Regular
+MoonPressElite.png|Elite
+MoonPressEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 70
+*[[Main Building]]: Level ??
+*{{cost|island6|35px}} [[Alien Shore Quests|Quest]]: [[Alien Shore Quests#Experiment|Experiment]] required to unlock:
+**Find 5 Chemical Reagents at Bushes
+**Accumulate {{cost|polunarium}} 500 
+**Accumulate {{cost|coal}} 250 
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:70px;" |Income
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 4M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 450
+| style="padding:6px 2px;" |{{cost|gold}} 3.5M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,750
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 800
+| style="padding:6px 2px;" |{{cost|gold}} 3M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,200
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 1,600
+| style="padding:6px 2px;" |{{cost|gold}} 6M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! style="padding:6px 6px;" width="19" |Lvl
+! style="padding:6px 6px;" width="70" |Deal
+! style="padding:6px 6px;" width="43" align="center" |{{cost|time}}
+! colspan="4" style="padding:6px 6px;" width="191" |Cost
+! colspan="2" style="padding:6px 6px;" width="109" |Income
+! style="padding:6px 6px;" width="71" |Earn Rate*
+! width="38" align="center" |{{cost|speed up}}
+|-
+| style="padding:6px 6px;" align="center" |1
+| style="padding:6px 6px;" |Quick
+| align="right" |25:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 125
+| style="padding:6px 2px;" |{{cost|coal}} 100
+| style="padding:6px 2px;" |{{cost|polunarium}} 50
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 6px;" |{{cost|moon graphite}} 30
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 1,000
+| style="padding:6px 6px;" |{{cost|moon graphite}} 14.4/hr
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |2
+| style="padding:6px 6px;" |Standard
+| style="padding:6px 6px;" align="right" |45:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|coal}} 150
+| style="padding:6px 2px;" |{{cost|polunarium}} 70
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 6px;" |{{cost|moon graphite}} 45
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 1,550
+| style="padding:6px 6px;" |{{cost|moon graphite}} 12/hr
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |3
+| style="padding:6px 6px;" |Lengthy
+| style="padding:6px 6px;" align="right" |1:30:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|coal}} 270
+| style="padding:6px 2px;" |{{cost|polunarium}} 120
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 6px;" |{{cost|moon graphite}} 75
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 2,300
+| style="padding:6px 6px;" |{{cost|moon graphite}} 10/hr
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| style="padding:6px 6px;" align="center" |4
+| style="padding:6px 6px;" |Long-Term
+| style="padding:6px 6px;" align="right" |3:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|coal}} 450
+| style="padding:6px 2px;" |{{cost|polunarium}} 270
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 6px;" |{{cost|moon graphite}} 145
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 4,000
+| style="padding:6px 6px;" |{{cost|moon graphite}} 8.06/hr
+| style="padding:6px 6px;" |{{cost|gem}} ??
+|-
+| colspan="12" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands:  {{cost|island5|30px}} {{cost|island6|30px}}
+
+== Localization ==
+{{l10n
+|en=Moon Press
+|ru=Лунный пресс
+|de=Mondpresse
+|fr=Presse de lune
+|es=Prensa lunar
+|it=Pressa lunare
+|zh={{tip|月球压机|Yuèqiú yā jī}}
+|ko=달 압착 시설
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]

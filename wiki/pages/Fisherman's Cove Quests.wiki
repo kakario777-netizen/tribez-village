@@ -1,0 +1,974 @@
+[[File:IslandFishermansCove.png|thumb|220x220px]]
+
+<nowiki> </nowiki><nowiki> </nowiki>Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+'''**Warning**''' In general do '''not''' build structures before you get the quest, else it will not count and you will have to build another one.  The exception to this is if you've already made the the total number limit of that structure. (i.e. one [[Tax|Tax Office]] or three of a certain type of social building), also please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable, swipe up and down to see all that are active.{{cost|island9|25px}} [[Fisherman's Cove]]
+
+== Quests ==
+{| class="article-table"
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|- id="A First Step"
+|[[File:Larder.quest.png|left|40px]] A First Step
+|
+#Build a [[Larder]]
+|{{cost|exp}} 500<br />{{cost|bait}} 10
+|Initial Visit
+|- id="Fishing Gear"
+|[[File:Rapids.harpoon.quest.png|left|40px]] Fishing Gear
+|
+#Select a Harpoon with which to strike fish in the [[Rapids]]
+|{{cost|exp}} 600
+|After [[Fisherman's Cove Quests#A First Step|<span style="color:#3A3A3A">A First Step</span>]]
+|- id="Time to Fish"
+|[[File:Rapids.perch.quest.png|left|40px]] Time to Fish
+|
+#Catch {{cost|perch}} Perch
+|{{cost|exp}} 600<br />{{cost|perch}} 6
+|After [[Fisherman's Cove Quests#Fishing Gear|<span style="color:#3A3A3A">Fishing Gear</span>]]
+|- id="Best Soup"
+|[[File:Pot.of.fish.soup.quest.png|left|40px]] Best Soup
+|
+#Build a [[Pot of Fish Soup]]
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Time to Fish|<span style="color:#3A3A3A">Time to Fish</span>]]
+|- id="Recipe for the Soup"
+|[[File:Fish.soup.pile.small.quest.png|left|40px]] Recipe for the Soup
+|
+#Order a Quick Deal in the [[Pot of Fish Soup]]
+|{{cost|exp}} 600
+|After [[Fisherman's Cove Quests#Best Soup|<span style="color:#3A3A3A">Best Soup</span>]]
+|- id="Spicing it Up"
+|[[File:Rapids.perch.quest.png|left|40px]] Spicing it Up
+|
+#Catch Perch<br />''(Can be skipped using {{cost|gem}} 7)''
+|{{cost|exp}} 900
+|After [[Fisherman's Cove Quests#Best Soup|<span style="color:#3A3A3A">Best Soup</span>]]
+|- id="Berries for the Win"
+|[[File:Berry.bush.quest.png|left|40px]] Berries for the Win
+|
+#Pick berries from a [[Berry Bush|Bush]] 5 times<br />''(Can be skipped using {{cost|gem}} 2)''
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Best Soup|<span style="color:#3A3A3A">Best Soup</span>]]
+|- id="Sea Delivery"
+|[[File:Fishermans.cove.tortoise.quest.png|left|40px]] Sea Delivery
+|
+#Order a delivery of Cut Marble on the [[Tortoise]]
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Recipe for the Soup|<span style="color:#3A3A3A">Recipe for the Soup</span>]]
+|- id="A Net Full of Fish"
+|[[File:Rapids.quest.png|left|40px]] A Net Full of Fish
+|
+#Upgrade the [[Rapids]] to level 2
+#Select a Fishing Net to catch the fish in the [[Rapids]]
+|{{cost|exp}} 800
+|After [[Fisherman's Cove Quests#Sea Delivery|<span style="color:#3A3A3A">Sea Delivery</span>]]
+|- id="Initiative"
+|[[File:Chop.down.trees.quest.png|left|thumb|40x40px]] Initiative
+|
+#Cut down 2 Trees<br />''(Can be skipped using {{cost|gem}} ??)''
+#Root out 3 Bushes<br />''(Can be skipped using {{cost|gem}} 1)''
+#Clear 5 Blockages<br />''(Can be skipped using {{cost|gem}} 3)''
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#A Net Full of Fish|<span style="color:#3A3A3A">A Net Full of Fish</span>]]
+|- id="What Fuels Victory"
+|[[File:Rapids.minnow.quest.png|left|40px]] What Fuels Victory
+|
+#Catch Minnows in the Rapids<br />''(Can be skipped using {{cost|gem}} 11)''
+#Catch Perch<br />''(Can be skipped using {{cost|gem}} ??)''
+|{{cost|exp}} 700
+|After [[Fisherman's Cove Quests#A Net Full of Fish|<span style="color:#3A3A3A">A Net Full of Fish</span>]]
+|- id="Fish Reserve"
+|[[File:Larder.up.quest.png|left|40px]] Fish Reserve
+|
+#Upgrade your [[Larder]] to level 2
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#What Fuels Victory|<span style="color:#3A3A3A">What Fuels Victory</span>]]
+|- id="With Great Power"
+|[[File:Salmon.house.quest.png|left|40px]] With Great Power...
+|
+#Build a [[Salmon House]]
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Initiative|<span style="color:#3A3A3A">Initiative</span>]]
+|- id="Puddles of Misery"
+|-
+|[[File:Fishermans.cove.puddle.quest.png|left|40px]] Puddles of Misery
+|
+#Drain a Puddle
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Initiative|<span style="color:#3A3A3A">Initiative</span>]]
+|- id="Fishing Rod"
+|Fishing Rod
+|
+#Upgrade [[Rapids]] to level 3
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Fish Reserve|<span style="color:#3A3A3A">Fish Reserve</span>]]
+|- id="Picky Eater"
+|[[File:Pot.of.fish.soup.up.quest.png|left|40px]] Picky Eater
+|
+#Upgrade your [[Pot of Fish Soup]] to level 2
+#Order a Quick Deal at the [[Pot of Fish Soup]]
+|{{cost|exp}} 700
+|After [[Fisherman's Cove Quests#With Great Power|<span style="color:#3A3A3A">With Great Power...</span>]]
+|- id="Bait in the House"
+|[[File:Salmon.house.quest.png|left|40px]] Bait in the House
+|
+#Collect bait from your [[Salmon House]]<br />''(Can be skipped with {{cost|gem}} 2)''
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#With Great Power|<span style="color:#3A3A3A">With Great Power...</span>]]
+|- id="Cozy Factor"
+|[[File:Salmon.house.up.quest.png|left|40px]]Cozy Factor
+|
+#Upgrade [[Salmon House]] to level 2
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Bait in the House|<span style="color:#3A3A3A">Bait in the House</span>]]
+|- id="Fisher's Luck"
+|[[File:Fishermans.cove.luck.quest.png|left|40px]] Fisher's Luck
+|
+#Increase your Luck Level
+#Put up a Fisherman's Fence
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Bait in the House|<span style="color:#3A3A3A">Bait in the House</span>]]
+|- id="Roach Soup"
+|[[File:Pot.of.fish.soup.up.quest.png|left|40px]] Roach Soup
+|
+#Upgrade your [[Pot of Fish Soup]] to level 3
+|{{cost|exp}} 900
+|After [[Fisherman's Cove Quests#Picky Eater|<span style="color:#3A3A3A">Picky Eater</span>]]
+|- id="Bridging Gaps"
+|[[File:Bridge.quest.png|left|40px]] Bridging Gaps
+|
+#Repair a Bridge<br />''Cost:''{{cost|soup}} 15 {{cost|perch}} 2 {{cost|worker}} 1 {{cost|time}} 1:00:00
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#Fishing Rod|<span style="color:#3A3A3A">Fishing Rod</span>]]
+|- id="Born to Fish"
+|Born to Fish
+|
+#Upgrade [[Rapids]] to Level 4
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Fishing Rod|<span style="color:#3A3A3A">Fishing Rod</span>]]
+|- id="Crucian Carp Time"
+|Crucian Carp Time
+|
+#Catch Crucian Carps
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Born to Fish|<span style="color:#3A3A3A">Born to Fish</span>]]
+|- id="It's the Little Things"
+|[[File:Salmon.house.up.quest.png|left|40px]] It's the Little Things
+|
+#Upgrade [[Salmon House]] to level 3
+|{{cost|exp}} 600
+|After [[Fisherman's Cove Quests#Cozy Factor|<span style="color:#3A3A3A">Cozy Factor</span>]]
+|- id="Electrocuted Oak"
+|[[File:Big.tree.quest.png|left|40px]] Electrocuted Oak
+|Electrocuted Oak
+#Chop the Big Tree
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Cozy Factor|<span style="color:#3A3A3A">Cozy Factor</span>]]
+|- id="Fencing"
+|[[File:Fishermans.fence.horizontal.quest.png|left|40px]] Fencing
+|
+#Put up 5 Fisherman's Fence
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Fisher's Luck|<span style="color:#3A3A3A">Fisher's Luck</span>]]
+|- id="The Horror from the Deep"
+|[[File:Expand.to.area.png|left|40px]] The Horror from the Deep
+|
+#Unlock the region known as Deepwater Gulf <br />''Cost: {{cost|gold}} 2M {{cost|soup}} 20 {{cost|perch}} 7 {{cost|minnow}} 7 {{cost|worker}} 3 {{cost|time}} 4:00:00''
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#Bridging Gaps|<span style="color:#3A3A3A">Bridging Gaps</span>]]
+|- id="Our Lady of the Rivers"
+|Our Lady of the Rivers
+|
+#Catch Perch
+#Accumulate {{cost|soup}} Fish Soup
+#Accumulate {{cost|minnow}} Minnows
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#Bridging Gaps|<span style="color:#3A3A3A">Bridging Gaps</span>]]
+|- id="Hornet-Plagued Oak"
+|[[File:Big.tree.quest.png|left|40px]] Hornet-Plagued Oak
+|
+#Chop Down the Big Tree
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Electrocuted Oak|<span style="color:#3A3A3A">Electrocuted Oak</span>]]
+|- id="Worm for the Early Fish"
+|Worm for the Early Fish
+|
+#Accumulate Crucian Carp
+#Accumulate Perch
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Crucian Carp Time|<span style="color:#3A3A3A">Crucian Carp Time</span>]]
+|- id="Coveted Trophy"
+|Coveted Trophy
+|
+#Catch a Beluga in the [[Rapids]] using any fishing implement
+|{{cost|exp}} 2,500
+|After [[Fisherman's Cove Quests#Crucian Carp Time|<span style="color:#3A3A3A">Crucian Carp Time</span>]]
+|- id="Lucky Carp"
+|[[File:Pot.of.fish.soup.quest.png|left|40px]]Lucky Carp
+|
+#Order a Lengthy Deal at [[Pot of Fish Soup]]
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Roach Soup|<span style="color:#3A3A3A">InitRoach Soupiative</span>]]
+|- id="Tortoise Trainer"
+|[[File:Fishermans.cove.tortoise.quest.png|left|40px]] Tortoise Trainer
+|
+#Upgrade the [[Tortoise]] to level 2
+|{{cost|exp}} 900
+|After [[Fisherman's Cove Quests#It's the Little Things|<span style="color:#3A3A3A">It's the Little Things</span>]]
+|- id="Status Symbol"
+|[[File:Salmon.house.up.quest.png|left|40px]] Status Symbol
+|
+#Upgrade your [[Salmon House]] to level 4
+|{{cost|exp}} 700
+|After [[Fisherman's Cove Quests#It's the Little Things|<span style="color:#3A3A3A">It's the Little Things</span>]]
+|- id="A Fisher's Intuition"
+|[[File:Fishermans.cove.tortoise.quest.png|left|40px]] A Fisher's Intuition
+|
+#Order a delivery of Starclay on the [[Tortoise]]
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Tortoise Trainer|<span style="color:#3A3A3A">Tortoise Trainer</span>]]
+|- id="No Place for Misery"
+|[[File:No_Place_for_Misery.png|left|40px]] No Place for Misery
+|
+#Drain the Swamp
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#The Horror from the Deep|<span style="color:#3A3A3A">The Horror from the Deep</span>]]
+|- id="Choppy Waters"
+|[[File:Expand.to.area.png|left|40px]] Choppy Waters
+|
+#Unlock the region know as Choppy Waters
+#Build a Fisher's Fence
+|{{cost|exp}} 2,500
+|After [[Fisherman's Cove Quests#The Horror from the Deep|<span style="color:#3A3A3A">The Horror from the Deep</span>]]
+|- id="Room for Improvement"
+|Room for Improvement
+|
+#Put in a Fisherman's Bench
+#Put in a Fisherman's Brazier
+#Put in a Fisherman's Fence
+|{{cost|exp}} 700
+|After [[Fisherman's Cove Quests#The Horror from the Deep|<span style="color:#3A3A3A">The Horror from the Deep</span>]]
+|- id="Sun-Dried"
+|Sun-Dried
+|
+#Upgrade your [[Salmon House]] to level 5
+|{{cost|exp}} 800
+|After [[Fisherman's Cove Quests#Status Symbol|<span style="color:#3A3A3A">Status Symbol</span>]]
+|- id="Power of Symbolism"
+|[[File:Main.building.level2.upgrade.quest.png|left|40px]] Power of Symbolism
+|
+#Upgrade your [[Main Building]] to level 2
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Sun-Dried|<span style="color:#3A3A3A">Sun-Dried</span>]]
+|-
+|[[File:Warehouseup.quest.png|left|40px]] Stocking Up
+|
+#Build a [[Warehouse]]
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Power of Symbolism|<span style="color:#3A3A3A">Power of Symbolism</span>]]
+|- id="What Fishing is About"
+|[[File:Fishermans.bench.horizontal.quest.png|left|40px]] What Fishing is About
+|
+#Put in a Fisherman's Bench
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Fencing|<span style="color:#3A3A3A">Fencing</span>]]
+|- id="Wormy Rewards"
+|[[File:Fishermans.cove.bait.quest.png|left|40px]] Wormy Rewards
+|
+#Collect {{cost|bait}} Baits from the Decorations
+#Put in a Fisherman's Bench
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Fencing|<span style="color:#3A3A3A">Fencing</span>]]
+|- id="Expansion"
+|[[File:Warehouseup.quest.png|left|40px]] Expansion
+|
+#Upgrade [[Warehouse]] to level 3
+|{{cost|exp}} 700
+|After [[Fisherman's Cove Quests#Stocking Up|<span style="color:#3A3A3A">Stocking Up</span>]]
+|- id="Getting Dry"
+|Getting Dry
+|
+#Dry a Swamp
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#No Place for Misery|<span style="color:#3A3A3A">No Place for Misery</span>]]
+|- id="Discard Nothing"
+|[[File:Fishermans.cove.wish.quest.png|left|40px]] Discard Nothing
+|
+#Fulfill a villager's wish<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{cost|exp}} 500
+|After getting a boot in Rapids
+|- id="Catch is Catch"
+|Catch is Catch
+|
+#Fulfill a villager wish
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Discard Nothing|<span style="color:#3A3A3A">Discard Nothing</span>]]
+|- id="Excusable Neglect"
+|[[File:Bridge.quest.png|left|40px]] Excusable Neglect
+|
+#Repair a Bridge<br />''Cost:''{{cost|soup}} 2 {{cost|roach}} 15 {{cost|worker}} 1 {{cost|time}} 1:00:00
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#What Fishing is About|<span style="color:#3A3A3A">What Fishing is About</span>]]
+|- id="Let There be Light"
+|Let There be Light
+|
+#Put up a Fisherman's Brazier
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#What Fishing is About|<span style="color:#3A3A3A">What Fishing is About</span>]]
+|- id="One Pot to Feed Them All"
+|One Pot to Feed Them All
+|
+#Upgrade [[Pot of Fish Soup]] to level 4
+|{{cost|exp}} 1,200
+|After [[Fisherman's Cove Quests#Lucky Carp|<span style="color:#3A3A3A">Lucky Carp</span>]]
+|- id="Soup Equality"
+|Soup Equality
+|
+#Order 5 Long Term deal on [[Pot of Fish Soup]]
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#One Pot to Feed Them All|<span style="color:#3A3A3A">One Pot to Feed Them All</span>]]
+|- id="Repairwork"
+|Repairwork
+|
+#Repair a Bridge<br />''Cost:''{{cost|soup}} 5 {{cost|roach}}5 {{cost|worker}} 1 {{cost|time}} 1:00:00
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#Room for Improvement|<span style="color:#3A3A3A">Room for Improvement</span>]]
+|- id="Great Larders for Great Chiefs"
+|Great Larders for Great Chiefs
+|
+#Upgrade [[Larder]] to level 3
+|{{cost|exp}} 1,800
+|After [[Fisherman's Cove Quests#Worm for the Early Fish|<span style="color:#3A3A3A">Worm for the Early Fish</span>]]
+|- id="Deep Blue Wonder"
+|[[File:Expand.to.area.png|left|40px]] Deep Blue Wonder
+|
+#Unlock the region known as Seawater Lake <br />''Cost: {{cost|gold}} 5M {{cost|soup}} 35 {{cost|pike}} 20 {{cost|beluga}} 4 {{cost|worker}} 10 {{cost|time}} 4:00:00''
+|{{cost|exp}} 2,500
+|After [[Fisherman's Cove Quests#Excusable Neglect|<span style="color:#3A3A3A">Excusable Neglect</span>]]
+|- id="Appeasing a Deity"
+|[[File:Fish.soup.pile.small.quest.png|left|40px]] Appeasing a Deity
+|
+#Accumulate Fish Soup
+#Catch Pike
+#Accumulate Belugas
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#Excusable Neglect|<span style="color:#3A3A3A">Excusable Neglect</span>]]
+|- id="Eight-Armed Freaks"
+|[[File:Giant.octopus.quest.png|left|40px]] Eight-Armed Freaks
+|
+#Chase away the Kroaken
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#Repairwork|<span style="color:#3A3A3A">Repairwork</span>]]
+|- id="Rod Power"
+|[[File:Giant.octopus.quest.png|left|40px]] Rod Power
+|
+#Find out what the Kroaken wants and chase it away
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Eight-Armed Freaks|<span style="color:#3A3A3A">Eight-Armed Freaks</span>]]
+|- id="Aggressive Mimicry"
+|[[File:Giant.octopus.quest.png|left|40px]] Aggressive Mimicry
+|
+#Intimidate and chase away the Kroaken
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Rod Power|<span style="color:#3A3A3A">Rod Power</span>]]
+|- id="Communication"
+|[[File:Giant.octopus.quest.png|left|40px]] Communication
+|
+#Discipline the Kroaken and chase it away
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Aggressive Mimicry|<span style="color:#3A3A3A">Aggressive Mimicry</span>]]
+|- id="The Way to Kroaken's Heart"
+|[[File:Giant.octopus.quest.png|left|40px]] The Way to Kroaken's Heart
+|
+#Feed the Kroaken and chase it away
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#Communication|<span style="color:#3A3A3A">Communication</span>]]
+|- id="Friendship is Magic"
+|[[File:Giant.octopus.quest.png|left|40px]] Friendship is Magic
+|
+#Make friends with the Kroaken
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#The Way to Kroaken's Heart|<span style="color:#3A3A3A">The Way to Kroaken's Heart</span>]]
+|- id="Gold in Your Net"
+|Gold in Your Net
+|
+#Fulfill the villagers' wishes
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Catch is Catch|<span style="color:#3A3A3A">Catch is Catch</span>]]
+|- id="Gold in the Water"
+|Gold in the Water
+|
+#Dry a Puddle<br />''Cost:'' {{Cost|soup}} 5 {{cost|worker}} 3 {{Cost|time}} 30:00<br />''Reward:'' {{cost|bait}} 3 {{cost|exp}} 350
+|{{cost|exp}} 1,800
+|After [[Fisherman's Cove Quests#Getting Dirty|<span style="color:#3A3A3A">Getting Dirty</span>]]
+|- id="Away with Cobwebs"
+|Away with Cobwebs
+|
+#Remove the Giant Web<br />''Cost:'' {{Cost|soup}} 3 {{Cost|tuna}} 5 {{cost|worker}} 4 {{Cost|time}} 1:30:00<br />Reward: {{cost|bait}} 3 {{cost|exp}} 350
+|{{cost|exp}} 1,800
+|After [[Fisherman's Cove Quests#Deep Blue Water|<span style="color:#3A3A3A">Deep Blue Water</span>]]
+|- id="Closure"
+|Closure
+|
+#Rebuild the Fish Shop<br />''Cost:'' {{Cost|fabric}} 200 {{Cost|soup}} 8 {{Cost|tuna}} 8 {{cost|worker}} 4<br />{{Cost|time}} 1:30:00
+|{{cost|exp}} 1,200
+|After [[Fisherman's Cove Quests#Deep Blue Water|<span style="color:#3A3A3A">Deep Blue Water</span>]]
+|- id="Sabotage"
+|[[File:Bridge.quest.png|left|40px]] Sabotage
+|
+#Repair a Bridge<br />''Cost:''{{cost|soup}} 7 {{cost|crucian carp}} 5 {{cost|worker}} 5 {{cost|time}} 1:00:00<br />Reward: {{cost|bait}} 5 {{cost|exp}} 600
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#Choppy Waters|<span style="color:#3A3A3A">Choppy Waters</span>]]
+|- id="Will-o'-the-Wisps"
+|Will-o'-the-Wisps
+|
+#Dry a Swamp<br />''Cost:''{{cost|soup}} 7 {{cost|crucian carp}} 7 {{cost|worker}} 10 {{cost|time}} 1:00:00<br />Reward: {{cost|bait}} 5 {{cost|exp}} 750
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#Choppy Waters|<span style="color:#3A3A3A">Choppy Waters</span>]]
+|- id="A Trifling Matter"
+|[[File:Expand.to.area.png|left|40px]] A Trifling Matter
+|
+#Unlock the region known as World's Eye Bay <br />''Cost: {{cost|gold}} 3M {{cost|soup}} 30 {{cost|crucian carp}} 15 {{cost|beluga}} 3 {{cost|worker}} 10 {{cost|time}} 4:00:00''
+#Put in a Fisherman's Bench
+#Build a Fisher's Fence
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#Choppy Waters|<span style="color:#3A3A3A">Choppy Waters</span>]]
+|- id="Lumberjacks to the Rescue"
+|[[File:Big.tree.quest.png|left|40px]] Lumberjacks to the Rescue!
+|
+#Chop Down the Big Tree<br />''Cost:''{{cost|soup}} 3 {{cost|worker}} 1 {{cost|time}} 1:00<br />''Reward:'' {{cost|bait}} 2 {{cost|wood}} 50
+#Weed out 5 bushes
+|{{cost|exp}} 1,500<br />{{cost|food}} 75
+|After [[Fisherman's Cove Quests#Gold in the Water|<span style="color:#3A3A3A">Gold in the Water</span>]]
+|- id="Changes for the Better"
+|Changes for the Better
+|
+#Remove the Giant Web<br />''Cost:'' {{Cost|soup}} 3 {{Cost|tuna}} 5 {{cost|worker}} 4 {{Cost|time}} 1:30:00<br />''Reward:'' {{cost|bait}} 3 {{cost|exp}} 350
+|{{cost|exp}} 1,800
+|After [[Fisherman's Cove Quests#Away with Cobwebs|<span style="color:#3A3A3A">Away with Cobwebs</span>]]
+|- id="Battling the Jungle"
+|[[File:Chop.down.trees.quest.png|left|40px]] Battling the Jungle
+|
+#Chop Down 5 Trees
+#Weed out 5 Bushes
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#Will-o'-the-Wisps|<span style="color:#3A3A3A">Will-o'-the-Wisps</span>]]
+|- id="Ignorant Evil"
+|[[File:Water.hut.quest.png|left|40px]] Ignorant Evil
+|
+#Destroy Water Hut<br />''Cost:'' {{Cost|soup}} 20 {{Cost|tuna}} 15 {{cost|worker}} 12<br />{{Cost|time}} 3:00:00<br />Reward: {{cost|bait}} 10 {{cost|food}} 150
+#Chase away 5 murlods
+|{{cost|exp}} 2,300
+|After [[Fisherman's Cove Quests#Sabotage|<span style="color:#3A3A3A">Sabotage</span>]]
+|- id="Clash of Style"
+|Clash of Style
+|
+#Put in a Fisherman's Bench
+#Put in a Fisherman's Fence
+#Put in a Fisherman's Brazier
+|{{cost|exp}} 700
+|After [[Fisherman's Cove Quests#Sabotage|<span style="color:#3A3A3A">Sabotage</span>]]
+|- id="No Fish but Fresh Fish"
+|No Fish but Fresh Fish
+|
+#Upgrade [[Fish Shop]] to Level 2
+#Order Quick Deal
+#Order Standard Deal
+|{{cost|exp}} 1,400
+|After [[Fisherman's Cove Quests#Closure|<span style="color:#3A3A3A">Closure</span>]]
+|- id="Friend or Foe"
+|[[File:Giant.octopus.quest.png|left|40px]]Friend or Foe
+|
+#Befriend a Kroaken <br />''(Can be skipped using {{cost|gem}} 49)''
+|{{cost|exp}} 2,500
+|After [[Fisherman's Cove Quests#Ignorant Evil|<span style="color:#3A3A3A">Ignorant Evil</span>]]
+|- id="Fishers' Luck"
+|Fishers' Luck
+|
+#Build a [[Salmon House]]
+#Collect bait from [[Salmon House]]
+|{{cost|exp}} 1,200?
+|After [[Fisherman's Cove Quests#Out of Sight, Out of Misery|<span style="color:#3A3A3A">Out of Sight, Out of Misery</span>]]
+|- id="A Beautiful Spot"
+|A Beautiful Spot
+|
+#Restore the Bay to Level 2<br />''Cost:'' {{Cost|soup}} 20 {{Cost|food}} 700 {{Cost|coral}} 500 {{cost|worker}} 8<br />{{Cost|time}} 1:00:00
+|{{cost|exp}} 1,000
+|After [[Fisherman's Cove Quests#A Trifling Matter|<span style="color:#3A3A3A">A Trifling Matter</span>]]
+|- id="Timely Landscaping"
+|[[File:Big.tree.quest.png|left|40px]] Timely Landscaping
+|
+#Chop down the Big Tree
+#Weed out 5 bushes
+|{{cost|exp}} 1,500
+|After [[Fisherman's Cove Quests#A Trifling Matter|<span style="color:#3A3A3A">A Trifling Matter</span>]]
+|- id="Deep Blue Yonder"
+|[[File:Expand.to.area.png|left|40px]] Deep Blue Yonder
+|
+#Unlock Seawater Lake
+#Put in a Fisherman's Bench
+#Build a Fisher's Fence
+|{{cost|exp}} 2,000
+|After [[Fisherman's Cove Quests#A Trifling Matter|<span style="color:#3A3A3A">A Trifling Matter</span>]]
+|- id="Making Progress"
+|Making Progress
+|
+#Restore the Bay to Level 3<br>''Cost:'' {{Cost|soup}} 10 {{Cost|food}} 150 {{Cost|coral}} 100 {{cost|worker}} 8<br />{{Cost|time}} 1:00:00
+|{{cost|exp}} 500
+|After [[Fisherman's Cove Quests#A Beautiful Spot|<span style="color:#3A3A3A">A Beautiful Spot</span>]]
+|- id="Algae-Free"
+|Algae-Free
+|
+#Restore the Bay to Level 3<br />''Cost:'' {{Cost|soup}} 10 {{Cost|food}} 150 {{Cost|coral}} 100 {{cost|worker}} 8<br />{{Cost|time}} 1:00:00
+|{{cost|exp}} 1,400
+|After [[Fisherman's Cove Quests#Making Progress|<span style="color:#3A3A3A">Making Progress</span>]]
+|-
+|
+|
+|
+|
+|-
+|???
+|
+#Fish tunas at the [[Bay]] using a harpoon 5 times
+|???
+|After restoring the bay
+|-
+|???
+|
+#Fish 5 tunas
+|???
+|After restoring the bay
+|-
+|???
+|
+#Order short deals at the [[Fish Shop]]
+|???
+|After restoring the bay ?
+|-
+|???
+|
+#Upgrade the [[Bay]] to level 2
+#Order 5 standard deals at the [[Bay]]
+|???
+|After fishing tunas at the bay 5 times
+|-
+|???
+|
+#Fish 5 salmons
+|???
+|After After upgrading the [[Bay]] to level 2
+|-
+|???
+|
+#Upgrade the [[Fish Shop]] to level 2
+#Order 5 standard deals at the [[Fish Shop]]
+|???
+|After ordering short deals at the fish shop
+|-
+|???
+|
+#Upgrade the [[Bay]] to level 3
+#Order 5 long deals at the [[Bay]]
+|???
+|After ordering 5 standard deals at the bay
+|-
+|???
+|
+#Fish 5 flounders
+|???
+|After After upgrading the [[Bay]] to level 3
+|-
+|???
+|
+#Upgrade the [[Fish Shop]] to level 3
+#Order 5 long deals at the [[Fish Shop]]
+|???
+|After ordering standard deals at the fish shop
+|-
+|???
+|
+#Upgrade the [[Bay]] to level 4
+#Order 5 long-term deals at the [[Bay]]
+|???
+|After ordering 5 long deals at the bay
+|-
+|???
+|
+#Fish 5 codfish
+|???
+|After upgrading the [[Bay]] to level 4
+|-
+|[[File:Fish.shop.upgrade.quest.png|left|40px]]A good idea
+|
+#Upgrade the [[Fish Shop]] to level 4
+#Order 5 long-term deals at the [[Fish Shop]]
+|{{cost|exp}} 1600
+|After ordering long deals at the fish shop
+|-  
+|[[File:Expand.to.area.png|left|40px]] ???
+|
+#Unlock Blue Waters territory <br />''Cost: {{cost|gold}} 5.5M {{cost|shellfish}} 35 {{cost|flounder}} 25 {{cost|manta ray}} 3 {{cost|worker}} 10 {{cost|time}} 4:00:00''
+#???
+#???
+|{{cost|exp}} ??? {{cost|bait}} ???
+|After buying highland forest territory
+|- id="Almost there"  
+| [[File:Murlod.Hut.quest.png|left|40px]]Almost there
+|
+#Destroy Murlods' house <br />''Cost {{cost|shellfish}} 20 {{cost|???}} 15 {{cost|worker}} 15 {{cost|time}} 3:00:00''
+#Chase away 10 ? Murlods
+|{{cost|exp}} 2400
+|After buying Blue waters territory
+|- id="The last hero"  
+| [[File:Giant.octopus.quest.png|left|40px]]The last hero
+|
+# Befriend a Kroaken <br />''(Can be skipped using {{cost|gem}} 49)''
+|{{cost|exp}} 3400
+|After buying Blue waters territory
+|- id="Sunbathe and conquer"
+| [[File:Fishermans.cove.puddle.quest.png|left|40px]]Sunbathe and conquer
+|
+# Dry a Puddle
+# Remove 10 bushes
+|{{cost|exp}} 2500
+|After draining Blue waters swamps
+|-  
+| [[File:Tiger.png|left|40px]]Murlods' favorite pets
+|
+# Feed 10 tigers <br />''Cost: 13 {{cost|salmon}}salmons per tiger'' <br />''(Can be skipped using {{cost|gem}} 59)''
+|{{cost|exp}} 3500
+|After buying Blue waters territory
+|-  
+|[[File:Expand.to.area.png|left|40px]] ???
+|
+#Unlock River Delta territory <br />''Cost {{cost|gold}} 5.7M {{cost|shellfish}} 40 {{cost|codfish}} 25 {{cost|manta ray}} 4 {{cost|worker}} 10 {{cost|time}} 4:00:00''
+#???
+#???
+|{{cost|exp}} ??? {{cost|bait}} ???
+|After buying Blue waters territory
+|-  
+|[[File:Bridge.quest.png|left|40px]] Murlods see, Murlods destroy
+|
+#Repare the bridge <br />''Cost: {{cost|shellfish}} 5 {{cost|codfish}} 15 {{cost|worker}} 5 {{cost|time}} 1:00:00''
+|{{cost|exp}} 3400
+|After buying River delta territory
+|- id="Open sea fishing"  
+|[[File:Expand.to.area.png|left|40px]] Open sea fishing
+|
+#Unlock the territory named after the Shark's Wharf <br />''Cost: {{cost|gold}} 6M {{cost|shellfish}} 45 {{cost|codfish}} 30 {{cost|manta ray}} 5 {{cost|worker}} 15 {{cost|time}} 6:00:00''
+#Put in 2 Fish's tiles
+#Build 3 Fisher's brazier
+|{{cost|exp}} 5000 {{cost|bait}} 100
+|After buying River delta territory
+|-
+|...'''''Many missing quests''''' ...
+|...'''''Many missing quests''''' ...
+|'''''... ...'''''
+|...'''... ... ...'''
+|-
+|Appeasing the Lady Spirit
+|Accumulate 25 Fish Soup
+Catch ?? Roaches
+
+Accumulate 10 Crucian Carp
+|{{cost|exp}} 2000
+|(Not sure how far along, Deep Blue Yonder is still appearing on my quest log)
+|}
+
+== Quest Chain with the Whale ==
+{| class="article-table"
+! colspan="2" |
+!Requirements to Complete
+!Rewards
+!When it appears
+|-
+| rowspan="9" |[[File:Blue Whale.quest.png|centre|thumb|41x41px]]
+| rowspan="9" |Take care of the whale
+| rowspan="9" |Feed the whale 
+''(10 phases, see '''[[Wise Whale|here]]''')''
+|{{cost|exp}} 1500
+|??
+|-
+|{{cost|exp}} 1600
+|when Whale is lvl 2
+|-
+|{{cost|exp}} 1700
+|when whale is lvl 3
+|-
+|{{cost|exp}} 1800
+|when whale is lvl 4
+|-
+|{{cost|exp}} 1900
+|when whale is lvl 5
+|-
+|{{cost|exp}} ??
+|when whale is lvl 6
+|-
+|{{cost|exp}} ??
+|when whale is lvl 7
+|-
+|{{cost|exp}} ??
+|when whale is lvl 8
+|-
+|{{cost|exp}} 2000
+|when whale is lvl 9
+|-
+|
+|
+|
+|
+|
+|}
+
+== Quest Chain with The Alien Statues and Portal Arch ==
+Sorry, some quests "find item" or other requests may be missing
+
+☀The energy crystals are given by the whale only when she is already improved, but we can ask them as a gift wish ;)
+{| class="article-table"
+! colspan="2" |Quest title
+!Requirements to Complete
+!Rewards
+!When it appears
+|-
+|[[File:Alien.statue.RED.quest.png|centre|thumb|40x40px]]
+|Destroy the alien statue (n°1)
+|''Cost: ''
+{{Cost|pearl}} 10 {{Cost|	crucian carp}}'' 10 {{cost|worker}} 15 {{cost|time}} ??''
+|{{cost|exp}} 300{{cost|bait}} 5
+|After buying Whale's territory (the last one)
+|-
+|
+|Find items ?
+|
+* Collect 2 blue energy crystals by earning wise whale rewards
+* Collect 2 red energy crystals by earning wise whale rewards
+|??
+|
+|-
+| rowspan="6" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="5" |Examine the alien statue (n°2)
+|''Stage 1/5 : Cost: ''
+{{Cost|pearl}}'' 10 ''{{Cost|	crucian carp}}'<nowiki/>''' 10 ''{{cost|worker}}'' 15 ''{{cost|time}}''''' 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After destroy the first statue
+|-
+|''Stage 2/5 : Cost : ''
+{{Cost|pearl}} 10 {{Cost|	crucian carp}} 10 '''''{{cost|worker}}''''' 15 ''' ''{{cost|time}}''''' 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After phase 1
+|-
+|''Stage 3/5 : Cost : ''
+{{Cost|pearl}}'' 10 ''{{Cost|	crucian carp}}'' 10 '''{{cost|worker}}''''' 15 ''' ''{{cost|time}}''''' 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After phase 2
+|-
+|''Stage 4/5 : Cost : ''
+{{Cost|pearl}}'' 10 ''{{Cost|	crucian carp}}'' 10 '''{{cost|worker}}''''' 15 ''' ''{{cost|time}}''''' 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After phase 3
+|-
+|''Stage 5/5 : Cost : ''
+{{Cost|pearl}}'' 10 ''{{Cost|	crucian carp}}'' 10 '''{{cost|worker}}''''' 15 ''' ''{{cost|time}}''''' 2.00.00'
+|{{cost|exp}} 600{{cost|bait}} 5
+|After phase 4
+|-
+|Examine the alien statue (n°2)
+|Clear stages 1 to 5
+|{{cost|exp}} 2500 ??
+|When phase 5 is finished
+|-
+|
+|Destroy the statue ??
+|
+|{{cost|exp}} 2500 ??
+|After destroy the first statue
+|-
+|
+|Find items ?
+|
+* Collect 3 blue energy crystals by earning wise whale rewards
+* Collect 3 red energy crystals by earning wise whale rewards
+|??
+|
+|-
+| rowspan="2" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="2" |Examine the alien statue (n°3)
+|5 Examining phases, similar to those of the previous statue
+|{{cost|exp}} 600{{cost|bait}} 5
+
+(5 times)
+|One after the other
+|-
+|
+|{{cost|exp}} 3200
+|When phase 5 is finished
+|-
+| rowspan="2" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="2" |Destroy the statue (n°3)
+|''Cost: ''
+{{Cost|pearl}} 10 {{Cost|	crucian carp}}'' 10 {{cost|worker}} 15 {{cost|time}} 2.00.00''
+|{{cost|exp}} 600{{cost|bait}} 5
+|After examination
+|-
+|
+|{{cost|exp}} 3500
+|When the statue is destroyed
+|-
+|[[File:Find.items.BLUE.energy.crystals.png|centre|thumb|40x40px]]
+|Find Items :
+protection screen
+|
+* Collect 4 blue energy crystals by earning wise whale rewards
+* Collect 4 red energy crystals by earning wise whale rewards
+|{{cost|exp}} 3800
+|When 3rd statue is destroyed
+|-
+| rowspan="2" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="2" |Examine the alien statue (n°4)
+| rowspan="2" |5 Examining phases, similar to those of the previous statue
+|{{cost|exp}} 3800
+|When 3rd statue is destroyed and energy cristals have been found
+|-
+|{{cost|exp}} ????
+|When phase 5 is finished
+|-
+| rowspan="2" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="2" |Destroy the statue (n°4)
+|''Cost: ''
+{{Cost|pearl}} 10 {{Cost|	crucian carp}}'' 10 {{cost|worker}} 15 {{cost|time}} 2.00.00''
+|{{cost|exp}} 600{{cost|bait}} 5
+|After examination
+|-
+|
+|{{cost|exp}} 4000
+|When the statue is destroyed
+|-
+|[[File:Find.items.BLUE.energy.crystals.png|centre|thumb|40x40px]]
+|Find Items :
+
+protection screen
+|
+* Collect 5 blue energy crystals by earning wise whale rewards
+* Collect 5 red energy crystals by earning wise whale rewards
+|{{cost|exp}} 4500
+|When 4ème statue is destroyed
+|-
+| rowspan="6" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="6" |Examine the alien statue (n°5)
+|Stage 1/5 cost : {{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After find items
+|-
+|stage 2/5 cost :{{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After stage 1
+|-
+|stage 3/5 cost :{{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After stage 2
+|-
+|stage 4/5 cost :{{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After stage 3
+|-
+|stage 5/5 cost :{{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After stage 4
+|-
+|
+|{{cost|exp}} 4300
+|When stage 5 is finished
+|-
+| rowspan="2" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="2" |work before recreation
+|cost :{{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|{{cost|exp}} 600{{cost|bait}} 5
+|After examination (statue n°5)
+|-
+|
+|{{cost|exp}} 4500
+|After examination (statue n°5)
+|-
+|[[File:Fishermans.brazier.quest.png|centre|thumb|40x40px]]
+|fill emptyness
+|place 5 fisherman's brazier
+|{{cost|exp}} 1500
+|After stage 4 of the statue n°5
+|-
+|[[File:Fish.Tile.Quest.png|thumb|40px|centre]]
+|pride of the fisherman
+|place 5 fish tiles
+|{{cost|exp}} 3500
+|After stage 4 of the statue n°5
+|-
+|[[File:Sea.Tile.Quest.png|thumb|40px|centre]]
+|fishing scenery
+|place 5 sea tiles
+|{{cost|exp}} 2200
+|After stage 4 of the statue n°5
+|-
+|[[File:Cristal.FindItem.Quest|centre|thumb|40x40px]]
+|guardians of the statue
+|Finf Items find items by feeding the whale :
+* 10 blue cristals energy
+* 10 red cristals energy
+|{{cost|exp}} 4500
+|After destroy statue n°5
+|-
+| rowspan="2" |[[File:Alien quest.png|centre|thumb|40x40px]]
+| rowspan="2" |one secret can hide another
+| rowspan="2" |
+* Examine 2 alien statues (n°6 and 7). 5 phases per statue. 
+* Destroy 2 statues (n°6 and 7)
+Each phase , exam or destroy, cost : {{Cost|pearl}} 10 {{Cost|	unknownfish3}} 10 {{Cost|worker}} 15 {{Cost|time}} 2.00.00
+|
+* Each exam or destroy :{{cost|exp}} 600{{cost|bait}} 5: 
+| rowspan="2" |After destroy statue n°5
+|-
+|{{cost|exp}} 4500 (all over)
+|-
+|[[File:Marine Flowerbed.Quest|centre|thumb|40x40px]]
+|marine refinement
+|Place 5 Marine Flowerbed
+|{{cost|exp}} 2400
+|??
+|-
+|[[File:Fisherman Flag.Quest|centre|thumb|40x40px]]
+|you can never be too lucky
+|Place 5 Fisherman's Flags
+|{{cost|exp}} 2500
+|After Marine refiment
+|-
+|[[File:Portal.arch.quest.png|centre|thumb|40x40px]]
+|The treasure of foreigners
+|Examine the [[Portal Arch]] (follow the link to see the 5 stages)
+|{{cost|exp}} 5000
+|When  almost all the statues have disappeared
+|-
+|[[File:Tiger.blue.png|centre|thumb|40x40px]]
+|we accept combat
+|Clear 5 tigers (Cost 5x12 {{Cost|sturgeon}})
+|{{cost|exp}} 2500
+|After Treasure of foreigners
+|-
+|[[File:Key.quest.png|centre|thumb|40x40px]]
+|Doors and keys
+|find 2 portal keys by opening river, sea and ocean shells
+|{{cost|exp}} 5000
+|After "we accept combat"
+|-
+|[[File:Portal.arch.quest.png|centre|thumb|40x40px]]
+|the arch on the beach
+|Examine the [[Portal Arch]] (follow the link to see the 5 stages)
+|{{cost|exp}} 5000
+|After "we accept combat"
+|}
+
+== Additional Quest Chains ==
+* [[Christmas Update 2016]] - Featuring the ''Turtle Express'' and the Colossus of Cove to unlock this island in early levels.
+[[Category:Quests]]
+[[Category:Fisherman's Cove]]
+__FORCETOC__

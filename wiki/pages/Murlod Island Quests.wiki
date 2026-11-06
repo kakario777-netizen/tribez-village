@@ -1,0 +1,1386 @@
+[[File:Island5 owned.png|right|200px]]
+
+Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general do '''not''' build structures before you get the quest, else it will not count and you will have to build another one.  The exception to this is if you've already made the the total number limit of that structure. (i.e. one [[Tax|Tax Office]] or three of a certain type of social building), also please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable, swipe up and down to see all that are active.{{cost|island5|25px}} [[Murlod Island]]
+
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="205px"|Quest Title
+! scope="col" width="335px"|Requirements to Complete
+! scope="col" width="40px"|Rewards
+! scope="col" width="120px"|When it Appears
+|
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|- id="Construct Buildings"
+|[[File:House.quest.png|left|40px]] Construct Buildings
+|
+#Build 2 Houses
+#Build 2 Dino's Nests
+|{{cost|wood}} 150<br />{{cost|exp}} 1,500
+|Initial Visit
+|- id="Restore the Village"
+|[[File:Burned.cozy.house.quest.png|left|40px]] Restore the Village
+|
+#Restore the [[Cozy House]]
+#Restore the [[Cafeteria]]
+#Restore the [[Mansion]]
+|{{cost|food}} 300<br />{{cost|exp}} 150
+|Initial Visit
+|- id="Purchase 2M Territory right"
+|[[File:Expand.to.area.png|left|40px]] Purchase the territory
+|
+#Purchase the territory to the right of the starting point. [[Murlod Island#Territories|Territory 1]]
+|{{cost|gold}} 500<br /> {{cost|food}} 500
+|Initial Visit
+|- id="Screenshot"
+|[[File:screenshot.quest.png|left|40px]] Make a screenshot
+|
+#Take a Screenshot {{cost|screenshot}}
+|{{cost|gold}} 1,000<br />{{cost|exp}} 50
+|Initial Visit
+|- id="Charity"
+|[[File:Zeppelin.transport.quest.png|left|40px]] Charity
+|
+# Send {{cost|cut marble}} 2,000 Cut Marble to [[Island of the Ancients]] {{cost|island1|25px}}
+# Send {{cost|glass}} 2,000 Glass to [[Marble Fjord]] {{cost|island2|25px}}
+# Send {{cost|copper}} 2,000 Copper to [[Mystery Shore]] {{cost|island3|25px}}
+|{{cost|gold}} 500<br />{{cost|exp}} 350
+|Initial Visit
+|- id="A Tough Training Season"
+|[[File:Coliseum.quest.png|left|40px]] A Tough Training Season
+|
+# Collect income from [[Coliseum]] 20 times
+# Collect income from [[Volleyball Court]] 25 times
+|{{cost|food}} 50<br />{{cost|exp}} 350
+|Initial Visit
+|-
+|[[File:Observation.tower.Murlod.Island.quest.png|left|40px]] Build an [[Observation Tower]]
+|
+# Build an [[Observation Tower]]
+|{{cost|gold}} 6,000<br />{{cost|exp}} 1,500<br />{{cost|copper}} 50
+|Upon reaching level 35
+|- id="Reserves"
+|[[File:Starclay_Quest.PNG|left|40px]] Reserves
+|
+#Stockpile {{cost|starclay}} 2,600 Starclay
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+|Upon reaching level 38
+|-
+|The Keepsake
+|
+# Build a Sabertooth
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|Upon reaching level 38
+|- id="Decorations for the Village"
+|[[File:Grill.quest.png|left|40px]] Decorations for the Village
+|
+#Build 4 Grills
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|Upon reaching level 38
+|-
+|[[File:Golden.road.quest.png|left|thumb|40x40px]]Protection from Murlods
+|
+# Build 10 Golden Roads
+# Build 3 Golden Bushes
+|{{cost|food}} 100
+{{cost|exp}} 1000
+
+{{cost|marble}} 150
+|Upon reaching level 40
+|- id="Cheese for Murlods"
+|[[File:Four_Cheeses_Quest.PNG|left|40px]] Cheese for Murlods
+|
+#Build 1 Four Cheeses
+#Accumulate {{cost|cheese}} 250 Cheese by ordering deals at the [[Cheese Factory]]
+|{{Cost|exp}} 1,300
+|Upon reaching level 47
+|- id="Casting and Rolling"
+|[[File:Lava Well quest.PNG|left|40px]] Casting and Rolling
+|
+#Build a [[Lava Well |Lava Well]]
+#Order a Quick Deal at [[Lava Well]]
+|{{cost|exp}} 1,500<br />{{cost|amber}} 3
+|After reaching level 52
+|- id="Long-Term Plans"
+|[[File:Shard.of.heaven.mine.quest.png|left|40px]] Long-Term Plans
+|
+#Build a [[Shard of Heaven Mine]]
+#Order the mining of Gem Shards in the [[Shard of Heaven Mine]]
+|{{cost|gold}} 5,800<br />{{cost|exp}} 1,300
+|Upon reaching level 45 and having done [[Ancestors' Atoll Quests#Unstoppable Miner|Unstoppable Miner]] quest in the [[Ancestors' Atoll]] {{cost|island4|25px}}
+|- id="Destroy the Murlod Watch Tower1"
+|[[File:Murlod.tower.png|40px|left]] Destroy the Murlod Watch Tower
+|
+#Destroy the [[Enemy's Tower|Murlod Watch Tower]]<br />''Cost:'' {{cost|time}} 4:00:00 {{cost|food}} 500 {{cost|gold}} 5,000 {{cost|worker}} 2
+|{{cost|gold}} 5,000
+|After expanding into [[Murlod Island#Territories|Territory 1]]
+|- id="Build a police precinct"
+|[[File:Police.quest.png|40px|left]] Build a police precinct
+|
+#Build a [[Police|Police Precinct]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 150
+|After expanding into [[Murlod Island#Territories|Territory 1]]
+|- id="Build 2 Cottages"
+|[[File:Cottage.quest.png|40px|left]] Build 2 Cottages
+|
+#Build 2 [[Cottage|Cottages]]
+|{{cost|gold}} 15k<br />{{cost|exp}} 2,000
+|After <span style="color:#3A3A3A">completing Restore the Village</span>
+|- id="Demolish 2 murlod huts1"
+|[[File:Murlod.Hut.quest.png|left|40px]] Demolish 2 murlod huts
+|
+# Demolish 2 murlod huts. ''Cost (each):'' {{cost|time}} 2:00:00 {{cost|food}} 300<br />{{cost|gold}} 1,000 {{cost|worker}} 2
+|{{cost|gold}} 3,000
+|After [[Murlod Island Quests#Destroy the Murlod Watch Tower1|<span style="color:#3A3A3A">demolishing Murlod Watch Tower</span>]]
+|- id="Activate the Idol1"
+|[[File:Idol.quest.png|left|40px]] Activate the [[Idol]] (1)
+|''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 500 {{cost|coral}} 200<br />{{cost|gold}} 10,000 {{cost|worker}} 5
+|{{cost|gold}} 500<br />{{cost|exp}} 150
+|After [[Murlod Island Quests#Demolish 2 murlod huts1|<span style="color:#3A3A3A">destroying murlod huts</span>]]
+|- id="Build a Laboratory"
+|[[File:Laboratory.quest.png|left|40px]] Build a [[Laboratory]]
+|
+#Build a [[Laboratory]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 150
+|After <span style="color:#3A3A3A">completing Restore the Village</span>
+|-
+|[[File:Find.items.flask.png|40px|left]] Find items to create [[Laboratory]]
+|
+#Find 5 Flasks at [[Trading Post]]
+#Find 2 Bellows at [[Hotel]]<br>''Completing this quest will unlock the [[Laboratory]]''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After <span style="color:#3A3A3A">completing Restore the Village</span>
+|-
+|[[File:Murlod.tower.png|40px|left]] Destroy 2 [[Enemy's Tower|Murlod Watch Towers]]
+|
+# Destroy 2 Murlod Watch Towers. ''Need to buy {{cost|gold}} 3M territory above starting point''<br />''Cost:'' {{cost|time}} 4:00:00 {{cost|food}} 500 {{cost|gold}} 5,000 {{cost|worker}} 2
+|{{cost|gold}} 20,000<br />{{cost|exp}} 1,500
+|After completing Activate the Idol (1)
+|-
+|[[File:Murlod.Hut.quest.png|left|40px]] Demolish the Murlod Village
+|
+# Demolish the Murlod Village (4 murlod huts) ''Cost (each):'' {{cost|time}} 2:00:00 {{cost|food}} 300<br />{{cost|gold}} 1,000 {{cost|worker}} 2
+|{{cost|gold}} 15k<br />{{cost|exp}} 1,500
+|After [[Murlod Island Quests#Destroy 2 Murlod Watch Towers|<span style="color:#3A3A3A">destroying 2 Murlod Watch Towers</span>]]
+|-
+|[[File:Idol.quest.png|left|40px]] Activate the Idol (2)
+|
+# Activate the Idol (in bottom right expansion)<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 500 {{cost|coral}} 200<br />{{cost|gold}} 10,000 {{cost|worker}} 5
+|{{cost|lumber}} 200<br />{{cost|exp}} 3,000
+|After <span style="color:#3A3A3A">completing Demolish the Murlod Village</span>
+|-
+|[[File:Murlod.tower.png|40px|left]] Destroy 3 [[Enemy's Tower|Murlod Watch Towers]] 
+|
+* Destroy 3 Murlod Watch Towers. ''Need to buy {{cost|gold}} 4M Prison territory.''<br />''Cost:'' {{cost|time}} 4:00:00 {{cost|food}} 500 {{cost|gold}} 5,000 {{cost|worker}} 2
+|{{cost|gold}} 3,000<br />{{cost|exp}} 500
+|After completing Activate the Idol (2)
+|-
+|[[File:School.quest.png|left|40px]] Build 2 [[School|Schools]]
+|
+# Build 2 [[School|Schools]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 500
+|After [[Murlod Island Quests#Build 2 Cottages|<span style="color:#3A3A3A">building 2 cottages</span>]]
+|-
+|[[File:Villa.quest.png|left|40px]] Build 2 Villas
+|
+#Build 2 [[Villa|Villas]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,000
+|After [[Murlod Island Quests#Build 2 Cottages|<span style="color:#3A3A3A">building 2 cottages</span>]]
+|-
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Destroy the Murlod Territory
+|
+# Expand into Territory 8
+# Demolish 2 [[Enemy's Tower|Murlod Towers]]
+# Demolish 2 [[Enemy's House|Enemy huts]]
+|{{cost|gold}} 15,000<br />{{cost|exp}} 1,000
+|After destroying 3 Murlod Towers
+|-
+|[[File:Find.items.torch.png|left|40px]] Collect the items
+|
+#Find 6 Torches by building Bonfires
+#Take 4 keys from Murlods
+#Find the prison map at the [[Hotel]]
+|{{cost|gold}} 5,000<br />{{cost|food}} 150
+|After destroying the Murlod Territory
+|-
+|[[File:Rescue.young.professor.quest.png|left|40px]] Rescue the Young Professor
+|
+# Rescue the Young Professor (takedown the [[Prison]]) ''Cost:'' Phase 1,2,3,4,5 (each): {{cost|time}} 8:00:00 {{cost|food}} 1000<br />{{cost|gold}} 150,000 {{cost|worker}} 5
+|{{cost|gold}} 5,000<br />{{cost|exp}} 5,000
+|After collecting the items
+|-
+|[[File:Sun.house.quest.png|left|thumb|40x40px]]Ray of Light 
+|
+# Build 2 Sun Houses
+# Collect Profits from Sun House 6 times
+# Upgrade 2 Sun Houses to level 2
+|{{cost|wood}} 20<br />{{cost|exp}} 1,000
+|After building Sundials and sun tiles
+|-
+|A Cozy Yard
+|
+# Upgrade 3 Sun Houses to level 4
+# Build 8 Sunny Road
+# Chop down 6 trees
+|{{cost|gold}} 500<br />{{cost|exp}} 1,000
+|After Ray of Light
+|-
+|[[File:Quarry.quest.png|40px|left]] Construct Buildings
+|
+#Build a Quarry
+#Build a Marble Pit
+#Build a Marble Processing Mill
+|{{cost|gold}} 3,000<br />{{cost|exp}} 500
+|After [[Murlod Island Quests#Quest|<span style="color:#3A3A3A">building 2 Schools</span>]]
+|-
+|[[File:Police.quest.png|left|40px]] [[Murlod Island Quests#Friends' Help|<span style="color:#3A3A3A">Rehabilitate some Murlods</span>]]
+|
+#Rehabilitate 5 Murlods
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Murlod Island Quests#Build a police precinct|<span style="color:#3A3A3A">building a police precinct</span>]]
+|-
+|[[File:Police.quest.png|left|thumb|40px]] Build more police precincts
+|
+#Build 3 Police Precincts (Build 2 more)
+|{{cost|gold}} 1000<br />{{cost|exp}} 200
+|After [[Murlod Island Quests#Rehabilitate some Murlods|<span style="color:#3A3A3A">rehabilitating 5 Murlods</span>]]
+|-
+|[[File:Theater.quest.png|left|40px]] Build a Theater
+|
+#Build a [[Theater]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 150
+|After [[Murlod Island Quests#Build more police precincts|<span style="color:#3A3A3A">building 2 police precincts</span>]]
+|-
+|[[File:Volleyball.quest.png|40px|left]] Construct Buildings
+|
+#Build 2 [[Volleyball Court|Volleyball Courts]]
+#Build 4 [[Bathhouse|Bathhouses]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|After [[Murlod Island Quests#Construct Buildings2|<span style="color:#3A3A3A">previous construct buildings</span>]]<span style="color:#3A3A3A"> (quarry, marble pit, marble processing mill)</span>
+|-
+|[[File:Idol.quest.png|left|40px]] Activate the idol (3)
+|
+# Activate the idol. Cost: {{cost|food}}500 {{cost|coral}}200 {{cost|gold}}10k {{cost|worker}}5 {{cost|time}}12:00:00 (Need to purchase Territories 3 and 5)
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|After taking down the prison
+|-
+|[[File:Shuttle.quest.png|40px|left]] Examine the [[Shuttle]]
+|
+#Examine the [[Shuttle]]
+|{{cost|gold}} 500<br />{{cost|exp}} 2,000
+|After activating idol (3)
+|-
+|[[File:Idol.quest.png|40px|left]] Discover the fortress
+|
+#Activate the idol. Cost: {{cost|food}}500 {{cost|coral}}200 {{cost|gold}}10k {{cost|worker}}5 {{cost|time}}12:00:00
+|{{cost|gold}} 5,000<br />{{cost|exp}} 2,000
+|After activating idol (3)
+|-
+|[[File:find.items.harddrive.png|left|40px]] Find the items
+|
+#Find a Hard Disk in the [[Shuttle]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find 2 Manipulators in the [[Shuttle]]<br />''(Can be skipped using {{cost|gem}} 10)''
+#Find a Compressed Air Bottle [[Shuttle]]<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{cost|gold}} 5,000<br />{{cost|exp}} 200
+|After examining the [[Shuttle]]
+|-
+|[[File:Murlod.tower.png|40px|left]] Demolish 5 [[Enemy's Tower|Murlod Towers]]
+|
+# Need to purchase {{Cost|gold}} 2M expansion<br />''Cost (each):'' {{cost|time}} 4:00:00 {{cost|food}} 500 {{cost|gold}} 5,000 {{cost|worker}} 2
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|After activating the [[Idol]]
+|-
+|[[File:Catapult.quest.png|left|40px]] Build a [[Catapult]]
+|
+#Build a [[Catapult]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 4,000
+|After demolishing all [[Enemy's Tower|Murlod Towers]]
+|-
+|[[File:Find.items.for.catapult.png|40px|left]] Collect items<br />''(to build catapult)''
+|
+#Find sight in the [[Shuttle]]
+#Find an artillery textbook in the [[Shuttle]]
+#Find a ladle in the [[Shuttle]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|After demolishing [[Enemy's Tower|Murlod Towers]]
+|-
+|[[File:Police.quest.png|left|40px]] [[Murlod Island Quests#Friends' Help|<span style="color:#3A3A3A">Rehabilitate 10 Murlods</span>]]
+|
+#Rehabilitate 10 Murlods
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Murlod Island Quests#Build a Theater|<span style="color:#3A3A3A">building a theater</span>]]
+|-
+|[[File:Cafeteria.satisfy.wishes.quest.png|40px|left]] Hold a festival of obedience
+|
+#Fulfill 12 [[Wishes|wishes]] at the [[Cafeteria]]
+#Fulfill 8 [[Wishes|wishes]] at the [[Volleyball Court]]
+#Fulfill 8 [[Wishes|wishes]] at the [[Bathhouse]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After [[Murlod Island Quests#Build a Theater|<span style="color:#3A3A3A">building a theater</span>]]
+|-
+|[[File:Gold.pile.large.quest.png|left|thumb|40x40px]]Order Lenghty Deasl at the Spa 
+<s>Help my friend to relax</s>
+|
+# Order 3 Lengthy Deals in the [[Spa]]
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|After building the [[Catapult]]
+|-
+|[[File:Sign.quest.png|left|thumb|40x40px]]Construct Buildings
+|
+#Build a Sign with the city name
+#Build 5 Flags
+#Build 15 Walls
+|{{cost|gold}} 300<br />{{cost|exp}} 2,000
+|After building volleyball courts
+|-
+|[[File:Podium.png|40px|left]] Construct buildings
+|
+#Build a Podium
+#Build 10 Braziers
+|{{cost|gold}} 300<br />{{cost|exp}} 300
+|After [[Murlod Island Quests#Construct buildings4|<span style="color:#3A3A3A">signs/flags/walls</span>]]
+|-
+|[[File:Sweets.shop.quest.png|40px|left]] Construct Buildings
+|
+#Build 3 [[Sweets Shop|Sweets Shops]]
+#Build 2 [[Hotel|Hotels]]
+|{{cost|gold}} 20k<br />{{cost|exp}} 500
+|After [[Murlod Island Quests#Construct buildings4|<span style="color:#3A3A3A">signs/flags/walls</span>]]
+|-
+|[[File:Household.quest.png|left|thumb|40x40px]]Build 2 Households
+|
+# Build 2 [[Household|Households]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 5,000
+|After [[Murlod Island Quests#Construct buildings4|<span style="color:#3A3A3A">signs/flags/walls</span>]]
+|-
+|[[File:Shaman.shop.satisfy.wishes.quest.png|left|thumb|40x40px]]Fulfill Wishes
+|
+#Fulfill 15 [[Wishes]] at the [[Shaman Shop]]
+#Fulfill 12 [[Wishes]] at the [[Bathhouse]]
+|{{cost|gold}} 500<br />{{cost|exp}} 3,000
+|After podium and braziers
+|-
+|[[File:Post.office.quest.png|left|40px]] Build 2 [[Post Office|Post Offices]]
+|
+#Build 2 [[Post Office|Post Offices]]
+|{{cost|gold}} 500<br />{{cost|exp}} 2,000
+|After podium and braziers
+|-
+|[[File:Rocket.quest.png|left|40px]] A Never-Before-Seen Attraction
+|
+#Build a [[Rocket]]
+#Upgrade the [[Rocket]] to level 4
+#Order 18 Long-Term Deals at the [[Rocket]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 500
+|Upon reaching level 63
+|-
+|From Whatever's To Hand
+|
+# Build 3 Rainbow House
+# Upgrade 2 Rainbow House to level 2
+# Collect incomefrom the Rainbow House
+|{{cost|exp}} 1,000
+2 Badge
+|?
+|-
+|Welcome
+|
+# Upgrade 2 Rainbow House to level 4
+# Build 2 Puppet Cart
+# Plant 9 Pumpkins on Patches
+|{{cost|exp}} 1,300
+{{Cost|screw}} 1
+|After From Whatever's To Hand
+|None
+|-
+|Gifts of Nature
+|
+# Build a Flower Shop
+# Order 4 Standard Deals at the Flower Shop
+# Fulfill 5 villager's [[Wish|wishes]] at the Flower Shop
+|{{cost|exp}} 1,350
+{{cost|sand}} 20
+|After From Whatever's To Hand
+|Flowers for Guests
+|-
+|Flowers for Guests
+|
+# Upgrade 2 Flower Shop to level 3
+# Order 5 Lenghty Deals at the Flower Shop
+# Collect 5 profits from your Flower Shop
+|{{cost|exp}} 1,500
+{{cost|coral}}20
+|After Gifts of Nature
+|Look At Me
+& Cultural Entertainment
+|-
+|Look At Me
+|
+# Build a Crystalline House
+# Upgrade the Crystalline House to level 3
+# Fulfill 6 villager's [[Wish|wishes]] at the Flower Shop
+|{{cost|gold}} 2,500<br />{{cost|exp}} 1,500
+|After Flowers for Guests
+|
+|-
+|Cultural Entertainment
+|
+# Build 3 Minerals Museum
+# Deliver 1500 Jewels to Murlod Island
+# Fulfill the 7 villagers' wishes at the Minerals Museum
+|{{cost|gold}} 2,500
+{{cost|cig lighter}} 1
+|After Flowers for Guests
+|
+|- id="The Spirits Will Guide You"
+|[[File:Shaman.shop.fulfill.wishes.png|left|thumb|40x40px]][[Murlod Island Quests#The Spirits Will Guide You|<span style="color:#3A3A3A">The Spirits Will Guide You</span>]]
+|
+#Fulfill 100 [[Wish|wishes]] in the [[Shaman Shop]]
+#Fulfill 100 [[Wish|wishes]] in [[Coliseum]]
+|{{cost|gold}} 500<br />{{cost|exp}} 400
+|After [[Murlod Island Quests#Charity|<span style="color:#3A3A3A">Charity</span>]]
+|- id="Glass and Copper"
+|[[File:Copper.tower.house.quest.png|left|40px]] Glass and Copper
+|
+#Order 30 Long-Term Deals at the [[Foundry]]
+#Order 30 Long-Term Deals at the [[Laboratory]]
+|{{cost|gold}} 550<br />{{cost|exp}} 350
+|After [[Murlod Island Quests#The Spirits Will Guide You|<span style="color:#3A3A3A">The Spirits Will Guide You</span>]]
+|- id="Searching Needs"
+|[[File:Food.quest.png|40px|left|link=Special:FilePath/Food.quest.png]] Searching Needs
+|
+#Stockpile {{cost|food}} 2,000 units of Food
+#Stockpile {{cost|cut stone}} 2,000 units of Cut Stone
+|{{cost|gold}} 600<br />{{cost|exp}} 400
+|After [[Murlod Island Quests#The Spirits Will Guide You|<span style="color:#3A3A3A">The Spirits Will Guide You</span>]]
+|- id="Gossip and Rumors"
+|[[File:Household.quest.png|left|40px]] Gossip and Rumors
+|
+#Collect income from the [[Household]] 50 times
+#Collect income from the [[Fortress House]] 30 times
+|{{cost|gold}} 550<br />{{cost|exp}} 450
+|After [[Murlod Island Quests#Glass and Copper|<span style="color:#3A3A3A">Glass and Copper</span>]]
+|- id="Where's the Treasure?"
+|[[File:Shuttle.quest.png|left|40px]] Where's the Treasure?
+|
+#Explore the [[Shuttle]] 25 times
+|{{cost|gold}} 700<br />{{cost|exp}} 500
+|After [[Murlod Island Quests#Gossip and Rumors|<span style="color:#3A3A3A">Gossip and Rumors</span>]]
+|- id="Friends' Help"
+|[[File:Add.neighbor.quest.png|left|40px]] Friends' Help
+|
+#Add 5 neighbors
+|{{cost|exp}} 500<br />{{cost|paint}} 20
+|After [[Murlod Island Quests#Gossip and Rumors|<span style="color:#3A3A3A">Gossip and Rumors</span>]]
+|- id="Beavers to the Treasure-Hunting"
+|[[File:Beaver.pup.in.hut.quest.png|left|40px]] Beavers to the Treasure-Hunting
+|
+#Adopt a [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]]
+#Feed the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 10 times
+|{{cost|gold}} 750<br />{{cost|exp}} 500
+|After [[Murlod Island Quests#Where's the Treasure?|<span style="color:#3A3A3A">Where's the Treasure?</span>]]
+|- id="Bathing the Baby Beaver"
+|[[File:Beaver.pup.in.hut.quest.png|left|40px]] Bathing the Baby Beaver
+|
+#Bathe the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 15 times
+|{{cost|gold}} 800<br />{{cost|exp}} 550
+|After [[Murlod Island Quests#Where's the Treasure?|<span style="color:#3A3A3A">Where's the Treasure?</span>]]
+|- id="Beaver's Delight"
+|[[File:Beaver.pup.in.hut.quest.png|left|40px]] Beaver's Delight
+|
+#Play with the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 12 times
+#Play maracas for the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 12 times
+|{{cost|gold}} 850<br />{{cost|exp}} 600
+|After [[Murlod Island Quests#Where's the Treasure?|<span style="color:#3A3A3A">Where's the Treasure?</span>]]
+|- id="Guess Where?"
+|[[File:Stone.quest.png|left|40px]] Guess Where?
+|
+#Order 30 Long-Term Deals at the [[Quarry]]
+#Order 30 Long-Term Deals at the [[Forester's Hut]]
+#Send {{cost|lumber}} 2,000 Lumber to the [[Alien Shore]] {{cost|island6|25px}}
+|{{cost|gold}} 50k<br />{{cost|gem}} 3<br />{{cost|exp}} 2,500
+|After [[Murlod Island Quests#Beavers to the Treasure-Hunting|<span style="color:#3A3A3A">Beavers to the Treasure-Hunting</span>]], [[Murlod Island Quests#Bathing the Baby Beaver|<span style="color:#3A3A3A">Bathing the Baby Beaver</span>]],[[Murlod Island Quests#Beaver's Delight|<span style="color:#3A3A3A">Beaver's Delight</span>]] and [[Murlod Island Quests#Friends' Help|<span style="color:#3A3A3A">Friends' Help</span>]]
+|-
+|[[File:Volleyball.quest.png|left|40px]] Build 2 [[Volleyball Court|Volleyball Courts]]
+|
+#Build 2 [[Volleyball Court|Volleyball Courts]]
+|{{cost|exp}} 200
+|After podium and braziers
+|-
+|[[File:Cheese Factory Quest.PNG|left|thumb|40x40px]]Delicious Bait
+|
+# Build a [[Cheese Factory]]
+# Upgrade [[Cheese Factory]] to Level 4
+# Order 5 Long-Term deals
+|{{cost|gold}} 5,000<br />{{cost|exp}} 600
+{{cost|wool}} 25
+|After Building [[Cheese Factory]] on the Ancients
+|-
+|[[File:Kindergarthen Quest.PNG|left|thumb|40x40px]]The Younger Generation
+|
+# Build a [[Kindergarten]]
+|{{cost|gold}} 4,500<br />{{cost|exp}} 750
+|After Building [[Kindergarten]] on the Ancients
+|-
+|[[File:Coliseum.quest.png|40px|left]] Soldiers' tournament
+|
+#Build a [[Coliseum]]
+#Order 5 Standard Deals at [[Coliseum]]
+#Fulfill 3 [[Wishes]] at [[Coliseum]]
+|{{cost|gold}} 20k<br />{{cost|exp}} 300
+|After building [[Fortress House]]
+|-
+|[[File:Find.items.shields.png|left|40px]] Find Items
+|
+#Find 2 Shields in the [[Laboratory]]
+#Find the Champion's Belt [[Police|Police Precinct]]<br />''Completing this quest will unlock the [[Coliseum]]''
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After building [[Fortress House]]
+|-
+|[[File:Recruitment.office.quest.png|40px|left]] Build a [[Recruitment Office]]
+|
+#Build a [[Recruitment Office]]
+|{{cost|exp}} 200
+|After building [[Laboratory]]
+|-
+|[[File:find.items.for.recruitment.png|left|40px]] Find Items 
+|
+#Find 10 Recruit badges at the [[Marble Processing Mill]]
+#Find 2 Horns in [[Houses]]<br />''Completing this quest will unlock the [[Recruitment Office]]''
+|{{cost|gold}} 2,000
+|After building [[Laboratory]]
+|-
+|[[File:Fortress.house.quest.png|40px|left]] Build a [[Fortress House]]
+|
+|{{cost|gold}} 5,000
+|After building [[Laboratory]]
+|-
+|[[File:Volleyball.fulfill.wishes.png|40px]] Fulfill [[Wishes]]
+|
+#Fulfill 5 wishes at the [[Volleyball Court]]
+#Fulfill 7 wishes at the [[Hotel]]
+|{{cost|gold}} 30k
+|After building [[Recruitment Office]]
+|-
+|[[File:Goalposts.png|40px|left|link=Special:FilePath/Goalposts.png]] Construct buildings
+|
+#Build a Goalpost
+#Build 3 Statues of a Tennis Player
+|{{cost|gold}} 1,000
+|After satisfying [[Wishes]]
+|-
+|[[File:Foundry.quest.png|left|40px]] Build a Foundry
+|
+#Build a [[Foundry]]
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|After building the Coliseum and raising it to max level
+|-
+|[[File:find.items.foundry.quest.png|left|40px]] Find the items
+|
+#Find 3 crucibles in the [[Laboratory]]<br />''(Can be skipped using {{cost|gem}} 12)''
+#Find 5 Ore Samples in the [[Marble Pit]]<br />''(Can be skipped using {{cost|gem}} 12)''<br />''Completing this quest will unlock the [[Foundry]]''
+|{{cost|gold}} 5,000
+|After <s>building the Coliseum and raising it to max level</s>
+Soldiers' tournament
+|-
+|[[File:Spa.quest.png|left|40px]] Restore the [[Spa]] 
+|
+#Restore the [[Spa]]<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 1,000<br />{{cost|copper}} 150 {{cost|gold}} 25k {{cost|worker}} 5
+|{{cost|exp}} 250 
+|After building the Coliseum and raising it to max level
+|-
+|[[File:Hospital.quest.png|left|40px]] Build a Hospital
+|
+#Build a [[Hospital]]
+|{{cost|exp}} 300
+|After Building [[Foundry]]
+|-
+|[[File:Find.items.bandages.png|40px|left]] Find Items for Hospital
+|
+#Find 4 Bandages in the [[Coliseum]]<br />''(Can be skipped using {{cost|gem}} 12)''
+#Find 2 medications in the [[Shaman Shop]]<br />''(Can be skipped using {{cost|gem}} 12)''<br />''Completing this quest will unlock [[Hospital]]''
+|{{cost|gold}} 900
+|After Building Foundry
+|-
+|[[File:Tower.house.quest.png|40px|left]] Build a Tower House
+|
+#Build a [[Tower House]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 500
+|After Building [[Foundry]]
+|- id="Close Quarters"
+|[[File:Load.improved.graphics.quest.png|left|40px]] Close Quarters
+|
+#Put any structure into the storage
+|{{cost|exp}} 1,500
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|- id="Arsonist, Thief, and Singer"
+|[[File:Conservatory.quest.png|left|40px]] Arsonist, Thief, and Singer
+|
+#Build a [[Conservatory]]
+|{{cost|exp}} 1,900
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|-
+|[[File:Expand.to.area.png|left|40px]] <s>Purchase the territory</s>Buy the territory
+|
+#<s>Purchase {{cost|gold}} 3.5M [[Murlod_Island#Territories|Area 9]] Territory</s> Buy the territory. {{cost|gold}} 3.5M{{cost|time}} 24:00:00{{cost|worker}}5
+|{{cost|gold}} 3,000 
+|After <s>building [[Coliseum]]</s>
+Soldiers' tournament
+|-
+|[[File:Cropcircle.PNG|left|40px]] Demolish the [[Mysterious Circle]]
+|
+#Demolish the [[Mysterious Circle]]<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 1,000 {{cost|gold}} 20k {{cost|worker}} 3
+|{{cost|food}} 500<br />{{cost|gold}} 1,000 (+300)
+|After {{cost|gold}} 3.5M<br />[[Murlod_Island#Territories|Area 9]] Expansion
+|-
+|[[File:Copper.tower.house.quest.png|40px|left]] Gather resources for [[Alien Shore]]<!--Copper, might find better image later, this will do for now -->
+|
+#Stockpile {{cost|food}} 800 Food
+#Stockpile {{cost|glass}} 800 Glass
+#Stockpile {{cost|copper}} 500 Copper
+|{{cost|gold}} 20k<br />{{cost|exp}} ??
+|After helping Amazon's friend to relax
+|-
+|[[File:Shuttle.quest.png|40px|left]] Explore the Shuttle
+<s>Explore the Anomaly</s>
+|
+#Explore the [[Shuttle]]<br />''Cost:'' {{cost|time}} 2:00:00 {{cost|food}} 500 {{cost|gold}} 20k<br />{{cost|worker}} 2
+|{{cost|exp}} 1,000
+|After Order Lenghty Deals at the Spa <s>gathering resources</s>
+|-
+|[[File:Alien.shore.visit.quest.png|40px|left]] Head to the  [[Alien Shore]].
+<s>Visit the {{cost|island6|30px}} [[Alien Shore]]</s>
+|
+#Head to the {{cost|island6|30px}} [[Alien Shore]]
+|{{cost|gold}} 50k<br />{{cost|exp}} 5,000
+|After Explore the Shuttle <s>exploring the anomaly</s>
+|-
+|[[File:Spa.quest.png|left|40px]] Build a [[Spa]]
+|
+#Build a [[Spa]]
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|After building a [[Tower House]]
+|-
+|[[File:Find.items.for.spa.png|40px|left]] Find the items
+|
+#Find 2 hot stones at the [[Laboratory]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find therapeutic mud at the [[Marble Processing Mill]]<br />''(Can be skipped using {{cost|gem}} 15)''<br />''(Completing this quest will unlock the [[Spa]])''
+|{{cost|gold}} 4,000
+|After building a [[Tower House]]
+|-
+|[[File:target.png|40px|left|link=Special:FilePath/Target.png]] Erect buildings
+|
+#Build 8 Targets
+#Build 1 Gong
+|{{cost|gold}} 8,000
+|After finding the items for the Spa
+|-
+|[[File:Spa.fulfill.wishes.quest.png|40px]] Fulfill 10 [[Wishes]] at the [[Spa]]
+|
+#Fulfill 10 [[Wishes]] at the [[Spa]]
+|{{cost|exp}} 500
+|After ?building a [[Spa]]?<s>building targets and gong</s> 
+|-
+|[[File:Tower.house.quest.png|40px|left]] Build 2 Tower Houses
+|
+#Build 2 [[Tower House]] (have 2 in total)
+|{{cost|food}} 100
+|After building a [[Spa]]
+|-
+|[[File:Defensive.Tower.quest.png|40px|left]] Build 2 Defensive Towers
+|
+#Build 2 [[Defensive Tower]]
+|{{cost|lumber}} 120<br />{{Cost|cut stone}} 150
+|After building a [[Spa]]
+|-
+|[[File:Hut.quest.png|40px|left]]Build the first set
+|
+#Build 3 [[Hut]]
+#Build a [[Forester's Hut]]
+#Build 2 fires
+|{{cost|wood}} 200
+|After building 2 Tower houses and 2 Defensive Towers
+|-
+|[[File:Ancient.bar.quest.png|40px|left]] Help the professor to get a rendez-vous
+|
+#Perform a Lengthy deal at the [[Ancient Bar]]
+|{{cost|exp}} 200
+|After building the first set
+|-
+|[[File:Dinos.lair.quest.png|40px|left]] Prepare the set for filming.
+<s>Prepare the set for the shooting</s>
+|
+#Build 2 [[Dino's Lair]] (have 4 in total)
+#Order 7 Lenghty deals at the [[Dino's Lair]]
+|{{cost|copper}} 120
+|After helping the professor to get a rendez-vous
+|-
+|[[File:Theater.quest.png|40px|left]] Help the Professor make an impression.
+<s>Help the professor to catch the actress's eye</s>
+|
+#Complete 1 Long-Term deal at the [[Theater]]
+#Build 2 Flowerbeds
+|{{cost|exp}} 300
+|After preparing the set for the shooting
+|-
+|[[File:Coliseum.quest.png|40px|left]] Fill out an arena for a battle
+<s>Fill an arena for a fighting</s>
+|
+#Build a [[Coliseum]]
+#Build a Gong
+#Build a Pedestal
+|{{cost|gold}} 50,000
+|After Help the Professor make an impression.<s>helping the professor to catch the actress's eye</s>
+|-
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Help the Professor and the actress unwind
+<s>Help the professor and the actress to relax</s>
+|
+#Complete 3 Quick Deals at the [[Spa]]
+#Complete 2 Standard Deals at the [[Trading Post]]
+#Order 1 Long-Term deal at the [[Hotel]]
+|{{cost|exp}} 500
+|After Fill out an arena for a battle
+<s>filling an arena for a fighting</s>
+|-
+|[[File:Police.quest.png|40px|left]] Rehabilitate the Murlods
+|
+#Rehabilitate a Murlod
+|{{cost|gold}} 2,000
+|After helping the professor and the actress to relax
+|-
+|[[File:Coliseum.fulfill.wish.quest.png|40px|left]] Rescue the actress*
+|
+#Fulfill 10 wishes at the Coliseum
+#Fulfill 10 wishes at the Volleyball Court
+|{{cost|exp}} 1,000
+|After rehabilitating Murlod
+|-
+|Villa for Dzu and the amazon
+|Build an Amber Villa
+|{{cost|gold}} 4,000
+{{cost|exp}} 700
+
+{{cost|sand}} 50
+|?
+|?
+|-
+|Mighty Press
+|
+# Build a Moon Press
+# Order 1 Quick Deals for the Moon Press
+|{{cost|exp}} 2,500
+{{cost|polunarium}} 150
+|?
+|?
+|-
+|Educating Murlods
+|Build an Ancient Library
+|{{cost|gold}} 3,500
+{{cost|exp}} 750
+
+{{cost|glass}} 20
+|?
+|?
+|-
+|Fortress Temple
+|
+# Build a Temple of Wisdom
+# Upgrade the Temple of Wisdom to level 4
+# Order 5 Long-Term Deals at the Temple of Wisdom
+|{{cost|gold}} 5,000
+{{cost|exp}} 1,000
+|?
+|?
+|-
+|Seaside Delight
+|Build a Mermaid
+|{{cost|gold}} 2,500
+{{cost|exp}} 400
+
+{{cost|starclay}} 120
+|?
+|?
+|-
+|Beauty from the Depths
+|Build an Aquarium
+|{{cost|gold}} 3,000
+{{cost|exp}} 400
+
+{{cost|starclay}} 90
+|?
+|?
+|-
+|Friendship with the Sea
+|Build a Mermaid
+|{{cost|gold}} 2,000
+{{cost|exp}} 800
+
+{{cost|coral}} 80
+|?
+|?
+|-
+| colspan="6" style="font-size:10px;" |*The Main quest chain appears to have ended after fulfilling [[wishes]], however new quests appear with some of the new [[:Category:Update|updates]].
+|}
+
+==Additional Quest Chains==
+*[[Legacy of the Moon Shamans]] - featuring the Moon Smithy and Sage Tower ''(Semi-Limited)''
+*[[Christmas Update 2016#New Quests! for Murlod Island|Christmas Update 2016]] - ''(Permanent)''
+
+== New "Lava" Quests ==
+
+=== '''Summary''' ===
+These new quest lists are exclusively related to lava glass, the Cataclysm, and the mysterious disappearance of Flame Petro and the return of him.
+
+=== '''Quest List''' ===
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="335px" |Requirements to Complete
+! scope="col" width="40px" |Rewards
+! scope="col" width="120px" |When it Appears
+!
+|- id="Production Secret"
+|[[File:Lava Well Tools quest.PNG|left|40px]] Production Secret
+|
+#Find 5 Powdered Copper by ordering deals at [[Foundry]]
+#Find 2 Strong Chains by ordering deals at [[Shard of Heaven Mine]]
+#Find 3 Precise Thermometers by examining the [[Shuttle]], [[UFO]], and [[Alien Bunker]]<br />''Completing this quest will unlock the [[Lava Well]]''
+|{{cost|exp}} 250<br />{{cost|food}} 350
+|After reaching level 52
+|
+|- id="The Old Fashioned Way"
+|[[File:Lava.well.up.quest.png|left|40px]] The Old-Fashioned Way
+|
+#Upgrade the [[Lava Well]] to level 2
+#Order 4 Standard Deals
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]]
+|
+|- id="No More War"
+|[[File:Fun.house.quest.PNG|left|40px]] No More War
+|
+#Build a [[Fun House]]
+#Fulfill 2 wishes at [[Fun House]]<br />''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|exp}} 1,800<br />{{cost|amber}} 4
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]]
+|
+|- id="To Smile Again"
+|[[File:Find.silver.bar.quest.png|left|40px]] To Smile Again
+|
+#Find 8 Silver Bars at [[Marble Pit]]
+#Find 6 Soft Fabric at [[Hotel]]<br />''Completing this quest will unlock the [[Fun House]]''
+|{{cost|exp}} 1,500<br />{{cost|fabric}} 50
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]]
+|
+|- id="Dancing Amid Stained Glass"
+|[[File:Stained.glass.house.quest.png|left|40px|link=Special:FilePath/Stained.glass.house.quest.png]] Dancing Amid Stained Glass
+|
+#Build a [[Stained-Glass House]]
+#Collect profit from [[Stained-Glass House]]
+#Build a Colorful Lamppost
+|{{cost|exp}} 2,000<br />{{cost|amber}} 5
+|After [[Murlod Island Quests#No More War|<span style="color:#3A3A3A">No More War</span>]]
+|
+|- id="Mirrors and Flowers"
+|[[File:Find.items.stained.glass.house.quest.png|left|40px|link=Special:FilePath/Find.items.stained.glass.house.quest.png]] Mirrors and Flowers
+|
+#Find 5 Mirrors at [[Fun House]]
+#Find 7 House Plants at [[Villa|Villas]]<br />
+''Completing this quest will unlock the [[Stained-Glass House]]''
+|{{cost|exp}} 1,500<br />{{cost|fabric}} 50
+|After [[Murlod Island Quests#No More War|<span style="color:#3A3A3A">No More War</span>]]
+|
+|- id="Preparing for Evacuation"
+|[[File:Patch.quest.png|left|40px]] Preparing for Evacuation
+|
+#Harvest [[Patch|Patches]]<br />''(Can be skipped using {{cost|gem}} 6)''
+#Fulfill 3 Villager Wish at [[Cafeteria]]<br />''(Can be skipped using {{cost|gem}} 3)''
+#Order 6 Quick Deals [[Pig Farm]]<br />''(Can be skipped using {{cost|gem}} 10)''
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]] and building the Catapult
+|
+|- id="Reliable Means"
+|[[File:Fire.extinguisher.quest.png|left|40px]] Reliable Means
+|
+#Find 3 Fire Extinguishers in [[Shuttle]]<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]] and building the Catapult
+|
+|- id="More Repairs"
+|More Repairs
+|
+#Send {{cost|lavaglass}} 1,000 Lava Glass to {{cost|island1|30px}} [[Island of the Ancients]]
+#Send {{cost|lavaglass}} 1,250 Lava Glass to {{cost|island3|30px}} [[Mystery Shore]]
+|{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Casting and Rolling|<span style="color:#3A3A3A">Casting and Rolling</span>]]
+|Delivery of Material
+|-
+|Delivery of Materials
+|
+# Send {{cost|lavaglass}} 1,500 Lava Glass to Ancestors' Atoll
+# Send {{cost|lavaglass}} 1,800 Lava Glass to Alien Shore
+# Collect 7 profits from the Lava Well
+|{{cost|food}} 200
+{{Cost|exp}} 2,000
+|After More Repairs
+|?
+|- id="Ash and Vapors"
+|[[File:Idol.quest.png|left|40px]] Ash and Vapors
+|
+#Scatter the Mist<br />''Cost:'' {{cost|food}} 500 {{cost|lavaglass}} 150 {{cost|worker}} 10<br />{{cost|time}} 1:00:00
+#Purchase territory at Totem of Fiery Spirits<br />''Cost:'' {{cost|gold}} 3M {{cost|time}} 24:00:00
+|{{Cost|exp}} 2,000<br />{{Cost|coral}} 10
+|After [[Murlod Island Quests#Preparing for Evacuation|<span style="color:#3A3A3A">Preparing for Evacuation</span>]]
+|
+|- id="Cataclysm"
+|[[File:Murlod.island.visit.quest.png|left|40px]] Cataclysm
+|
+#Prevent a volcano eruption on [[Murlod Island]]
+|{{cost|gem}} 3<br />{{cost|exp}} 1,000
+|After [[Murlod Island Quests#Preparing for Evacuation|<span style="color:#3A3A3A">Preparing for Evacuation</span>]]
+|
+|- id="Crime and Punishment"
+|[[File:Geyser.of.flame.quest.png|left|40px]] Crime and Punishment
+|
+#Find an Ice Totem at the [[Winter Tree]] ([[Marble Fjord]])
+#Find 15 Snowballs at Snowdrifts
+#Extinguish the Geyser of Flame
+|{{cost|exp}} 1,500<br />{{cost|food}} 150
+|After [[Murlod Island Quests#Ash and Vapors|<span style="color:#3A3A3A">Ash and Vapors</span>]]
+|
+|- id="Lesson in Good Manners"
+|[[File:Defensive.Tower.quest.png|left|40px]] Lesson in Good Manners
+|
+#Charge [[Defensive Tower|Defensive Towers]] 3 times
+#Hit Murlods with projectiles from [[Defensive Tower|Defensive Towers]] 6 times
+#Demolish 2 [[Enemy's House|Enemy House]]<br />''Cost:'' {{cost|food}} 250 {{cost|lavaglass}} 100 {{cost|worker}} 7<br />{{cost|time}} 1:30:00
+|{{cost|exp}} 2,000<br />{{cost|wool}} 10
+|After [[Murlod Island Quests#Ash and Vapors|<span style="color:#3A3A3A">Ash and Vapors</span>]]
+|
+|- id="Lesson in Etiquette"
+|[[File:Murlod.quest.png|left|40px]] Lesson in Etiquette
+|
+#Chase 6 Murlods
+|{{cost|exp}} 2,000<br />{{cost|fabric}} 10
+|After [[Murlod Island Quests#Lesson in Good Manners|<span style="color:#3A3A3A">Lesson in Good Manners</span>]]
+|
+|- id="Totem of Fiery Spirits"
+|[[File:Totem.of.fiery.spirits.quest.png|left|40px]] Totem of Fiery Spirits
+|
+#Restore the Totem of Fiery Spirits<br />''Cost:'' {{cost|food}} 500 {{cost|lavaglass}} 500 {{cost|worker}} 5<br />{{cost|time}} 30:00
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Crime and Punishment|<span style="color:#3A3A3A">Crime and Punishment</span>]]
+|
+|- id="Tracks leading to the Mist"
+|[[File:Idol.quest.png|left|40px]] Tracks leading to the Mist
+|
+#Scatter the Territory to Murlod Area<br />(''Cost:'' {{cost|gold}} 4.5 M to expand to Murlod Area)<br />''Cost:'' {{cost|food}} 1,500 {{cost|lavaglass}} 2,500 {{cost|worker}} 25<br />{{cost|time}} 3:00:00
+|{{cost|exp}} 2,000<br />{{cost|sand}} 5
+|After [[Murlod Island Quests#Lesson in Etiquette|<span style="color:#3A3A3A">Lesson in Etiquette</span>]]
+|Enemy Constructions
+|- id="Enemy Constructions"
+|[[File:Murlod.tower.png|left|40px]] Enemy Constructions
+|
+#Demolish 2 Murlod Towers<br />''Cost:'' {{cost|food}} 300 {{cost|lavaglass}} 250 {{cost|worker}} 5<br />{{cost|time}} 2:30:00
+#Demolish 2 Enemy Houses<br />''Cost:'' {{cost|food}} 750 {{cost|lavaglass}} 750 {{cost|worker}} 7<br />{{cost|time}} 4:30:00
+#Hit 10 Murlods by projectiles from [[Defensive Tower|Defensive Towers]]
+|{{cost|exp}} 2,000<br />{{cost|bolt}} 1
+|After [[Murlod Island Quests#Tracks leading to the Mist|<span style="color:#3A3A3A">Tracks leading to the Mist</span>]]
+|
+|- id="Offerings to Fire"
+|[[File:Ruby.heart.quest.png|left|40px]] Offerings to Fire
+|
+#Find a Ruby Heart at [[Jewelry Shop]]
+#Find 3 Sweet Pomegranate at [[Stained-Glass House]]
+#Find 5 Spicy Peppers at [[Patch|Patches]]
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Totem of the Fiery Spirits|<span style="color:#3A3A3A">Totem of the Fiery Spirits</span>]]
+|
+|- id="We'll Show Them"
+|[[File:Defensive.Tower.quest.png|left|40px]] We'll Show Them
+|
+#Build 2 [[Defensive Tower|Defensive Towers]]
+#Charge 2 [[Defensive Tower|Defensive Towers]]
+|{{cost|gold}} 2,500{{cost|exp}} 2,200
+|After [[Murlod Island Quests#Enemy Constructions|<span style="color:#3A3A3A">Enemy Constructions</span>]]
+|Demolition
+|- id="Demolition"
+|[[File:Murlod.tower.png|left|40px]] Demolition
+|
+#Demolish 2 Enemy Towers
+#Demolish 2 Enemy Houses<br />(''Cost:'' {{cost|food}} 1,000 {{cost|lavaglass}} 750 {{cost|worker}} 7<br />{{cost|time}} 4:30:00)
+#Hit Murlods with projectiles from [[Defensive Tower|Defensive Towers]]
+Note: (Enemy Towers and Enemy Houses are in new territory. New territory c''ost:'' {{cost|gold}} 5.5 M  {{cost|worker}} 5{{cost|time}} 24:00:00 to expand
+
+&
+
+New territory c''ost:'' {{cost|gold}} 4 M  {{cost|worker}}7 {{cost|time}} 24:00:00 to expand)
+|{{cost|exp}} 2,000
+{{Cost|pipe}} 1
+|After [[Murlod Island Quests#We'll Show Them|<span style="color:#3A3A3A">We'll Show Them</span>]]
+|None
+|- id="Getting Rid of Garbage"
+|[[File:Withered.tree.quest.png|left|40px]] Getting Rid of Garbage
+|
+#Chop down 7 trees
+#Clear 4 blockages
+#Root out 17 bushes
+|{{Cost|exp}} 2,000{{Cost|pipe}} 1
+|After purchasing Stony Area 
+|
+|- id="The Path to the Dream"
+|The Path to the Dream
+|
+#Restore the totem<br />''Cost:'' {{Cost|lavaglass}} 2,000 {{Cost|coin}} 25k {{Cost|worker}} 8 {{Cost|time}} 3:30:00
+#Extinguish 2 Geyser of Flame
+#Drain a Pool of Lava
+|{{Cost|exp}} 2,000
+|After purchasing Totem Area
+|
+|- id="The Guardian's Nest"
+|[[File:Idol.quest.png|left|40px]] The Guardian's Nest
+|
+#Scatter the Mist over Flame Petro's Territory<br />''Cost:'' {{Cost|lavaglass}} 500 {{Cost|food}} 500 {{Cost|worker}} 10 {{Cost|time}} 1:30:00
+#Extinguish the Geyser of Flame<br />''(Required to Purchase the Flame Petro Territory. Costs {{Cost|gold}} 3.5M to purchase territory).''
+|{{Cost|exp}} 2,000<br />{{Cost|coral}} 10
+|After [[Murlod Island Quests#Offerings to Fire|<span style="color:#3A3A3A">Offerings to Fire</span>]]
+|
+|- id="Under Misty Cover"
+|[[File:Idol.png|left|40px]] Under Misty Cover
+|
+#Build 5 Idols
+#Order 6 deals Shaman Shop
+#Build a Bridge<br />''Cost:'' {{Cost|lavaglass}} 1,000 {{Cost|food}} 1,300 {{Cost|wood}} 850 {{Cost|worker}} 8 {{Cost|time}} 4:00:00 ''(Required to purchase Bridge territory)''
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#The Guardian's Nest|<span style="color:#3A3A3A">The Guardian's Nest</span>]]
+|
+|- id="Wreaking Havoc in Pools"
+|Wreaking Havoc in Pools
+|
+#Drain 2 Pools of Lava
+#Extinguish the Geyser of Flame
+|{{Cost|exp}} 2,000
+|After Purchasing Territory
+|
+|- id="Coveted Treasure"
+|Coveted Treasure
+|
+#Chop down the Big Tree
+#Demolish 4 Gold Veins
+#Clear 3 Frozen Lava Blockages
+|{{Cost|pipe}} 1<br />{{Cost|exp}} 2,000
+|After purchasing Territory
+|
+|- id="Searching for Tracks"
+|Searching for Tracks
+|
+#Root out 8 bushes
+#Find Clue no.1
+#Find Clue no.2
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Under Misty Cover|<span style="color:#3A3A3A">Under Misty Cover</span>]]
+|
+|- id="A Good Trashing"
+|[[File:Murlod.quest.png|left|40px]] A Good Trashing
+|
+#Chase 6 Murlods
+|{{cost|exp}} 2,000<br />{{cost|gold}} 2,000
+|After [[Murlod Island Quests#Searching for Tracks|<span style="color:#3A3A3A">Searching for Tracks</span>]]
+|
+|- id="Reborn from the Flame"
+|Reborn from the Flame
+|
+#Complete stage 1 of Flame Petro's Restoration 
+#Complete stage 2 of Flame Petro's Restoration
+#Complete stage 3 of Flame Petro's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#A Good Trashing|<span style="color:#3A3A3A">A Good Trashing</span>]]
+|
+|- id="The Finest Material"
+|The Finest Material
+|
+#Find a Fireproof Branch at [[Lumber Mill]]
+#Complete stage 4 of Flame Petro's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Reborn from the Flame|<span style="color:#3A3A3A">Reborn from the Flame</span>]]
+|
+|- id="Triumphant Restoration"
+|Triumphant Restoration
+|
+#Complete stage 5 of Flame Petro's Restoration
+#Complete stage 6 of Flame Petro's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#The Finest Material|<span style="color:#3A3A3A">The Finest Material</span>]]
+|
+|- id="Scientific Approach"
+|Scientific Approach
+|
+#Find 8 Copper Wires at [[Foundry]]
+#Complete stage 7 of Flame Petro's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Triumphant Restoration|<span style="color:#3A3A3A">Triumphant Restoration</span>]]
+|
+|- id="Almost There"
+|Almost There
+|
+#Complete stage 8 of Flame Petro's Restoration 
+#Complete stage 9 of Flame Petro's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Scientific Approach|<span style="color:#3A3A3A">Scientific Approach</span>]]
+|
+|- id="Cherry on Top"
+|Cherry on Top
+|
+#Find 12 Colored Balls on [[Glassworks]]
+#Complete stage 10 of Flame Petro's Restoration
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Almost There|<span style="color:#3A3A3A">Almost There</span>]]
+|
+|- id="A Time for Berries"
+|A Time for Berries
+|
+#Find 5 Berries on Geyser of Flame
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Cherry on Top|<span style="color:#3A3A3A">Cherry on Top</span>]]
+|
+|-
+|Care and Treatment
+|
+#Accumulate 50 {{cost|lavaglass}} Lava Glass
+#Accumulate 50 {{cost|juice}} Juice
+#Accept [[Flame Petro|Flame Petro's]] Modest Gift
+|{{cost|coin}} 2,000<br />{{cost|exp}} 2,000
+|After [[Murlod Island Quests#A Time for Berries|<span style="color:#3A3A3A">A Time for Berries</span>]]
+|
+|- id="Treasure Buried by Blockages"
+|Treasure Buried by Blockages
+|
+#Find the hidden treasures in the Blockages
+#Restore the Crystal Bush<br />''Cost:'' {{cost|lavaglass}} 1,500 {{cost|worker}} 8<br />{{cost|time}} 3:00:00
+#Root out 10 bushes
+|??
+|After Purchasing Crystal Bush Area
+|
+|- id="Time to Act"
+|Time to Act
+|
+#Clear 2 Frozen Lava Blockages
+#Chop down the Big Tree
+#Fulfill 7 [[Wish|wishes]] at the [[Fun House]]
+|{{cost|exp}} 2,000
+|After Purchasing Moveable Laboratory Area
+|
+|- id="A Wondrous Find"
+|A Wondrous Find
+|
+#Restore the [[Moveable Laboratory]]<br />''Cost:'' {{cost|food}} 2,000 {{cost|lavaglass}} 2,000 {{cost|worker}} 6<br />{{cost|time}} 8:00:00
+|{{cost|exp}} 2,000
+|After Purchasing Moveable Laboratory Area
+|
+|- id="Yellow Arena Circle"
+|[[File:Coliseum.quest.png|left|40px]] Yellow Arena Circle
+|
+#Restore the [[Coliseum]]<br />''Cost:'' {{cost|lavaglass}} 1,000 {{cost|worker}} 3<br />{{cost|time}} 30:00
+#Drain a Pool of Lava
+#Clear up Frozen Lava Blockages
+|{{cost|exp}} 2,000
+|After Purchasing Coliseum Area
+|
+|- id="Private Lessons"
+|[[File:Glassworks.quest.png|left|40px]] Private Lessons
+|
+#Build a [[Glassworks]]
+#Order 3 Quick Deals at [[Glassworks]]
+#Find 5 Elegant Glasses at [[Glassworks]]
+|{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Dancing Amid Stained Glass|<span style="color:#3A3A3A">Dancing Amid Stained Glass</span>]]
+|
+|- id="The Legend of Lava Glass"
+|[[File:Glassworks.pre.quest.png|left|40px]] The Legend of Lava Glass
+|
+#Find 3 Diamond Disks at [[Shard of Heaven Mine]]
+#Find 5 Diamond Bits by Examining [[UFO]], [[Shuttle]] and [[Alien Bunker]]
+#Find 7 Long Blowpipes at [[Foundry]]<br />''Completing this quest will unlock the [[Glassworks]]''
+|{{cost|exp}} 2,500 {{cost|coin}} 1,500
+|After [[Murlod Island Quests#Dancing Amid Stained Glass|<span style="color:#3A3A3A">Dancing Amid Stained Glass</span>]]
+|
+|- id="Desired Surprise"
+|Desired Surprise
+|
+#Build a [[Stained-Glass House]]
+#Upgrade [[Stained-Glass House]] to level 2
+#Build a Lava Butterfly
+|{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Dancing Amid Stained Glass|<span style="color:#3A3A3A">Dancing Amid Stained Glass</span>]]
+|
+|- id="Stained Glass at Sunset"
+|[[File:Upgrade.stained.glass.quest.PNG|left|40px]] Stained Glass at Sunset
+|
+#Upgrade [[Stained-Glass House]] to Level 3
+#Build 3 Targets
+#Build a [[Piano]]
+|{{cost|exp}} 2,000<br />{{cost|treble clef}} 3
+|After [[Murlod Island Quests#Desired Surprise|<span style="color:#3A3A3A">Desired Surprise</span>]]
+|
+|- id="The Music of Fire and Glass"
+|[[File:Fun.house.quest.PNG|left|40px]] The Music of Fire and Glass
+|
+#Build 2 [[Fun House|Fun Houses]]
+#Build 2 [[Conservatory|Conservatories]]
+#Grant 4 [[Piano]] wishes
+|{{cost|exp}} 2,200<br />{{cost|lavaglass}} 100<br />{{cost|amber}} 8
+|After [[Murlod Island Quests#Desired Surprise|<span style="color:#3A3A3A">Desired Surprise</span>]]
+|
+|- id="A Fun Way to Unwind"
+|[[File:Upgrade.glassworks.quest.PNG|left|40px]] A Fun Way to Unwind
+|
+#Upgrade [[Glassworks]] to Level 2
+#Order 5 Standard Deals at [[Glassworks]]
+#Fulfill 5 Wishes at [[Fun House]]
+|{{cost|exp}} 2,000<br />{{cost|wool}} 10
+|After [[Murlod Island Quests#Private Lessons|<span style="color:#3A3A3A">Private Lessons</span>]]
+|
+|- id="Dishes of Lava Glass"
+|Dishes of Lava Glass
+|
+#Order 4 Long-Term Deals at [[Glassworks]]
+#Fulfill 6 wishes at [[Ice Cream Cafe]]
+|{{cost|exp}} 1,800<br />{{cost|cheese}} 4
+|After [[Murlod Island Quests#A Fun Way to Unwind|<span style="color:#3A3A3A">A Fun Way to Unwind</span>]]
+|
+|- id="I am a princess, after all"
+|[[File:Defensive.Tower.quest.png|left|40px]] I am a princess, after all
+|
+#Build a [[Defensive Tower]]
+#Charge 5 [[Defensive Tower|Defensive Towers]]
+#Build a Tent
+|{{cost|exp}} 2,500<br />{{cost|coin}} 2,200
+|After [[Murlod Island Quests#Dishes of Lava Glass|<span style="color:#3A3A3A">Dishes of Lava Glass</span>]]
+|
+|- id="The Will of the Fire Mountain"
+|[[File:Volcano key tr.png|left|40px|link=Special:FilePath/Volcano_key_tr.png]] The Will of the Fire Mountain
+|
+#Accumulate Volcanic Keys
+#Start the Fire Mountain Competition
+|{{cost|exp}} 5,000<br />{{cost|amber}} 10
+|After [[Murlod Island Quests#I am a princess, after all|<span style="color:#3A3A3A">I am a princess, after all</span>]]
+|
+|- id="An Opportunistic Upstart"
+|[[File:Lava Well quest.PNG|left|40px]] An Opportunistic Upstart
+|
+#Upgrade 2 [[Lava Well|Lava Wells]] to level 3
+#Order 5 Lengthy Deals at the [[Lava Well|Lava Wells]]
+#Order 3 Quick Deals at the [[Lava Well|Lava Wells]]
+|{{cost|exp}} 2,500<br />{{cost|copper}} 20
+|After [[Murlod Island Quests#The Old-Fashioned Way|<span style="color:#3A3A3A">The Old-Fashioned Way</span>]]
+|
+|- id="A New Method"
+|[[File:Lava Well quest.PNG|left|40px]] A New Method
+|
+#Upgrade 3 [[Lava Well|Lava Wells]] to level 4
+#Order 6 Long-Term Deal
+#Order 4 Standard Deal
+|{{cost|exp}} 2,500<br />{{cost|duct tape}} 2
+|After [[Murlod Island Quests#An Opportunistic Upstart|<span style="color:#3A3A3A">An Opportunistic Upstart</span>]]
+|
+|- id="Scientific Revolution"
+|[[File:Lava Well quest.PNG|left|40px]] Scientific Revolution
+|
+#Order 4 Lengthy Deals
+#Order 6 Quick Deals
+#Accumulate {{Cost|lavaglass}}1500 Lava Glass
+|{{cost|exp}} 2,500<br />{{cost|glass}} 20
+|After [[Murlod Island Quests#A New Method|<span style="color:#3A3A3A">A New Method</span>]]
+|
+|- id="Flame Petro's Gift"
+|[[File:Lava.butterfly.quest.png|left|40px]] Flame Petro's Gift
+|
+#Place a Wonder Bird
+|{{cost|exp}}<span> 1,500 </span>{{cost|amber}} 3
+|After [[Murlod Island Quests#Care and Treatment|<span style="color:#3A3A3A">Care and Treatment</span>]]
+|
+|- id="Cataclysm is Cancelled"
+|Cataclysm is Cancelled
+|
+#Accept [[Flame Petro|Flame Petro's]] Generous Gift
+#Accept [[Flame Petro|Flame Petro's]] Huge Gift
+#Obtain a Wonder Bird
+|{{cost|exp}} 2,000<br />{{cost|coin}} 1,000
+|After [[Murlod Island Quests#Care and Treatment|<span style="color:#3A3A3A">Care and Treatment</span>]]
+|
+|- id="In a Vortex of Steel"
+|[[File:Coliseum.quest.png|left|40px]] In a Vortex of Steel
+|
+#Upgrade the [[Coliseum]] to level 4
+#Order any 7 Deals at the [[Coliseum]]
+#Fulfill 10 [[Wish|wishes]] at the [[Coliseum]]<br />''(Can be skipped using {{cost|gem}} 10)''
+|{{cost|exp}} 2,000
+|After [[Murlod Island Quests#Yellow Arena Circle|<span style="color:#3A3A3A">Yellow Arena Circle</span>]]
+|
+|- id="Time for Ablution"
+|[[File:Bathhouse.quest.png|left|40px]] Time for Ablution
+|
+#Order 3 Deals at the [[Bathhouse]]
+#Fulfill 6 Wishes at the [[Bathhouse]]
+#Fulfill 6 Wishes at the [[Cafeteria]]
+|{{cost|exp}} 2,000
+|After [[Murlod Island Quests#In the Vortex of Steel|<span style="color:#3A3A3A">In the Vortex of Steel</span>]]
+|
+|- id="The Lab's Secret"
+|The Lab's Secret
+|
+#Order 9 Deals at the [[Moveable Laboratory]]
+|{{cost|exp}} 2,000
+|After [[Murlod Island Quests#A Wondrous Find|<span style="color:#3A3A3A">A Wondrous Find</span>]]
+|
+|- id="Joke of the Day"
+|Joke of the Day
+|
+#Order 2 Quick Deals at the [[Lava Lamp Shop]]
+#Order 5 Long-Term Deals at the [[Piano]]
+|{{cost|exp}} 2,500<br />{{cost|narcissus}}1
+|After building a [[Lava Lamp Shop]]
+|
+|- id="Pleasant Impressions"
+|Pleasant Impressions
+|
+#Fulfill 10 [[Wish|wishes]] at the [[Lava Lamp Shop]]
+#Grant 10 Musical Wishes
+|{{cost|exp}} 1,300
+|After building a [[Lava Lamp Shop]]
+|
+|- id="Everything for a Normal Life"
+|[[File:Bathhouse.fulfill.wishes.quest.png|left|40px]] Everything for a Normal Life
+|
+#Fulfill 7 [[Wish|wishes]] at the [[Hotel]]
+#Fulfill 8 [[Wish|wishes]] at the [[Bathhouse]]
+#Order 4 Long-Term Deals at the [[Lava Lamp Shop]]
+|{{cost|exp}} 2,000<br />{{cost|wool}} 10
+|After [[Murlod Island Quests#Pleasant Impressions|<span style="color:#3A3A3A">Pleasant Impressions</span>]]
+|
+|-
+|A Lucrative Venture
+|
+# Build Furniture Shops
+# Upgrade Furniture Shops to level 4
+# Order Lengthy Deals at the Furniture Shop 8x
+|?
+|?
+|
+|- id="Colorful Purchases"
+|Colorful Purchases
+|
+#Order 4 Quick Deals at the [[Lava Lamp Shop]]
+#Fulfill 5 Wishes at the [[Lava Lamp Shop]]
+#Fulfill 8 Wishes at the [[Glassworks]]
+|{{cost|exp}} 3,200
+|After [[Murlod Island Quests#Everything for a Normal Life|<span style="color:#3A3A3A">Everything for a Normal Life</span>]]
+|
+|}
+[[Category:Quests]]
+[[Category:Murlod Island]]

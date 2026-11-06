@@ -1,0 +1,38 @@
+'''Post Office.'''
+<gallery width="250" orientation="[right]">
+PostOfficeRegular.jpg|Regular
+PostOfficeElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 33
+*[[Main Building]]: Level 8
+*{{cost|island3|35px}} [[Mystery Shore Quests|Quest]] ''Find Item'' required to unlock:
+**Find 7 Envelopes in the [[Trading Post]]s
+**Find 5 Parcels in the [[Houses]]
+
+==Construction==
+*Build: {{cost|time}} 6:00:00 {{cost|food}} 800 {{cost|gold}} 5,000 {{cost|marble}} 300 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 12
+**Income: {{cost|happy}} 1,600 {{cost|exp}} 2000
+*Elite Upgrade: {{cost|gem}} 54
+**Income: {{cost|happy}} 480 {{cost|exp}} 3000
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Post Office
+|ru=Почта
+|de=Postamt
+|fr=Poste
+|es=Correos
+|it=Ufficio postale
+|zh=邮局
+|ko=우체국
+|ja=郵便局
+|pt=Agência de correio
+}}
+[[Category:Social Buildings]]

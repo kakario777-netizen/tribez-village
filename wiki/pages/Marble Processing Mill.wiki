@@ -1,0 +1,177 @@
+'''Marble Processing Mill''' produces {{cost|cut marble}} Cut Marble from {{cost|marble}} Marble and {{cost|sand}} Sand.
+
+<gallery width="250" orientation="[right]">
+MarbleProcessingMillRegular.jpg|Regular
+MarbleProcessingMillElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 34
+*[[Main Building]]: Level 8
+*{{cost|island3|35px}} [[Mystery Shore Quests|Quest]] ''Find Item'' required to unlock:
+**Find 5 Wedges in the [[Trading Post]]
+**Find 1 Lever in the [[Mysterious Cave|Cave]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="204px" |Build / Upgrade Cost
+! width="49px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |34
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|{{cost|exp}} 500
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="center" |34
+| align="right" |02:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|marble}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" | {{cost|worker}} 3
+| align="center" |
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |34
+| align="right" |40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|marble}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| align="center" |
+|{{cost|gem}} 2
+|-
+| align="center" |4
+| align="center" |35
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|marble}} 700
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| align="center" |
+|{{cost|gem}} 3
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! style="padding:6px 6px;" width="19px" |Lvl
+! style="padding:6px 6px;" width="70px" |Deal
+! style="padding:6px 6px;" width="43px" align="center" |{{cost|time}}
+! colspan="4" style="padding:6px 6px;" width="191px" |Cost
+! colspan="2" style="padding:6px 6px;" width="109px" |Income
+! style="padding:6px 6px;" width="71px" |Earn Rate*
+! style="padding:6px 6px;" width="38px" align="center" |{{cost|speed up}}
+|-
+| style="padding:6px 6px;" align="center" |1
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|marble}} 50
+| style="padding:6px 2px;" |{{cost|sand}} 30
+| style="padding:6px 2px;" |{{cost|food}} 100
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 6px;" |{{cost|cut marble}} 25
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 400
+| style="padding:6px 6px;" |{{cost|cut marble}} 8 /hr
+| style="padding:6px 6px;" |{{cost|gem}} 8
+|-
+| style="padding:6px 6px;" align="center" |2
+| style="padding:6px 6px;" |Standard
+| style="padding:6px 6px;" align="right" |2:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|marble}}120
+| style="padding:6px 2px;" |{{cost|sand}} 60
+| style="padding:6px 2px;" |{{cost|food}} 200
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 6px;" |{{cost|cut marble}} 50
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 550
+| style="padding:6px 6px;" |{{cost|cut marble}} 8 /hr
+| style="padding:6px 6px;" |{{cost|gem}} 16
+|-
+| style="padding:6px 6px;" align="center" |3
+| style="padding:6px 6px;" |Lengthy
+| style="padding:6px 6px;" align="right" |4:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|marble}} 200
+| style="padding:6px 2px;" |{{cost|sand}} 120
+| style="padding:6px 2px;" |{{cost|food}} 350
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 6px;" |{{cost|cut marble}} 90
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 700
+| style="padding:6px 6px;" |{{cost|cut marble}} 7 /hr
+| style="padding:6px 6px;" |{{cost|gem}} 29
+|-
+| style="padding:6px 6px;" align="center" |4
+| style="padding:6px 6px;" |Long-Term
+| style="padding:6px 6px;" align="right" |8:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|marble}} 350
+| style="padding:6px 2px;" |{{cost|sand}} 200
+| style="padding:6px 2px;" |{{cost|food}} 500
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 6px;" |{{cost|cut marble}} 160
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 1,000
+| style="padding:6px 6px;" |{{cost|cut marble}} 5 /hr
+| style="padding:6px 6px;" |{{cost|gem}} 53
+|-
+| colspan="11" style="font-size:10px" |
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="100px" |On Upgrade
+! scope="col" width="500px" |On Deal
+|-
+| align="center" |1
+|Harpoon (15%)
+|Harpoon (40%), Badge (80%), Therapeutic Mud (20%), Code of Ancient Law (20%), Bag of Fertilizer (35%), Washboard (10%)
+|-
+| align="center" |2
+| align="center" |N/A
+|Harpoon (40%), Badge (80%), Therapeutic Mud (20%), Code of Ancient Law (20%), Bag of Fertilizer (35%), Washboard (10%)
+|-
+| align="center" |3
+| align="center" |N/A
+|Harpoon (40%), Badge (80%), Therapeutic Mud (20%), Code of Ancient Law (20%), Bag of Fertilizer (35%), Washboard (10%)
+|-
+| align="center" |4
+| align="center" |N/A
+|Harpoon (40%), Badge (80%), Therapeutic Mud (20%), Code of Ancient Law (20%), Bag of Fertilizer (35%), Washboard (10%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Strategies ==
+* Marble Processing Mill is a processing plant, and available on most islands, except for Farmer's Bay and Fisherman's cove. At least more than 1 is recommended. 
+* Since it costs marble, you have to produce a decent amount of marble to keep it running.
+* More cut marble is also needed to produce starclay, so if you want to produce more starclay, more than 2 is recommended.
+
+==Localization==
+{{l10n
+|en=Marble Processing Mill
+|ru=Обработка мрамора
+|de=Marmormühle
+|fr=Usine de taille de marbre
+|es=Fábrica de mármol
+|it=Laboratorio del marmo
+|zh={{tip|大理石加工厂|Dàlǐshí jiāgōng chǎng}}
+|ko=대리석 연마소
+|ja=大理石加工場
+|pt=Marmoraria
+}}
+[[Category:Resource Production]]

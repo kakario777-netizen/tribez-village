@@ -1,0 +1,121 @@
+'''Hat Workshop. '''An upscale shop for the most fashionable villagers! Produce and sell super stylish hats!<gallery>
+HatWorkshopRegular.jpg|right|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 45
+*[[Main Building]] Level: ??
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="3" width="168px" |Cost
+! colspan="1" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |??
+| style="padding:6px 2px;" |{{cost|gem}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |4:00
+| style="padding:6px 2px;" |{{cost|gem}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |3
+| align="right" |7:00
+| style="padding:6px 2px;" |{{cost|gem}} 8
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |10:00
+| style="padding:6px 2px;" |{{cost|gem}} 12
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="60px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="85px" |Earn Rate
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 125
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3 
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 17k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|gold}} ?? /hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 280
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 28k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 250
+|{{cost|gold}} ?? /hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 620
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 38k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} ?? /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 1315
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 46k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 750
+|{{cost|gold}} ?? /hr
+|{{cost|gem}} ??
+|-
+| style="font-size:10px" colspan="9" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+==Trivia==
+*Size: {{Size|4x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Hat Workshop
+|ru=
+|de=Hutmacher
+|fr=Atelier de chapeaux
+|es=Sombrereria
+|it=Laboratorio di cappelli
+|zh=
+|ko=모자 작업장
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

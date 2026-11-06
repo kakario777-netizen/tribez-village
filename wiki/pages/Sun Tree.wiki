@@ -1,0 +1,146 @@
+'''Sun Tree''' produces {{cost|suntile}} Sun Tiles from {{cost|wood}} Wood and {{cost|lumber}} Lumber.
+<gallery width="250" orientation="[right]">
+SunTreeRegular.jpg|Regular
+SunTreeExclusive.jpg|Exclusive
+SunTreeEliteOnDeal.jpg|Elite on Deal
+SunTreeExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 13
+*[[Main Building]]: Level ??
+*Available after completing the quest [[Christmas Update 2016#An Ancient Tree|"An Ancient Tree."]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" width="15px" align="center" |{{cost|level}}
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="158px" |Build / Upgrade Cost
+! scope="col" width="49px" |Income
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |13
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|lumber}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+|{{cost|exp}} ?
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="center" |?
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|suntile}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+|{{cost|exp}} ?
+|{{cost|gem}} 10
+|-
+| align="center" |3
+| align="center" |?
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|suntile}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+|{{cost|exp}} ?
+|{{cost|gem}} 12
+|-
+| align="center" |4
+| align="center" |?
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|suntile}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} ?
+|{{cost|exp}} ?
+|{{cost|gem}} 16
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! style="padding:6px 6px;" width="19" |Lvl
+! style="padding:6px 6px;" width="70" |Deal
+! style="padding:6px 6px;" width="43" align="center" |{{cost|time}}
+! colspan="4" style="padding:6px 6px;" width="191" |Cost
+! colspan="2" style="padding:6px 6px;" width="100" |Income
+! style="padding:6px 6px;" width="71" |Earn Rate*
+! width="37" align="center" |{{cost|speed up}}
+|-
+| style="padding:6px 6px;" align="center" |1
+| style="padding:6px 6px;" |Quick
+| style="padding:6px 6px;" align="right" |30:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 50
+| style="padding:6px 2px;" |{{cost|wood}} 40
+| style="padding:6px 2px;" |{{cost|lumber}} 40
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 6px;" |{{cost|suntile}} 25
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 30
+| style="padding:6px 6px;" |{{cost|suntile}} 50/hr
+| style="padding:6px 6px;" |{{cost|gem}} 3
+|-
+| style="padding:6px 6px;" align="center" |2
+| style="padding:6px 6px;" |Standard
+| style="padding:6px 6px;" align="right" |1:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|wood}} 80
+| style="padding:6px 2px;" |{{cost|lumber}} 90
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 6px;" |{{cost|suntile}} 50
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 80
+| style="padding:6px 6px;" |{{cost|suntile}} 25/hr
+| style="padding:6px 6px;" |{{cost|gem}} 12
+|-
+| style="padding:6px 6px;" align="center" |3
+| style="padding:6px 6px;" |Lengthy
+| style="padding:6px 6px;" align="right" |2:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|wood}} 150
+| style="padding:6px 2px;" |{{cost|lumber}} 200
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 6px;" |{{cost|suntile}} 90
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 140
+| style="padding:6px 6px;" |{{cost|suntile}} 22.5/hr
+| style="padding:6px 6px;" |{{cost|gem}} 20
+|-
+| style="padding:6px 6px;" align="center" |4
+| style="padding:6px 6px;" |Long-Term
+| style="padding:6px 6px;" align="right" |4:00:00
+| style="padding:6px 2px 6px 6px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|wood}} 250
+| style="padding:6px 2px;" |{{cost|lumber}} 350
+| style="padding:6px 6px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 6px;" |{{cost|suntile}} 160
+| style="padding:6px 6px 6px 2px;" |{{cost|exp}} 200
+| style="padding:6px 6px;" |{{cost|suntile}} 13.3/hr
+| style="padding:6px 6px;" |{{cost|gem}} 36
+|-
+| colspan="11" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on this island: {{cost|island1|30px}}
+
+==Localization==
+{{l10n
+|en=Sun Tree
+|ru=Солнечное дерево
+|de=Sonnenbaum
+|fr=Arbre du soleil
+|es=Árbol solar
+|it=Albero del sole
+|zh={{tip|太阳树|Tàiyáng shù}}
+|ko=태양 나무
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Island of the Ancients]]

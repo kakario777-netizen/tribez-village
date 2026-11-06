@@ -1,0 +1,227 @@
+{{islands}}
+
+==Introduction==
+*[[Aurora]]: "The Path to the Murlod Island is closed to us. Rumor is the savages came to us through a portal on [[Ancestors' Atoll]], built by the aliens."[[File:Island5 owned.png|right]]
+*Purchase Ticket: {{cost|gem}} 40
+*[[Murlod Island Quests]]
+
+==Initial Resources==
+*{{cost|food|25px}} 500 Food
+*{{cost|sand|25px}} 500 Sand
+*{{cost|coral|25px}} 500 Coral
+*{{cost|exp|25px}} 300,000 XP <!--I did not receive this XP MissT)-->
+*{{cost|worker|25px}} 3
+*500 Warehouse Capacity
+
+==Territories==
+There are a total of 11 locked areas on this Island:
+{|class="article-table"
+!align="center"|{{tip|#|Index}}
+!Name*
+!Coordinates**
+!Size
+!colspan="2"|Cost: {{cost|gold}} or {{cost|gem}}
+|-
+|align="center"|1
+|''area 1''
+|(32, 36)
+|28x15
+|{{cost|gold}} 2,000,000
+|{{cost|gem}} 90
+|-
+|align="center"|3
+|Shuttle Area
+|(0, 6)
+|18x17
+|{{cost|gold}} 3,000,000
+|{{cost|gem}} 130
+|-
+|align="center"|4
+|Murlod Village Area
+|(18, 23)
+|14x13
+|{{cost|gold}} 3,000,000
+|{{cost|gem}} 130
+|-
+|align="center"|5
+|Castle Area
+|(18, 0)
+|10x25
+|{{cost|gold}} 4,000,000
+|{{cost|gem}} 140
+|-
+|align="center"|6
+|Prison Area
+|(32, 23)
+|14x13
+|{{cost|gold}} 4,000,000
+|{{cost|gem}} 140
+|-
+|align="center"|7
+|''area 7''<!--path-->
+|(28, 0)
+|12x28
+|{{cost|gold}} 2,000,000
+|{{cost|gem}} 90
+|-
+|align="center"|8
+|Treasure Area
+|(2, 23)
+|16x13
+|{{cost|gold}} 2,000,000
+|{{cost|gem}} 100
+|-
+|align="center"|9
+|Crop Circle Area
+|(46, 23)
+|21x13
+|{{cost|gold}} 3,500,000
+|{{cost|gem}} 110
+|-
+|align="center"|10
+|''area 10''
+|(40, 11)
+|21x12
+|{{cost|gold}} 3,000,000
+|{{cost|gem}} 90
+|-
+|align="center"|11
+|Spa Area
+|(40, 0)
+|15x18
+|{{cost|gold}} 3,500,000
+|{{cost|gem}} 120
+|-
+|align="center"|12
+|Totem of Fiery Spirits Area
+|
+|
+|{{cost|gold}} 3,000,000
+|
+|-
+|align="center"|13
+|[[Flame Petro]] Area
+|
+|
+|{{cost|gold}} 3,500,000
+|
+|-
+|align="center"|14
+|Moveable Laboratory Area
+|
+|
+|
+|
+|-
+|align="center"|15
+|Totem Area
+|
+|
+|
+|
+|-
+|align="center"|16
+|Crystal Bush Area
+|
+|
+|{{cost|gold}} 5,500,000
+|
+|-
+|align="center"|17
+|Murlod Lair Area
+|
+|
+|{{cost|gold}} 5,500,000
+|{{cost|gem}} 230
+|-
+|-
+|align="center"|17
+|Bridge Area
+|
+|
+|{{cost|gold}} 2,500,000
+|
+|-
+|
+|old village
+|
+|
+|{{cost|gold}} 4,000,000
+|{{cost|gem}} 140
+|-
+|
+|new territory
+|
+|
+|{{cost|gold}} 4,000,000
+|{{cost|gem}} 190
+|-
+|
+|new territory
+|
+|
+|{{cost|gold}} 4,000,000
+|{{cost|gem}} 190
+|-
+!scope="row" colspan="3" align="right"|Total: 
+|67x51
+|{{cost|gold}} 42,000,000
+|{{cost|gem}} 1,890
+|-
+|colspan="6" style="font-size:10px;"|*Italicized '''Name''' is based on it's index. Otherwise, they are based on events that happens in that area.<br/>**'''Coordinates''' are based on the map's coordinates.
+|}
+
+==Indigenous Spawning Debris==
+<gallery orientation="square" widths="100" hideaddbutton="true">
+withered.tree.quest.png|Withered Trees
+clear.spikes.quest.png|Spikes
+pick.berries.quest.png|Wild Berry Bushes
+</gallery>
+
+==Basic Monuments==
+<gallery orientation="square" widths="100" hideaddbutton=true navigation="true">
+idol.quest.png|Idol|link=Idol
+catapult.quest.png|Catapult|link=Catapult
+</gallery>
+
+==Advanced Monuments==
+<gallery orientation="square" widths="100" hideaddbutton=true navigation="true">
+prison.torn.down.quest.png|Prison|link=Prison
+shuttle.quest.png|Shuttle|link=Shuttle
+</gallery>
+
+==Wonders==
+*
+
+== Strategies ==
+* This island is always full of murlods, so attempting to build a village here is not easy.
+* [[Dino's Lair]] and [[Defensive Tower]] are the only buildings that can stop murlod invasions. But Dino's Lair is mostly used for just getting started because it is cheap and only requires dino eggs and a few stone. 
+* This island is rainy and full of fog, preventing you from easily determining the contents. Idols are used to remove the fog.
+* To get [[Laboratory]], you need to upgrade the main building, which requires coral houses. Trading Posts and Hotels are also required to get the quest items.
+* Because of fog, you can't see where walls are located. You must activate the idol first to see if there is a wall to move again.
+* When you get the quest Purchase territory on Shuttle area, do not purchase it first. There are walls which will block your way. You must purchase Castle Area first because walls are not blocking this territory.
+* This island is extremely crowded.  If you have gems to spare, it is wise to upgrade warehouses above level 3 to increase warehouse space rather than building new warehouses.
+* New purchases await after the 2016 Halloween Update featuring Lava glass resource and more expansions..
+
+==Trivia==
+*There are actually 11 locked areas. For some reason ''area 2'' is missing, or it was merged with another area.
+*Treasure chest 1 contains: {{cost|stone}} 150  {{cost|wood}} 200.
+*Treasure chest 2 contains: {{cost|lumber}} 150 {{cost|cut stone}} 150, {{cost|stone}} 100.
+*A lot of players have reported this island as being ''blacked out; ''no fix has been discovered but to wait for the next update and hope it's fixed.
+*Rain is very common on this island, happening almost constantly.
+*It is the only island that allows you to build [[Lava Well]] and [[Foundry]].
+
+==Localization==
+{{l10n
+|en=Murlod Island
+|ru=Остров Мурлодов
+|de=Murlod-Insel
+|fr=L'Île Murlod
+|es=Isla de los Murlods
+|it=Isola di Murlod
+|zh={{tip|摩罗岛|Móluódǎo}}
+|ko=멀로드 섬
+|ja=マーロッド島
+|pt=Ilha dos Murlods"
+}}
+[[Category:Murlod Island]]

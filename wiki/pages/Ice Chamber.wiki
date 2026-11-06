@@ -1,0 +1,45 @@
+'''Ice Chamber'''<gallery>
+IceChamberRegular.png|Regular
+IceChamberElite.png|Elite
+IceChamberExclusive.png|Exclusive
+</gallery>
+
+== Requirements ==
+* [[Level]] 31
+* Main Building : Level 8
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!
+{{Cost|time}}
+!Cost
+! colspan="2" |Income
+|-
+|Regular
+|12:00:00
+|{{Cost|	eternal ice}} 750 {{Cost|jewel}} 400 {{Cost|gold}} 10000
+|{{Cost|happy}} 1400
+|??
+|-
+|Elite
+|Instant
+|1<sup>st</sup> upgrade: {{Cost|gem}} 39
+From 2<sup>nd</sup>: {{Cost|gem}} 44
+|<nowiki>+ </nowiki>{{Cost|happy}} 420
+|??
+|-
+|Exclusive
+|Instant
+|1<sup>st</sup> upgrade: {{Cost|gem}} 50
+From 2<sup>nd</sup>: ??
+|<nowiki>+ </nowiki>{{Cost|happy}} 420
+|??
+|}
+
+== Trivia ==
+* Size: {{Size|3x3}}
+* Maximum number per island: 3
+* Available on these islands: {{Cost|island1|30px}}{{Cost|island2|30px}}{{Cost|island3|30px}}{{Cost|island4|30px}}{{Cost|island5|30px}}{{Cost|island6|30px}}{{Cost|island7|30px}}
+== Localization ==
+{{L10n|en = Ice Chamber|fr = Chambre froide}}[[Category:Social Buildings]]

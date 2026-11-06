@@ -1,0 +1,62 @@
+'''Airplane''' is known as the '''''Iron Bird''''' to the tribesmen. <gallery>
+Airplane.png|Airplane
+</gallery>
+
+==Introduction==
+[[File:Plane.crash.quest.png|40px|left]] Located on the {{cost|island1|25px}} [[Island of the Ancients]] in [[Island_of_the_Ancients#Territories|Area 1]], the upper expansion to the right.<br />Will be used for many ''find item'' quests through out entire gameplay experience. This [[Anomalies|anomaly]] is neither movable nor demolishable.
+
+==Exploration==
+*Initial Explore: {{cost|time}} 8:00:00 {{cost|food}} 500 {{cost|gold}} 4,000 {{cost|worker}} 4 - {{cost|speed up}} Speed up! {{cost|gem}} 24
+**Reward: {{cost|exp}} 200 Experience Points
+*Explore: {{cost|time}} 1:00:00 {{cost|food}} 60 {{cost|gold}} 500 {{cost|worker}} 1 - {{cost|speed up}} Speed up! {{cost|gem}} 3
+**Income: {{cost|exp}} 50 Experience Points
+
+==Quest Items==
+{{multi col|h|entry=On Explore|col=3}}
+{{multi col|b|entry=Book (25%)}}
+{{multi col|b|entry=Boxing glove (30%)}}
+{{multi col|b|entry=Calculator (40%)}}
+{{multi col|b|entry=Carnival Crown (6%)}}
+{{multi col|b|entry=Carnival Trumpet (17%)}}
+{{multi col|b|entry=Compass (15%)}}
+{{multi col|b|entry=Dark Sunglasses (35%)}}
+{{multi col|b|entry=Drill (30%)}}
+{{multi col|b|entry=Fan (25%)}}
+{{multi col|b|entry=Feathery Wings (8%)}}
+{{multi col|b|entry=First Aid Kit (30%)}}
+{{multi col|b|entry=Flag Garland (15%)}}
+{{multi col|b|entry=Gas Canister (25%)}}
+{{multi col|b|entry=Gas Mask (25%)}}
+{{multi col|b|entry=Glass Ball (20%)}}
+{{multi col|b|entry=Large Backpack (15%)}}
+{{multi col|b|entry=Marching Drum (12%)}}
+{{multi col|b|entry=Mobile Radio Transmitter (25%)}}
+{{multi col|b|entry=Perfume (25%)}}
+{{multi col|b|entry=Propeller (30%)}}
+{{multi col|b|entry=Red Sneakers (30%)}}
+{{multi col|b|entry=Rubber Ducky (40%)}}
+{{multi col|b|entry=Tough Rope (15%)}}
+{{multi col|b|entry=Dry Ice (100%)}}
+{{multi col|f|entry=*'''Quest Item''' drop rate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''INACTIVE'''.}}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 1|Airplane Area}}
+*This unit is not movable.
+*Previously known as '''Wrecked Airplane''<nowiki/>'
+
+==Localization==
+{{l10n
+|en=Airplane
+|ru={{tip|Самолет|Samolet}}
+|de=Flugzeug
+|fr=Avion
+|es=Avión
+|it=Aeroplano distrutto
+|zh={{tip|失事飞机|Shīshì Fēijī}}
+|ko={{tip|추락한 비행기|Chulaghan Bihaeng-gi}}
+|ja={{tip|飛行機の残骸|Hikōki no Zangai}}
+|pt=Avião
+}}
+[[Category:Advanced Monument]]
+[[Category:Island of the Ancients]]

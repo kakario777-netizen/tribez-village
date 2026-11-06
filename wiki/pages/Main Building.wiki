@@ -1,0 +1,371 @@
+'''Main Building''' [[File:Main.building.level2.upgrade.quest.png|right]]
+
+==Requirements== 
+*The TribeZ must be installed onto your device 
+
+==Cost==
+*Main Building FREE upon initial launch of The TribeZ
+
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" align="center" width="43px" |{{cost|time}}
+! scope="col" colspan="4" width="205px" |Upgrade Cost
+! scope="col" |Required [[Houses|House]]*
+! scope="col" width="49px" |Reward
+! scope="col" align="center" width="40px" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="rignht" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|wood}}100
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|[[Hut]]
+|{{cost|exp}} 20
+|{{cost|gem}} ?
+|-
+| align="center" |3
+| align="rignht" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|wood}}300
+| style="padding:6px 2px;" |{{cost|gold}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|[[Nice Hut]]
+| -
+|{{cost|gem}} ?
+|-
+| align="center" |4
+| align="rignht" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|wood}}400
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|[[House]]
+| -
+|{{cost|gem}} 18
+|-
+| align="center" |5
+| align="rignht" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|stone}}400
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|[[House]]
+| -
+|{{cost|gem}} ?
+|-
+| align="center" |6
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 850
+| style="padding:6px 2px;" |{{cost|lumber}}200
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|[[Cozy House]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |7
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|lumber}}500
+| style="padding:6px 2px;" |{{cost|gold}} 10K
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|[[Cottage]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |8
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|cut stone}}500
+| style="padding:6px 2px;" |{{cost|gold}} 20K
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|[[Mansion]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |9
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}}600
+| style="padding:6px 2px;" |{{cost|gold}} 50K
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|[[Household]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |10
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{cost|coral}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 200K
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|[[Coral Household]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |11
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{cost|glass}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 400K
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|[[Fortress House]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |12
+| align="rignht" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{cost|copper}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 800K
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|[[Tower House]]
+| -
+|{{cost|gem}} 20
+|-
+| align="center" |13
+| align="right" |7:40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|paint}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 5M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+|[[Mushroom House]]
+| -
+|{{cost|gem}} 19
+|-
+| align="center" |14
+| align="right" |7:40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|moon graphite}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 5M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+|[[Moon House]]
+| -
+|{{cost|gem}} ??
+|-
+| style="font-size:11px" colspan="9" |*'''Required [[Houses|House]]''' assumes 3x fully upgraded to Level 4.
+|}
+
+*Main Building FREE upon initial acquisition of Fisherman's Cove
+
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" align="center" width="43px" |{{cost|time}}
+! colspan="6" scope="col" width="255px" |Upgrade Cost
+! scope="col" |Required [[Houses|House]]*
+! scope="col" width="49px" |Reward
+! scope="col" align="center" width="40px" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="rignht" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|starclay}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 500K
+| style="padding:6px 2px;" |{{cost|soup}} 15
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|1 [[Salmon House]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |3
+| align="rignht" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|coral}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 1M
+| style="padding:6px 2px;" |{{cost|soup}} 20
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|2 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |4
+| align="rignht" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|fabric}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 1M
+| style="padding:6px 2px;" |{{cost|soup}} 30
+|
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|3 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |5
+| align="rignht" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|glass}} 1.0k
+| style="padding:6px 2px;" |{{cost|gold}} 1M
+| style="padding:6px 2px;" |{{cost|soup}} 35
+| style="padding:6px 2px;" |{{cost|shellfish}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+|4 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |6
+| align="rignht" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 850
+| style="padding:6px 2px;" |{{cost|wool}} 1.1k
+| style="padding:6px 2px;" |{{cost|gold}} 1M
+|
+| style="padding:6px 2px;" |{{cost|shellfish}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+|5 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} 40
+|-
+| align="center" |7
+|4:00:00
+|{{cost|food}} 1.0k
+|{{Cost|copper}}1.4k
+|{{cost|gold}} 1.5M
+|
+|{{cost|shellfish}} 50
+|{{cost|worker}} 7
+|6 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} 5k?
+|{{cost|gem}} 40
+|-
+| align="center" |8
+|4:00:00
+|{{cost|food}} 1.2k
+|{{Cost|paint}}1.8k
+|{{cost|gold}} 2.0M
+|{{cost|shellfish}} 55
+|{{cost|caviar}} 5
+|{{cost|worker}} 8
+|7 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |9
+|
+|
+|
+|
+|
+|
+|
+|8 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |10
+|
+|
+|
+|
+|
+|
+|
+|9 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |11
+|
+|
+|
+|
+|
+|
+|
+|10 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |12
+|
+|
+|
+|
+|
+|
+|
+|11 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |13
+|
+|
+|
+|
+|
+|
+|
+|12 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| align="center" |14
+|8.00.00
+|{{cost|food}} 2250
+|{{Cost|moon graphite}}3250
+|??
+|{{Cost|pearl}} 75
+|
+|{{cost|worker}} 24
+|13 [[Salmon House|Salmon Houses]]
+|{{cost|exp}} ??
+|{{cost|gem}} ?
+|-
+| colspan="11" style="font-size:11px" |*'''Required [[Houses|House]]''' assumes fully upgraded to Level 5.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: 1
+*Upgrades are required to upgrade/unlock bigger and better items.
+*The main building on [[Piedmont Lands]] starts at level 12.  Upgrades from there are normal.
+*On islands where the required house is not available, such as on [[Farmers Bay]] or the [[Moon House]] on [[Marble Fjord]], there is no house requirement to upgrade the main building.
+*Each islands Main Building is independent from all others, and will require its own upgrades.
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}} {{cost|island9|30px}}
+== Unlocked Items when Leveled Up ==
+{| class="article-table"
+![[File:Building.png|left|thumb|184x184px|link=http://tribez.wikia.com/wiki/File:Building.png]]This section is still unfinished and under construction. More information and content will come soon.
+|}
+This is the list of unlocked items/buildings after upgrading Main Building
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="width: 700px;"
+|-
+! scope="col" width="205px" |Level
+! scope="col" width="335px" |Unlocks
+|-
+|1
+|
+* [[Patch]]
+* [[Hut]]
+* [[Forester's Hut]]
+* [[Berry Bush]]
+* [[Ancient Bar]]
+* [[Nice Hut]]
+* [[Cauldron]]
+|-
+|2
+|
+* [[Quarry]]
+* [[House]]
+* [[Warehouse]]
+* [[Dino's Lair]]
+* [[Cafeteria]]
+|}
+
+==Localization==
+{{l10n
+|en=Main Building
+|ru=Главное здание
+|de=Haupthaus
+|fr=Bâtiment Principal
+|es=Edificio Principal
+|it=Edificio Principale
+|zh={{tip|主楼|Zhǔlóu}}
+|ko=본채
+|ja=本館
+|pt=Matriz
+}}
+[[Category:Buildings]]

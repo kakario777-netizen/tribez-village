@@ -1,0 +1,135 @@
+'''Furniture Shop.''' The finest craftsmen work here to produce the most sturdy and fine furniture.
+<gallery width="250" orientation="[right]">
+FurnitureShopRegular.jpg|Regular
+FurnitureShopElite.jpg|Elite
+FurnitureShopExclusive.png|Exclusive
+FurnitureShopRegularOnDeal.png|Regular on Deal
+FurnitureShopEliteOnDeal.png|Elite on Deal
+FurnitureShopExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: Level ??
+*[[File:Furniture.pre.quest.png|left|50px]] {{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:<br />Find 10 Sun Cones by ordering deals at the [[Sun Tree]]<br />Find 8 Wood Articles by ordering deals at the [[Lumber Mill]]<br/>Find ?? Varnish Brushes by ordering deals at the [[Forester's Hut]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:50px;" |Income
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+| align="right" |6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 600
+|style="padding:6px 2px;"|{{cost|suntile}} 400
+|style="padding:6px 2px;"|{{cost|gold}} 900
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| align="left" |{{cost|gem}} 12
+|-
+|align=center|2
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|suntile}} 180
+| style="padding:6px 2px;" |{{cost|gold}} 400
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+| align="left" |{{cost|gem}} 16
+|-
+|align=center|3
+| align="right" |10:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|suntile}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+| align="left" |{{cost|gem}} 20
+|-
+|align=center|4
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|suntile}} 400
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 20
+| align="left" |{{cost|gem}} 40
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:71px;"|Earn Rate*
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,400
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 160
+|{{cost|gold}} 1,400/hr
+|{{cost|gem}} 19
+|-
+|align=center|2
+|Standard
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,250
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 240
+|{{cost|gold}} 750/hr
+|{{cost|gem}} 26
+|-
+|align=center|3
+|Lengthy
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 110
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,600
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 300
+|{{cost|gold}} 720/hr
+|{{cost|gem}} 38
+|-
+|align=center|4
+|Long-Term
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|suntile}} 190
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,700
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 380
+|{{cost|gold}} 957/hr
+|{{cost|gem}} 60
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{Size|3x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*A [[File:Furniture.shop.wish.png|30px|link=https://tribez.wikia.com/wiki/File:Furniture.shop.wish.png]] wish costs {{cost|suntile}} 5 and provides reward of {{cost|gold}} 50 and {{cost|exp}} 20
+
+==Localization==
+{{l10n
+|en=Furniture Shop
+|ru=
+|de=Möbelladen
+|fr=Magasin de meubles
+|es=Ebansteria
+|it=Mobilificio
+|zh={{tip|家具店|Jiājùdiàn}}
+|ko=가구점
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

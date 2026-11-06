@@ -1,0 +1,480 @@
+'''Ancient Market''' produces{{cost|fishkit}} Fishing Kits {{cost|farmkit}} Farming Kits {{cost|seed}} seeds or {{cost|dressing}} Dressing.
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+
+<gallery>
+AncientMarketRegular.jpg|Regular
+AncientMarketRegularOnDeal.jpg|Regular on deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 33
+*[[Main Building]]: Level 2
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:60px;" |Income
+! scope="col" style="width:40px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1 (phases 1-5)
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|wood}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |None
+|{{cost|gem}} 12
+|-
+| align="center" |2
+| align="right" |1:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|marble}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |2:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 550
+| style="padding:6px 2px;" |{{cost|sand}} 175
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |5:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|cut marble}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |5
+| align="right" |7:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|starclay}} 130
+| style="padding:6px 2px;" |{{cost|gold}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |6
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|coral}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 3,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |7
+| align="right" |22:30
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|glass}} 170
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |8
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 975
+| style="padding:6px 2px;" |{{cost|copper}} 115
+| style="padding:6px 2px;" |{{cost|gold}} 7,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 0
+|{{cost|gem}} 1
+|-
+| align="center" |9
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|paint}} 220
+| style="padding:6px 2px;" |{{cost|gold}} 11k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 2
+|-
+| align="center" |10
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|coal}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 2
+|- style="background-color:#aadd99;"
+|'''Total'''
+|23:09:00
+|{{cost|food}} 7,625
+|
+|{{cost|gold}} 57.5k
+|
+|{{cost|exp}} ??
+|{{cost|gem}} 23
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:10px;" |Deal
+! scope="col" style="width:15px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:100px;" |Cost
+! colspan="5" scope="col" style="width:78px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 5
+| style="padding:6px 2px;" |{{cost|fishkit}}3
+| style="padding:6px 2px;" |{{cost|seed}} 1
+| style="padding:6px 2px;" |{{cost|dressing}}1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 750
+| style="padding:6px 2px;" |{{cost|food}} 550
+| style="padding:6px 2px;" |{{cost|marble}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 6
+| style="padding:6px 2px;" |{{cost|fishkit}}4
+| style="padding:6px 2px;" |{{cost|seed}} 1
+| style="padding:6px 2px;" |{{cost|dressing}}1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |3
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|sand}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 7
+| style="padding:6px 2px;" |{{cost|fishkit}}5
+| style="padding:6px 2px;" |{{cost|seed}} 2
+| style="padding:6px 2px;" |{{cost|dressing}}2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |4
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|cut marble}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 9
+| style="padding:6px 2px;" |{{cost|fishkit}}7
+| style="padding:6px 2px;" |{{cost|seed}} 3
+| style="padding:6px 2px;" |{{cost|dressing}}2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |5
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|starclay}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 11
+| style="padding:6px 2px;" |{{cost|fishkit}}9
+| style="padding:6px 2px;" |{{cost|seed}} 4
+| style="padding:6px 2px;" |{{cost|dressing}}3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |6
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,000
+| style="padding:6px 2px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|coral}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 15
+| style="padding:6px 2px;" |{{cost|fishkit}}12
+| style="padding:6px 2px;" |{{cost|seed}} 5
+| style="padding:6px 2px;" |{{cost|dressing}}4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |7
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px;" |{{cost|food}} 975
+| style="padding:6px 2px;" |{{cost|glass}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 20
+| style="padding:6px 2px;" |{{cost|fishkit}}15
+| style="padding:6px 2px;" |{{cost|seed}} 6
+| style="padding:6px 2px;" |{{cost|dressing}}5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |8
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,000
+| style="padding:6px 2px;" |{{cost|food}} 1,100
+| style="padding:6px 2px;" |{{cost|copper}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 24
+| style="padding:6px 2px;" |{{cost|fishkit}}19
+| style="padding:6px 2px;" |{{cost|seed}} 7
+| style="padding:6px 2px;" |{{cost|dressing}}6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 9
+|-
+| align="center" |9
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|paint}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 30
+| style="padding:6px 2px;" |{{cost|fishkit}}25
+| style="padding:6px 2px;" |{{cost|seed}} 8
+| style="padding:6px 2px;" |{{cost|dressing}}7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |10
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7,000
+| style="padding:6px 2px;" |{{cost|food}} 1,400
+| style="padding:6px 2px;" |{{cost|coal}} 120
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|farmkit}} 40
+| style="padding:6px 2px;" |{{cost|fishkit}}30
+| style="padding:6px 2px;" |{{cost|seed}} 9
+| style="padding:6px 2px;" |{{cost|dressing}}9
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} ??
+|-
+| colspan="13" style="font-size:10px" | The income of this building is one of the listed resources, at random.
+|}
+
+== Deal Analysis ==
+This table gives details on resources needed for each unit of produce from Ancient Market. However, the best deal varies depending on your level in the game and how stable you are with respect to producing resources. Since the upgrade of Ancient Market is irreversible and lots of produce from the Ancient Market are required to keep progressing in Farmer's Bay, '''it is strongly recommended to stay at a level at which you are comfortable with producing sufficient resources''' to keep the Ancient Market running. 
+
+At lower levels, it is a good idea to stay at level 1 or 2, depending on whether you are comfortable with producing {{cost|cut stone}} or {{cost|marble}}. However, both of these resources are used for construction of structures and production of other resources. Among these two, {{cost|marble}} is a good choice as it can be directly produced from {{cost|gold}}
+
+In higher levels, the most ideal level for this building to run is level 8, since the deal costs {{cost|copper}}, it is less needed in most islands (except for buildings and {{cost|polunarium}} polunarium processing) and can directly be produced from {{cost|gold}}. It still depends on how you progressed in the game for you to level up this building. For example, if you have enough {{cost|coral}} coral to upgrade it, but you just got it from safe chests and you are still far from the Coral Mining quest, it is not advised to upgrade it until you got a Coral Mining.
+{| class="article-table"
+! rowspan="2" |Level
+! colspan="3" |Cost per {{cost|farmkit}}
+! colspan="3" |Cost per {{cost|fishkit}}
+|-
+!{{cost|gold}}
+!{{cost|food}}
+!Resource
+!{{cost|gold}}
+!{{cost|food}}
+!Resource
+|-
+|1
+|100
+|100
+|{{cost|cut stone}} 20
+|166.67
+|166.67
+|{{cost|cut stone}} 33.33
+|-
+|2
+|125
+|91.67
+|{{cost|marble}} 13.33
+|187.5
+|137.5
+|{{cost|marble}} 20
+|-
+|3
+|142.85
+|85.71
+|{{cost|sand}} 17.14
+|200
+|120
+|{{cost|sand}} 24
+|-
+|4
+|133.33
+|72.22
+|{{cost|cut marble}} 13.33
+|171.43
+|92.86
+|{{cost|cut marble}} 17.14
+|-
+|5
+|136.36
+|68.18
+|{{cost|starclay}} 11.82
+|166.67
+|83.33
+|{{cost|starclay}} 14.44
+|-
+|6
+|133.33
+|60
+|{{cost|coral}} 5.33
+|166.67
+|75
+|{{cost|coral}} 6.67
+|-
+|7
+|150
+|48.75
+|{{cost|glass}} 7.5
+|200
+|65
+|{{cost|glass}} 10
+|-
+|8
+|166.67
+|45.83
+|{{cost|copper}} 5
+|210.53
+|57.89
+|{{cost|copper}} 6.32
+|-
+|9
+|166.67
+|40
+|{{cost|paint}} 2
+|200
+|48
+|{{cost|paint}} 2.5
+|-
+|10
+|175
+|35
+|{{cost|coal}} 3
+|233.33
+|46.67
+|{{cost|coal}} 4
+|}
+
+{| class="article-table"
+! rowspan="2" |Level
+! colspan="3" |Cost per {{cost|seed}}
+! colspan="3" |Cost per {{cost|dressing}}
+|-
+!{{cost|gold}}
+!{{cost|food}}
+!Resource
+!{{cost|gold}}
+!{{cost|food}}
+!Resource
+|-
+|1
+|500
+|500
+|{{cost|cut stone}} 100
+|500
+|500
+|{{cost|cut stone}} 100
+|-
+|2
+|750
+|550
+|{{cost|marble}} 80
+|750
+|550
+|{{cost|marble}} 80
+|-
+|3
+|500
+|300
+|{{cost|sand}} 60
+|500
+|300
+|{{cost|sand}} 60
+|-
+|4
+|400
+|216.67
+|{{cost|cut marble}} 40
+|600
+|325
+|{{cost|cut marble}} 60
+|-
+|5
+|375
+|187.5
+|{{cost|starclay}} 32.5
+|500
+|250
+|{{cost|starclay}} 43.33
+|-
+|6
+|400
+|180
+|{{cost|coral}} 16
+|500
+|225
+|{{cost|coral}} 20
+|-
+|7
+|500
+|162.5
+|{{cost|glass}} 25
+|600
+|195
+|{{cost|glass}} 30
+|-
+|8
+|571.43
+|157.14
+|{{cost|copper}} 17.14
+|666.67
+|183.33
+|{{cost|copper}} 20
+|-
+|9
+|625
+|150
+|{{cost|paint}} 7.5
+|714.29
+|171.43
+|{{cost|paint}} 8.57
+|-
+|10
+|777.78
+|155.56
+|{{cost|coal}} 13.33
+|777.78
+|155.56
+|{{cost|coal}} 13.33
+|}
+
+==Trivia==
+*Size: {{size|5x5}}
+*Maximum number per island: 1
+*This unit is immovable.
+*<span>This building is restored from a burned out shell, and cannot be purchased from the store.</span>
+*The upgrade of the structure is irreversible.
+*Available on these islands: {{cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Ancient Market|ko = 고대 시장|de = Alter Markt|it = Mercato Antico|fr = Marché ancien|ru = Древний рынок}}
+
+[[Category:Resource Production]]
+[[Category:Farmer's Bay]]
+[[Category:Info needed]]

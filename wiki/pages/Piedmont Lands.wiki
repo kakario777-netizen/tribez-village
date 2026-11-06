@@ -1,0 +1,170 @@
+{{islands}}
+
+==Introduction==
+*[[Aurora]]: "You can get to the Piedmont Lands directly from the [[Island of the Ancients]]. Rumor has it the northern tribes know the secret of this path... "
+*Purchase Ticket: {{cost|gem}} 60
+*[[Piedmont Lands Quests]][[File:Island7 owned.png|right|300px]]
+*[[Aurora]]: "Check out how spacious the cave is, Chief.  I never knew an underground home could be so cozy!
+*Professor: "Trrr...Come in! Kshhh.....The connection is very bad!  The scanner has discovered a strange construction in the corner of the cave.  It resembles a large circle, drawn right on the wall.  Try to invesitigate it, it's ...kshhh..... important!"
+
+==Initial Resources==
+*[[Main Building]]: Level 12 
+*{{cost|food|25px}} 200 Food
+*{{cost|wood|25px}} 50 Wood
+*{{cost|gold|25px}} Gold shared across islands
+*{{cost|exp|25px}} XP shared across islands
+*{{cost|worker|25px}} 4 Villagers
+*350 [[Warehouse]] Capacity
+*2x [[Nice Hut]]s Level 1
+*The 1st Big Treasure Chest contains: {{cost|gold}} 500, {{cost|copper}} 75 and {{cost|marble}} 50 .
+
+==Territories==
+There are a total of xx locked areas (needs to be updated) on this Island.
+{|class="article-table"
+!align="center"|{{tip|#|Index}}
+!Name*
+!Coordinates**
+!Size
+!colspan="2"|Cost: {{cost|gold}} or {{cost|gem}}
+|-
+|align="center"|1
+|Resource Area
+|(0, 6)
+|13x17
+|{{cost|gold}} 750,000
+|{{cost|gem}} 90
+|-
+|align="center"|2
+|Ghost Residence Area
+|(24, 2)
+|19x25
+|{{cost|gold}} 4,500,000
+|{{cost|gem}} 140
+|-
+|align="center"|3
+|Blockage Area
+|(24, 27)
+|25x14
+|{{cost|gold}} 3,250,000
+|{{cost|gem}} 190
+|-
+|align="center"|4
+|Metro Train Area (Subway cart)
+|(30, 41)
+|22x17
+|{{cost|gold}} 3,500,000
+|{{cost|gem}} 140
+|-
+|align="center"|5
+|Mushroom House Area
+|(12, 41)
+|18x21
+|{{cost|gold}} 1,900,000
+|{{cost|gem}} 120
+|-
+|align="center"|6
+|Pioneer Mountain Area ''(semi-fogged)''
+|(13, 2)
+|11x21
+|{{cost|gold}} 2,500,000
+|{{cost|gem}} 135
+|-
+|7
+|Stony Barrens
+|
+|
+|{{cost|gold}} 3,000,000
+{{cost|knowledge stone}} 1500
+
+{{cost|tenacity stone}} 1000
+
+{{cost|stone of defense}} 750
+|{{cost|gem}}180
+|-
+|8
+|Big Cliff
+|
+|
+|{{cost|gold}} 250,000
+{{cost|knowledge stone}} 200
+
+{{cost|tenacity stone}} 150
+
+{{cost|stone of duty}} 50
+|{{cost|gem}}70
+|-
+|9
+|Stone Valley
+|
+|
+|{{cost|gold}} 2,000,000
+{{cost|courage stone	}} 1000
+
+{{cost|tenacity stone}} 750
+
+{{cost|stone of defense}} 500
+|{{cost|gem}}150
+|-
+|10
+|Far North West (Mysterious Circle Area)
+|
+|
+|??
+|??
+|-
+! colspan="3" scope="row" align="right" |Total: 
+|52x62
+|{{cost|gold}} 19,400,000
+|{{cost|gem}} 995
+|-
+|colspan="6" style="font-size:10px;"|*Italicized '''Name''' is based on its index. Otherwise, they are based on events that happens in that area.<br/>**'''Coordinates''' are based on the map's coordinates.
+|}
+
+==Basic Monuments==
+<gallery orientation="square" widths="100" hideaddbutton="true" navigation="true">
+Cropcircle.PNG|Mysterious Circle|link=Mysterious Circle
+fire.patron.png|Fire Patron|link=Fire Patron
+stone.patron.png|Stone Patron|link=Stone Patron
+water.patron.png|Water Patron|link=Water Patron
+wind.patron.png|Wind Patron|link=Wind Patron
+idol.quest.png|Idol|link=Idol
+restore.props.quest.png|Small Prop|link=Small Prop
+restore.props.quest.png|Large Prop|link=Large Prop
+</gallery>
+
+==Advanced Monuments==
+<gallery orientation="square" widths="100" hideaddbutton=true navigation="true">
+ghost.lair.quest.png|Ghost Lair|link=Ghost Lair
+subway.cart.quest.png|Subway Cart|link=Subway Cart
+</gallery>
+
+==Wonders==
+<gallery orientation="square" widths="100" hideaddbutton="true">
+pioneer.mountain.quest.png|Pioneer Mountain|link=Pioneer Mountain
+</gallery>
+
+== Strategies ==
+* This island is not easy to develop, especially if you went there and you don't have coral mining yet.
+* To develop this island may take a lot of time, so building various warehouses and pig farms can increase your production.
+* Note that many expansions may cost a lot, from 2.5 million to 4.5 million, so conserving space is required.
+* To make this village really develop, you need a [[Paint Factory]] because many buildings cost paint to build, such as [[Restaurant]] and [[Mushroom House]]. [[Pioneer Mountain]] also costs paint to build.
+* Polunarium is the only resource that can only produced here, and it costs many coal (most), then lumber, then wood. Because a lot of wood is needed, shipping wood or lumber from other islands can resolve this problem and make more polunarium.
+
+==Trivia==
+*The name reminds of the northern Italian region of Piedmont ''(ital.'' Piemonte). The French word '''pied''' means foot and '''mont''' means mountain (foot of the mountain).
+*It is the only island that allows you to build [[Polunarium Foundry]].
+
+==Localization==
+{{l10n
+|en=Piedmont Lands
+|ru=Подгорные Земли
+|de=Bergvorland
+|fr=Piémont
+|es=Tierras de Piedmont
+|it=Terre piemontesi
+|zh=山麓地带
+|ko=산록 지대
+|ja=山のふもと
+|pt=Terras de Piemonte
+}}
+[[Category:Piedmont Lands]]

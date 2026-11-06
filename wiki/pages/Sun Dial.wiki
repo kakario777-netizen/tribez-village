@@ -1,0 +1,38 @@
+'''Sun Dial.''' A Sun Dial helps the villagers keep track of time! It helps to labor and to relax in equal measure!
+<gallery width="250" orientation="[right]">
+SunDialRegular.jpg|right|Regular
+SunDialElite.jpg|right|Elite
+SunDialExclusive.png|right|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 16
+*[[Main Building]]: Level 4
+*[[Island of the Ancients]] quest to unlock : ''Find Items''
+**10 Sun Dial Hands in [[Quarry]]
+**10 Sandals in [[Patch|Fields]]
+**10 Sun Totems at [[Lumber Mill]].
+
+==Construction==
+*Build: {{cost|time}} 3:00:00 {{cost|food}} 300 {{cost|suntile}} 250 {{cost|gold}} 1,500 {{cost|worker}} 3 - {{cost|speed up}} Speed Up! {{cost|gem}} 6
+**Income: {{cost|happy}} 600 {{cost|exp}} ??
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Sun Dial
+|ru=
+|de=Sonnenuhr
+|fr=Cadran solaire
+|es=Reloj de sol
+|it=Meridiana
+|zh=
+|ko=해시계
+|ja=
+|pt=
+}}
+[[Category:Social Buildings]]

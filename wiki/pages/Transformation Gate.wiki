@@ -1,0 +1,68 @@
+Transformation Gate produces: {{Cost|ice sphere}} ice Sphere, {{Cost|spark}} spark, {{Cost|rose}} Rose, {{Cost|seashell}} Seashell used for [[Concert Hall]].
+
+<gallery>
+TransformationGateRegular.jpg|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]]: 50
+* [[Main Building]]:??
+
+== Construction ==
+This building costs real money. (permanent buildings) : in this case we find it with the commercial offers on the right of the game . 
+
+A time-limited (experimental) version can also be bought in the [[The Bathyscaphe|Underwater Lab]]
+
+== Deals ==
+{| class="article-table"
+!Deals
+! align="center" |{{Cost|time}}
+! colspan="3" |Cost
+! colspan="2" |Income
+! align="center" |{{Cost|speed up}}
+|-
+|1
+|1:00:00
+|{{Cost|gold}} 25k
+|{{Cost|snowflake}} 100
+|{{Cost|worker}} 3
+|{{cost|ice sphere}} 100
+|{{Cost|exp}} 500
+|{{Cost|gem}} 6
+|-
+|2
+|1:00:00
+|{{Cost|gold}} 25k
+|{{Cost|magma ball}} 100
+|{{Cost|worker}} 3
+|{{cost|spark}} 100
+|{{Cost|exp}} 600
+|{{Cost|gem}} 6
+|-
+|3
+|1:00:00
+|{{Cost|gold}} 25k
+|{{Cost|clover}} 100
+|{{Cost|worker}} 3
+|{{cost|rose}} 100
+|{{Cost|exp}} 800
+|{{Cost|gem}} 6
+|-
+|4
+|1:00:00
+|{{Cost|gold}} 25k
+|{{Cost|starfish}} 100
+|{{Cost|worker}} 3
+|{{cost|seashell}} 100
+|{{Cost|exp}} 1,000
+|{{Cost|gem}} 6
+|}
+
+== Trivia ==
+* size: {{Size|2x2}}
+* Maximum number per island: unlimited
+* Available on these islands: {{Cost|island1|30px}} {{Cost|island2|30px}} {{Cost|island3|30px}} {{Cost|island4|30px}} {{Cost|island5|30px}} {{Cost|island6|30px}} {{Cost|island7|30px}} {{Cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Transformation Gate|de = Umwandlungsring|fr = Porte de transformation}}[[Category:Resource Production]]
+[[Category:Premium Building Options]]

@@ -1,0 +1,1016 @@
+[[File:Island6 owned.png|right|200px]]
+
+Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general do '''not''' build structures before you get the quest, else it will not count and you will have to build another one.  The exception to this is if you've already made  the total number limit of that structure. (i.e. one [[Tax|Tax Office]] or three of a certain type of social building), also please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable, swipe up and down to see all that are active.{{cost|island6|25px}} [[Alien Shore]]
+
+== Main Quests ==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="200px"|Quest Title
+! scope="col" width="330px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="120px"|When it Appears
+|
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|
+|- id="Build a secure village"
+|[[File:Fortress.house.quest.png|40px|left]] Build a protected village
+|
+#Build a [[Fortress House]]
+#Build 4 [[Defensive Tower|Defensive Towers]]
+#Build a [[Dino's Lair]]
+|{{cost|wood}} 500<br />{{cost|stone}} 500
+|Initial Visit
+|
+|-
+|[[File:Villa.quest.png|40px|left]] Restore the settlement
+<s>Restore the Colony</s>
+|
+#Restore the [[Villa]]
+#Restore the [[School]]
+#Restore the [[Pig Farm]]
+|{{cost|gold}} 2,000<br />{{cost|food}} 500
+|Initial Visit
+|-
+|[[File:Alien.shore.blue.circle.png|40px|left]] Buy the territory. 
+<s>Purchase the territory</s>
+|
+#Buy the territory (with the anomaly to the east. [[Alien_Shore#Territories|Area 5]] {{cost|gold}} 3M)
+|{{cost|exp}} 100
+|Initial Visit
+|-
+|[[File:Screenshot.quest.png|40px|left]] Take a Screenshot
+|
+#Take a Screenshot
+|{{cost|exp}} 300
+|Initial Visit
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Cropcircle.PNG|40px|left]] Explore the Agroglyph
+|
+#Explore a [[Mysterious Circle|mysterious agroglyph]]<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 1,000<br />{{cost|gold}} 20k {{cost|worker}} 3
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100
+|After {{cost|gold}} 3M<br />[[Alien_Shore#Territories|Area 5]] Expansion
+|-
+|[[File:Idol.quest.png|left|40px]] Activate the [[Idol]]
+|
+#Activate the [[Idol]]<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|coral}} 200 {{cost|gold}} 10k {{cost|worker}} 5
+|{{cost|gold}} 3,000
+|After {{cost|gold}} 3M<br />[[Alien_Shore#Territories|Area 5]] Expansion
+|-
+|[[File:Laboratory.quest.png|40px|left]] Establish production
+|
+#Build a [[Laboratory]]
+#Build a [[Marble Processing Mill]]
+|{{cost|food}} 150<br />{{cost|sand}} 200
+|After Restore the settlement
+<s>restoring the colony</s>
+|-
+|[[File:alien.shore.blue.circle.png|40px|left]] Explore the [[Alien Bunker]] 
+|''Initial Exploration:''<br />{{cost|time}} 12:00:00 {{cost|food}} 1,500 {{cost|gold}} 700k {{cost|worker}} 5
+''Note: You can skip by using research booster or add.''
+|{{cost|exp}} 500
+|After activating the [[Idol]]
+|-
+|[[File:find.items.for.alien.bunker.png|40px|left]] Find the items (to open the bunker)
+|
+#Find a blowtorch at the [[Laboratory]]<br />''(Can be skipped using {{cost|gem}} 12)''
+#Find 3 lock picks at the [[Trading Post]]<br />''(Can be skipped using {{cost|gem}} 12)''
+#Find 2 reagents at the [[Shaman Shop]]<br />''(Can be skipped using {{cost|gem}} 12)''
+|{{cost|gold}} 5,000<br />{{cost|exp}} 200
+|After first exploration of the alien bunker
+|Find an Infocube
+|-
+|Time for Hunting
+|
+# Stockpile 2000 Sun Tile
+# Build 2 Sun Dial
+# Build 2 Sun House
+|{{cost|food}} 45
+{{cost|exp}} 2,000
+|After Build a protected village
+|-
+|The Jingle of Gold
+|
+# Collect 6 profits  from a Sun House
+# Collect 8 income from a Furniture Shop
+# Fulfill the villagers' 10 wishes at the  Furniture Shop
+|{{cost|gold}} 3k<br />{{cost|exp}} 1,5k
+|After Time for Hunting
+|An Issue of Furniture
+|-
+|An Issue of Furniture
+|
+# Order 5 Quick Deals at the Furniture Shop
+# Order 5 Long-Term Deals at the Furniture Shop
+# Deliver 750 Sun Tile to the Alien Shore
+|{{cost|gold}} 3,5k<br />{{cost|exp}} 1,8k
+|After The Jingle of Gold
+|A New Set
+|-
+|A New Set
+|
+# Fulfill 10 villagers' wishes at the  Furniture Shop
+# Order 7 deals at the Dish Shop
+# Fulfill 5 villagers' wishes at the Dish Shop
+|{{cost|exp}} 1,750
+{{cost|tape measure}} 1
+|After An Issue of Furniture
+|None
+|-
+|Priceless rest
+|
+# Build 2 Northern House
+# Collect 6 profits  from a Northern House
+# Collect income from a Summer House
+|{{cost|gold}} 2,500<br />{{cost|exp}} 1,500
+|?
+|None
+|-
+|[[File:Hospital.quest.png|left|40px]] Build 2 [[Hospital|hospitals]]
+|
+#Build 2 [[Hospital|hospitals]]
+|{{cost|exp}} 100<br />{{cost|marble}} 200
+|After Build a protected village
+|-
+|[[File:Tower.house.quest.png|40px|left]] Build 2 [[Tower House|Tower Houses]]
+|
+#Build 2 [[Tower House|Tower Houses]]
+|{{cost|gold}} 3,000<br />{{cost|lumber}} 150
+|After building the [[Hospital|hospitals]]
+|-
+|[[File:Coliseum.quest.png|40px|left]] Erect buildings
+|
+#Build 3 [[Coliseum]]
+#Build 6 Targets
+#Build 2 [[Volleyball Court]]
+|{{cost|gold}} 4,000<br />{{cost|marblepro}} 160
+|After building the [[Hospital|hospitals]]
+|-
+|[[File:Spa.fulfill.wishes.quest.png|40px|left]] Fulfill some [[Wishes|wishes]]
+|
+#Fulfill 8 wishes at the [[Spa]]
+#Fulfill 12 wishes at the [[Hotel]]
+|{{cost|gold}} 5,000<br />{{cost|food}} 100
+|After building the Tower Houses
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Organize a festival
+|
+#Order 2 long-term deals at the [[Dino's Lair]]
+#Order 4 long-term deals at the [[Coliseum]]
+#Order 2 long-term deals at the [[Spa]]
+|{{cost|gold}} 10k<br />{{cost|coral}} 500
+|After Erect buildings
+|-
+|[[File:Laboratory.quest.png|40px|left]] Order deals at the laboratory
+|
+#Order 2 long-term deals at the [[Laboratory]]
+|{{cost|gold}} 15k
+|After Erect buildings
+|-
+|[[File:Find.items.blue.infocube.png|left|40px]] Find an Infocube
+|
+#Find an Infocube (at the [[Alien Bunker]])
+|{{cost|gold}} 8,000
+|After Find the items (to open the bunker)
+|Examine an Alien Statue
+|-
+|[[File:Alien.statue.RED.quest.png|40px|left]] Examine an Alien Statue
+|''Cost:'' {{cost|time}} 8:00:00 {{cost|food}} 2,200 {{cost|coral}} 300 {{cost|gold}} 300k {{cost|worker}} 5
+|{{cost|gold}}5,000
+|After find an infocube
+|Explore the facilities
+|-
+
+|[[File:UFO.quest.png|40px|left]] Explore the facilities
+|
+#Explore the [[UFO]]
+#Explore the [[Alien Bunker]]
+|{{cost|exp}} 500
+|After exploring the alien statue
+|-
+|[[File:Paint.factory.png|40px|left]] Build a Paint Factory
+|
+#Build a [[Paint Factory]]
+|{{cost|exp}} 150
+|After organising a festival
+|-
+|[[File:Find.items.for.paint.factory.quest.png|40px|left]] Find the items<br />''(for Paint Factory)''
+|
+#Find a mask at the [[Coliseum]]
+#Find a thermometer at the [[Spa]]<br/>''(Unlocks [[Paint Factory]])''
+|{{cost|gold}} 15k
+|After organising a festival
+|-
+|[[File:Dinos.lair.quest.png|40px|left]] Order a deal at the [[Dino's Lair]]
+|
+#Order a standard deal at the [[Dino's Lair]]
+|{{cost|gold}} 1,000
+|After organising a festival
+|-
+|[[File:Coliseum.quest.png|40px|left]] Organize a tournament
+|
+#Build a [[Coliseum]]
+#Order 5 long deals at the [[Coliseum]]
+|{{cost|gold}} 500<br />{{cost|exp}} 150
+|After ordering a standard deal at the Dino's Lair
+|-
+|[[File:Find.pipes.blueprint.quest.png|left|40px]] Find a Pipes Blueprint in the Alien Bunker
+|
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150
+|After exploring the UFO and the Alien Bunker
+|-
+|[[File:Sweets.shop.quest.png|left|40px]] Organize a feast
+|
+#Build a [[Sweets Shop]]
+#Order 3 lengthy deals at the [[Sweets Shop]]
+|{{cost|exp}} 200
+|After oganizing a tournament
+|-
+|[[File:Observatory.quest.png|40px|left]] Build an observatory 
+|
+#Build an [[Observatory]]
+|{{cost|food}} 300<br />{{cost|exp}} 200
+|After building a Paint Factory
+|-
+|[[File:Find.items.for.observatory.png|40px|left]] Find the items (for the observatory)
+|
+#Find 3 lens at the [[Laboratory]]
+#Find an astronomy book at the [[Hotel]]
+|{{cost|gold}} 3,000<br />{{cost|brick}} 250
+|After building a Paint Factory
+|-
+|[[File:Find.items.chivalrous code.quest.png|left|40px]] Find the items
+|
+#Find a chivalrous code at the [[Hotel]]
+#Find a knight shield [[Fortress House]]
+#Find a banner by building flags
+|{{cost|gold}} 5,000
+|After organising a feast
+|-
+|[[File:Pipe.segment.quest.png|40px|left]] Build a Pipe Segment
+|{{cost|time}} 3:00:00 {{cost|glass}} 20 {{cost|paint}} 20 {{cost|food}} 100 {{cost|worker}} 2
+|{{cost|exp}} 800
+|After finding the blueprint for the pipes
+|-
+|[[File:Dissipate.vortex.quest.png|40px|left]] Destroy 10 Tornados
+|
+#Destroy 10 Tornadoes
+|{{cost|gold}} 5.000
+|After finding the items of chivalry
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order deals at the [[Theater]]
+|
+#Order 5 lengthy deals at the [[Theater]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 250 
+|After destroying 10 tornados
+|-
+|[[File:Pipe.segment.quest.png|40px|left]] Restore the supply of gas
+|
+#Restore 14 pipes flowing from the left
+#Restore 19 pipes flowing from the top
+#Restore 23 pipes flowing from the right
+|{{cost|gold}} 50k
+|After restoring one segment of pipe
+|-
+|[[File:Mud.house.png|40px|left]] Build a Mud House
+|
+#Build a [[Mud House]]
+|{{cost|gold}} 25k
+|After building the observatory
+|-
+|[[File:Cropcircle.PNG|40px|left]] Explore a mysterious agroglyph
+|
+#Explore a mysterious agroglyph <br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 1,000 {{cost|gold}} 20k {{cost|worker}} 3
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100 
+|After buying {{cost|gold}} 2M [[Alien Shore#Territories|Area 1]] expansion
+|-
+|[[File:Restaurant.quest.png|40px|left]] Build a Restaurant
+|
+#Build a [[Restaurant]]
+|{{cost|gold}} 20k<br />{{cost|exp}} 300 
+|After building a [[Mud House]]
+|-
+|[[File:find.items.for.restaurant.png|40px|left]] Find the items<br />''(for restaurant)''
+|
+#Find a menu at the [[Sweets Shop]]
+#Find 6 dishes suits at the [[Laboratory]]
+|{{cost|food}} 300<br />{{cost|copper}} 200
+|After building a [[Mud House]]
+|-
+|[[File:alien.factory.quest.png|40px|left]] Restore the [[Alien Factory]]
+|Series of 5 builds<br />{{cost|time}} 8:00:00 {{cost|paint}} 250 {{cost|gold}} 300k {{cost|worker}} 5
+|{{cost|gold}} 20k<br />{{cost|exp}} 1,000
+|After building all the pipes to supply gas
+|-
+|[[File:Find.items.for.alien.factory.quest.png|40px|left]] Find the items to restore factory
+|
+#Find the alien instruments in the [[Alien Bunker]]
+#Find X-Rena's Factory blueprint in the [[UFO]]
+#Find 5 Pumps in the [[UFO]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 800
+|After building all the pipe for the gas supply
+|- id="Opera of the Spheres"
+|[[File:Conservatory.quest.png|left|40px]] Opera of the Spheres
+|
+#Build a [[Conservatory]]
+#Accumulate {{cost|treble clef}} 5 Treble Clefs by completing deals at the [[Concert Hall]]
+|{{cost|exp}} 2,000
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|-
+|Music for Guests
+|
+# Build a Piano
+|{{cost|exp}} 1,500
+|?
+|?
+|- id="The Composer's Guests"
+|[[File:Composing.house.quest.PNG|left|40px]] The Composer's Guests
+|
+#Build a [[Composing House]]
+#Collect income from the [[Composing House]] 5 times
+|{{cost|exp}} 2,200
+|After [[Island of the Ancients Quests#The History of Music|The History of Music]]
+|-
+|[[File:Restaurant.quest.png|40px|left]] Order deals at the Restaurant
+|
+#Order 5 lengthy deals at the [[Restaurant]]
+|{{cost|exp}} 300
+|After building the restaurant
+|-
+|[[File:Observatory.quest.png|40px|left]] Build 2 Observatories 
+|
+#Build 2 Observatories
+|{{cost|gold}} 5,000
+|After building an Observatory
+|-
+|[[File:Alien.statue.RED.quest.png|40px|left]] Examine 3 Alien Statues
+|
+#Examine an [[Alien Statue]]
+#Examine an [[Alien Statue]]
+#Examine an [[Alien Statue]]
+|{{cost|exp}} 1,000
+|After Build 2 Observatories
+|-
+|[[File:flycatcher.png|40px|left]] Plant 15 FlyCatchers
+|
+#Plant 15 FlyCatchers
+|{{cost|gold}} 1,500
+|After Examine 3 Alien Statues
+|-
+|[[File:Alien.shore.blue.circle.png|40px|left]] Explore the [[Alien Bunker]]
+|
+#Explore the [[Alien Bunker]]
+|{{cost|gold}} 5,000
+|After Planting 15 FlyCatchers
+|-
+|[[File:find.items.piston.png|40px|left]] Find the Items (to upgrade the [[Bathyscaphe]])
+|
+#Find a Filter in the [[Alien Bunker]]
+#Find 2 Pistons in the [[Alien Bunker]]
+#Find a Map of the Depths in the [[UFO]]
+|{{cost|exp}} 300
+|After Exploring the [[Alien Bunker]]
+|-
+|[[File:UFO.quest.png|40px|left]] Explore the UFO
+|
+#Explore the [[UFO]]
+|{{cost|gold}} 5,000
+|After Finding the Items (to upgrade the Bathyscaphe)
+|-
+|[[File:Find.items.crystal.journal.quest.png|left|40px]] Find Items
+|
+#Find a Crystal Journal in the [[UFO]]
+|{{cost|exp}} 500
+|After initial explore of [[UFO]]
+|-
+|[[File:find.items.statuette.png|40px|left]] Find the Items (to help locate the Aliens)
+|
+#Find a Statuette in the [[Alien Bunker]]
+#Find a Laptop in the [[UFO]]
+#Find a Drawing of Alien Landscape in the [[Alien Bunker]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After Exploring the [[Alien Bunker]]
+|-
+|[[File:Alien.statue.RED.quest.png|40px|left]] Explore the Alien Statue
+|
+#Explore an [[Alien Statue]]
+|{{cost|gold}} 5,000
+|After Finding the Items (to help locate the Aliens)
+|-
+|[[File:Cropcircle.PNG|40px|left]] Explore a mysterious agroglyph
+|
+#Explore a mysterious agroglyph<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 1,000 {{cost|gold}} 20k {{cost|worker}} 3
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100
+|After buying {{cost|gold}} 2M [[Alien Shore#Territories|Area 6]] expansion
+|-
+|[[File:Cropcircle.PNG|40px|left]] Explore a mysterious agroglyph (hidden by fog)*
+|
+#Explore a mysterious agroglyph<br />''Cost:'' {{cost|time}} 12:00:00 {{cost|food}} 1,000 {{cost|gold}} 20k {{cost|worker}} 3
+|{{cost|gold}} 1,000<br />{{cost|exp}} 100
+|After buying {{cost|gold}} 3M [[Alien Shore#Territories|Area 2]] expansion
+|-
+|Gentrifying the Alien Shore
+|Build an amber Villa
+|{{cost|gold}} 6,000<br />{{cost|exp}} 1,200
+{{cost|paint}} 50
+|?
+|?
+|-
+|No More War
+|
+# Build a [[Fun House]]
+# Fulfill 2 wishes at [[Fun House]]  ''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|exp}} 1,800
+{{cost|amber}} 4
+|?
+|?
+|-
+|Illustrious Battle
+|
+# Build a Temple of Wisdom
+# Upgrade the Temple of Wisdom to level 4
+# Order 5 Long-Term Deals at the Temple of Wisdom
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|?
+|?
+|-
+|[[File:Observation.tower.Murlod.Island.quest.png|left|40x40px]]Build an [[Observation Tower]]
+|
+# Build an [[Observation Tower]]
+|{{cost|gold}} 7,000
+{{cost|exp}} 1,000
+{{cost|paint}}75
+|?
+|?
+|-
+|Decoration the Alien Shore
+|
+# Build 2 Amber Vases
+# Build 2 Star Clocks
+|{{cost|gold}} 2,500
+{{cost|exp}} 250
+|?
+|?
+|-
+|The Professor's Hypothesis
+|
+# Build 5 Grills
+# Build 4 Sabertooths
+|{{cost|gold}} 1,000
+{{cost|exp}} 100
+|?
+|?
+|-
+|Where can I get some cheese?
+|
+# Build 1 Four Cheeses
+# Stocpile {{cost|cheese}} 200 Cheese by ordering deals at the [[Cheese Factory]]
+|{{Cost|exp}} 1,400
+|?
+|?
+|-
+|Seaside Delight
+|Build a Mermaid
+|{{cost|gold}} 2,500
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 120
+|?
+|?
+|-
+|Beauty from the Depths
+|Build an Aquarium
+|{{cost|gold}} 3,000
+
+{{cost|exp}} 400
+
+{{cost|starclay}} 90
+|?
+|?
+|-
+|Friendship with the Sea
+|Build a Mermaid
+|{{cost|gold}} 2,000
+
+{{cost|exp}} 800
+
+{{cost|coral}} 80
+|?
+|?
+|-
+| colspan="5" style="font-size:10px;" |*The Main quest chain appears to have ended here, however new quests appear with some of the new [[:Category:Update|updates]].
+|}
+
+==Additional Quest Chains==
+*[[Legacy of the Moon Shamans]] - featuring the Moon Smithy and Sage Tower ''(Semi-Limited)''
+
+== Moon Quests<nowiki/> ==
+These new quest lists are exclusively related to moon graphite, [[Moon Dino]] and Moon buildings. The quest list is divided into two sections = Building Quests and Adventure Quests.<nowiki/>
+=== Building Quests ===
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="width: 700px;"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="335px" |Requirements to Complete
+! scope="col" width="40px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Mighty Press1"
+|[[File:Moon.press.quest.3.PNG|left|40px]] Mighty Press
+|
+# Build a [[Moon Press]]
+# Order a Quick Deal
+|{{cost|exp}} 2,500<br/>{{cost|polunarium}} 150
+|Upon Reaching Level 70
+|- id="Experiment"
+|[[File:Find.moon.quest.3.PNG|left|40px]] Experiment
+|
+#Find 5 Chemical Reagents by clearing bushes<br/>''(Can be skipped using {{cost|gem}} 18)''
+#Accumulate {{cost|pol}} 500 Polunarium<br/>''(Can be skipped using {{cost|gem}} 45)''
+#Accumulate {{cost|coal}} 250 Coal<br/>''(Can be skipped using {{cost|gem}} ??)''<br/>''Completing this quest will unlock the [[Moon Press]]''
+|{{Cost|food}} 250<br/>{{Cost|exp}} 1,500
+|Upon Reaching Level 70
+|- id="Mighty Press2"
+|[[File:Professor.quest.3.PNG|left|40px]] Mighty Press
+|
+#Build a [[Moon Press]] on [[Ancestors' Atoll]] {{cost|island4|25px}}
+#Build a [[Moon Press]] on [[Murlod Island]] {{cost|island5|25px}}
+#Build a [[Moon Press]] on [[Alien Shore]] {{cost|island6|25px}}
+|{{cost|exp}} 5,000<br/>{{cost|coin}} 150k<br/>{{cost|spirit of gathering}} 1
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="An Alchemist's Dream"
+|[[File:Moon.press.quest.3.PNG|left|40px]] An Alchemist's Dream
+|
+#Build 2 [[Moon Press]]
+#Upgrade 2 [[Moon Press]] to Level 2
+#Order 3 Standard Deal on the [[Moon Press]]
+|{{cost|exp}} 1,800<br/>{{cost|coal}} 40
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="The Provident Chief"
+|[[File:Moon.graphite.quest.3.PNG|left|40px]] The Provident Chief
+|
+#Accumulate {{cost|moon graphite}} 600 Moon Graphite
+|{{cost|coin}} 5,000<br/>{{cost|exp}} 1,000
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="The Frugal Chief"
+|[[File:Cut.stone.stock.quest.png|left|40px]] The Frugal Chief
+|
+#Accumulate {{cost|brick}} 1,500 Cut Stone
+#Order 5 Long-Term Deals [[Stone Processing Mill]]
+|{{cost|exp}} 950<br/>{{cost|gold}} 5,000
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="Moon Bar"
+|[[File:Moon.bar.quest.3.PNG|left|40px]] Moon Bar
+|
+# Build a [[Moon Bar]]
+|{{cost|exp}} 2,500<br/>{{cost|coin}} 75k
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="Grandmother's Recipe"
+|[[File:Moon.berries.quest.png|left|40px]] Grandmother's Recipe
+|
+#Find 8 Moon Berries at [[Shaman Shop]]
+#Find 3 Moon Coctails at [[Ancient Bar]]<br/>''Completing this quest will unlock [[Moon Bar]]''
+|{{cost|exp}} 1,500<br/>{{cost|moon graphite}} 50
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="Thorough Examination"
+|[[File:Moonpress.Up.Quest|left|thumb|40x40px]]Thorough Examination
+|
+#Upgrade [[Moon Press]] to level 3
+#Order 3 Lengthy Deals
+#Order 3 Quick Deals
+|{{cost|exp}} 2,000<br/>{{cost|pol}} 50
+|After [[Alien Shore Quests#An Alchemist's Dream|<span style="color:#3A3A3A">An Alchemist's Dream</span>]]
+|- id="The Hardworking Chief"
+|The Hardworking Chief
+|
+# Deliver 600 {{Cost|coal}} Coal and {{Cost|pol}} Polunarium to [[Alien Shore]]
+|{{cost|exp}} 1,000<br/>{{cost|bolt}} 1
+|After [[Alien Shore Quests#An Alchemist's Dream|<span style="color:#3A3A3A">An Alchemist's Dream</span>]]
+|- id="Moon Charm"
+|[[File:Moon.house.quest.3.PNG|left|40px]] Moon Charm
+|
+# Build a [[Moon House]]
+# Build 2 Moon Bunnies
+|{{cost|exp}} 2,500<br/>[[File:Pond.png|left|30px]] 1
+|After [[Alien Shore Quests#Moon Bar|<span style="color:#3A3A3A">Moon Bar</span>]]
+|- id="Shaman Mask"
+|[[File:Find.moon.house.quest.3.PNG|left|40px]] Shaman Mask
+|
+# Find 8 Colorful Paints at [[Paint Factory]]
+# Find 5 Pheasant Feathers at [[Household]]
+# Find 10 Lovely Beads at [[Trading Post]]<br/>''Completing this quest will unlock the [[Moon House]]''
+|{{cost|exp}} 1,500<br/>{{cost|moon graphite}}50
+|After [[Alien Shore Quests#Moon Bar|<span style="color:#3A3A3A">Moon Bar</span>]]
+|- id="One More, and Another One"
+|[[File:Lightblue.moon.bar.quest.3.PNG|left|40px]] One More, and Another One
+|
+# Build 2 [[Moon Bar]]s 
+# Accumulate {{cost|food}} 1,800 Food
+|{{cost|exp}} 1,750<br />{{cost|snowdrop}} 1
+|After [[Alien Shore Quests#Moon Bar|<span style="color:#3A3A3A">Moon Bar</span>]]
+|- id="Solving the Problem"
+|[[File:Moon.press.quest.3.PNG|left|40px]] Solving the Problem
+|
+# Upgrade 3 [[Moon Press]] to Level 4
+# Order 4 Standard Deals [[Moon Press]]
+# Order 5 Long-Term Deals [[Moon Press]]
+|{{cost|exp}} 2,200<br />{{cost|gold}} 6,500
+|After [[Alien Shore Quests#Thorough Examination|<span style="color:#3A3A3A">Thorough Examination</span>]]
+|- id="Brilliant Plan"
+|[[File:Amusement.ride.quest.3.PNG|left|40px]] Brilliant Plan
+|
+#Build an [[Amusement Ride]]
+#Order 2 Quick Deal
+|{{cost|exp}} 2,500
+|After [[Alien Shore Quests#Moon Charm|<span style="color:#3A3A3A">Moon Charm</span>]]
+|- id="Preliminary Calculations"
+|[[File:Find.items.amusement.ride.quest.3.PNG|left|40px]] Preliminary Calculations
+|
+# Find 4 Clear Tablets at [[Quarry]]
+# Find 3 New Writing Tools at [[Stone Processing Mill]]
+|{{cost|exp}}1,500<br />{{cost|gold}} 50k
+|After [[Alien Shore Quests#Moon Charm|<span style="color:#3A3A3A">Moon Charm</span>]]
+|- id="Lunar Dreams"
+|[[File:Lightblue.moon.house.quest.3.PNG|left|40px]] Lunar Dreams
+|
+#Build 2 [[Moon House|Moon Houses]]
+#Upgrade 2 [[Moon House|Moon Houses]] to Level 2
+#Build a Supergem
+|{{cost|exp}} 1,800<br />{{cost|gold}} 6,500<br/>{{cost|lumber}} 50
+|After [[Alien Shore Quests#Moon Charm|<span style="color:#3A3A3A">Moon Charm</span>]]
+|- id="One More, and Another One, and Another One Still"
+|[[File:Lightblue.moon.bar.quest.3.PNG|left|40px]] One More, and Another One, and Another One Still
+|
+# Build 3 [[Moon Bar]]
+# Accumulate {{Cost|moon graphite}} 1,200 Moon Graphite
+|{{cost|exp}} 2,150<br />{{cost|milk}} 65
+|After [[Alien Shore Quests#One More, and Another One|<span style="color:#3A3A3A">One More, and Another One</span>]]
+|- id="Philosopher's Stone"
+|[[File:Moon.press.quest.3.PNG|left|40px]] Philosopher's Stone
+|
+# Order 4 Lengthy Deals at [[Moon Press]]
+# Order 4 Quick Deals at [[Moon Press]]
+|{{cost|exp}} 1,500<br />{{cost|lumber}}120
+|After [[Alien Shore Quests#Solving the Problem|<span style="color:#3A3A3A">Solving the Problem</span>]]
+|- id="To Gladden the Spirits"
+|[[File:Lightblue.moon.house.quest.3.PNG|left|40px]] To Gladden the Spirits
+|
+# Upgrade 3 [[Moon House]] to Level 3
+# Order 4 Standard Deals at [[Moon Press]]
+# Build 3 Amber Vases
+|{{cost|exp}} 2,000<br />{{cost|ostrich}} 45
+|After [[Alien Shore Quests#Lunar Dreams|<span style="color:#3A3A3A">Lunar Dreams</span>]]
+|- id="The Caring Chief"
+|[[File:Zeppelin.transport.quest.png|left|40px]] The Caring Chief
+|
+#Send {{Cost|moon graphite}} 500 Moon Graphite to the [[Island of the Ancients]] {{cost|island1|25px}}
+#Send {{Cost|moon graphite}} 500 Moon Graphite to the [[Mystery Shore]] {{cost|island3|25px}}
+|{{cost|exp}} 1,000<br />{{cost|gold}} 5,000
+|After [[Alien Shore Quests#Hardworking Chief|<span style="color:#3A3A3A">Hardworking Chief</span>]]
+|- id="Lunar Perfection"
+|[[File:Lightblue.moon.house.quest.3.PNG|left|40px]] Lunar Perfection
+|
+#Upgrade 3 [[Moon House]] to Level 4
+#Collect profits from [[Moon House]] 10 times
+|{{cost|exp}} 2,100<br />{{cost|feed}} 5
+|After [[Alien Shore Quests#To Gladden the Spirits|<span style="color:#3A3A3A">To Gladden the Spirits</span>]]
+|- id="Tribal Needs"
+|[[File:Main.building.level2.upgrade.quest.png|left|40px]] Tribal Needs
+|
+#Upgrade [[Main Building]] to Level 14
+#Accumulate {{Cost|food}} 2,250 Food
+#Accumulate {{Cost|moon graphite}} 500 Moon Graphite
+|{{cost|exp}} 2,000<br />{{cost|shard}} 10
+|After [[Alien Shore Quests#To Gladden the Spirits|<span style="color:#3A3A3A">To Gladden the Spirits</span>]]
+|- id="Ambitious Project"
+|[[File:Quest.AmusementRide;Up|left|thumb|40x40px]]Ambitious Project
+|
+#Upgrade 2 [[Amusement Ride|Amusement Rides]] to Level 2
+#Order 4 Standard Deals
+#Build UFO Swings
+|{{cost|exp}} 1,900<br />{{cost|bolt}} 2
+|After [[Alien Shore Quests#Brilliant Plan|<span style="color:#3A3A3A">Brilliant Plan</span>]]
+|- id="Accumulating Funds"
+|[[File:Amusement.ride.quest.3.PNG|left|thumb|40x40px]]Accumulating Funds
+|
+#Upgrade 3 [[Amusement Ride|Amusement Rides]] to Level 3
+#Order 4 Lengthy Deals
+#Order 4 Standard Deals
+|{{cost|exp}} 2,000<br />{{cost|battery}} 2
+|After [[Alien Shore Quests#Ambitious Project|<span style="color:#3A3A3A">Ambitious Project</span>]]
+|- id="Decorating the Park"
+|[[File:Alien.statue.deco.png|left|40px]] Decorating the Park
+|
+#Build an Alien Statue
+|{{cost|exp}} 1,000<br />{{cost|pol}} 25
+|After [[Alien Shore Quests#Ambitious Project|<span style="color:#3A3A3A">Ambitious Project</span>]]
+|- id="Alien Atmosphere"
+|[[File:Alien.tree.png|left|40px]] Alien Atmosphere
+|
+# Plant 5 Alien Trees
+# Plant 2 Coral Trees
+|{{cost|exp}} 500<br/>[[File:Alien.tree.png|left|30px]] 1
+|After [[Alien Shore Quests#Decorating the Park|<span style="color:#3A3A3A">Decorating the Park</span>]]
+|- id="Strength Meters for the Park"
+|Strength Meters for the Park
+|
+#Order 4 Long-Term Deals [[Amusement Ride]]
+#Build 2 Strength Meters
+|{{cost|exp}} 2,300<br />{{cost|gold}} 50k
+|After [[Alien Shore Quests#Accumulating Funds|<span style="color:#3A3A3A">Accumulating Funds</span>]]
+|- id="The Customer is Always Right"
+|The Customer is Always Right
+|
+#Fulfill 5 [[Amusement Ride]] Wishes
+|{{cost|exp}} 2,000<br />{{cost|food}} 25
+|After [[Alien Shore Quests#Accumulating Funds|<span style="color:#3A3A3A">Accumulating Funds</span>]]
+|- id="Time for Fun"
+|Time for Fun
+|
+#Build a Star Clock
+#Order 5 Standard Deals [[Amusement Ride]]
+|??
+|After [[Alien Shore Quests#Alien Atmosphere|<span style="color:#3A3A3A">Alien Atmosphere</span>]]
+|- id="Finishing Touches"
+|Finishing Touches
+|
+#Build a Carousel
+#Build a [[Dino Coaster]]
+#Build a [[Rocket]]
+|{{cost|exp}} 1,200<br />{{cost|moon graphite}} 50
+|After [[Alien Shore Quests#Strength Meters for the Park|<span style="color:#3A3A3A">Strength Meters for the Park</span>]]
+|- id="The Reaping"
+|The Reaping
+|
+#Collect Profits from [[Amusement Ride]] 5 times
+#Collect Profits from [[Rocket]] 5 times
+#Collect Profits from [[Dino Coaster]] 5 times
+|{{cost|exp}} 1,000<br />{{cost|food}} 75
+|After [[Alien Shore Quests#Finishing Touches|<span style="color:#3A3A3A">Finishing Touches</span>]]
+|- id="The Greatest Treasure"
+|[[File:Theater.satisfy.wish.quest.png|left|40px]] The Greatest Treasure
+|
+#Fulfill 10 Wishes at [[Theater]]
+#Fulfill 12 Wishes at [[Dish Shop]]
+|{{cost|exp}} 2,000<br/>[[File:Well.png|left|30px]] 1
+|After [[Alien Shore Quests#The Customer is Always Right|<span style="color:#3A3A3A">The Customer is Always Right</span>]]
+|- id="Amusement Park"
+|Amusement Park
+|
+#Fulfill 15 Wishes at [[Amusement Ride]]
+#Fulfill 15 Wishes at [[Rocket]]
+#Fulfill 10 Wishes at [[Ice Cream Cafe]]
+|{{cost|exp}} 2,000<br />{{cost|bolt}} 3
+|After [[Alien Shore Quests#The Greatest Treasure|<span style="color:#3A3A3A">The Greatest Treasure</span>]]
+|}
+
+=== Adventure Quests ===
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="width: 700px;"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="335px" |Requirements to Complete
+! scope="col" width="40px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="The Chief's Aid"
+|[[File:Hermit.quest.png|left|40px]] The Chief's Aid
+|
+#Find the source of noise in the Mountains
+|{{cost|exp}} 5,000<br />{{cost|gem}} 5
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="The Spirits' Pranks"
+|[[File:The.spirits.pranks.quest.3.PNG|left|40px]] The Spirits' Pranks
+|
+#Find 10 Tufts of Sage at [[Patch]]
+#Find 5 Protection Charms at [[Shaman Shop]]
+#Find 6 Ritual Torches at [[Theater]]
+|{{cost|exp}} 1,500
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|- id="Mist in the Mountains"
+|[[File:Idol.quest.png|left|40px]] Mist in the Mountains
+|
+#Restore the Idol<br />(''Cost:'' {{cost|food}} 750 {{cost|gold}} 150k {{cost|worker}} 10 {{cost|moon graphite}} 50 {{cost|time}} 8:00:00)
+#Build 2 Moon Bunnies
+|{{cost|exp}}<span class=""> 2,000</span><br />{{cost|moon graphite}}45
+|After [[Alien Shore Quests#The Spirits' Pranks|<span style="color:#3A3A3A">The Spirits' Pranks</span>]]
+|- id="A Perilous Path"
+|[[File:Expand.to.area.png|left|40px]] A Perilous Path
+|
+#Buy the territory behind the mountain passage
+|{{cost|exp}} 2,000<br />{{cost|pol}} 50
+|After [[Alien Shore Quests#The Spirits' Pranks|<span style="color:#3A3A3A">The Spirits' Pranks</span>]]
+|- id="Perimeter Defense"
+|[[File:Cropcircle.PNG|left|40px]] Perimeter Defense
+|
+#Explore the Crop Circle<br />(''Cost:'' {{cost|food}} 1,500 {{cost|gold}} 100k {{cost|worker}} 12<br />{{cost|moon graphite}} 250 {{cost|time}} 6:00:00)
+#Chase 5 Vortexes
+#Build 3 [[Defensive Tower]]s
+|{{cost|exp}} 100<br />{{cost|gold}} 1,000
+|After [[Alien Shore Quests#A Perilous Path|<span style="color:#3A3A3A">A Perilous Path</span>]]
+|- id="Saving the Forest"
+|[[File:Cropcircle.PNG|left|40px]] Saving the Forest
+|
+#Explore the Crop Circle<br />(''Cost:'' {{cost|food}} 1,750 {{cost|gold}} 250k {{cost|worker}} 15<br />{{cost|moon graphite}} 500 {{cost|time}} 6:00:00)
+#Defeat 7 Vortexes
+#Collect income from [[Patch]]es 10 times
+|{{cost|exp}} 100<br />{{cost|gold}} 1,000
+|After buying the territory behind the mountain passage
+|- id="Point of Interest"
+|[[File:Alien.statue.RED.quest.png|left|40px]] Point of Interest
+|
+# Explore the [[Alien Statue]]<br />(''Cost:'' {{cost|food}} 1,500 {{cost|gold}} 150k {{cost|worker}} 12<br />{{cost|moon graphite}} 150 {{cost|time}} 4:00:00)
+|??
+|After buying territory behind the mountain passage
+|- id="Fire and Water"
+|Fire and Water
+|
+#Find 3 Fire Elements at the [[Alien Statue]] north of the village
+#Find 3 Water Elements at the [[Alien Statue]] west of the village
+|{{cost|exp}} 1,600<br />{{cost|battery}} 3
+|After [[Alien Shore Quests#Point of Interest|<span style="color:#3A3A3A">Point of Interest</span>]]
+|- id="Earth and Air"
+|Earth and Air
+|
+#Find 3 Air Elements at the [[Alien Statue]] south of the village
+#Find 3 Earth Elements at the [[Alien Statue]] east of the village
+|{{cost|exp}} 1,600<br />{{cost|battery}} 3
+|After [[Alien Shore Quests#Fire and Water|<span style="color:#3A3A3A">Fire and Water</span>]]
+|- id="The Four Elements"
+|[[File:Alien.statue.RED.quest.png|left|40px]] The Four Elements
+|
+#Explore [[Alien Statue]] in the mountains
+|{{cost|exp}} 1,800
+|After [[Alien Shore Quests#Earth and Air|<span style="color:#3A3A3A">Earth and Air</span>]]
+|- id="Capitive of the Apparatus"
+|[[File:CaptiveOfTheApparatus.AlienShoreQuest.png|left|thumb|40x40px]]Captive of the Apparatus
+|
+#Complete the excavations of the [[Mysterious Apparatus]]
+|{{cost|exp}} 5,000<br />{{cost|moon graphite}} 150
+|After [[Alien Shore Quests#The Four Elements|<span style="color:#3A3A3A">The Four Elements</span>]]
+|- id="Excavating the Object"
+|Excavating the Object
+|
+#Complete 5 Stages of excavation of [[Mysterious Apparatus]]
+|{{cost|exp}} 2,500<br />{{cost|juice}} 10
+|After [[Alien Shore Quests#The Four Elements|<span style="color:#3A3A3A">The Four Elements</span>]]
+|- id="The Source of Disturbance"
+|[[File:Expand.to.area.png|left|40px]] The Source of Disturbance
+|
+#Buy the territory
+#Restore the Idol
+|{{cost|exp}} 2,000<br />{{cost|pol}} 45<br />{{cost|moon graphite}} 25
+|After [[Alien Shore Quests#Excavating the Object|<span style="color:#3A3A3A">Excavating the Object</span>]]
+|- id="More Vortexes"
+|[[File:Cropcircle.PNG|left|40px]] More Vortexes
+|
+#Explore Crop Circle<br />(''Cost:'' {{cost|food}} 2,000 {{cost|gold}} 500k {{cost|worker}} 18 {{Cost|moon graphite}} 750 {{cost|time}} 6:00:00)
+#Defeat 10 Vortexes
+|??
+|After [[Alien Shore Quests#The Source of Disturbance |<span style="color:#3A3A3A">The Source of Disturbance </span>]]
+|- id="Another Bunker"
+|Another Bunker
+|
+#Explore the [[Second Bunker]]<br />(''Cost:'' {{cost|food}} 1,500 {{cost|gold}} 800k {{cost|worker}} 15<br />{{Cost|moon graphite}} 750 {{cost|time}} 5:00:00)
+#Find Destablizer in the [[Second Bunker]]
+|{{cost|exp}} 1,800<br />{{cost|gold}} 5,000<br />{{cost|amber}} 15
+|After [[Alien Shore Quests#The Source of Disturbance |<span style="color:#3A3A3A">The Source of Disturbance </span>]]
+|- id="Alien Might"
+|Alien Might
+|
+#Find Laser in the [[Second Bunker]]
+#Find Batteries in the [[Second Bunker]]
+|{{cost|exp}} 900<br />{{cost|duct tape}} 1
+|After [[Alien Shore Quests#Another Bunker|<span style="color:#3A3A3A">Another Bunker</span>]]
+|- id="With Renewed Strength"
+|With Renewed Strength
+|
+#Complete 10 Stages of excavation of [[Mysterious Apparatus]]
+|{{cost|exp}}<span class=""> 2,500</span><br />{{cost|gear}} 4
+|After [[Alien Shore Quests#Alien Might|<span style="color:#3A3A3A">Alien Might</span>]]
+|- id="Rest after Hard Day's Work"
+|[[File:Bathhouse.quest.png|left|40px]] Rest after Hard Day's Work
+|
+#Order 6 Standard Deals at [[Bathhouse]]
+#Order 5 Lengthy Deals at [[Amusement Ride]]
+#Swing 10 Villagers in UFO Swings
+|{{cost|exp}} 1,000<br />{{cost|fabric}} 25
+|After [[Alien Shore Quests#With Renewed Strength|<span style="color:#3A3A3A">With Renewed Strength</span>]]
+|- id="Back to Work"
+|[[File:Dispositif mysterieux quete retour au travail niv 10 à 15 2019-11-03 150220.png|left|thumb|40x40px]]Back to Work
+|
+#Complete 15 Stages of excavation of [[Mysterious Apparatus]]
+|{{cost|exp}} 2,500<br />{{cost|battery}} 5
+|After [[Alien Shore Quests#Rest after Hard Day's Work|<span style="color:#3A3A3A">Rest after Hard Day's Work</span>]]
+|- id="Quick Replacement"
+|Quick Replacement
+|
+#Find 4 Powerful Batteries at [[Second Bunker]]
+|{{cost|exp}}<span class=""> 1,000</span><br />{{cost|silkworm}} 10
+|After [[Alien Shore Quests#Back to Work|<span style="color:#3A3A3A">Back to Work</span>]]
+|- id="The Doorway"
+|[[File:Dispositif mysterieux quete retour au travail niv 10 à 15 2019-11-03 150220.png|left|thumb|40x40px]]The Doorway
+|
+#Complete 20 Stages on excavation of [[Mysterious Apparatus]]
+|{{cost|exp}} 2,500<br />{{cost|gold}} 250k<br />{{cost|shard}} 10
+|After [[Alien Shore Quests#Quick Replacement|<span style="color:#3A3A3A">Quick Replacement</span>]]
+|- id="A Friendly Match"
+|[[File:Fence.horizontal.png|left|40px]] A Friendly Match
+|
+#Build 2 Goalposts
+#Build 6 Fences
+#Build 14 Lawns
+|{{cost|exp}} 1,000<br />{{cost|worker}} 11 (Guest only)
+|After [[Alien Shore Quests#The Doorway|<span style="color:#3A3A3A">The Doorway</span>]]
+|- id="In Search for Answers"
+|[[File:Alien.statue.RED.quest.png|left|40px]] In Search for Answers
+|
+#Explore [[Alien Statue]] on mountains 3 times
+#Explore [[UFO]] 4 times
+#Explore [[Alien Statue]] 3 times
+|??
+|After [[Alien Shore Quests#A Friendly Match|<span style="color:#3A3A3A">A Friendly Match</span>]]
+|- id="The Last Approach"
+|The Last Approach
+|
+#Complete 25 Stages on excavation of [[Mysterious Apparatus]]
+|{{cost|exp}} 2,000<br />{{cost|gold}} 50k<br />{{cost|shard}} 15
+|After [[Alien Shore Quests#In Search for Answers|<span style="color:#3A3A3A">In Search for Answers</span>]]
+|- id="Useful Information"
+|[[File:FindItem.MoonDino.quest|none|thumb|40x40px]]Useful Information
+|
+#Find 3 Dino Books at the [[Second Bunker]]
+#Find 5 Notes about Dino in the [[Alien Bunker]]
+#Explore the [[UFO]] 3 Times
+|{{cost|exp}} 1,300<br />{{cost|moon graphite}} 15
+|After [[Alien Shore Quests#Capitive of the Apparatus|<span style="color:#3A3A3A">Capitive of the Apparatus</span>]]
+|- id="Help is Near"
+|[[File:Hermit.quest.png|left|thumb|40x40px]]Help is Near
+|
+#Help the [[Moon Dino]]
+|{{cost|exp}} 5,000<br />{{cost|moon graphite}} 50<br />[[File:Golden dino.PNG|left|30px]] 1
+|After [[Alien Shore Quests#Capitive of the Apparatus|<span style="color:#3A3A3A">Capitive of the Apparatus</span>]]
+|- id="Moon Gas"
+|[[File:Moon Gas.quest|left|thumb|40x40px]]Moon Gas
+|
+#Find 5 Air Bottles with Moon Gas in the [[Second Bunker]]
+|{{cost|exp}} 1,500<br />{{cost|moon graphite }} 15
+|After [[Alien Shore Quests#Useful Information|<span style="color:#3A3A3A">Useful Information</span>]]
+|- id="Vaccination"
+|Vaccination[[File:Vaccination.quest|none|thumb|50x50px]]
+|
+#Find 3 Pills at the [[Alien Bunker]]
+#Find 4 Injectors at the [[Second Bunker]]
+#Help the [[Moon Dino]]<br />(''Cost:'' {{cost|injector}} 4 {{cost|pills2}} 3  {{cost|worker}}8{{cost|moon graphite}} 150 {{cost|time}} 1:20:00)
+|{{cost|exp}} 1,800<br />{{cost|amber}} 5
+|After [[Alien Shore Quests#Moon Gas|<span style="color:#3A3A3A">Moon Gas</span>]]
+|- id="Medicinal Tea"
+|Medicinal Tea[[File:Vaccination.quest|left|thumb|40x40px]]
+|
+#Find 8 Healing Herbs at the [[Patch]]es
+#Find 12 Healing Berries by clearing bushes
+#Help the [[Moon Dino]]<br />(''Cost:'' {{cost|healing herb}} 8 {{cost|healing berry}} 12 {{cost|worker}} 6 {{Cost|moon graphite}} 500 {{cost|time}} 1:20:00)
+|{{cost|exp}} 2,000<br />{{cost|juice}} 50
+|After [[Alien Shore Quests#Vaccination|<span style="color:#3A3A3A">Vaccination</span>]]
+|- id="Gifts for Dino"
+|Gifts for Dino
+|
+#Find 5 Moon Berries at the [[Shaman Shop]]
+#Collect harvest from [[Patch]]es 8 Times
+#Build 3 Harvest Carts
+|{{cost|exp}} 1,000<br />{{cost|feed}} 3
+|After [[Alien Shore Quests#Help is Near|<span style="color:#3A3A3A">Help is Near</span>]]
+|-
+|Sky taste
+|
+# Find 2 Moon Cocktails at [[Ancient Bar]]
+# Satisfy 5 wishes at Ancient Bar
+|{{cost|exp}} 1,000
+{{Cost|gold}} 7500
+|After gifts for Dino
+|- id="Valuable Samples"
+|Valuable Samples
+|
+#Get a Small Capsule from the [[Moon Dino]]
+#Get a Capsule from the [[Moon Dino]]
+#Get a Large Capsule from the [[Moon Dino]]
+|{{cost|exp}} 3,000<br />[[File:Dinopark.quest.png|left|30px]] 1
+|After [[Alien Shore Quests#Help is Near|<span style="color:#3A3A3A">Help is Near</span>]]
+|-
+|Celebration for Dino
+|
+# Buid 3 [[Decos#Strength Meter|Strength Meter]]
+# Buid 1 [[Decos#Gong|Gong]]
+# Build 2 [[Decos#Podium|Podium]]<nowiki/>s
+|{{cost|exp}} 1200[[File:Dino bush.PNG|left|thumb|30x30px]]1
+|After Sky Taste
+|}
+[[Category:Quests]]
+[[Category:Alien Shore]]

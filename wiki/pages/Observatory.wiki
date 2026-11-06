@@ -1,0 +1,37 @@
+'''Observatory.'''<gallery>
+ObservatoryRegular.jpg|Regular
+ObservatoryElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 55
+*[[Main Building]]: Level 11
+*{{cost|island6|35px}} [[Alien Shore Quests|Quest]] ''Find Item'' required to unlock:
+**Find 3 lens at the [[Laboratory]]
+**Find an astronomy book at the [[Hotel]]
+
+==Construction==
+*Build: {{cost|time}} 8:00:00 {{cost|food}} 1,300 {{cost|gold}} 80,000 {{cost|copper}} 300 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 16
+**Income: {{cost|happy}} 4,000 {{cost|exp}} 900
+*Elite upgrade: {{cost|gem}} 72
+**Income: {{cost|happy}} 1,200 {{cost|exp}} 500
+
+==Trivia==
+*Size: {{size|4x4}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Observatory
+|ru=Обсерватория
+|de=Observatorium
+|fr=Observatoire
+|es=Observatorio
+|it=Osservatorio
+|zh=天文台
+|ko=전망대
+|ja=観測所
+|pt=Observatório
+}}
+[[Category:Social Buildings]]

@@ -1,0 +1,75 @@
+'''Smelting Center.'''
+
+<gallery>
+SmeltingCenterRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table"
+!Level
+! colspan="3" |Cost Build/upgrade
+!Income
+|-
+|1
+|US $9.99
+|€9.89
+|{{Cost|worker|20px}} ??
+|??
+|-
+|2
+|{{Cost|gem|20px}} 50
+|
+|{{Cost|worker|20px}} ??
+|
+|-
+|3
+|{{Cost|gem|20px}} 70
+|
+|{{Cost|worker|20px}} ??
+|
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+!
+! colspan="1" scope="col" style="width:50px;" |Income
+! scope="col" style="width:45px;" align="center" |{{cost|speed up}}
+|-
+|1
+| align="right" |2:00:00
+| colspan="2" style="padding:6px 2px 6px 12px;" |No cost
+|{{Cost|copper|20px}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+|{{cost|gem}} N/A
+|-
+|2
+| align="right" |2:00:00
+| colspan="2" style="padding:6px 2px 6px 12px;" |No cost
+|{{Cost|copper|20px}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gem}} N/A
+|-
+|3
+| align="right" |2:00:00
+| colspan="2" style="padding:6px 2px 6px 12px;" |No cost
+|{{Cost|copper|20px}} 170
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 110
+|{{cost|gem}} N/A
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: ??
+
+== Localization ==
+{{L10n|en = Smelting Center|ko = |fr = fonderie}}[[Category:Resource Production]]
+[[Category:Premium Building Options]]

@@ -1,0 +1,272 @@
+<center></center>{{islands}}
+
+
+
+
+==Introduction==
+* Level required: 33
+* [[Farmer's Bay Quests]]
+
+=== Quests to unlock Farmer's Bay ===
+The following quests must be completed to unlock Farmer's Bay. They can be completed on any island.
+{| class="article-table"
+!Quest Title
+!Requirements to complete
+!Rewards
+!When it appears
+|-
+|[[File:Farmers.bay.quest|left|thumb|40x40px]]Stockpile Wood
+|
+# Stockpile {{Cost|wood}} 1,200
+# Plant Wheat in [[Patch]]es 5 times
+|{{Cost|exp}} 200
+|After reaching level 33
+|-
+|[[File:Farmers.bay.quest|left|thumb|40x40px]]Stockpile Cut Stone
+|
+# Stockpile {{Cost|cut stone}} 1,200
+# Plant Wheat in [[Patch]]es 5 times
+|{{Cost|exp}} 350
+|After stockpiling Wood
+|-
+|[[File:Farmers.bay.quest|left|thumb|40x40px]]Stockpile Food
+|
+# Stockpile {{Cost|food}} 2,000
+# Plant Wheat in [[Patch]]es 5 times
+|{{Cost|exp}} 500
+|After stockpiling Cut Stone
+|-
+|[[File:Farmers.bay.quest|left|thumb|40x40px]]Visit Farmer's Bay
+|
+# Visit Farmer's Bay
+|{{Cost|exp}} 400
+|After stockpiling Food
+|}
+
+==Initial Resources==
+* [[Main Building]]: Level 1
+* {{Cost|food}} 100
+* {{Cost|wood}} 50
+* {{Cost|worker}} 1 Villager
+* 150 [[Warehouse]] capacity
+
+==Territories==
+There are 21 territories on this island.
+[[File:Farmer_Bay_Map.png|Farmer's Bay Territories.|700px|center|link=https://static.wikia.nocookie.net/tribez/images/6/60/Farmer_Bay_Map.png/]]
+{| class="article-table"
+! align="center" |
+{{tip|#|Index}}
+!Name*
+!colspan=3|Cost: Resources
+!Cost: {{cost|gem}}
+|-
+| align="center" |1
+|trouting Hut Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 45
+|style="padding:6px 2px;"|
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 90
+|-
+| align="center" |2
+|Garden Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 135
+|style="padding:6px 2px;"|{{cost|trout}} 135
+|style="padding:6px 2px 6px 12px;"|{{cost|juice}} 35
+|{{cost|gem}} 120
+|-
+| align="center" |3
+|Pineapple Bush Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 20
+|style="padding:6px 2px;"|{{cost|trout}} 16
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 120
+|-
+| align="center" |4
+|Mango Tree Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 540
+|style="padding:6px 2px;"|{{cost|trout}} 540
+|style="padding:6px 2px 6px 12px;"|{{cost|juice}} 170
+|{{cost|gem}} 120
+|-
+| align="center" |5
+|Mammoth Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 60
+|style="padding:6px 2px;"|{{cost|trout}} 65
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 120
+|-
+| align="center" |6
+|Cherry Tree Area
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 1,000
+| style="padding:6px 2px;" |{{cost|trout}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 315
+|{{cost|gem}} 120
+|-
+| align="center" |7
+|House on Piles Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 300
+|style="padding:6px 2px;"|{{cost|trout}} 300
+|style="padding:6px 2px 6px 12px;"|{{cost|juice}} 80
+|{{cost|gem}} 120
+|-
+| align="center" |8
+|Berry Bush Area (South of Area 7)
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2,355
+| style="padding:6px 2px;" |{{cost|trout}} 2,265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1,450
+|{{cost|gem}} 140
+|-
+| align="center" |9
+|Dairy Farm Area
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2,355
+| style="padding:6px 2px;" |{{cost|trout}} 2,265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1,450
+|{{cost|gem}} 130
+|-
+| align="center" |10
+|Fogged Area (Right beside Ancient Market)
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 2,265
+|style="padding:6px 2px;"|{{cost|trout}} 2,355
+|style="padding:6px 2px 6px 12px;"|{{cost|juice}} 1,000
+|{{cost|gem}} 120
+|-
+| align="center" |11
+|Idol Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} 1,100
+|style="padding:6px 2px;"|{{cost|trout}} 1,100
+|style="padding:6px 2px 6px 12px;"|{{cost|juice}} 630
+|{{cost|gem}} 120
+|-
+| align="center" |12
+|Silkwormfarm Area
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2,355
+| style="padding:6px 2px;" |{{cost|trout}} 2,265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1,450
+|{{cost|gem}} 150
+|-
+| align="center" |13
+|Berry Bush Area (East of Area 11)
+| style="padding:6px 2px 6px 12px;" |{{cost|silk}} 660
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1950
+|{{cost|gem}} 150
+|-
+| align="center" |14
+|Spinnery Area
+| style="padding:6px 2px 6px 12px;" |{{cost|silk}} 1780
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 2700
+|{{cost|gem}} 200
+|-
+| align="center" |15
+|''Area 15'' {South of Area 14)
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2355
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1450
+|{{cost|gem}} 150
+|-
+| align="center" |16
+|Flaming Tree Area
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2355
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1450
+|{{cost|gem}} 150
+|-
+| align="center" |17
+|Rice Field Area
+|style="padding:6px 2px 6px 12px;"|{{cost|ostrich}} ??
+|style="padding:6px 2px;"|{{cost|trout}} ??
+|style="padding:6px 2px 6px 12px;"|{{cost|juice}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |18
+|Fogged Area (North of Area 16)
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2355
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1450
+|{{cost|gem}} 150
+|-
+| align="center" |19
+|''Area 19'' (East of Area 18)
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 630
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1450
+|{{cost|gem}} 150
+|-
+| align="center" |20
+|Idol Area (North of Area 14)
+| style="padding:6px 2px 6px 12px;" |{{cost|ostrich}} 2355
+| style="padding:6px 2px;" |{{cost|trout}} 2265
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1450
+|{{cost|gem}} 150
+|-
+| align="center" |21
+|Wonder Tree Area
+| style="padding:6px 2px 6px 12px;" |{{cost|milk}} 630
+| style="padding:6px 2px;" |{{cost|trout}} 3000
+| style="padding:6px 2px 6px 12px;" |{{cost|juice}} 1950
+|{{cost|gem}} 170
+|}
+
+==Indigenous Spawning Debris==
+<gallery orientation="square" widths="120" hideaddbutton="true">
+chop.down.trees.quest.png|Forest Fruit Trees
+bushes.clearing.quest.png|Wild Bush
+big.tree.quest.png|Big Tree<br />(does not respawn after chop down)
+pick.berries.quest.png|Wild Berry Bushes
+</gallery>
+
+==Basic Monuments==
+
+==Advanced Monuments==
+<gallery orientation="square" widths="120" hideaddbutton="true">
+Ancient.market.quest.png|Ancient Market|link=Ancient Market
+</gallery>
+
+==Wonders==
+<gallery navigation="true" widths="120" orientation="square">
+Mammoth.quest.2.PNG|Mammoth|link=Mammoth
+Wonder Tree.png|Wonder Tree|link=Wonder Tree
+</gallery>
+
+==Trivia==
+* Bushes may cost 30 food to remove and gives {{Cost|exp}} 1 when removed.
+* Some purchased buildings like [[Grocery Store]] are only available on this island.
+* This island is exclusively different from other islands because most house, production, and trade buildings are not available here.
+* You cannot ship food to this island.
+* Added within [[December 2014 Update]]
+* It is the only island that allows you to build certain buildings, like:
+** [[Ostrich Farm]]
+** [[Fishing Hut]]
+** [[Grocery Store]]
+** [[Silkworm Farm]]
+** [[Dairy Farm]]
+** [[Spinnery]]
+** [[Pineapple Bush]]
+** [[Cherry Tree]]
+** [[Garden]]
+** [[Mango Tree]]
+** [[Sheep Farm]]
+
+== Strategies ==
+* This island takes a lot of time to develop, and neighbors are required to move on on this island.
+* Most people asked how to get amber and Mammoth. To get those complete add neighbors quest.
+* Note that Forester's Hut, Quarry and most of trade and production is unavailable here, so prepare your airships!
+* You must have availed House on Piles or Amber Palace to develop this land, so early Chiefs are misunderstood if they did not know how to move on this island.
+* Development and Expansion requires a lot of ostrich eggs and fish. Much faster with upgraded Ancient Market, but only upgrade Market AFTER you've established resource production capable of supporting it from the other islands.
+* You can also check this page: [[Moving forward on Farmers Bay]]
+
+==Localization==
+{{l10n
+|en=Farmers Bay
+|ru=
+|de=Bucht der urbaren Erde
+|fr=Baie du Fermier
+|es=Bahia de los Granjeros
+|it=Baia del contadino
+|zh=渔夫海湾
+|ko=농부의 만
+|ja=
+|pt=
+}}
+[[Category:Farmer's Bay]]

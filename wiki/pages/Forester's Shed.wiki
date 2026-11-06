@@ -1,0 +1,237 @@
+'''Forester's Shed. '''Restore this wonder on the [[Island of the Ancients]]
+
+== Gallery ==
+<gallery width="250" orientation="[right]">
+ForesterShed.burnt.png|Burnt Forester's Shed
+ForesterShed.png|Restored Forest Shed
+</gallery>
+
+==Introduction==
+*A burnt Forester's Shed can be found on [[Island of the Ancients]],on Mysterious Woods Territory (n°25)
+*It allows to exchange [[Sakura]] items for Boosters which will reduce the time required to complete exploration or research, construction or deals.
+*Dedicated quest are [[Sakura Update 2018|here]].
+==Requirements==
+*[[Level]]: 9
+*[[Main Building]] Level: 1
+*Starts off with needing to expand to the area 25 ( Cost: {{cost|gold}}6000 [[File:Complex_lens.png|25px]]25 [[File:Glass_dust.png|25px]]40) called Mysterious Woods Territory
+*You must accomplish the quest [[Sakura Update 2018#A little magic|<span style="color:#3A3A3A">'''A little magic'''</span>]] before restoring it.
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="85px" |Stage [[File:StepProgress.png|x15px]]
+! width="50px" |{{cost|time}}
+! colspan="4" width="210px" |Forester's Shed Restoration Cost
+! colspan="1" width="49px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+|Phase 1-5
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|wood}} 200
+| style="padding:6px 2px;" |{{Cost|sakura sprout}} 6
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ???
+|{{cost|gem}} ???
+|}
+Note: Restoration progress is indicated by a set of five small circles above the Forest Shelter. They can be hard to see and may only be displayed while a restoration stage is underway or if you click on the Forester's Shed..
+
+== Construction ==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="43px" align="center" |{{cost|time}}
+! colspan="4" width="211px" |Upgrade Cost
+! colspan="2" width="88px" |Income
+! width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |2
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 350
+| style="padding:6px 2px;" |{{cost|sakura sprout}} 30
+| style="padding:6px 2px;" |{{cost|sakura flower}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 60
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 0
+|{{cost|gem}} 6
+|-
+| align="center" |3
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 350
+| style="padding:6px 2px;" |{{cost|sakura blossoms}} 40
+| style="padding:6px 2px;" |{{cost|ripe cherry}} 8
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ???
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ???
+|{{cost|gem}} ??
+|}
+Elite : cost {{cost|gem}} 50 : reduces the duration of deals  by 30%.
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="92px" |Cost
+!Income
+! width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Pixie Crate
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sakura sprout}} 5
+| style="padding:6px 12px 6px 2px;" |{{Cost|sakura flower}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|Pixie Crate
+|{{cost|gem}} 17
+|-
+| align="center" |2
+|Pixie Casket
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|sakura sprout}} 10
+| style="padding:6px 12px 6px 2px;" |{{Cost|sakura blossoms}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|Pixie Casket
+|{{cost|gem}} 33
+|-
+| align="center" |3
+|Pixie Chest
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|sakura flower}} 16
+| style="padding:6px 12px 6px 2px;" |{{cost|ripe cherry}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|stone}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+|Pixie Chest
+|{{cost|gem}} 44
+|}
+
+=== Pixie Container Contents ===
+
+Pixie containers are filled with a new set of boosters which will reduce the time required to complete various tasks in the game. The contents of a container is random with a wide variety of boosters which come in three different types and four different sizes (amount of time reduced).. All boosters are stored in your backpack.
+
+'''Construction Boosters:''' These items will speed up the completion of building construction or upgrades.
+
+'''Deal Boosters:''' The items will speed up the completion of deals in your production or commerce buildings.
+
+'''Research Boosters:''' These items will speed up the completion of researching [[anomalies]] including the [[Mysterious Cave]], [[Airplane]], [[UFO]], and also exploration of new territories.
+
+Pixie containers typically have about a half-dozen different varieties of boosters. The following table summarizes the details provided in the game for each type of container.
+
+{| class="article-table"
+!Type
+!Size
+(minutes)
+![[File:Pixie Crate.png|centre|thumb|40x40px]]
+![[File:Pixie Casket.png|centre|thumb|40x40px]]
+![[File:Pixie Chest.png|centre|thumb|40x40px]]
+|-
+!
+Construction
+!
+5
+|5-10
+|12-30
+|20-45
+|-
+! rowspan="3" |[[File:Construction.Booster.quest.png|centre|thumb|81x81px]]
+!15
+|4-8
+|7-20
+|10-25
+|-
+!30
+|2-6
+|5-12
+|7-15
+|-
+!60
+|2-5
+|3-10
+|5-10
+|-
+!
+!
+|
+|
+|
+|-
+!
+Deal
+!
+5
+|8-20
+|15-45
+|20-50
+|-
+! rowspan="3" |[[File:Deal.booster.quest.png|centre|thumb|80x80px]]
+!
+15
+|5-10
+|10-25
+|15-30
+|-
+!
+30
+|4-8
+|7-15
+|10-20
+|-
+!
+60
+|2-7
+|5-12
+|7-15
+|-
+!
+!
+|
+|
+|
+|-
+!
+Research
+!
+5
+|2-7
+|5-10
+|10-15
+|-
+! rowspan="3" |[[File:Research.booster.quest.png|centre|thumb|80x80px]]
+!
+15
+|2-5
+|4-7
+|7-12
+|-
+!
+30
+|1-3
+|3-5
+|5-7
+|-
+!
+60
+|1-3
+|2-4
+|3-6
+|}
+
+=== How to Use Boosters ===
+To use a booster simply click on a building or location which where construction a deal or research is in progress. A dialog will display which should have two options for making it complete faster. The top option will be to use gems to finish it immediately. The bottom option will either be to watch a video or to use a booster. Not all platforms have the video option! If your platform does have videos as an option you will have to watch a video before you can use a booster. After watching the video you will see the boosters. There is a short waiting period of 5-10 minutes before you will be able to watch another video and during this time you will be able to see the boosters.
+
+To apply a booster just click on the size you wish to use. It will immediately reduce the time remaining for the task. You can use as many or few boosters as you wish.
+
+==Trivia==
+*Size: {{size|3x3}}
+*When you tap on uncompleted '''Forester's Shed''' a set of stone indicators will appear with each phase represented above the building.
+**[[File:StepProgress_green.png|link=]] Complete [[File:StepProgress_blue.png|link=]] In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+*Can be found on: {{cost|island1|50px}}
+*This unit is not movable.
+*Elite upgrade costs {{cost|gem}} 50 and reduces deal time by 30%.
+
+==Localization==
+{{l10n
+|en=Forester's Shed
+|fr=Abri forestier
+}}
+[[Category:Island of the Ancients]]
+[[Category:Advanced Monument]]
+[[Category:Update]]

@@ -1,0 +1,146 @@
+'''Nacre House.''' Houses made of nacre are not only solid but also very beautiful. Their exotic shape is another sign of distinction. Adds 3 villagers.<gallery width="250" orientation="[right]">
+NacreHouseLevel1.jpg|Level 1
+NacreHouseLevel2.jpg|Level 2
+NacreHouseLevel3.jpg|Level 3
+NacreHouseLevel4.png|Level 4
+</gallery>
+
+==Requirements==
+*[[Level]]: 29
+*[[Main Building]]: Level 8
+*quest to unlock : "[[Nacre Update 2017#Infinite Perfection|Infinite Perfection]]" : 
+*# Find 7 chalk at Dino's Lair
+*# Harvest 10 wood resin by cutting down trees
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:225px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:145px;" |Income
+! scope="col" style="width:37px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|nacre}} 900
+| style="padding:6px 2px;" |{{cost|gold}} 4,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px;" |{{cost|nacre}} 700
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 280
+| style="padding:6px 2px;" |{{cost|exp}} 100
+|
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 850
+| style="padding:6px 2px;" |{{cost|nacre}} 800
+| style="padding:6px 2px;" |{{cost|gold}} 3,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 440
+| style="padding:6px 2px;" |{{cost|exp}} 125
+|
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,100
+| style="padding:6px 2px;" |{{cost|nacre}} 1,200
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 650
+| style="padding:6px 2px;" |{{cost|exp}} 150
+|
+|{{cost|gem}} 6
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:60px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:73px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 180
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 75
+|{{cost|gold}} 30/hr
+|-
+| align="center" |2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 280
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 46.7/hr
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 440
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 125
+|{{cost|gold}} 73.3/hr
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 650
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|gold}} 108.3/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Nacre House
+|ru=
+|de=Perlmutthaus
+|fr=Maison en nacre
+|es=Casa de nácar
+|it=Casa madreperla
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Houses]]

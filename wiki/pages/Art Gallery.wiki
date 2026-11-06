@@ -1,0 +1,38 @@
+'''Art Gallery.''' This exhibition improves the view and slakes one's thirst for beauty.<gallery width="250" orientation="[right]">
+ArtGalleryRegular.jpg|right|Regular
+ArtGalleryElite.jpg|right|Elite
+ArtGalleryExclusive.png|right|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 21
+*[[Main Building]]: Level ??
+*Quest to complete:
+**[[File:Art.gallery.pre.quest.png|40x40px]] ''[[Rainbow Update 2017#Special Contents|<span style="color:#3A3A3A">'''Special Contents'''</span>]]'' on {{cost|island2|30px}}
+***Find 6 Pallets in the [[Stone Processing Mill]]
+***Find 7 Oil Paints in the [[Mysterious Cave]]<br />''(These tasks can by completed on all islands)''
+
+==Construction==
+*Build: {{cost|time}} 2:00:00 {{cost|food}} 500 {{cost|gold}} 25,000 {{cost|frrainbow}} 750 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 4
+**Income: {{cost|happy}} 1,000 {{cost|exp}} ??
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Art Gallery
+|ru=
+|de=Kunstgalerie
+|fr=Galerie d'art
+|es=Galeria de arte
+|it=Galleria d'arte
+|zh={{tip|画廊|Huàláng}}
+|ko=화랑
+|ja=
+|pt=
+}}
+[[Category:Rainbow Update 2017]]
+[[Category:Social Buildings]]

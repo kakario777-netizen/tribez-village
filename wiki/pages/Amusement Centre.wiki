@@ -1,0 +1,287 @@
+'''Amusement Centre.''' Garfield's gift to the Tribezmen !
+
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" |Build Cost
+!Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |0:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |2
+| align="right" |30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |3
+| align="right" |1:30:00
+| style="padding:6px 2px;" | {{cost|garfcoin}} 120
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |4
+| align="right" |1:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 135
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |5
+| align="right" |1:30:00
+| style="padding:6px 2px;" |{{Cost|garfcoin}} 150 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |6
+| align="right" |1:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 175 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |7
+| align="right" |1:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 200 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |8
+| align="right" |2:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 225 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |9
+| align="right" |2:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 250 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |10
+| align="right" |2:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 275 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |11
+| align="right" |2:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 300 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |12
+| align="right" |2:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 325 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |13
+| align="right" |2:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 350 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |14
+| align="right" |3:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 375 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |15
+| align="right" |3:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 400 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |16
+| align="right" |4:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 450 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |17
+| align="right" |4:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 500 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |18
+| align="right" |5:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 850 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |19
+| align="right" |5:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 1000 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |20
+| align="right" |6:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 1250 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |21
+| align="right" |6:30:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 1500 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |22
+| align="right" |7:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 1750 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |23
+| align="right" |8:00:00
+| style="padding:6px 2px;" |{{cost|garfcoin}} 2000 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 9 
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |24
+| align="right" |
+| style="padding:6px 2px;" |{{cost|garfcoin}} 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 
+| align="left" |{{Cost|garfpaper}}
+|-
+| align="center" |25
+| align="right" |
+| style="padding:6px 2px;" |{{cost|garfcoin}} 
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 
+| align="left" |{{Cost|garfpaper}}
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! scope="col" style="width:77px;" |Income
+! scope="col" style="width:71px;" |Earn Rate*
+! scope="col" style="width:45px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}}10k
+|15,000
+|
+|-
+| align="center" |2
+|Standard
+| align="right" |50:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}}  150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}}30k
+|18,000
+|
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}}  300
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}}60k
+|13,333
+|
+|-
+| align="center" |4
+|Long-Term
+| align="right" |3:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}}  600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}}120k
+|8.571
+|
+|-
+| colspan="8" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|??
+|??
+|-
+| align="center" |2
+|??
+|??
+|-
+| align="center" |3
+|??
+|??
+|-
+| align="center" |4
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|4x4}}
+*Maximum number : 1 
+*Available on these islands: {{cost|island1|30px}}  {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Amusement Centre
+|ru=
+|de=
+|fr=Centre de divertissement
+|es=
+|it=
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Trade Buildings]]
+[[Category:Events]]

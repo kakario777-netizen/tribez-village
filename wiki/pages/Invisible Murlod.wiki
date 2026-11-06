@@ -1,0 +1,8 @@
+[[File:Invisible_murlod.PNG|125px|right]]
+
+These invisible murlods appear on the [[Ancestors' Atoll]] and [[Murlod Island]].  Though they frighten idle {{cost|worker}} workers they seem to cause no other trouble or damage (such as starting fires and looting).
+
+==Dispersal==
+*They do not respond to Dinos or disperse through payment.
+*May be dispersed by [[Defensive Tower|Guard Towers]] and pay out {{cost|gem}} 20 and {{cost|gold}} 20
+[[Category:NPC]]

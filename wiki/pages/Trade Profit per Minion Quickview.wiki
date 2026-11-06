@@ -1,0 +1,407 @@
+Use this page to find out how to make the most coin based on how long you will be away from the game. Based on the data from the [[Trade Deals Quickview]] page.
+
+Buildings that generate coin from resources <s>are not included.</s> Will be updated as of 2025
+==8 Hours==
+{| class="sortable article-table" border="0" cellpadding="1" cellspacing="1" style="width: 500px;"
+|-
+! scope="col" |{{cost|gold}} profit / {{cost|worker}}
+! scope="col"|Trade Building
+! scope="col"|Deal
+!Gem, Unique or Trade
+|-
+| style="text-align:right;"|Infinite
+|[[DinoPark]]
+|Long
+|Gem
+|-
+| style="text-align:right;"|8,000
+|[[Dojo]]
+|Long
+|Gem
+|-
+| style="text-align:right;"|5,500
+|[[Winter Tree]]
+|Lengthy
+|Unique
+|-
+| style="text-align:right;"|3,750
+|[[Restaurant]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|3,667
+|[[Spa]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|3,667
+|[[Pioneer Mountain]]
+|Standard
+|
+|-
+| style="text-align:right;"|3,400
+|[[Laundromat]]
+|Long
+|Trade
+|-
+| style="text-align:right;"|3,333
+|[[Alchemist Pit]]
+|Standard
+|
+|-
+| style="text-align:right;"|3,333
+|[[Dino Coaster]]
+|Long
+|Trade
+|-
+| style="text-align:right;"|3,250
+|[[Stone Guardian]]
+|Standard
+|
+|-
+| style="text-align:right;"|2,833
+|[[Light House]]
+|Standard
+|
+|-
+| style="text-align:right;"|2,750
+|[[Broken Idol]]
+|Standard
+|
+|-
+| style="text-align:right;"|2,750
+|[[Coliseum]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|2,750
+|[[Volleyball Court]]
+|Long
+|Trade
+|-
+| style="text-align:right;"|2,500
+|[[Big Bath House]]
+|Standard
+|
+|-
+| style="text-align:right;"|2,500
+|[[Circus]]
+|Standard
+|
+|-
+| style="text-align:right;"|2,400
+|[[Theater]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|2,250
+|[[Stonehenge]]
+|Standard
+|
+|-
+| style="text-align:right;"|2,250
+|[[Athletes' Arena]]
+|Lengthy
+|
+|-
+| style="text-align:right;"|1,750
+|[[Hotel]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|1,500
+|[[Trading Post]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|1,333
+|[[Shaman Shop]]
+|Long
+|Trade
+|-
+| style="text-align:right;"|1,250
+|[[Stonehenge]]
+|Quick
+|
+|-
+| style="text-align:right;"|1,000
+|[[Sweets Shop]]
+|Long
+|Trade
+|-
+| style="text-align:right;"|1,000
+|[[Sweets Shop]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|750
+|[[Dino's Lair]]
+|Long
+|Trade
+|-
+| style="text-align:right;"|700
+|[[Bathhouse]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;"|650
+|[[Trampoline]]
+|Long
+|
+|-
+| style="text-align:right;"|300
+|[[Ancient Bar]]
+|Long
+|Trade
+|}
+
+==2 Hours==
+Needs updating. 
+{| class="sortable article-table" border="0" cellpadding="1" cellspacing="1" style="width: 500px;"
+|-
+! scope="col" |{{cost|gold}} profit / {{cost|worker}}
+! scope="col" |Trade Building
+! scope="col" |Deal
+!Gem, Unique or Trade
+|-
+| style="text-align:right;" |Infinite
+|[[DinoPark]]
+|Standard
+|
+|-
+| style="text-align:right;" |5,500
+|[[Dojo]]
+|Standard
+|
+|-
+| style="text-align:right;" |2,500
+|[[Restaurant]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |1,200
+|[[Dino Coaster]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |2,333
+|[[Spa]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |2,000
+|[[Rocket]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;" |2,000
+|[[Alchemist Pit]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |2,000
+|[[Pioneer Mountain]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |917
+|[[Volleyball Court]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |875
+|[[Coliseum]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |1,750
+|[[Stone Guardian]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,500
+|[[Broken Idol]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,500
+|[[Light House]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,500
+|[[Winter Tree]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,333
+|[[Big Bath House]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,333
+|[[Circus]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,333
+|[[Hotel]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,250
+|[[Stonehenge]]
+|Quick
+|Unique
+|-
+| style="text-align:right;" |1,250
+|[[Laundromat]]
+|Standard
+|Trade
+|-
+|1,250
+|[[Restaurant]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |1,250
+|[[Theater]]
+|Quick
+|Trade
+|-
+| style="text-align:right;" |1,000
+|[[Sweets Shop]]
+|Long
+|Trade
+|-
+| style="text-align:right;" |1,000
+|[[Trading Post]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |900
+|[[Shaman Shop]]
+|Standard
+|Trade
+|-
+| style="text-align:right;" |900
+|[[Athletes' Arena]]
+|Standard
+|
+|-
+| style="text-align:right;" |700
+|[[Bathhouse]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;" |650
+|[[Trampoline]]
+|Long
+|
+|-
+| style="text-align:right;" |500
+|[[Dino's Lair]]
+|Lengthy
+|Trade
+|-
+| style="text-align:right;" |300
+|[[Ancient Bar]]
+|Long
+|Trade
+|}
+
+== 1 Hour ==
+Under Construction, March 6th, 2025
+{| class="sortable article-table" border="0" cellpadding="1" cellspacing="1" style="width: 500px;"
+|-
+! scope="col" |{{cost|gold}} profit / {{cost|worker}}
+! scope="col" |Trade Building
+! scope="col" |Deal
+|-
+| style="text-align:right;" |4,000
+|[[DinoPark]]
+|Quick
+|-
+| style="text-align:right;" |4,500
+|[[Dojo]]
+|Quick
+|-
+| style="text-align:right;" |2,000
+|[[Laundromat]]
+|Quick
+|-
+| style="text-align:right;" |1,625
+|[[Restaurant]]
+|Quick
+|-
+| style="text-align:right;" |2,200
+|[[Dino Coaster]]
+|Quick
+|-
+| style="text-align:right;" |1,500
+|[[Spa]]
+|Quick
+|-
+| style="text-align:right;" |3,000
+|[[Rocket]]
+|Quick
+|-
+| style="text-align:right;" |
+|[[Alchemist Pit]]
+|
+|-
+| style="text-align:right;" |2,000
+|[[Pioneer Mountain]]
+|Quick
+|-
+| style="text-align:right;" |1,167
+|[[Volleyball Court]]
+|Quick
+|-
+| style="text-align:right;" |1,125
+|[[Coliseum]]
+|Quick
+|-
+| style="text-align:right;" |
+|[[Hotel]]
+|
+|-
+| style="text-align:right;" |
+|[[Theater]]
+|
+|-
+| style="text-align:right;" |
+|[[Sweets Shop]]
+|
+|-
+| style="text-align:right;" |
+|[[Trading Post]]
+|
+|-
+| style="text-align:right;" |
+|[[Shaman Shop]]
+|
+|-
+| style="text-align:right;" |
+|[[Athletes' Arena]]
+|
+|-
+| style="text-align:right;" |
+|[[Bathhouse]]
+|
+|-
+| style="text-align:right;" |
+|[[Trampoline]]
+|
+|-
+| style="text-align:right;" |
+|[[Dino's Lair]]
+|
+|-
+| style="text-align:right;" |
+|[[Ancient Bar]]
+|
+|}
+
+== Localization ==
+{{L10n|en = Trade Profit per Minion Quickview|fr = Commerce Vue d'ensemble des revenus selon le temps}}[[Category:Trade Buildings]]

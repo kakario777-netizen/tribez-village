@@ -1,0 +1,38 @@
+'''Curia.'''<gallery>
+CuriaRegular.jpg|Regular 
+CuriaElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 58
+*[[Main Building]]: Level 11
+*{{cost|island7|35px}} [[Piedmont Lands Quests|Quest]] ''Find Item'' required to unlock: Symbols of Power and Law
+**Find 3 code of law at the [[Marble Processing Mill]]
+**Find 2 keys of the town at the [[Laboratory]]
+**Find a symbol of power at the [[Coliseum]]
+
+==Construction==
+*Build: {{cost|time}} 9:00:00 {{cost|food}} 1,500 {{cost|gold}} 100,000 {{cost|paint}} 450 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 18
+**Income: {{cost|happy}} 5,000 {{cost|exp}} 1,000
+*Elite upgrade: {{cost|gem}} 85
+**Income: {{cost|happy}} 1,500 {{cost|exp}} 500
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Curia
+|ru=Курия
+|de=Kurie
+|fr=Curie
+|es=Curia
+|it=Curia
+|zh=元老院
+|ko=교황청
+|ja=元老院
+|pt=Cúria
+}}
+[[Category:Social Buildings]]

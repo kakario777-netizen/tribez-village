@@ -1,0 +1,38 @@
+'''Rice Field''' produces {{cost|food}} Food. (rice)
+
+<gallery>
+RiceFieldRegular.png|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]:  11
+*[[Main Building]]: Level ?
+
+==Cost==
+*{{cost|gem}} 45
+
+==Income==
+*{{cost|food}} 50 and {{cost|exp}} 7 every 30:00. 
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 1
+
+==Trivia==
+*Size: {{Size|1x1}}
+*Build Time: ??
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{Cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Rice Field
+|ru=
+|de=Reisfeld
+|fr=Rizière
+|es=Campo de arroz
+|it = Risaia
+|zh={{tip|稻田|Dàotián}}
+|ko=논
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]

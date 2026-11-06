@@ -1,0 +1,154 @@
+'''Laundromat.''' Washing and dry cleaning will restore clothes their former freshness. A lucrative offer!
+<gallery width="250" orientation="[right]">
+LaundromatRegularOnDeal.jpg|right|Regular on Deal
+LaundromatEliteOnDeal.jpg|right|Elite on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 57
+*[[Main Building]]: Level 12
+*{{cost|island7|35px}} [[Piedmont Lands Quests|Quest]] ''Find Item'' required to unlock:
+**Find a Washboard at the [[Marble Processing Mill]]
+**Find 2 Troughs at the [[Lumber Mill]]
+**Find 3 Bleaches at the [[Laboratory]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:220px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:100px;"|Income
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|paint}} 300
+|style="padding:6px 2px;"|{{cost|gold}} 120k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|align=left|{{cost|exp}} 600 {{cost|happy}} 500
+|align=left|{{cost|gem}} 24
+|-
+|align=center|2
+|align=right|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|paint}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 40k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} 20 {{cost|exp}} 20
+|align=left|{{cost|gem}} 2
+|-
+|align=center|3
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|paint}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 80k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 4
+|-
+|align=center|4
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|paint}} 400
+|style="padding:6px 2px;"|{{cost|gold}} 140k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|align=left|{{cost|gold}} ?? {{cost|exp}} ??
+|align=left|{{cost|gem}} 16
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:78px;"|Earn Rate
+! align=center scope="col" style="width:45px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 6k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 900
+|{{cost|gold}} 14,000/hr
+|{{cost|gem}} 177
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 12k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 22k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 11,000/hr
+|{{cost|gem}} 222
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 17k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 7,500/hr
+|{{cost|gem}} 288
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 37k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,700
+|{{cost|gold}} 4,625/hr
+|{{cost|gem}} 380
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|??
+|-
+|align=center|2
+|??
+|??
+|-
+|align=center|3
+|??
+|??
+|-
+|align=center|4
+|??
+|??
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*This building does not generate [[wishes]].
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en = Laundromat
+|ru = Прачечная
+|de = Waschsalon
+|fr = Laverie
+|zh = {{tip|自助洗衣房|Zìzhù xǐyīfáng}}
+|ko = 빨래방
+|es = Lavanderia|it = Lavanderia automatica}}
+[[Category:Trade Buildings]]

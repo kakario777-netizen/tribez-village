@@ -1,0 +1,34 @@
+'''Treasure Hunters House''' produces various items. <gallery>
+TreasureHuntersHouseRegular.jpg|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: Level ??
+
+==Cost==
+This building costs real money. 
+* U.S. $5.00
+
+==Income==
+*Deal:  {{cost|food}} 350  {{cost|worker}} 10 {{cost|time}} 20:00
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 3
+
+This building returns 2 chests with various rewards in them.
+
+It drops a single gem about 1 in 8 runs, 1-5 gem shards about 9 times out of 10, and some coins.  Decorations are also dropped, and have included: Pretty Flowerbed, Star Tile, Woman with Statue, White Flower, Horizontal Expensive Fence, Vertical Expensive Fence, Dino Bush, Vase, and Gargoyle.
+
+==Trivia==
+*Size: {{Size|2x2}}
+
+==Localization==
+{{l10n
+|en=Treasure Hunters House
+|ru=Дом кладоискателя
+|de=
+|fr=maison du chercheur de trésors
+|es=
+|it=
+|pt=
+}}
+[[Category:Premium Building Options]]

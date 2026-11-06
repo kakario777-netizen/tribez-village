@@ -1,0 +1,370 @@
+Please find below the list of quests in chronological order. Please also note this page is based on the windowsapp version and will vary slightly in order and events across the multiple platforms and versions. In addition the base is a French version.
+
+See [[Competitions|'''Here''']] for all others you're locking for about Dino's Competitions.
+
+== On Island of the Ancients ==
+{| class="article-table"
+!
+Quest Icon
+!Title
+!Requirements to Complete
+!Rewards
+!When it appears
+|-
+|[[File:Snowman.Competition.quest|thumb|51x51px]]
+|
+Treasure of the snow dino
+|
+# Start a [[Dino Snowman Competition]]
+# Find a Treasure in a Dino Snowman Competition
+|{{Cost|exp}} 350
+{{Cost|snowflake}} 2
+|
+When level 24 is reached
+|-
+|[[File:Snowfortress.quest|thumb|50x50px]]
+|Display of Wealth
+|Build a [[Decos#Snow Fortress|Snow Fortress]] ([[Decos#Decorations, Resource Cost|deco]])
+|{{Cost|exp}} 1000
+
+{{Cost|gold}} 5000
+|When level 23 is reached
+|-
+|[[File:Snowdino.quest|thumb|50x50px]]
+|Jamboa's Present
+|Complete 5 [[Dino Snowman Competition]]s at your neighbors.
+|{{Cost|exp}} 1500
+
+{{Cost|	feed}} 10
+
+{{Cost|gem}} 1
+|When level 23 is reached
+|-
+|[[File:Snowflake.quest|thumb|50x50px]]
+|Stocks for Spirits
+|Store {{Cost|snowflake}} 700
+|{{Cost|exp}} 500
+
+{{Cost|gold}} 3000
+|??
+|-
+|[[File:Fire Moutain Competition.quest|thumb|50x50px]]
+|Jamboa Gift
+|Finish 4 [[Fire Mountain Competition]]s by neighbours
+|{{Cost|exp}} 1500
+
+{{Cost|	feed}} 5
+|When Jamboa gift with dino snowman is finished
+|-
+|[[File:Fruit.gift.quest.png|thumb|50x50px]]
+|Display of wealth
+|Build 1 [[Decos#Fruity Gift|Fruity Gift]]
+|{{Cost|exp}} 1000
+
+{{Cost|gold}} 5000
+|When Jamboa Gift with fire moutain appear
+|-
+|[[File:Spring.Garden.quest|thumb|50x50px]]
+|Jamboa Gift
+|Finish 3 [[Spring Garden  Competition|Spring Garden Competitions]] by neighbours
+|{{Cost|exp}} 1500
+
+{{Cost|	feed}} 10
+
+{{Cost|gem}} 1
+|When Jamboa Gift with Fire Moutain is finished
+|-
+|[[File:Blooming.bush.quest.png|thumb|50x50px]]
+|Display of wealth
+|Plant a [[Decos#Blooming Bush|Blooming Bush]]
+|{{Cost|exp}} 1000
+
+{{Cost|gold}} 5000
+|When Jamboa Gift with fire moutain appear
+|-
+|[[File:Ice.key;quest|thumb|50x50px]]
+|Treasure of the Dino Snowman
+|
+# collect 5 [[resources#Ice Key|Ice Keys]]
+# Open 1Treasure in Dino Snowman Competition
+# Finish a [[Dino Snowman Competition]] by neighbour
+|{{Cost|exp}} 300
+
+{{Cost|	dino egg}}1
+
+{{Cost|mittens}} 2
+|After Treasure of a Snow dino
+|-
+|[[File:Dino.Chest.quest|thumb|50x50px]]
+|Fire Treasure
+|Open 1Treasure in [[Fire Mountain Competition|Fire Moutain Competition]]
+|{{Cost|exp}} 300
+
+{{Cost|	cig lighter}} 4
+|After treasure of the Dino Snowman
+|-
+|[[File:Dino.Chest.quest|thumb|50x50px]]
+|Adventure Time
+|
+#Open 1 treasure in [[Spring Garden Competition]]
+#Finish 1 [[Spring Garden  Competition|Spring Garden Competition]]
+#Finish 1 [[Spring Garden  Competition|Spring Garden Competitions]] by neighbours
+|
+{{Cost|exp}} 300
+
+{{Cost|	lily valley}}2
+|After Fire treasure 
+|-
+|[[File:Snowdino.up.quest|thumb|51x51px]]
+|The call to friends (part 1)
+|Finish 1 Dino Snowman Competition
+|{{Cost|exp}} 1500
+{{Cost|	feed}} 5
+|After Stocks for Spirits
+|-
+|[[File:Fire.Mountain.Competition.up.quest|thumb|51x51px]]
+|The call to friends (part 2)
+|Finish 2 [[Fire Mountain Competition]]s
+|{{Cost|exp}} 1200
+{{Cost|	feed}} 5
+|After part 1
+|-
+|[[File:Spring.Garden.up.quest|thumb|50x50px]]
+|The call to friends (part 3)
+|Finish 3 [[Spring Garden  Competition|Spring Garden Competition]]
+|{{Cost|exp}} 1200
+{{Cost|	feed}} 5
+|After part 2
+|-
+| rowspan="2" |[[File:Dino.Chest.quest|thumb|50x50px]]
+| rowspan="2" |Rich rhymes
+|
+* Open 1 Dino's treasure in [[Dino Snowman Competition]]
+* Open 1 Dino's treasue in [[Fire Mountain Competition]]<nowiki/>s
+* open a Dino's treasure in [[Spring Garden  Competition|Spring Garden Competition]]
+|{{Cost|exp}} 300
+{{Cost|clover}} 2
+|After Adventure Time
+|-
+| colspan="3" |''This quest is presented on all the islands''
+|-
+|[[File:Lake.quest.png|thumb|50x50px]]
+|Marvelous tank
+|
+* Create a [[Decos#Lake|Lake]]
+* Plant a [[Decos#Blooming Bush|Blooming Bush]]
+|{{Cost|gold}} 1000
+{{Cost|exp}} 300
+|After The call to friends
+|-
+|[[File:Quest fire flower.png|thumb|50x50px]]
+|Awakening of the soul
+|Plant a [[Decos#Fire Flower|Fire Flower]]
+|{{Cost|gold}} 1200
+{{Cost|exp}} 400
+|After The call to friends
+|-
+|[[File:Statue.of.revelation.quest.png|thumb|50x50px]]
+|Guests with baby onions
+|Raise a Statue of Revelation
+|{{Cost|gold}} 1200
+{{Cost|exp}} 600
+|After Awakening of the soul
+|-
+|[[File:Landing.Net;quest|thumb|50x50px]]
+|Ready to travel
+|
+# Find 8 Landing Nets with long terme deals at [[Shaman Shop]]
+# Find 5 Fishing Rods with long term deals at [[Theater]]
+# Find 12 Corks with long terme deals at [[Trading Post]]
+''(Unlock the Purple Giant Competition)''
+|{{Cost|gold}} 1000
+{{Cost|food}} 30
+
+{{Cost|exp}} 500
+|When reaching level 33 ?
+|-
+|
+|Our friends ??
+|
+* Order long term deals at [[Marble Pit]]
+* Store {{Cost|marble}} 2000
+''(Can be completed on all Islands)''
+|{{Cost|gold}} ??
+{{Cost|exp}} ??
+
+1 item
+|After "the call to friends" (3 quests)
+|-
+|[[File:Cut.stone.quest.png|thumb|50x50px]]
+|Our friends Trevolaze
+|
+* Order 25 long term deals at [[Stone Processing Mill]]
+* Store {{Cost|cut stone}} 2000
+''(Can be completed on all Islands)''
+|{{Cost|gold}}6000
+{{Cost|exp}}1500
+
+1 Cork
+|When  quest for long-term marble quarries is over
+|-
+|[[File:Lumber.blue.quest|thumb|50x50px]]
+|Our friends Pälourds
+|
+# Order 25 long term deals at [[Lumber Mill]]
+# Collect {{Cost|lumber}} 2000
+# Order 25 long term deals at [[Pig Farm]]                          ''(Can be completed on all Islands)''
+|{{Cost|gold}}5500
+{{Cost|exp}}1300
+
+1 Landing Net
+|after Our friends Trevolaze
+|-
+|[[File:Gold.pile.medium.quest.png|thumb|50x50px]]
+|Gold for travel
+|
+# Order 10 long term deals at [[Theater]]
+# Order 10 long term deals at [[Sweets Shop]] 
+# Order 10 long term deals at [[Trading Post]]
+|{{Cost|gold}}6000
+{{Cost|exp}}1100
+
+1 Cork
+|After Our friends Pälourds
+|-
+|[[File:Gold.pile.medium.quest.png|thumb|50x50px]]
+|The way of the shamans
+|Order 25 long term deals at [[Shaman Shop]]
+|{{Cost|exp}}1100
+1 Cork
+
+1 Landing Net
+|After Gold for travel
+|-
+|[[File:Snowdino.quest|thumb|50x50px]]
+|Where the track leads
+|Complete your own competittion of Dino Snowman  Competition
+|{{Cost|gold}} 3000
+{{Cost|exp}} 300
+
+{{Cost|starclay}} 150
+|After Collected 100 Huts and reached level 37
+|-
+|[[File:Fire Moutain Competition.quest|thumb|50x50px]]
+|Tears from heaven
+|Finish 1 [[Fire Mountain Competition]]s with neighbours
+|{{Cost|gold}} 3000
+
+{{Cost|exp}} 400
+
+{{Cost|starclay}} 150
+|After Where the track leads
+|-
+|[[File:Spring.Garden.quest|thumb|50x50px]]
+|In search of the stars
+|Finish 1 [[Spring Garden  Competition|Spring Garden Competition]] by neighbours
+|{{Cost|gold}} 3000
+{{Cost|exp}} 500
+
+{{Cost|starclay}} 150
+|After Tears from heaven
+|-
+|[[File:Purple.giant.quest|thumb|50x50px]]
+|The end of the hunt
+|Finish 1 [[Purple Giant Competition]]''(quest "Ready to travel" must be done)''
+|{{Cost|gold}} 3000
+{{Cost|exp}} 600
+
+{{Cost|starclay}} 180
+|After in search of the stars
+|-
+|
+|Gifts from the Spirits of the Sea
+|Stockpile {{Cost|starfish}} 650
+|{{Cost|gold}} 5000
+{{Cost|exp}} 1500
+|After in search of the stars
+|-
+|[[File:Seashell.quest.png|thumb|50x50px]]
+|The smell of the sea
+|
+# Buid 2 [[Decos#Seashell|Seashell]]
+# Accumulate 1100 [[Resources#Competitions Items#Starfish|Starfish]]
+|{{Cost|gold}} 5000
+{{Cost|exp}} 500
+|When level 38 is reached
+|-
+|[[File:Frozen.throne.quest.png|thumb|50x50px]]
+|Icy beauty
+|
+# Build 1 [[Decos#Frozen Throne|Frozen Throne]]
+# Buid 1 [[Decos#Ice Rink|Ice Rink]]
+# Build 1 [[Decos#Dino Snowman|Dino Snowman]]
+|{{Cost|gold}} 1200
+
+{{Cost|exp}} 500
+|After Marvelous tank
+|-
+|[[File:Carousel.quest.png|thumb|50x50px]]
+|Whirlwind of joy
+|Build a [[Decos#Carousel|Carousel]]
+|{{Cost|gold}} 1500
+{{Cost|exp}} 500
+|After Marvelous tank
+|-
+|[[File:Flaming.Tree.quest|thumb|50x50px]]
+|Storm of feelings
+|Build a [[Decos#Flaming Tree|Flaming Tree]]
+|{{Cost|gold}} 1300
+{{Cost|exp}} 700
+|After Guests with baby onions
+|-
+|[[File:Congratulations.quest|thumb|50x50px]]
+|Joy for all
+|Built a basket "[[Decos#Congratulations|Congratulations]]"
+|{{Cost|gold}} 1800
+{{Cost|exp}} 1000
+|After Whirlwind of joy
+|}
+
+== On Marble Fjord ==
+
+== On Farmer's Bay ==
+{| class="article-table"
+!
+!Tittle
+!Requirements to Complete
+!Rewards
+!When it appears
+|-
+|[[File:Lake.quest.png|left|thumb|50x50px]]
+|Big Boss
+|
+# Develop a [[Decos#Lake|Lake]]
+# Build an [[Decos#aquarium|aquarium]]
+# Send {{Cost|cut marble}} 1 300 to Farmer's Bay
+|{{Cost|gold}} 5000
+{{Cost|exp}} 500
+|After sending wood, marble and sand to Farmer's Bay
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+==  ==
+[[Category:Competitions]]
+[[Category:Quests]]

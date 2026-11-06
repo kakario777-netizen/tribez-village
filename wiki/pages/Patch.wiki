@@ -1,0 +1,289 @@
+'''Patch''' produces {{cost|food}} Food. (watermelons, pumpkins, corn and wheat)
+<gallery>
+PatchRegular.png|Regular
+PatchRegularWatermelon.png|Patch with Watermelon
+PatchRegularPumpkin.png|Patch with Pumpkin
+PatchRegularCorn.png|Patch with Corn
+PatchRegularWheat.png|Patch with Wheat
+PatchElite.jpg|Elite
+PatchRegularOnDeal.png|Regular On Deal
+PatchEliteOnDeal.png|Elite on Deal
+PatchExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 2 for watermelons, 3 for pumpkins, 9 for corn, 14 for wheat
+*[[Main Building]]: Level 1
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:150px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:85px;" |Income
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 7
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 15
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 3
+| align="left" |N/A
+|-
+| align="center" |2
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |Elite
+|0:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 10
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+| style="padding:6px 2px 6px 12px;" |
+|
+|-
+| align="center" |Exclusive
+|0:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 25
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{Cost|mysticaldust}} 1
+|
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:60px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+! scope="col" style="width:33px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="left" |Watermelons
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 7
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 15
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 3
+| align="left" |{{cost|food}} 300/hr
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |2
+| align="left" |Pumpkins
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 40 
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 50 
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 15
+| align="left" |{{cost|food}} 100/hr
+| align="left" |{{cost|gem}} 3
+|-
+| align="center" |3
+| align="left" |Corn
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 80
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 80
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 25
+| align="left" |{{cost|food}} 80/hr
+| align="left" |{{cost|gem}} 6
+|-
+| align="center" |4
+| align="left" |Wheat
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 130
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 140
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 40
+| align="left" |{{cost|food}} 93/hr
+| align="left" |{{cost|gem}} 9
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+=== Elite Deals ===
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |
+Lvl
+! scope="col" style="width:60px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+! scope="col" style="width:33px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="left" |Watermelons
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 7
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 19
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 3
+| align="left" |{{cost|food}} 380/hr
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |2
+| align="left" |Pumpkins
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 40 
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 63
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 15
+| align="left" |{{cost|food}} 126/hr
+| align="left" |{{cost|gem}} 3
+|-
+| align="center" |3
+| align="left" |Corn
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 80
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 100
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 25
+| align="left" |{{cost|food}} 100/hr
+| align="left" |{{cost|gem}} 6
+|-
+| align="center" |4
+| align="left" |Wheat
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 130
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 175
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 40
+| align="left" |{{cost|food}} 117/hr
+| align="left" |{{cost|gem}} 9
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+=== Exclusive Deals ===
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |
+Lvl
+! scope="col" style="width:60px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+! scope="col" style="width:33px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="left" |Watermelons
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 7
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 23
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 3
+| align="left" |{{cost|food}} 460/hr
+| align="left" |{{cost|gem}} 1
+|-
+| align="center" |2
+| align="left" |Pumpkins
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 40 
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 75
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 15
+| align="left" |{{cost|food}} 150/hr
+| align="left" |{{cost|gem}} 3
+|-
+| align="center" |3
+| align="left" |Corn
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 80
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 120
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 25
+| align="left" |{{cost|food}} 120/hr
+| align="left" |{{cost|gem}} 6
+|-
+| align="center" |4
+| align="left" |Wheat
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|gold}} 130
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" align="left" |{{cost|food}} 210
+| style="padding:6px 12px 6px 2px;" align="left" |{{cost|exp}} 40
+| align="left" |{{cost|food}} 140/hr
+| align="left" |{{cost|gem}} 9
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|??
+|??
+|-
+| align="center" |2
+|??
+|??
+|-
+| align="center" |3
+|??
+|??
+|-
+| align="center" |4
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: 6
+*Also known as: the Fields or Field
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{Cost|island8|30px}}
+
+== Strategies ==
+* Patches are relatively easy to build and upgrade. You need to reach the appropriate level so you can unlock new crops. 
+* Patches are essential in early levels. However, when [[Pig Farm|Pig Farms]] are available, Patches are generally used for [[Dino Race|Dino Races]] or to support Pig Farms when food depletion is excessive. It is also required for some quests along the way.
+*At their best rates (quick deals), the Patch produces the most amount of food over time. Excluding free producers such as berry bushes, it is also the cheapest source of food. 
+* Patches are not available in [[Marble Fjord]]. Alternatives such as [[Pig Farm|Pig Farms]] are required to supply food for the island.
+
+==Localization==
+{{l10n
+|en=Patch
+|ru=Участок
+|de=Feld
+|fr=Carré de terre
+|es=Parche
+|it=Campo
+|zh={{tip|田地|Tiándì}}
+|ko=밭
+|ja=
+|pt=Canteiro
+}}
+[[Category:Resource Production]]

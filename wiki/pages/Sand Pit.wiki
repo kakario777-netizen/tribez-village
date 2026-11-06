@@ -1,0 +1,166 @@
+'''Sand Pit''' produces {{cost|sand}} Sand from {{Cost|gold}} Gold<gallery>
+SandPitRegular.jpg|Regular
+SandPitElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 33
+*[[Main Building]]: Level 8
+*{{cost|island3|35px}} [[Mystery Shore Quests|Quest]] ''Find Item'' required to unlock:
+**Find 3 shovels from mines
+**Find 1 Wheel Barrow [[Lumber Mill]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="43px" align="center" |{{cost|time}}
+! colspan="4" width="205px" |Build / Upgrade Cost
+! width="49px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |33
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|cut stone}} 700
+| style="padding:6px 2px;" |{{cost|gold}} 4,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 400
+|{{cost|gem}} 16
+|-
+| align="center" |2
+| align="center" |33
+| align="right" |03:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 600
+| style="padding:6px 2px;" |{{cost|cut stone}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 5
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |33
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|cut stone}} 650
+| style="padding:6px 2px;" |{{cost|gold}} 4,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 5
+|{{cost|gem}} 2
+|-
+| align="center" |4
+| align="center" |34
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|cut stone}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} 5
+|{{cost|gem}} 4
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="20px" align="center" |{{cost|time}}
+! colspan="2" width="120px" |Cost
+! colspan="2" width="120px" |Income
+! width="85px" |Earn Rate*
+! width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 200
+|{{cost|sand}} 40 /hr
+|{{cost|gem}} 2
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 45
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 400
+|{{cost|sand}} 22.5 /hr
+|{{cost|gem}} 6
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,400
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 90
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|sand}} 30 /hr
+|{{cost|gem}} 9
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|sand}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|sand}} 25 /hr
+|{{cost|gem}} 18
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="300px" |On Upgrade
+! scope="col" width="300px" |On Deal
+|-
+| align="center" |1
+|Sandbag (40%), Sherrif's badge (20%)
+|Sandbag (40%), Sherrif's badge (20%)
+|-
+| align="center" |2
+|Primitive Hammer (40%)
+|Sandbag (40%), Sherrif's badge (20%)
+|-
+| align="center" |3
+|Primitive Hammer (40%)
+|Sandbag (40%), Sherrif's badge (20%)
+|-
+| align="center" |4
+|Primitive Hammer (40%)
+|Sandbag (40%), Sherrif's badge (20%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island3|30px}}
+
+== Strategies ==
+* For people who don't yet get the Sand Pit quest, you have to complete quest referring to build entertainment structures (5 Trading Posts, 3 Shaman Shops and a Theater) and build Ice Statues. After completing that quest, you have to build 3 Villas and upgrade it to level 3 and it should appear. 
+* Since Sand Pit costs a lot of cut stone, shipping cut stone is recommended. You also have to keep Quarries and Stone Processing Mills working. 
+* Sand Pit is needed in producing sand for starclay, cut marble and glass. More than 6 Sand Pits is necessary but if you want to increase production, more than 9. The reason why many sand pits are needed is because sand pit is only available on Mystery Shore and it does not give much in terms of numbers. 
+
+==Localization==
+{{l10n
+|en=Sand Pit
+|ru=Песчаный карьер
+|de=Sandgrube
+|fr=Carrière de sable
+|es=Foso de arena
+|it=Cava di sabbia
+|zh={{tip|沙坑|Shākēng}}
+|ko=모래 구덩이
+|ja=砂利採取場
+|pt=Fosso de areia
+}}
+[[Category:Resource Production]]
+[[Category:Mystery Shore]]

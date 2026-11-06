@@ -1,0 +1,306 @@
+{| class="article-table"
+![[File:Building.png|left|thumb|184x184px|link=http://tribez.wikia.com/wiki/File:Building.png]]This page is still unfinished and under construction. More information and content will come soon. If you have time and information about this, you can contribute to this page.
+|}
+[[File:Halloween_Update_2017.png|250px|right]]''Available on iOS at October 16, 2017 and on Android at October 20, 2017.''
+
+==What's New==
+*New [[Resources|Resource]]: Runestones
+*New Quests!
+*New [[Houses|House]]: The [[Runic House]].
+*New [[Production|Production Buildings]]: The [[Tree of Dreaming]] and the [[Ancestral Altar]].
+*New [[Trade|Trade Building]]: the [[Zen Studio]].
+*New [[Social|Social Building]]: The [[Grand Bonfire]].
+*New [[Decos]]: Gate Guardian, Ancient Hammer and Ancestors' Voice.
+*New territories in [[Island of the Ancients]].
+*Getting bonus workers now require watching ads instead of Facebook friends.
+
+==Runic Quests==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Moon Fairytale"
+|[[File:Tree.of.dreaming.pre.quest.png|left|40px]] Moon Fairytale
+|
+#Find 5 Moon Seedlings by ordering deals at the [[Sun Tree]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find 3 Moondust in the [[Airplane]] on the [[Island of the Ancients]] {{cost|island1|25px}}<br />''(Can be skipped using {{cost|gem}} 15)''<br />''(Completing this quest will unlock the [[Tree of Dreaming]])''
+|{{Cost|exp}} 200<br />{{cost|runestone}} 25
+|After the Update and having reached level 35
+|- id="Dream Come True"
+|[[File:Tree.of.dreaming.quest.png|left|40px]] Dream Come True
+|
+#Build the [[Tree of Dreaming]]
+#Order a Quick Deal at the [[Tree of Dreaming]]
+|{{Cost|exp}} 150<br />{{cost|suntile}} 12
+|After [[Halloween Update 2017#Moon Fairytale|<span style="color:#3A3A3A">Moon Fairytale</span>]]
+|- id="Mystical Transformation"
+|[[File:Tree.of.dreaming.quest.png|left|40px]] Mystical Transformation
+|
+#Collect a profit from the [[Tree of Dreaming]]
+|{{cost|exp}} 150<br />{{cost|frrainbow}} 10
+|After [[Halloween Update 2017#Dream Come True|<span style="color:#3A3A3A">Dream Come True</span>]]
+|- id="Important Job"
+|[[File:Tree.of.dreaming.up.quest.png|left|40px]] Important Job
+|
+#Upgrade 2 [[Tree of Dreaming|Trees of Dreaming]] to level 2
+#Order 4 Standard Deals at the [[Tree of Dreaming]]
+#Stockpile {{cost|cut stone}} ?? Cut Stone
+|{{cost|gold}} 2,000<br />{{Cost|exp}} 180<br />{{cost|frrainbow}} 10
+|After [[Halloween Update 2017#Dream Come True|<span style="color:#3A3A3A">Dream Come True</span>]]
+|- id="Pleasant Dreams"
+|[[File:Tree.of.dreaming.up.quest.png|left|40px]] Pleasant Dreams
+|
+#Upgrade 2 [[Tree of Dreaming|Trees of Dreaming]] to level 3
+#Order 3 Lengthy Deals at the [[Tree of Dreaming]]
+#Order 5 Quick Deals at the [[Stone Processing Mill]]
+|{{Cost|exp}} 180<br />{{cost|tape measure}} 1
+|After [[Halloween Update 2017#Important Job|<span style="color:#3A3A3A">Important Job</span>]]
+|- id="Long Rest"
+|[[File:Tree.of.dreaming.quest.png|left|40px]] Long Rest
+|
+#Build a [[Tree of Dreaming]]
+#Upgrade 3 [[Tree of Dreaming|Trees of Dreaming]] to level 4
+#Order 3 Long-Term Deals at the [[Tree of Dreaming]]
+|{{cost|stone}} 50<br />{{Cost|exp}} 200
+|After [[Halloween Update 2017#Pleasant Dreams|<span style="color:#3A3A3A">Pleasant Dreams</span>]]
+|- id="Scheduled Sleep"
+|[[File:Runestone.pile.large.quest.png|left|40px]] Scheduled Sleep
+|
+#Order 3 Lengthy Deals at the [[Tree of Dreaming]]
+#Order 5 Quick Deals at the [[Tree of Dreaming]]
+#Order 2 Long-Term Deals at the [[Stone Processing Mill]]
+|{{cost|gold}} 2,000<br />{{Cost|exp}} 200
+|After [[Halloween Update 2017#Long Rest|<span style="color:#3A3A3A">Long Rest</span>]]
+|- id="Fiery Gift"
+|[[File:Find.items.repair.the.props.png|left|40px]] Fiery Gift
+|
+#Find 6 Great Firewood by ordering deals at the [[Lumber Mill]]<br />''(Can be skipped using {{cost|gem}} 12)''
+#Find 4 Primal Fire in the [[Mysterious Cave]]<br />''(Can be skipped using {{cost|gem}} 14)''
+|{{cost|gold}} 1,000<br />{{Cost|exp}} 200
+|After [[Halloween Update 2017#Dream Come True|<span style="color:#3A3A3A">Dream Come True</span>]]
+|- id="Warm up by the Bonfire"
+|[[File:Grand.bonfire.quest.png|left|40px]] Warm up by the Bonfire
+|
+#Build a [[Grand Bonfire]]
+#Perform a ritual at the [[Grand Bonfire]]
+|{{cost|food}} 50<br />{{Cost|exp}} 250
+|After [[Halloween Update 2017#Fiery Gift|<span style="color:#3A3A3A">Fiery Gift</span>]]
+|- id="Weary Dancer"
+|[[File:Runic.house.pre.quest.png|left|40px]] Weary Dancer
+|
+#Find 5 Soft Hides by ordering deals at the [[Trading Post]]<br />''(Can be skipped using {{cost|gem}} 14)''
+#Find 5 Hot Drink by ordering deals at the [[Sweets Shop]]<br />''(Can be skipped using {{cost|gem}} 12)''<br />''(Completing this quest will unlock the [[Runic House]])''
+|{{cost|gold}} 1,700<br />{{Cost|exp}} 250
+|After [[Halloween Update 2017#Warm up by the Bonfire|<span style="color:#3A3A3A">Warm up by the Bonfire</span>]]
+|- id="Place to Sleep"
+|[[File:Runic.house.quest.png|left|40px]] Place to Sleep
+|
+#Build a [[Runic House]]
+|{{cost|gold}} 1,200<br />{{Cost|exp}} 250
+|After [[Halloween Update 2017#Weary Dancer|<span style="color:#3A3A3A">Weary Dancer</span>]]
+|- id="Clean Intentions"
+|[[File:Zen.studio.pre.quest.png|left|40px]] Clean Intentions
+|
+#Find 6 Cleaning Kits by ordering deals at the [[Bathhouse]]<br />''(Can be skipped using {{cost|gem}} 12)''
+#Find 6 Broomsticks by collecting profit from the [[Household]]<br />''(Can be skipped using {{cost|gem}} 12)''<br />''(Completing this quest will unlock the [[Zen Studio]])''
+|{{Cost|exp}} 200<br />{{Cost|cut stone}} 20
+|After [[Halloween Update 2017#Place to Sleep|<span style="color:#3A3A3A">Place to Sleep</span>]]
+|- id="Zen Dream"
+|[[File:Zen.studio.quest.png|left|40px]] Zen Dream
+|
+#Build a [[Zen Studio]]
+#Order 2 Quick Deals at the [[Zen Studio]]
+#Fulfill 3 [[Wish|wishes]] at the [[Zen Studio]]<br />''(Can be skipped using {{cost|gem}} 9)''
+|{{Cost|exp}} 150<br />{{Cost|runestone}} 50
+|After [[Halloween Update 2017#Clean Intentions|<span style="color:#3A3A3A">Clean Intentions</span>]]
+|}
+
+==New Quests! for [[Island of the Ancients]] {{cost|island1|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Striking Force"
+|[[File:Wolf.plague.quest.png|left|40px]] Striking Force
+|
+#Chase away 6 Werewolves<br />''(Can be skipped using {{cost|gem}} 7)''
+#Unlock the Forsaken Lands territory<br />(''Cost:'' {{cost|gold}} 1M)
+|{{cost|food}} 25<br />{{Cost|exp}} 500
+|After the Update
+|- id="Safety Comes First"
+|[[File:Big.tree.quest.png|left|40px]] Safety Comes First
+|
+#Chop down 2 Big Trees<br />(''Cost (each):'' ??)
+#Cut down 3 Trees<br />''(Can be skipped using {{cost|gem}} 3)''
+#Weed out 6 Bushes<br />''(Can be skipped using {{cost|gem}} 4)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 250
+|After buying the Forsaken Lands territory
+|- id="Full Demolition"
+|[[File:Clear.obstacle.fallen.tree.quest.png|left|40px]] Full Demolition
+|
+#Clear up ?? Blockages
+#Destroy the Enemy's House<br />(''Cost:'' {{cost|gold}} 10k {{cost|runestone}} 150 {{cost|food}} 250 {{cost|worker}} 5 {{cost|time}} 2:00:00)
+|{{cost|gold}} 1,000<br />{{cost|exp}} 250
+|After [[Halloween Update 2017#Striking Force|<span style="color:#3A3A3A">Striking Force</span>]]
+|- id="Quality Assurance"
+|[[File:Shaman.shop.quest.png|left|40px]] Quality Assurance
+|
+#Order any 5 deals at the [[Shaman Shop]]
+#Perform 3 rituals at the [[Grand Bonfire]]
+|{{cost|wood}} 15<br />{{Cost|exp}} 450
+|After [[Halloween Update 2017#Full Demolition|<span style="color:#3A3A3A">Full Demolition</span>]]
+|- id="Wise Advice"
+|[[File:Trading.Post.quest.png|left|40px]] Wise Advice
+|
+#Order any 6 deals at the [[Trading Post]]
+#Order any 6 deals at the [[Shaman Shop]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 250
+|After [[Halloween Update 2017#Safety Comes First|<span style="color:#3A3A3A">Safety Comes First</span>]]
+|- id="Protective Construction"
+|[[File:Block.png|left|40px]] Protective Construction
+|
+#Build 5 Blocks
+#Build 10 Slabs
+#Build 3 Torches
+|{{cost|exp}} 350
+|After [[Halloween Update 2017#Wise Advice|<span style="color:#3A3A3A">Wise Advice</span>]]
+|- id="Fog Zone"
+|[[File:Idol.quest.png|left|40px]] Fog Zone
+|
+#Dispel the mist above the Place of Strength<br />(''Cost:'' {{cost|gold}} 50k {{cost|runestone}} 250 {{cost|food}} 500 {{cost|worker}} 6 {{cost|time}} 3:00:00)
+#Order any 7 deals at the [[Sun Tree]]
+|{{Cost|exp}} 280<br />{{Cost|fire amulet}} 1
+|After [[Halloween Update 2017#Quality Assurance|<span style="color:#3A3A3A">Quality Assurance</span>]]
+|- id="Gifts from the Sea Floor"
+|[[File:Stone.of.duty.quest.png|left|40px]] Gifts from the Sea Floor
+|
+#Collect 20 Stones of Duty by diving into the sea's depths in [[The Bathyscaphe]]<br />''(Can be skipped using {{cost|gem}} 18)''
+#Collect 25 Stones of Comfort by diving into the sea's depths in [[The Bathyscaphe]]<br />''(Can be skipped using {{cost|gem}} 18)''
+#Unlock the River Country territory<br />(''Cost:'' {{cost|gold}} 750k {{cost|stone of duty}} 20 {{cost|stone of comfort}} 25)
+|{{Cost|exp}} 400<br />{{Cost|oyster}} 1
+|After [[Halloween Update 2017#Fog Zone|<span style="color:#3A3A3A">Fog Zone</span>]]
+|- id="Night of Fires"
+|[[File:Grand.bonfire.quest.png|left|40px]] Night of Fires
+|
+#Build 2 [[Grand Bonfire]]s
+#Fulfill 6 [[Wish|wishes]] at the [[Grand Bonfire]]<br />''(Can be skipped using {{cost|gem}} 6)''
+#Stockpile {{cost|runestone}} 1,000 Runestone<br />''(Can be skipped using {{cost|gem}} 73)''
+|{{cost|stone}} 50<br />{{Cost|exp}} 200<br />{{cost|runestone}} 50
+|After [[Halloween Update 2017#Warm up by the Bonfire|<span style="color:#3A3A3A">Warm up by the Bonfire</span>]]
+|- id="Always on Guard"
+|[[File:Runic.house.quest.png|left|40px]] Always on Guard
+|
+#Build 2 [[Runic House]]s
+#Upgrade 2 [[Runic House]]s to level 2
+#Build 2 Gate Guardians
+|{{cost|gold}} 4,000<br />{{Cost|exp}} 200
+|After [[Halloween Update 2017#Place to Sleep|<span style="color:#3A3A3A">Place to Sleep</span>]]
+|- id="Annoying Drifts"
+|[[File:Runic.house.up.quest.png|left|40px]] Annoying Drifts
+|
+#Upgrade 2 [[Runic House]]s to level 3
+#Collect income from the [[Runic House]] 5 times<br />''(Can be skipped using {{cost|gem}} 7)''
+#Plant Watermelon at the [[Patch]] 5 times
+|{{Cost|exp}} 210
+|After [[Halloween Update 2017#Always on Guard|<span style="color:#3A3A3A">Always on Guard</span>]]
+|- id="Water and Fire"
+|[[File:Conduct.grand.bonfire.ritual.quest.png|left|40px]] Water and Fire
+|
+#Perform 4 ritual at the [[Grand Bonfire]]
+#Build ?? [[Grand Bonfire]]s
+#Fulfill 6 [[Wish|wishes]] at the [[Bathhouse]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{cost|gold}} 2,500<br />{{Cost|exp}} 210<br />{{Cost|cig lighter}} 1
+|After [[Halloween Update 2017#Always on Guard|<span style="color:#3A3A3A">Always on Guard</span>]]
+|- id="Removing the Strain"
+|[[File:Zen.studio.up.quest.png|left|40px]] Removing the Strain
+|
+#Upgrade 2 [[Zen Studio]]s to level 2
+#Order 5 Standard Deals at the [[Zen Studio]]
+#Fulfill 6 [[Wish|wishes]] at the [[Zen Studio]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{Cost|exp}} 200<br />{{cost|suntile}} 15<br />{{cost|frrainbow}} 15
+|After [[Halloween Update 2017#Annoying Drifts|<span style="color:#3A3A3A">Annoying Drifts</span>]]
+|- id="Cultural Development"
+|[[File:Runic.house.up.quest.png|left|40px]] Cultural Development
+|
+#Upgrade 2 [[Runic House]]s to level 4
+#Fulfill 6 [[Wish|wishes]] at the [[Theater]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{Cost|exp}} 250<br />{{cost|cut stone}} 20
+|After [[Halloween Update 2017#Annoying Drifts|<span style="color:#3A3A3A">Annoying Drifts</span>]]
+|- id="Plans for the Future"
+|[[File:Ancestors.voice.quest.png|left|40px]] Plans for the Future
+|
+#Build 2 Ancestors' Voice
+#Upgrade 3 [[Runic House]]s to level 4
+#Order any 5 deals at the [[Quarry]]
+|{{cost|gold}} 3,500<br />{{Cost|exp}} 250<br />{{cost|runestone}} 15
+|After [[Halloween Update 2017#Cultural Development|<span style="color:#3A3A3A">Cultural Development</span>]]
+|- id="Walk by the Bonfires"
+|[[File:Grand.bonfire.fulfill.wishes.png|left|40px]] Walk by the Bonfires
+|
+#Fulfill 8 [[Wish|wishes]] at the [[Grand Bonfire]]<br />''(Can be skipped using {{cost|gem}} 8)''
+#Perform 3 rituals at the [[Grand Bonfire]]
+#Order 2 Long-Term Deals at the [[Tree of Dreaming]]
+|{{cost|gold}} 3,500<br />{{Cost|exp}} 230
+|After [[Halloween Update 2017#Plans for the Future|<span style="color:#3A3A3A">Plans for the Future</span>]]
+|- id="Thunderclouds, Go Away!"
+|[[File:Zen.studio.up.quest.png|left|40px]] Thunderclouds, Go Away!
+|
+#Upgrade 2 [[Zen Studio]]s to level 3
+#Order 3 Lengthy Deals at the [[Zen Studio]]
+#Fulfill 6 [[Wish|wishes]] at the [[Grand Bonfire]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{cost|gold}} 200<br />{{cost|wood}} 20<br />{{Cost|exp}} 200
+|After [[Halloween Update 2017#Plans for the Future|<span style="color:#3A3A3A">Plans for the Future</span>]]
+|- id="Quiet Corner"
+|[[File:Zen.studio.up.quest.png|left|40px]] Quiet Corner
+|
+#Upgrade 3 [[Zen Studio]]s to level 4
+#Order 3 Long-Term Deals at the [[Zen Studio]]
+#Fulfill 6 [[Wish|wishes]] at the [[Grand Bonfire]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{Cost|exp}} 250<br />{{cost|runestone}} 15
+|After [[Halloween Update 2017#Thunderclouds, Go Away!|<span style="color:#3A3A3A">Thunderclouds, Go Away!</span>]]
+|- id="Bodily Relaxation"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Bodily Relaxation
+|
+#Order 4 Quick Deals at the [[Zen Studio]]
+#Order 3 Standard Deals at the [[Zen Studio]]
+#Order 2 Lengthy Deals at the [[Zen Studio]]
+|{{Cost|exp}} 200<br />{{cost|mittens}} 1
+|After [[Halloween Update 2017#Quiet Corner|<span style="color:#3A3A3A">Quiet Corner</span>]]
+|- id="Timid Young Man"
+|[[File:Zen.studio.fulfill.wishes.png|left|40px]] Timid Young Man
+|
+#Fulfill 6 [[Wish|wishes]] at the [[Zen Studio]]<br />''(Can be skipped using {{cost|gem}} 6)''
+#Fulfill 6 [[Wish|wishes]] at the [[Grand Bonfire]]<br />''(Can be skipped using {{cost|gem}} 6)''
+#Complete 5 rituals at the [[Altar of Feelings]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{cost|gold}} 2,800<br />{{cost|exp}} 250
+|After [[Halloween Update 2017#Bodily Relaxation|<span style="color:#3A3A3A">Bodily Relaxation</span>]]
+|}
+
+==New Quests! for [[Marble Fjord]] {{cost|island2|30px}}==
+{| class="article-table"
+! scope="col" width="205px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="50px"|Rewards
+! scope="col" width="130px"|When it Appears
+|- id="Generous Gifts"
+|[[File:Runestone.quest.png|left|40px]] Generous Gifts
+|
+#Send {{cost|runestone}} 1,000 Runestone to the [[Marble Fjord]] {{cost|island2|25px}}<br />''(Can be skipped using {{cost|gem}} 73)''
+#Send {{cost|suntile}} 300 Sun Tiles to the [[Marble Fjord]] {{cost|island2|25px}}<br />''(Can be skipped using {{cost|gem}} 73)''
+#Send {{cost|frrainbow}} 300 Frozen Rainbow to the [[Island of the Ancients]] {{cost|island1|25px}}<br />''(Can be skipped using {{cost|gem}} 73)''
+|{{cost|suntile}} 25<br />{{cost|frrainbow}} 25<br />{{Cost|runestone}} 50
+|After [[Halloween Update 2017#Dream Come True|<span style="color:#3A3A3A">Dream Come True</span>]]
+|- id="Alarm, Alarm!"
+|[[File:Ancestors.voice.quest.png|left|40px]] Alarm. Alarm!
+|
+#Build 2 Ancerstors' Voice
+#Build 8 Blocks
+#Fulfill 6 [[Wish]]es at the [[Cafeteria]]<br />''(Can be skipped using {{cost|gem}} 6)''
+|{{cost|gold}} 2,000<br />{{cost|exp}} 600
+|After After [[Rainbow Update 2017#Joy doesn't Come Alone!|<span style="color:#3A3A3A">Joy doesn't Come Alone!</span>]]
+|}
+[[Category:Update]]
+[[Category:Quests]]
+[[Category:Halloween Update 2017]]

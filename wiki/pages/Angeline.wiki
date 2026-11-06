@@ -1,0 +1,356 @@
+[[File:Angeline.png|thumb|260x260px]]Everything is fine on {{Cost|island3|40px}} [[Mystery Shore]]: you have unearthed the treasure of the [[Stone Guardian]], found the ring of Nefarciti and neutralized its magic.
+
+But now this ring appeals to Angeline, who tries it on despite Aurora's cries!
+
+Angeline then disappears in a purple flash!
+
+You will have to find her by following a series of quests.
+
+== Dedicated Quests ==
+Series '''''"Save Angeline". ''''' The quests are related to the [[Friday Celebration#New Quests for Mystery Shore|Friday Celebration]] quests.
+
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |Preceding quest(s)
+!Succeeding quest(s)
+|- id="Mysterious Disappearance"
+|[[File:Angeline.quest.png|left|40px]] Mysterious Disappearance
+|
+#Rescue Angeline (xx/22)
+|{{cost|gem}} 3<br />{{cost|exp}} 500
+|[[Mystery Shore Quests#magicRoundDance|<span style="color:#0000ff">Magic Round Dance</span>]]
+|None
+|- id="One Way Out"
+|[[File:Stone.Guardian.quest.png|left|40px]] One Way Out
+|
+#Complete any 2 deals at the [[Stone Guardian]]
+|{{cost|gold}} 500<br />{{cost|exp}} 150
+|[[Mystery Shore Quests#magicRoundDance|<span style="color:#0000ff">Magic Round Dance</span>]]
+|[[Angeline#Moon Flower|<span style="color:#0000ff">Moon Flower</span>]]
+|- id="Moon Flower"
+|[[File:Moon.flower.quest.png|left|40px]] Moon Flower
+|
+#Find {{cost|moon blossom}} 5 Moon Blossoms in the [[Mysterious Cave]], in the [[UFO]], or by ordering deals with the [[Stone Guardian]]. ''Skip Cost: {{cost|gem}} 12''
+|{{cost|food}} 15<br />{{cost|exp}} 120
+|[[Angeline#One Way Out|<span style="color:#0000ff">One Way Out</span>]]
+|[[Angeline#New Lands|<span style="color:#0000ff">New Lands</span>]]
+|- id="New Lands"
+|[[File:Expand.to.area.png|left|40px]] New Lands
+|
+#Purchase the territory south of the [[Stone Guardian]] (Territory 6)
+#Scatter the mist<br />''Cost:'' {{cost|moon blossom}} 5 {{cost|rbshaving}} 5 {{cost|food}} 750 {{cost|worker}} 4 {{cost|time}} 8:00:00
+|{{cost|gold}} 500<br />{{cost|exp}} 140
+|[[Angeline#Moon Flower|<span style="color:#0000ff">Moon Flower</span>]]
+|[[Angeline#The Princess' Bathhouse|<span style="color:#0000ff">The Princess' Bathhouse</span>]]
+
+Further Investments
+|- id="Startup Capital"
+|[[File:Treasure.Mystery.Shore.blue.quest|left|thumb|40x40px]] Startup Capital
+|
+#Dig up 2 Treasures. ''Skip Cost: {{cost|gem}} 4''
+#Procure resources from 6 Gold Veins. ''Skip Cost: {{cost|gem}} 6''
+|{{cost|gold}} 450<br />{{cost|exp}} 150
+|After expanding into Territory 6
+|None
+|- id="The Princess' Bathhouse"
+|[[File:Bathhouse.quest.png|left|40px]] The Princess' Bathhouse
+|
+#Restore Nefarciti's [[Bathhouse]]<br />''Cost:'' {{cost|marble}} 500 {{cost|frrainbow}} 250 {{cost|worker}} 3 {{cost|time}} 1:30:00
+|{{cost|exp}} 200<br />{{cost|marble}} 10
+|[[Angeline#New Lands|<span style="color:#0000ff">New Lands</span>]]
+|[[Angeline#Searching for the Shaman|<span style="color:#0000ff">Searching for the Shaman</span>]]
+|- id="Further Investments"
+|[[File:Bathhouse.quest.png|left|40px]] Further Investments
+|
+#Order any 5 deals at the [[Bathhouse]]
+#Fulfill 6 [[Wish|wishes]] at the [[Bathhouse]]. ''Skip Cost: {{cost|gem}} 4''
+#Order any 5 deals at the [[Theater]]
+|{{cost|gold}} 150<br />{{cost|exp}} 160
+|[[Angeline#The Princess' Bathhouse|<span style="color:#0000ff">The Princess' Bathhouse</span>]]
+|None
+|- id="Searching for the Shaman"
+|[[File:Expand.to.area.png|left|40px]] Searching for the Shaman
+|
+#Buy Territory 7
+#Build a [[Bridge]] over the chasm<br />''Cost:'' {{cost|marble}} 600 {{cost|lumber}} 500 {{cost|crystal glass}} 3 {{cost|worker}} 5<br />{{cost|time}} 8:00:00
+|{{cost|exp}} 300<br />{{cost|nails}} 1
+|[[Angeline#The Princess' Bathhouse|<span style="color:#0000ff">The Princess' Bathhouse</span>]]
+|[[Angeline#Scraping Together|<span style="color:#0000ff">Scraping Together</span>]]
+|- id="Hidden Threat"
+|[[File:Stone.Blockage.blue.quest.png|left|thumb|40x40px|link=https://tribez.fandom.com/wiki/File:Stone.Blockage.blue.quest.png]]Hidden Threat
+|
+#Clear 7 Stone Blockages. ''Skip Cost: {{cost|gem}} 5''
+#Weed out 7 Bushes. ''Skip Cost: {{cost|gem}} 4''
+|{{cost|stone}} 10<br />{{cost|exp}} 150
+|After purchasing territory 7
+|None
+|- id="Scraping Together"
+|[[File:Nails.quest.png|left|40px]] Scraping Together
+|
+#Find 6 Nails in the [[Mysterious Cave]]. ''Skip Cost: {{cost|gem}} 8''
+#Find 6 Chisels by ordering deals at the [[Stone Processing Mill]]. ''Skip Cost: {{cost|gem}} 6''
+#Find 8 Saws by ordering deals at the [[Lumber Mill]]. ''Skip Cost: {{cost|gem}} 5''
+|{{cost|exp}} 150<br />{{cost|screw}} 1
+|[[Angeline#Searching for the Shaman|<span style="color:#0000ff">Searching for the Shaman</span>]]
+|[[Angeline#Repairs Brigade|<span style="color:#0000ff">Repairs Brigade</span>]]
+|- id="Repairs Brigade"
+|[[File:Itinerant.shaman.camp.quest.png|left|40px]] Repairs Brigade
+|
+#Restore the [[Itinerant Shaman Camp]]<br />''Cost:'' {{cost|food}} 500 {{cost|rbshaving}} 25 {{cost|frrainbow}} 750 {{cost|worker}} 5 {{cost|time}} 2:30:00
+|{{cost|exp}} 200<br />{{cost|fire totem}} 1
+|[[Angeline#Scraping Together|<span style="color:#0000ff">Scraping Together</span>]]
+|[[Angeline#Riven Spirit|<span style="color:#0000ff">Riven Spirit</span>]]
+
+[[Angeline#A Shaman's Gratitude|<span style="color:#0000ff"><span style="color:#0000ff">A Shaman's Gratitude</span></span>]]
+|- id="Riven Spirit"
+|[[File:Sorcerers.doll.quest.png|left|40px]] Riven Spirit
+|
+#Find 13 Sorcerer's Dolls by ordering deals at the [[Bathhouse]], the [[Sweets Shop]], the [[Flower Shop]] or the [[Theater]]. ''Skip Cost: {{cost|gem}} 10''
+#Order 4 Long-Term Deals at the [[Shaman Shop]]
+#Order 4 Standard Deals at the [[Shaman Shop]]
+|{{cost|exp}} 200<br />{{cost|cig lighter}} 1
+|[[Angeline#Repairs Brigade|<span style="color:#0000ff">Repairs Brigade</span>]]
+|[[Angeline#Preparation|<span style="color:#0000ff">Preparation</span>]]
+|- id="A Shaman's Gratitude"
+|[[File:Itinerant.shaman.camp.quest.png|left|40px]] A Shaman's Gratitude
+|
+#Order a deal at the [[Itinerant Shaman Camp]]. ''(Limited within 20 days)''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 500
+|[[Angeline#Repairs Brigade|<span style="color:#0000ff">Repairs Brigade</span>]]
+|A Fine Opportunity
+|- id="A Fine Opportunity"
+|[[File:Itinerant.shaman.camp.quest.png|left|40px]] A Fine Opportunity
+|
+#Order 10 deal at the [[Itinerant Shaman Camp]]. ''(Limited within 20 days)''
+|{{cost|gem}} 1<br />{{cost|exp}} 1,500
+|[[Angeline#A Shaman's Gratitude|<span style="color:#0000ff">A Shaman's Gratitude</span>]]
+|None
+|- id="Preparation"
+|[[File:Ritual.garb.quest.png|left|40px]] Preparation
+|
+#Find 10 Ritual Garbs by ordering deals at the [[Shaman Shop]]. ''Skip Cost: {{cost|gem}} 6''
+#Find 5 Ritual Daggers in the [[Mysterious Cave]]. ''Skip Cost: {{cost|gem}} 5''
+#Find 7 Dried Herbs by rooting out Bushes. ''Skip Cost: {{cost|gem}} 3''
+|{{cost|exp}} 150<br />{{cost|fire amulet}} 1
+|[[Angeline#Riven Spirit|<span style="color:#0000ff">Riven Spirit</span>]]
+|[[Angeline#To Learn EVERYTHING!|<span style="color:#0000ff">To Learn EVERYTHING!</span>]]
+|- id="To Learn EVERYTHING!"
+|[[File:Bonfire.png|left|40px]] To Learn EVERYTHING!
+|
+#Build 3 Bonfires
+#Find 5 Spirit Traps by ordering deals at the [[Shaman Shop]]. ''Skip Cost: {{cost|gem}} 10''
+#Find 5 Charms in the [[Mysterious Cave]]. ''Skip Cost: {{cost|gem}} 10''
+|{{cost|exp}} 150<br />{{cost|fire tambourine}} 1
+|[[Angeline#Preparation|<span style="color:#0000ff">Preparation</span>]]
+|[[Angeline#Ancestry and Posterity|<span style="color:#0000ff">Ancestry and Posterity</span>]]
+
+[[Angeline#Smart Investing|<span style="color:#0000ff">Smart Investing</span>]]
+|- id="Ancestry and Posterity"
+|[[File:Expand.to.area.png|left|40px]] Ancestry and Posterity
+|
+#Buy Territory 8
+#Scatter the mist over the Murlod village<br />''Cost:'' {{cost|moon blossom}} 10 {{cost|rbshaving}} 25 {{cost|food}} 100 {{cost|worker}} 4<br />{{cost|time}} 3:00:00
+|{{cost|gold}} 600<br />{{cost|exp}} 300
+|[[Angeline#To Learn EVERYTHING!|<span style="color:#0000ff">To Learn EVERYTHING!</span>]]
+|[[Angeline#Forgotten Dinos|<span style="color:#0000ff">Forgotten Dinos</span>]]
+
+[[Angeline#Former Glory|<span style="color:#0000ff">Former Glory</span>]]
+|- id="Smart Investing"
+|[[File:Nefarcitis.cuffs.quest.png|left|40px]] Smart Investing
+|
+#Find 3 Nefarciti's Cuffs by digging up treasure. ''Skip Cost: {{cost|gem}} 6''
+#Find Nefaciti's Charm by cutting down trees. ''Skip Cost: {{cost|gem}} 7''
+#Find Nefarciti's Rings by rooting out bushes. ''Skip Cost: {{cost|gem}} 5''
+|{{cost|gold}} 10k<br />{{cost|exp}} 150
+|[[Angeline#To Learn EVERYTHING!|<span style="color:#0000ff">To Learn EVERYTHING!</span>]]
+|Making Growth
+|- id="Making Growth"
+|[[File:Sweets.shop.quest.png|left|40px]] Making Growth
+|
+#Order any 5 deals at the [[Sweets Shop]]
+#Order any 5 deals at the [[Theater]]
+|{{cost|food}} 25<br />{{cost|exp}} 120
+|[[Angeline#Smart Investing|<span style="color:#0000ff">Smart Investing</span>]]
+|None
+|- id="Everything for the Tribe!"
+|[[File:Palm.tree.quest.png|left|40px]] Everything for the Tribe!
+|
+#Cut down 5 trees. ''Skip Cost: {{cost|gem}} 3''
+#Build an Idol
+#Build 3 Flowerbeds
+|{{cost|exp}} 100<br />{{cost|suntile}} 10
+|After purchasing territory 8
+|Clearing the Way
+|- id="Clearing the Way"
+|[[File:Save.the.expedition.quest.png|left|40px]] Clearing the Way
+|
+#Clear the Stone Blockage<br />''Cost:'' {{cost|starclay}} 250 {{cost|food}} 500 {{cost|sand}} 400 {{cost|worker}} 3 {{cost|time}} 1:30:00 Income: {{cost|stone}} 120 {{cost|cut stone}} 50
+#Build a sign
+|{{cost|exp}} 200<br />{{cost|cut stone}} 10
+|[[Angeline#Everything for the Tribe!|<span style="color:#0000ff">Everything for the Tribe!</span>]]
+|None
+|- id="Forgotten Dinos"
+|[[File:Atoll.clear.island.quest.png|left|40px]] Forgotten Dinos
+|
+#Weed out 5 Bushes. ''Skip Cost: {{cost|gem}} 3''
+#Order any 3 deals at the [[Dino's Lair]]
+|{{cost|gold}} 150<br />{{cost|exp}} 180
+|[[Angeline#Ancestry and Posterity|<span style="color:#0000ff">Ancestry and Posterity</span>]]
+|Amazing Show
+|- id="Former Glory"
+|[[File:Cat.statue.quest.png|left|40px]] Former Glory
+|
+#Restore the cat statue<br />''Cost:'' {{cost|moon blossom}} 20 {{cost|crystal glass}} 5 {{cost|suntile}} 500 {{cost|worker}} 5 {{cost|time}} 2:00:00
+#Find {{cost|moon blossom}} 5 Moon Blossoms in the [[Mysterious Cave]], in the [[UFO]], or by ordering deals with the [[Stone Guardian]]. ''Skip Cost: {{cost|gem}} 12''
+|{{cost|exp}} 150<br />{{cost|rbshaving}} 3
+|[[Angeline#Ancestry and Posterity|<span style="color:#0000ff">Ancestry and Posterity</span>]]
+|[[Angeline#Liberating the Land|<span style="color:#0000ff">Liberating the Land</span>]]
+|- id="Amazing Show"
+|[[File:Theater.quest.png|left|40px]] Amazing Show
+|
+#Order any 3 deals at the [[Theater]]
+#Fulfill 5 [[Wishes]] at the [[Theater]]. ''Skip Cost: {{cost|gem}} 5''
+|{{cost|gold}} 200<br />{{cost|exp}} 150
+|[[Angeline#Forgotten Dinos|<span style="color:#0000ff">Forgotten Dinos</span>]]
+|None
+|- id="Liberating the Land"
+|[[File:Murlod.quest.png|left|40px]] Liberating the Land
+|
+#Chase away 10 Murlods. ''Skip Cost: {{cost|gem}} 7''
+#Demolish the Murlod Houses<br />''Cost (each):'' {{cost|food}} 500 {{cost|cut stone}} 300<br />{{cost|gold}} 2,500 {{cost|worker}} 5 {{cost|time}} 4:00:00<br />There are four huts.
+|{{cost|exp}} 180<br />{{cost|food}} 55
+|[[Angeline#Former Glory|<span style="color:#0000ff">Former Glory</span>]]
+|[[Angeline#True Magic|<span style="color:#0000ff">True Magic</span>]]
+|- id="True Magic"
+|[[File:Safety.glasses.quest.png|left|40px]] True Magic
+|
+#Find 3 pairs of Safety Glasses in the [[Airplane]] on the [[Island of the Ancients]] {{cost|island1|25px}}. ''Skip Cost: {{cost|gem}} 15''
+#Find 5 Lenses in the [[Pirate Ship]] on the [[Marble Fjord]] {{cost|island2|25px}}. ''Skip Cost: {{cost|gem}} 15''
+#Find a Laser in the [[UFO]] on the [[Mystery Shore]] {{cost|island3|25px}}. ''Skip Cost: {{cost|gem}} 8''
+|{{cost|exp}} 250<br />{{cost|suntile}} 15
+|[[Angeline#Liberating the Land|<span style="color:#0000ff">Liberating the Land</span>]]
+|[[Angeline#Cozy Lair|<span style="color:#0000ff">Cozy Lair</span>]]
+|-
+|[[File:Construction.trash.quest.png|left|40px]]Cleaning up the Construction Trash!
+|
+# Clean up Construction Trash
+|{{cost|gold}} 1000<br />{{cost|exp}} 100
+|20 days after restoring Itinerant Shaman Camp
+|None
+|- id="Cozy Lair"
+|[[File:Dinos.lair.quest.png|left|40px]] Cozy Lair
+|
+#Restore the [[Dino's Lair]]<br />''Cost:'' {{cost|food}} 500 {{cost|moon blossom}} 3 {{cost|frrainbow}} 350 {{cost|worker}} 3 {{cost|time}} 2:30:00
+#Weed out 10 bushes. ''Skip Cost: {{cost|gem}} 5''
+|{{cost|stone}} 40<br />{{cost|exp}} 250
+|[[Angeline#True Magic|<span style="color:#0000ff">True Magic</span>]]
+|[[Angeline#Treats for Dino|<span style="color:#0000ff">Treats for Dino</span>]]
+|- id="Treats for Dino"
+|[[File:Moon.berries.quest.png|left|40px]] Treats for Dino
+|
+#Find 8 Moon Berries on Bushes or [[Patch]]es. ''Skip Cost: {{cost|gem}} 4''
+#Find 3 Moon Bones in Treasures or Blockages. ''Skip Cost:{{cost|gem}} 5''
+#Find 5 Coffee Berries by harvesting the [[Coffee Tree]]. ''Skip Cost: {{cost|gem}} 5''
+|{{cost|food}} 25<br />{{cost|exp}} 150
+|[[Angeline#Cozy Lair|<span style="color:#0000ff">Cozy Lair</span>]]
+|[[Angeline#Shiny Round Pieces|<span style="color:#0000ff">Shiny Round Pieces</span>]]
+
+[[Angeline#Dinnertime|<span style="color:#0000ff">Dinnertime</span>]]
+|- id="Shiny Round Pieces"
+|[[File:Sweets.shop.quest.png|left|40px]] Shiny Round Pieces
+|
+#Order any 5 deals at the [[Sweets Shop]]
+#Order any 4 deals at the [[Theater]]
+|{{cost|gold}} 450<br />{{cost|exp}} 120
+|[[Angeline#Treats for Dino|<span style="color:#0000ff">Treats for Dino</span>]]
+|[[Angeline#Deep Caves|<span style="color:#0000ff">Deep Caves</span>]]<span style="color:#0000ff">*</span>
+|- id="Dinnertime"
+|[[File:Dino.quest.png|left|40px]] Dinnertime
+|
+#Stockpile {{cost|food}} 1,500 Food
+#Lead Dino away from the Murlod Chieftain's home
+|{{cost|exp}} 250<br />{{cost|frrainbow}} 10
+|[[Angeline#Treats for Dino|<span style="color:#0000ff">Treats for Dino</span>]]
+|[[Angeline#Deep Caves|<span style="color:#0000ff">Deep Caves</span>]]<span style="color:#0000ff">*</span>
+|- id="Deep Caves"
+|[[File:Old.mine.quest.png|left|40px]] Deep Caves
+|
+#Explore the [[Old Mine]]<br />''Cost:'' {{cost|food}} 1,000 {{cost|gold}} 150k {{cost|worker}} 3<br />{{cost|time}} 3:00:00<br />(Located in Territory 13. Mist clearing cost: {{cost|moon blossom}}20 {{cost|frrainbow}}35 {{cost|food}}100 {{cost|worker}}4 {{cost|time}}3:00:00)
+|{{cost|exp}} 200<br />{{cost|crystal glass}} 1
+|[[Angeline#Shiny Round Pieces|<span style="color:#0000ff">Shiny Round Pieces</span>]]
+[[Angeline#Dinnertime|<span style="color:#0000ff">Dinnertime</span>]]
+|[[Angeline#Purification Elixir|<span style="color:#0000ff">Purification Elixir</span>]]
+|- id="Hostile Vortexes"
+|[[File:Dissipate.vortex.quest.png|left|40px]] Hostile Vortexes
+|
+#Chase away 6 Vortexes. ''Skip Cost: {{cost|gem}} 8''
+#Order 3 Lengthy Deals at the [[Shaman Shop]]
+#Fulfill 5 [[Wishes|wishes]] at the [[Shaman Shop]]. ''Skip Cost: {{cost|gem}} 4''
+|{{cost|exp}} 150<br />{{cost|marble}} 10
+|After purchasing territory 13
+|[[Angeline#Alien and Strange|<span style="color:#0000ff">Alien and Strange</span>]]
+|- id="Alien and Strange"
+|[[File:Cropcircle.PNG|left|40px]] Alien and Strange
+|
+#Explore the [[Mysterious Circle|Mysterious Crop Circle]]. ''Cost:'' {{cost|starclay}} 500 {{cost|food}} 750 {{cost|sand}} 500 {{cost|worker}} 3 {{cost|time}} 3:00:00 Income: {{cost|exp}}300
+|{{cost|gold}} 750<br />{{cost|exp}} 450
+|[[Angeline#Hostile Vortexes|<span style="color:#0000ff">Hostile Vortexes</span>]]
+|Well-Earned Rest
+|- id="Well-Earned Rest"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Well-Earned Rest
+|
+#Order 3 Standard Deals at the [[Bathhouse]]
+#Order 5 Quick Deals at the [[Ancient Bar]]
+#Fulfill 5 [[Wishes|wishes]] at the [[Bathhouse]]. ''Skip Cost: {{cost|gem}} 3''
+|{{cost|exp}} 175<br />{{cost|frrainbow}} 15
+|[[Angeline#Alien and Strange|<span style="color:#0000ff">Alien and Strange</span>]]
+|None
+|- id="Purification Elixir"
+|[[File:Sun.stone.quest.png|left|40px]] Purification Elixir
+|
+#Find 5 Sun Stones by ordering deals at the [[Sun Tree]]. ''Skip Cost: {{cost|gem}} 15''
+#Find 5 Flasks on the [[Pirate Ship]] in the [[Marble Fjord]] {{cost|island2|25px}}. ''Skip Cost: {{cost|gem}} 15''
+#Find 5 Essence of Light by ordering deals at the [[Alchemy Lab]]. ''Skip Cost: {{cost|gem}} 15''
+|{{cost|exp}} 250<br />{{cost|frrainbow}} 15
+|[[Angeline#Deep Caves|<span style="color:#0000ff">Deep Caves</span>]]
+|[[Angeline#Searching for the Potion|<span style="color:#0000ff">Searching for the Potion</span>]]
+|- id="Searching for the Potion"
+|[[File:Love.infusion.quest.png|left|40px]] Searching for the Potion
+|
+#Find 3 Love Infusions at the [[Old Mine]]. ''Skip Cost: {{cost|gem}} 10''
+#Explore the [[Old Mine]]
+|{{cost|exp}} 250<br />{{cost|cut marble}} 20
+|[[Angeline#Purification Elixir|<span style="color:#0000ff">Purification Elixir</span>]]
+|[[Angeline#More Searching|<span style="color:#0000ff">More Searching</span>]]
+|- id="More Searching"
+|[[File:Dino.quest.png|left|40px]] More Searching
+|
+#Explore the [[Old Mine]] 3 times
+#Stockpile {{cost|food}} 1,500 Food. ''Skip Cost: {{cost|gem}} 30''
+|{{cost|gold}} 500<br />{{cost|exp}} 250
+|[[Angeline#Searching for the Potion|<span style="color:#0000ff">Searching for the Potion</span>]]
+|[[Angeline#Boredom Begone!|<span style="color:#0000ff">Boredom Begone!</span>]]
+|- id="Boredom Begone!"
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Boredom Begone!
+|
+#Order 4 Long-Term Deals at the [[Dino's Lair]]
+#Collect income from the [[Dino's Lair]] 4 times
+|{{cost|exp}} 200<br />{{cost|marble}} 15
+|[[Angeline#More Searching|<span style="color:#0000ff">More Searching</span>]]
+|Forty Murlods
+|- id="Forty Murlods"
+|[[File:Old.mine.quest.png|left|40px]] Forty Murlods
+|
+#Explore the [[Old Mine]] 2 times
+#Explore the [[Mysterious Cave]] 3 times
+|{{cost|gold}} 750<br />{{cost|exp}} 500
+|[[Angeline#Boredom Begone!|<span style="color:#0000ff">Boredom Begone!</span>]]
+|None
+|-
+| colspan="5" |* in succeeding quests column means that the quest has more than one preceding quest.
+|}
+[[Category:NPC]]
+[[Category:Quests]]

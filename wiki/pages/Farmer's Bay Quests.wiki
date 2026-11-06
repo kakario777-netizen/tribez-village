@@ -1,0 +1,758 @@
+{| class="article-table"
+![[File:Building.png|left|thumb|184x184px|link=http://tribez.wikia.com/wiki/File:Building.png]]This page is still unfinished and under construction. More information and content will come soon. If you have time and information about this, you can contribute to this page.
+|}This is a quest list from '''some''' quests in Farmer's Bay but not in chronological order. Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general, do '''not''' build structures before you get the quest, else it will not count and you will have to build another one. The exception to this is if you've already built the total number limit for that structure (for example, one Tax Office or three of a certain type of residential building). Also, please note the active Quests on the left and the active boosters on the right '''ARE '''scrollable. Swipe up and down to see all that are active. It is also helpful not to rush and clear all bushes, grass and trees because for some quests, you either have to clear a certain number of trees/bushes or find quest items in them.
+
+Island: {{Cost|island8|25px}} [[Farmers Bay]]
+
+{| class="article-table"
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|- id="Bare Necessities"
+|[[File:Warehouseup.quest.png|left|40px]] Bare Necessities
+|
+#Build an additional [[Warehouse]]
+#Build 3 [[Patch|Patches]]
+#Upgrade the [[Warehouse]] to level 3
+''Note: Completing this quest unlocks [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]''
+|{{Cost|coin}} 500<br />{{Cost|exp}} 50<br />{{cost|food}} 50
+|Initial Visit
+|- id="Procuring Resources"
+|[[File:Wood.stock.quest.png|left|40px]] Procuring Resources
+|
+#Stockpile {{cost|wood}} 400
+#Stockpile {{cost|stone}} 400 
+#Stockpile {{cost|lumber}} 400 
+#Stockpile {{cost|cut stone}} 400 
+|{{Cost|exp}} 100
+|Initial Visit
+|- id="Bring your population to 5 people"
+|[[File:Increase.population.quest.png|left|40px]] Bring your population to 5 people
+|
+#Bring Your population to 5 people
+|{{Cost|coin}} 750<br />{{Cost|exp}} 100
+|Initial Visit
+|- id="The Ostrich Mystery"
+|[[File:Ostrich.farm.quest.png|left|40px]] The Ostrich Mystery!
+|
+#Restore the [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]
+|{{Cost|exp}} 1,000<br />{{Cost|farmkit}} 15
+|Initial Visit
+|- id="Build an Ancient Market"
+|[[File:Ancient.market.quest.png|40px|left]] Build an Ancient Market
+|
+#Build an [[Ancient Market (Farmer's Bay)|Ancient Market]]
+|{{Cost|coin}} 2000<br />{{Cost|stone}} 75 <br />{{Cost|exp}} 1200
+|After completing [[Farmer's Bay Quests#Bare Necessities|<span style="color:#3A3A3A">Bare Necessities</span>]]
+|- id="Breeding Dino Ostriches"
+|[[File:Ostrich.farm.quest.png|left|40px]] Breeding Dino Ostriches
+|
+#Produce an Ostrich Egg at the [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]
+#Collect {{cost|ostrich}}15
+|{{Cost|gold}} 1,200<br />{{Cost|exp}} 450<br />{{cost|cut marble}} 25
+|After [[Farmer's Bay Quests#The Ostrich Mystery|<span style="color:#3A3A3A">The Ostrich Mystery!</span>]]
+|- id="Fisherman's Inheritance"
+|[[File:Expand.to.area.png|left|40px]] Fisherman's Inheritance
+|
+#Buy the territory with the [[Fishing Hut (Farmer's Bay)|Fishing Hut]] ruins
+|{{cost|gold}} 3,000<br />{{Cost|exp}} 750<br />{{cost|stone}} 50
+|After [[Farmer's Bay Quests#The Ostrich Mystery|<span style="color:#3A3A3A">The Ostrich Mystery!</span>]]
+|- id="Fisherman's Inheritance2"
+|[[File:Fishing.hut.quest.png|40px|left]] Fisherman's Inheritance
+|
+#Restore the [[Fishing Hut (Farmer's Bay)|Fishing Hut]]
+''Note: Completing this quest unlocks [[Fishing Hut (Farmer's Bay)|Fishing Hut]]''
+|{{Cost|exp}} 1,200<br />{{Cost|fishkit}} 5
+|After [[Farmer's Bay Quests#The Ostrich Mystery|<span style="color:#3A3A3A">The Ostrich Mystery!</span>]]
+|- id="Supplies, Supplies, Supplies..."
+|[[File:Marble.quest.png|left|40px]] Supplies, Supplies, Supplies...
+|
+#Stockpile {{cost|marble}} 400 Marble
+#Stockpile {{cost|sand}} 400 Sand
+#Stockpile {{cost|cut marble}} 400 Cut Marble
+#Stockpile {{cost|coral}} 400 Coral
+|{{Cost|exp}} 200
+|After [[Farmer's Bay Quests#Procuring Resources|<span style="color:#3A3A3A">Procuring Resources</span>]]
+|- id="Warehouse Operations"
+|[[File:Warehouse.quest.png|left|40px]] Warehouse Operations
+|
+#Upgrade [[Warehouse]] to level 3
+#Build a [[Warehouse]]
+|{{Cost|gold}} 750<br />{{Cost|exp}} 100
+|After Procuring Resources
+|- id="Upgrade the Ostrich Farm to level 2"
+|[[File:Ostrich.farm.up.quest.png|40px|left]] Upgrade the Ostrich Farm to level 2
+|
+#Upgrade the [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]] to level 2
+|{{Cost|exp}} 500<br />{{Cost|gold}} 2,500<br />{{Cost|marble}} 40
+|After [[Farmer's Bay Quests#Breeding Dino Ostriches|<span style="color:#3A3A3A">Breeding Dino Ostriches</span>]]
+|- id="Trading at the Ancient Market"
+|[[File:Ancient.market.quest.png|40px|left]] Trading at the Ancient Market!
+|
+#Complete 5 deals at the [[Ancient Market (Farmer's Bay)|Ancient Market]]
+#Collect {{cost|farmkit}} 5 Farming Kits by completing deals at the [[Ancient Market (Farmer's Bay)|Ancient Market]]
+#Collect {{cost|fishkit}} 5 Fishing Kits by completing deals at the [[Ancient Market (Farmer's Bay)|Ancient Market]]
+|{{cost|gold}} 2,750<br />{{cost|exp}} 600<br />{{cost|coral}} 30
+|After <span style="color:#3A3A3A">Build[[Farmer's Bay Quests#Restore the Ancient Market| an Ancient Market]]</span>
+|- id="Safe Haven"
+|[[File:Cut.stone.stock.quest.png|40px|left]] Safe Haven
+|
+#Deliver {{cost|cut stone}} 1,000 Cut Stone to Farmer's Bay
+#Deliver {{cost|lumber}} 1,250 Lumber to Farmer's Bay
+|{{cost|gold}} 800<br />{{cost|exp}} 200<br />{{cost|wood}} 100
+|After bringing your population to 5
+|-
+|[[File:Stack.of.hay.quest.png|40px|left]] Farming Decorations
+|
+#Build 2 stacks of hay
+#Build 3 Troughs
+|{{Cost|exp}} 500
+|After bringing your population to 5
+|- id="Nature's Riches"
+|[[File:Wood.stock.quest.png|left|40px]] Nature's Riches
+|
+#Deliver {{cost|wood}} 1,500 Wood to Farmer's Bay
+#Deliver {{cost|stone}} 1,000 Stone to Farmer's Bay
+|{{cost|gold}} 900<br />{{cost|exp}} 200<br />{{Cost|copper}} 30
+|After [[Farmer's Bay Quests#Save Haven|<span style="color:#3A3A3A">Save Haven</span>]]
+|- id="Cleverness and Collaboration"
+|[[File:Wood.stock.quest.png|left|40px]] Cleverness and Collaboration
+|
+#Deliver {{cost|wood}} 800 Wood to Farmer's Bay
+#Deliver {{cost|lumber}} 500 Lumber to Farmer's Bay
+#Cut down 5 trees
+|{{cost|gold}} 1,500<br />{{cost|exp}} 250
+|After [[Farmer's Bay Quests#Nature's Riches|<span style="color:#3A3A3A">Nature's Riches</span>]]
+|- id="In search of the giant tree"
+|[[File:Expand.to.area.png|left|40px]] In search of the giant tree
+|
+#Purchase territory with the giant tree
+|{{Cost|coin}} 7,000<br />{{Cost|exp}} 1,000<br />{{Cost|cut marble}} 50
+|Upon reaching level 40
+|-
+|[[File:Fishing.hut.quest.png|left|40px]] Hatcheries Full of Trout!
+|
+#Order 3 deals at [[Fishing Hut (Farmer's Bay)|Fishing Hut]]
+#Collect {{cost|trout}} 7 by ordering deals at the [[Fishing Hut]]
+|{{Cost|gold}} 2,500<br />{{Cost|exp}} 800<br />{{Cost|cut marble}} 30
+|After <span style="color:#3A3A3A">reaching level 44?</span>
+|- id="Buy the territory with the Pineapple Bush"
+|[[File:Expand.to.area.png|left|40px]] Buy the territory with the Pineapple Bush
+|
+#Buy the [[Farmers Bay#Territories|Territory]] with the [[Pineapple Bush]]
+|{{cost|gold}} 3,500<br />{{cost|exp}} 800<br />{{cost|cut stone}} 50
+|After <span style="color:#3A3A3A">reaching level 44?</span>
+|- id="Restore the Pineapple Bush"
+|[[File:Pineapple.bush.quest.png|40px|left]] Restore the Pineapple Bush
+|
+#Restore the [[Pineapple Bush]]
+''Note: Completing this quest unlocks [[Pineapple Bush]]''
+|{{Cost|gold}} 1,500<br />{{Cost|exp}} 500<br />{{cost|juice}} 1
+|After <span style="color:#3A3A3A">reaching level 44?</span>
+|- id="Pineapple Seedlings"
+|[[File:Seeds.quest.png|40px|left]] Pineapple Seedlings
+|
+#Collect {{cost|seed}} 5 Pouches with Seeds by ordering deals at the [[Ancient Market]]
+#Collect {{cost|dressing}} 5 Pouches with Dressing by ordering deals at the [[Ancient Market]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300<br />{{cost|lumber}} 10
+|After <span style="color:#3A3A3A">reaching level 44?</span>
+|-
+|[[File:Fishing.hut.up.quest.png|40px|left]] Upgrade the Fishing Hut to level 2
+|
+#Upgrade the [[Fishing Hut (Farmer's Bay)|Fishing Hut]] to level 2
+|{{Cost|coin}} 3,000<br />{{Cost|exp}} 900<br />{{Cost|cut marble}} 50
+|After [[Farmer's Bay Quests#Hatcheries full of Trout|<span style="color:#3A3A3A">Hatcheries full of Trout</span>]]
+|- id="Family Recipe"
+|[[File:Coffee.tree.quest.png|left|40px]] Family Recipe
+|
+#Harvest the [[Coffee Tree]] 5 times
+#Make a Bonfire
+#Deliver {{cost|sand}} 500 to Farmer's Bay
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200<br />{{cost|food}} 50
+|After restoring the Pineapple Bush
+|-
+|[[File:Pineapple.bush.quest.png|40px|left]] Pineapple Abundance
+|
+#Build 2 [[Pineapple Bush|Pineapple Bushes]]
+|{{Cost|coin}} 2,500<br />{{Cost|exp}} 500<br />{{Cost|coral}} 10
+|After restoring the Pineapple Bush
+|-
+|[[File:Expand.to.area.png|thumb|left|40px]] Purchase the territory with the Garden
+|
+#Purchase the territory with the [[Garden]]
+|{{Cost|coin}} 5,000<br />{{Cost|exp}} 1,000<br />{{Cost|glass}} 40
+|After restoring the Pineapple Bush
+|-
+|[[File:Expand.to.area.png|thumb|left|40px]] Unlock the territory with the Ancient Mammoth's Home
+|
+# Unlock the territory with the Ancient Mammoth's Home
+|{{Cost|coin}} 4,000<br />{{Cost|exp}} 850<br />{{Cost|marble}} 50
+|After restoring the Pineapple Bush
+|- id="Big Boss"
+|[[File:Lake.quest.png|left|40px]] Big Boss
+|
+#Build a Lake
+#Build an Aquarium
+#Deliver {{cost|cut marble}} 1,300 Cut Marble to Farmer's Bay<br />''(Can be skipped using {{cost|gem}} 50)''
+|{{Cost|gold}} 5,000<br />{{cost|exp}} 500
+|After [[Farmer's Bay Quests#Family Recipe|<span style="color:#3A3A3A">Family Recipe</span>]]
+|- id="Follow the cow's mooing!"
+|[[File:Expand.to.area.png|left|40px]] Follow the cow's mooing!
+|
+#Purchase territory where the [[Dairy Farm]] ruins
+|{{Cost|coin}} 6,000<br />{{Cost|exp}} 900<br />{{Cost|paint}} 30
+|Upon reaching Level 45
+|- id="Dairy Legacy"
+|[[File:Dairy Farm Quest.png|left|40px]] Dairy Legacy
+|
+#Restore the [[Dairy Farm]]
+|{{Cost|exp}} 1,700<br />{{Cost|farmkit}} 10
+|Upon reaching Level 45
+|- id="Implements for the Dairy Farm"
+|[[File:Dairy.farm.pre.quest.png|left|40px]] Implements for the Dairy Farm
+|
+#Find 5 Jugs by ordering deals at the [[Silkworm Farm]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find 5 Milk Canisters by ordering deals at the [[Fishing Hut]]<br />''(Can be skipped using {{cost|gem}} 15)''
+#Find 4 Lassos by ordering deals at the [[Spinnery]]<br />''(Can be skipped using {{cost|gem}} 20)''
+''Note: Completing this quest unlocks the [[Dairy Farm]]''
+|{{Cost|coin}} 3,000<br />{{Cost|exp}} 350<br />{{Cost|farmkit}} 8
+|Upon reaching Level 45
+|-
+|[[File:Fabric.quest.png|left|40px]] The Great Construction
+|
+#Accumulate {{cost|fabric}} 1,500 Fabric<br />''(Can be skipped using {{cost|gem}} 99)''
+#Accumulate {{cost|wool}} 1,000 Wool<br />''(Can be skipped using {{cost|gem}} 90)''
+#Accumulate {{cost|food}} 1,800 Food<br />''(Can be skipped using {{cost|gem}} 40)''
+|{{Cost|exp}} 1,000
+|Upon reaching Level 45
+|-
+|[[File:Toy Bunny Quest.PNG|left|40px]] Decorate the village?
+|
+# Build a Toy Bunny
+|{{Cost|exp}} 700
+|Upon reaching Level 48
+|- id="Good Old Friend"
+|[[File:Mammoth.quest.2.PNG|left|40px]] Good Old Friend
+|
+# Deploy the [[Mammoth|Ancient Mammoth]] on a Short Journey
+|{{Cost|gold}} 1,000<br />{{cost|exp}} 200<br />{{cost|marble}} 40
+|After unlock the territory with the Ancient Mammoth's Home
+|-
+|[[File:Pineapple.bush.quest.png|40px|left]] Tropical Fruits
+|
+#Harvest the [[Pineapple Bush]] 30 times
+#Collect {{cost|juice}} 5 bottles of exotic juice
+|{{Cost|gold}} 1,300<br />{{Cost|exp}} 400<br />{{Cost|cut stone}} 20
+|After <span style="color:#3A3A3A">completing Pineapple Abundance</span>
+|- id="Berry Mix"
+|[[File:Pineapple.bush.quest.png|left|40px]] Berry Mix
+|
+#Harvest the [[Pineapple Bush]] 20 times
+#Plant Strawberries on [[Garden|Patches]] 20 times
+|{{Cost|coin}} 800<br />{{Cost|exp}} 100<br />{{Cost|wood}}10
+|After [[Farmer's Bay Quests#Tropical Fruits|<span style="color:#3A3A3A">Tropical Fruits</span>]]
+|- id="War Ostrich"
+|[[File:Ostrich.farm.quest.png|left|40px]] War Ostrich
+|
+#Build 2 [[Ostrich Farm|Ostrich Farms]] (have 2 in total)
+#Upgrade 2 Ostrich Farm to level 3
+#Order 15 deals at [[Ostrich Farm]]<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{Cost|coin}} 900<br />{{Cost|stone}}10<br />{{Cost|exp}} 135
+|After [[Farmer's Bay Quests#The Spirits' will|<span style="color:#3A3A3A">The Spirits' will</span>]]
+|- id="Purchase the territory with Mango Tree"
+|[[File:Expand.to.area.png|left|40px]] Purchase the territory with Mango Tree
+|
+#Purchase the territory with [[Mango Tree]]
+|{{Cost|coin}} 4,750<br />{{Cost|exp}} 950<br />{{Cost|lumber}} 50
+|After [[Farmer's Bay Quests#Good Old Friend|<span style="color:#3A3A3A">Good Old Friend</span>]]
+|- id="Restore the Mango Tree"
+|[[File:Mango.tree.quest.2.PNG|left|thumb|40x40px]]Succulent Mango
+|
+#Restore the [[Mango Tree]]
+''Completing this quest unlocks [[Mango Tree]]!''
+|{{Cost|coin}} 1,700<br />{{Cost|exp}} 600<br />{{Cost|juice}} 2
+|After [[Farmer's Bay Quests#Good Old Friend|<span style="color:#3A3A3A">Good Old Friend</span>]]
+|- id="Amber Riches"
+|[[File:Amber.quest.png|left|40px]] Amber Riches
+|
+#Stockpile {{cost|amber}} 250 Amber Shards by deploying the Mammoth on journeys
+|{{Cost|coin}} 4,500<br />{{Cost|exp}} 1,200<br />{{Cost|cut marble}} 60
+|After [[Farmer's Bay Quests#Good Old Friend|<span style="color:#3A3A3A">Good Old Friend</span>]]
+|-
+|[[File:Ostrich.farm.quest.png|thumb|left|40px]] The Spirits' Will
+|
+#Order 8 deals at [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]
+#Collect {{cost|ostrich}} 15 eggs
+|{{Cost|coin}} 800<br />{{Cost|exp}} 100<br />{{Cost|food}} 10
+|After [[Farmer's Bay Quests#Upgrade the Ostrich Farm to level 2|<span style="color:#3A3A3A">upgrading Ostrich Farm</span>]]
+|-
+|[[File:Fishing.hut.quest.png|left|40px]] Winter is Coming!
+|
+#Order 15 deals at Fishing Hut ''(Can be skipped using {{cost|gem}} 15)''
+|{{Cost|coin}} 850<br />{{Cost|exp}} 130
+|After Upgrading Fishing Hut to level 2
+|-
+|[[File:Garden.quest.png|40px|left]] Restore Gardens
+|
+#Restore [[Garden|Gardens]]. ''Cost: ''{{Cost|coin}}''1750 ''{{Cost|food}}''100 ''{{Cost|time}} ''Instant''
+''Note: Completing this quest unlocks [[Garden]]!''
+|{{Cost|exp}} 1,250<br />{{Cost|marble}} 60
+|After purchasing territory with garden
+|-
+|[[File:Garden.carrots.quest.png|left|40px]] New Plant Varieties
+|
+#Plant carrots in a [[Garden]] 1 time
+#Upgrade a [[Garden]] to level 2
+|{{Cost|coin}} 500<br />{{Cost|exp}} 100
+|After Restore Gardens
+|-
+|[[File:Garden.quest.png|left|40px]] Helping Hungry Neighbors
+|
+#Build 2 [[Garden|Gardens]]
+|{{Cost|exp}} 1,300<br />{{Cost|cut marble}} 30
+|After [[Farmer's Bay Quests#New plant Varieties|<span style="color:#3A3A3A">New plant Varieties</span>]]
+|-
+|[[File:Garden.turnips.quest.png|40px|left]] Present from Aero
+|
+#Plant Turnips in a [[Garden]] 1 time
+#Upgrade a [[Garden]] to level 3
+|{{Cost|coin}} 750<br />{{Cost|exp}} 125
+|After [[Farmer's Bay Quests#New plant Varieties|<span style="color:#3A3A3A">New plant Varieties</span>]]
+|-
+|[[File:Garden.chili.peppers.quest.png|left|40px]] Spicy Peppers
+|
+#Plant Chili Peppers in a Garden 1 time
+#Upgrade a Garden to level 4
+|{{Cost|coin}} 1,000<br />{{Cost|exp}} 300
+|After [[Farmer's Bay Quests#Present from Aero|<span style="color:#3A3A3A">Present from Aero</span>]]
+|-
+|[[File:Garden.quest.png|left|40px]] Medicinal Herbs for Torvald
+|
+#Build 1 Garden 
+#Upgrade a Garden to level 4
+|{{Cost|exp}} 700<br />{{Cost|lumber}} 40
+|After [[Farmer's Bay Quests#Present from Aero|<span style="color:#3A3A3A">Present from Aero</span>]]
+|-
+|[[File:Garden.strawberries.quest.png|left|40px]] Miracle Berry
+|
+#Plant Strawberries in Garden 3 times
+|{{Cost|coin}} 800<br />{{Cost|exp}} 350
+|After Spicy Peppers
+|-
+|[[File:Garden.carrots.quest.png|left|40px]] Spicy Carrot Salad
+|
+#Plant carrots in a Garden 5 times
+#Harvest Chili Peppers from Garden 5 times
+|{{Cost|coin}} 1,000<br />{{Cost|exp}} 400
+|After [[Farmer's Bay Quests#Miracle Berry|<span style="color:#3A3A3A">Miracle Berry</span>]]
+|-
+|[[File:Stack.of.hay.quest.png|left|40px]] Expansion and Decoration
+|
+#Plant 3 Stacks of Hay
+#Upgrade the [[Ancient Market (Farmer's Bay)|Ancient Market]] to level 3
+|{{Cost|coin}} 3,000<br />{{Cost|exp}} 700<br />{{Cost|cut marble}} 30
+|After [[Farmer's Bay Quests#Miracle Berry|<span style="color:#3A3A3A">Miracle Berry</span>]]
+|-
+|[[File:Wind.vane.quest.png|40px|left]] Nose Downwind
+|
+#Build 5 Wind Vanes
+|{{Cost|exp}} 500
+|After [[Farmer's Bay Quests#Farming Decorations|<span style="color:#3A3A3A">Farming Decorations</span>]]
+|-
+|[[File:Increase.population.quest.png|left|40px]] Bring your population up to 11 people
+|
+#Bring your population up to 11 people
+|{{Cost|coin}} 1,250<br />{{Cost|exp}} 300
+|After [[Farmer's Bay Quests#Nose Downwind|<span style="color:#3A3A3A">Nose Downwind</span>]]
+|-
+|
+|
+|
+|
+|- id="Salty Breeze"
+|[[File:Mermaid.quest.png|left|40px|link=Special:FilePath/Mermaid.quest.png]] Salty Breeze
+|
+#Build a Mermaid Statue
+#Build 2 Coral Trees
+#Deliver {{cost|coral}} 1,250 Coral to Farmer's Bay
+|{{Cost|gold}} 5,000<br />{{cost|exp}} 500
+|After [[Farmer's Bay Quests#Big Boss|<span style="color:#3A3A3A">Big Boss</span>]]
+|- id="Sensational Experiment"
+|[[File:Garden.strawberries.quest.png|left|40px]] Sensational Experiment
+|
+#Plant 5 Strawberries in the [[Garden]]
+#Harvest a [[Pineapple Bush]] 5 times
+#Build an Ice Fortress
+|{{Cost|gold}} 500<br />{{cost|exp}} 100<br />{{cost|lumber}} 10
+|After [[Farmer's Bay Quests#Big Boss|<span style="color:#3A3A3A">Big Boss</span>]]
+|- id="More Resources!"
+|[[File:Glass.quest.png|40px|left]] More Resources!
+|
+#Stockpile {{cost|glass}} 500 Glass<br />''(Can be skipped using {{cost|gem}} 75)''
+#Stockpile {{cost|copper}} 500 Copper<br />''(Can be skipped using {{cost|gem}} 50)''
+#Stockpile {{cost|paint}} 400 Paint<br />''(Can be skipped using {{cost|gem}} 85)''
+#Stockpile {{cost|food}} 650 Food
+|{{Cost|exp}} 300
+|After [[Farmer's Bay Quests#Supplies, Supplies, Supplies|<span style="color:#3A3A3A">Supplies, Supplies, Supplies...</span>]]
+|- id="A Beautiful Day"
+|[[File:Dairy_Farm_Quest.png|left|40px]] A Beautiful Day
+|
+#Order 5 deals at [[Dairy Farm]]
+#Order 5 deals at [[Sheep Farm]]
+#Accumulate {{cost|wool}} 1,000 Fur
+|{{Cost|exp}} 800
+|After [[Farmer's Bay Quests#The Great Construction|<span style="color:#3A3A3A">The Great Construction</span>]]
+|- id="Mango Tree as a Gift!"
+|[[File:Mango.tree.quest.2.PNG|left|40px]] Mango Tree as a Gift!
+|
+#Plant 1 [[Mango Tree]]
+|{{Cost|coin}} 3,000<br />{{Cost|exp}} 650<br />{{Cost|glass}} 20
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Culinary Masterpiece"
+|[[File:Mango.tree.quest.2.PNG|left|40px]] Culinary Masterpiece
+|
+#Harvest the [[Mango Tree]] 10 times
+|{{Cost|coin}} 1,400<br />{{Cost|exp}} 500<br />{{Cost|lumber}} 20
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Deploy the mammoth to the medium journey"
+|[[File:Mammoth.quest.2.PNG|left|40px]] Deploy the mammoth to the medium journey
+|
+#Deploy the [[Mammoth]] to the medium journey
+|{{Cost|coin}} 2,000<br />{{Cost|exp}} 300<br />{{Cost|coral}} 20
+|After [[Farmer's Bay Quests#Amber Riches|<span style="color:#3A3A3A">Amber Riches</span>]]
+|- id="Expanding Farmland"
+|[[File:Ostrich.farm.quest.png|left|40px]] Expanding Farmland
+|
+#Build an [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]
+#Build an [[Fishing Hut (Farmer's Bay)|Fishing Hut]]
+|{{Cost|coin}} 7,000<br />{{Cost|exp}} 2,000<br />{{Cost|cut marble}} 75
+|After [[Farmer's Bay Quests#Amber Riches|<span style="color:#3A3A3A">Amber Riches</span>]]
+|- id="Purchase the territory with the House on Piles"
+|[[File:Expand.to.area.png|left|40px]] Purchase the territory with the House on Piles
+|Purchase the [[Farmers Bay#Territories|territory]] with the [[House on Piles]]
+|{{cost|gold}} 4,500<br />{{cost|exp}} 900<br />{{cost|cut marble}} 50
+|After adding 1 neighbor
+|- id="Restore the House on Piles"
+|[[File:House.on.piles.quest.png|40px|left]] Restore the House on Piles
+|
+#Restore the [[House on Piles]]
+|{{Cost|exp}} 1,350<br />{{Cost|marble}} 50
+|After [[Farmer's Bay Quests#Purchase the territory with the House on Piles|<span style="color:#3A3A3A">purchasing the territory with the House on Piles</span>]]
+|- id="Upgrade the House on Piles to level 4"
+|[[File:House.on.piles.up.quest.png|40px|left]] Upgrade the [[House on Piles]] to level 4
+|
+#Upgrade the [[House on Piles]] to level 4
+|{{Cost|coin}} 1,700<br />{{Cost|exp}} 1,500<br />{{Cost|cut marble}} 50
+|After [[Farmer's Bay Quests#Restore the House on Piles|<span style="color:#3A3A3A">restoring house on piles</span>]]
+|- id="Creatures with big cheeks"
+|[[File:Garden.carrots.quest.png|left|40px]] Creatures with big cheeks
+|
+#Plant 25 carrots<br />''(Can be skipped using {{cost|gem}} 25)''
+#Plant 25 turnips<br />''(Can be skipped using {{cost|gem}} 20)''
+|{{Cost|coin}} 800<br />{{Cost|exp}} 130
+|After restoring house on piles
+|- id="Winged Black Shadows"
+|[[File:Garden.chili.peppers.quest.png|left|40px]] Winged Black Shadows
+|
+#Plant 15 chili peppers<br />''(Can be skipped using {{cost|gem}} 15)''
+#Plant 10 strawberries<br />''(Can be skipped using {{cost|gem}} 10)''
+|{{Cost|coin}} 800<br />{{Cost|exp}} 130<br />{{cost|marble}} 10
+|After [[Farmer's Bay Quests#Creatures with big cheeks|<span style="color:#3A3A3A">Creatures with big cheeks</span>]]
+|- id="The Firefly Mystery"
+|[[File:Expand.to.area.png|left|40px]] The Firefly Mystery
+|
+# Buy the territory where silkworm farm ruins
+|{{Cost|coin}} 5,000<br />{{Cost|exp}} 800<br />{{Cost|cut marble}}50
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Silkworm Farm"
+|[[File:Silkworm farm quest.PNG|left|40px]] Silkworm Farm
+|
+#Restore the [[Silkworm Farm]]
+|{{Cost|exp}} 1,500<br />{{Cost|silkworm}} 30
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Catching Silkworms"
+|[[File:Find silkworm items quest.PNG|left|40px]] Catching Silkworms
+|
+#Find 5 Silkworm Fireflies at [[Ostrich Farm (Farmer's Bay)]]
+#Find 5 Silk Trees at [[Garden|Patches]]<br />(Unlocks Silkworm Farm)
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 250
+|After [[Farmer's Bay Quests#The Firefly Mystery|<span style="color:#3A3A3A">buying the territory with the silkworm farm ruins</span>]]
+|-
+|[[File:Expand.to.area.png|left|40px]] Purchase the territory with the Cherry Farm ruins 
+|
+#Purchase the territory with the Cherry Farm ruins 
+|{{Cost|coin}} 5,000<br />{{Cost|exp}} 1,000<br />{{Cost|coral}} 30
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Triple Construction"
+|[[File:Cafeteria.quest.png|left|40px]] Triple Construction
+|
+#Build a [[Cafeteria]]
+#Build an [[Altar of Feelings]]
+#Fulfill 15 [[Wish|wishes]] at the [[Cafeteria]]<br />''(Can be skipped using {{cost|gem}} 15)''
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 300<br />{{Cost|paint}} 50
+|After adding 1 neighbor
+|- id="Restore the Cherry Tree"
+|[[File:Cherry.tree.quest.png|left|40px]] Restore the Cherry Tree
+|
+#Restore the [[Cherry Tree]]
+|{{Cost|coin}} 2,000<br />{{Cost|exp}} 750<br />{{Cost|juice}} 3
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Shall we bargain"
+|[[File:Amber.quest.png|left|40px]] Shall we bargain ?
+|
+#Stockpile {{cost|amber}} 100 Amber
+#Stockpile {{cost|starclay}} 350 Starclay
+|{{Cost|coin}} 1,000<br />{{Cost|exp}} 200
+|After [[Farmer's Bay Quests#Restore the Mango Tree|<span style="color:#3A3A3A">restoring the mango tree</span>]]
+|- id="Glass Beads"
+|[[File:Zeppelin.transport.quest.png|left|40px]] Glass Beads
+|
+#Deliver {{cost|glass}} 1,300 glass to Farmer's Bay
+|{{Cost|coin}} 1,000<br />{{Cost|exp}} 350
+|After raising population to 12
+|- id="Deploy the Mammoth on the long journey"
+|[[File:Mammoth.quest.2.PNG|left|40px]] Deploy the Mammoth on the long journey
+|
+#Deploy the [[Mammoth]] on the long journey
+|{{Cost|coin}} 3,000<br />{{Cost|exp}} 500<br />{{Cost|paint}} 25
+|After Deploying Mammoth on the medium journey
+|- id="Team Ostrich"
+|[[File:Ostrich.farm.up.quest.png|left|40px]] Team Ostrich
+|
+#Upgrade 2 Ostrich Farm to level 5
+#Order 8 deals at Ostrich Farm
+|{{Cost|exp}} 135<br />{{Cost|coin}} 950<br />{{Cost|marble}} 10
+|After [[Farmer's Bay Quests#War Ostrich|<span style="color:#3A3A3A">War Ostrich</span>]]
+|- id="Turnips for Ostriches"
+|[[File:Ostrich.farm.quest.png|left|40px]] Turnips for Ostriches
+|
+#Build a 3<sup>rd</sup> [[Ostrich Farm]]
+#Upgrade 3 [[Ostrich Farm|Ostrich Farms]] to level 7
+#Plant 25 Turnip in the [[Garden]]
+|{{Cost|coin}} 1,000<br />{{Cost|exp}} 140<br />{{Cost|lumber}} 10
+|After [[Farmer's Bay Quests#Team Ostrich|<span style="color:#3A3A3A">Team Ostrich</span>]]
+|- id="Here, Fishie"
+|[[File:Cherry.tree.quest.png|left|40px]] Here, Fishie
+|
+#Harvest the [[Cherry Tree]] 20 times<br />''(Can be skipped using {{cost|gem}} 10)''
+#Upgrade the Fishing Hut to level 3
+#Order 10 Deals at Fishing Hut<br />''(Can be skipped using {{cost|gem}} 10)''
+|{{Cost|coin}} 950<br />{{Cost|exp}} 140<br />{{Cost|cut marble}}10
+|After [[Farmer's Bay Quests#Winter is Coming!|<span style="color:#3A3A3A">Winter is Coming!</span>]]
+|- id="Market Economy"
+|[[File:Garden.strawberries.quest.png|left|40px]] Market Economy
+|
+#Plant Strawberries on Patches 10 times
+#Complete 10 deals at [[Ancient Market (Farmer's Bay)|Ancient Market]]
+|{{Cost|coin}} 800<br />{{Cost|exp}} 100<br />{{Cost|paint}} 15
+|After [[Farmer's Bay Quests#Berry Mix|<span style="color:#3A3A3A">Berry Mix</span>]]
+|- id="Lost"
+|[[File:Ostrich.farm.quest.png|left|40px]] Lost
+|
+#Order 5 Deals at the [[Ostrich Farm]]<br />''(Can be skipped using {{cost|gem}} 5)''
+#Order 2 Deals at the [[Fishing Hut]]<br />''(Can be skipped using {{cost|gem}} 5)''
+#Collect 2 times from the [[House on Piles]] <br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|coin}} 700<br />{{Cost|exp}} 300<br />{{Cost|cut marble}} 50
+|After [[Farmer's Bay Quests#Culinary Masterpiece|<span style="color:#3A3A3A">Culinary Masterpiece</span>]]
+|- id="Cherry Desert"
+|Cherry Desert
+|
+#Harvest Cherry Tree 4 times
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 1,300<br />{{Cost|cut marble}} 30
+|After adding 1 neighbor
+|- id="Cherry Gardens"
+|Cherry Gardens
+|
+#Plant 2 [[Cherry Tree]]
+|{{Cost|coin}} 3,500<br />{{Cost|exp}} 750<br />{{Cost|copper}} 15
+|After adding 1 neighbor
+|- id="Concealed by Mist"
+|[[File:Idol.quest.png|left|40px]] Concealed by Mist
+|
+#Dispel the mist by conducting the totem ritual ([[Idol]])
+|{{Cost|coin}} 1,500<br />{{Cost|exp}} 750
+|After adding 1 neighbor
+|- id="Chase the blues away"
+|[[File:Zeppelin.transport.quest.png|left|40px]] Chase the blues away
+|
+#Deliver 1,000 paint {{cost|paint}} to Farmer's Bay
+|{{Cost|coin}} 500<br />{{Cost|exp}} 150
+|After adding 1 neighbor
+|-
+|[[File:Expand.to.area.png|left|40px]] Purchase the territory concealed by the mist
+|
+#Purchase the territory concealed by the mist
+|{{Cost|coin}} 5,000<br />{{Cost|exp}} 1,300<br />{{Cost|paint}} 20
+|After removing the mist
+|- id="Golden Glory"
+|[[File:Gold.vien.quest.png|left|40px]] Golden Glory
+|
+#Mine 17 Gold Veins
+|{{Cost|stone}} 100<br />{{Cost|lumber}} 75<br />{{Cost|marble}} 50
+|After removing the mist
+|- id="Pineapple Cocktail and Fishing"
+|Pineapple Cocktail and Fishing
+|
+#Build 2 [[Fishing Hut (Farmer's Bay)|Fishing Huts]]
+#Upgrade 2 [[Fishing Hut (Farmer's Bay)|Fishing Huts]] to level 5
+#Harvest [[Pineapple Bush]] 25 times
+|{{Cost|coin}} 950<br />{{Cost|exp}} 155<br />{{Cost|glass}} 10
+|After [[Farmer's Bay Quests#Here, Fishie|<span style="color:#3A3A3A">Here, Fishie</span>]]
+|- id="Tents and Wind Vanes"
+|[[File:Wind.vane.quest.png|left|40px]] Tents and Wind Vanes
+|
+#Build 2 Wind Vanes
+#Upgrade the [[Ancient Market (Farmer's Bay)|Ancient Market]] to level 5
+|{{Cost|coin}} 3,150<br />{{Cost|exp}} 750<br />{{Cost|sand}} 30
+|After [[Farmer's Bay Quests#Expansion and Decoration|<span style="color:#3A3A3A">Expansion and Decoration</span>]]
+|- id="Customer Satisfaction"
+|[[File:Trough.quest.png|left|40px]] Customer Satisfaction
+|
+#Build 2 Troughs
+#Upgrade the [[Ancient Market]] to level 6
+|{{Cost|coin}} 3,500<br />{{Cost|exp}} 800<br />{{Cost|coral}} 50
+|After [[Farmer's Bay Quests#Tents and Wind Vanes|<span style="color:#3A3A3A">Tents and Wind Vanes</span>]]
+|- id="Jamboa's Approval"
+|[[File:Grill.quest.png|left|40px]] Jamboa's Approval
+|
+#Build a Grill
+#Build a Sabertooth
+#Upgrade the [[Ancient Market]] to level 9
+|{{Cost|coin}} 3,500<br />{{Cost|exp}} 900<br />{{Cost|glass}} 100
+|After [[Farmer's Bay Quests#Customer Satisfaction|<span style="color:#3A3A3A">Customer Satisfaction</span>]]
+|- id="Bustling Trade"
+|[[File:Pineapple.bush.quest.png|left|40px]] Bustling Trade
+|
+#Harvest a [[Pineapple Bush]] 3 times<br />''(Can be skipped using {{cost|gem}} 3)''
+#Plant 5 Turnips in the [[Garden]]<br />''(Can be skipped using {{cost|gem}} 5)''
+#Order 2 deals in the [[Ancient Market]]<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|coin}} 500<br />{{Cost|exp}} 150<br />{{Cost|cut stone}} 50
+|After [[Farmer's Bay Quests#Customer Satisfaction|<span style="color:#3A3A3A">Customer Satisfaction</span>]]
+|- id="Barter"
+|[[File:Cherry.tree.quest.png|left|40px]] Barter
+|
+#Harvest a [[Cherry Tree]] 4 times<br />''(Can be skipped using {{cost|gem}} 4)''
+#Harvest a [[Mango Tree]] 2 times<br />''(Can be skipped using {{cost|gem}} 2)''
+#Send {{cost|food}} 500 Food to the [[Marble Fjord]] {{cost|island2|25px}}<br />''(Can be skipped using {{cost|gem}} 20)''
+#Deliver {{cost|starclay}} 300 Starclay to [[Farmer's Bay]] {{cost|island8|25px}}<br />''(Can be skipped using {{cost|gem}} 30)''
+|{{Cost|coin}} 700<br />{{Cost|exp}} 300<br />{{Cost|marble}} 50
+|After [[Farmer's Bay Quests#Bustling Trade|<span style="color:#3A3A3A">Bustling Trade</span>]]
+|- id="Fruit Cargo"
+|Fruit Cargo
+|
+#Harvest the [[Cherry Tree]] 20 times
+#Harvest the [[Mango Tree]] 10 times
+|{{Cost|coin}} 800<br />{{Cost|exp}} 130<br />{{Cost|lumber}}10
+|After [[Farmer's Bay Quests#Cherry Desert|<span style="color:#3A3A3A">Cherry Desert</span>]]
+|- id="Still Life"
+|Still Life
+|
+#Harvest a [[Cherry Tree]]
+#Harvest a [[Mango Tree]] 
+#Harvest a [[Pineapple Bush]]
+|{{Cost|coin}} 300<br />{{Cost|exp}} 100
+|After [[Farmer's Bay Quests#Cherry Desert|<span style="color:#3A3A3A">Cherry Desert</span>]]
+|}This quest list is exclusive on Dairy farm and Sheep Farm quests. More quests will come later.
+
+{| class="article-table"
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|-
+|
+|
+|
+|
+|- id="Cheesy Desert"
+|[[File:Four Cheeses Quest.PNG|left|40px]] Cheesy Desert
+|
+#Build Four Cheeses
+#Find {{cost|cheese}} 200 Cheese by Collecting profit from [[House on Piles]]<br />''(Can be skipped using {{cost|gem}} 20)''
+|{{Cost|exp}} 1,100
+|Upon reaching Level 47
+|- id="Milkman Chief"
+|[[File:Dairy Farm Quest.png|left|40px]] Milkman Chief
+|
+#Order 3 deals [[Dairy Farm]]
+#Collect {{Cost|milk}} 50 Milk Jugs
+|{{Cost|exp}} 1,000<br />{{Cost|fabric}} 15 <br />{{Cost|coin}} 2,500
+|After [[Farmer's Bay Quests#Dairy Legacy|<span style="color:#3A3A3A">Dairy Legacy</span>]]
+|- id="Cow is Engine of Process"
+|[[File:Dairy Farm Upgrade Quest.PNG|left|40px]] Cow is Engine of Process
+|
+#Upgrade the [[Dairy Farm]] to level 3
+#Order 5 deals at the [[Dairy Farm]]
+|{{Cost|coin}} 2500 <br />{{Cost|exp}} 800
+|After [[Farmer's Bay Quests#Milkman Chief|<span style="color:#3A3A3A">Milkman Chief</span>]]
+|- id="Friend-Finding"
+|[[File:Expand.to.area.png|left|40px]] Friend-Finding
+|
+#Purchase territory that is obscured by fog
+|{{Cost|coin}} 6,500<br />{{Cost|exp}} 90<br />{{Cost|marble}} 50
+|After [[Farmer's Bay Quests#Milkman Chief|<span style="color:#3A3A3A">Milkman Chief</span>]]
+|- id="Hidden in the Fog"
+|[[File:Idol.quest.png|left|40px]] Hidden in the Fog
+|
+#Disperse the fog by performing a ritual at the idol
+|{{Cost|coin}} 3,000<br />{{Cost|exp}} 750
+|After Hidden in the Fog
+|-
+|Befriend Sheep
+|
+# Restore the [[Sheep Farm]]
+|{{Cost|exp}} 1700
+{{Cost|milk}} 10
+|After Friend-Finding
+|-
+|Shearing Has Begun
+|
+# Find 5 Pairs of Shearing Scissors by ordering deals at [[Ostrich Farm (Farmer's Bay)|Ostrich Farm]]
+# Find 5 Sheep Balls by ordering deals at [[Fishing Hut (Farmer's Bay)|Fishing Hut]]
+# Find 5 Sheep Leads by ordering deals at [[Spinnery]]
+''Completing this quest will unlock [[Sheep Farm]]''
+|{{Cost|coin}} 4,000<br />{{Cost|exp}} 350<br />{{Cost|farmkit}} 10
+|After Friend-Finding
+|-
+|Wool Preparation
+|
+# Order 5 quick deals at the Sheep Farm 
+# Produce 250 Wool
+# Upgrade the Sheep farm to level 2
+|{{Cost|coin}} 2,400
+{{Cost|exp}} 200
+
+{{Cost|wool}} 10
+|After building 
+the Sheep Farm
+|-
+|Stock Up On Wool!
+|
+# Order 5 Standard Deals at the Sheep Farm
+# Upgrade the Sheep farm to level 3
+# Produce 500 Wool
+|{{Cost|coin}} 3,000
+{{Cost|exp}} 300
+
+{{Cost|wool}} 15
+|After Wool Preparation
+|}The following table shows the quest line for Moon Graphite in Farmer's Bay.
+{| class="article-table"
+!Quest Title
+!Requirements to Complete
+!Rewards
+!When it Appears
+|- id="Space Swings"
+|[[File:Moon.graphite.quest.3.PNG|left|40px]] Space Swings
+|
+#Deliver {{cost|moon graphite}} 1,000 Moon Graphite to the [[Farmer's Bay]] {{cost|island8|25px}}<br />''(Can be skipped using {{cost|gem}} 60)''
+#Build a UFO Swing
+#Fulfill 5 wishes at the UFO Swing
+|{{Cost|exp}} 1,00<br />{{Cost|bolt}} 3
+|After [[Alien Shore Quests#Mighty Press1|<span style="color:#3A3A3A">Mighty Press</span>]]
+|}
+[[Category:Quests]]
+[[Category:Farmer's Bay]]

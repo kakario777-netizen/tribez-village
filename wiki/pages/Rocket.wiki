@@ -1,0 +1,145 @@
+'''Rocket. '''Tickets to this attraction aren't cheap!<gallery>
+RocketRegularOnDeal.png|Regular on Deal 
+RocketEliteOnDeal.png|Elite on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 63
+*[[Main Building]] Level: 12
+*[[Island of the Ancients Quests - Part 2|Quest]]: "Star List": Find item required to unlock
+**Find 5 Helmets at [[Paint Factory]]
+**Find 5 Steering Wheels at [[Coal Workshop]]
+**Find 5 Mechanisms at [[Dino Coaster]]
+
+* Adds {{cost|happy}} 550
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|gold}} 2.5M
+| style="padding:6px 2px;" |{{cost|polunarium}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,250
+| style="padding:6px 2px;" |{{cost|starclay}} 1,500
+| style="padding:6px 2px;" |{{cost|polunarium}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 1,750
+| style="padding:6px 2px;" |{{cost|polunarium}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,500
+| style="padding:6px 2px;" |{{cost|starclay}} 2,000
+| style="padding:6px 2px;" |{{cost|polunarium}} 2,250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+|'''Total'''
+|
+|'''{{cost|food}} 9,250'''
+|'''{{cost|gold}} 2.5M{{cost|starclay}}5,250'''
+|'''{{cost|polunarium}} 5,250'''
+|
+|
+|
+|
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+!Lvl
+!Deal
+!{{cost|time}}
+! colspan="2" |Cost
+! colspan="2" |Income
+!Earn Rate*
+!{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|polunarium}} 20
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 500
+|{{cost|gold}} 18,000 /hr
+|{{cost|gem}} 120
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,200
+|{{cost|gold}} 15,000 /hr
+|{{cost|gem}} 324
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,400
+|{{cost|gold}} 10,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|polunarium}} 420
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50,000
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,800
+|{{cost|gold}} 6,250 /hr
+|{{cost|gem}} ??
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*[[Wish]] Cost: {{cost|polunarium}} 8 Reward: {{cost|gold}} 700 {{cost|exp}} ??
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Rocket
+|ru=Ракета
+|de=Rakete
+|fr=Fusée
+|es=Cohete
+|it=Missile
+|zh=
+|ko=로켓
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

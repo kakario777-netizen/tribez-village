@@ -1,0 +1,88 @@
+'''Itinerant Shaman Camp.''' Produces items in exchange for {{cost|gold}} Gold.
+
+<gallery orientation="square">
+ItinerantShamanCampRegular.jpg|Regular
+Itinerant Shaman Camp ruin.png|Ruin
+</gallery>
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]]: Level 8
+*The building can only be bought when [[Hermy]] visits the player.
+*One is found on [[Mystery Shore]] {{cost|island3|25px}}, which is available on the {{cost|gold}} 500k area.
+
+== Restoration ==
+{| class="article-table article-table-selected" style="width:" cellspacing="1" cellpadding="1" border="0" 650px; "
+|+Itinerant Shaman Camp Restoration Cost
+|-
+! scope="col" |Lvl
+! scope="col" align="center" |{{cost|time}}
+! colspan="4" scope="col" |Requirements
+! colspan="2" scope="col" |Income
+! scope="col" width="37px" align="center" |{{cost|speed up}}
+|-
+|1
+|2:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|frrainbow}} 750
+| style="padding:6px 2px;" |{{cost|rbshaving}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 5
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" align="center" |{{cost|time}}
+! colspan="2" scope="col" |Cost
+! colspan="2" scope="col" |Income
+! scope="col" align="center" |{{cost|speed up}}
+|-
+| align="right" |5:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |1 Random Item*
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 75
+|{{cost|gem}} 1
+|-
+| colspan="6" style="font-size:10px" |*Make sure you have a FIND ITEMS quest active, or you will only get dino eggs.
+|}
+
+== Trivia ==
+* On the Mystery shore, deals at this building provides items needed for active quests on the Mystery Shore. If none of the active quests are on collection of items, it would give Dino eggs. The building is available for 20 days after restoration.
+
+== Dedicated Quests ==
+for the Camp on [[Mystery Shore]] : 
+{| class="article-table"
+!
+!Title
+!Requirements
+!Rewards
+!When it appears
+|-
+|[[File:Itinerant.shaman.camp.quest.png|centre|thumb|50x50px]]
+|Repairs brigade
+|Restore the Itinerant Shaman Camp
+|{{Cost|exp}} 200
+{{Cost|fire totem}} 1
+|During [[Angeline|'''Angeline Quests''']]
+|-
+|
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|
+|}
+
+== Localization ==
+{{L10n|en = Itinerant Shaman Camp|fr = Campement de chamane itinérant}}
+[[Category:Resource Production]]
+[[Category:Costs Gems]]

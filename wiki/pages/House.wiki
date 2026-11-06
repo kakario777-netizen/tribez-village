@@ -1,0 +1,146 @@
+'''House'''. Living with others is so much more fun. Adds 2 villagers.
+<gallery width="250" orientation="[right]">
+HouseLevel1.png|right|Level 1
+HouseLevel2.png|right|Level 2
+HouseLevel3.png|right|Level 3
+HouseLevel4.png|right|Level 4
+HouseLevelElite.png|right|Elite
+HouseLevelExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 7
+*[[Main Building]]: Level 2
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan=4|Build / Upgrade Cost
+! scope="col" style="width:135px;" colspan=3|Income
+! align=center scope="col" style="width:55px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 100
+|style="padding:6px 2px;"|{{cost|stone}} 60
+|style="padding:6px 2px;"|{{cost|gold}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 30
+|style="padding:6px 2px;"|{{cost|exp}} 30
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|{{cost|gem}} 2
+|-
+|align=center|2
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 30
+|style="padding:6px 2px;"|{{cost|stone}} 20
+|style="padding:6px 2px;"|{{cost|gold}} 100
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15
+|style="padding:6px 2px;"|{{cost|exp}} 30
+|
+|{{cost|gem}} 2
+|-
+|align=center|3
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 50
+|style="padding:6px 2px;"|{{cost|stone}} 30
+|style="padding:6px 2px;"|{{cost|gold}} 100
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15
+|style="padding:6px 2px;"|{{cost|exp}} 30
+|
+|{{cost|gem}} 2
+|-
+|align=center|4
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 80
+|style="padding:6px 2px;"|{{cost|stone}} 30
+|style="padding:6px 2px;"|{{cost|gold}} 150
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px;"|{{cost|exp}} 30
+|
+|{{cost|gem}} 2
+|}
+
+==Tax Income==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! align=center scope="col" style="width:110px;" colspan=2|{{cost|houseincome|35px}}
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+|align=center|1
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 30
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|align=left|{{cost|gold}} 60 /hr
+|-
+|align=center|2
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 60
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 15
+|align=left|{{cost|gold}} 120 /hr
+|-
+|align=center|3
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 90
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gold}} 180 /hr
+|-
+|align=center|4
+|align=right|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 120
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 25
+|align=left|{{cost|gold}} 240 /hr
+|-
+|colspan="9" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:250px;"|On Build / Upgrade
+! scope="col" style="width:150px;"|On Tax Collection
+|-
+|align=center|1
+|Beads (50%), Parcel (30%), Horn (10%)
+|Beads (20%)
+|-
+|align=center|2
+|Beads (50%), Parcel (30%), Horn (10%)
+|Beads (20%)
+|-
+|align=center|3
+|Beads (50%), Parcel (30%), Horn (10%)
+|Beads (20%)
+|-
+|align=center|4
+|Beads (50%), Parcel (30%), Horn (10%)
+|Beads (20%)
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x2}}
+*Max number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=House
+|ru=Дом
+|de=Haus
+|fr=Maison
+|es=Casa
+|it=Casa
+|zh={{tip|房子|Fángzi}}
+|ko=집
+|ja=家
+|pt=Casa
+}}
+[[Category:Houses]]

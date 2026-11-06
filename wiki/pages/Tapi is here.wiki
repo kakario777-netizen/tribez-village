@@ -1,0 +1,179 @@
+[[File:Tapi_event_banner.png|500px|right]]
+
+
+== Description ==
+The Tapi comes for a 10-day event where you chase Murlods to protect the Tapi eggs and complete a series of quests. Items gathered and not used during one event carry over to later events, they are not lost. The final reward is the [[Seeker's Hut]].
+
+The event is available once you've reached level 10 and complete the quest [[Island of the Ancients Quests#Surprising Discovery|<span style="color:#3A3A3A">Surprising Discovery</span>]]
+
+''NOTE: After having completed the first series of quests and earning the [[Seeker's Hut]], Murlods will drop Magic compasses, used to run deals with the Seeker.''
+
+== Tapi related buildings ==
+With the event, you have access to new buildings and decos
+
+New Wonder : Tapi's nest. Here you will exchange {{Cost|tapi food}}Ripe Fruits and {{Cost|golden eggshell}}Golden Eggshells for gifts (event only)
+
+New Event building : Tapi's Feeder. During the event, allows to lure the Murlods
+
+New [[Production|Production building]] : The [[Seeker's Hut]] will allow you to order resources (like amber) in exchange for Magic Compasses
+
+New [[Decos]] : Little Tapi, "Tapi Was Here" tablet, First Flight, Dino's Footprint, and Tapi's Residence
+
+== Tapi's ressources ==
+When chasing event Murlods, you will earn {{Cost|food}}, {{Cost|gold}}, {{Cost|exp}} and also several of the special event resources which are :
+* Ripe Fruits {{Cost|tapi food}}, used to feed the Tapi in her nest
+* Golden Eggshells {{Cost|golden eggshell}}, exchanged at the nest for a random reward
+* Lost Eggs, which can be placed on the Island and harvested for {{Cost|gold}}, {{Cost|food}}, {{Cost|tapi food}}, {{Cost|golden eggshell}}. Cost: {{Cost|food}}40 {{Cost|gold}}100 {{Cost|worker}}1 {{Cost|time}}30:00
+* Magic Compasses (after having the [[Seeker's Hut]]), used to order deals and upgrade the [[Seeker's Hut]]
+If you feed the Tapi 5 times, you will be rewarded :
+* Tapi's egg, which contains the 5 gifts listed at the Nest while feeding her. Opening the Egg costs: {{Cost|food}}40 {{Cost|gold}}100 {{Cost|worker}}1 {{Cost|time}}30:00
+
+== The Murlods and the Feeder ==
+To begin the event, you will need to build the Tapi's Feeder on the [[Island of the Ancients]].
+
+The fundamental mechanic of the Tapi Event is to Lure event Murlods (with a blue egg above their head) thanks to the Feeder and then to hunt them in order to earn event resources.
+
+Tapi's Feeder has {{Cost|time}}1:00:00 cool-down time, it can be refreshed immediately with {{Cost|gem}} 6. Each activation attracts 5 Murlods. The cost to lure the Murlods depends on level and available production building on every island.
+
+For example: with your level, the cost should be {{Cost|glass}}, but you don't have a [[Laboratory]]. The better production building you have is a [[Coral Mining]]. In that case, the Feeder will require {{Cost|coral}} to lure Murlods.
+
+The cost to hunt Murlods also depends of your level. You have to tap a Murlod 6 times to kill him.
+
+{| class="article-table"
+! scope="col" width="100px" |{{cost|level}} Level
+! scope="col" width="200px" |Tapi's Feeder cost
+! scope="col" width="200px" |Murlod hunt cost (cost per tap)
+|-
+|??-??
+|
+|
+|-
+|18-19
+|{{Cost|food}} 100
+|{{Cost|gold}} 100
+|-
+|??-??
+|
+|
+|-
+|43-46
+|
+|{{Cost|gold}} 800
+|-
+|??-??
+|
+|
+|-
+|52 - 53
+|{{Cost|glass}} 50
+|{{Cost|gold}} 1700
+|-
+|??-??
+|
+|
+|-
+|??-??
+|
+|
+|-
+|??-??
+|
+|
+|}
+
+== Protecting the Tapi quests (Limited) ==
+''Add info''
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="complete all tapi tasks"
+|[[File:All.tapi.tasks|left|thumb|40x40px]]Complete all Tapi tasks
+|
+#Complete all the Tapi tasks
+''Note: There are 21 Tapi tasks in total''
+|
+{{Cost|gold}}10,000<br />{{Cost|gem}} 2<br />1 [[Seeker's Hut]]
+|Once [[Island_of_the_Ancients_Quests|Surprising Discovery]] quest is completed
+|- id="red herring"
+|[[File:Red.herring|left|thumb|40x40px]]Red Herring
+|
+#Build a Feeder
+#Lure out the Murlods once
+#Seize 5 Murlods
+|{{Cost|gold}} 300<br />{{cost|tapi food}} 120<br />{{cost|golden eggshell}} 10
+|Once [[Island_of_the_Ancients_Quests|Surprising Discovery]] quest is completed
+|}
+
+== Additional Tapi quests (Limited) ==
+''Add info''
+
+These quests are given after the previous set of quests is over.
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Race against the Murlods"
+|[[File:Murlod.quest.png|left|40px]] Race against the Murlods
+|
+# Catch 20 Murlods
+# Find Tapi's lost egg
+|{{Cost|gold}} 300<br />{{cost|exp}} 50
+|After having complete the first serie of quests
+|- id="Chase the thieves"
+|[[File:Tapi.lost.egg.quest.png|left|40px]] Chase the thieves
+|
+# Find 5 Tapi's lost eggs
+|{{Cost|gold}} 500<br />{{cost|exp}} 250<br />{{cost|tapi food}} 10
+|After [[Tapi is here#Race against the Murlods|<span style="color:#3A3A3A">Race against the Murlods</span>]]
+|- id="Sweet life"
+|[[File:Tapi.food.quest.png|left|40px]] Sweet life
+|
+# Stockpile {{cost|tapi food}} 30
+# Feed the Tapi 5 times
+|{{Cost|gold}} 400<br />{{cost|exp}} 200
+|After [[Tapi is here#Chase the thieves|<span style="color:#3A3A3A">Chase the thieves</span>]]
+|- id="Hello chick !"
+|[[File:Tapi.egg.quest.png|left|40px]] Hello chick !
+|
+# Help 2 Tapi's chicks to hatch
+|{{Cost|gold}} 300<br />{{cost|exp}} 50
+|After [[Tapi is here#Sweet life|<span style="color:#3A3A3A">Sweet life</span>]]
+|}
+
+== The Seeker's quests (Permanent) ==
+
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|-
+|
+|
+|
+|
+|- id="Thirst of knowledge"
+|[[File:Seeker.hut.upgrade.png|left|40px]] Thirst of knowledge
+|
+# Upgrade the [[Seeker's Hut]] to level 3
+# Order 2 long deals at the [[Seeker's Hut]]<br />''Bug: if you come back on the island while the deal is running, that condition will be validated''
+|{{Cost|gold}} 500<br />{{cost|exp}} 200
+|After building the Seeker's Hut and ordering a short deal
+|- id="Imagination before everything"
+|[[File:Seeker.hut.upgrade.png|left|40px]] Imagination before everything
+|
+# Upgrade the [[Seeker's Hut]] to level 4
+# Order 2 long deals at the [[Seeker's Hut]]<br />''Bug: if you come back on the island while the deal is running, that condition will be validated''
+#Order a long-term deal at the [[Seeker's Hut]]
+|{{Cost|gold}} 750<br />{{cost|exp}} 300
+|After [[Tapi is here#Thirst of knowledge|<span style="color:#3A3A3A">Thirst of knowledge</span>]]
+|-
+| colspan="6" style="font-size:10px;" |End of Quest Line. The quests line is rebooted
+|}
+[[Category:Events]]
+[[Category:Quests]]

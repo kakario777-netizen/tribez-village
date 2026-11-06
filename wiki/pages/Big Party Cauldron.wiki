@@ -1,0 +1,29 @@
+This cauldron produces {{Cost|food}} Food.
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''<gallery>
+BigPartyCauldronRegular.png|Regular
+</gallery>
+
+== Requirements ==
+* Level:  5
+* Main Building: Level ?
+
+== Cost ==
+* 2.99 € When offer for a new [[level]] in game
+
+== Income ==
+* {{Cost|food}} 80 and  {{Cost|exp}} ?? every 30:00.
+* {{Cost|speed up}} Speed Up! Cost:  ??
+
+== Trivia ==
+* Size: ??
+* Build Time: ??
+* Speed Up! Cost:  ?
+* Available on these islands:  ??      
+
+== Localization ==
+{{L10n|en = Big Party Cauldron|fr = Grand chaudron de fête}}
+
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]
+[[Category:Info needed]]

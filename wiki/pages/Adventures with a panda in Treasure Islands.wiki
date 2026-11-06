@@ -1,0 +1,164 @@
+[[File:Banner Panda Treasure Islands.png|none|thumb|500x500px]]
+
+== Description ==
+This is a 12-day event wherein you explore Treasure Islands and save a cute Panda!  On your journey,you'll also find items to build structures for the rescued Panda in your own village! The best part: Once you rescue the Panda, it stays in your village forever! And when you tickle its tummy, it rolls! 
+
+This event appeared for the first time in December 2019 and has been appearing often.
+[[File:PandaEventBoat.jpg|thumb|300x300px]]
+
+Click on the boat next to [[the Bathyscaphe]] and it will take you to the Treasure Islands! [[Aurora]] will be sure to let you know that an adventure awaits and explain how to start exploring. You will also have a shortcut in the right side of your screen - a Panda icon you can see among the Offers.
+
+The image below shows the map of Treasure Islands. Your goal is to get to the end of each island to move on to the next one. Your final prize awaits at the end of the fifth island. Don't worry, you can freely move to any of the islands you've already explored. At the end of the event, you progress will be stored. When it appears the next time, you can start from the island you were last on.
+[[File:TreasureIslandMap.png|none|thumb|500x500px]]
+
+== Exploring the treasure islands ==
+[[File:PandaTreasureIslandExplore.png|none|thumb|500x500px]]
+On these islands, you will need to clear a path as you move. A bar on the top right corner shows the energy you currently have to clear obstacles. When you top on an obstacle, the energy needed to clear it is shown. Alternately, a dynamite can be used to clear objects in a radius.
+
+Clearing objects earns you various resources and items. These items are stored in your inventory. You can have a look at your stock by clicking the backpack button in the lower-left corner of the screen. (TODO)   
+  [[File:PandaTreasureIslandWoodenCrate.png|thumb|300x300px]]
+
+These resources are needed to restore bridges and stairs in your path. You will see a green tick mark over objects that you have enough resources to restore. If you be not know where to look for a resource, just click on the blue magnifying glass icon to be shown its nearest location. Restoration of bridges and stairs also need special items that can be found in wooden crates. Clearing them requires no energy and may give you keys to Stone Gates or tools needed to restore objects in order to move on. Wooden crates may even contain Dynamite. 
+== Ways to restore Energy ==
+* It restores over time at a rate of 1energy/minute, 100 energy max.
+
+* Clearing a Fruit Bowl: This usually gives you over 100 energy! 
+* Rebuilding a Hermit's Camp and using gathered resources to produce Energy. You will first find a Hermit's Camp starting from the second island. It must be restored before being put to use. 
+* You can purchase 100 Energy by spending {{Cost|gem}} 10 by tapping the "+" button next to your Energy bar.\ 
+* If you have a video available, you will see an icon on the right side of the screen. Click it to watch a video and receive 25 energy in return! 
+<gallery>
+PandaFruitBowl.png | Fruit Bowl
+PandaHermitCampRestore.png | Restore Hermit Camp
+PandaHermitCampDeals.png | Deals at Hermit Camp
+</gallery>
+
+== Chests and Parchments ==
+[[File:PandaGoldenChest.png|thumb|300x300px]]On your journey, you may find Chests. To open them, you need a special kind of golden key that is found by clearing various stone structures. They are often sturdy and require more than 100 Energy to clear, but don't worry. Spend what you have, and if it's not enough - return to the object with newly restored Energy to finish taking it apart. Treasure Chests contain [[Adventures with a panda in Treasure Islands#Parchments and Awards|Parchments]]. Collect enough, and you will be able to obtain special unique buildings! To see if you have enough and redeem them, on the Treasure Islands Map, click on the button in the bottom left corner of your screen. It will show you how many Parchments remain to receive a structure. Just click "Receive" under the structures you have enough Parchments for and they're yours!
+
+Every island has a finite number of Parchments. Clicking on the chest button next to your inventory button at the bottom of the screen will show you what parchments you can find. Ones you can see in green you have already collected. They can also be seen by tapping on the island on the Treasure Islands Map. So, after you have all of them, you can safely move on to the next island! If you haven't - don't worry. Remember, you can always go back to the islands you've already unlocked.
+=== Parchments and Awards  ===
+{| class="article-table"
+! colspan="3" |Required
+! rowspan="2" |Awards
+! rowspan="2" |{{Size}}Size
+! rowspan="2" |Rewards
+|-
+|'''Parchment'''
+|'''Name'''
+|'''Quantity'''
+|-
+|[[File:PandaParchment.png|centre|thumb|72x72px]]
+|Panda
+|10
+|[[File:Panda.png|centre|thumb|103x103px]]
+|None
+|[[File:PandaWalking.png|thumb|80x80px|centre]]Walking on the Ancestor's Island
+|-
+|[[File:ParchmentBambouArch.png|centre|thumb|81x81px]]
+|Bamboo Arch
+|10
+|[[File:BambooArch.Decoration|centre|thumb|80x80px]]
+|{{Size|3x1}}
+|{{Cost|happiness}} 80
+|-
+|[[File:ParchmentLair.png|centre|thumb|84x84px]]
+|Lair
+|10
+|[[File:PandaLair.Decoration|centre|thumb|80x80px]]
+|{{Size|3x3}}
+|{{Cost|happiness}} 120 {{Cost|gold}} ??
+|-
+|[[File:ParchmentSign.png|centre|thumb|80x80px]]
+|Sign
+|20
+|[[File:PandaSign.Decoration|centre|thumb|80x80px]]
+|{{Size|2x1}}
+|{{Cost|happiness}} 80
+|-
+|[[File:ParchmentSwing.png|centre|thumb|83x83px]]
+|Swing
+|50
+|[[File:PandaSwing.Decoration|centre|thumb|80x80px]]
+|
+|{{Cost|happiness}} ??
+|-
+|[[File:ParchmentTrampoline.png|centre|thumb|82x82px]]
+|Trampoline
+|50
+|[[File:PandaTrampoline.Decoration|centre|thumb|80x80px]]
+|
+|{{Cost|happiness}} ??
+|-
+|[[File:ParchmentCafeteria.png|centre|thumb|82x82px]]
+|Cafeteria
+|50
+|[[File:PandaCafeteria.Decoration|centre|thumb|80x80px]]
+|
+|{{Cost|happiness}} 120 {{Cost|gold}} 10000 ?
+|-
+|[[File:ParchmentPublicBaths.png|centre|thumb|80x80px]]
+|Bath
+|50
+|[[File:PandaPublicBaths.Decoration|centre|thumb|80x80px]]
+|
+|{{Cost|happiness}} ??
+|}
+
+== Strategies ==
+* The quests are not always clear or always present. If you are lost, follow the big yellow arrow after clicking on the event icon (or the panda's head).
+<nowiki/>
+* At first, cross all the islands as quickly as possible towards the panda, following the arrows under the Toucan Totem. Leave the chests that are not in your way aside. Do not spend your energy on unlocking Golden Chests.
+* Once the Panda is caught, go to its den looking for the corresponding scrolls. Put it down on Island. Once this done, you can take your time to explore the islands in depth in search of more interesting scrolls.
+* When the event returns, you can go to the island of your choice. Each island will again be full of treasures ... but also ... of fog!
+* The decorations obtained can only be placed on the [[Island of the Ancients]].
+
+== Reappearance of the event ==
+This event will occur from date to date and lasts for 12 days. It started in the end of December 2019. Reappearances include 20 March 2020, 15 May 2020.
+
+When periodically relaunched:
+* Any island you have unlocked will remain unlocked, but fog will be back and all vegetation will need to be cleared again
+* Any parchments you have found will be retained in your inventory. At relaunch, you will be able to find the parchments in chests again, which would potentially let you obtain event buildings a second time.
+* However, if you have already completed the journey to the end and obtained the Panda, you will not be able to obtain a second one.
+* All the supplies that you pick up, such as wood and fruit, are collected at the end of each event and exchanged for a few gems (5), these supplies are therefore not carried over.
+
+== Quests  ==
+{| class="article-table"
+! scope="col" width="170px" |Title
+! scope="col" width="200px" |Requirements
+! scope="col" width="50px" |Rewards
+! scope="col" width="170px" |When it appears
+|-
+|[[File:Panda.quest.png|left|thumb|40x40px]]Guessing Game
+|
+# Fulfill 3 Panda's Wishes
+|{{Cost|gold}} 50
+
+{{Cost|exp}} 20
+|Once the Panda is rescued
+|-
+|[[File:Panda.Lair.quest.png|left|thumb|40x40px]]Comfortable Lair
+|
+# Place the Lair
+|{{Cost|gold}} 50
+{{Cost|exp}} 20
+|When 10 Parchments are obtained and Lair in Inventory
+|-
+|
+|
+|
+|
+|-
+|
+|
+|
+|
+|}
+
+== Localization  ==
+{{L10n|en = Treasure Islands with Panda|fr = Iles au trésor du Panda}}
+
+== Credits ==
+This page includes information from the official announcement of the event on Facebook:
+
+https://www.facebook.com/notes/the-tribez/adventures-await/2656091527810342/[[Category:Update]]
+[[Category:Events]]

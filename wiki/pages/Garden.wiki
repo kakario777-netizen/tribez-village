@@ -1,0 +1,234 @@
+'''Garden.''' Produce {{cost|food}} Food<gallery>
+GardenRegular.png|Regular
+GardenRegularCarrots.png|Regular Garden with Carrots
+GardenRegularTurnips.png|Regular Garden with Turnips
+GardenRegularChiliPeppers.png|Regular Garden with Chili Peppers
+GardenRegularStrawberries.png|Regular Garden with Strawberries
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]] Level: ??
+*Quest to unlock : ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="3" width="168px" |Cost
+! colspan="1" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 3,500
+| style="padding:6px 12px 6px 2px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| -
+|-
+| align="center" |2
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|Free
+|-
+| align="center" |3
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 2,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|gold}} 3,500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 1
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="84px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Carrots
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|food}} 150/hr
+|{{cost|gem}} 3
+|-
+| align="center" |2
+|Turnips
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 100
+|{{cost|food}} 200/hr
+|{{cost|gem}} 10
+|-
+| align="center" |3
+|Chili Peppers
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 375
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 150
+|{{cost|food}} 125/hr
+|{{cost|gem}} 22
+|-
+| align="center" |4
+|Strawberries
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 575
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 250
+|{{cost|food}} 96/hr
+|{{cost|gem}} 30
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+=== Elite Deals ===
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="84px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Carrots
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 63
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|food}} 189/hr
+|{{cost|gem}} 4
+|-
+| align="center" |2
+|Turnips
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 188
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 100
+|{{cost|food}} 251/hr
+|{{cost|gem}} 11
+|-
+| align="center" |3
+|Chili Peppers
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 470
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 150
+|{{cost|food}} 157/hr
+|{{cost|gem}} 27
+|-
+| align="center" |4
+|Strawberries
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 720
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 250
+|{{cost|food}} 120/hr
+|{{cost|gem}} 36
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+=== Exclusive Deals ===
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="19px" |Lvl
+! width="84px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Carrots
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 75
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|food}} 225/hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Turnips
+| align="right" |45:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 225
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|food}} 300/hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Chili Peppers
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 585
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|food}} 195/hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Strawberries
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 865
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|food}} 144/hr
+|{{cost|gem}} ??
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: 6
+*1 is found on {{cost|island1|30px}}
+*Available on these islands: {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Garden
+|ru=
+|de=Beet
+|fr=Parcelles
+|es=Huerto
+|it=Orto
+|zh={{tip|果园|Guǒyuán}}
+|ko=텃밭
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Farmer's Bay]]

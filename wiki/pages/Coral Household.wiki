@@ -1,0 +1,145 @@
+'''Coral Household.''' A homish nest for real beauty connoisseurs. Adds 3 villagers.
+<gallery width="250" orientation="[right]">
+CoralHouseholdLevel1.jpg|Level 1
+CoralHouseholdLevel2.jpg|Level 2
+CoralHouseholdLevel3.jpg|Level 3
+CoralHouseholdLevel4.jpg|Level 4
+CoralHouseholdLevelElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 41
+*[[Main Building]]: Level 9
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:225px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:145px;" |Income
+! scope="col" style="width:37px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|coral}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 6,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|gem}} 11
+|-
+| align="center" |2
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|coral}} 50
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 2px;" |{{cost|exp}} 130
+|
+|{{cost|gem}} 11
+|-
+| align="center" |3
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|coral}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 4,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 180
+| style="padding:6px 2px;" |{{cost|exp}} 250
+|
+|{{cost|gem}} 11
+|-
+| align="center" |4
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,200
+| style="padding:6px 2px;" |{{cost|coral}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 6,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 350
+|
+|{{cost|gem}} 11
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:60px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:71px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 50/hr
+|-
+| align="center" |2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 130
+|{{cost|gold}} 50/hr
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 180
+|{{cost|gold}} 83/hr
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+|{{cost|gold}} 116/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|??
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Coral household
+|ru=Коралловая усадьба
+|de=Korallen-Mehrfamilienhaus
+|fr=Maison en corail
+|es=Centro familiar de coral
+|it=Casa di corallo
+|zh={{tip|珊瑚住宅|Shānhú zhùzhái}}
+|ko=산호 주택
+|ja=サンゴ邸
+|pt=Casarão de coral
+}}
+[[Category:Houses]]

@@ -1,0 +1,145 @@
+'''Household.''' A spacious residence for a big family. Adds 3 villagers.
+<gallery width="250" orientation="[right]">
+HouseholdLevel1.jpg|right|Level 1
+HouseholdLevel2.jpg|right|Level 2
+HouseholdLevel3.jpg|right|Level 3
+HouseholdLevel4.jpg|right|Level 4
+HouseholdLevelElite.png|right|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 33
+*[[Main Building]]: Level 8
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:220px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:55px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|cut marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut marble}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 150
+| style="padding:6px 2px;" |{{cost|exp}} 250
+|
+|{{cost|gem}} 11
+|-
+| align="center" |3
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 650
+| style="padding:6px 2px;" |{{cost|cut marble}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 180
+| style="padding:6px 2px;" |{{cost|exp}} 250
+|
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |5:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 800
+| style="padding:6px 2px;" |{{cost|cut marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px;" |{{cost|exp}} 350
+|
+|{{cost|gem}} ??
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 80
+|{{cost|gold}} 33 /hr
+|-
+| align="center" |2
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 130
+|{{cost|gold}} 50 /hr
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 180
+|{{cost|gold}} 83 /hr
+|-
+| align="center" |4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 250
+|{{cost|gold}} 116 /hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|Parcel (30%), Horn (10%)
+|Pheasant Feather (??%)
+|-
+| align="center" |2
+|Parcel (30%), Horn (10%)
+|<span>Pheasant Feather (??%)</span>
+|-
+| align="center" |3
+|Parcel (30%), Horn (10%)
+|<span>Pheasant Feather (??%)</span>
+|-
+| align="center" |4
+|Parcel (30%), Horn (10%)
+|<span>Pheasant Feather (??%)</span>
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|4x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Household
+|ru=Усадьба
+|de=Mehrfamilienhaus
+|fr=Maison cossue
+|es=Casa familiar
+|it=Casa
+|zh={{tip|住宅|zhùzhái}}
+|ko=주택
+|ja=屋敷
+|pt=Casarão
+}}
+[[Category:Houses]]

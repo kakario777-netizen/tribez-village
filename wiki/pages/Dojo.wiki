@@ -1,0 +1,112 @@
+'''A Dojo.''' Eastern martial arts are magnificent to behold and a good business to boot!
+[[File:DojoOnDeal.png|none|thumb|183x183px|On Deal]]
+
+==Requirements==
+*[[Level]]: 60
+*[[Main Building]]: Level 12
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" colspan=2 style="width:150px;"|Build / Upgrade Cost
+! scope="col" colspan=2 style="width:110px;"|Income
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 45
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 600
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 600
+|align=left|{{cost|gem}} 24
+|-
+|align=center|2
+|align=right|1:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 120
+|align=left|Free
+|-
+|align=center|3
+|align=right|2:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 6
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 120
+|align=left|{{cost|gem}} 1
+|-
+|align=center|4
+|align=right|3:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gem}} 10
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,000
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 250
+|align=left|{{cost|gem}} 1
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:100px;"|Earn Rate
+! align=center scope="col" style="width:37px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 16k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,000
+|{{cost|gold}} 16,000/hr
+|{{cost|gem}} 9
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 14k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 25k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 13,500/hr
+|{{cost|gem}} 16
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 32k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,500
+|{{cost|gold}} 8,000/hr
+|{{cost|gem}} 29
+|-
+|align=center|4
+|Long-Term
+|align=right|6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 23k
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 39k
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 2,000
+|{{cost|gold}} 6,500/hr
+|{{cost|gem}} 29
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Released with the October 4th, 2013 Update
+*Size: {{size|3x3}}
+*Maximum number per island: ''assumed unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{L10n|en = Dojo|ko = 도장|de = Dojo|fr = Dojo|es = Dojo|it = Dojo}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

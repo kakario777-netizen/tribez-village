@@ -1,0 +1,24 @@
+'''Sun Lamp. '''It is unknown what kind of experiment the Professor was conducting here, but this lamp now produces sun tile! Produces {{Cost|suntile|45px}} Sun Tiles every 2 hours.<gallery>
+SunLampRegularOnDeal.png|Regular on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: N/A
+*[[Main Building]]: N/A
+==Cost==
+This costs real money. 
+* $9.99
+* € 9.99
+
+==Income==
+*{{cost|suntile}} 80 and {{cost|exp}} 60 every {{cost|time}} 2:00:00.
+*{{cost|speed up}} Speed Up! Cost: {{cost|gem}} 10
+==Trivia==
+*Size: {{size|3x3}}
+*Build Time: Instant
+*Permanent Building.
+*Cannot be collected using the tax man, must be harvested manually.
+*Currently does not have an upgrade option
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}} 
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]

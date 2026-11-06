@@ -1,0 +1,28 @@
+[[File:4F35F4C0-8C73-46AA-8C90-45E9056AC898.JPG|thumb|220x220px]]
+== Requirements ==
+*[[Level]]:??
+*[[Main Building]]:??
+
+== Construction ==
+This building costs real money: AUD $7,99 USD $5.99 (2025)
+
+== Deals ==
+{| class="article-table"
+!align=center|{{Cost|time}}
+! colspan="2" |'''Cost'''
+! colspan="2" |'''income'''
+|-
+|20:00
+|{{Cost|gold}} 15k
+|{{Cost|worker}} 3
+|Random drops of {{Cost|farmkit}} Farming Kit (1-3), {{Cost|fishkit}} Fishing Kit (1-3), {{Cost|seed}} Seeds and(1-20) {{Cost|dressing}} Dressing (1-12?)
+|{{Cost|exp}} 200
+|}
+
+== Trivia ==
+* size: {{Size|3x2}}
+* Maximum number per island unlimited
+* Available on these islands:{{Cost|island8|30px}}
+[[Category:Premium Building Options]]
+[[Category:Resource Production]]
+[[Category:Info needed]]

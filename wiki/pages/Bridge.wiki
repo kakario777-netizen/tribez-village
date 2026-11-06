@@ -1,0 +1,133 @@
+'''Bridge'''. There are two types of bridges based on its direction: vertical and horizontal. These bridges are necessary to cross the river ([[Island of the Ancients]]) and between islands ([[Ancestors' Atoll]]), but you have to restore them before you can use them. Bridges also exist in [[Mystery Shore]]. [[File:bridge.quest.png|right]]
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+
+==Restoration==
+Basic Cost:
+*{{cost|time}} 8:00:00
+*{{cost|worker}} 3
+*{{cost|speed up}} Speed Up! {{cost|gem}} 16
+
+Additional Costs specific for each bridge:
+{|class="article-table"
+!width="10px"|Island
+!width="10px"|Area*
+!width="10px"|Coordinates**
+!width="10px" colspan="3"|Cost
+|-
+|rowspan="2"|{{cost|island1|x50px}}
+|13
+|(57, 37)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|wood}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 500
+|-
+|16
+|(40, 60)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|wood}} 50
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 500
+|-
+|rowspan="12"|{{cost|island4|x50px}}
+|1
+|(26, 12)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+|style="padding:6px 2px;"|{{cost|wood}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 1,500
+|-
+|2
+|(11, 20)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 600
+|style="padding:6px 2px;"|{{cost|wood}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 800
+|-
+|3
+|(14, 17)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 2px;"|{{cost|wood}} 600
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 700
+|-
+|4
+|(21, 18)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 2px;"|{{cost|wood}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 500
+|-
+|4
+|(24, 33)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 400
+|style="padding:6px 2px;"|{{cost|wood}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 400
+|-
+|5
+|(30, 22)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 900
+|style="padding:6px 2px;"|{{cost|wood}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 1,200
+|-
+|5
+|(41, 22)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,300
+|style="padding:6px 2px;"|{{cost|wood}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 2,500
+|-
+|6
+|(30, 39)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 300
+|style="padding:6px 2px;"|{{cost|wood}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 250
+|-
+|7
+|(37, 37)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 2px;"|{{cost|wood}} 300
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 500
+|-
+|8
+|(55, 23)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,000
+|style="padding:6px 2px;"|{{cost|wood}} 1,900
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 2,200
+|-
+|10
+|(46, 12)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+|style="padding:6px 2px;"|{{cost|wood}} 900
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 1,700
+|-
+|?
+|(19, 36)
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 100
+|style="padding:6px 2px;"|{{cost|wood}} 200
+|style="padding:6px 12px 6px 2px;"|{{cost|sand}} 250
+|-
+!align="right" colspan="2"|
+|bgcolor="#300000" align="right"|Total
+|bgcolor="#300000" style="padding:6px 2px 6px 12px;"|{{cost|food}} 11,600
+|bgcolor="#300000" style="padding:6px 2px;"|{{cost|wood}} 9,000
+|bgcolor="#300000" style="padding:6px 12px 6px 2px;"|{{cost|sand}} 13,500
+|-
+|colspan="6" style="font-size:10px"|*'''Area''' is based on the area index.<br/>**'''Coordinates''' are based on the island's (0, 0) coordinates.
+|}
+
+==Trivia==
+*Size: vertical {{size|1x2}}, horizontal {{size|2x1}}
+*Can be found on: {{cost|island1|50px}} vertical {{tip|Area 13|Circus Area}}, horizontal {{tip|Area 16|Waterfall Area}}; {{cost|island4|50px}} vertical {{tip|Area 3|''area 3''}}, {{tip|Area 4|Dzu's Cottage Area}} x2, {{tip|Area 8|''area 8''}}, {{tip|Area ??|}}, horizontal {{tip|Area 1|Tiger's Area}}, {{tip|Area 2|Big Bath House Area}}, {{tip|Area 5|Light House Area}} x2, {{tip|Area 6|Shaman's Hut Area}}, {{tip|Area 7|Bathyscaphe Area}}, {{tip|Area 10|''area 10''}}
+*Your tribesmen will be unable to get to the land on the other side if a tree, bush, mushroom patch, or other item spawns in the one square at either end of the bridge. Placing a slab of road or a building there will prevent it from happening again.
+
+==Localization==
+{{l10n
+|en=Bridge
+|ru={{tip|Мост|}}
+|de=Brücke
+|fr=Pont
+|es=Puente
+|it=Ponte
+|zh={{tip|桥|}}
+|ko={{tip|다리|}}
+|ja={{tip|橋|}}
+|pt=Ponte
+}}
+[[Category:Basic Monument]]

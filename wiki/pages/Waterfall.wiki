@@ -1,0 +1,262 @@
+[[File:Waterfall.png|thumb|220x220px|none]]
+
+== Construction ==
+After you unlock the blazing waterfall territory, you'll need to repair and clean the waterfall spot. There are 25 phases to complete this fishing spot. Lot of coal is needed, make sure your Tortoise is ready to bring you some.
+{| class="article-table"
+!Phase
+!
+{{Cost|time}}
+! colspan="4" |
+Cost
+!
+Income
+|-
+|1
+|3:00:00
+|{{Cost|food}} 2200
+|{{Cost|	coal}} 2000
+|{{Cost|caviar}} 20
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2000
+|-
+|2
+|30:00
+|{{Cost|food}} 250
+|{{Cost|	coal}} 200
+|{{Cost|caviar}} 10
+|{{Cost|worker}} 15
+|{{Cost|exp}} 300
+|-
+|3
+|30:00
+|{{Cost|food}} 300
+|{{Cost|	coal}} 250
+|{{Cost|caviar}} 12
+|{{Cost|worker}} 15
+|{{Cost|exp}} 400
+|-
+|4
+|1:00:00
+|{{Cost|food}} 350
+|{{Cost|	coal}} 300
+|{{Cost|caviar}} 12
+|{{Cost|worker}} 15
+|{{Cost|exp}} 500
+|-
+|5
+|1:00:00
+|{{Cost|food}} 400
+|{{Cost|	coal}} 350
+|{{Cost|caviar}} 15
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1600
+|-
+|6
+|2:00:00
+|{{Cost|food}} 450
+|{{Cost|	coal}} 400
+|{{Cost|caviar}} 18
+|{{Cost|worker}} 15
+|{{Cost|exp}} 700
+|-
+|7
+|2:00:00
+|{{Cost|food}} 500
+|{{Cost|	coal}} 450
+|{{Cost|caviar}} 18
+|{{Cost|worker}} 15
+|{{Cost|exp}} 800
+|-
+|8
+|2:00:00
+|{{Cost|food}} 550
+|{{Cost|	coal}} 500
+|{{Cost|caviar}} 20
+|{{Cost|worker}} 15
+|{{Cost|exp}} 900
+|-
+|9
+|2:00:00
+|{{Cost|food}} 600
+|{{Cost|	coal}} 550
+|{{Cost|caviar}} 20
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1000
+|-
+|10
+|2:00:00
+|{{Cost|food}} 650
+|{{Cost|	coal}} 600
+|{{Cost|caviar}} 22
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2100
+|-
+|11
+|3:00:00
+|{{Cost|food}} 700
+|{{Cost|	coal}} 650
+|{{Cost|caviar}} 25
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1200
+|-
+|12
+|3:00:00
+|{{Cost|food}} 750
+|{{Cost|	coal}} 700
+|{{Cost|caviar}} 25
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1300
+|-
+|13
+|3:00:00
+|{{Cost|food}} 800
+|{{Cost|	coal}} 750
+|{{Cost|caviar}} 28
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1400
+|-
+|14
+|3:00:00
+|{{Cost|food}} 850
+|{{Cost|	coal}} 800
+|{{Cost|caviar}} 28
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1500
+|-
+|15
+|3:00:00
+|{{Cost|food}} 900
+|{{Cost|	coal}} 850
+|{{Cost|caviar}} 30
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2600
+|-
+|16
+|3:00:00
+|{{Cost|food}} 950
+|{{Cost|	coal}} 900
+|{{Cost|caviar}} 32
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1700
+|-
+|17
+|3:00:00
+|{{Cost|food}} 1000
+|{{Cost|	coal}} 950
+|{{Cost|caviar}} 32
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1800
+|-
+|18
+|3:00:00
+|{{Cost|food}} 1100
+|{{Cost|	coal}} 1000
+|{{Cost|caviar}} 35
+|{{Cost|worker}} 15
+|{{Cost|exp}} 1900
+|-
+|19
+|3:00:00
+|{{Cost|food}} 1200
+|{{Cost|	coal}} 1050
+|{{Cost|caviar}} 35
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2000
+|-
+|20
+|3:00:00
+|{{Cost|food}} 1300
+|{{Cost|	coal}} 1100
+|{{Cost|caviar}} 38
+|{{Cost|worker}} 15
+|{{Cost|exp}} 3100
+|-
+|21
+|3:00:00
+|{{Cost|food}} 1400
+|{{Cost|	coal}} 1150
+|{{Cost|caviar}} 40
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2200
+|-
+|22
+|3:00:00
+|{{Cost|food}} 1500
+|{{Cost|	coal}} 1200
+|{{Cost|caviar}} 40
+|{{Cost|worker}} 15
+|{{Cost|exp}}2300
+|-
+|23
+|3:00:00
+|{{Cost|food}} 1600
+|{{Cost|	coal}} 1250
+|{{Cost|caviar}} 42
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2400
+|-
+|24
+|3:00:00
+|{{Cost|food}} 1700
+|{{Cost|	coal}} 1300
+|{{Cost|caviar}} 42
+|{{Cost|worker}} 15
+|{{Cost|exp}} 2500
+|-
+|25
+|3:00:00
+|{{Cost|food}} 2200
+|{{Cost|	coal}} 2000
+|{{Cost|caviar}} 45
+|{{Cost|worker}} 15
+|{{Cost|exp}} 5000
+|}
+
+== Deals ==
+{| class="article-table"
+!
+!Deals
+!{{Cost|time}}
+!Cost
+!{{Cost|worker}}
+!Income
+!
+|-
+|1
+|Harpoon
+|00.30
+|{{Cost|food}} 210 {{Cost|	coal}} 180
+|1
+|{{Cost|	square tail}} Square Tail
+|
+|-
+|2
+|Fish net
+|00.30
+|{{Cost|food}} 240 {{Cost|polunarium}} 210
+|1
+|{{Cost|sturgeon}} Sturgeon
+|
+|-
+|3
+|Fishing rod
+|00.30
+|{{Cost|food}} 270 {{Cost|moon graphite}}240
+|1
+|{{Cost|trout2}} Trout
+|
+|-
+|4
+|Reel fishing rod
+|00.30
+|{{Cost|food}} 300 {{Cost|moon graphite}}280
+|1
+|{{Cost|mirror carp}} Mirror Carp
+|
+|-
+| colspan="7" |*Boots, cans, and rings may be found randomly. These are used for wishes.  {{Cost|pufferfish}}Pufferfish also drop randomly
+|}
+
+== Localization ==
+{{L10n|en = Waterfall|fr = Cascade}}[[Category:Fisherman's Cove]]
+[[Category:Resource Production]]

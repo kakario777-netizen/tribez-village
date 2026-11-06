@@ -1,0 +1,172 @@
+'''Lava Lamp Shop. '''Everyone dreams of owning of their very own lava lamp. Lava is in this season; in lamps, that is!<gallery>
+LavaLampShopRegular.png|right|Regular
+
+</gallery>
+
+==Requirements==
+*[[Level]]: 52
+*[[Main Building]] Level: ??
+
+*Adds {{cost|happy}} 400
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="32px" |{{cost|time}}
+! colspan="3" |Cost
+! colspan="2" width="75px" |Reward
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |30:00
+|
+| style="padding:6px 2px;" |{{cost|gem}} 75
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,500
+|{{cost|gem}} 1
+|-
+| align="center" |2
+| align="right" |1:00:00
+| style="padding:6px 2px;" |{{cost|gold}} 75,000
+| style="padding:6px 2px;" |{{cost|lavaglass}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+|{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |2:00:00
+| style="padding:6px 2px;" |{{cost|gold}} 100k
+| style="padding:6px 2px;" |{{cost|lavaglass}} 1,750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px;" |{{cost|gold}} 120k
+| style="padding:6px 2px;" |{{cost|lavaglass}} 2,750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 9
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,200
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+|{{cost|gem}} 8
+|}
+
+== Deals ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 35
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 20k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 600
+|{{cost|gold}} 3,333/hr
+|{{cost|gem}} 54
+|-
+| align="center" |2
+|Standard
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 35k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|gold}} 2,917/hr
+|{{cost|gem}} 67
+|-
+| align="center" |3
+|Lengthy
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 180
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 55k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 2,750/hr
+|{{cost|gem}} 81
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lavaglass}} 400
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 85k
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|gold}} 2,125/hr
+|{{cost|gem}} 95
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Each [[Wishes|wish]] satisfied earns {{cost|gold}} 1,200 and costs {{cost|lavaglass}} 10.
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*this building can be compared to [[Glassworks]]
+
+== Quests ==
+When a Lava Lamp Shop has been built, there will be a series of quests for you to do.
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="width: 700px;"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="335px" |Requirements to Complete
+! scope="col" width="40px" |Rewards
+! scope="col" width="120px" |When it Appears
+|-
+|Joke of the Day
+|
+# Order 2 Quick Deals [[Lava Lamp Shop]]
+# Order 5 Long-Term Deals [[Piano]]
+|{{cost|exp}} 2,500<br/>{{cost|narcissus}} 1
+|After Building a [[Lava Lamp Shop]]
+|-
+|Pleasant Impressions
+|
+# Fulfill 10 [[Lava Lamp Shop]] wishes
+# Grant 10 Musical Wishes
+|{{cost|exp}} 1,300
+|After Building a [[Lava Lamp Shop]]
+|-
+|[[File:Bathhouse.fulfill.wishes.quest.png|left|40px]] Everything for a Normal Life
+|
+# Fulfill 7 Wishes at the [[Hotel]]
+# Fulfill 8 Wishes at the [[Bathhouse]]
+# Order 4 Long-Term Deals [[Lava Lamp Shop]]
+|{{cost|exp}} 2,000<br/>{{cost|wool}} 10
+|After Pleasant Impressions
+|-
+|Colorful Purchases
+|
+#Order 4 Quick Deals at the [[Lava Lamp Shop]]
+#Fulfill 5 Wishes [[Lava Lamp Shop]]
+#Fulfill 8 Wishes at [[Glassworks]]
+|{{cost|exp}} 3,200
+|After Everything for a Normal Life
+|}
+
+==Localization==
+{{l10n
+|en=Lava Lamp Shop
+|ru=
+|de=Lampengeschäft
+|fr=Échoppe de lampes
+|es=Tienda de lámparas de lava
+|it=Vendita lampade
+|zh={{tip|熔岩灯商店|Róngyán dēng shāngdiàn}}
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

@@ -1,0 +1,113 @@
+'''Sakura. '''Restore this wonder on the [[Island of the Ancients]]
+
+== Gallery ==
+<gallery width="250" orientation="[right]">
+Sakura_1.png|right|Phase 1
+Sakura_2.png|right|Phase 2-3
+Sakura_4.png|right|Phase 4-5
+Sakura_6.png|right|Phase 6-7
+Sakura.png|right|Restored Sakura
+</gallery>
+
+==Introduction==
+*The remains of the Sakura tree is on [[Island of the Ancients]] in the [[Island of the Ancients#Territories|Cherry Valley Territory (Area 24)]]
+*Dedicated quests are '''[[Sakura Update 2018|here]]'''
+==Requirements==
+*[[Level]]: 9
+*[[Main Building]] Level: 1
+*Starts off with needing to expand to the area. Cost: {{cost|gold}} 6000 [[File:Magnet.png|25px]]15 [[File:Mercury.png|25px]]20
+*You must complete the quest "Work for a Gardener" ([[Island of the Ancients Quests|''see Island of the Ancients Quests'']]) before you can restore it.
+==Restoration==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! width="85px" |Stage [[File:StepProgress.png]]
+! width="50px" |{{cost|time}}
+! colspan="4" width="210px" |Sakura Restoration Cost
+! colspan="1" width="49px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+|Phase 1
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 150
+| style="padding:6px 2px;" |{{cost|wood}} 120
+| style="padding:6px 2px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 6
+|-
+|Phase 2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|wood}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 750
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 8
+|-
+|Phase 3
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|wood}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 1000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 10
+|-
+|Phase 4
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|wood}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 1500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 12
+|-
+|Phase 5
+| align="right" |7:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|wood}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 2000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 14
+|-
+|Phase 6
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 400
+| style="padding:6px 2px;" |{{cost|stone}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 2500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 16
+|-
+|Phase 7
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 450
+| style="padding:6px 2px;" |{{cost|stone}} 400
+| style="padding:6px 2px;" |{{cost|gold}} 3000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}}
+|{{cost|gem}} 16
+|}
+
+==Harvest==
+You can harvest the Sakura's fruits every 8 hours or this can be sped up for 80 {{cost|gem}}. Each harvest will give you several of the following items which can be used in the Forester's Shed or to build decorations:
+* {{Cost|	sakura sprout}} 6
+* {{Cost|	sakura blossoms}} 5 
+* {{Cost|	sakura flower}} 4
+* {{Cost|	ripe cherry}} 1 
+* {{cost|exp}} 50
+
+==Trivia==
+*Size: {{size|3x3}}
+*When you tap on uncompleted '''Sakura,''' a stone indicator will appear with each phase represented.
+**[[File:StepProgress_green.png|link=]] Complete [[File:StepProgress_blue.png|link=]] In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+*Can be found on: {{cost|island1|50px}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Sakura
+|fr=Sakura
+}}[[Category:Island of the Ancients]]
+[[Category:Advanced Monument]]
+[[Category:Update]]

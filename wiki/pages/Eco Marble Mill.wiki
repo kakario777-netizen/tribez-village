@@ -1,0 +1,25 @@
+Eco-friendly cut marble production. Chief, this is a first! Eco Marble Mill produces {{Cost|cut marble}} cut marble for free.<gallery>
+EcoMarbleMillRegular.png|Regular
+</gallery>
+
+__TOC__
+
+==Requirements==
+*[[Level]]: 15
+*[[Main Building]]: Level 3
+*The building can be bought from the [[Underwater Lab]] of the [[The Bathyscaphe|Bathyscaphe]] for {{Cost|star stone}}140, {{Cost|sun stone}} 110, {{Cost|ocean stone}} 20 and {{Cost|mountain stone}} 50.
+
+==Construction==
+Built instantly from your inventory. (Requires 1 {{Cost|worker}} to be available.)
+
+Building disappears after {{Cost|time}} 3 days.
+
+==Deals==
+Produces {{Cost|cut marble}} 300 cut marble every {{Cost|time}} 3:00:00.
+
+== Localization ==
+{{L10n|en = Eco Marble Mill|fr = Eco-Usine de taille de marbre}}
+
+
+[[Category:Resource Production]]
+[[Category:The Bathyscaphe]]

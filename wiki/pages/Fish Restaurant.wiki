@@ -1,0 +1,119 @@
+'''Fish Restaurant '''produces  {{Cost|pearl}}Pearl and  {{Cost|gold}}Gold
+
+
+[[File:FishRestaurant.JPG|none|thumb|222x222px]]
+
+==Requirements==
+*level : 76
+*main Building : Level ???
+==Construction==
+{| cellspacing="1" cellpadding="1"
+! scope="col"|Lvl
+! scope="col" |{{Cost|time}}
+! colspan="4" scope="col"|Build / Upgrade Cost
+! colspan="1" scope="col"|Income
+! scope="col" |{{Cost|speed up
+}}
+|-
+|1
+| 4.00.00
+|{{Cost|moon graphite}}1000
+|{{Cost|	mirror carp}} 35
+|{{Cost|lobster}} 50
+|{{Cost|worker}} 10
+|??
+|?
+|-
+|2
+| 6:00:00
+|{{Cost|moon graphite}}1250
+|{{Cost|	mirror carp}} 35
+|{{Cost|pearl}} 25
+|{{Cost|worker}} 12
+|??
+|??
+|-
+|3
+| 8.00.00
+|{{Cost|moon graphite}}1500
+|{{Cost|	mirror carp}} 35
+|{{Cost|pearl}} 35
+|{{Cost|worker}} 15
+|??
+|?
+|-
+|4
+|12.00.00
+|{{Cost|moon graphite}}2500
+|{{Cost|	mirror carp}} 35
+|{{Cost|pearl}} 50
+|{{Cost|worker}} 20
+|??
+|?
+|}
+==Deals==
+{| cellspacing="1" cellpadding="1"
+! scope="col" |Lvl
+! scope="col" |Deal
+! scope="col" |{{Cost|time}}
+! colspan="5" scope="col" |Cost
+! colspan="2" scope="col" |Income
+! scope="col" |{{Cost|speed up}}
+|-
+|1
+|
+|1.00.00
+|{{Cost|	mirror carp}} 15
+|<nowiki>-</nowiki>
+|<nowiki>-</nowiki>
+|<nowiki>-</nowiki>
+|{{Cost|worker}} 9
+|{{Cost|pearl}} 3
+|{{Cost|gold}}
+|??
+|-
+|2
+|
+|2.00.00
+|{{Cost|	mirror carp}} 15
+|{{Cost|aspfish}} 5
+|<nowiki>-</nowiki>
+|<nowiki>-</nowiki>
+|{{Cost|worker}} 9
+|{{Cost|pearl}} 5
+|
+|??
+|-
+|3
+|
+|4.00.00
+|{{Cost|	mirror carp}} 15
+|<nowiki>-</nowiki>
+|{{Cost|	codfish}} 10
+|<nowiki>-</nowiki>
+|{{Cost|worker}} 9
+|{{Cost|pearl}} 12
+|
+|??
+|-
+|4
+|
+|8.00.00
+|{{Cost|	mirror carp}} 15
+|<nowiki>-</nowiki>
+|<nowiki>-</nowiki>
+|{{Cost|crucian carp}}15
+|{{Cost|worker}}12
+|{{Cost|pearl}} 22
+|
+|??
+|}
+==Trivia  ==
+*Size:{{Size|3x3}} 
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{Cost|island9|40px}} 
+==Localization==
+{{L10n|en = Fish Restaurant|fr = Restaurant marin}}
+[[Category:Fisherman's Cove]]
+[[Category:Resource Production]]
+[[Category:Trade Buildings]]

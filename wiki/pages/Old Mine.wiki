@@ -1,0 +1,46 @@
+[[File:Old_Mine.jpg|right|250px]]
+
+== Introduction ==
+Another [[Anomalies|anomaly]]
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+
+==Exploration (Island of the Ancients) {{cost|island1|30px}}==
+*Initial Explore: {{cost|time}} 12:00:00 {{cost|food}} 2,000 {{cost|gold}} 1.5M {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 36
+**Reward: {{cost|exp}} 600 Experience Points
+*Explore: {{cost|time}} 2:00:00 {{cost|food}} 600 {{cost|gold}} 40k {{cost|worker}} 2 - {{cost|speed up}} Speed up! {{cost|gem}} 6
+**Income: {{cost|exp}} 100 Experience Points
+
+==Exploration (Mystery Shore) {{cost|island3|30px}}==
+*Initial Explore: {{cost|time}} 3:00:00 {{cost|food}} 1,000 {{cost|gold}} 150k {{cost|worker}} 5 - {{cost|speed up}} Speed Up! {{cost|gem}} 9
+**Reward: {{cost|exp}} ?? Experience Points
+*Explore: {{cost|time}} 2:00:00 {{cost|food}} 500 {{cost|gold}} 10k {{cost|worker}} 3 - {{cost|speed up}} Speed up! {{cost|gem}} 6
+**Income: {{cost|exp}} 100 Experience Points
+
+==Quest Items==
+*On deal: 
+**Stone Tablet (7%)
+
+==Trivia==
+*Size: {{size|4x4}}
+*Can be found on these islands: {{cost|island1|50px}} {{tip|Area 19|Old Mine Area}} {{cost|island3|50px}} South of territory with Lake.
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Old Mine
+|ru={{tip|Старая шахта|Staraya shakhta}}
+|de=Alte Mine
+|fr=Vieille mine
+|es=Vieja Mina
+|it=Vecchia miniera
+|zh={{tip|老矿场|Lǎo Kuàng Chǎng}}
+|ko={{tip|오래된 광산|Olaedoen Gwangsan}}
+|ja={{tip|旧炭坑|Kyū Tankō}}
+|pt=Mina Antiga
+}}
+[[Category:Advanced Monument]]
+[[Category:Island of the Ancients]]
+[[Category:Mystery Shore]]

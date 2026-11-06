@@ -1,0 +1,141 @@
+'''Coal Workshop''' manufactures {{cost|coal}} coal from {{Cost|lumber}} lumber and {{Cost|food}} food.
+
+<gallery> 
+CoalWorkshopEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 60
+*[[Main Building]]: Level 13
+*{{cost|island7|35px}} ''Quest to unlock: ''Working with Coal
+**Find 3 Fire Irons in the [[Restaurant]]
+**Find 6 Bellows in the [[Laboratory]]
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="206px" |Build / Upgrade Cost
+! width="75px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |60
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|paint}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 2M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 3,500
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="center" |??
+| align="right" |2:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 900
+| style="padding:6px 2px;" |{{cost|paint}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 800k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 250
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |??
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|paint}} 500
+| style="padding:6px 2px;" |{{cost|gold}} 1.6M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 250
+|{{cost|gem}} 3
+|-
+| align="center" |4
+| align="center" |??
+| align="right" |2:40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 2,000
+| style="padding:6px 2px;" |{{cost|paint}} 650
+| style="padding:6px 2px;" |{{cost|gold}} 2.5M
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 250
+|{{cost|gem}} 6
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" align="center" |{{cost|time}}
+! colspan="3" width="134px" |Cost
+! colspan="2" width="105px" |Income
+! width="71px" |Earn Rate*
+! width="40px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lumber}} 100
+| style="padding:6px 2px;" |{{cost|food}} 75
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|coal}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 800
+|{{cost|coal}} 20 /hr
+|{{cost|gem}} 14
+|-
+| align="center" |2
+|Standard
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lumber}} 200
+| style="padding:6px 2px;" |{{cost|food}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|coal}} 80
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,000
+|{{cost|coal}} 20 /hr
+|{{cost|gem}} 28
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lumber}} 400
+| style="padding:6px 2px;" |{{cost|food}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|coal}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,500
+|{{cost|coal}} 19 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|lumber}} 650
+| style="padding:6px 2px;" |{{cost|food}} 400
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|coal}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 1,900
+|{{cost|coal}} 11 /hr
+|{{cost|gem}} 80
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Released with the [[Christmas Update 2013]]
+*Size: {{size|3x3}}
+*Maximum number per island: ??
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Coal Workshop
+|ru=Мастерская углежогов
+|de=Köhlerei
+|fr=Charbonnerie
+|es=Carboneria
+|it=Laboratorio del Carbone
+|zh={{tip|煤车间|Méi chējiān}}
+|ko=석탄 발전소
+|ja=
+|pt=
+}}[[Category:Resource Production]]

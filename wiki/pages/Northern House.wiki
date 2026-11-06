@@ -1,0 +1,138 @@
+'''Northern House.''' A house made of {{Cost|eternal ice}} Eternal Ice. Adds 1-3 villagers. Currently, Northern Houses level 1 to 4 look the same.<gallery>
+NorthernHouseLevel4.png|Level 1 - 4
+NorthernHouseElite.png|Elite
+NorthernHouseExclusive.png|Exclusive
+</gallery>
+
+== Requirements ==
+* [[Level]]: 31
+* [[Main Building]]: 8
+* Quest to unlock : ??
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{Cost|time}}
+! colspan="4" |Build / Upgrade Cost
+! colspan="3" |Income
+!{{Cost|speed up}}
+|-
+|1
+|08:00:00
+|{{Cost|food}} 1k
+|{{Cost|eternal ice}} 750
+|{{Cost|coin}} 4k
+|{{Cost|worker}} 7
+|{{Cost|coin}} ?
+|{{Cost|exp}} ?
+|{{Cost|worker}} 1
+|{{Cost|gem}} ?
+|-
+|2
+|06:00:00
+|{{Cost|food}} 750
+|{{Cost|eternal ice}} 500
+|{{Cost|coin}} 2.5k
+|{{Cost|worker}} 7
+|{{Cost|coin}} 250
+|{{Cost|exp}} ?
+|{{Cost|worker}} 1
+|{{Cost|gem}} ?
+|-
+|3
+|06:00:00
+|{{Cost|food}} 1k
+|{{Cost|eternal ice}} 750
+|{{Cost|coin}} 5k
+|{{Cost|worker}} 7
+|{{Cost|coin}} ?
+|{{Cost|exp}} ?
+|{{Cost|worker}} 1
+|{{Cost|gem}} ?
+|-
+|4
+|08:00:00
+|{{Cost|food}} 2k
+|{{Cost|eternal ice}} 1k
+|{{Cost|coin}} 7.5k
+|{{Cost|worker}} 7
+|{{Cost|coin}} ?
+|{{Cost|exp}} ?
+|
+|{{Cost|gem}} ?
+|-
+|Elite
+|Instant
+| colspan="2" |1<sup>st</sup> upgrade: {{Cost|gem}} 33
+| colspan="2" |From 2nd: {{Cost|gem}}35
+|
+|
+|{{Cost|worker}} 1
+|
+|-
+|Exclusive
+|Instant
+| colspan="2" |1<sup>st</sup> upgrade: {{Cost|gem}} 50
+| colspan="2" |From 2nd: {{Cost|gem}}??
+|
+|
+|{{Cost|worker}} 1
+|
+|}
+
+== Tax Income ==
+{| class="article-table"
+!
+Lvl
+!
+{{Cost|time}}
+! colspan="2" |{{Cost|houseincome}}
+!Earn Rate*
+|-
+|1
+|04:30:00
+|{{Cost|coin}} 200
+|{{Cost|exp}} 600
+|{{Cost|coin}} 44.44
+|-
+|2
+|04:30:00
+|{{Cost|coin}} 250
+|{{Cost|exp}} ?
+|{{Cost|coin}} 55.56
+|-
+|3
+|04:30:00
+|{{Cost|coin}} 300
+|{{Cost|exp}} ?
+|{{Cost|coin}} 66.67
+|-
+|4
+|04:30:00
+|{{Cost|coin}} 550
+|{{Cost|exp}} 1000
+|{{Cost|coin}} 122.22
+|-
+|Elite
+|04:30:00
+|{{Cost|coin}} 550
+|{{Cost|exp}} ?
+|{{Cost|coin}} 122.22
+|-
+|Exclusive
+|04:30:00
+|{{Cost|coin}} 550
+|{{Cost|exp}} ?
+|{{Cost|coin}} 122.22
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /h assumes perfect collection.
+|}
+
+== Trivia ==
+* Size: {{Size|3x3}}
+* Maximum number per island: 3
+* Available on these islands: {{Cost|island1|30px}}{{Cost|island2|30px}}{{Cost|island3|30px}}{{Cost|island4|30px}}{{Cost|island5|30px}}{{Cost|island6|30px}}{{Cost|island7|30px}}
+
+== Localization ==
+{{L10n|en = Northern House|de = Nordisches Haus|fr = Maison nordique|es = Casa nórdica|it = Casa del nord}}
+[[Category:Houses]]

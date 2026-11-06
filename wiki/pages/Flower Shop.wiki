@@ -1,0 +1,146 @@
+'''Flower Shop.''' The people are always happy to have the chance to buy rare, beautiful flowers. The shop brings in a sizeable profit!
+<gallery width="250" orientation="[right]">
+FlowerShopRegular.jpg|right|Regular
+FlowerShopExclusive.png|right|Exclusive
+FlowerShopRegularOnDeal.png|Regular on Deal
+FlowerShopEliteOnDeal.png|Elite on Deal
+FlowerShopExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+== Requirements ==
+* [[Level]]: 22
+* [[Main Building]]: Level ??
+* [[Rainbow Update 2017|Rainbow Update 2017 Quest]] ''Flight of Fantasy ''required to unlock:
+** Find 6 Kuokki Dyes at [[Pirate Ship]]
+** Find 7 Rare Seeds at [[Cottage]] 
+** ''(These quests can be completed on all islands.)''
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{cost|time}}
+! colspan="4" |Build / Upgrade Cost
+! colspan="3" |Income
+!{{cost|speed up}}
+|-
+|1
+|3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|frrainbow}} 1,200
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|happy}} 75
+|{{cost|gem}} 6
+|-
+|2
+|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 750
+| style="padding:6px 2px" |{{cost|frrainbow}} 900
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 8
+|-
+|3
+|5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 850
+| style="padding:6px 2px;" |{{cost|frrainbow}} 1,000
+| style="padding:6px 2px;" |{{cost|gold}} 1,750
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 10
+|-
+|4
+|6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,250
+| style="padding:6px 2px;" |{{cost|frrainbow}} 1,500
+| style="padding:6px 2px;" |{{cost|gold}} 2,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |
+|{{cost|gem}} 12
+|}
+
+== Deals ==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |
+Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+!Earn Rate*
+! width="38px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 30
+| style="padding:6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} 28
+|-
+| align="center" |2
+|Standard
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 80
+| style="padding:6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|gold}} 1,666/hr
+|{{cost|gem}} 32
+|-
+| align="center" |3
+|Lengthy
+| align="right" |5:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 150
+| style="padding:6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px;" |{{cost|gold}} 6,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gold}} 1,200/hr
+|{{cost|gem}} 35
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|frrainbow}} 350
+| style="padding:6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px;" |{{cost|gold}} 9,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 350
+|{{cost|gold}} 1,125/hr
+|{{cost|gem}} 71
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+== Trivia ==
+*Size: {{size|3x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*A [[File:Flower.shop.wish.png|30px]] wish costs {{cost|frrainbow}} 5 and provides reward of {{cost|gold}} 75 {{cost|exp}} 20
+
+== Localization ==
+{{l10n
+|en=Flower Shop
+|ru=
+|de=Blumenladen
+|fr=Fleuriste
+|es=Floristeria
+|it=Negozio di fiori
+|zh={{tip|花店|Huādiàn}}
+|ko=꽃 가게
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Rainbow Update 2017]]
+[[Category:Trade Buildings]]

@@ -1,0 +1,585 @@
+== Oasis Quests ==
+This quest list is exclusively related to [[Oasis]]. 
+{| class="article-table"
+|-  
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Trade Route"
+|[[File:Wideroad.png|left|40px]] Trade Route
+|
+# Build 5 Wide Roads
+# Build 3 Braziers
+# Build a Sign
+|??
+|After Bustling Trade which can be found [[Friday Celebration#Bustling Trade|here]]
+|- id="Watermelon for Breakfast"
+|[[File:Patch.quest.png|left|40px]] Watermelon for Breakfast
+|
+# Build 5 [[Patch|Patches]]
+# Upgrade [[Patch|Patches]] to Level 4
+# Plant Watermelons 5 Times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300<br />{{cost|wool}} 10
+|After [[Mystery Shore Quests#Trade Route|<span style="color:#3A3A3A">Trade Route</span>]]
+|- id="Veggie Soup"
+|[[File:Pumpkin.harvest.quest.png|left|40px]] Veggie Soup
+|
+# Plant Pumpkins 5 Times
+# Plant Corn 5 Times
+# Plant Wheat 5 Times
+|
+{{cost|gold}} 1,000<br />{{cost|exp}} 350<br />{{cost|wool}} 10
+|After [[Mystery Shore Quests#Watermelon for Breakfast|<span style="color:#3A3A3A">Watermelon for Breakfast</span>]]
+|- id="Questions and Answers"
+|[[File:Shaman.shop.quest.png|left|40px]] Questions and Answers
+|
+# Build a [[Shaman Shop]]
+# Upgrade [[Shaman Shop]] to Level 4
+# Order 5 Long-Term Deals
+|
+{{cost|gold}}<span class=""> 1,250</span><br />{{cost|exp}}<span class=""> 350</span>{{cost|wool}}10
+|After Veggie Soup
+|- id="Be on Your Way"
+|[[File:Pig.farm.quest.png|left|40px]] Be on Your Way
+|
+# Order 4 Standard Deals at [[Pig Farm]]
+# Order 3 Lengthy Deals at [[Trading Post]]
+# Order 2 Long-Term Deals at [[Dish Shop]]
+|??
+|After Questions and Answers
+|- id="A Path Through the Fog"
+|[[File:Expand.to.area.png|left|40px]] A Path Through the Fog
+|
+# Buy territory with Hammock 
+# Build 5 Wide Roads
+|
+{{cost|gold}}<span class=""> 1,000</span>{{cost|wool}}10
+|After Be on Your Way
+|- id="Help is on the Way"
+|[[File:Massive.stone.blockage.quest.png|left|40px]] Help is on the Way
+|
+# Clear 3 Massive Blockages
+|
+{{cost|gold}}<span class=""> 1,500</span><br />{{cost|exp}}<span class=""> 350</span>{{cost|wool}}10
+|After A Path Through the Fog
+|- id="Predators Among the Rocks"
+|[[File:Tiger.png|left|40px]] Predators Among the Rocks
+|
+# Chase 5 Tigers
+# Clear 2 Massive Blockages
+|
+{{cost|fabric}}50<br />{{cost|exp}}<span class=""> 400</span>{{cost|wool}}10
+|After Help is on the Way
+|- id="Stones in the Desert"
+|[[File:Massive.stone.blockage.quest.png|left|40px]]Stones in the Desert
+|
+# Clear 3 Massive Blockages
+# Chop Down 5 Trees
+|
+{{cost|gold}}<span class=""> 1,500</span><br />{{cost|exp}}<span class=""> 350</span>{{cost|wool}}10
+|After Help is on the Way
+|-
+|[[File:Tiger.png|left|thumb|40x40px]]Gold Rush
+|
+# Chase 5 Tigers
+# Clear 3 Massive Blockages
+|{{cost|gold}}<span class=""> 1,500</span><br />{{cost|exp}}<span class=""> 350</span>{{cost|wool}}<span>10</span>
+|After Predators Among the Rocks
+|-
+|[[File:Murlod.Hut.quest.png|left|thumb|40x40px]]Murlod Hut
+|
+#Destroy the Enemy's House
+#Defeat 5 Murlods
+|{{cost|gold}}<span class=""> 1,500</span><br />{{cost|exp}}<span class=""> 400</span>{{cost|wool}}<span>10</span>
+|After Stones in the Desert
+|-
+|[[File:Murlod.Hut.quest.png|left|thumb|40x40px]]The Enemy's Hut
+|
+# Destroy the Enemy's House 
+# Defeat 5 Murlods
+|{{cost|gold}}<span class=""> 1,500</span><br />{{cost|exp}}<span class=""> 400</span>{{cost|wool}}<span>10</span>
+|After Murlod's Hut
+|-
+|[[File:Murlod.Hut.quest.png|left|thumb|40x40px]]Arsonists Guild
+|
+# Destroy the Eemy's House
+# Defeat 5 Murlods
+|{{cost|gold}}<span class=""> 1,500</span><br />{{cost|exp}}<span class=""> 400</span>{{cost|wool}}<span>10</span>
+|After The Enemy's Hut
+|-
+|[[File:Massive.stone.blockage.quest.png|left|thumb|40x40px]]Oasis Hotel
+|
+# Clear Massive Blockage 
+# Build a [[Hotel]]
+# Mine 5 Gold Veins
+|{{cost|gold}}<span class=""> 10 </span>{{cost|wool}}<span class="">10</span>
+|After Arsonists Guild
+|-
+|[[File:Tiger.png|left|thumb|40x40px]]Beasts in the Rocks
+|
+# Chase 5 Tigers
+# Clear 2 Massive Blockages
+|{{cost|exp}}<span class=""> 400</span>{{cost|wool}}<span class="">10</span>
+|After Oasis Hotel
+|-
+|[[File:Chop.down.trees.quest.png|left|thumb|40x40px]]Clearing Up
+|
+# Chop Down 5 Trees
+# Clear 2 Massive Blockages
+|{{cost|exp}}<span class=""> 500</span>{{cost|wool}}<span class="">10</span>
+|After Beasts in the Rocks
+|-
+|[[File:Ancient.bar.quest.png|left|thumb|40x40px]]Classy Relaxation
+|
+# Restore the [[Ancient Bar]] (Cost: {{Cost|food}}2500 {{cost|gold}}<span class=""> 1M </span>{{cost|worker}} 10)
+# Upgrade the [[Ancient Bar]] to Level 4
+|{{cost|gem}} 1<br />{{cost|exp}}<span class=""> 500</span>{{cost|wool}}<span class="">10</span>
+|After Cleaning Up
+|-
+|Expensive Taste
+|
+# Build 3 [[Jewelry Shop|Jewelry Shops]]
+# Upgrade 2 [[Jewelry Shop|Jewelry Shops]] to Level 2
+# <span>Upgrade 2 </span>[[Jewelry Shop|Jewelry Shops]]<span> to Level 3</span>
+# <span>Upgrade 2 </span>[[Jewelry Shop|Jewelry Shops]]<span> to Level 4</span>
+|{{cost|exp}}<span class=""> 500</span>{{cost|wool}}<span class="">10</span>
+|After Classy Relaxation 
+|-
+|Treasure for Sale
+|
+# Open 5 Safes on [[Mystery Shore]]
+# Find 3 Chests
+|{{cost|exp}}<span class=""> 450</span>{{cost|wool}}<span class="">10</span>
+|After Classy Relaxation
+|-
+|[[File:Idol.quest.png|left|40px]] The Road to the Totem
+|
+# Buy territory with Fog Totem (Cost: {{cost|gold}}<span class=""> 5M </span>{{cost|worker}}<span class="">10</span>{{cost|time}}<span class=""><span class=""> 24:00:00)</span></span>
+# Build 3 Golden Roads
+|{{cost|exp}}<span class=""> 500</span>{{cost|wool}}<span class="">10</span>
+|After Expensive Taste
+|-
+|[[File:Tiger.png|left|thumb|40x40px]]Rocks like Teeth
+|
+# Chase 5 Tigers
+# Clear 2 Massive Blockages
+|{{cost|exp}}<span class=""> 500</span>{{cost|wool}}<span class="">10</span>
+|After The Road to the Totem
+|-
+|[[File:Tiger.png|left|thumb|40x40px]]Claws like Stones
+|
+# Chase 5 Tigers
+# Clear 2 Massive Blockages
+|{{cost|exp}}<span class=""> 600</span>{{cost|wool}}<span class="">10</span>
+|After Rocks like Teeth
+|-
+|[[File:Gold.vien.quest.png|left|thumb|40x40px]]The Whispers of the Spirits
+|
+# Mine 3 Gold Veins
+# Chop Down 5 Trees
+|{{cost|exp}}<span class=""> 700</span>{{cost|wool}}<span class="">10</span>
+|After Claws like Stones
+|-
+|[[File:Idol.quest.png|left|40px]] Gifts for the Shaman
+|
+# Perform a ritual at the Totem (Cost: {{cost|wool}}<span class=""> 1500 </span>{{cost|fabric}}2000<span class=""> </span>{{cost|food}}<span class=""><span class=""> 2500 </span></span>{{cost|time}}<span class=""><span class=""> 12:00:00 </span></span>{{cost|worker}} 25<span class=""><span class="">)</span></span>
+# Order 5 Quick Deals at [[Dish Shop]]
+# Order 2 Standard Deals at [[Dish Shop]]
+|{{cost|exp}}<span class=""> 1000</span>{{cost|wool}}<span class="">10</span>
+|After The Whispers of the Spirits
+|-
+|[[File:Expand.to.area.png|left|40px]] The Path to the Oasis
+|
+# Buy territory with [[Oasis]] (Cost: {{cost|gold}}<span class=""> 9M </span>{{cost|worker}} 20<span class=""> </span>{{cost|time}}<span class=""><span class=""> 24:00:00)</span></span>
+# Build 5 Golden Roads
+|{{cost|exp}}<span class=""> 1500</span>{{cost|wool}}<span class="">10</span>
+|After Gifts for the Shaman
+|-
+|[[File:Massive.stone.blockage.quest.png|left|40px]] Watermelon on the Rocks
+|
+# Clear 3 Massive Blockages
+|{{cost|exp}}<span class=""> 800</span>{{cost|wool}}<span class="">10</span>
+|After The Path to the Oasis
+|-
+|[[File:Massive.stone.blockage.quest.png|left|thumb|40x40px]]A Stony Predicament
+|
+# Clear 3 Massive Blockages
+|{{cost|exp}}<span class=""> 800</span>{{cost|wool}}<span class="">10</span>
+|After Watermelon on the Rocks
+|-
+|[[File:Dish.shop.quest.png|left|40px]] The Secret of Success
+|
+# Order 5 Quick Deals [[Dish Shop]]
+# Order 4 Standard Deals [[Jewelry Shop]]
+# Order 3 Lengthy Deals [[Sewing Shop]]
+|{{cost|exp}}<span class=""> 50</span><span class="">0</span>
+|After Watermelon on the Rocks
+|-
+|Beauty in Crafts
+|
+# Plant 2 Blooming Bushes
+# Mine 4 Gold Veins
+|{{cost|exp}}<span class=""> 500</span>{{cost|wool}}<span class="">10</span>
+|After A Stony Predicament
+|-
+|If Not You, Who?
+|
+# Restore the Oasis
+|{{cost|exp}}<span class=""> 1000</span>
+|After Beauty in Crafts
+|-
+|[[File:Fazenda Quest.PNG|left|thumb|40x40px]]Plenty of Workers
+|
+# Build 3 [[Fazenda|Fazendas]]
+# Build 3 [[Wigwam|Wigwams]]
+# Build 3 [[Amber Villa|Amber Villas]]
+|{{cost|exp}}<span class=""> 500</span>
+|After Beauty in Crafts
+|-
+|[[File:Wool Quest.PNG|left|40px]] Urgent Delivery
+|
+# Send 1,000 Wool to [[Mystery Shore]]
+# Send 1,000 Fabric to [[Mystery Shore]]
+# Send 1,000 Starclay to [[Mystery Shore]]
+|{{cost|exp}} 500
+|After Beauty in Crafts
+|-
+|[[File:Kindergarthen Quest.PNG|left|40px]] Kids' Oasis
+|
+# Build a [[Kindergarten]]
+# Put Dino Banner
+# Build an Amber Vase
+|{{cost|exp}} 500
+|After If Not You, Who?
+|-
+|Murky Water
+|
+# Complete Step 1 of upgrading [[Oasis]]
+|{{cost|exp}} 1,000<br />{{cost|snow sculpt}} 1
+|After If Not You, Who?
+|-
+|Polluted Land
+|
+# Complete Step 2 of upgrading [[Oasis]]
+|{{Cost|exp}} 1,000<br />
+{{Cost|fire amulet}} 1
+|After Murky Water
+|-
+|Sprucing Up
+|
+# Complete Step 3 of upgrading [[Oasis]]
+|{{Cost|exp}} 1,000<br />{{Cost|tulip}}1
+|After Polluted Land
+|-
+|99 Red Apples
+|
+# Complete Step 4 of upgrading [[Oasis]]
+|{{Cost|exp}} 1,000<br />{{Cost|crab}} 1
+|After Sprucing Up
+|-
+|Spiritual Magnetism
+|
+# Find 3 Blooming Branches at [[Volleyball Court]]
+# Find 3 Aromatic Oils at [[Starclay Factory]]
+|{{Cost|exp}} 1000
+
+{{Cost|feed}} 1
+|After 99 Red Apples
+|-
+|Fine Aromas
+|
+# Complete Step 5 of upgrading [[Oasis]]
+|{{Cost|exp}} 1000
+
+{{Cost|snow sculpt}} 1
+|After 99 Red Apples
+|-
+|Dreams Come True
+|
+# Place 2 Golden Benches
+# Complete Step 6 of upgrading [[Oasis]]
+|{{Cost|exp}} 1000
+
+{{Cost|ball1}} 1
+|After Fine Aromas
+|-
+|Winged Things
+|
+# Complete Step 7 of upgrading [[Oasis]]
+|{{Cost|exp}} 1000
+
+{{Cost|ball2}} 1
+|After Dreams Come True
+|-
+|[[File:Dish.shop.quest.png|left|40px]] Gold Reserves
+|
+# Order 5 Long-Term Deals at [[Dish Shop]]
+# Order 4 Lengthy Deals at [[Cheese Factory]]
+# Order 2 Standard Deals at [[Ice Cream Cafe]]
+|{{Cost|exp}} 500
+|After Winged Things
+|-
+|More Water!
+|
+# Complete Step 8 of upgrading [[Oasis]]
+# Order 5 Quick Deals at [[Dish Shop]]
+# Order 4 Standard Deals at [[Jewelry Shop]]
+|{{Cost|exp}} 1000
+
+{{Cost|ball3}} 1
+|After Winged Things
+|-
+|Gold Goes with Everything
+|
+# Complete Step 9 of upgrading [[Oasis]]
+# Place 2 Golden Bushes
+|{{Cost|exp}} 1500
+
+{{Cost|brush}} 1
+|After More Water!
+|-
+|What the Shaman Wants
+|
+# Find 4 Lucky Horseshoes at [[Sand Pit]]
+# Find 4 Sun Elixir at [[Dish Shop]]
+|{{Cost|exp}} 1500
+
+{{Cost|long brush}} 1
+|After Gold Goes with Everything
+|-
+|Solar Power
+|
+# Complete Step 10 of upgrading [[Oasis]]
+|{{Cost|exp}} 1000
+
+{{Cost|comb}} 1
+|After Gold Goes with Everything
+|-
+|Gold Spirits, Gold Fortune
+|
+# Complete Step 11 of upgrading [[Oasis]]
+|{{Cost|exp}} 1500
+
+{{Cost|drum}} 1
+|After Solar Power
+|-
+|Wool and Milk not Woolen Milk!
+|
+# Complete Step 12 of upgrading [[Oasis]]
+|{{Cost|exp}} 1500
+
+{{Cost|maracas}} 1
+|After Gold Spirits, Gold Fortune
+|-
+|Invasion of the Mice
+|
+# Complete Step 13 of upgrading [[Oasis]]
+|{{Cost|exp}} 1500
+
+{{Cost|pipe}} 1
+|After Wool and Milk not Woolen Milk!
+|-
+|Blueprints
+|
+# Complete Step 14 of upgrading [[Oasis]]
+# Build an [[Ancient Library]]
+|
+|
+|-
+|Beauty is Power
+|
+# Find 5 Wolf Hewers at [[Dish Shop]] or [[Sculptor]]
+# Find 5 Jewelry Amulets at [[Jewelry Shop]] or [[Caravan]]
+|
+|
+|-
+|While the Feeling Lasts
+|
+# Complete Step 15 of upgrading [[Oasis]]
+|
+|
+|-
+|Milk and Honey
+|
+# Complete Step 16 of upgrading [[Oasis]]
+|
+|
+|-
+|Build, Build, Build
+|
+# Complete Step 17 of upgrading [[Oasis]]
+|
+|
+|-
+|Working Hard
+|
+# Complete Step 18 of upgrading [[Oasis]]
+|
+|
+|-
+|Little Moles, Big Problems
+|
+# Complete Step 19 of upgrading [[Oasis]]
+|
+|
+|-
+|The Magic of the Moon
+|
+# Find 5 Wonder Mixtures at [[Sewing Shop]] or [[Observation Wheel]]
+# Find 5 Moon Amulets from [[Amber Villa]]
+|{{Cost|exp}} 1500
+
+{{Cost}}1 white mineral
+|
+|-
+|Team Effort[[File:Oasis.up.quest|none|thumb|50x50px]]
+|
+# Complete Step 20 of upgrading [[Oasis]]
+# Collect Profit from [[Amber Villa|Amber Villas]] and [[Wigwam|Wigwams]] 5 Times
+|{{Cost|exp}} 1500
+
+{{Cost}}1 green mineral
+|After magic of the Moon
+|-
+|[[File:Oasis.up.quest|left|thumb|50x50px]]The Will of the Shaman
+|
+# Complete Step 21 of upgrading [[Oasis]]
+# Order 5 Lengthy Deals at [[Shaman Shop]]
+# Fulfill 15 Wishes at [[Cafeteria]]
+|{{Cost|exp}} ??
+
++1 yellow mineral
+|After Team Effort
+|-
+|[[File:Oasis.up.quest|left|thumb|50x50px]]Last straight line
+|
+# Complete Step 22 of upgrading [[Oasis]]
+# Store {{Cost|wool}} 2500
+# Store {{Cost|fabric}} 2500
+|{{Cost|exp}} 1500
+
+{{Cost}}1 blue mineral
+|After will of the Shaman
+|-
+|[[File:Oasis.up.quest|left|thumb|50x50px]]Exchange and barter
+|
+# Complete Step 23 of upgrading [[Oasis]]
+# Sent {{Cost|sand}} 2500 to Marble Fjord
+# Sent {{Cost|coral}} 1500 to Marble Fjord
+|{{Cost|exp}} 1500
+
+{{Cost}}1 red mineral
+|After last straight line
+|-
+|[[File:Murlod.Ghost.quest|left|thumb|50x50px]]Fire Extinction
+|
+# Hunt 5 murlods ghosts using Magic Elixirs (and {{Cost|gold }})
+# Find 5 Magic Elixirs
+|{{Cost|exp}} 100
+
+{{Cost|fabric}}100
+|After Stage 24 completed
+|-
+|[[File:Murlod.quest.png|left|thumb|50x50px]]Fire extinction
+|
+* Hunt 5 murlods ghosts using Magic Elixirs (and {{Cost|gold }}) (can be done with [[Dino's Lair]])
+* Find 5 Magic Elixirs by building [[Decos#tent|tents]], [[Decos#star clock|star clocks]] and [[decos#amber vase|amber vases]]
+|{{Cost|exp}} 100
+{{Cost|fabric}}100
+|After Fire extinction (Ghosts)
+|-
+|[[File:Oasis.up.quest|left|thumb|50x50px]]Festivities by the water
+|
+# Complete Step 24 of upgrading [[Oasis]]
+# Build 3 [[Ancient Campsite]]
+# Build 5 [[Decos#Grill|Grills]]
+|{{Cost|exp}} 1500
+{{Cost}}1 purple mineral
+|After Fire extinction (Murlods)
+|-
+|[[File:Upgrade Cheese Factory Quest.PNG|left|thumb|50x50px]]Cheese Madness
+
+|
+# Build 3 [[Cheese Factory|Cheese Factories]]
+# Upgrade 3 Cheese Factories to level 2
+# Order 5 Quick Deals at Cheese Factory
+|{{Cost|exp}} 1000
+
+1 Spécial object (tiger)
+|After Festivities by the water
+|-
+|[[File:Upgrade Cheese Factory Quest.PNG|left|thumb|50x50px]]Insatible hunger
+|
+# Upgrade 3 Cheese Factories to level 3
+# Upgrade 3 Cheese Factories to level 4
+# Order 3 Lengthy Deals at Cheese Factory
+|{{Cost|exp}} 1000
+1 Spécial object (panther)
+|After Cheese madness
+|-
+|<br>[[File:Master.of.the.Rings.quest|left|thumb|50x50px]]Master of the rings
+|
+# Find 5 Mysterious Stones at [[Cheese Factory]] 
+# Find 5 MoonStones at [[Fazenda]]
+# Find 1 Ring of the Spirits at [[Jewelry Shop]]
+|{{Cost|exp}} 1000
+1 Spécial object (lion)
+
+|After Insatiable hunger
+|-
+|??[[File:Oasis.up.quest|left|thumb|50x50px]]
+|Complete Step 25 of upgrading [[Oasis]]
+|??
+|After Master of the rings
+|-
+|[[File:Oasis.quest|left|thumb|50x50px]]Bronze amphorae
+|Order 5 Quick Deals at Oasis
+|{{Cost|exp}} 1000
+{{Cost|snow sculpt}} 1
+|When Stage 25 (6/9) finished
+|-
+|[[File:Oasis.up.quest|left|thumb|50x50px]]Priceless reward
+|
+# Upgrade Oasis to Level 7
+# Order 4 Standard Deals at Oasis
+|{{Cost|exp}} 1000
+{{Cost|snow sculpt}} 1
+|When Stage 25 (6/9) finished
+|-
+|[[File:Oasis.up-0.quest|left|thumb|50x50px]]Treasures everywhere
+|
+# Upgrade Oasis to level 8
+# Order 3 Lengthy deals at Oasis
+|{{Cost|exp}} 1300
+{{Cost|tulip}}1
+|After Priceless reward
+|-
+|[[File:Silver.Amphora.quest|left|thumb|50x50px]]Knights and lucre
+|Find a  [[Decos#Decorative Bush|Decorative Bush]] opening a silver amphora
+|{{Cost|exp}} 1000
+{{Cost|fire amulet}} 1
+|After Priceless reward
+|-
+|[[File:Silver.Amphora.quest|left|thumb|50x50px]]Nags too are entitled to gifts
+|Find a [[Decos#Lake|Lake]] opening a silver amphora
+|{{Cost|exp}} 1000
+{{Cost|tulip}}1
+|After Knights and lucre
+|-
+|[[File:Oasis.up-0.quest|left|thumb|50x50px]]Took my hand in the bag ... uh, in the amphora
+|
+# Upgrade Oasis to level 9
+# Order 2 long-term  deals at Oasis
+|{{Cost|exp}} 1400
+{{Cost|brush}} 1
+|After Treasures everywhere
+|-
+|[[File:Gold.Amphora.quest.png|left|thumb|50x50px]]Flowers for the Amazons
+|Find a Flower pening a gold amphora
+|{{Cost|exp}} 1300
+{{Cost|crab}} 1
+|After Treasures everywhere
+|-
+|}
+[[Category:Quests]]

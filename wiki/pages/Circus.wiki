@@ -1,0 +1,152 @@
+Circus[[File:Circus_Lvl4.jpg|right|300px]]
+
+==Introduction==
+[[File:Circus.quest.png|50px|left]] The foundation for the Circus is on the [[Island of the Ancients]] found in the expansion south of the [[Pilot's Camp]] and have a series of [[Quests]]  that encourage you to upgrade it.
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+*[[File:Find.items.for.circus.png|left|70px]] {{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:<br />Find 5 Clown Masks in the [[Mysterious Cave|Cave]], Find 4 Boxing Gloves in the [[Airplane]]<br />Find 3 Conjurer's Hats in the [[Pilot's Camp]]
+
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+!width="90px"|Stage [[File:StepProgress.png|x10px]]
+!width="43px"|{{cost|time}}
+!width="210px" colspan="4"|Circus Restoration Cost
+!width="49px"|Reward
+!width="55px"|{{cost|speed up}}
+|-
+|align="center"|1-5 Phases
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,200
+|style="padding:6px 2px;"|{{cost|cut marble}}  200
+|style="padding:6px 2px;"|{{cost|gold}} 50,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 5
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|{{cost|gem}} 24
+|}
+
+==Construction==
+*[[Main Building]] Level: 8
+
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="17px"|{{cost|level}}
+!width="43px"|{{cost|time}}
+!width="217px" colspan="4"|Upgrade Cost
+!width="88px" colspan="2"|Reward
+!width="55px"|{{cost|speed up}}
+|-
+|align="center"|2
+|align="center"|34
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 800
+|style="padding:6px 2px;"|{{cost|cut marble}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 50,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|{{cost|gem}} 24
+
+|-
+|align="center"|3
+|align="center"|35
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 1,700
+|style="padding:6px 2px;"|{{cost|cut marble}}  200
+|style="padding:6px 2px;"|{{cost|gold}} 100,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|{{cost|gem}} 24
+|-
+|align="center"|4
+|align="center"|37
+|align="right"|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 2,000
+|style="padding:6px 2px;"|{{cost|cut marble}}  300
+|style="padding:6px 2px;"|{{cost|gold}} 150,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|{{cost|gem}} 24
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="70px"|Deal
+!width="50px"|{{cost|time}}
+!width="92px" colspan="2"|Cost
+!width="117px" colspan="2"|Income
+!width="71px"|Earn Rate*
+!width="38px"|{{cost|speed up}}
+|-
+|align="center"|1
+|Quick
+|align="right"|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 3,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,500
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 700
+|{{cost|gold}} 667 /hr
+|{{cost|gem}} 20
+|-
+|align="center"|2
+|Standard
+|align="right"|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 7,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 1,200
+|{{cost|gold}} 417 /hr
+|{{cost|gem}} 40
+|-
+|align="center"|3
+|Lengthy
+|align="right"|12:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 9,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 18,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 2,000
+|{{cost|gold}} 250 /hr
+|{{cost|gem}} 51
+|-
+|align="center"|4
+|Long-Term
+|align="right"|24:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 15,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 4
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 30,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 3,300
+|{{cost|gold}} 157 /hr
+|{{cost|gem}} 87
+|-
+|colspan="9" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+
+==Quests==
+*Trevolaze Chief: "Oh, the greatest of the chiefs! Every year at this time we organize the Summer Holiday. I've made a list of what is needed for the construction of a real Circus!"
+
+==Trivia==
+*Size: {{size|4x4}}
+*When you tap on uncompleted '''Circus''' a stone indicator will appear with each phase represented.
+**[[File:StepProgress_green.png|link=]] Complete [[File:StepProgress_blue.png|link=]] In-Progress [[File:StepProgress_gray.png|link=]] Incomplete
+*Can be found on: {{cost|island1|50px}} {{tip|Area 13|}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Circus
+|ru=Цирк
+|de=Zirkus
+|fr=Cirque
+|es=Circo
+|it=Circo
+|zh=马戏团
+|ko=서커스
+|ja=サーカス
+|pt=Circo
+}}
+[[Category:Wonder]]
+[[Category:Island of the Ancients]]

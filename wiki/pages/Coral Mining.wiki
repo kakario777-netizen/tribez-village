@@ -1,0 +1,225 @@
+'''Coral Mining''' produces {{cost|coral}} Coral.
+<gallery>
+CoralMiningRegularOnDeal.jpg|Regular on Deal
+CoralMiningEliteOnDeal.png|Elite on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 40
+*[[Main Building]]: Level 9
+*{{cost|island4|35px}} [[Ancestors' Atoll Quests|Quest]] ''Find Item'' required to unlock:
+**Flippers in the [[Bathyscaphe]]
+**Swimming mask at the [[Hotel]]
+**5 Harpoons at the [[Marble Processing Mill]]
+
+== Quests to Unlock Coral Mining Quest ==
+This is the quest list that you need to do to reach the Coral Mining Quest.
+
+'''Coral Quest  and it's prerequisites table'''
+{| class="article-table"
+!Quest
+!Prerequisite of that quest
+|-
+|Establish Production of Coral and Find items required
+|Build Police Precinct
+|-
+|Build Police Precinct
+|Upgrade the Big Bath House
+|-
+|Upgrade the Big Bath House
+|Build the Big Bath House
+|-
+|Build the Big Bath House
+|Find Items to build Big Bath House
+|-
+|Find Items to build Big Bath House
+|Order 3 Lengthy Deals in Hotel
+|-
+|Order 3 Lengthy Deals in Hotel
+|Find items for Big Bath House
+|-
+|Find items for Big Bath House
+|Discover territory Big Bath House
+|-
+|Discover territory Big Bath House
+|Build Decorations
+|-
+|Build Decorations
+|Build houses of trade and services
+|-
+|Build houses of trade and services
+|Build a villa and household
+|-
+|Build a villa and household
+|Build the 2<sup>nd</sup> Bridge
+|-
+|Build the 2<sup>nd</sup> Bridge
+|Build 1st bridge
+|-
+|Build 1st bridge
+|Establish a New Village
+|-
+|Establish a New Village
+|Initial Visit of this island
+|}
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="17px" align="center" |{{cost|level}}
+! width="50px" align="center" |{{cost|time}}
+! colspan="4" width="210px" |Build / Upgrade Cost
+! width="60px" |Income
+! width="55px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |40
+| align="right" |12:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 12k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 3
+|{{cost|exp}} 1,000
+|{{cost|gem}} 24
+|-
+| align="center" |2
+| align="center" |40
+| align="right" |03:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|cut marble}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 4,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} ??
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |41
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|cut marble}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 8,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} ??
+|{{cost|gem}} 4
+|-
+| align="center" |4
+| align="center" |44
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 600
+| style="padding:6px 2px;" |{{cost|gold}} 14k
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+|{{cost|exp}} ??
+|{{cost|gem}} 8
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" align="center" |{{cost|time}}
+! colspan="3" width="85px" |Cost
+! colspan="2" width="108px" |Income
+! width="71px" |Earn Rate*
+! width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,200
+| style="padding:6px 2px;" |{{Cost|marble}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 450
+|{{cost|coral}} 13 /hr
+|{{cost|gem}} 9
+|-
+| align="center" |2
+|Standard
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,400
+| style="padding:6px 2px;" |{{Cost|marble}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 600
+|{{cost|coral}} 13 /hr
+|{{cost|gem}} 17
+|-
+| align="center" |3
+|Lengthy
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,800
+| style="padding:6px 2px;" |{{Cost|marble}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 140
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 800
+|{{cost|coral}} 11.67 /hr
+|{{cost|gem}} 29
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+| style="padding:6px 2px;" |{{Cost|marble}} 450
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|coral}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,150
+|{{cost|coral}} 7.81 /hr
+|{{cost|gem}} 40
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="20px" |Lvl
+! scope="col" width="280px" |On Upgrade
+! scope="col" width="300px" |On Deal
+|-
+| align="center" |1
+|Sandbag (40%), Net for a ball game (30%)
+|Sandbag (100%), Net for a ball game (30%)
+|-
+| align="center" |2
+| align="center" |N/A
+|Sandbag (100%), Net for a ball game (30%), Primitive Hammer (40%)
+|-
+| align="center" |3
+| align="center" |N/A
+|Sandbag (40%), Net for a ball game (30%), Primitive Hammer (40%)
+|-
+| align="center" |4
+| align="center" |N/A
+|Sandbag (40%), Net for a ball game (30%), Primitive Hammer (40%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island4|30px}}
+*Production costs marble, after the 2016 Halloween Update.
+
+== Strategies ==
+* For people who didn't yet get the quest to unlock it, follow the list above (referring to Coral Quest and prerequisites table).
+* Coral is only available on [[Ancestors' Atoll]], so at least more than 5 is recommended.
+* Before 2016 Halloween Update, it was easy to produce {{cost|coral}} coral. After the update, the cost was changed from {{cost|gold}} gold to {{Cost|marble}} marble. This is also more challenging because {{Cost|lavaglass}} lava glass also costs {{cost|coral}} coral, but way a lot. Shipping {{Cost|marble}}marble or increasing the production of {{Cost|marble}} marble can remedy the situation. 
+
+==Localization==
+{{l10n
+|en=Coral mining
+|ru=Добыча кораллов
+|de=Korallenabbau
+|fr=Carrière de corail
+|es=Mina de Coral
+|it=Miniera di corallo
+|zh={{tip|珊瑚矿|Shānhú kuàng}}
+|ko=산호 채집장
+|ja=サンゴ採集
+|pt=Extração de corais
+}}
+[[Category:Resource Production]]
+[[Category:Ancestors' Atoll]]

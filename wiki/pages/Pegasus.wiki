@@ -1,0 +1,181 @@
+This building constructed with seafaring items makes it possible to conclude contracts giving gold bonuses when harvesting certain buildings.
+
+<gallery spacing="small" orientation="square" widths="150">
+Pegasus Phase 10.JPG|Level 10
+Pegasus Phase 8.png|Level 8
+Pegasus Phase 6.png|Level 6
+Pegasus Phase 3.png|Level 3
+Pegasus Phase 1.png|Level 1
+</gallery>
+
+== Requirements ==
+[[Level|.Level]] : ??
+
+[[Main Building]]: Level ??
+
+Advanced in [[Seafaring]] : You must have the territory n°9 in [[Islands of Seafaring]] (wich give you {{Cost|pegasus feather}} "pegasus feather") to unlock the [[Seafaring Quests|Pegase's quests]] and build this building
+
+==Construction==
+. The supplies for this building depend from [[Seafaring|Islands of Seafaring]]
+{| class="article-table article-table-selected" border="0" cellpadding="1" cellspacing="1" style="height: 100px; width: 600px;"
+! scope="col" |Stage [[File:StepProgress_green.png|15px]][[File:StepProgress_blue.png|15px]][[File:StepProgress_gray.png|15px]]
+! scope="col" |{{cost|time}}
+! scope="col" |Restoration Cost
+!{{Cost|worker}}
+! scope="col" |Income
+! align="center" scope="col" |{{cost|speed up}}
+|-
+|Construction
+|1:00:00
+|{{Cost|powerbearer}} 40 {{Cost|converter}} 30 {{Cost|	astroscope}} 25
+|25
+|{{Cost|happiness}} 1000
+|{{cost|gem}} 2
+|-
+|Phase 1
+|2.00.00
+|{{Cost|	converter}} 40  {{Cost|astroscope}} 30 {{Cost|star chart}} 25
+|26 
+|{{Cost|exp}} 2000
+|{{Cost|gem}} 4
+|-
+|Phase 2 
+|3.00.00
+|{{Cost|astroscope}} 40 {{Cost|star chart}} 30 {{Cost|letter}} 25
+|27
+|{{Cost|exp}} 2500
+|{{Cost|gem}} 6
+|-
+|Phase 3
+|4.00.00
+|{{Cost|star chart}} 40 {{Cost|letter}} 30 {{Cost|symbol of wisdom}} 25
+| 28
+|{{Cost|exp}} 3000
+|{{Cost|gem}} 8 
+|-
+|Phase 4
+|5.00.00
+|{{Cost|powerbearer}} 50 {{Cost|converter}} 35 {{Cost|letter}} 35
+|29
+|{{Cost|exp}} 3500
+|{{Cost|gem}} 10
+|-
+|Phase 5
+|6.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|powerbearer}} 35  {{Cost|athlantean anchor}} 35
+|30
+|{{Cost|exp}} 4000
+|{{Cost|gem}} 12 
+|-
+|Phase 6
+|7.00.00
+|{{Cost|symbol of wisdom}} 50  {{Cost|astroscope}} 35 {{Cost|athlantean anchor}} 35
+|31
+|{{Cost|exp}} 4500
+|{{Cost|gem}} 14
+|-
+|Phase 7
+|8.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|	mysterious amulet}} 40 {{Cost|pegasus feather}} 35
+|32
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 16
+|-
+|Phase 8
+|9.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|	mysterious amulet}} 45 {{Cost|pegasus feather}} 35
+|33
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 18
+|-
+|Phase 9
+|10.00.00
+|{{Cost|symbol of wisdom}} 50 {{Cost|	mysterious amulet}} 50 {{Cost|pegasus feather}} 50
+|34
+|{{Cost|exp}} 5000
+|{{Cost|gem}} 20
+|-
+|Phase 10
+|10.00.00
+|{{Cost|symbol of wisdom}} 60 {{Cost|athlantean anchor}} 60 {{Cost|pegasus feather}} 60
+|35
+|
+|
+|}
+When the construction of phase 10 is finished, you have a pegase capable of making quick deals (level 1).
+
+==Upgrade==
+{| class="article-table" cellpadding="1" cellspacing="1"
+|-
+! scope="col" |Lvl
+! scope="col" |{{Cost|time}}
+! scope="col" |Cost
+!{{Cost|worker}}
+|-
+|2
+|10.00.00
+|{{Cost|pegasus feather}} 30 {{Cost|letter}} 70
+|36
+|-
+|3
+|10.00.00
+|{{Cost|pegasus feather}} 50 {{Cost|converter}} 50 
+|37
+|-
+|4
+|10.00.00
+|{{Cost|pegasus feather}} 40 {{Cost|	astroscope}} 60
+|38
+|}
+
+==Deals ==
+{| class="article-table"
+!Lvl 
+!Deal
+!{{Cost|time}}
+!Cost
+!{{Cost|worker}}
+!Income
+|-
+|1
+|Quick
+|00.30:00
+|{{Cost|pegasus feather}} 20 {{Cost|mysterious amulet}} 10 {{Cost|powerbearer}} 10
+|4
+|{{Cost|gold}} + 20 %
+|-
+|2
+|Standard
+|1:00:00
+|{{Cost|pegasus feather}} 30 {{Cost|letter}} 25 {{Cost|converter}} 25
+|8
+|{{Cost|gold}} + 20 %
+|-
+|3
+|Lengthy
+|2:00:00
+|{{Cost|pegasus feather}} 50 {{Cost|athlantean anchor}} 50 {{Cost|	astroscope}} 45
+|16 
+|{{Cost|gold}} + 20 %
+|-
+|4
+|Long-Term
+| 3:00:00
+|{{Cost|pegasus feather}} 60 {{Cost|mysterious amulet}} 60 {{Cost|	star chart}} 60
+|24
+|{{Cost|gold}} + 20 %
+|}
+''Note : The bonus only works on the island from which the deal is concluded''
+
+==Trivia==
+*Size {{Size|3x3}}
+
+*Maximum number per island: 1
+* Available on these islands: {{Cost|	island1}} {{Cost|	island3}} {{Cost|	island4}} {{Cost|island5}} {{Cost|island6}} {{Cost|island7}} {{Cost|island8}} {{Cost|island9}}
+* Dedicated [[Seafaring Quests|quests]]
+
+==	Localization==
+{{L10n|en = Pegasus|fr = Pegase|de = Pegasus}}
+
+[[Category:Special object]]
+[[Category:Seafaring]]

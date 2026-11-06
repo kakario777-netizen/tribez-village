@@ -1,0 +1,30 @@
+[[File:Raft.jpg|right|200px]]
+'''Raft.''' Travel to Marble Fjord using this raft.
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+
+==Restoration==
+*Build: {{cost|time}} 8:00:00 {{cost|food}} 800 {{cost|gold}} 5,000 {{cost|lumber}} 250 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 24
+
+==Trivia==
+*Size: {{size|4x4}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 7|Raft Area}}
+*This unit is not movable.
+
+==Localization==
+{{l10n
+|en=Raft
+|ru={{tip|Плот|Plot}}
+|de=Floß
+|fr=Radeau
+|es=Balsa
+|it=Zattera
+|zh={{tip|木筏|Mùfá}}
+|ko={{tip|뗏목|Ttesmog}}
+|ja={{tip|いかだ|Ikada}}
+|pt=Jangada
+}}
+[[Category:Basic Monument]]
+[[Category:Island of the Ancients]]

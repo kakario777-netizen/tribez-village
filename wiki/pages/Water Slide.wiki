@@ -1,0 +1,132 @@
+'''Water Slide. '''Everybody wants a ride!<gallery>
+WaterSlideRegularOnDeal.jpg|Regular on Deal
+WaterSlideElite.png|Elite
+WaterSlideEliteOnDeal.png|Elite on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 68
+*[[Main Building]] Level: 13
+
+==Construction==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" align="center" |Lvl
+! width="32px" |{{cost|time}}
+! colspan="4" width="168px" |Cost
+! colspan="2" width="75px" |Reward
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |??
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 45
+| style="padding:6px 2px;" |
+| style="padding:6px 2px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:40:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,700
+| style="padding:6px 2px;" |{{Cost|gold}} 2M
+| style="padding:6px 2px;" |{{Cost|moon graphite}} 1,200
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |3
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,800
+| style="padding:6px 2px;" |{{Cost|gold}} 1.6M
+| style="padding:6px 2px;" |{{Cost|moon graphite}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|-
+| align="center" |4
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,900
+| style="padding:6px 2px;" |{{Cost|gold}} 3M
+| style="padding:6px 2px;" |{{Cost|moon graphite}} 2,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+|{{cost|gem}} ??
+|}
+
+==Deals==
+{| class="article-table" cellpadding="1" cellspacing="1"
+! width="19px" |Lvl
+! width="70px" |Deal
+! width="43px" |{{cost|time}}
+! colspan="2" width="74px" |Cost
+! colspan="2" width="81px" |Income
+! width="85px" |Earn Rate
+! width="55px" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |15:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 20
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 6,000
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 1,000
+|{{cost|gold}} 24,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |2
+|Standard
+| align="right" |1:20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 32k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,500
+|{{cost|gold}} 24,000 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 70k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 2,600
+|{{cost|gold}} 23,300 /hr
+|{{cost|gem}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|moon graphite}} 900
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 5
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100k
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 3,800
+|{{cost|gold}} 12,500/hr
+|{{cost|gem}} ??
+|-
+| colspan="10" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Can be compared to [[Moon Hotel]]
+
+==Localization==
+{{l10n
+|en=Water Slide
+|ru=
+|de=Wasserrutsche
+|fr=Toboggan aquatique
+|es=Tobogán
+|it=Scivolo acquatico
+|zh=
+|ko=워터슬라이드
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Trade Buildings]]

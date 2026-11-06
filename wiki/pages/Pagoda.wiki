@@ -1,0 +1,77 @@
+'''Pagoda.'''<gallery>
+PagodaLevel1.jpg|Level 1
+</gallery>
+
+==Requirements==
+*[[Level]]: 25
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:145px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:150px;" |Income
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |1:30
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 40
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px;" |{{cost|exp}} 100
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| align="left" |{{cost|gem}} 1
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:80px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:85px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 600
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+| align="left" |{{cost|gold}} 1,200/hr
+|-
+| colspan="5" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:200px;" |On Build / Upgrade
+! scope="col" style="width:200px;" |On Tax Collection
+|-
+| align="center" |1
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Released with the October 4<sup>th</sup>, 2013 Update
+*This house cannot be upgraded
+*Size: {{size|2x2}}
+*Maximum number per island: 6
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Pagoda
+|ru=
+|de=Pagode
+|fr=Pagode
+|es=Pagoda
+|it=Pagoda
+|zh={{tip|宝塔|Bǎotǎ}}
+|ko=파고다
+|ja=
+|pt=
+}}[[Category:Costs Gems]]
+[[Category:Houses]]

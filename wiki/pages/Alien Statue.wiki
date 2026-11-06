@@ -1,0 +1,59 @@
+'''Alien Statue'''. There are two colors of statue available: red and blue.<gallery>
+Alien statue Ancestors atoll red.jpg|Red Alien Statue in Ancestors' Atoll
+Alien statue Island of the ancients blue.jpg|Blue Alien Statue in Island of the Ancients
+</gallery>
+
+==Introduction==
+*There are many Alien Statues.  One each is found on [[Island of the Ancients]], on [[Ancestors' Atoll]] where the statue is on the top middle island along with an arch and on [[Alien Shore]].
+*Others in [[Fisherman's Cove]]
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+*Used in [[Quests]]
+
+==Exploration==
+*Initial Explore: {{cost|time}} 8:00:00 {{cost|food}} 2,200 {{cost|coral}} 300 {{cost|gold}} 300,000 {{cost|worker}} 5 - {{cost|speed up}} Speed up! {{cost|gem}} 24
+**Reward: {{cost|exp}} 200 Experience Points
+*Explore: {{cost|time}} 2:00:00 {{cost|food}} 300 {{cost|coral}} 50 {{cost|gold}} 10,000 {{cost|worker}} 2 - {{cost|speed up}} Speed up! {{cost|gem}} 6
+**Income: {{cost|exp}} 50 Experience Points
+
+==Quests==
+*[[Fisherman's Cove Quests|Exploration]] of the Alien Statue  is needed to find energy crystals to get to Alien Shore
+*Others in [[Fisherman's Cove Quests|Fisherman's Cove]]
+
+==Quest Items==
+{{multi col|h|entry=On Initial Explore|col=3}}
+{{multi col|b|entry=Key to the Alien Portal (100%)}}
+{{multi col|f|entry}}
+
+{{multi col|h|entry=On Explore|col=4}}
+{{multi col|b|entry=Red Energy Crystal (20%)}}
+{{multi col|b|entry=Blue Energy Crystal (20%)}}
+{{multi col|f|entry}} 
+
+==Trivia==
+*Size: {{size|2x2}}
+*Can be found on: {{cost|island1|50px}} {{tip|Area 10|Alien Statue Area}} {{cost|island4|50px}} {{tip|Area 3|}}, {{Tip|Area 11}}, {{Tip|Area 15}} {{cost|island6|50px}} {{tip|Area 1|}}, {{tip|Area 2|}}, {{Tip|Area 6}}
+*This unit is not movable.
+*In [[Ancestors' Atoll]], in area 3, when the [[Portal Arch]] was activated, the alien statue can still be explored along in the [[Island of the Ancients]]. This also the same case in areas 11 and 15 in Atoll but there was no portal, but it can be explored once there is a quest associated with it.
+*But in [[Alien Shore]], alien statues can only be explored when there is quest associated. When the "Explore alien statues quest" was finished, it is no longer explorable until if the quest came that says "Explore alien statue".
+*There is an alien statue at Alien Shore which costs {{Cost|food}}1,500, {{Cost|moon graphite}}150, {{Cost|gold}} 150k and {{Cost|worker}} 12 to initially explore.
+
+==Localization==
+{{l10n
+|en=Alien Statue
+|ru={{tip|Статуя пришельцев|Statuya prishel'tsev}}
+|de=Alienstatue
+|fr=Statue extraterrestre
+|es=Estatua de Extraterrestre
+|it=Statua alieno
+|zh={{tip|外星人塑像|Wài Xīng Rén Sùxiàng}}
+|ko={{tip|외계인 조각상|Oegyein Jogagsang}}
+|ja={{tip|エイリアン像|Eirian-zō}}
+|pt=Estátua alienígena
+}}
+[[Category:Advanced Monument]]
+[[Category:Ancestors' Atoll]]
+[[Category:Island of the Ancients]]
+[[Category:Alien Shore]]
+[[Category:Fisherman's Cove]]

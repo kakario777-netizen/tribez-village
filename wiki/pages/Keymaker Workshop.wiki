@@ -1,0 +1,62 @@
+'''Keymaker's Workshop''' produces keys for competitions.
+
+<gallery>
+KeymakerWorkshopRegular.jpg|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]]: ??
+* [[Main Building]]: ??
+
+== Construction ==
+This building costs real money. U.S. $9.99
+
+== Deals ==
+{| class="article-table"
+! width="70px" |Deals
+! align="center" |{{Cost|time}}
+! colspan="2" |Cost
+! colspan="2" |Income
+! align="center" |{{Cost|speed up}}
+|-
+|1
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|lumber}} 500
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|ice key}} 1
+| style="padding:6px 2px 6px 12px;" |{{Cost|exp}} 100
+|{{Cost|gem}} 3
+|-
+|2
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|cut stone}} 500
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|volcano key}} 1
+| style="padding:6px 2px 6px 12px;" |{{Cost|exp}} 200
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 3
+|-
+|3
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|marble}} 500
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|sea key}} 1
+| style="padding:6px 2px 6px 12px;" |{{Cost|exp}} 300
+|{{Cost|gem}} 3
+|-
+|4
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|sand}} 500
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}}5
+| style="padding:6px 2px 6px 12px;" |{{cost|flower key}} 1
+| style="padding:6px 2px 6px 12px;" |{{Cost|exp}}400
+|{{Cost|gem}} 3
+|}
+   
+== Trivia ==
+*Size: {{Size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands:{{Cost|island1|30px}} {{Cost|island2|30px}} {{Cost|island3|30px}}{{Cost|island4|30px}} {{Cost|island5|30px}} {{Cost|island6|30px}} {{Cost|island7|30px}} {{Cost|island8|30px}}
+
+== Localization ==
+{{L10n|en = Keymaker Workshop|ko = 열쇠공의 작업장|fr = Atelier du serrurier}}[[Category:Resource Production]]
+[[Category:Premium Building Options]]

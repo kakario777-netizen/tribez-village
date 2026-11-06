@@ -1,0 +1,141 @@
+Build these '''Trade and Entertainment Buildings''', they are your primary money makers![[File:Business_active.png|right]]
+
+==Trade and Entertainment Options==
+
+{| style="width: 600px;" class="article-table" border="0" cellpadding="1" cellspacing="1"
+|-
+! scope="col"| Costs  {{cost|gold}}
+! scope="col"| Costs  {{cost|gem}}
+! scope="col"| ''Limited Items!''
+|-
+|[[File:Ancient.bar.quest.png|40px]]  [[Ancient Bar]]
+|[[File:trampoline.quest.png|40px]]  [[Trampoline]]
+|[[File:Grand.cannon.quest.png|40px]] Grand Cannon ''(ENDED)''
+|-
+|[[File:Dinos.lair.quest.png|40px]]  [[Dino's Lair]]
+|[[Solarium]]
+|[[Hot Air Balloon]] ''(ENDED)''
+|-
+|[[File:Bathhouse.quest.png|40px]]  [[Bathhouse]]
+|[[Movie Theater]]
+|[[Carnival Platform]] ''(Ended: 2/28)''
+|-
+|[[File:Furnitureshop.quest.png|40px]]  [[Furniture Shop]]
+|[[File:Athletes.area.quest.png|40px]]  [[Athletes' Arena]]
+|
+|-
+|[[File:Trading.Post.quest.png|40px]]  [[Trading Post]]
+|[[Rug Fair]]
+|
+|-
+|[[File:Shaman.shop.quest.png|40px]]  [[Shaman Shop]]
+|[[File:Caravan.quest.png|40px]]  [[Caravan]]
+|
+|-
+|[[File:Flower.shop.quest.png|40px]]  [[Flower Shop]]
+|[[Sculptor]]
+|
+|-
+|[[File:Theater.quest.png|40px]]  [[Theater]]
+|[[File:Dinopark.quest.png|40px]] [[DinoPark]]
+|
+|-
+|[[File:CandyStoreRegular.png|left|thumb|40x40px]][[Candy Store]]
+|[[Observation Wheel]]
+|
+|-
+|[[File:SnailFarmRegular.jpg|left|thumb|40x40px]][[Snail Farm]]
+|[[Hat Workshop]]
+|
+|-
+|[[File:Sweets.shop.quest.png|40px]]  [[Sweets Shop]]
+|[[Stuffed Animal Factory]]
+|
+|-
+|[[Big Ice Rink]]
+|[[Organ]]
+|
+|-
+|[[File:Hotel.quest.png|40px]]  [[Hotel]]
+|[[Lava Lamp Shop]]
+|
+|-
+|[[File:Observation.tower.Island.of.the.Ancients.quest.png|40px]]  [[Observation Tower]]
+|[[File:Dojo.quest.png|40px]] [[Dojo]]
+|
+|-
+|[[File:Zen.studio.quest.png|40px]]  [[Zen Studio]]
+|[[Water Slide]]
+|
+|-
+|[[File:Dish.shop.quest.png|40px]] [[Dish Shop]]
+|[[Moon Hotel]]
+|
+|-
+|[[Jewelry Shop]]
+|
+|
+|-
+|[[File:Volleyball.quest.png|40px]]  [[Volleyball Court]]
+|
+|
+|-
+|[[Sewing Shop]]
+|
+|
+|-
+|[[File:Coliseum.quest.png|40px]]  [[Coliseum]]
+|
+|
+|-
+|[[Ice Cream Cafe]]
+|
+|
+|-
+|[[Cheese Factory]]
+|
+|
+|-
+|[[File:Concert_Hall_quest.PNG|40px]]  [[Concert Hall]]
+|
+|
+|-
+|[[Piano]]
+|
+|
+|-
+|[[File:Spa.quest.png|40px]]  [[Spa]]
+|
+|
+|-
+|[[Glassworks]]
+|
+|
+|-
+|[[File:Restaurant.quest.png|40px]]  [[Restaurant]]
+|
+|
+|-
+|[[File:Laundromat.quest.png|40px]]  [[Laundromat]]
+|
+|
+|-
+|[[File:Rocket.quest.png|40px]]  [[Rocket]]
+|
+|
+|-
+|[[File:Dino.coaster.quest.png|40px]]  [[Dino Coaster]]
+|
+|
+|-
+|[[File:Amusement.ride.quest.3.PNG|left|thumb|40x40px]][[Amusement Ride]]
+|
+|
+|-
+|[[Star Observatory]]
+|
+|
+|}
+
+== Localization ==
+{{L10n|en = Trade and Entertainment|fr = Commerce et divertissement}}[[Category:Trade Buildings]]

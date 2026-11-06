@@ -1,0 +1,166 @@
+'''Pig Farm''' produces {{cost|food}} Food.
+<gallery width="250" orientation="[right]">
+PigFarmRegular.jpg|Regular
+PigFarmElite.png|Elite
+PigFarmRegularOnDeal.png|Regular on Deal
+PigFarmEliteOnDeal.png|Elite on Deal
+PigFarmExclusiveOnDeal.jpg|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 18
+*[[Main Building]]: Level 5
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find 5 Succulent Fruits on the [[Patch|patches]] or in bushes.
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="col" width="17px" align="center" |{{cost|level}}
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="4" scope="col" width="194px" |Build / Upgrade Cost
+! colspan="2" scope="col" width="49px" |Income
+! scope="col" width="35px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |18
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|lumber}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 50
+|{{cost|gem}} 4
+|-
+| align="center" |2
+| align="center" |??
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 2px;" |{{cost|lumber}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 350
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|food}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 20
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |??
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 300
+| style="padding:6px 2px;" |{{cost|lumber}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|food}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="center" |??
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 450
+| style="padding:6px 2px;" |{{cost|lumber}} 250
+| style="padding:6px 2px;" |{{cost|gold}} 1,200
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px;" |{{cost|food}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} ??
+|{{cost|gem}} 2
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" width="19px" |Lvl
+! scope="row" width="70px" |Deal
+! scope="col" width="43px" align="center" |{{cost|time}}
+! colspan="2" scope="col" width="85px" |Cost
+! colspan="2" scope="col" width="100px" |Income
+! scope="col" width="71px" |Earn Rate*
+! scope="col" width="38px" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 30
+|{{cost|food}} 120/hr
+|{{cost|gem}} 5
+|-
+| align="center" |2
+|Standard
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 250
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 80
+|{{cost|food}} 250/hr
+|{{cost|gem}} 15
+|-
+| align="center" |3
+|Lengthy
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 700
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 375
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 140
+|{{cost|food}} 187/hr
+|{{cost|gem}} 24
+|-
+| align="center" |4
+|Long-Term
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 800
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 200
+|{{cost|food}} 63/hr
+|{{cost|gem}} 22
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Build / Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|??
+|??
+|-
+| align="center" |2
+|??
+|??
+|-
+| align="center" |3
+|??
+|??
+|-
+| align="center" |4
+|??
+|??
+|-
+| colspan="9" style="font-size:10px" |*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Pig Farm
+|ru=
+|de=Schweinefarm
+|fr=Porcherie
+|es=Granja de cerdos
+|it=Fattoria dei maiali
+|pt=
+|ko = 양돈장}}
+[[Category:Resource Production]]

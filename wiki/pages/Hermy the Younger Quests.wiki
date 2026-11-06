@@ -1,0 +1,298 @@
+Hermy the Younger was careless and lost some precious items. Complete the quests to help him find all the items.
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="200px" |Quest Title
+! scope="col" width="330px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |When it Appears
+|- id="Family Drama"
+|[[File:Hermy.the.younger.quest.png|left|40px]] Family Drama
+|
+#Complete 32 quests to find items for Hermy the Younger
+|{{Cost|gem}} 3<br />{{Cost|exp}} 500
+|After the July 2017 Update*
+|- id="Love and Coffee"
+|[[File:Pumpkin.harvest.quest.png|left|40px]] Love and Coffee
+|
+#Plant Watermelons on [[Patch|Patches]] 5 times
+#Plant Pumpkins on [[Patch|Patches]] 5 times
+#Collect income from the [[Coffee Tree]] 10 times
+|{{Cost|gift basket}} 15
+|After the July 2017 Update*
+|- id="Trash in the Woods"
+|[[File:Chop.down.trees.quest.png|left|40px]] Trash in the Woods
+|
+#Cut down 5 trees
+#Weed out 5 bushes
+#Collect income from the [[Hut]] 5 times
+|{{Cost|festive tape}} 15
+|After [[Island of the Ancients Quests#Love and Coffee|<span style="color:#3A3A3A">Love and Coffee</span>]]
+|- id="The Search Continues"
+|[[File:Pumpkin.harvest.quest.png|left|40px]] The Search Continues
+|
+#Plant Corn on [[Patch|Patches]] 5 times
+#Plant Wheat on [[Patch|Patches]] ?? times
+#Make a trade at the Traveling Merchant's Shop
+|{{cost|silver chains}} 10
+|After [[Island of the Ancients Quests#Trash in the Woods|<span style="color:#3A3A3A">Trash in the Woods</span>]]
+|- id="Cave Dealings"
+|[[File:Cave.quest.png|left|40px]] Cave Dealings
+|
+#Explore the [[Mysterious Cave]] 3 times
+|{{Cost|pouch of rice}} 5
+|After [[Island of the Ancients Quests#The Search Continues|<span style="color:#3A3A3A">The Search Continues</span>]]
+|- id="Pathfinder in Action"
+|[[File:Wood.stock.quest.png|left|40px]] Pathfinder in Action
+|
+#Order 5 Quick Deals at the [[Forester's Hut]]
+#Order 4 Standard Deals at the [[Forester's Hut]]
+#Order 3 Lengthy Deals at the [[Forester's Hut]]
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#Cave Dealings|<span style="color:#3A3A3A">Cave Dealings</span>]]
+|- id="Jamboa in the Bar"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Jamboa in the Bar
+|
+#Order 5 Quick Deals at the [[Ancient Bar]]
+#Order 4 Standard Deals at the [[Ancient Bar]]
+#Order 3 Lengthy Deals at the [[Ancient Bar]]
+|{{Cost|gift basket}} 5
+|After [[Island of the Ancients Quests#Pathfinder in Action|<span style="color:#3A3A3A">Pathfinder in Action</span>]]
+|- id="Bushes and Roads"
+|[[File:Festive.dishes.quest.png|left|40px]] Bushes and Roads
+|
+#Find {{Cost|pouch of rice}} 5 Pouches of Rice by building Wide Roads
+#Gather food from the [[Berry Bush]] 5 times
+|{{Cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#Jamboa in the Bar|<span style="color:#3A3A3A">Jamboa in the Bar</span>]]
+|- id="A House and a Chest"
+|[[File:House.quest.png|left|40px]] A House and a Chest
+|
+#Collect income from the [[House]] 9 times
+#Dig out 5 treasures
+|{{cost|silver chains}} 5
+|After [[Island of the Ancients Quests#Bushes and Roads|<span style="color:#3A3A3A">Bushes and Roads</span>]]
+|- id="Tracks Leading into the Quarry"
+|[[File:Stone.pile.small.quest.png|40px|left]] Tracks Leading into the Quarry
+|
+#Order 5 Quick Deals at the [[Quarry]]
+#Order 4 Standard Deals at the [[Quarry]]
+#Order 3 Lengthy Deals at the [[Quarry]]
+|{{Cost|pouch of rice}} 5
+|After [[Island of the Ancients Quests#A House and a Chest|<span style="color:#3A3A3A">A House and a Chest</span>]]
+|- id="A Thorough Search"
+|[[File:Cozy.house.quest.png|left|40px]] A Thorough Search
+|
+#Collect income from the [[Cozy House]] 9 times
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#Tracks Leading into the Quarry|<span style="color:#3A3A3A">Tracks Leading into the Quarry</span>]]
+|- id="Villagers Rushing to Help"
+|[[File:Gift.basket.quest.png|left|40px]] Villagers Rushing to Help
+|
+#Find {{Cost|gift basket}} 5 Gift Baskets by building Sun Roads
+|{{Cost|gift basket}} 5
+|After [[Island of the Ancients Quests#A Thorough Search|<span style="color:#3A3A3A">A Thorough Search</span>]]
+|- id="Where Hermy Went"
+|[[File:Plane.crash.quest.png|left|40px]] Where Hermy Went
+|
+#Explore the [[Airplane]] 5 times
+#Collect income from the [[Coffee Tree]] 7 times
+|{{cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#Villagers Rushing to Help|<span style="color:#3A3A3A">Villagers Rushing to Help</span>]]
+|- id="Driving with the Breeze"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Driving with the Breeze
+|
+#Order 5 Quick Deals at the [[Dino's Lair]]
+#Order 4 Standard Deals at the [[Dino's Lair]]
+#Order 3 Lengthy Deals at the [[Dino's Lair]]
+|{{cost|silver chains}} 5
+|After [[Island of the Ancients Quests#Where Hermy Went|<span style="color:#3A3A3A">Where Hermy Went</span>]]
+|-
+|[[File:Find.the.chest.quest.png|left|40px]] Send gift to 5 neighbors <!-- please correct the name of the quest -->
+|
+#Send gifts to 5 neighbors<br />''(Limited within ?? hours)''
+|??
+|After [[Island of the Ancients Quests#Driving with the Breeze|<span style="color:#3A3A3A">Driving with the Breeze</span>]]
+|- id="Jacuzzi Lover"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Jacuzzi Lover
+|
+#Order 5 Quick Deals at the [[Bathhouse]]
+#Order 5 Standard Deals at the [[Bathhouse]]
+#Order 5 Lengthy Deals at the [[Bathhouse]]
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#Driving with the Breeze|<span style="color:#3A3A3A">Driving with the Breeze</span>]]
+|- id="Merchant of Happiness"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Merchant of Happiness
+|
+#Order 5 Quick Deals at the [[Trading Post]]
+#Order 4 Standard Deals at the [[Trading Post]]
+#Order 3 Lengthy Deals at the [[Trading Post]]
+|{{cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#Jacuzzi Lover|<span style="color:#3A3A3A">Jacuzzi Lover</span>]]
+|- id="The Smell of Wood Chippings"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] The Smell of Wood Chippings
+|
+#Order 5 Quick Deals at the [[Furniture Shop]]
+#Order 4 Standard Deals at the [[Furniture Shop]]
+#Order 3 Lengthy Deals at the [[Furniture Shop]]
+|{{cost|silver chains}} 5
+|After [[Island of the Ancients Quests#Merchant of Happiness|<span style="color:#3A3A3A">Merchant of Happiness</span>]]
+|- id="Guest from the North"
+|[[File:Zeppelin.transport.quest.png|left|40px]] Guest from the North
+|
+#Send {{cost|food}} 2,000 Food to the [[Marble Fjord]] {{cost|island2|25px}}
+#Deliver {{cost|marble}} 1,000 Marble to the [[Island of the Ancients]] {{cost|island1|25px}}<br />''(Limited within 8 hours)''
+|{{Cost|pouch of rice}} 5
+|After [[Island of the Ancients Quests#The Smell of Wood Chippings|<span style="color:#3A3A3A">The Smell of Wood Chippings</span>]]
+|- id="Big-Eyed Bird"
+|[[File:Cut.stone.stock.quest.png|left|40px]] Big-Eyed Bird
+|
+#Order 5 Quick Deals at the [[Stone Processing Mill]]
+#Order 4 Standard Deals at the [[Stone Processing Mill]]
+#Order 3 Lengthy Deals at the [[Stone Processing Mill]]
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#The Smell of Wood Chippings|<span style="color:#3A3A3A">The Smell of Wood Chippings</span>]]
+|- id="The Words of the Spirits"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] The Words of the Spirits
+|
+#Order 5 Quick Deals at the [[Shaman Shop]]
+#Order 4 Standard Deals at the [[Shaman Shop]]
+#Order 3 Lengthy Deals at the [[Shaman Shop]]
+|{{Cost|gift basket}} 5
+|After [[Island of the Ancients Quests#Big-Eyed Bird|<span style="color:#3A3A3A">Big-Eyed Bird</span>]]
+|- id="Swinging Along"
+|[[File:Silver.chains.quest.png|left|40px]] Swinging Along
+|
+#Find {{cost|silver chains}} 5 Silver Chains by sending villagers to play on the Rainbow Swing<br />''(Limited within 8 hours)''
+|{{cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#The Words of the Spirits|<span style="color:#3A3A3A">The Words of the Spirits</span>]]
+|- id="Jamboa's Party"
+|[[File:Murlod.Hut.quest.png|left|40px]] Jamboa's Party
+|
+#Collect income from Jamboa's Hut 15 times
+#Collect income from [[Coffee Tree]] 10 times
+|{{cost|silver chains}} 5
+|After [[Island of the Ancients Quests#The Words of the Spirits|<span style="color:#3A3A3A">The Words of the Spirits</span>]]
+|- id="Continuing the Banquet"
+|[[File:Murlod.Hut.quest.png|left|40px]] Continuing the Banquet
+|
+#Collect income from the Hermit's Hut 15 times
+|{{cost|pouch of rice}} 5
+|After [[Island of the Ancients Quests#Jamboa's Party|<span style="color:#3A3A3A">Jamboa's Party</span>]]
+|- id="The Great Spirits' Mercy"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] The Great Spirits' Mercy
+|
+#Order 5 Quick Deals at the [[Stonehenge|Sanctuary]]
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#Continuing the Banquet|<span style="color:#3A3A3A">Continuing the Banquet</span>]]
+|- id="Runaway Stuff"
+|[[File:Rainbow.house.quest.png|left|40px]] Runaway Stuff
+|
+#Collect 10 income from the [[Rainbow House]]<br />''(Limited within 15 hours)''
+|{{Cost|gift basket}} 5
+|After [[Island of the Ancients Quests#The Great Spirits' Mercy|<span style="color:#3A3A3A">The Great Spirits' Mercy</span>]]
+|- id="The Cottage of Forgotten Things"
+|[[File:Cottage.quest.png|left|40px]] The Cottage of Forgotten Things
+|
+#Collect 15 income from the [[Cottage]]
+|{{Cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#The Great Spirits' Mercy|<span style="color:#3A3A3A">The Great Spirits' Mercy</span>]]
+|- id="Paying a Visit"
+|[[File:Chief.residence.rosebush.quest.png|left|40px]] Paying a Visit
+|
+#Collect 3 income from the Roses at the [[Chief's Residence]]
+|{{Cost|pouch of rice}} 5
+|After [[Island of the Ancients Quests#The Cottage of Forgotten Things|<span style="color:#3A3A3A">The Cottage of Forgotten Things</span>]]
+|- id="Time for Winter Adventures"
+|[[File:Winter.joy.quest.png|left|40px]] Time for Winter Adventures
+|
+#Complete a Dino Snowman building competition<br />''(Limited within 1 day)''
+|{{Cost|silver chains}} 5
+|After [[Island of the Ancients Quests#The Cottage of Forgotten Things|<span style="color:#3A3A3A">The Cottage of Forgotten Things</span>]]
+|- id="Safes Full of Mysteries"
+|[[File:Safe.quest.png|left|40px]] Safes Full of Mysteries
+|
+#Open 5 Safes
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#Paying a Visit|<span style="color:#3A3A3A">Paying a Visit</span>]]
+|- id="Carpentry"
+|[[File:Lumber.stock.quest.png|left|40px]] Carpentry
+|
+#Order 5 Quick Deals at the [[Lumber Mill]]
+#Order 4 Standard Deals at the [[Lumber Mill]]
+#Order 3 Lengthy Deals at the [[Lumber Mill]]
+|{{Cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#Safes Full of Mysteries|<span style="color:#3A3A3A">Safes Full of Mysteries</span>]]
+|- id="Hermy's Treasure"
+|[[File:Dino.treasure.quest.png|left|40px]] Hermy's Treasure
+|
+#Open 5 Dino Treasures at the Dino Snowman Competition
+|{{Cost|gift basket}} 5
+|After [[Island of the Ancients Quests#Safes Full of Mysteries|<span style="color:#3A3A3A">Safes Full of Mysteries</span>]]
+|- id="Games by the Dam"
+|[[File:Beaver.pup.in.hut.quest.png|left|40px]] Games by the Dam
+|
+#Feed the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 5 times
+#Wash the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 5 times
+#Play maracas for the [[Pets#Beaver Pup in a Hut|Beaver Pup in a Hut]] 5 times<br />''(Limited within 8 hours)''
+|{{Cost|silver chains}} 5
+|After [[Island of the Ancients Quests#Carpentry|<span style="color:#3A3A3A">Carpentry</span>]]
+|- id="Sun Poetry"
+|[[File:Sun.tile.quest.png|left|40px]] Sun Poetry
+|
+#Order 5 Quick Deals at the [[Sun Tree]]
+#Order 4 Standard Deals at the [[Sun Tree]]
+#Order 3 Lengthy Deals at the [[Sun Tree]]
+|{{Cost|pouch of rice}} 5
+|After [[Island of the Ancients Quests#Carpentry|<span style="color:#3A3A3A">Carpentry</span>]]
+|- id="Piggies!"
+|[[File:Pig.farm.quest.png|left|40px]] Piggies!
+|
+#Order 5 Quick Deals at the [[Pig Farm]]
+#Order 4 Standard Deals at the [[Pig Farm]]
+#Order 3 Lengthy Deals at the [[Pig Farm]]
+|{{Cost|festive tape}} 5
+|After [[Island of the Ancients Quests#Sun Poetry|<span style="color:#3A3A3A">Sun Poetry</span>]]
+|- id="Tea Party"
+|[[File:Chief.residence.rosebush.quest.png|left|40px]] Tea Party
+|
+#Collect 5 income from the Roses at the [[Chief's Residence]]
+#Collect 5 income from the Ball at the [[Chief's Residence]]
+|{{Cost|gift basket}} 5
+|After [[Island of the Ancients Quests#Piggies!|<span style="color:#3A3A3A">Piggies!</span>]]
+|- id="Ptero Hooligan"
+|[[File:Chief.residence.pterodactyl.treasure.quest.png|left|40px]] Ptero Hooligan
+|
+#Open 5 Pterodactyl Treasure at the [[Chief's Residence]]
+|{{Cost|silver chains}} 5
+|After [[Island of the Ancients Quests#Piggies!|<span style="color:#3A3A3A">Piggies!</span>]]
+|- id="Solar Wax"
+|[[File:Find.items.for.piedmont.png|left|40px]] Solar Wax
+|
+#Find 5 Wax by collecting profits from [[Sun House|Sun Houses]]<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{Cost|festive tape}} 20
+|After [[Island of the Ancients Quests#Ptero Hooligan|<span style="color:#3A3A3A">Ptero Hooligan</span>]]
+|- id="All the World's a Stage"
+|[[File:Puppet.cart.quest.png|left|40px]] All the World's a Stage
+|
+#Build 5 Puppet Carts<br />''(Can be skipped using {{cost|gem}} 8)<br />(Limited within 3 days)''
+|{{Cost|holiday doll}} 5
+|After [[Island of the Ancients Quests#Tea Party|<span style="color:#3A3A3A">Tea Party</span>]]
+|- id="Flowers for a Lady"
+|[[File:Gold.pile.small.deal.quest.png|left|40px]] Flowers for a Lady
+|
+#Order 5 Quick Deals at the [[Flower Shop]]
+#Order 4 Standard Deals at the [[Flower Shop]]
+#Order 3 Lengthy Deals at the [[Flower Shop]]<br />''(Limited within 2 days)''
+|{{Cost|pouch of rice}} 15
+|After [[Island of the Ancients Quests#Tea Party|<span style="color:#3A3A3A">Tea Party</span>]]
+|- id="While Supplies Last!"
+|[[File:Hermy.the.younger.quest.png|left|40px]] While Supplies Last!**
+|
+#Make purchases in Hermy the Younger's shop while you still can!<br />''(Limited within 2 days)''
+|No Reward
+|After [[Island of the Ancients Quests#Flowers for a Lady|<span style="color:#3A3A3A">Flowers for a Lady</span>]]
+|-
+| colspan="6" style="font-size:10px;" |*The quests do not appear immediately after the July 2017 Update.
+|-
+| colspan="6" style="font-size:10px;" |**End of Quest Line
+|}

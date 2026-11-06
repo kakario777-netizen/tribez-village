@@ -1,0 +1,167 @@
+'''Forester's Hut''' produces {{cost|wood}} Wood.
+<gallery width="250" orientation="[right]">
+ForestersHutRegular.jpg|Regular
+ForestersHutElite.jpg|Elite
+ForestersHutExclusive.png|Exclusive
+ForestersHutRegularOnDeal.png|Regular on Deal
+ForestersHutEliteOnDeal.png|Elite on Deal
+ForestersHutExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 4
+*[[Main Building]]: Level 1
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:15px;" align="center" |{{cost|level}}
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="3" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:70px;" |Income
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="center" |4
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 75
+| style="padding:6px 2px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 10
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 10
+|{{cost|gem}} 1
+|-
+| align="center" |2
+| align="center" |5
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 50
+| style="padding:6px 2px;" |{{cost|gold}} 75
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="center" |8
+| align="right" |1:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 75
+| style="padding:6px 2px;" |{{cost|gold}} 120
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2
+|{{cost|gem}} 1
+|-
+| align="center" |4
+| align="center" |11
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|gold}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 5
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 2
+|{{cost|gem}} 1
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" |Cost
+! colspan="2" scope="col" style="width:77px;" |Income
+! scope="col" style="width:75px;" |Earn Rate*
+! scope="col" style="width:37px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |4:40
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 40
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 30
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 3
+|{{cost|wood}} 385/hr
+|{{cost|gem}} 2
+|-
+| align="center" |2
+|Standard
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 60
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 6
+|{{cost|wood}} 120/hr
+|{{cost|gem}} 4
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 180
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 100
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 10
+|{{cost|wood}} 100/hr
+|{{cost|gem}} 8
+|-
+| align="center" |4
+|Long-Term
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|wood}} 150
+| style="padding:6px 12px 6px 2px;" |{{cost|exp}} 30
+|{{cost|wood}} 75/hr
+|{{cost|gem}} 12
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Quest Items==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:300px;" |On Upgrade
+! scope="col" style="width:300px;" |On Deal
+|-
+| align="center" |1
+|Ancient Pick (50%), Orange Helmet (20%)
+|Ancient Pick (40%), Maracas (25%), Christmas Toys (25%)
+|-
+| align="center" |2
+|Ancient Pick (50%), Orange Helmet (10%)
+|Ancient Pick (40%), Maracas (25%), Christmas Toys (25%)
+|-
+| align="center" |3
+|Ancient Pick (50%), Orange Helmet (10%)
+|Ancient Pick (40%), Maracas (25%), Christmas Toys (25%)
+|-
+| align="center" |4
+|Ancient Pick (50%), Orange Helmet (10%)
+|Ancient Pick (40%), Maracas (25%), Christmas Toys (25%)
+|-
+| colspan="9" style="font-size:10px" |
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Strategies ==
+* It is needed in all levels especially in lower and higher ones. At lower levels, wood is used to build virtually everything. At higher levels, it is used to produce lumber, which is directly needed to produce sun tile, eternal ice, and coal and indirectly frozen rainbow, jewels, polunarium, and moon graphite. It is also used to dive in the bathyscape, as it typically requires a lot of wood during dives.
+* It is recommended to build at least 6 in each island in order to meet demands. You can also build 10 or more if you want to expand your wood production.
+
+==Localization==
+{{l10n
+|en=Forester's Hut
+|ru=Хижина лесника
+|de=Forsthütte
+|fr=Cabane du forestier
+|es=Cabaña de guardabosque
+|it=Rifugio del guardaboschi
+|zh={{tip|护林人的小屋|Hùlín rén de xiǎowū}}
+|ko=나무꾼의 오두막
+|ja=木こりの小屋
+|pt=Cabana de forasteiro
+}}
+[[Category:Resource Production]]

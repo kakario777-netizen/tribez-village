@@ -1,0 +1,63 @@
+'''Large Warehouse'''<gallery>
+LargeWarehouseLevel1.jpg|Level 1
+</gallery>
+== Requirements ==
+* Level: ??
+* [[Main Building]]:??
+
+== Construction ==
+This building costs real money:
+
+AUD $4,99 
+
+USD $2.99
+
+== Construction ==
+{| class="article-table"
+!Level
+! align="center" |{{Cost|time}}
+! colspan="2" |Upgrade Cost
+!Capacity
+! align="center" |{{Cost|speed up}}
+|-
+|1
+|Instant
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} ??
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} ??
+|500
+|{{Cost|gem}} ??
+|-
+|2
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 15
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 1
+|750
+|{{Cost|gem}} 1
+|-
+|3
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 20
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 1
+|1,000
+|{{Cost|gem}} 1
+|-
+|4
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 25
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 1
+|1,250
+|{{Cost|gem}} 1
+|-
+|5
+|30:00
+| style="padding:6px 2px 6px 12px;" |{{Cost|gem}} 30
+| style="padding:6px 2px 6px 12px;" |{{Cost|worker}} 1
+|1,500
+|{{Cost|gem}} 1
+|}
+
+== Trivia ==
+*Size: {{Size|2x2}}
+*Maximum number per island: ''unlimited''
+*Available on these islands:{{Cost|island1|30px}} {{Cost|island2|30px}} {{Cost|island3|30px}}{{Cost|island4|30px}} {{Cost|island5|30px}} {{Cost|island6|30px}} {{Cost|island7|30px}} {{Cost|island8|30px}}
+[[Category:Resource Production]]

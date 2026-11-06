@@ -1,0 +1,280 @@
+Banner to be added.__TOC__
+
+== Description ==
+The Bunnies have left behind some baskets of eggs. Look for Spring Baskets, collect spring eggs, chocolate bunnies and chicks and place festival buildings!
+
+The latest appearance of the event on Android was April 17, 2019.
+
+== Event related items and buildings ==
+With the event, you have access to new buildings and decorations. 
+{| class="article-table"
+!Name
+!Image
+!Description
+!Cost
+!Income
+|-
+|Spring Baskets
+|
+|Appears randomly on islands.
+|{{Cost|food}} 45 to open
+|{{Cost|colorful egg}} and {{Cost|painted egg}}
+|-
+|Morning Hat
+|
+|An inexhaustible source of chocolate figures. Costs {{Cost|colorful egg}} 10, {{Cost|painted egg}} 5. Gives {{Cost|chocolate bunny}} 5-7, {{Cost|chocolate chick}} 2. Regeneration time: {{Cost|time}} 5 minutes.
+|{{Cost|colorful egg}} 14
+
+{{Cost|painted egg}} 10
+
+{{Cost|food}} 75
+
+{{Cost|worker}} 2
+|{{Cost|happy}} 50
+|-
+|Spring Hat
+|
+|An inexhaustible source of chocolate figures.
+|{{Cost|colorful egg}} 34
+{{Cost|painted egg}} 25
+
+{{Cost|food}} 200
+
+{{Cost|worker}} 3
+|{{Cost|happy}} 100
+|-
+|Sun Hat
+|
+|An inexhaustible source of chocolate figures.
+|{{Cost|colorful egg}} 68
+{{Cost|painted egg}} 50
+
+{{Cost|food}} 350
+
+{{Cost|worker}} 4
+|{{Cost|happy}} 200
+|-
+|Spring Chest
+|
+|
+|{{Cost|chocolate bunny}} 60
+
+{{Cost|chocolate chick}} 40
+|(See description)
+|-
+|Jolly Bunny
+|
+|Yields Easter Eggs
+|{{Cost|chocolate bunny}} 70
+
+{{Cost|chocolate chick}} 35
+|{{Cost|happy}} 100
+{{Cost|exp}} 200 
+|-
+|Spring Maiden
+|
+|Grants happiness, experience and ostrich eggs.
+|{{Cost|chocolate bunny}} 140
+{{Cost|chocolate chick}} 55
+|{{Cost|happy}} 250
+{{Cost|exp}} 350
+
+{{Cost|ostrich}} 5 
+|-
+|Spring Genius
+|
+|Grants happiness, experience and ostrich eggs.
+|{{Cost|chocolate bunny}} 140
+{{Cost|chocolate chick}} 55
+|{{Cost|happy}} 250
+{{Cost|exp}} 350
+
+{{Cost|ostrich}} 5 
+|-
+|Spring Fidget
+|
+|Grants happiness, experience and ostrich eggs.
+|{{Cost|chocolate bunny}} 140
+{{Cost|chocolate chick}} 55
+|{{Cost|happy}} 250
+{{Cost|exp}} 350
+
+{{Cost|ostrich}} 5 
+|-
+|Spring Watchman
+|
+|Grants happiness, experience and ostrich eggs.
+|{{Cost|chocolate bunny}} 140
+{{Cost|chocolate chick}} 55
+|{{Cost|happy}} 250
+{{Cost|exp}} 350
+
+{{Cost|ostrich}} 5 
+|-
+|Spring Clerk
+|
+|Grants happiness, experience and ostrich eggs.
+|{{Cost|chocolate bunny}} 140
+{{Cost|chocolate chick}} 55
+|{{Cost|happy}} 250
+{{Cost|exp}} 350
+
+{{Cost|ostrich}} 5 
+|-
+|Spring Dino
+|
+|Grants happiness, experience and dino eggs.
+|{{Cost|chocolate bunny}} 180
+{{Cost|chocolate chick}} 100
+|{{Cost|happy}} 250
+{{Cost|exp}} 350
+
+{{Cost|dino egg}} 5 
+|-
+|Painted Dino
+|
+|A pleasant reminder of the Spring Holiday!
+|{{Cost|chocolate bunny}} 200
+{{Cost|chocolate chick}} 110
+|{{Cost|happy}} 350
+{{Cost|exp}} 100
+|-
+|Spring Yard
+|
+|This cozy yard with cute chicks will surely make you smile
+|{{Cost|chocolate bunny}} 250
+{{Cost|chocolate chick}} 140
+|{{Cost|happy}} 400
+{{Cost|exp}} 120
+|}
+
+== Spring resources ==
+{| class="article-table"
+!Name
+!Image
+!Source
+|-
+|Colorful Egg
+|
+|Spring Baskets
+|-
+|Painted Egg
+|
+|Spring Baskets
+|-
+|Chocolate Bunny
+|
+|Morning Hat, Spring Hat, Sun Hat
+|-
+|Chocolate Chick
+|
+|Morning Hat, Spring Hat, Sun Hat
+|}
+
+== Spring quests ==
+{| class="article-table"
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|-
+|Spring Workout
+|
+# Open 3 Spring Baskets
+# Find {{Cost|colorful egg}} 14
+# Find {{Cost|painted egg}} 10 
+|{{Cost|exp}} 30
+
+{{Cost|colorful egg}} 5
+
+{{Cost|painted egg}} 3
+|Once the event begins
+|-
+|Long-Eared Runners
+|
+# Place the Morning Hat
+# Order a contract at the Morning Hat
+|{{Cost|exp}} 70
+{{Cost|chocolate bunny}} 5
+
+{{Cost|chocolate chick}} 2
+|After completing Spring Workout
+|-
+|Prize for the Winner
+|
+# Buy a Spring Chest at the Store
+# Harvest Berry Bush 5 times
+|{{Cost|exp}}20
+{{Cost|food}} 15
+
+{{Cost|chocolate chick}} 2
+|After completing Long-Eared Runners
+|-
+|Festive Song
+|
+# Place the Spring Hat
+# Place the Sun Hat
+# Open 10 Spring Baskets
+|{{Cost|exp}} 60
+{{Cost|chocolate chick}} 5
+|After completing Prize for the Winner
+|-
+|Object of Fascination
+|
+# Decorate the village with a Jolly Bunny
+# Decorate the village with a Spring Maiden Statue
+# Buy a Spring Chest at the Store
+''Note: Task 3 will already be completed. You need not buy another Spring Chest.''
+|{{Cost|exp}} 30
+{{Cost|chocolate bunny}} 3
+
+{{Cost|chocolate chick}} 1
+|After completing Prize for the Winner
+|-
+|Careless Bunnies
+|
+# Order 3 contracts at the Morning Hat
+# Order 2 contracts at the Spring Hat
+# Order a contract at the Sun Hat
+|{{Cost|exp}} 20
+{{Cost|chocolate bunny}} 7
+
+{{Cost|chocolate chick}} 5
+|After completing Festive Song
+|-
+|[[File:Bathhouse.fulfill.wishes.quest.png|left|thumb|40x40px]]Dusty Work
+|
+# Fulfill 5 villagers' wishes at the Bathhouse
+# Collect income from Nice Hut 6 times
+# Order 10 (Quick) Deals at the Ancient Bar
+|{{Cost|gold}} 75
+{{Cost|exp}} 50
+
+{{Cost|colorful egg}} 5
+|After completing Festive Song
+|-
+|Champion Statues
+|
+# Decorate the village with a Spring Genius Statue
+# Decorate the village with a Spring Fidget Statue
+# Weed out 6 bushes
+|{{Cost|exp}} 70
+{{Cost|chocolate bunny}} 5
+
+{{Cost|chocolate chick}} 2
+|After completing Object of Fascination
+|-
+|Fun Entertainment
+|
+# Order 12 contracts at the Morning Hat
+# Stock up on Chocolate Bunnies (Collect 25)
+# Stock up on Chocolate Chicks (Collect 25)
+|{{Cost|gold}} 75
+{{Cost|exp}} 50
+
+{{Cost|chocolate bunny}} 5
+|After completing Object of Fascination
+|}
+
+[[Category:Events]]
+[[Category:Quests]]

@@ -1,0 +1,31 @@
+'''Mollusk Salon.''' Each chief should have a mollusk salon on their island!
+<gallery width="250" orientation="[right]">
+MolluskSalonRegular.jpg|Regular
+</gallery>
+
+== Requirements ==
+* [[Level]]: 29
+* [[Main Building]]: Level 8
+* [[Spirit Lighthouse of Seafaring#Azure Sea|Azure Sea]] in [[Islands of Seafaring]] must be unlocked
+* Quest:''Treat for Pets:''
+** Find 5 Mollusk Waterers in the Pirate Ship in [[Marble Fjord]]
+** Collect 10 Veggies for Snails on Patches
+== Construction ==
+*Build: {{cost|time}} 12:00:00 {{cost|marble}} 400{{cost|nacre}} 960 {{cost|gold}} 8,000 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 12
+**Income: {{cost|happy}} 1,200 {{cost|exp}} 200
+*Elite Upgrade: {{cost|gem}} 54
+**Income: {{cost|happy}} 360 {{cost|exp}} 300
+
+*Exclusive Upgrade: {{cost|gem}} 60
+**Income: {{cost|happy}} 360 {{cost|exp}} 400
+
+== Trivia ==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+== Localization ==
+{{l10n
+|en=Mollusk Salon
+|de = Muolluskensalon|fr = Salon à mollusques|es = Salón de moluscos|it = Sala molluschi}}
+[[Category:Social Buildings]]

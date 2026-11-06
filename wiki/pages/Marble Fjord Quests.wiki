@@ -1,0 +1,2330 @@
+[[File:Island2 owned.png|right|200px]]
+
+Please find below the list of quests in chronological order.  Please also note this page is based on the Android version and will vary slightly in order and events across the multiple platforms and versions.
+
+'''**Warning**''' In general, do '''not''' build structures before you get the quest, else it will not count and you will have to build another one. The exception to this is if you've already built the total number limit for that structure (for example, one [[Tax|Tax Office]] or three of a certain type of residential building). Also, please note the active Quests on the left and the active boosters on the right '''ARE''' scrollable. Swipe up and down to see all that are active. It is also helpful not to rush and clear all snowdrifts and trees because for some quests, you either have to clear a certain number of them or find quest items in them.
+
+Island:  {{cost|island2|25px}} [[Marble Fiord|Marble Fjord]]
+
+''Note 1: You will be asked to visit the Island of the Ancients periodically after arriving on this island.'' ''Each time, you will be rewarded'' {{Cost|exp}} ''50!''
+
+''Note 2:'' ''There will be no quests to upgrade to [[Main Building]] to level 7 and 8. However, [[Marble Pit]] requires [[Main Building]] level 8. Hence, upgrade your [[Cottage|Cottages]], [[Mansion|Mansions]] and the [[Main Building]] (to level 8) as soon as possible, in order to avoid delays in starting the production of ''{{cost|marble}} ''Marble.''
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="210px" |Quest Title
+! scope="col" width="320px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="120px" |When it Appears
+!Succeeding Quests
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|
+|-
+|[[File:Snowdrifts.quest.png|left|40px]] Clear Land 
+|
+#Clear out 10 snowdrifts
+|{{cost|wood}} 300<br />{{cost|exp}} 100
+|After the first visit to the island
+|
+|-
+|[[File:screenshot.quest.png|40px|left]] Make a screenshot
+|
+#Make a Screenshot {{cost|screenshot}}
+|{{cost|gold}} 500<br />{{cost|exp}} 200
+|After the first visit to the island
+|
+|-
+|[[File:hut.quest.png|40px|left]] Settle in the new place
+|
+#Build 2 [[Hut|Huts]]
+#Build 2 [[Cauldron|Cauldrons]]
+#Build 2 bonfires
+|{{cost|gold}} 300<br />{{cost|wood}} 330<br />{{cost|exp}} 50
+|After the first visit to the island
+|[[Marble Fjord Quests#Purchase territory (territory 3)|Purchase territory]] ([[Marble Fjord#Territories|Territory 3]])
+|-
+|[[File:Expand.to.area.png|40px]] Purchase territory ([[Marble Fjord#Territories|Territory 3]])
+|
+#Purchase [[Marble Fjord#Territories|Territory 3]] (for {{Cost|gold}} 20,000)
+|{{cost|gold}} 2,000<br />{{cost|exp}} 150
+|After completing [[Marble Fjord Quests#Settle in the new place|Settle in the new place]]
+|[[Marble Fjord Quests#Magistrium|Magistrium]]
+|-
+|[[File:Cozy.house.quest.png|left|40px]] Build a [[Cozy House]]
+|
+#Build a [[Cozy House]]
+|{{cost|food}} 400<br />{{cost|exp}} 300
+|After completing Settling in the new place
+|[[Marble Fjord Quests#Build a Bathhouse 1|Build a Bathhouse 1]]
+
+[[Marble Fjord Quests#Investigate the anomaly|Investigate the anomaly]]
+|-
+|[[File:pig.farm.quest.png|40px|left]] Build a [[Pig Farm]]
+|
+#Build a [[Pig Farm]]
+|{{cost|gold}} 600<br />{{cost|food}} 200<br />{{cost|exp}} 300
+|After completing [[Marble Fjord Quests#Settle in the new place|Settle in the new place]]
+|[[Marble Fjord Quests#Build 3 Dino's Lair|Build 3 Dino's Lair]]
+
+[[Marble Fjord Quests#Build 6 Trees|Build 6 Trees]]
+
+[[Marble Fjord Quests#Jamboa's day of swimming|Jamboa's day of swimming]]
+|-
+|[[File:Bathhouse.quest.png|left|40px]] Build a [[Bathhouse]] 1
+|
+#Build a [[Bathhouse]]
+|{{cost|wood}} 200<br />{{cost|exp}} 200<br />{{cost|lumber}} 200
+|After beginning construction of first Cozy House
+|
+|-
+|[[File:Bench.png|left|40px]] Build 4 Benches
+|
+#Build 4 Benches
+|{{cost|stone}} 400<br />{{cost|exp}} 100
+|After beginning construction of first Cozy House
+|[[Marble Fjord Quests#Stone and its processing|Stone and its processing]]
+|-
+|[[File:Mansion.quest.png|40px|left]] Repair Torvald's House
+|
+#Repair Torvald's House
+|{{cost|gold}} 500<br />{{cost|exp}} 100
+|After tapping on the burnt house
+|[[Marble Fjord Quests#Complete Torvald's tasks|Complete Torvald's tasks]]
+|-
+|[[File:pirate.ship.quest.png|40px|left]] Investigate the anomaly 
+|
+#Buy expansion with [[Pirate Ship]] in it<br />(''Cost:'' {{cost|gold}} 120k)
+|{{cost|exp}} 2,000
+|After [[Marble Fjord Quests#Build a Cozy House|Build a Cozy House]]
+|
+|-
+|[[File:Increase.population.quest.png|40px|left]] Increase Population
+|
+#Bring your population to 12 villagers
+|{{cost|food}} 500<br />{{cost|exp}} 500
+|After [[Marble Fjord Quests#Build a Cozy House|Build a Cozy House]]
+|
+|-
+|[[File:Dinos.lair.quest.png|left|40px]] Build 3 [[Dino's Lair]]
+|
+#Build 3 [[Dino's Lair]]
+#Find Dino's Egg in the [[Mysterious Cave|cave]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 500
+|After [[Marble Fjord Quests#Build a Pig Farm|Build a Pig Farm]]
+|[[Marble Fjord Quests#Build 4 Braziers|Build 4 Braziers]]
+|-
+|[[File:Blooming.tree.png|40px|left]] Build 6 Trees
+|
+#Build 6 Decorative Trees
+|{{cost|food}} 300<br />{{cost|exp}} 300
+|After [[Marble Fjord Quests#Build a Pig Farm|Build a Pig Farm]]
+|
+|-
+|[[File:Bathhouse.quest.png|40px|left]] [[Jamboa|Jamboa's]] day of swimming
+|
+#Build 2 [[Bathhouse|Bathhouses]]
+#Order 6 Long-Term Deals in the [[Bathhouse]]
+|{{cost|gold}} 2,000<br />{{cost|stone}} 300<br />{{cost|exp}} 500
+|After [[Marble Fjord Quests#Build a Pig Farm|Build a Pig Farm]]
+|[[Marble Fjord Quests#Order 6 Long-Term Deals at the Pig Farm|Order 6 Long-Term Deals at the Pig Farm]]
+|-
+|[[File:Foresters.hut.quest.png|left|40px]] Wood and lumber
+|
+#Build 2 [[Forester's Hut|Forester's Huts]]
+|{{cost|food}} 80<br />{{cost|exp}} 80<br />{{cost|lumber}} 200
+|After building a [[Bathhouse]]
+|
+|-
+|[[File:quarry.snow.quest.png|40px|left]] Stone and its processing
+|
+#Build 2 [[Quarry|Quarries]]
+|{{cost|gold}} 800<br />{{cost|exp}} 80
+|After [[Marble Fjord Quests#Build 4 Benches|Build 4 Benches]]
+|
+|-
+|[[File:Brazier.png|left|40px]] Build 4 Braziers
+|
+# Build 4 Braziers
+|{{cost|food}} 100<br />{{cost|exp}} 300
+|After building 3 Dino's Lair and finding an egg in the cave
+|
+|-
+|[[File:Trading.Post.quest.png|left|40px]] Build Posts
+|
+#Build 2 [[Trading Post|Trading Posts]]
+|{{cost|food}} 200<br />{{cost|stone}} 200<br />{{cost|lumber}} 200
+|After building 4 Braziers
+|[[Marble Fjord Quests#Build 10 Fences|Build 10 Fences]]
+
+[[marble Fjord Quests#Build Shops|Build Shops]]
+|-
+|[[File:Foresters.hut.quest.png|left|thumb|40x40px]]Wood and lumber
+|
+# Build a [[Forester's Hut]]
+# Build a [[Lumber Mill]]
+|{{cost|food}} 80
+{{cost|exp}} 80
+|After building 4 Braziers
+|
+|-
+|[[File:Broken.idol.quest.png|left|40px]] Purchase territory
+|
+#Purchase [[Marble_Fiord#Territories|Territory 6]] for {{cost|gold}} 80,000
+|{{cost|gold}} 500<br />{{cost|exp}} 50
+|After expanding into [[Marble Fiord|Territory 3]]
+|[[Marble Fjord Quests#Clear up the path to the Idol|Clear up the path to the Idol]]
+
+[[Marble Fjord Quests#Destroy the Igloo|Destroy the Igloo]]
+|-
+|[[File:Murlod.igloo.quest.png|left|40px]] Destroy the Igloo
+|
+#Destroy the Igloo
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After expanding into [[Marble Fiord|Territory 3]]
+|
+|-
+|[[File:Snowdrifts.quest.png|left|40px]]Suspicions
+|
+# Clear out 5 Big Snowdrifts
+# Cut down 8 trees
+|{{cost|exp}} 20
+|After expanding into [[Marble Fiord|Territory 3]]
+|Magistrium ?
+[[Marble Fjord Quests#Musical Instruments|Musical Instruments]]
+|-
+|[[File:Find.item.alchemy.lab.quest.png|left|thumb|40x40px]]Magistrium
+|
+# Find 3 Philosopher's Stones on the [[Pirate Ship]]
+# Find 5 Dry Ice in the [[Airplane]]
+''Note: Completing this quest unlocks the [[Alchemy Lab]]''
+|{{cost|exp}} 75
+{{cost|suntile}} 25
+|After expanding into [[Marble Fiord|Territory 3]] (If the quest doesn't appear, travel once to the [[Island of the Ancients]] or complete Suspicions and [https://tribez.fandom.com/wiki/Island_of_the_Ancients_Quests Surpassing The Masters?]) 
+|[[Marble Fjord Quests#Frozen Rainbow|Frozen Rainbow]]
+|-
+|[[File:Zeppelin.harbor.quest.png|left|thumb|40x40px]]Build a Zeppelin Harbor
+|
+# Build a Zeppelin Harbor
+|{{cost|exp}} 150
+{{cost|lumber}} 150
+|After expanding into [[Marble Fiord|Territory 3]] (If the quest doesn't appear, follow the same as above)
+|
+|-
+|[[File:Wood.stock.quest.png|left|thumb|40x40px]]Musical Instruments
+|
+# Order 4 Long-Term Deals at the Forester's Hut
+# Order 4 Lengthy Deals at the Forester's Hut
+# Order a Long-Term Deal at the Lumber Mill
+|{{cost|exp}} 30
+|After completing [[marble Fjord Quests#Suspicions|Suspicions]]
+|[[Marble Fjord Quests#Musical Musings|Musical Musings]]
+|-
+|[[File:Mansion.quest.png|40px|left]] Complete Torvald's tasks
+|
+#Upgrade Torvald's House
+#Build [[Cafeteria]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150
+|After [[Marble Fjord Quests#Repair Torvald's House|Repair Torvald's House]]
+|
+|-
+|[[File:Fence.horizontal.png|left|40px]] Build 10 Fences
+|
+#Build 10 Fences
+|{{cost|food}} 300<br />{{cost|exp}} 300
+|After building 2 [[Trading Post|Trading Posts]]
+|
+|-
+|[[File:Shaman.shop.quest.png|left|40px]] Build Shops
+|
+#Build 2 [[Shaman Shop|Shaman Shops]]
+|{{cost|exp}} 100
+|After building 2 [[Trading Post|Trading Posts]]
+|
+|-
+|[[File:Murlod.igloo.quest.png|left|40px]] Destroy the Igloo
+|
+#Destroy the Igloo
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After expanding into [[Marble_Fiord#Territories|Territory 6]]
+|
+|-
+|[[File:Massive.stone.blockage.quest.png|40px|left]] Clear up the path to the Idol
+|
+#Clear up the path to the [[Broken Idol]]
+|{{cost|stone}} 300
+|After expanding into [[Marble_Fiord#Territories|Territory 6]]
+|[[Marble Fjord Quests#Speak with the Elder|Speak with the Elder]]
+|-
+|[[File:Hermit.quest.png|40px|left]] Speak with the Elder 
+|
+#Speak with the Elder (Expand into [[Marble_Fiord#Territories|Territory 4]])
+|{{cost|exp}} 20
+|After clearing path to [[Broken Idol]]
+|[[Marble Fjord Quests#Destroy the Bandit Igloo|Destroy the Bandit Igloo]]
+|-
+|[[File:Murlod.igloo.quest.png|left|thumb|40x40px]]Destroy the Bandit Igloo
+|
+# Destroy the Bandit Igloo (in [[Marble Fiord|Territory 1]])
+|{{cost|gold}} 1,000
+{{cost|exp}} 1,000
+|After speaking with the Elder
+|[[Marble Fjord Quests#Old things (Find in the Ship standing on ice)|Old things ]]
+
+[[Marble Fjord Quests#A most valuable find!|A most valuable find!]]
+
+[[Marble Fjord Quests#Gluttonous Beast|Gluttonous Beast]]
+
+[[Marble Fjord Quests#Great Thirst|Great Thirst]]
+|-
+|[[File:Old.things.quest.png|40px|left]] Old things (''Find in the [[Pirate Ship|Ship]] standing on ice)''
+|
+#Find a receiver
+#Find headphones
+#Find a newspaper
+|{{cost|gold}} 500<br />{{cost|exp}} 2,000
+|After destroying the Bandit Igloo
+|
+|-
+|[[File:Notes.quest.png|left|thumb|40x40px]]A most valuable find!
+|
+# Find 6 Teaching Notes on the [[Pirate Ship]]
+|{{cost|gold}} 350
+{{cost|exp}} 100
+|After destroying the Bandit Igloo
+|
+|-
+|Gluttonous Beast
+|
+# Build 5 Jack-o'-Lanterns
+# Build a [[Pig Farm]] ''(Note :Have 2/2)'' 
+# Order 4 Quick Deals at the [[Pig Farm]]
+|{{cost|food}} 100
+{{cost|exp}} 1,000
+|After destroying the Bandit Igloo
+|
+|-
+|[[File:Ancient.bar.quest.png|left|thumb|40x40px]]Great Thirst
+|
+# Build an [[Ancient Bar]]
+# Order 6 Quick Deals at the [[Ancient Bar]]
+|{{cost|gold}} 500
+{{cost|food}} 50
+
+{{cost|exp}} 800
+|After destroying the Bandit Igloo
+|[[Marble Fjord Quests#Courageous Together|Courageous Together]]
+
+[[Marble Fjord Quests#Road to the Cave|Road to the Cave]]
+|-
+|[[File:pig.farm.quest.png|left|40px]] Order Deals
+|
+#Order 6 Long-Term Deals at the [[Pig Farm]]
+|{{cost|gold}} 3,000<br />{{cost|exp}}800
+|After completing [[Jamboa|Jamboa's]] day of swimming
+|
+|-
+|[[File:Increase.population.quest.png|40px|left]]Courageous Together
+|
+# Raise the population to 10 citizens
+# Build 3 [[Cafeteria|Cafeterias]] (Have a total of 3 [[Cafeteria|Cafeterias]])
+|{{cost|gold}} 1,000
+{{cost|exp}} 700
+|After completing [[Marble Fjord Quests#Great Thirst|Great Thirst]]
+|[[Marble Fjord Quests#Excavation|Excavation]]
+|-
+|[[File:Sign.snow.quest.png|left|thumb|40x40px]]Road to the Cave
+|
+# Excellent, my friend, simply excellent! (Build a sign board)
+|{{cost|exp}} 300
+|After completing [[Marble Fjord Quests#Great Thirst|Great Thirst]]
+|
+|-
+|[[File:Dinos.lair.quest.png|left|thumb|40x40px]]Build a Dino's Lair
+|
+# Build a [[Dino's Lair]]
+|{{cost|exp}} 1,000
+|After completing Courageous Together
+|[[Marble Fjord Quests#Mission "Liberation"|Mission "Liberation"]]
+|-
+|[[File:Quarry.quest.png|left|thumb|40x40px]]Excavation
+|
+# Build a [[Quarry]] (if you don't have 3)
+# Order 6 Quick Deals at the [[Quarry]]
+|{{cost|gold}} 900
+{{cost|exp}} 800
+|After completing Courageous Together
+|
+|-
+|[[File:Cave.quest.png|left|thumb|40x40px]]Mission "Liberation"
+|
+# Investigate the [[Mysterious Cave|Cave Anomaly]] 3 times
+|{{cost|wood}} 200
+{{cost|stone}} 200
+
+{{cost|exp}} 2,000
+|After building Dino's Lair
+|
+|-
+|[[File:Cave.quest.png|left|thumb|40x40px]]Musical Musings
+|
+# Explore the [[Mysterious Cave]] 3 times
+|{{cost|exp}} 50
+|After completing Musical Instruments
+|
+|-
+|[[File:Pig.farm.up.snow.quest.png|left|thumb|40x40px]]Dainties for Swinosaurus
+|
+# Upgrade 1 [[Pig Farm]] to level 4
+# Order 5 Long-Term Deals at the [[Pig Farm]]
+|{{cost|gold}} 1,000
+{{cost|food}} 200
+
+{{cost|exp}} 1,000
+|After completing Mission "Liberation"
+|
+|-
+|[[File:Snowman.png|left|thumb|40x40px]]Torvald's Fan Base
+|
+# Build 3 Snowmen
+# Build 4 Ice Statues
+# Build 6 Christmas Gnomes
+|{{cost|exp}} 50
+|After completing Musical Musings
+|[[Marble Fjord Quests#A Musical Feast|A Musical Feast]]
+|-
+|[[File:Harvest.cart.snow.quest.png|left|thumb|40x40px]]Watermelon for the Road
+|
+# Build 2 Harvest Carts
+|{{cost|gold}} 200
+
+{{cost|exp}} 1,500
+|After completing Musical Musings
+|
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|thumb|40x40px]]A Musical Feast
+|
+# Satisfy 15 wishes for the [[Ancient Bar]]
+# Satisfy 15 wishes for the [[Cafeteria]]
+# Order 4 Lengthy Deals at the [[Pig Farm]]
+|{{cost|gold}} 100
+{{cost|exp}} 40
+|After Torvald's Fan Base
+|
+|-
+|[[File:Murlod.igloo.quest.png|left|40px]] Destroy the Igloo
+|
+#Destroy the Igloo
+|{{cost|gold}} 50<br />{{cost|exp}} 50
+|After expanding into [[Marble Fiord|Territory 2]]
+|
+|-
+|[[File:Alchemy.lab.snow.quest.png|left|thumb|40x40px]]Frozen Rainbow
+|
+# Build an Alchemy Lab
+# Order 2 Quick Deals at the Alchemy Lab
+|{{cost|exp}} 150
+{{cost|suntile}} 12
+
+{{cost|frrainbow}} 100
+|After completing [[Marble Fjord Quests#Magistrium|Magistrium]]
+|[[Marble Fjord Quests#Special Contents|Special Contents]]
+|-
+|[[File:Sun.tile.quest.png|left|thumb|40x40px]]Urgent Delivery
+|
+# Deliver {{Cost|suntile}} 750 to Marble Fjord
+# Stockpile {{Cost|cut stone}} 500
+# Accumulate {{Cost|food}} 1000
+|{{Cost|exp}} 75
+{{Cost|suntile}} 10
+|After completing Magistrium
+|
+|-
+|[[File:Mysterious.tunnel.png|40px|left]] Dig up the path to the tunnels 
+|
+#Dig up the path to the tunnels (Expand into [[Marble Fjord#Territories|Territory 7]])
+|{{cost|exp}} 3,000
+|After completing Investigate the Anomaly
+|
+|-
+|[[File:Pirate.ship.quest.png|left|thumb|40x40px]]Job for the Brave
+|
+# Explore the [[Pirate Ship]] once
+|{{cost|wood}} 20
+{{cost|exp}} 75
+|After completing Investigate the Anomaly
+|
+|-
+|[[File:Find.items.spoked.wheel.png|40px|left]] Find items to repair the [[Bathyscaphe]]
+|
+#Find a Handwheel on the [[Pirate Ship]]
+#Find a Spyglass on the [[Pirate Ship]]
+#Find 5 Portholes on the [[Pirate Ship]]
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|After completing Investigate the Anomaly
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 5 Long-Term Deals at the [[Trading Post]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000
+|After ordering 6 Long-Term deals on the [[Pig Farm]]
+|
+|-
+|[[File:Broken.idol.quest.png|40px|left]] Restore the [[Broken Idol]]
+|
+#Build an [[Broken Idol|Idol]]
+|{{cost|exp}} 5,000
+|After finding old items from the [[Pirate Ship]]
+|
+|-
+|[[File:Save.the.expedition.quest.png|40px|left]] Save the expedition 
+|
+#Clear up the blockage 
+#Clear up the blockage
+#Clear up the blockage
+''Note: Blockages 1 and 2 are in [[Marble Fiord|Territory 6]] and Blockage 3 is in [[Marble Fiord|Territory 5]]''
+|{{cost|exp}} 800
+|After expanding into [[Marble Fiord|Territory 6]] and building 2 [[Shaman Shop|Shaman Shops]]
+|
+|-
+|[[File:Increase.population.quest.png|40px|left]] Increase Population
+|
+#Bring your population to 20 villagers
+|{{cost|food}} 500<br />{{cost|exp}} 500
+|After expanding into [[Marble_Fiord#Territories|Territory 6]] and building 2 [[Shaman Shop|Shaman Shops]]
+|
+|-
+|[[File:Expand.to.area.png|40px|left]]Wonders of Memory
+|
+# Buy the [[Marble Fiord|Mountain Crossing Territory]]
+# Collect the Hermit's chest stolen by murlods
+|{{cost|exp}} 100
+{{cost|screw}} 1
+|After finding notes on the ship
+|
+|-
+|[[File:tiger.png|40px|left]] Chase away the Tigers
+|
+#Chase away 5 Tigers
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,000
+|After completing Save the expedition
+|
+|-
+|[[File:Pirate.ship.quest.png|left|thumb|40x40px]]Pirate Treasure
+|
+# Explore the [[Pirate Ship]] 5 times
+|{{cost|gold}} 1,000
+{{cost|exp}} 1,000
+
+{{cost|float}} 1
+|After reaching level 33
+|
+|-
+|[[File:Bench.snow.quest.png|left|thumb|40x40px]] Everything for the Public
+|
+# Build 4 Benches
+# Build 5 Flowerbeds
+# Build 10 Wide Road Sections
+|{{cost|gold}} 100
+
+{{cost|exp}} 20
+|After completing a Musical Feast
+|
+|-
+|[[File:Pirate.ship.quest.png|left|thumb|40x40px]]Searching for the Rarities!
+|
+# Explore the Pirate Ship 3 times
+# Explore the Mysterious Cave 3 times
+|{{cost|exp}} 60
+|After completing Everything for the Public
+|
+|-
+|[[File:Idol quest.PNG|left|thumb|40x40px]]Concert Preparations
+|
+# Build 3 Idols
+# Build an [[Ancient Bar]]
+# Upgrade the [[Ancient Bar]] to Level 4
+|{{cost|gold}} 50
+{{cost|food}} 50
+
+{{cost|exp}} 50
+|After completing Searching for the Rarities!
+|
+|-
+|[[File:House.quest.png|left|thumb|40x40px]]Torvald's Concert
+|
+# Collect profits from [[House|Houses]] 10 times
+# Collect profits from [[Cozy House|Cozy Houses]] 10 times
+|{{cost|exp}} 80
+|After completing Concert Preparations
+|
+|-
+|[[File:Art.gallery.pre.quest.png|left|thumb|40x40px]]Special Contents
+|
+# Find 6 Palette in the [[Stone Processing Mill]]
+# Find 7 Oil Paints in the [[Mysterious Cave]]
+''Note: Completing this quest unlocks [[Art Gallery]]. You can also collect these items in other islands.''
+|{{cost|exp}} 70
+{{cost|frrainbow}} 25
+|After completing [[Marble Fjord Quests#Frozen Rainbow|Frozen Rainbow]]
+|[[Marble Fjord Quests#Valuable Thing|Valuable Thing]]
+|-
+|[[File:Alchemy.lab.up.snow.quest.png|left|thumb|40x40px]]Large-Scale Project
+|
+# Upgrade the [[Alchemy Lab]] to level 2
+# Order 3 Standard deals at the [[Alchemy Lab]]
+# Deliver {{cost|frrainbow}} 500 to [[Island of the Ancients]]
+|{{cost|gold}} 250
+{{cost|exp}} 100
+
+{{cost|frrainbow}} 25
+|After completing Frozen Rainbow
+|
+|-
+|[[File:Mansion.quest.png|left|thumb|40x40px]]Everybody Pitches In
+|
+# Collect income from [[Mansion|Mansions]] 25 times
+# Collect income from [[Cottage|Cottages]] 30 times
+# Collect income from [[Cozy House|Cozy Houses]] 35 times
+''Note: Collecting income from these structures on other islands will also be taken into account!''
+|{{cost|gold}} 1,000
+{{cost|exp}} 1,000
+
+{{cost|sea key}} 1
+|After completing Pirate Treasure
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Day at the Bathhouse
+|
+# Order 15 Long Term deals at the [[Bathhouse]]
+# Explore the [[Pirate Ship]] 25 times
+''Note: Task 1 can be completed on any island''
+|{{cost|gold}} 2,000
+{{cost|exp}} 1,100
+
+{{cost|float}} 1
+|After completing everybody Pitches In
+|
+|-
+|[[File:Berry.bush.quest.png|left|thumb|40x40px]]A Star's Caprice
+|
+# Harvest [[Berry Bush]] 10 times
+|{{cost|food}} 20
+{{cost|exp}} 40
+|After completing Torvald's Concert
+|
+|-
+|[[File:Art.gallery.quest.png|left|thumb|40x40px]]Valuable Thing
+|
+# Build the [[Art Gallery]]
+|{{cost|gold}} 1,000
+{{cost|exp}} 150
+|After completing [[Marble Fjord Quests#Special Contents|Special Contents]]
+|[[Marble Fjord Quests#Little Paradise|Little Paradise]]
+|-
+|[[File:Warehouse.quest.png|left|thumb|40x40px]]Warehouse for a Musician
+|
+# Build a [[Warehouse]]
+# Upgrade a [[Warehouse]] to level 2
+# Order 6 Standard Deals at the [[Ancient Bar]]
+|{{cost|exp}} 30
+|After completing A Star's Caprice
+|
+|-
+|[[File:Alchemy.lab.up.snow.quest.png|left|thumb|40x40px]]Close Quarters
+|
+# Upgrade 2 [[Alchemy Lab|Alchemy Labs]] to level 3
+# Order 6 Lengthy Deals at the [[Alchemy Lab]]
+# Order 3 Quick Deals at the [[Alchemy Lab]]
+|{{cost|exp}} 100
+{{cost|rbshaving}} 2
+|After completing Large-Scale Project
+|
+|-
+|[[File:Snowdrifts.quest.png|left|40px]]Torvald's Fears
+|
+# Clear out 3 Snowdrifts
+# Cut down 5 Trees
+|{{cost|exp}} 70
+|After completing Warehouse for a Musician
+|
+|-
+|[[File:Ancient.bar.satisfy.wishes.quest.png|left|thumb|40x40px]]Treats for All
+|
+# Satisfy 30 wishes for the [[Ancient Bar]]
+|{{cost|gold}} 1,000
+{{cost|exp}} 200
+|After completing Torvald's Fears
+|
+|-
+|[[File:Rainbow.house.pre.quest.png|left|thumb|40x40px]]Song of the Wind
+|
+# Find 7 Music of Wind at the [[Shaman Shop]]
+# Find 4 Rocking Chairs at the [[Furniture Shop]]
+''Note: Completing this quest unlocks [[Rainbow House]]. This quest can be completed on any island!''
+|{{cost|gold}} 170
+{{cost|exp}} 75
+|After completing Valuable Thing
+|
+|-
+|[[File:Rainbow.house.quest.png|left|thumb|40x40px]]Little Paradise
+|
+# Build a Rainbow House
+# Collect 3 income from the Rainbow House
+# Build a Puppet Cart
+|{{cost|gold}} 1,200
+{{cost|exp}} 150
+|After completing [[Marble Fjord Quests#Valuable Thing|Valuable Thing]]
+|[[Marble Fjord Quests#Flower Seller|Flower Seller]]
+|-
+|[[File:Rainbow.house.quest.png|left|thumb|40x40px]]Trevolaze Tribe
+|
+# Build 2 [[Rainbow House|Rainbow Houses]] (build 1 more)
+# Upgrade 2 [[Rainbow House|Rainbow Houses]] to level 2
+# Build 4 Festive Flashlights
+|{{cost|exp}} 90[[File:Christmas.gift.png|left|thumb|20x20px]]1 Christmas gift
+|After completing Little Paradise
+|
+|-
+|[[File:Find.flower.house.items.quest.PNG|left|thumb|40x40px]]Flight of Fantasy
+|
+# Find 6 Kuokki Dyes on the Pirate Ship
+# Find 6 Rare Seeds in the Cottage
+|{{cost|exp}} 75
+{{cost|lumber}} 16
+|After completing Little Paradise
+|
+|-
+|[[File:Flower.shop.quest.png|left|thumb|40x40px]]Flower Seller
+|
+# Build a Flower Shop
+# Order 2 Quick Deals at the Flower Shop
+# Fulfill 3 villagers' wishes at the Flower shop
+|{{cost|exp}} 150
+{{cost|screw}} 1
+|After completing [[Marble Fjord Quests#Little Paradise|Little Paradise]]
+|[[Marble Fjord Quests#Build a Theater|Build a Theater]], 
+[[Marble Fjord Quests#Marble Rush|Marble Rush]]
+|-
+|[[File:Sand.stockpile.quest.png|left|thumb|40x40px]]Sands of Fortune
+|
+# Order 25 Long Term deals at the [[Sand Pit]] on the [[Mystery Shore]]
+''Note: This quest must be completed on [[Mystery Shore]]''
+|{{cost|food}} 100
+{{cost|exp}} 1,200
+
+{{cost|sea key}} 1
+|After completing Day at the Bathhouse
+|
+|-
+|[[File:Observation.tower.Marble.Fjord.quest.png|left|40px]] Build an [[Observation Tower]]
+|
+# Build an [[Observation Tower]]
+|{{Cost|gold}} 5,000<br />{{cost|exp}} 1,500<br />{{cost|cut stone}} 200
+|Upon reaching level 35
+|
+|-
+|[[File:Observation.tower.Marble.Fjord.quest.png|left|40px]] The great path to the stars
+|
+#Build 1 [[Observation Tower]] on each island (7 islands)
+|{{Cost|gold}} 15k<br />{{cost|food}} 1,000<br />1 [[Star Observatory]]
+|Upon reaching level 35
+|
+|-
+|[[File:Star.observatory.up.snow.quest.png|left|40px]] Place and complete a [[Star Observatory|Planetarium]]
+|
+# Place and complete a [[Star Observatory|Planetarium]]
+|{{cost|gold}} 35k<br />{{cost|exp}} 7,500<br />{{cost|food}} 1,000
+|Upon reaching level 35
+|
+|-
+|[[File:Murlod.igloo.quest.png|left|thumb|40x40px]]Destroy the Igloo
+|
+# Destroy the Igloo
+|{{cost|gold}} 50
+
+{{cost|exp}} 50
+|After expanding into [[Marble Fjord#Territories|Territory 7]]
+|
+|-
+|[[File:Find.flashlight|left|thumb|40x40px]]Gather equipment
+|
+#Find a Flashlight on the [[Pirate Ship|ship]]
+#Find a Shovel on the [[Pirate Ship|ship]]
+#Find 5 Thermoses in the [[Mysterious Cave|cave]]
+|{{cost|gold}} 100
+{{cost|exp}} 100
+|After digging up a path to the tunnels
+|
+|-
+|[[File:Theater.quest.png|left|40px]] Build a [[Theater]]
+|
+#Build a Theater
+|{{cost|gold}} 6,000<br />{{cost|exp}} 700
+|<span>After [[Rainbow Update 2017#Flower Seller|Flower Seller]]</span>
+|[[Marble Fjord Quests#Order 3 Long-Term Deals in the Theater|Order 3 Long-Term Deals in the Theater]]
+|-
+|[[File:Marble.pit.quest.png|left|40px]] Marble Rush
+|
+#Build a [[Marble Pit]]
+#Order a Standard Deal in the Marble Pit
+|{{cost|gold}} 5,000<br />{{cost|exp}} 600
+|<span class="">After [[Rainbow Update 2017#Flower Seller|Flower Seller]]</span>
+|[[Marble Fjord Quests#Deliver  Marble|Deliver ]][[File:CostMarble.png|20x20px]] Marble
+
+[[Marble Fjord Quests#Work that shovel?|Work that shovel?]]
+
+[[Marble Fjord Quests#Order 5 Long Term Deals at the Theater|Order 5 Long Term Deals at the Theater]]
+|-
+|[[File:Find.items.safe.stone.mining.quest.png|left|40px]] Find Items
+|
+#Find 3 Picks (Found from enemies, [[Lumber Mill]] or [[Stone Processing Mill]])
+''Note: Completing this quest unlocks [[Marble Pit]]''
+|{{cost|gold}} 600<br />{{cost|exp}} 2,000
+|<span class="">After [[Rainbow Update 2017#Flower Seller|Flower Seller]]</span>
+|
+|-
+|[[File:Marble.quest.png|40px|left]] Mysteries of the deep
+|
+#Stockpile {{Cost|marble}} 700 marble
+#Stockpile {{Cost|cut stone}} 700 cut stone
+|{{cost|exp}} 500
+|After gathering items to go to [[Mystery Shore]]
+|
+|-
+|[[File:Runestone.quest.png|left|thumb|40x40px]]Generous Gifts
+|
+# Send {{cost|runestone}} 1000 to Marble Fjord
+# Send {{cost|suntile}} 300 to Marble Fjord
+# Send {{cost|frrainbow}} 300 to Island of the Ancients
+|{{cost|suntile}} 25
+{{cost|frrainbow}} 25
+
+{{cost|runestone}} 50
+|After completing Mystical Transformation in [[Island of the Ancients]]
+|
+|-
+|[[File:Zeppelin.transport.quest.png|left|thumb|40x40px]]Deliver {{cost|marble}} Marble
+|
+#Deliver {{cost|marble}} 100 to the {{cost|island1|25px}} [[Island of the Ancients]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 300
+|After [[Marble Fjord Quests#Marble Rush|Marble Rush]]
+|[[Marble Fjord Quests#The secret of Marble Processing|The secret of Marble Processing]]
+|-
+|[[File:Marble.processing.mill.snow.quest.png|40px|left]] The secret of Marble Processing
+|
+#Build a [[Marble Processing Mill]]
+#Order a Long-Term Deal at the [[Marble Processing Mill]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 400
+|After shipping marble to [[Island of the Ancients]]
+|
+|-
+|[[File:Mystery.shore.visit.quest.png|left|thumb|40x40px]]Visit Mystery Shore
+|
+# Visit the [[Mystery Shore]]
+''Note: You will also be asked to drop by [[Mystery Shore]] periodically after completing this quest.'' ''Each time, you will be rewarded ''{{cost|exp}}''100!''
+|{{cost|exp}}100
+|After completing Mysteries of the Deep
+|
+|-
+|[[File:Villa.snow.quest.png|left|40px]] Build a Villa
+|
+#Build a [[Villa]]
+|{{cost|gold}} 500<br />{{cost|exp}} 1,000
+|After building a Theater
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Order Deals
+|
+#Order 3 Long-Term Deals in the [[Theater]]
+|{{cost|gold}} 12,000<br />{{cost|exp}} 1,000
+|After [[Marble Fjord Quests#Build a Theater|Build a Theater]]
+|Satisfy 10 [[Wishes]] at the [[Theater]]
+|-
+|[[File:Rainbow.house.up.quest.png|left|thumb|40x40px]]Winter Wind
+|
+# Upgrade 3 [[Rainbow House|Rainbow Houses]] to level 3
+# Build 3 Festive Fireplace
+# Build 6 Festive Candles
+|{{cost|gold}} 150
+{{cost|exp}} 100
+|After Trevolaze Tribe
+|
+|-
+|[[File:Flower.shop.up.quest.png|left|thumb|40x40px]]Frost and Joy
+|
+# Upgrade the [[Flower Shop]] to level 2
+# Order 5 Standard Deals at the [[Flower Shop]]
+# Fulfill 7 villagers' wishes at the [[Flower Shop]]
+|{{cost|exp}} 70
+{{cost|long brush}} 1
+|After Trevolaze Tribe and Flower Seller
+|
+|-
+|[[File:Art.gallery.quest.png|left|thumb|40x40px]]To Catch by the Tail
+|
+# Build 2 [[Art Gallery|Art Galleries]] (have 2 in total)
+# Build 2 [[Decos#Rainbow Swing|Rainbow Swings]]
+# Fulfill 7 villagers' wishes at the [[Decos#Rainbow Swing|Rainbow Swing]]
+|{{cost|exp}} 75
+
+{{cost|ball1}} 1
+|After Trevolaze Tribe
+|
+|-
+|[[File:broken.idol.quest.png|40px|left]] Upgrade & Start the [[Broken Idol]]
+|
+#Upgrade the [[Broken Idol]] (to level 2)
+#Order a Standard Deal in the [[Broken Idol]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|After restoring the [[Broken Idol]]
+|
+|-
+|[[File:Sweets.shop.quest.png|40px|left]] Build Buildings
+|
+#Build 3 [[Sweets Shop|Sweet Shops]]
+#Build a [[Hotel]]
+|{{cost|gold}} 4,000<br />{{cost|exp}} 250
+|After restoring the [[Broken Idol]]
+|
+|-
+|[[File:Starclay.factory.snow.quest.png|left|40px]] Star Factory
+|
+#Build a [[Starclay Factory]]
+#Upgrade the [[Starclay Factory]] to level 4
+#Order 8 Long-Term deals at the [[Starclay Factory]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|Upon reaching level 38
+|
+|-
+|[[File:broken.idol.quest.png|40px|left]] Upgrade & Start the [[Broken Idol]]
+|
+#Upgrade the [[Broken Idol]] (to level 3)
+#Order a Lengthy Deal in the [[Broken Idol]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|After upgrading [[Broken Idol]] to level 2 and ordering a Standard Deal
+|
+|-
+|[[File:broken.idol.quest.png|40px|left]]Upgrade & Start the [[Broken Idol]]
+|
+#Upgrade the [[Broken Idol]] (to level 4)
+#Order a Long-term Deal in the [[Broken Idol]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|After upgrading [[Broken Idol]] to level 3 and ordering a Lengthy Deal
+|
+|-
+|[[File:Snowdrifts.blue.quest.png|left|thumb|41x41px]]Work that shovel?
+|
+# Clear out 6 snowdrifts
+|{{cost|gold}} 30
+{{cost|exp}} 30
+|After [[Marble Fjord Quests#Marble Rush|Marble Rush]]
+|[[Marble Fjord Quests#Festive Fire|Festive Fire]]
+|-
+|[[File:Bathhouse.blue.quest.png|left|thumb|40x40px]]Frozen Ice Rink
+|
+# Build a Bathhouse
+|{{cost|gold}} 30
+{{cost|exp}} 30
+|After [[Marble Fjord Quests#Work that shovel?|Work that shovel?]]
+|
+|-
+|[[File:Festive.Fireplace.blue.png|left|thumb|40x40px]]Festive Fire
+|
+# Build a Festive Fireplace
+|{{cost|gold}} 50
+{{cost|exp}} 30
+|After [[Marble Fjord Quests#Work that shovel?|Work that shovel?]]
+|
+|-
+|[[File:Festive.candles.png|left|thumb|40x40px]]Candlelight
+|
+# Build 2 Festive Candlelights
+|{{cost|gold}} 40
+{{cost|exp}} 40
+|After completing Festive Fire
+|
+|-
+|[[File:Shaman.shop.quest.png|left|thumb|40x40px]]Build a Shaman Shop
+|
+# Build a Shaman Shop
+|{{cost|gold}} 50
+{{cost|exp}} 50
+
+{{cost|marble}} 10
+|After completing Frozen Ice Rink
+|
+|-
+|[[File:Christmas.gift.png|left|thumb|40x40px]]Sweets for the Shaman
+|
+# Build 2 Christmas Gifts
+|{{cost|exp}} 150
+{{cost|lumber}} 10
+
+{{cost|cut stone}} 100
+|After building a Shaman Shop
+|
+|-
+|[[File:Murlod.igloo.quest.png|left|thumb|40x40px]]One More Step
+|
+# Destroy the Enemy's Igloo (''Cost: ''{{cost|food}} ''200,''{{cost|frrainbow}} ''200,''{{cost|rbshaving}} ''30,''{{cost|worker}} ''5, ''{{cost|time}} ''2:00:00; Income: ''{{cost|cut stone}} ''40, ''{{cost|exp}} ''50)''
+# Chase away 9 Murlods
+|{{cost|gold}} 150
+{{cost|exp}} 50
+|After expanding into Mountain Crossing Territory
+|
+|-
+|[[File:Big.stone.blockage.quest.png|left|thumb|40x40px]]Messy Garbage
+|
+# Clear 4 Big Stone Blockages (''Each costs ''{{cost|food}} ''100, ''{{cost|frrainbow}} ''120, ''{{cost|worker}} ''3, ''{{cost|time}} ''1:00:00; Income: ''{{cost|stone}} ''80,''{{cost|exp}}''30)''
+# Clear 6 Stone blockages
+|{{cost|gold}} 75
+{{cost|exp}} 50
+
+{{cost|frrainbow}} 50
+|After expanding into Mountain Crossing Territory
+|
+|-
+|[[File:Tree.snow.quest.png|left|thumb|40x40px]]Economy and Thrift
+|
+# Chop down 5 Trees
+# Order 7 Deals at the [[Stone Processing Mill]]
+# Collect profits from the [[Stone Processing Mill]]
+|{{cost|gold}} 70
+{{cost|exp}} 55
+
+{{cost|frrainbow}} 20
+|After completing Messy Garbage
+|
+|-
+|[[File:Fur.coat.quest.png|left|thumb|40x40px]]Melt the Snow
+|
+# Find a Fur Coat at the [[Trading Post]]
+# Find 3 Scarf at the [[Cozy House]]
+# Find 6 Hot Potion at the [[Ancient Bar]]
+|{{cost|exp}} 150
+{{cost|mittens}} 1
+|After completing Economy and Thrift
+|
+|-
+|[[File:Block.snow.quest.png|left|thumb|40x40px]]Defense is Everything
+|
+# Build 10 Blocks
+# Build 10 Slabs
+|{{cost|gold}} 80
+{{cost|exp}} 45
+|After completing Economy and Thrift
+|
+|-
+|[[File:Bonfire.png|left|thumb|40x40px]]Warm and Coziness
+|
+# Build 3 Bonfire
+# Build a Cauldron
+# Order 5 Deals at the [[Bathhouse]]
+|{{cost|gold}} 125<br />{{cost|exp}} 65
+|After completing Melt the Snow
+|
+|-
+|[[File:Crystal.ball.quest.png|left|thumb|40x40px]]Vortex of Time
+|
+# Find a Crystal Ball in the [[Shaman Shop]]
+# Find 7 Divination Beans by collecting Berries from [[Berry Bush|Bushes]]
+# Find 5 Common Daisy by clearing Snowdrifts
+|{{cost|exp}} 90
+{{cost|suntile}} 12
+|After completing Warm and Coziness
+|
+|-
+|[[File:Expand.to.area.png|left|thumb|40x40px]]Path to the Ruins
+|
+# Buy the [[Marble Fjord#Territories|Northern Shore Territory]]
+# Dispel the Mist. ''Cost: ''{{cost|food}}''500 ''{{cost|rbshaving}}''100 ''{{cost|frrainbow}}''750 ''{{cost|worker}}''8 ''{{cost|time}}''6:00:00. Income: ''{{cost|stone}}''50 ''{{cost|exp}}''500''
+# Stockpile {{cost|rbshaving}} 100
+|{{cost|exp}} 120
+{{cost|drum}} 1
+|After completing Vortex of Time
+|
+|-
+|[[File:Cradle.of.the.winds.quest.png|left|thumb|40x40px]]A Mystery Solved
+|
+# Restore the Cradle of the Winds
+|{{cost|gem}} 3
+{{cost|exp}} 250
+|After completing Vortex of Time
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+# Order 5 Long Term Deals at the [[Theater]]
+|{{cost|gold}} 4,000
+{{cost|exp}} 150
+|After [[Marble Fjord Quests#Marble Rush|Marble Rush]]
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]]Order Deals
+|
+#Order 5 Long-Term Deals at the [[Hotel]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 200
+|After completing Build Buildings
+|
+|-
+|[[File:Bedouin.collect.50k.quest.png|left|40px]] Order Deals
+|
+#Order 6 Lengthy Deals at the [[Sweets Shop]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 100
+|After completing Build Buildings
+|
+|-
+|[[File:Golden.road.snow.quest.png|left|thumb|40x40px]]Sunny Road
+|
+# Build 5 sections of Golden Road
+|{{cost|food}} 50
+{{cost|exp}} 650
+|On reaching level 40
+|
+|-
+|Sunny Decorations
+|Decoration the village with 2 Golden Bush
+|{{cost|food}} 60
+{{cost|exp}} 700
+|?
+|?
+|-
+|Golden Comfort
+|Build 2 4 Golden Benches
+|{{cost|food}} 100
+{{cost|exp}} 750
+|?
+|?
+|-
+|[[File:Theater.satisfy.wish.quest.png|left|40px]] Satisfy 10 [[Wishes]] at the [[Theater]]
+|
+#Satisfy 10 [[Wishes]] at the [[Theater]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 200
+|After ordering 3 long term deals at [[Theater|Theate]]
+|
+|-
+|[[File:Tiger.png|left|thumb|40x40px]]Biting Adversity
+|
+# Chase away 6 tigers
+# Build 3 Bonfire
+# Order 5 Deals at the [[Pig Farm]]
+|{{cost|food}} 15
+{{cost|exp}} 45
+|After expanding into Cradle of Winds Territory
+|
+|-
+|[[File:Accumulate.corals.quest.png|left|40px]] Deliver 200 Corals
+|
+#Deliver {{cost|coral}} 200
+|{{cost|gold}} 500
+|After visiting [[Ancestors' Atoll]]
+|
+|-
+|[[File:Snowdrifts.quest.png|left|thumb|40x40px]]Cold Trap
+|
+# Clear 2 large snowdrifts
+|{{cost|stone}} 20
+{{cost|exp}} 40
+|After completing Biting Adversity
+|
+|-
+|[[File:Ice factory find items.png|40px|left]]Building Contract
+|
+# Find 5 Construction Cranes by ordering deals at the [[Lumber Mill]]
+# Find 4 Ladders by exploring the [[Pirate Ship]]
+''Note: Completing this quest unlocks [[Ice Factory]]''
+|{{cost|exp}} 400
+{{cost|jewel}} 25
+|After completing [[Island of the Ancients Quests - Part 2|Sweet Delight quests in Island of the Ancients]]
+|
+|-
+|[[File:Police.snow.quest.png|40px|left]] Build the<br />[[Police|Police Precinct]]
+|
+#Build the [[Police|Police Precinct]]
+|{{cost|gold}} 4,000<br />{{cost|exp}} 500
+|After ordering 5 Long Term deals at the [[Hotel]]
+|
+|-
+|[[File:Household snow.png|left|thumb|40x40px]]Build 2 Households
+|
+# Build 2 [[Household|Households]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 100
+|After ordering 5 Long Term deals at the [[Hotel]]
+|
+|-
+|[[File:Ice.factory.quest|left|thumb|40x40px]]Ice: Wholesale and Retail
+|
+# Build an [[Ice Factory]]
+# Order a Quick Deal
+|{{cost|gold}} 1,250
+{{cost|exp}} 400
+|After completing Building Contract
+|
+|-
+|[[File:Ice chamber find items.png|left|thumb|40x40px]]Urgent Order
+|
+# Find 9 Strong Barrels by completing deals at [[Forester's Hut]]
+# Find 5 Smoked Ham by fulfilling villagers' wishes at the [[Cafeteria]]
+''Note: Completing this quest unlocks [[Ice Chamber]]!''
+|{{cost|exp}} 200
+{{cost|suntile}} 12
+|After completing Ice: Wholesale and Retail
+|
+|-
+|[[File:Ice factory up quest.png|left|thumb|40x40px]]Ice Blocks
+|
+# Upgrade an [[Ice Factory]] to level 2
+# Order 3 Standard Deals at an [[Ice Factory]]
+# Stockpile {{cost|nacre}} 200
+|{{cost|gold}} 2,000
+{{cost|exp}} 600
+
+{{cost|runestone}} 50
+|After completing Ice: Wholesale and Retail
+|
+|-
+|[[File:tiger.png|40px|left]] Chase away the Tigers
+|
+#Chase away 5 Tigers
+|{{cost|food}} 150
+|After clearing large stone block in [[Marble Fjord#Territories|Territory 9]]
+|
+|-
+|[[File:Ice.chamber.quest.png|left|thumb|40x40px]]Secrets of the North
+|
+# Build an [[Ice Chamber]]
+|{{cost|gold}} 1,000
+{{cost|exp}} 200
+
+{{cost|sakura flower}} 2
+|After completing Urgent Order
+|
+|-
+|[[File:Ice factory up quest.png|left|thumb|40x40px]]Upgraded Production
+|
+# Upgrade 2 [[Ice Factory|Ice Factories]] to level 3
+# Order 6 Lengthy Deals at the [[Ice Factory]]
+# Decorate the village with an Ice Tree
+|{{cost|gold}} 2,150<br />{{cost|exp}} 1,000
+|After completing Ice Blocks
+|
+|-
+|[[File:Shaman.shop.fulfill.wishes.png|40px|left]] Satisfy 10 [[Wishes]] at [[Shaman Shop]]
+|
+#Satisfy 10 [[Wishes]] at [[Shaman Shop]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 350
+|After building 2 Households
+|
+|-
+|[[File:Column.png|40px|left]] Decorate village
+|
+#Build 5 Columns
+#Place 3 Signs
+|{{cost|exp}} 300<br />{{cost|stone}} 600
+|After building 2 Households
+|
+|-
+|[[File:Northern.house.pre.quest.png|left|thumb|40x40px]]Preparing for Winter
+|
+# Find 8 Cozy beds by ordering deals at the [[Furniture Shop]]
+# Find 6 Patchwork Quilt by collecting income from [[Rainbow House]]
+''Note: Completing this quest unlocks [[Northern House]]''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 200
+|After completing Secrets of the North
+|
+|-
+|[[File:Ice.chamber.quest.png|left|thumb|40x40px]]Emergency Supplies
+|
+# Build 2 [[Ice Chamber|Ice Chambers]] (Have 2 in total)
+# Fulfill 8 villagers' wishes at [[Cafeteria]]
+# Stockpile {{cost|eternal ice}} 1500
+|{{cost|exp}} 700
+{{cost|sakura bud}} 2
+|After completing Secrets of the North
+|
+|-
+|[[File:Northern.house.quest.png|left|thumb|40x40px]]Icy Comfort
+|
+# Build a [[Northern House]]
+|{{cost|gold}} 1,000
+{{cost|food}} 30<br />{{cost|exp}} 200
+|After completing Preparing for Winter
+|
+|-
+|[[File:Big.ice.rink.pre.quest.png|left|thumb|40x40px]]Necessary Accessories
+|
+# Find 6 Ice Skates by ordering deal at [[Trading Post]]
+# Find 5 Pucks by exploring the [[Mysterious Cave]]
+''Note: Completing this quest unlocks [[Big Ice Rink]].''
+|{{cost|gold}} 1,000<br />{{cost|exp}} 300
+{{cost|duct tape}} 2
+|After completing Icy Comfort
+|
+|-
+|[[File:Northern.house.quest.png|left|thumb|40x40px]]Comfy Houses
+|
+# Build 2 [[Northern House|Northern Houses]] (Have 2 in total)
+# Upgrade a [[Northern House]] to level 2
+# Decorate the village with an Ice Tree
+|{{cost|gold}} 1,500<br />{{cost|exp}} 1,200
+|After completing Icy Comfort
+|
+|-
+|[[File:Big.ice.rink.quest.png|left|thumb|40x40px]]Winter Amusement
+|
+# Build a [[Big Ice Rink]]
+# Order 3 Quick Deals at the [[Big Ice Rink]]
+# Fulfill 3 villagers' wishes at the Grand Slide ([[Big Ice Rink]])
+|{{cost|gold}} 1,200<br />{{cost|exp}} 400
+
+{{cost|sakura bud}} 2
+|After completing Necessary Accessories
+|
+|-
+|[[File:Yeti.quest.png|left|thumb|40x40px]]Bravery and Valor
+|
+# Chase away 10 Yetis
+# Unfreeze 10 villagers
+# Clear 3 Big Snowbanks
+''Note: Each Snowbank costs ''{{cost|food}}''150 ''{{cost|frrainbow}}''200 ''{{cost|worker}}''4 to clear and gives ''{{cost|stone}}''30 ''{{cost|exp}}''30''
+|{{cost|exp}} 83
+{{cost|dino egg}} 1
+|After completing Path to the Ruins
+|
+|-
+|Inspiration and Luck
+|
+# Find the Miniature Model at the [[Mysterious Cave]]
+# Fulfill 10 wishes at the [[Decos#Rainbow Swing|Rainbow Swing]]
+|{{cost|gold}} 200<br />{{cost|exp}} 65
+|After completing Bravery and Valor
+|
+|-
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] By His Word
+|
+#Complete stage 1 of the [[Cradle of the Winds]] restoration
+#Complete stage 2 of the [[Cradle of the Winds]] restoration
+#Stockpile {{cost|frrainbow}} 1,000
+|{{cost|golden nut}} 5<br />{{cost|exp}} 100
+|After completing Inspiration and Luck
+|
+|-
+|[[File:Northern.house.up.quest.png|left|thumb|40x40px]]Nice Interior
+|
+# Upgrade 2 [[Northern House|Northern Houses]] to level 3
+# Collect profits from [[Northern House|Northern Houses]] 6 times
+# Order 5 deals at [[Trading Post|Trading Posts]]
+|{{cost|gold}} 1,300<br />{{cost|exp}} 700
+|After completing Comfy Houses
+|
+|-
+|[[File:Big.ice.rink.up.quest.png|left|thumb|40x40px]]Ice Rink Calling
+|
+# Upgrade the [[Big Ice Rink]] to level 2
+# Order 3 Standard Deals at the [[Big Ice Rink]]
+# Fulfill 7 villagers' wishes at the [[Big Ice Rink]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 700
+|After completing Winter Amusement and Comfy houses
+|
+|-
+|Exciting Moment
+|
+# Order5 Lenghty Deals at the Theater
+# Fulfill 7 villagers' wishes at the Theater
+# Order 6 deals at the Big Ice Rink
+|{{cost|exp}} 500
+{{Cost|marble}}25
+|?
+|Endless Patience
+|-
+|Endless Patience
+|
+# Finish stage 6 of Athlantean Pantheon restoration
+# Finish stage 7 of Athlantean Pantheon restoration
+|{{cost|exp}} 550
+{{cost|crystal glass}}3
+|Exciting Moment
+|Unexpected Attack
+|-
+|Unexpected Attack
+|
+# Chase away 10 Yetis
+# Build 6 Ice Fence
+# Build 1 Northern Arch
+|{{cost|exp}} 1000
+4 Cigarette Lighter
+|Endless Patience
+|Secrets of Winter Hunting
+|-
+|Secrets of Winter Hunting
+|
+# Build 1 Nacre Dino
+# Build 1 Winter Swing
+# Fulfill 5 villagers' wishes at the Winter Swing
+|{{cost|food}}25<br />{{cost|exp}} 700
+|Unexpected Attack
+|Feasible Aid
+|-
+|Feasible Aid
+|
+# Finish stage 8 of Athlantean Pantheon restoration
+# Finish stage 9 of Athlantean Pantheon restoration
+# Finish stage 10 of Athlantean Pantheon restoration
+|{{cost|gold}} 1,250<br />{{cost|exp}} 500
+|Secrets of Winter Hunting
+|Ice Bound
+|-
+|Ice Bound
+|
+# Unfreeze 8 flowers
+# Order 4 Standard Deals at Flower Shop
+# Decorate the village with 1 Tender Flower
+|{{cost|exp}} 500
+2 Sakura Sprout
+|Feasible Aid
+|Untested Theory
+|-
+|Untested Theory
+|
+# Finish stage 11 of Athlantean Pantheon restoration
+# Finish stage 12 of Athlantean Pantheon restoration
+|{{cost|food}}25<br />{{cost|exp}} 750
+{{cost|frrainbow}} 10
+|Ice Bound
+|Work Can Wait
+|-
+|Work Can Wait
+|
+# Fulfill 6 villagers' wishes at the Big Ice Rink
+# Fulfill 7 villagers' wishes at the Winter Swing
+# Fulfill 8 villagers' wishes at the Rainbow Swing
+|{{cost|gold}} 500<br />{{cost|exp}} 500
+|Untested Theory
+|Almost a Fairytale
+|-
+|Almost a Fairytale
+|
+# Finish stage 13 of Athlantean Pantheon restoration
+# Finish stage 14 of Athlantean Pantheon restoration
+# Finish stage 15 of Athlantean Pantheon restoration
+|''{{cost|gem}}'' 1 
+{{cost|exp}} 1500
+
+{{cost|snowflake}} 1
+|Work Can Wait
+|Echoes of the Past
+|-
+|Echoes of the Past
+|
+# Order 2 deal for a Sea Heart in the Athlantean Pantheon
+# Order 2 deal for a Sea Cup in the Athlantean Pantheon
+# Order 2 deal for a Sea Claws in the Athlantean Pantheon
+|{{cost|gold}} 750<br />{{cost|exp}} 450
+|Almost a Fairytale
+|
+|-
+|[[File:Bathhouse.quest.png|left|40px]] Bubble Bath
+|
+# Order 5 deals at [[Bathhouse]]
+# Fulfill 7 Wishes at [[Bathhouse]]<br />''(Can be skipped using {{cost|gem}} 5)''
+# Fulfill 7 Wishes at [[Cafeteria]]<br />''(Can be skipped using {{cost|gem}} 5)''
+|{{cost|exp}} 100<br />{{cost|mittens}} 1
+|After completing Cold Trap
+|
+|-
+|[[File:Northern.house.up.quest.png|left|thumb|40x40px]]Flowers in Snow
+|
+# Upgrade a Northern House to level 4
+# Order 5 deals at Sweets Shop
+# Fulfill 7 villagers' wishes at Flower Shop
+|{{cost|gold}} 1,500<br />{{cost|exp}} 500
+|After completing Nice Interior
+|Frost and Sun
+|-
+|[[File:Coral.household.quest.png|40px|left]] Build a [[Coral Household]]
+|
+#Build a [[Coral Household]]
+|{{cost|gold}} 10k<br />{{cost|exp}} 500
+|After delivery of {{cost|coral}} 200 Coral
+|
+|-
+|[[File:Post.office.snow.quest.png|40px|left]] Establish Postal Communication
+|
+#Build a [[Post Office]]
+#Build 5 Mailboxes
+|{{cost|gold}} 4,000<br />{{cost|exp}} 300
+|After delivery of {{cost|coral}} 200 Coral
+|
+|-
+|Alarm, Alarm!
+|
+# Build 2 Ancestors' Voice
+# Build 8 Blocks
+# Fulfill 6 villagers' wishes at Cafeteria
+
+(''Note: The quest opens after unlocking the Tree of dreaming on the Island of Ancients.'')
+|{{cost|coin}} 2k
+{{cost|exp}} 600
+|After unlock ''Tree of Dreaming on Island of Ancients''
+|Watchful Guardian
+|-
+|Watchful Guardian
+|
+# Build 2 Gate Guardian
+# Order 5 Deals at the Stone Processing Mill
+# Fulfill 6 villagers' wishes at Theatre
+|{{cost|exp}} 750
+{{Cost|nails}} 1
+|After Alarm, Alarm!
+|?
+|- id="Work can Wait"
+|[[File:Bathhouse.quest.png|left|40px]] Work can Wait
+|
+#Order 5 deals at [[Bathhouse]]
+#Order 6 deals at [[Ancient Bar]]
+#Fulfill 7 Wishes at [[Ancient Bar]]
+|{{cost|exp}} 65<br />{{cost|coin}} 230
+|After <span style="color:#3A3A3A">By this Word</span>
+|
+|- id="We Continue"
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]] We Continue
+|
+# Complete stage 3 of the [[Cradle of the Winds]] restoration
+# Complete stage 4 of the [[Cradle of the Winds]] restoration
+# Stockpile {{cost|rbshaving}} 50 Rainbow Shavings
+|{{cost|exp}} 125<br />{{cost|coin}} 450
+|After <span style="color:#3A3A3A">By this Word</span>
+|
+|-
+|[[File:Tax.quest.png|40px|left]] The Chief rests, revenue grows
+|
+#Build a [[Tax|Tax Office]]
+#Order a Quick Deal at the [[Tax|Tax Office]]
+|{{cost|gold}} 200<br />{{cost|exp}} 100
+|After completing Establish Postal Communication
+|
+|-
+|[[File:Expand.to.area.png|40px|left]] Purchase Territory
+|
+# Expand into [[Marble Fjord#Territories|Territory 10]]
+|{{cost|gold}} 300
+|After completing The Chief rests, revenue grows
+|
+|-
+|[[File:Recruitment.office.snow.quest.png|40px|left]] Build a [[Recruitment Office]]
+|
+#Build a [[Recruitment Office]]
+|{{cost|exp}} 3,000
+|After completing The Chief rests, revenue grows
+|
+|-
+|[[File:Coliseum.snow.quest.png|40px|left]] Restore the Coliseum
+|
+#Restore the [[Coliseum]] ''(Cost: {{cost|food}}1k {{cost|gold}}15k {{cost|glass}}100{{cost|worker}}5 {{cost|time}}12:00:00. You can speep up only by gems.)''
+|{{cost|exp}} 150
+|After expanding into [[Marble Fjord#Territories|Territory 10]]
+|
+|-
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]]Path to the peaks
+|
+# Complete stage 5 of the Cradle of the Winds restoration
+# Complete stage 6 of the Cradle of the Winds restoration
+# Complete stage 7 of the Cradle of the Winds restoration
+|{{cost|exp}} 150
+{{cost|duct tape}} 1
+|After completing We Continue
+|
+|-
+|[[File:Cave.quest.png|left|thumb|40x40px]]Pig's Blues
+|
+# Explore the Mysterious Cave 3 times
+# Pick berries from Berry Bushes 7 times
+# Order deals at the Pig Farm 6 times
+|{{cost|gold}} 240<br />{{cost|exp}} 65
+|After completing We Continue
+|
+|-
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]]From Foundation to Spire
+|
+# Complete stage 8 of the Cradle of the Winds restoration
+# Complete stage 9 of the Cradle of the Winds restoration
+|{{cost|exp}} 175
+{{cost|battery}} 1
+|After completing Path to the Peaks
+|
+|-
+|[[File:Sun.tile.quest.png|left|thumb|40x40px]]Lack of Vitamins
+|
+# Deliver {{cost|suntile}} 750 to Marble Fjord
+# Send 10 villagers to play on the [[Decos#Rainbow Swing|Rainbow Swing]]
+# Order 5 Deals at the [[Flower Shop]]
+|{{cost|gold}} 250<br />{{cost|exp}} 65
+|After completing Path to the Peaks
+|
+|-
+|[[File:Winter.swing.quest.png|left|thumb|40x40px]]Alchemical Experiments
+|
+# Build a Winter Swing
+# Build 3 Ice Fence
+# Build 2 Ice Statue
+|{{cost|gold}} 1,500
+{{cost|suntile}} 25
+|After completing Upgraded Production
+|
+|-
+|[[File:Ice factory up quest.png|left|thumb|40x40px]]Never too much Ice
+|
+# Build 3 [[Ice Factory|Ice Factories]] (Have 3 in total)
+# Upgrade 3 [[Ice Factory|Ice Factories]] to level 4
+# Order 5 Long-Term Deals at [[Ice Factory]]
+|{{cost|gold}} 2,000
+{{cost|exp}} 500
+
+{{cost|screw}} 3
+|After completing Upgraded Production
+|
+|-
+|[[File:Piedmont.lands.visit.quest.png|left|thumb|40x40px]]Secrets of Polunarium
+|
+# Visit the Piedmont Lands
+|{{cost|gold}} 3,000
+{{cost|exp}} 150
+|After restoring Coliseum
+|
+|-
+|[[File:Laboratory.quest.png|40px|left]]What will we need on the way?
+|
+# Build a [[Laboratory]]
+# Order 10 Long-Term deals at the [[Laboratory]]
+|{{cost|gold}} 1,000
+{{cost|exp}} 1,000
+|After restoring Coliseum
+|
+|-
+|[[File:Rock.house.snow.quest.png|left|thumb|40x40px]]Fear No Blizzard!
+|
+# Build 3 [[Rock House|Rock Houses]]
+# Upgrade 3 [[Rock House]]s to level 4
+|{{cost|exp}} 700
+{{cost|marble}} 100
+
+{{cost|cut marble}} 50
+|After completing Secrets of Polunarium
+|
+|-
+|[[File:Coal.workshop.snow.quest.png|left|thumb|40x40px]]Strategic Reserve
+|
+# Build a [[Coal Workshop]]
+# Stockpile {{cost|coal}} 1000
+# Stockpile {{cost|polunarium}} 3000
+|{{cost|gold}} 5,000
+{{cost|exp}} 1,000
+|After completing Secrets of Polunarium
+|
+|-
+|[[File:Upgrade.cradle.of.the.winds.quest.4.PNG|left|40px]]Construction of the Millennium
+|
+# Complete stage 9 of the [[Cradle of the Winds]] restoration
+|{{cost|exp}} 500
+{{cost|tape measure}} 1
+|After completing From Foundation to Spire
+|
+|-
+|[[File:Leprechaun.quest.png|left|thumb|40x40px]]Leprechaun's Secret
+|
+# Give Frozen Rainbows to the Leprechaun
+# Stockpile {{cost|frrainbow}} 500
+|{{cost|gold}} 100
+{{cost|exp}} 100
+|After restoring the [[Cradle of the Winds]]
+|
+|-
+|[[File:Aerial.harp.quest.png|left|thumb|40x40px]]Key to Knowledge
+|
+# Find 5 Aerial Harps by sending villagers to play on the Rainbow Swing ''(Can be skipped for {{cost|gem}} 8)''
+# Find 8 Wondrous Scents at the [[Flower Shop]] ''(Can be skipped for {{cost|gem}} 10)''
+# Find 6 Fluorite in the [[Mysterious Cave]] ''(Can be skipped for {{cost|gem}} 12)''
+|{{cost|exp}} 125
+{{cost|pipe}} 1
+|After completing Leprechaun's Secret
+|
+|-
+|[[File:Cradle.of.the.winds.quest.png|left|thumb|40x40px]]Useful Beauty
+|
+# Order a contract at the [[Cradle of the Winds]]
+|{{cost|exp}} 100
+{{cost|ice key}} 2
+|After completing Key to Knowledge
+|
+|-
+|[[File:Crystalline.box.quest.png|left|thumb|40x40px]]Great Treasure
+|
+# Open the Crystalline Box 3 times
+# Order 5 contacts at the [[Cradle of the Winds]]
+# Stockpile {{cost|crystal glass}} 75
+|{{cost|gold}} 1,000<br />{{cost|exp}} 180
+|After restoring Cradle of the Winds
+|[[Marble Fjord Quests#Thorny Path|Thorny Path]]
+|-
+|[[File:Eternal.ice.quest.png|left|thumb|40x40px]]Solid Order
+|
+# Order 5 Lengthy deals at the [[Ice Factory]]
+# Order 7 Quick deals at the [[Ice Factory]]
+# Build 3 Northern Arch
+|{{cost|gold}} 1,500<br />{{cost|exp}} 500
+|After completing Never Too Much Ice
+|
+|-
+|[[File:Ice.chamber.quest.png|left|thumb|40x40px]]No Squeak
+|
+# Build 3 [[Ice Chamber|Ice Chambers]] (Have 3 in total)
+# Get 7 villages to play on the Winter Swing
+# Order 5 Long term deals at [[Ice Factory]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 500
+|After completing Never Too Much Ice
+|
+|-
+|[[File:Northern.house.up.quest.png|left|thumb|40x40px]]Frost and Sun
+|
+# Upgrade 3 [[Northern House|Northern Houses]] to level 4
+# Get 6 villagers to play on Winter Swing
+# Get 8 villagers to play on Rainbow Swing
+|{{cost|exp}} 900
+|After completing No Squeak
+&
+Flowers in Snow
+|
+|-
+|[[File:Big.ice.rink.up.quest.png|left|thumb|40x40px]]From Cold into Heat
+|
+# Upgrade 2 [[Big Ice Rink|Big Ice Rinks]] to level 3
+# Order 4 Lengthy Deals at [[Big Ice Rink]]
+# Fulfill 5 villagers' wishes at [[Bathhouse]]
+|{{cost|gold}} 1,300<br />{{cost|exp}} 700
+|After completing No Squeak
+&
+Flowers in Snow
+|
+|-
+|[[File:Cradle.of.the.winds.quest.png|left|thumb|40x40px]]Thorny Path
+|
+# Order 3 deals at the [[Cradle of the Winds]]
+|{{cost|feed}} 5<br />{{cost|exp}} 350
+|After completing Great Treasure
+|[[Marble Fjord Quests#Walking the path of the Restorer|Walking the path of the Restorer]]
+|-
+|[[File:Big.ice.rink.up.quest.png|left|thumb|40x40px]]Perfect Ice
+|
+# Upgrade 3 [[Big Ice Rink|Big Ice Rinks]] to level 4
+# Order 6 Long term deals at the [[Big Ice Rink]]
+|{{cost|exp}} 700
+{{cost|sakura flower}} 1
+|After completing From Cold into Heat
+|Walrus the Entertainer
+|-
+|Walrus the Entertainer
+|
+# Order 3 Quick Deals at the Big Ice Rink
+# Order 4 Standard Deals at the Big Ice Rink
+# Order 5 Lenghty Deals at the Big Ice Rink
+|{{cost|gold}} 1,000
+|After Perfect Ice
+|Warmth of Our Hearts
+|-
+|Warmth of Our Hearts
+|
+# Fulfill 5 wishes at Big Ice Rink
+# Fulfill 6 wishes at Theatre
+# Fulfill 8 wishes at Flower Shop
+|{{cost|exp}} 900
+|After Walrus the Entertainer
+|Replenishing Stock
+|-
+|Replenishing Stock
+|
+# Order 4 deals at the Big Ice Rink
+# Order 6 deals at Ice Factory
+# Fulfill 8 wishes at Winter Swing
+|{{cost|frrainbow}}25
+|After Warmth of Our Hearts
+|?
+|-
+|[[File:Cradle.of.the.winds.quest.png|left|thumb|40x40px]]Walking the path of the Restorer
+|
+# Order 3 deals at the [[Cradle of the Winds]]
+# Explore the [[Pirate Ship]] 3 times
+# Explore the [[Mysterious Cave]] 3 times
+|{{cost|gold}} 450<br />{{cost|exp}} 125
+|After completing Thorny Path
+|[[Marble Fjord Quests#Scientific Task|Scientific Task]]
+|-
+|[[File:Wooden.top.quest.png|left|thumb|40x40px]]Scientific Task
+|
+# Find 5 Wooden Tops at the [[Cradle of the Winds]]
+|{{cost|bucket}} 1<br />{{cost|exp}} 65
+|After Walking the path of the restorer
+|[[Marble Fjord Quests#Winter Residence|Winter Residence]]
+|-
+|[[File:Expand.to.area.quest.png|left|thumb|40x40px]]Winter Residence
+|
+# Buy the territory with [[Floris's Cottage]] (Territory 22) ''Note: You would also have to expand into Territory 21''
+# Clear a Big Snowdrift. ''Cost: ''{{cost|food}}''250 ''{{cost|frrainbow}}''250 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00. Income: ''{{cost|wood}}''80 ''{{cost|exp}}''30''
+# Build 8 Tiles (Slabs)
+|{{cost|exp}} 80
+{{cost|cut stone}} 8
+|After Scientific task
+|[[Marble Fjord Quests#Magic Clearing|Magic Clearing]]
+|-
+|[[File:Tiger.quest.png|left|thumb|40x40px]]Strengthening Defenses
+|
+# Chase away 6 Tigers
+# Stockpile {{cost|rbshaving}} 50 
+|{{cost|exp}} 50
+
+{{cost|food}} 10
+|After expanding into Territory 21
+|
+|-
+|[[File:Jews.harp.quest.png|left|thumb|45x45px]]Hint
+|
+# Find 4 Jew's Harps at the [[Cradle of the Winds]]
+# Find 5 Bright Pinwheel at the [[Rainbow House]]
+# Find 7 Flower Arrangement at [[Flower Shop]]
+|{{cost|exp}} 70
+{{cost|snow sculpt}} 1
+|After Winter Residence
+|
+|-
+|[[File:Resilience.stone.quest|left|thumb|45x45px]]Magic Clearing
+|
+# Collect {{cost|resilience stone}}10 using [[the Bathyscaphe]]
+# Unlock Snowy Clearing (Territory 23)
+# Dispel the mist above the Snowy Clearing. ''Cost: ''{{cost|gold}}''3k ''{{cost|eternal ice}}''150 ''{{cost|food}}''300 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00 Income: ''{{cost|suntile}}''15 ''{{cost|exp}}''500''  
+''Note: 1. ''{{cost|resilience stone}}''Resilience stones can be collected in the Bathyscaphe only after the appearance of this quest! 2. To complete Task 3, you must expand into Territory 24 also, since the Idol to clear mist is present there)''
+|{{cost|gold}} 750<br />{{cost|exp}} 500
+{{cost|frrainbow}} 10
+|After Winter Residence
+|
+|-
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Work Unending
+|
+# Chase away 10 Murlods
+# Clear a Big Stone Blockage. ''Cost: ''{{cost|food}}''350 ''{{cost|frrainbow}}''250 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00 Income: ''{{cost|stone}}''80 ''{{cost|exp}}''30''
+# Stockpile {{cost|crystal glass}}80
+|{{cost|exp}} 50
+{{cost|duct tape}} 1
+|After expanding into Territory 24
+|
+|-
+|[[File:Moveable.lumber.mill.quest.png|left|thumb|45x45px]]Disorder Again
+|
+# Restore the [[Moveable Lumber Mill]]. ''Cost: ''{{cost|food}}''500 ''{{cost|rbshaving}}''100 ''{{cost|frrainbow}}''750 ''{{cost|worker}}''8 ''{{cost|time}}''4:00:00''
+|{{cost|gold}} 150<br />{{cost|exp}} 100
+|After Strengthening Defenses
+|
+|-
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Where Murlods Hide
+|
+# Chase away 10 Murlods
+# Chop down 5 trees
+|{{cost|frrainbow}} 5<br />{{cost|exp}} 35
+|After Strengthening Defenses
+|
+|-
+|[[File:Flower.frozen.quest.png|left|thumb|45x45px]]Ice Captivity
+|
+# Unfreeze 8 Flowers
+# Clear 4 Big Snow Drifts. ''Cost (each): ''{{cost|food}}''150 ''{{cost|eternal ice}}''100 ''{{cost|jewel}}''50 ''{{cost|worker}}''3 ''{{cost|time}}''1:00:00 Income: ''{{cost|frrainbow}}''10 ''{{cost|exp}}''250''  
+|{{cost|sakura sprout}} 1<br />{{cost|exp}} 500
+|After Magic clearing
+|
+|-
+|[[File:Fairy.dust.quest.png|left|thumb|45x45px]]Fragile Beauty
+|
+# Find {{cost|fairy dust}}15 by unfreezing flowers
+# Restore the Fragile Flower. ''Cost: ''{{cost|fairy dust}}''15 ''{{cost|eternal ice}}''750 ''{{cost|jewel}}''750 ''{{cost|worker}}''5 ''{{cost|time}}''5:00:00''
+|{{cost|sakura flower}} 1<br />{{cost|exp}} 500
+|After Ice Captivity
+|
+|-
+|[[File:Murlod.igloo.quest.png|left|thumb|45x45px]]Malevolent Guards
+|
+# Destroy 3 [[Igloo|Enemy Igloos]]. ''Cost: ''{{cost|food}}''300 ''{{cost|frrainbow}}''250 ''{{cost|rbshaving}}''30 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00. Income: ''{{cost|cut stone}}''30 ''{{cost|suntile}}''10''
+# Chase away 10 Murlods
+|{{cost|rbshaving}} 1<br />{{cost|exp}} 500
+|Where Murlods Hide
+|
+|-
+|[[File:Gold.pile.large.quest.png|left|thumb|40x40px]]Glory Precedes
+|
+# Order 7 Lengthy Deals at the [[Shaman Shop]]
+# Fulfill 6 villagers' wishes at the [[Shaman Shop]]
+|{{cost|food}} 20
+{{cost|exp}} 500
+|After fragile beauty
+|
+|-
+|[[File:Floris.cottage.quest.png|left|thumb|45x45px]]Home Acceptance Certificate
+|
+# Restore the Crystalline House ([[Floris's Cottage]]). ''Cost: ''{{cost|rbshaving}}''300 ''{{cost|frrainbow}}''1500 ''{{cost|crystal glass}}''60 ''{{cost|worker}}''12 ''{{cost|time}}''5:30:00''
+''Note: Completing this quest unlocks [[Crystalline House]]''
+|{{cost|snowflake}} 3
+{{cost|exp}} 150
+|After Hint
+|
+|-
+|[[File:Floris.cottage.quest.png|left|thumb|45x45px]]Rainbow Paint
+|
+# Upgrade 2 Crystalline House to level 4
+# Build ? Puppet Cart
+# Build ? Rainbow Swing
+|''{{cost|exp}} 73''
+ {{cost|suntile}}''10''
+|After ?
+|?
+|-
+|[[File:Expand.to.area.quest.png|left|thumb|40x40px]]Mist in the West
+|
+# Unlock the Athlantean Cove (territory)
+# Dispel the mist above the Athlantean Cove. ''Cost: ''{{cost|gold}}''3000 ''{{cost|eternal ice}}''200 ''{{cost|food}}''300 ''{{cost|worker}}''5 ''{{cost|time}}''2:00:00. Income: ''{{cost|suntile}}''15 ''{{cost|exp}}''500''
+|{{cost|gold}} 750
+{{cost|exp}} 500
+
+{{cost|frrainbow}} 10
+|After Glory Precedes
+|
+|-
+|[[File:Murlod.quest.png|left|thumb|40x40px]]Wild Tribe
+|
+# Chase away 8 Murlods
+# Destroy 3 Igloos. ''Cost: ''{{cost|frrainbow}}''250 ''{{cost|eternal ice}}''400 ''{{cost|food}}''500 ''{{cost|worker}}''6 ''{{cost|time}}''4:00:00. Income: ''{{cost|suntile}}''15 ''{{cost|frrainbow}}''10''
+''Note: You'll have to clear a Massive Blockage to gain access to the Igloos. Cost for clearing: ''{{cost|gold}}''5000 ''{{cost|eternal ice}}''400 ''{{cost|food}}''600 ''{{cost|worker}}''5 ''{{cost|time}}''10:00:00. Income: ''{{cost|stone}}''150 ''{{cost|cut stone}}''60''
+|{{cost|food}} 20
+{{cost|exp}} 500
+|After Mist in the West
+|
+|-
+|[[File:Treasure.marble.fjord.quest.png|left|thumb|45x45px]]Digging and Discovering
+|
+# Dig up 3 treasures
+|{{cost|gold}} 1,500<br />{{cost|exp}} 50
+|After Malevolent Guards
+|None
+|-
+|[[File:Athlantean.pantheon.quest.png|left|thumb|46x46px]]Big Plans
+|
+# Finish stage 1 of [[Athlantean Pantheon]] restoration
+# Finish stage 2 of [[Athlantean Pantheon]] restoration
+# Finish stage 3 of [[Athlantean Pantheon]] restoration
+''Note: You need to clear a Big Snowdrift to access Athlantean Pantheon. Cost: ''{{cost|food}}''150 ''{{cost|eternal ice}}''100 ''{{cost|frrainbow}}''100 ''{{cost|worker}}''3 ''{{cost|time}}''1:30:00. Income: ''{{cost|suntile}}''10 ''{{cost|stone}}''10''
+|{{cost|golden nut}} 3<br />{{cost|exp}} 750
+|After Wild Tribe
+|
+|-
+|Spirits of Adventure
+|
+# Unlock the Ice Chasm
+# Dispel the mist above the Ice Chasm
+# Restore the bridge over the Ice Chasm (Cost: {{cost|eternal ice}}''750'' {{cost|jewel}}''600{{cost|gold}}5000''{{cost|worker}}''5 ''{{cost|time}}4:00:00)
+|{{cost|exp}} 500
+1 Research booster (5min)
+|?
+|Spirits of Adventure
+|-
+|Target on the Horizon
+|
+# Dispel the mist above the Southern Shore (Cost:  ''{{cost|gold}}3,5k''{{cost|food}}''350 ''{{cost|eternal ice}}''250'' {{cost|worker}}''6 ''{{cost|time}}''2:00:00. Income: ''{{cost|suntile}}''15{{cost|frrainbow}}10)'' (''You would also have to expand into Territory Southern Shore(Cost: {{cost|gold}}650,000{{cost|worker}}8 {{cost|time}}''24:00:00''{{Cost|resilience stone}}150{{Cost|knowledge stone}}100{{Cost|courage stone}}''15''0)''
+# Unlock the Cold Wind Plateau (Cost:''{{cost|gold}}''750,000{{cost|worker}}''12 ''{{cost|time}}24:00:00{{Cost|resilience stone}}750{{Cost|knowledge stone}}500{{Cost|tenacity stone}}200
+# Dispel the mist above the Cold Wind Plateau (Cost: ''{{cost|gold}}5k''{{cost|food}}''750 ''{{cost|eternal ice}}''500'' {{cost|worker}}''6 ''{{cost|time}}''3:00:00. Income: ''{{cost|jewel}}''15{{cost|exp}} 500)''
+Need take apart Massive Blockage (''Cost: {{cost|gold}}?5000''{{cost|food}}''?600 ''{{cost|eternal ice}}''?400'' {{cost|worker}}''5 ''{{cost|time}}''10:00:00. Income: ''{{cost|cut stone}}''60'' {{cost|stone}}''150)''
+|{{cost|exp}} 500
+1 Snowflake
+|Spirits of Adventure
+|?
+|-
+|Slippery Path to the Top
+|
+# Find 5 Bucket of Water by ordering deals in a Bathhouse
+# Find 10 Ice Axe by exploring the Mysterious Cave
+# Restore the Ice Staircase (''Cost: {{cost|eternal ice}}500 5Bucket 10Axe{{cost|worker}}10 {{cost|time}}4:00:00)''
+|{{cost|exp}} 1k
+3 Shovel
+|Target on the Horizon
+|Loose Sails!
+|-
+|Loose Sails!
+|Restore the Flying Workshop (Cost: ''{{cost|eternal ice}}''1500  {{cost|jewel}}500 {{cost|food}}''2000 ''{{cost|worker}}''8 ''{{cost|time}}''08:00:00. Income: {{cost|wood}}50'' {{cost|lumber}}''20. You can speep up only by gems.))''
+|{{cost|exp}} 1,250
+{{cost|powerbearer}} 5
+|Slippery Path to the Top
+|Useful Acquisition
+|-
+|Useful Acquisition
+|Order 8 deals at the Flying Workshop
+|{{cost|gem}} 1
+{{cost|exp}} 750
+|Loose Sails!
+|None
+|-
+|Cleaning up Construction Trash!
+|Clean up Construction Trash! (Cost: {{cost|food}}''100 ''{{cost|worker}}''2  ''{{cost|time}}''00:05:00. Income:  {{cost|stone}}40 {{cost|exp}} 10)''
+|{{cost|gold}} 1k<br />{{cost|exp}} 100
+|
+|
+|-
+|Ice Trial
+|
+# Clear out 3 Big Snowdrift
+# Clear out 3 Snow Blockage
+# Order 5 Long-Term Deals at an Ice Factory
+|{{cost|gold}} 200<br />{{cost|exp}} 350
+|Target on the Horizon
+|Winter Threat
+|-
+|Winter Threat
+|
+# Chop down 5 Trees
+# Chop 10 Snowdrifts
+# Decorate the village with 2 Ice Tree
+|{{cost|gold}} 200<br />{{cost|exp}} 350
+|Ice Trial
+|Recreation Season
+|-
+|Recreation Season
+|
+# Get 6 villagers to play to the Winter Swing
+# Get 6 villagers to play on the Rainbow Swing
+# Decorate the village with 3 Ice Statue
+|{{cost|gold}} 200<br />{{cost|exp}} 350
+|Winter Threat
+|Arguable Point
+|-
+|Arguable Point
+|
+# Chop down 6 Trees
+# Clear 5 Snowdrifts
+# Fulfill 7 villagers' wishes at a Flower Shop
+|{{cost|gold}} 200<br />{{cost|exp}} 350
+|Recreation Season
+|Winter Fun
+|-
+|Winter Fun
+|
+# Fulfill 8 villagers' wishes at the Big Ice Rink
+# Get 4 villagers to play on the Rainbow Swing
+# Decorate the village with 1 Crystalline Swan
+|{{cost|gold}} 200<br />{{cost|exp}} 350
+|Arguable Point
+|
+|-
+|[[File:Rocket.snow.quest.png|left|40px]] Communication Antennae
+|
+#Build 2 [[Rocket|Rockets]]
+#Upgrade 2 [[Rocket|Rockets]] to level 4
+#Order 26 Long-Term Deals at the [[Rocket]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 15k
+|Upon reaching level 63
+|
+|-
+|[[File:Bathhouse.quest.png|left|thumb|40x40px]]Long-Awaited Warmth
+|
+# Order 5 deals at [[Bathhouse]]
+# Fulfill 6 villagers' wishes at [[Bathhouse]]
+# Fulfill 6 villagers' wishes at [[Cafeteria]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 500
+|After Big Plans
+|
+|-
+|[[File:Athlantean.pantheon.quest.png|left|thumb|46x46px]]Long Wait
+|
+# Finish stage 4 of [[Athlantean Pantheon]] restoration
+# Finish stage 5 of [[Athlantean Pantheon]] restoration
+|{{cost|exp}} 550
+{{cost|suntile}} 15
+
+{{cost|frrainbow}} 10
+|After Long-Awaited Warmth
+|
+|-
+|[[File:Fortress.house.quest.png|40px|left]] Build 2 Fortress Houses
+|
+#Build 2 [[Fortress House|Fortress Houses]]
+|{{cost|exp}} 200
+|After building a [[Recruitment Office]]
+|
+|-
+|[[File:Statue.of.tennis.player.snow.quest.png|left|40px]] Build Statues
+|
+#Build 4 Statues of a Tennis Player
+|{{cost|gold}} 1,000<br />{{cost|exp}} 50
+|After building 2 Fortress Houses
+|
+|-
+|Hairy Potters
+|
+# Build ? Dish Shop
+# Upgrade ?Dish Shop to level 4
+# Order 12 Long-Term Deals at  the Dish Shop
+|{{cost|gold}} 1,500<br />{{cost|exp}} 350
+|After ?
+|?
+|-
+|Torvald's Amber Villa
+|Torvald's Amber Villa
+|{{cost|gold}} 2,500<br />{{cost|exp}} 500
+{{cost|marble}} 20
+|After ?
+|?
+|-
+|Decorations for Torvalds
+|
+# Build 2 Amber Vases
+# Build 2 Star Clock
+|{{cost|gold}} 1,200<br />{{cost|exp}} 150
+|After ?
+|?
+|-
+|Jamboa's Party
+|Build 3 Grills
+|{{cost|gold}} 2,000<br />{{cost|exp}} 400
+|After ?
+|?
+|-
+|
+|
+|
+|
+|
+|-
+|[[File:Expand.to.area.png|40px|left]] Purchase Territory
+|{{cost|gold}} 2M expansion south
+|{{cost|gold}} 1,000
+|After Restoring the Coliseum?
+|
+|-
+| colspan="7" style="font-size:10px;" |*Quest chain is being updated.
+|}
+
+==Big Walrus Chain Quest==
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="160px" |Quest Title
+! scope="col" width="350px" |Requirements to Complete
+! scope="col" width="80px" |Rewards
+! scope="col" width="120px" |When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Laboratory.quest.png|40px|left]] What will we need on the way?
+|
+#Build a [[Laboratory]]
+#Order 10 Long-Term Deals at the [[Laboratory]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 1,000
+|After restoring Coliseum
+|-
+|[[File:Explorers.kit.quest.png|left|40px]] Explorer's Kit
+|
+#Find 3 Fingerless Gloves at the [[Laboratory]]
+#Find 5 Scout's Hats at [[Marble Processing Mill]]
+#Find 8 Travel Bags in the [[Marble Pit]]
+|{{cost|gold}} 1,500<br />{{cost|exp}} 2,000
+|After Long-Term Deals at [[Laboratory]]
+|-
+|[[File:Expand.to.area.png|40px|left]] Great Discoveries
+|
+#Expand to New Area {{cost|gold}} 5.5M
+|{{cost|exp}} 2,500
+|After collecting Explorer's Kit
+|-
+|[[File:Idol.quest.png|40px|left]] Mysterious Obelisk
+|
+#Activate the Idol<br />''Cost:'' {{cost|food}} 1,500 {{cost|paint}} 1,000 {{cost|gold}} 1M {{cost|worker}} 5<br />''(Fixed with [[Thanksgiving Update 2013]])''
+|{{cost|exp}} 1,500
+|After buying land for {{cost|gold}} 5.5M
+|-
+|[[File:Massive.stone.blockage.quest.png|left|40px]] Mystery Land
+|
+#Clear up the Massive Rockfall
+#Remove 3 rockfalls
+#Mine 3 Gold Viens
+|{{cost|exp}} 1,500<br />{{cost|copper}} 200
+|After Activating the Idol
+|-
+|[[File:Murlod.quest.png|left|40px]] My Enemy
+|
+#Chase away 20 Murlods
+#Chase away 10 Vortexes<br />(Cost per vortex: ''5 Taps, {{cost|gold}} 10k each'')
+|{{cost|gold}} 2,500<br />{{cost|glass}} 100<br />{{cost|copper}} 100
+|After clearing the land
+|-
+|[[File:Defensive.Tower.quest.png|40px|left]] Protection from Murlods
+|
+#Build 5 [[Defensive Tower|Defensive Towers]]
+#Build 2 [[Recruitment Office|Recruitment Offices]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000
+|After chasing away enemies
+|-
+|[[File:Block.png|40px|left]] Protection from the Icy Wind
+|
+#Build 6 Blocks
+#Build 10 Fences
+#Build a Triumphal Arch
+|{{cost|exp}} 2,000<br />{{cost|sand}} 200<br />{{cost|coral}} 100
+|After chasing away enemies
+|- id="Dire Threat"
+|[[File:Marble.processing.quest.png|left|40px]] Dire Threat
+|
+#Order 10 Long-Term Deals at the [[Marble Processing Mill]]
+#Order 10 Long-Term Deals at the [[Quarry]]
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,000
+|After chasing away enemies
+|- id="Food Stocks"
+|[[File:Harvest.cart.png|left|40px]] Food Stocks
+|
+#Build 3 Harvest Carts
+#Order 10 Long-Term Deals at the [[Laboratory]]
+#Order 5 Long-Term Deals at the [[Pig Farm]]
+|{{cost|food}} 300<br />{{cost|exp}} 1,500
+|After [[Marble Fjord Quests#Dire Threat|<span style="color:#3A3A3A">Dire Threat</span>]]
+|- id="Winter Clothing"
+|[[File:winter.clothing.quest.png|40px|left]] Winter Clothing
+|
+#Take away 3 Fur hats from Icy Vortexes
+#Take away 5 Mukluks from the Murlods
+#Find 8 Sheepskin Coats at the [[Pig Farm]]
+|{{cost|gold}} 10,000<br />{{cost|exp}} 2,500
+|After [[Marble Fjord Quests#Food Stocks|<span style="color:#3A3A3A">Food Stocks</span>]]
+|-  
+|[[File:Expand.to.area.png|40px|left]] Great Discoveries
+|
+#Expand to New Area {{cost|gold}} 7M
+|{{cost|exp}} 3,000
+|After [[Marble Fjord Quests#Winter Clothing|<span style="color:#3A3A3A">Winter Clothing</span>]]
+|-
+|[[File:Murlod.igloo.quest.png|40px|left]]<span title="Dzu: I see the first target for your wrath, Chief! It’s Murlod lairs!">Allies of the Evil Wind</span>
+|
+#Destroy the Igloo<br />''(Cost: {{cost|time}} 1:20:00 {{cost|food}} 2,000 {{cost|gold}} 1M<br />{{cost|worker}} 6)''
+|{{cost|exp}} 2,000<br />{{cost|marblepro}} 200
+|After Expanding to 7M Territory
+|-
+|[[File:Murlod.igloo.quest.png|40px|left]]<span title="Hermit: We don’t chase the Murlods away, Chief, they will steal all our food!">Greedy Murlods</span>
+|
+#Destroy the Igloo<br />''(Cost: {{cost|time}} 1:20:00 {{cost|food}} 2,000 {{cost|gold}} 1M<br />{{cost|worker}} 6)''
+|{{cost|exp}} 2,000<br />{{cost|lumber}} 100 <br /> {{cost|brick}} 100
+|After Expanding to 7M Territory
+|-
+|[[File:Murlod.igloo.quest.png|40px|left]]<span title="Torvald: I’ll stay the night at your hut, Chief, until THEY leave. That all right?">Troublesome Guests</span>
+|
+#Destroy the Igloo<br />''(Cost: {{cost|time}} 1:20:00 {{cost|food}} 2,000 {{cost|gold}} 1M<br />{{cost|worker}} 6)''
+|{{cost|exp}} 2,000<br />{{cost|coral}} 100 <br />{{cost|glass}} 100
+|After Expanding to 7M Territory
+|-
+|[[File:Snowdrifts.quest.png|left|40px]]<span title="Hermit: Those snowdrifts are everywhere! What do you say we clear them, Chief, to make it warmer for the Walrus?"> Icy Snow</span>
+|
+#Remove 20 snowdrifts
+|{{cost|gold}} 2,000<br />{{cost|exp}} 1,000 
+|After destroying the 3 igloos
+|-
+|[[File:Mysterious.tunnel.png|40px|left]]<span title="Hermit: Chief! We will treat the Sick Walrus with healing mushrooms that grow in the cave.">Mushroom Syrup</span>
+|
+#Explore the Cave 5 times
+|{{cost|food}} 100<br />{{cost|exp}} 2,000 <br />{{cost|copper}} 100
+|After destroying the 3 igloos
+|-
+|[[File:Pirate.ship.quest.png|40px|left]]<span title="Hermit: It looks like we now need some healing seaweed for my recipe. Could you look for it aboard the Ship?">Healing Seaweed</span>
+|
+#Explore the Pirate Ship 5 times
+|{{cost|food}} 100<br />{{cost|exp}} 2,000 <br />{{cost|lumber}} 100
+|After destroying the 3 igloos
+|-
+|[[File:Murlod.igloo.quest.png|40px|left]]<span title="Aurora: Ugh, these vile Murlods again! We need to destroy their lair for them to disappear.">Destroy the Igloo</span>
+|
+#Destroy the Igloo ''(Near the walrus)''<br />''(Cost: {{cost|time}} 1:20:00 {{cost|food}} 2,000 {{cost|gold}} 1M {{cost|worker}} 6)''
+|{{cost|exp}} 2,000 <br />{{cost|copper}} 100
+|After destroying the 3 igloos
+|- id="Scientific Experiment"
+|[[File:Laboratory.quest.png|40px|left]]<span title="Profesor: Hear me? You can make this medecine only in a laboratory. I will send you the procedure.">Scientific Experiment</span>
+|
+#Order 10 Long-Term Deals at the [[Laboratory]]
+|{{cost|exp}} 1,500
+|After destroying igloo near the walrus, [[Marble Fjord Quests#Mushroom Syrup|<span style="color:#3A3A3A">Mushroom Syrup</span>]] and [[Marble Fjord Quests#Healing Seaweed|<span style="color:#3A3A3A">Healing Seaweed</span>]]
+|- id="Scientific Method"
+| [[File:Hospital.quest.png|40px|left]] <span title="Profesor: Do you hear me? Even with every attribute of science, I fear you will still need to go to the hospital">Scientific Method</span>
+|
+#Build 3 [[Hospital|Hospitals]]
+|{{cost|gold}} 1000 {{cost|exp}} 1,500
+|After destroying igloo near the walrus, [[Marble Fjord Quests#Mushroom Syrup|<span style="color:#3A3A3A">Mushroom Syrup</span>]] and [[Marble Fjord Quests#Healing Seaweed|<span style="color:#3A3A3A">Healing Seaweed</span>]]
+|- id="Castor Oil for the Big Walrus"
+|<span title="Professor: Hello? Hello? Can you hear me? The medicine is ready. You just have to come and get it.">[[File:Castor.oil.quest.png|40px|left]] Castor Oil for the [[Big Walrus]]</span>
+|
+#Find 10 Pills in the [[Shaman Shop]] <br />''(Can be skipped using {{cost|gem}} 33)''
+#Find 5 Hot Water Bottles at the [[Bathhouse]] <br />''(Can be skipped using {{cost|gem}} 17)''
+#Find 8 Barometers at the [[Ancient Bar]] <br />''(Can be skipped using {{cost|gem}} 26)''
+|{{cost|gold}} 4,000 <br />{{cost|exp}} 2,000
+|After [[Marble Fjord Quests#Scientific Experiment|<span style="color:#3A3A3A">Scientific Experiment</span>]]
+|- id="White Coats"
+|<span title="Aurora: That poor Walrus, he sneezes so! He needs urgent help!">[[File:Walrus.white.coats.quest.png|left|40px]] White Coats</span>
+|
+#Healing the [[Big Walrus]]<br />''(Cost:{{cost|time}} 1:20:00, {{cost|barometer}} 8  {{cost|waterbottle}} 5 {{cost|pills}} 10 {{cost|worker}} 6 )''
+|{{cost|gold}} 10,000 <br /> {{cost|exp}} 5,000
+|After Scientific Experiment
+|- id="Circle of Friends"
+|[[File:Increase.population.quest.png|40px|left]] Circle of Friends
+|
+#Raise the population to 40 citizens
+#Build 10 Lawns
+|{{cost|exp}} 5,000
+|After [[Marble Fjord Quests#White Coats|<span style="color:#3A3A3A">White Coats</span>]]
+|-  
+|[[File:Target.png|40px|left]] The Friendship Tune
+|
+#Build 3 Targets
+#Build 3 Gongs
+|{{cost|exp}} 2,500
+|After [[Marble Fjord Quests#White Coats|<span style="color:#3A3A3A">White Coats</span>]]
+|- id="Stone House"
+|Stone House
+|
+#Stockpile {{cost|marble}} 2,200 Marble
+#Stockpile {{cost|cut stone}} 2,200 Cut Stone
+|{{cost|gold}} 3,000<br />{{cost|exp}} 2,000
+|After The Friendship Tune and [[Marble Fjord Quests#Circle of Friends|<span style="color:#3A3A3A">Circle of Friends</span>]]
+|- id="A Cozy Place to Live"
+|[[File:Cozy.place.to.live.quest.png|40px|left]] A Cozy Place to Live
+|
+#Find 10 Light Bulbs in the [[Mysterious Cave|Cave]] <br />''(Can be skipped using {{cost|gem}} 34)''
+#Find 3 Generators aboard the [[Pirate Ship]]<br />''(Can be skipped using {{cost|gem}} 13)''
+#Find 5 Wires in the [[Hotel]]<br />''(Can be skipped using {{cost|gem}} 17)''
+|{{cost|gold}} 4,000<br />{{cost|exp}} 4,000
+|After [[Marble Fjord Quests#Stone House|<span style="color:#3A3A3A">Stone House</span>]]
+|-
+|Sea Bounty
+|
+#Feed the [[Big Walrus]] 10 times
+|{{cost|gold}} 1,000<br />{{cost|exp}} 4,000 {{cost|coral}} 700
+|After [[Marble Fjord Quests#A Cozy Place to Live|<span style="color:#3A3A3A">A Cozy Place to Live</span>]]
+|-
+|Marble Dream
+|
+#Order 50 Deals ''(any deals)'' at the [[Fisherman's Shop]]
+|{{cost|food}} 2,000<br />{{cost|exp}} 10,000 {{cost|glass}} 1,000
+|After [[Marble Fjord Quests#A Cozy Place to Live|<span style="color:#3A3A3A">A Cozy Place to Live</span>]]
+|}
+
+==Additional Quest Chains==
+*[[April Fool's Update 2013]] - featuring new Totems ''(Limited)''
+*[[Friday Celebration#New Quests for Marble Fiord|Friday Celebration]] - featuring Swinosaurus ''(Permanent)''
+*[[Halloween Update 2013#New Quests! for Marble Fiord|Halloween Update 2013]] - featuring new land and the Walrus ''(Permanent)''
+*[[Legacy of the Moon Shamans]] - featuring the Moon Smithy and Sage Tower ''(Semi-Limited)''
+*[[Christmas Update 2013#New Quests! for Marble Fiord|Christmas Update 2013]] - featuring new resources {{cost|coal}} Coal and {{cost|polunarium}} Polunarium ''(Permanent)''
+*[[Easter Update 2014#New Quests! for Marble Fjord|Easter Update 2014]] - ''(New quest chains appear Permanent)''
+*[[Rainbow Update 2017]] - featuring new resources, new buildings and Cradle of the Winds. ''(Permanent)''
+[[Category:Quests]]
+[[Category:Marble Fjord]]

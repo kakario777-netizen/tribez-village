@@ -1,0 +1,151 @@
+'''Mansion.''' A spacious attic allows you to store supplies. Adds 2 villagers.
+<gallery width="250" orientation="[right]">
+MansionLevel1.png|right|Level 1
+MansionLevel2.png|right|Level 2
+MansionLevel3.png|right|Level 3
+MansionLevel4.png|right|Level 4
+MansionLevelElite.png|right|Elite
+MansionLevelExclusive.png|Exclusive
+</gallery>
+
+==Requirements==
+*[[Level]]: 23
+*[[Main Building]]: Level 7
+
+* {{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+** Find 5 exotic fruits in the bushes
+** Find 5 tablets by fulfilling [[wishes]] or collecting income from [[Cottage|Cottages]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:210px;" colspan=4|Build / Upgrade Cost
+! scope="col" style="width:135px;" colspan=3|Income
+! align=center scope="col" style="width:55px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 300
+|style="padding:6px 2px;"|{{cost|gold}} 1000
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 2px;"|{{cost|exp}} 150
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|{{cost|gem}} ??
+|-
+|align=center|2
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 400
+| style="padding:6px 2px;" |{{cost|cut stone}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 500
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 40
+|style="padding:6px 2px;"|{{cost|exp}} 150
+|
+|{{cost|gem}} 8
+|-
+|align=center|3
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 300
+|style="padding:6px 2px;"|{{cost|gold}} 800
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 60
+|style="padding:6px 2px;"|{{cost|exp}} 150
+|
+|{{cost|gem}} 8
+|-
+|align=center|4
+|align=right|2:40:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 300
+|style="padding:6px 2px;"|{{cost|gold}} 1000
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 2px;"|{{cost|exp}} 300
+|
+|{{cost|gem}} 6
+|}
+
+==Tax Income==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! align=center scope="col" style="width:110px;" colspan=2|{{cost|houseincome|35px}}
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+|align=center|1
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 100
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 60
+|{{cost|gold}} 25 /hr
+|-
+|align=center|2
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 200
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 90
+|{{cost|gold}} 50 /hr
+|-
+|align=center|3
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 300
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 120
+||{{cost|gold}} 75 /hr
+|-
+|align=center|4
+|align=right|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 400
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 150
+|{{cost|gold}} 100 /hr
+|-
+|colspan="9" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:200px;"|On Build / Upgrade
+! scope="col" style="width:200px;"|On Tax Collection
+|-
+|align=center|1
+|Parcel (30%), Horn (10%)
+|N/A
+|-
+|align=center|2
+|Parcel (30%), Horn (10%)
+|Parcel (30%), Horn (10%)
+|-
+|align=center|3
+|Parcel (30%), Horn (10%)
+|Parcel (30%), Horn (10%)
+|-
+|align=center|4
+|Parcel (30%), Horn (10%)
+|Parcel (30%), Horn (10%)
+|-
+|colspan="9" style="font-size:10px"|*'''Quest Item''' droprate % assumes related [[Quests|quest]] is '''ACTIVE''' and [[Bonuses|Spirit of Great Fortune]] is '''NOT''' active.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*Added exclusive version on 6.12.0 update.
+
+==Localization==
+{{l10n
+|en=Mansion
+|ru=Особняк
+|de=Großes Haus
+|fr=Demeure
+|es=Palacete
+|it=Casa signorile
+|zh={{tip|大厦|Dàshà}}
+|ko=맨션
+|ja=マンション
+|pt=Mansão
+}}
+[[Category:Houses]]

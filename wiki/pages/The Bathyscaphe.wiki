@@ -1,0 +1,490 @@
+<gallery>
+TheBathyscapheRegularResting.png|Regular - Resting
+TheBathyscapheEliteResting.png|Elite - Resting
+TheBathyscapheExclusive.png|Exclusive - Working
+</gallery>
+
+Send resources and get treasures using your bathyscaphe. The quests related to Bathyscaphe can be found [[Bathyscaphe Quests|here]].
+
+''Note: For information about the Outsider's Bathyscaphe (iron fish in [[Ancestors' Atoll]]), click [[Bathyscaphe|here]].''
+
+==Requirements==
+*[[Level]]: 15
+*[[Main Building]]: Level 3
+
+==Construction==
+Bathyscaphe is unlocked once you reach level 15. You will get a level 1 Bathyscaphe which has a total operation time of 10 hours. With each level of upgrade the operation time is extended by 15 minutes.
+
+The Elite Bathyscaphe yields 30% more income. The Exclusive Bathyscaphe yields 50% more income. The Bathyscaphe can be upgraded to Elite and Exclusive independent of the level upgrades.
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" align="center" |Level
+! colspan="4" scope="col" style="width:210px;" |Upgrade Cost
+|-
+|2
+|{{cost|star stone}} 15
+|{{cost|sun stone}} 15
+|{{cost|forest stone}} 15
+|-
+|3
+|{{cost|star stone}} 50
+|{{cost|sun stone}} 40
+|{{cost|forest stone}} 30
+|{{cost|mountain stone}} 10
+|-
+|4
+|{{cost|star stone}} 60
+|{{cost|sun stone}} 50
+|{{cost|forest stone}} 40
+|{{cost|ocean stone}} 10
+|-
+|5
+|{{cost|star stone}} 60
+|{{cost|forest stone}} 50
+|{{cost|ocean stone}} 20
+|{{cost|mountain stone}} 15
+|-
+|6
+|{{cost|star stone}} 90
+|{{cost|sun stone}} 90
+|{{cost|ocean stone}} 60
+|{{cost|mountain stone}} 30
+|-
+|15
+|{{cost|star stone}} 200
+|{{cost|sun stone}} 200
+|{{cost|ocean stone}} 200
+|{{cost|mountain stone}} 200
+|-
+|Elite
+| colspan="4" |{{cost|gem}} 60
+|-
+|Exclusive
+| colspan="4" |{{cost|gem}} 80
+|}
+
+==Treasure Hunt==
+Send resources and some workers to the bathyscaphe in order to dive several meters deep under the water. The amount and type of resources needed for each dive is random. However, it should not ask for resources that are not available at your level. However, it will ask for resources that are available at your level, but you have not yet built a building that produces it.
+
+After having got the treasure, your bathyscaphe will take a {{cost|time}} 01:00:00 break time. You can reduce this break time by spending up to 6 {{cost|gem}}. If you use gems to skip the time break, the bathyscaphe will find more treasures. After the break you can send more resources and workers to dive deeper. You can do this again until the end of the operation time or the end of the treasure hunt at which time the bathyscaphe will be reported as overheating and requires 14 hours to recover.
+
+The treasures that can be found using the Bathyscaphe are listed below.
+{| class="article-table"
+!Image
+!Name
+!Remarks
+|-
+|{{cost|star stone}}
+|Star Stone
+|Available once Bathyscaphe is unlocked
+|-
+|{{cost|sun stone}}
+|Sun Stone
+|Available once Bathyscaphe is unlocked
+|-
+|{{cost|forest stone}}
+|Forest Stone
+|Available once Bathyscaphe is unlocked
+|-
+|{{cost|mountain stone}}
+|Mountain Stone
+|Available once Bathyscaphe is unlocked
+|-
+|{{cost|ocean stone}}
+|Ocean Stone
+|Available once Bathyscaphe is unlocked
+|-
+|{{cost|stone of comfort}}
+|Stone of Comfort
+|Available upon appearance of [[Lady of the Seas]] restoration quests
+|-
+|{{cost|stone of duty}}
+|Stone of Duty
+|Available upon appearance of [[Lady of the Seas]] restoration quests
+|-
+|{{cost|stone of defense}}
+|Stone of Defense
+|Available upon appearance of [[Lady of the Seas]] restoration quests
+|-
+|{{cost|courage stone}}
+|Courage Stone
+|Available upon appearance of [[Lady of the Seas]] restoration quests
+|-
+|{{cost|knowledge stone}}
+|Knowledge Stone
+|Available upon appearance of [[Lady of the Seas]] restoration quests
+|-
+|{{cost|tenacity stone}}
+|Tenacity Stone
+|Available upon appearance of [[Lady of the Seas]] restoration quests
+|-
+|{{cost|resilience stone}}
+|Resilience Stone
+|Available after the appearance of [[Marble Fjord Quests#Magic Clearing|Magic Clearing]] quest in [[Marble Fjord]] (this quest appears after quests about the [[Cradle of the Winds|Cradle of the Wind]])
+|}
+
+The first 5 items in the above table are used for purchases in [[The Bathyscaphe#Underwater Lab|Underwater Lab]] and in the production of {{cost|nacre}}Nacre in the [[Nacre Factory]]. The rest of the stones are used to restore [[Lady of the Seas]], [[Athlantean Pantheon]] and territory purchases in all Islands.
+
+Watch for additional stones in the background (it is scrollable). Collect them by clicking/tapping on them. These additional free stones will regenerate when the Bathyscaphe is ready to dive another stage. When [[Athlantean Island]]s are accessible, items useful on the Athlantean Islands can also be found using the Bathyscaphe. These items include Sea Hearts, Sea Cups and other items.
+
+== Diving depths ==
+Different kinds of treasure chests can be found while diving.
+
+For some quests, you need to find certain number of specific kinds of treasures (''See [[Bathyscaphe Quests]]'') and some of these quests increase the depth of the dives you can do, i.e. the quest named "[[bathyscaphe Quests#Light in the Darkness|Light in the Darkness]]" open the stage 7.
+
+{| class="article-table"
+!Treasure
+!Name
+|-
+|[[File:Wooden.treasure.png|centre|thumb|54x54px]]
+|Sea Treasure
+(Stage 1-3)
+|-
+|[[File:Ocean.treasure.png|centre|thumb|48x48px]]
+|Ocean Treasure
+(Stage 4-5)
+|-
+|[[File:Wave.treasure.png|centre|thumb|60x60px]]
+|Wave Treasure
+(Stage 6-7)
+|-
+|[[File:Pirate.treasure.png|centre|thumb|60x60px]]
+|Pirate Treasure
+(Stage 8-9)
+|-
+|[[File:Captains.treasure.png|centre|thumb|60x60px]]
+|Captain's Treasure
+(Stage 10)
+|}
+==Underwater Lab==
+The treasures found using the Bathyscaphe can be traded for items, bonuses, or buildings in the [[Professor|Professor's]] Underwater Lab. This is also where you can look at how much treasure you have.
+
+Offers available:
+
+''Note: The offers and the price keep changing. Prices keep increasing as you level up. Any four of these offers will be available at a time.''
+{| class="article-table"
+! scope="col" width="125px" |Offers
+! scope="col" width="90" |Image
+! scope="col" width="120px" |Cost
+! scope="col" width="295px" |Benefit
+|-
+|[[Amber Workshop|Amber Eco Workshop]]
+|[[File:AmberWorkshopRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 220
+{{Cost|ocean stone}} 60
+
+{{Cost|sun stone}} 90
+
+{{Cost|mountain stone}} 90
+|Produces amber {{Cost|amber}} for food {{Cost|food}}.
+Need 5 {{Cost|worker}}
+
+Automatically dismantles 3 days after installation
+|-
+|Ancient Treasure
+|[[File:AncientTreasure.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 10 - 40
+{{Cost|forest stone}} 8 - 30
+
+{{Cost|sun stone}} 3 - 10
+
+{{Cost|ocean stone}} 3 - 10
+|Buying the Ancient Treasure gives any of these:[[File:AncientTreasure.benefits.png|thumb|200x200px|none]]
+
+''Note: The first item in the list is the '''Underwater Treasure'''. When placed, it grants'' {{Cost|happy}} ''250,'' {{Cost|exp}} ''250 and'' {{Cost|coin}} ''50,000!''
+|-
+|Precious Treasure
+|[[File:PreciousTreasure.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 18 - 50
+{{Cost|forest stone}} 11 - 30
+
+{{Cost|sun stone}} 14 - 40
+
+{{Cost|mountain stone}} 6 - 15
+|Buying the Precious Treasure give any of these:[[File:PreciousTreasure.benefits.png|none|thumb|200x200px]]
+
+''Note: The first item in the list is the '''Anchor'''. When placed, it grants'' {{Cost|happy}} ''100,'' {{Cost|exp}} ''100 and'' {{Cost|coin}} ''10,000!''
+|-
+|Sparkling Treasure
+|[[File:SparklingTreasure.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 11 - 30
+{{Cost|forest stone}} 22 - 60
+
+{{Cost|ocean stone}} 7 - 20
+
+{{Cost|mountain stone}} 7 - 20
+|Buying the Sparkling Treasure give any of these:[[File:SparklingTreasure.benefits.png|none|thumb|200x200px]]
+
+''Note: The first item in the list is the '''Master of the Seas''' statue. When placed, it grants'' {{Cost|happy}} ''60,''{{Cost|exp}} ''40,'' {{Cost|coral}} ''100 and '''Pipes of Victory'''!''
+|-
+|Ancient Ancestral Totem
+|[[File:AncientAncestralTotem.png|centre|thumb|81x81px]]
+|{{Cost|star stone}} 55 - 70
+
+{{Cost|forest stone}} 55 - 70
+
+{{Cost|sun stone}} 62 - 80
+
+{{Cost|mountain stone}} 15 - 20
+|Increases {{Cost|exp}} experience gained by 70% for 6 hours
+|-
+|Chronometer
+|[[File:Chronometer.png|centre|thumb|103x103px]]
+|{{Cost|star stone}} 40 - 110
+{{Cost|forest stone}} 29 - 80
+
+{{Cost|ocean stone}} 18 - 50
+
+{{Cost|mountain stone}} 11 - 30
+|Increases the speed of Dirigibles (Zeppelins) by 4 times for 96 hours
+|-
+|Eco Factory
+|[[File:EcoFactoryRegular.png|centre|thumb|67x67px]]
+|{{Cost|star stone}} ?? - 100
+{{Cost|forest stone}} ?? - 100
+
+{{Cost|sun stone}} ?? - 90
+
+{{Cost|mountain stone}} ?? - 40
+|Produces 300 {{Cost|paint}}''' '''paint every 3 hours for 3 days. Make the world brighter and cleaner.
+|-
+|Eco Foundry
+|[[File:EcoFoundryRegular.png|centre|thumb|83x83px]]
+|{{Cost|star stone}} ?? - 220
+{{Cost|forest stone}} ?? - 140
+
+{{Cost|sun stone}} ?? - 120
+
+{{Cost|ocean stone}} ?? - 40
+|Produces 100 {{Cost|copper}} copper every 3 hours for 3 days in state-of-the-art conditions.
+|-
+|Eco Lab
+|[[File:EcoLabRegular.png|centre|thumb|88x88px]]
+|{{Cost|forest stone}} ??- 70
+
+{{Cost|sun stone}} ??- 160
+
+{{Cost|ocean stone}} ??- 30
+
+{{Cost|mountain stone}} ??- 30
+|Produces 300 {{Cost|glass}} glass every 3 hours for 3 days in a fast and eco-friendly fashion!
+|-
+|Eco Lumber Mill
+|[[File:EcoLumberMillRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 28 - 110
+{{Cost|forest stone}} 18 - 70
+
+{{Cost|sun stone}} 20 - 80
+
+{{Cost|ocean stone}} 13 - 50
+|Produces {{Cost|lumber}} 300 every 3 hours for 3 days
+|-
+|[[Eco Marble Mill]]
+|[[File:EcoMarbleMillRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 108 - 140
+{{Cost|sun stone}} 85 - 110
+
+{{Cost|ocean stone}} 15 - 20
+
+{{Cost|mountain stone}} 39 - 50
+|Produces {{Cost|cut marble}} 300 every 3 hours for 3 days
+|-
+|Eco Smithy
+|[[File:EcoSmithyRegular.png|centre|thumb|65x65px]]
+|{{Cost|star stone}} ?? - 140
+{{Cost|sun stone}} ??- 120
+
+{{Cost|ocean stone}} ??- 70
+
+{{Cost|mountain stone}} ??- 40
+|Produces {{Cost|polunarium}} 300 every 3 hours for 3 days on the most ecofriendly equipment.
+|-
+|Eco Stone Mill
+|[[File:EcoStoneMillRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 29 - 80
+{{Cost|forest stone}} 18 - 50
+
+{{Cost|sun stone}} 22 - 60
+
+{{Cost|mountain stone}} 7 - 20
+|Produces {{Cost|cut stone}} 300 every 3 hours for 3 days
+|-
+|Eco Workshop
+|[[File:EcoWorkshopRegular.png|thumb|88x88px|centre]]
+|{{Cost|forest stone}} 61 - 110
+
+{{Cost|sun stone}} 66 - 120
+
+{{Cost|ocean stone}} 39 - 70
+
+{{Cost|mountain stone}} 28 - 50
+|Produces various competition items every 3 hours for 3 days
+|-
+|Experimental [[Bazaar]]
+|[[File:ExperimentalBazaarRegular.png|centre|thumb|80x80px]]
+|{{Cost|forest stone}} 150
+{{Cost|sun stone}} 80
+
+{{Cost|ocean stone}} 80
+
+{{Cost|mountain stone}} 80
+|Consumes gold to produce fishing kits, farming kits, dressing and seeds. Automatically dismantles 3 days after installation
+|-
+|Experimental [[Bulletin Board]]
+|[[File:ExperimentalBulletinBoardRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 55 - 220
+{{Cost|forest stone}} 30 - 120
+
+{{Cost|sun stone}} 13 - 50
+
+{{Cost|mountain stone}} 13 - 50
+|Produces {{Cost|worker}} hired workers after a while Automatically dismantles 3 days after installation
+|-
+|Experimental [[Grocery Store]]
+|[[File:ExperimentalGroceryStoreRegular.png|none|thumb|100x100px]]
+|{{Cost|star stone}} 140
+{{Cost|sun stone}} 100
+
+{{Cost|ocean stone}} 210
+
+{{Cost|mountain stone}} 60
+|The Store consumes resources to produce fishing kits, farming kits, dressing and seeds. Automatically dismantles 3 days after installation
+|-
+|Experimental Keymaker's Workshop
+|[[File:ExperimentalKeymakerWorkshopRegular.png|centre|thumb|80x80px]]
+|{{Cost|forest stone}} 55 - 77
+
+{{Cost|sun stone}} 55 - 92
+
+{{Cost|ocean stone}} 39 - 55
+
+{{Cost|mountain stone}} 22 - 31
+|Consumes resources to produce competition keys. Automatically dismantles 3 days after installation
+|-
+|Experimental [[Milkmans Hut|Milkman's House]]
+|[[File:ExperimentalMilkmansHouseRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} ?? - 110
+{{Cost|forest stone}} ?? - 60
+
+{{Cost|sun stone}} ?? - 90
+
+{{Cost|ocean stone}} ?? - 140
+|The Milkman's House consumes {{Cost|gold}} gold to produce {{Cost|milk}} milk. Automatically dismantles 3 days after installation.
+|-
+|Experimental [[Reserve Loom]]
+|[[File:ExperimentalReserveLoomRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} ?? - 110
+{{Cost|sun stone}} ??- 120
+
+{{Cost|ocean stone}} ??- 140
+
+{{Cost|mountain stone}} ??- 60
+|The Loom produces {{Cost|fabric}} fabric after a while without consuming anything. Automatically dismantles 3 days after installation.
+|-
+|Experimental [[Transformation Gate]]
+|[[File:TransformationGateRegular.jpg|centre|thumb|80x80px]]
+|{{Cost|star stone}} 110
+{{Cost|forest stone}} 100
+
+{{Cost|ocean stone}} 70
+
+{{Cost|mountain stone}} 40
+|The Experimental Transformation Gate offers one-hour deals which allow for the conversion of Snowflakes, Magma Balls, Clovers and Starfish into Ice Spheres, Sparks, Roses and Seashells, respectively.
+|-
+|Experimental [[Star Catcher|Stardust Catcher]]
+|[[File:ExperimentalStardustCatcherRegular.png|none|thumb|117x117px]]
+|{{Cost|star stone}} 180
+{{Cost|sun stone}} 140
+
+{{Cost|ocean stone}} 140
+
+{{Cost|mountain stone}} 80
+|The Cather produces starclay {{Cost|starclay}} after a while without consuming anything. Automatically dismantles 3 days after installation.
+|-
+|[[Sun Lamp|Experimental UV Lamp]]
+|[[File:ExperimentalUVLampRegular.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 79 - 169
+{{Cost|forest stone}} 43 - 92
+
+{{Cost|sun stone}} 43 - 92
+
+{{Cost|mountain stone}} 18 - 39
+|The UV lamp produces {{Cost|suntile}} sun tile after a while without consuming anything. Automatically dismantles after 3 days of operation.
+|-
+|Experimental [[Volcano of Fate]]
+|[[File:ExperimentalVolcanoOfFateRegular.png|none|thumb|100x100px]]
+|{{Cost|forest stone}} 100
+{{Cost|sun stone}} 240
+
+{{Cost|ocean stone}} 80
+
+{{Cost|mountain stone}} 60
+|The Volcano produces {{Cost|lavaglass}} Lava Glass without consuming anything. It automatically dismantles after 3 days after installation.
+Produces 80 {{Cost|lavaglass}} Lava Glass every 3 hours
+|-
+|Golden Calf
+|[[File:GoldenCalf.png|none|thumb|100x100px]]
+|{{Cost|star stone}} 70
+{{Cost|forest stone}} 90
+
+{{Cost|ocean stone}} 40
+
+{{Cost|mountain stone}} 20
+|Increase income from all businesses by 60% for 8 hours.
+|-
+|Magic Crucible
+|[[File:MagicCrucible.png|centre|thumb|77x77px]]
+|{{Cost|star stone}} ??- 70
+{{Cost|forest stone}} ?? - 80
+
+{{Cost|sun stone}} ??- 70
+
+{{Cost|ocean stone}} ??- 50
+|Increases income from the Laboratory and the Foundry by 70% for 48 hours.
+|-
+|Spirit of Rich Gathering/Haul
+|[[File:SpiritOfRichGathering.png|centre|thumb|80x80px]]
+|{{Cost|star stone}} 18 - 70
+{{Cost|forest stone}} 18 - 70
+
+{{Cost|sun stone}} 15 - 60
+
+{{Cost|ocean stone}} 10 - 40
+|Increases the production of resources and {{Cost|coin}} gold by 75% for 48 hours
+|-
+|Sweet Eco Villa
+|[[File:SweetEcoVillaRegular.png|centre|thumb|83x83px]]
+|{{Cost|forest stone}} 110
+{{Cost|sun stone}} 120
+
+{{Cost|ocean stone}} 70
+
+{{Cost|mountain stone}} 40
+|Produces {{Cost|food}} 300 every 3 hours for 3 days. Fast and tasty!
+|}
+
+=== Localization for Underwater Lab ===
+{{L10n|en = Underwater Lab|fr = Labo sous-marin|de=Unterwasserlabor}}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}}
+*The overall amount of treasure found increases roughly linear with depth. So the 10th stage has about 10x as much as the first stage. Further, some items like the stone tablets are much more likely to be found at greater depths.
+*The 2018 Jewel Update added three more treasures which can be obtained in dives: {{cost|courage stone}} Courage Stone, {{cost|knowledge stone}} Knowledge Stone, and {{cost|tenacity stone}} Tenacity Stone.
+
+==Localization==
+{{l10n
+|en=Bathyscaphe
+|ru=
+|de=Tauchkapsel
+|fr=Bathyscaphe
+|es=
+|it=
+|zh=
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Island of the Ancients]]
+[[Category:Wonder]]
+[[Category:The Bathyscaphe]]

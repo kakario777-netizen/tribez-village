@@ -1,0 +1,473 @@
+[[File:christmas.update.2013.splash.screen.png|center|670px]]
+''Available for Android Dec 19th 2013, v1.57''
+[[File:christmas.update.2013.game.icon.png|140px|right]]
+
+==Introduction==
+*Android launch on 12.19.13 with {{cost|time}} 14 Day Duration '''''(ENDED)'''''
+**Apparently the Ice Keys are still obtainable by searching the [[Mysterious Cave|caves]] on {{cost|island1|25px}}{{cost|island2|25px}} {{cost|island3|25px}} {{cost|island4|25px}} also, the Tools needed to battle the Dino-Snowman will still drop from their respective points.
+*Accomplish new exciting quests and decorate your village with the funny buildings!<br />There's a snowmen contest on the Winter glade! Participate in the competition by building a huge Dino-snowman and collect Snowflakes! Invite your neighbours to help you! Visit your neighbours to assist them in building snowmen to earn even more Snowflakes!<br />New items in store! Collect Snowflakes and build wonderful winter decorations!<br />Dress up the Christmas tree in time and get presents from Father Frost!<br />Spirits of Heaven sent unprecedented new resources - Coal and Polunarium! Help the villagers use them to build new fantastic buildings!<br />Fight the fire together with your natives, create new factories, homes, entertainment centers, and decorations!
+*Father Frost: "Chief! In honor of the holiday of Winter and the New Year the islanders are going to appease the Great Spirits!
+
+==What's New!==
+*New Ice Dino tab in the Map menu and in the Backpack ''(storage)'' menu
+*New [[NPCs]] - Father Frost and Akugum
+*[[Main Building]] now upgradable to Level 13
+*New Resources: {{cost|coal}} Coal and {{cost|polunarium}} Polunarium
+*New Currency: Snowflakes, Ice Dinos, and Ice Keys
+*New [[Houses|House]]: [[Rock House]]
+*New [[Production|Resource Production]]: [[Coal Workshop]] and [[Polunarium Foundry]]
+*New [[Trade]] Building: [[Dino Coaster]]
+*New [[Social]] Building: [[Fire Station]]
+*New [[Decos|Decorations]]: Globamid, Dino Snowman, Holiday Arc, Deer Statue, Gingerbread Man, Snow Fortress, Frozen Throne, Ice Rink, Water Pump, Fire Bell, and Blacksmith Statue
+*5 New [[Achievements]]: "Single-handed", "First Among Equals", "Life of the Party", "Winter Joy", and "Snow Lord"
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:50px;"|Image
+! scope="col" style="width:300px;"|New Items for Winter Glade Contest*
+! scope="col" style="width:150px;"|Where to Find
+! scope="col" style="width:125px;"|Damage Points
+|-
+|
+|Shovel
+|[[Patch]]
+|1
+|-
+|
+|Mittens
+|[[Nice Hut]]
+|2
+|-
+|
+|Snow Sculpting Tool
+|[[House]]
+|3
+|-
+|
+|Snowballer
+|[[Mysterious Cave]]
+|4
+|-
+|
+|Bucket
+|[[Airplane]]
+|5
+|-
+|colspan="4" style="font-size:10px"|*Note: These 5 items for the Winter Glade Contest are only available to drop on the {{cost|island1|20px}} [[Island of the Ancients]]
+|}
+
+==New ''Holiday*'' Quests! for [[Island of the Ancients]]==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="345px"|Requirements to Complete
+! scope="col" width="75px"|Rewards
+! scope="col" width="115px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Winter.joy.quest.png|left|40px]] Winter Symbol
+|
+#Build a Dino-Snowman
+|{{cost|gold}} 3,000<br />{{cost|exp}} 500
+|Launch of Winter Event
+|-
+|[[File:Lets.go.for.a.ride.quest.png|40px|left]] Let's Go for a Ride
+|
+#Find 4 Planks of mahogany in the [[Quarry]]
+#Find 4 pairs of Skis in the [[Ancient Bar]]
+#Find 4 Pillows in the [[Forester's Hut]]
+|{{cost|gold}} 150<br />{{cost|exp}} 100
+|Launch of Winter Event
+|-
+|[[File:Holiday.ring.quest.png|left|40px]] Holiday Ring
+|
+#Find 5 bells on the [[Patch|Patches]]
+#Find 4 buckets of Red Paint in the [[Ancient Bar]]*<br />*''(Find Arrow points to the [[Mysterious Cave|Cave]])''
+|{{cost|gold}} 100<br />{{cost|exp}} 100
+|Launch of Winter Event
+|-
+|[[File:Berry.bush.quest.png|left|40px]] Berry Garland
+|
+#Gather food from a [[Berry Bush]] 5 times<br />''(in-game dialog says 2, but its 5)''
+|{{cost|gold}} 350<br />{{cost|food}} 20<br />{{cost|exp}} 80
+|Launch of Winter Event
+|-
+|[[File:Patch.quest.png|left|40px]] Wonder-Tree
+|
+#Plant 5 Wheat [[Patch|Patches]]
+#Order 5 Quick Deals in the [[Forester's Hut]]
+|{{cost|gold}} 1,000<br />{{cost|exp}} 150<br /><span title="New Year Tree">[[File:New.year.tree.quest.png|left|40px]] 1</span>
+|After Berry Garland
+|-
+|Snow Decorations
+|
+#Build 3 Globamids
+#Build a Deer Statue
+|{{cost|gold}} 500<br />{{cost|exp}} 100
+|After Wonder-Tree
+|-
+|[[File:Bench.png|40px|left]] Holiday Flowerbeds
+|
+#Build 2 Benches
+#Build 4 Flowerbeds
+#Build 3 Braziers
+|{{cost|exp}} 100<br />{{cost|marble}} 20<br />{{cost|brick}} 20
+|After Wonder-Tree
+|-
+|[[File:Cafeteria.satisfy.wishes.quest.png|left|40px]] Eat and Drink
+|
+#Satisfy 15 [[Wish|wishes]] at the [[Cafeteria]]
+#Satisfy 15 [[Wish|wishes]] at the [[Ancient Bar]]
+#Build 3 Festive Flashlights
+|{{cost|gold}} 500<br />{{cost|exp}} 100
+|After Holiday Flowerbeds
+|-
+|Winter is coming
+|
+#Find 4 Shovels on the [[Patch]]
+#Find 3 Mittens in [[Nice Hut]]
+#Find a Bucket in the [[Airplane]]
+|{{cost|gold}} 350<br />{{cost|exp}} 150
+|After Let's Go for a Ride and Holiday Ring
+|-
+|Wonders are nearby
+|
+#Find 3 Snow-Ballers in the [[Mysterious Cave|Cave]]
+#Find 3 sculpting tools in the [[Houses]]
+|{{cost|gold}} 300<br />{{cost|exp}} 150
+|After Let's Go for a Ride and Holiday Ring
+|-
+|[[File:Ancient.bar.quest.png|left|40px]] Fizzy Fun
+|
+#Order 5 long-term deals in [[Ancient Bar]]
+#Fulfill 15 wishes at the [[Ancient Bar]]
+|{{cost|exp}} 250<br /><span title="Snowhut">[[File:Snowhut.quest.png|30px]] 1</span>
+|After Let's Go for a Ride and Holiday Ring
+|-
+|Ice Troubles
+|
+#Find 5 Ice Keys in the Snow Hut<br />{{cost|time}} 2:00:00 {{cost|food}} 40 {{cost|gold}} 100 {{cost|worker}} 2
+|{{cost|gold}} 250<br />{{cost|exp}} 150
+|After Fizzy Fun
+|-
+|Wonder-Tree<br />''(pt.1)''
+|
+#Decorate the New Year Tree<br />''Cost:'' {{cost|time}} 3:00:00 {{cost|worker}} 3<br />''(1 Wreath, 1 Garland, 1 Ice Dino)'' 
+|{{cost|gold}} 250<br />{{cost|exp}} 250
+|After Fizzy Fun
+|-
+|Holiday Decorations
+|
+#Find 1 New-Year wreath in the Surprise-Gift
+#Find 1 New-Year garland in the Surprise-Gift
+#To find the Ice Dino, build the Dino-Snowman
+|{{cost|gold}} 350<br />{{cost|exp}} 150
+|After Fizzy Fun
+|-
+|Celebrations' Spirit<br />''(pt.2)''
+|
+#Decorate the New Year Tree<br />''Cost:'' {{cost|time}} 3:20:00 {{cost|worker}} 3<br />''(2 Wreath, 3 Globes, 1 Ice Dino)'' 
+|{{cost|gold}} 400<br />{{cost|exp}} 200
+|After Wonder-Tree ''(pt.1)''
+|-
+|New-Year Spirit
+|
+#Find 3 New-Year globes in the Surprise-Gift
+#To find the Ice Dino, build the Dino-Snowman
+#Find 2 New-Year wreath in the Surprise-Gift 
+|{{cost|gold}} 300<br />{{cost|exp}} 250
+|After Wonder-Tree ''(pt.1)''
+|-
+|Celebrations for everyone
+|
+#Build 2 fireplace
+#Build 4 festive candles
+#Build 3 New-Year gifts
+|{{cost|exp}} 100<br />{{cost|lumber}} 20 <br />{{cost|brick}} 30
+|After Wonder-Tree ''(pt.1)''
+|-
+|colspan="6" style="font-size:10px;"|*This ''Holiday'' event quest chain is incomplete.
+|}
+
+==New Quests! for [[Island of the Ancients]] {{cost|island1|30px}} ==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="165px"|Quest Title
+! scope="col" width="345px"|Requirements to Complete
+! scope="col" width="75px"|Rewards
+! scope="col" width="115px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Piedmont.lands.visit.quest.png|40px|left]] Secrets of Polunarium
+|
+#Visit the [[Piedmont Lands]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 400
+|After Christmas Update & chasing away the [[Giant Octopus]]
+|-
+|[[File:Bushes.clearing.quest.png|left|40px]] Gain Favor
+|
+#Clear out 20 Bushes to gain the Great Protection Spirit's Favor
+|{{cost|exp}} 150<br /><span title="Great Spirit Totem">[[File:Great.protection.spirit.totem.png|30px]] 1</span>
+|After Christmas Update
+|-
+|[[File:Coal.workshop.quest.png|40px|left]] A New Workshop
+|
+#Build a [[Coal Workshop]]
+#Upgrade the [[Coal Workshop]] to Level 4
+#Order 10 Long-Term Deals at the [[Coal Workshop]]
+|{{cost|exp}} 800<br />{{cost|copper}} 100
+|After Visiting Piedmont Lands
+|-
+|[[File:Fire.station.quest.png|left|40px]] No Burn
+|
+#Build a [[Fire Station]]
+#Order 20 Quick Deals at the [[Fire Station]]
+|{{cost|exp}} 850<br />{{cost|sand}} 200
+|After 10 Long-Deals at [[Coal Workshop]]
+|-
+|[[File:Water.pump.png|40px|left]] Firefighting Protection
+|
+#Build 3 Water Pumps
+#Build a Fire Bell
+|{{cost|exp}} 700<br />{{cost|glass}} 100<br />{{cost|paint}} 50
+|After 10 Long-Deals at [[Coal Workshop]]
+|-
+|[[File:Rock.house.quest.png|40px]] Rock House
+|
+#Build a [[Rock House]]
+#Upgrade the [[Rock House]] to Level 4
+#Stockpile {{cost|pol}} 3,000 Polunarium
+|{{cost|exp}} 1,000<br />{{cost|marble}} 100<br />{{cost|marblepro}} 100
+|After 10 Long-Deals at [[Coal Workshop]]
+|-
+|[[File:Dino.coaster.quest.png|left|40px]] Attractions!
+|
+#Build a [[Dino Coaster]]
+#Upgrade the [[Dino Coaster]] to Level 4
+#Order 10 long-term Deals at the [[Dino Coaster]]
+|{{cost|exp}} 1,200<br />{{cost|paint}} 100
+|After Rock House
+|}
+
+==New Quests! for [[Marble Fiord|Marble Fjord]] {{cost|island2|30px}} ==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="195px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="75px"|Rewards
+! scope="col" width="115px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Piedmont.lands.visit.quest.png|40px|left]] Secrets of Polunarium
+|
+#Visit the [[Piedmont Lands]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 400
+|After Christmas Update and restoring Coliseum
+|-
+|[[File:Coal.workshop.snow.quest.png|left|40px]] Strategic Reserve
+|
+#Build a [[Coal Workshop]]
+#Stockpile {{cost|coal}} 1,000 Coal
+#Stockpile {{cost|pol}} 3,000 Polunarium
+|{{cost|gold}} 5,000<br />{{cost|exp}} 1,000
+|After Visiting Piedmont Lands
+|-
+|[[File:Rock.house.snow.quest.png|left|40px]] Fear No Blizzard
+|
+#Build 3 [[Rock House|Rock Houses]]
+#Upgrade 3 [[Rock House|Rock Houses]] to Level 4
+|{{cost|exp}} 700<br />{{cost|marble}} 100<br />{{cost|marblepro}} 50
+|After Visiting Piedmont Lands
+|-
+|[[File:Fire.station.quest.png|left|40px]] Nick of Time
+|
+#Build a [[Fire Station]]
+#Build 3 Water Pumps
+#Make a Fire Bell
+|{{cost|exp}} 800<br />{{cost|paint}} 100
+|After Strategic Reserve
+|-
+|[[File:Dino.coaster.quest.png|left|40px]] Fun Coolness
+|
+#Build 2 [[Dino Coaster|Dino Coasters]]
+#Upgrade 2 [[Dino Coaster|Dino Coasters]] to Level 4
+#Order 10 Long-term Deals at the [[Dino Coaster]]
+|{{cost|exp}} 1,100<br />{{cost|coral}} 100<br />{{cost|glass}} 50
+|After Strategic Reserve
+|}
+
+==New Quests! for [[Mystery Shore]] {{cost|island3|30px}}==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="195px"|Quest Title
+! scope="col" width="315px"|Requirements to Complete
+! scope="col" width="75px"|Rewards
+! scope="col" width="115px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Piedmont.lands.visit.quest.png|40px|left]] Secrets of Polunarium
+|
+#Visit the [[Piedmont Lands]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 400
+|After Christmas Update
+|-
+|[[File:Fire.station.quest.png|40px|left]] Fire Alarm
+|
+#Build a [[Fire Station]]
+#Build 3 Water Pumps
+#Build a Fire Bell
+|{{cost|exp}} 700<br />{{cost|glass}} 100<br />{{cost|paint}} 50
+|After Visiting [[Piedmont Lands]]
+|-
+|[[File:Rock.house.quest.png|left|40px]] Cool Houses
+|
+#Build 3 [[Rock House|Rock Houses]]
+#Upgrade 3 [[Rock House|Rock Houses]] to Level 4
+#Build a [[Coal Workshop]]
+|{{cost|exp}} 1,000<br />{{cost|lumber}} 100<br />{{cost|brick}} 100
+|After Visiting [[Piedmont Lands]]
+|-
+|[[File:Dino.coaster.quest.png|left|40px]] Attractions!
+|
+#Build 2 [[Dino Coaster|Dino Coasters]]
+#Upgrade 2 [[Dino Coaster]] to Level 4
+#Order 10 long-term Deals at the [[Dino Coaster]]
+|{{cost|exp}} 1,100<br />{{cost|paint}} 100
+|After Cool Houses
+|}
+
+==New Quests! for [[Piedmont Lands]] {{cost|island7|30px}}==
+{| border="0" cellpadding="1" cellspacing="1" class="article-table article-table-selected" style="width: 700px;"
+|-
+! scope="col" width="155px"|Quest Title
+! scope="col" width="355px"|Requirements to Complete
+! scope="col" width="80px"|Rewards
+! scope="col" width="110px"|When it Appears
+|-
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|<!-- this space intentionally left blank -->
+|-
+|[[File:Coal.workshop.quest.png|left|40px]] Expert Advice
+|
+#Build a [[Coal Workshop]]
+|{{cost|exp}} 750<br />{{cost|copper}} 100
+|After Christmas Update
+|-
+|[[File:Working.with.coal.quest.png|40px|left]] Working with Coal
+|
+#Find 3 Fire Irons in the [[Restaurant]]
+#Find 6 Bellows in the [[Laboratory]]
+|{{cost|gold}} 5,000<br />{{cost|exp}} 800
+|After Christmas Update
+|-
+|[[File:Hot.fuel.quest.png|left|40px]] Hot Fuel
+|
+#Stockpile {{cost|coal}} 3,000 Coal
+#Order 10 Long-Term Deals at the [[Coal Workshop]]
+#Upgrade 2 [[Coal Workshop|Coal Workshops]] to level 4
+|{{cost|exp}} 700<br />{{cost|copper}} 100
+|After Expert Advice
+|-
+|[[File:Fire.station.quest.png|left|40px]] Firefighters
+|
+#Build a [[Fire Station]]
+|{{cost|exp}} 600<br />{{cost|glass}} 50<br />{{cost|paint}} 50
+|After Expert Advice
+|-
+|[[File:The.bravest.quest.png|left|40px]] The Bravest
+|
+#Find 8 Firefighter's Helmets in the [[Laundromat]]
+|{{cost|gold}} 3,000<br />{{cost|exp}} 1,000
+|After Expert Advice
+|-
+|[[File:Fire.station.quest.png|40px|left]] Preventing Danger
+|
+#Order 20 Quick Deals at the [[Fire Station]]
+|{{cost|exp}} 650<br />{{cost|sand}} 100
+|After building the [[Fire Station]]
+|-
+|[[File:Polunarium.foundry.quest.png|40px|left]] The Dream Workshop
+|
+#Build a [[Polunarium Foundry]]
+|{{cost|exp}} 1,200<br />{{cost|copper}} 100
+|After Hot Fuel
+|-
+|[[File:Protection.from.fire.quest.png|40px|left]] Protection from Fire
+|
+#Find 5 Caster's Gaunlets in the [[Foundry]]*<br />*''(Find Arrow points to [[Marble Processing Mill]])''
+#Find 5 Caster's Aprons in the [[Paint Factory]]
+#Find 3 Caster's Hoods in the [[Ghost Lair]]
+|{{cost|gold}} 6,000<br />{{cost|exp}} 1,000
+|After Hot Fuel
+|-
+|[[File:Polunarium.foundry.quest.png|40px|left]] Tears of the Moon
+|
+#Upgrade 2 [[Polunarium Foundry|Polunarium Foundries]] to level 4
+#Order 10 Long-term Deals at the [[Polunarium Foundry]]
+#Stockpile {{cost|pol}} 3,000 Polunarium
+|{{cost|exp}} 700<br />{{cost|sand}} 50 <br />{{cost|copper}} 50
+|After The Dream Workshop
+|-
+|[[File:Dino.coaster.quest.png|40px|left]] New Entertainment
+|
+#Build a [[Dino Coaster]]
+|{{cost|exp}} 1,300<br />{{cost|paint}} 150
+|After The Dream Workshop
+|-
+|[[File:Lucrative.business.quest.png|40px|left]] A Lucrative Business
+|
+#Find 3 Ticket Punches in the [[Hotel]]
+#Find 6 Attration Tickets in the [[Subway Cart]]
+|{{cost|gold}} 10,000<br />{{cost|exp}} 1,250
+|After The Dream Workshop
+|-
+|[[File:Water.pump.png|40px|left]] Useful Decorations
+|
+#Build 5 Water Pumps
+#Build 3 Fire Bells
+|{{cost|exp}} 900
+|After Tears of the Moon
+|-
+|[[File:Rock.house.quest.png|40px|left]] Modern Houses
+|
+#Build 3 [[Rock House|Rock Houses]]
+#Upgrade 3 [[Rock House|Rock Houses]] to level 4
+|{{cost|exp}} 1,300 <br />{{cost|paint}} 120
+|After Tears of the Moon
+|-
+|[[File:Dino.coaster.quest.png|40px|left]] Maximize Capital
+|
+#Upgrade 2 [[Dino Coaster|Dino Coasters]] to level 4 
+#Order 15 Long-term Deals at the [[Dino Coaster]]
+|{{cost|exp}} 800<br />{{cost|glass}} 150
+|After Entertainment
+|}
+
+==In Game Dialogue==
+''Father Frost'' : Chief! In honor of the holiday of Winter and the New Year the islanders are going to appease the Great Spirits!<br/>
+''Father Frost'' : It's not a proper holiday without the help of the Wise One!<br/>
+''Father Frost'' : Help us build a Dino-snowman Chief! It will become the symbol of the holiday and the Spirits will generously reward your Village!<br/>
+''Father Frost'' : HO ho ho! I should introduce myself! I am Grandfather New Year! Season's Greetings to you, Chief!<br/>
+
+
+==Trivia==
+*This update will require new downloads from the GI server for each island.
+[[Category:Update]]
+[[Category:Quests]]

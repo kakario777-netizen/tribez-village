@@ -1,0 +1,46 @@
+'''Idol''', or totem fog, is used to remove the fog of a specific area.
+[[File:Idol.jpg|right|300px]]
+
+==Introduction==
+*A pillar with the crystal ball on top is available on
+**[[Island of the Ancients]] by the waterfalls (38, 58) in the bottom left expansion beside the fog (70, 21)
+**[[Marble Fiord]] in the south, came with new expansion.
+**[[Murlod Island]]  in many expansion territories
+**[[Alien Shore]] in many expansion territories
+**[[Piedmont Lands]] in the bottom left expansion (26, 49)
+*These pillars are used to remove the fog near them.
+
+==Requirements==
+*[[Level]]: 1
+*[[Main Building]] Level: 1
+*Used in Quests
+*Starts off with needing to expand to the area.
+**Island of the Ancients
+***{{tip|Area 21|Idol Area}}: {{cost|gold}} 5,500,000
+***{{tip|Area 22|Portal Area}}: {{cost|gold}} 6,500,000
+*Restore: {{cost|time}} 12:00:00 {{cost|food}} 500 {{cost|coral}} 200 {{cost|gold}} 10000 {{cost|worker}} 5 - {{cost|speed up}} Speed up! {{cost|gem}} 36
+
+==Quests==
+*
+
+==Trivia==
+*Size: {{size|1x1}}
+*Can be found on: {{cost|island1|50px}} {{cost|island2|50px}} {{cost|island3|50px}} {{cost|island4|50px}} {{cost|island5|50px}} {{cost|island6|50px}} {{cost|island7|50px}} {{cost|island8|50px}} {{cost|island9|50px}}
+*This unit is not movable.
+*Also known as totem fog.
+*Once restored, the orb will glow a brilliant blue.
+
+==Localization==
+{{l10n
+|en=Idol
+|ru={{tip|Идол|Idol}}
+|de=Götze
+|fr=Idole
+|es=Ídolo
+|it=Idolo
+|zh={{tip|雕像|Diāoxiàng}}
+|ko={{tip|우상|Usang}}
+|ja={{tip|偶像|Gūzō}}
+|pt=Ídolo
+}}
+[[Category:Basic Monument]]

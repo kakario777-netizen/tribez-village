@@ -1,0 +1,997 @@
+==House Tax Quickview==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|colspan="9" style="font-size:10px"|*'''Earn Rate''' /hr assumes perfect collection. (excludes collection time)
+|}
+====[[Hut]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:140px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:Hut lvl2-4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|2:00
+|align=left|
+
+{{cost|gold}} 4 {{cost|exp}} 1
+|align=left|
+{{cost|gold}} 120 /hr {{cost|exp}} 30 /hr
+|-
+|align=center|2
+|align=right|2:00
+|align=left|{{cost|gold}} 9 {{cost|exp}} 2
+|align=left|{{cost|gold}} 270 /hr {{cost|exp}} 60 /hr
+|-
+|align=center|3
+|align=right|2:00
+|align=left|{{cost|gold}} 12 {{cost|exp}} 3
+|align=left|{{cost|gold}} 360 /hr {{cost|exp}} 90 /hr
+|-
+|align=center|4
+|align=right|2:00
+|align=left|{{cost|gold}} 15 {{cost|exp}} 4
+|align=left|{{cost|gold}} 450 /hr {{cost|exp}} 120 /hr
+|}
+
+====[[Nice Hut]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:Nice Hut lvl 4-2.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|6:00
+|align=left|{{cost|gold}} 10 {{cost|exp}} 4
+|align=left|{{cost|gold}} 100 /hr
+|-
+|align=center|2
+|align=right|6:00
+|align=left|{{cost|gold}} 20 {{cost|exp}} 7
+|align=left|{{cost|gold}} 200 /hr
+|-
+|align=center|3
+|align=right|6:00
+|align=left|{{cost|gold}} 30 {{cost|exp}} 10
+|align=left|{{cost|gold}} 300 /hr
+|-
+|align=center|4
+|align=right|6:00
+|align=left|{{cost|gold}} 40 {{cost|exp}} 12
+|align=left|{{cost|gold}} 400 /hr
+|}
+====[[House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:HouseLevel4.png|centre|thumb|100x100px]]
+|align=center|1
+|align=right|30:00
+|align=left|{{cost|gold}} 30 {{cost|exp}} 10
+|align=left|{{cost|gold}} 60 /hr
+|-
+|align=center|2
+|align=right|30:00
+|align=left|{{cost|gold}} 60 {{cost|exp}} 15
+|align=left|{{cost|gold}} 120 /hr
+|-
+|align=center|3
+|align=right|30:00
+|align=left|{{cost|gold}} 90 {{cost|exp}} 20
+|align=left|{{cost|gold}} 180 /hr
+|-
+|align=center|4
+|align=right|30:00
+|align=left|{{cost|gold}} 120 {{cost|exp}} 25
+|align=left|{{cost|gold}} 240 /hr
+|}
+====[[Cozy House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:CozyHouseLevel4.png|centre|thumb|100x100px]]
+|align=center|1
+|align=right|1:00:00
+|align=left|{{cost|gold}} 50 {{cost|exp}} 20
+|align=left|{{cost|gold}} 50 /hr
+|-
+|align=center|2
+|align=right|1:00:00
+|align=left|{{cost|gold}} 100 {{cost|exp}} 30
+|align=left|{{cost|gold}} 100 /hr
+|-
+|align=center|3
+|align=right|1:00:00
+|align=left|{{cost|gold}} 150 {{cost|exp}} 40
+|align=left|{{cost|gold}} 150 /hr
+|-
+|align=center|4
+|align=right|1:00:00
+|align=left|{{cost|gold}} 200 {{cost|exp}} 50
+|align=left|{{cost|gold}} 200 /hr
+|}
+
+==== [[Sun House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:SunHouseLevel4.png|centre|thumb|100x100px]]
+|1
+|2.00.00
+|{{cost|gold}} 70 {{cost|exp}} ??
+|{{cost|gold}} 35 /hr
+|-
+|2
+|2.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ??? /hr
+|-
+|3
+|2.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ??? /hr
+|-
+|4
+|2.00.00
+|{{cost|gold}} 300 {{cost|exp}} ??
+|{{cost|gold}} 150 /hr
+|}
+
+====[[Expensive House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:ExpensiveHouseLevel4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|1:30:00
+|align=left|{{cost|gold}} 80 {{cost|exp}} 40
+|align=left|{{cost|gold}} 53 /hr
+|-
+|align=center|2
+|align=right|1:30:00
+|align=left|{{cost|gold}} 150 {{cost|exp}} 80
+|align=left|{{cost|gold}} 100 /hr
+|-
+|align=center|3
+|align=right|1:30:00
+| align="left" |{{cost|gold}} 250 {{cost|exp}}110
+|align=left|{{cost|gold}} 166 /hr
+|-
+|align=center|4
+|align=right|1:30:00
+| align="left" |{{cost|gold}} 350 {{cost|exp}}150
+|align=left|{{cost|gold}} 233 /hr
+|}
+====[[Cottage]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:Cottage lvl4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|2:00:00
+|align=left|{{cost|gold}} 70 {{cost|exp}} 40
+|align=left|{{cost|gold}} 35 /hr
+|-
+|align=center|2
+|align=right|2:00:00
+|align=left|{{cost|gold}} 120 {{cost|exp}} 70
+|align=left|{{cost|gold}} 60 /hr
+|-
+|align=center|3
+|align=right|2:00:00
+|align=left|{{cost|gold}} 200 {{cost|exp}} 90
+|align=left|{{cost|gold}} 100 /hr
+|-
+|align=center|4
+|align=right|2:00:00
+|align=left|{{cost|gold}} 300 {{cost|exp}} 110
+|align=left|{{cost|gold}} 150 /hr
+|}
+
+==== [[Antique House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+! rowspan="4" |[[File:AntiqueHouseLevel4.png|centre|thumb|101x101px]]
+|1
+|30.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ??? /hr
+|-
+|2
+|30.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ??? /hr
+|-
+|3
+|30.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ??? /hr
+|-
+|4
+|30.00
+|{{cost|gold}} 500 {{cost|exp}} ??
+|{{cost|gold}} 1000 /hr
+|}
+
+==== [[Rainbow House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:RainbowHouseLevel4.png|centre|thumb|155x155px]]
+|1
+|3.00.00
+|{{cost|gold}} 120 {{cost|exp}} 50
+|{{cost|gold}} 40 /hr
+|-
+|2
+|3.00.00
+|{{cost|gold}} 175 {{cost|exp}} 75
+|{{cost|gold}} 58 /hr
+|-
+|3
+|3.00.00
+|{{cost|gold}} 330 {{cost|exp}} 85
+|{{cost|gold}} 110 /hr
+|-
+|4
+|3.00.00
+|{{cost|gold}} 480 {{cost|exp}} 100
+|{{cost|gold}} 160 /hr
+|}
+
+====[[Mansion]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:Mansion Lvl4.jpg|centre|thumb|103x103px]]
+|align=center|1
+|align=right|4:00:00
+|align=left|{{cost|gold}} 100 {{cost|exp}} 60
+|align=left|{{cost|gold}} 25 /hr
+|-
+|align=center|2
+|align=right|4:00:00
+|align=left|{{cost|gold}} 200 {{cost|exp}} 90
+|align=left|{{cost|gold}} 50 /hr
+|-
+|align=center|3
+|align=right|4:00:00
+|align=left|{{cost|gold}} 300 {{cost|exp}} 120
+|align=left|{{cost|gold}} 75 /hr
+|-
+|align=center|4
+|align=right|4:00:00
+|align=left|{{cost|gold}} 400 {{cost|exp}} 150
+|align=left|{{cost|gold}} 100 /hr
+|}
+
+==== [[Crystalline House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:CrystallineHouseLevel4.png|centre|thumb|111x111px]]
+|1
+|4.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|4.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|4.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|4.00.00
+|{{cost|gold}} 650 {{cost|exp}} ??
+|{{cost|gold}} 162.5 /hr
+|}
+
+==== [[Pagoda]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+|[[File:PagodaLevel1.jpg|centre|thumb|130x130px]]
+|1
+|0.30.00
+|600 gold
+|1200/hr
+|}
+
+====[[Villa]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:VillaLevel4.jpg|centre|thumb|105x105px]]
+|align=center|1
+|align=right|6:00:00
+|align=left|{{cost|gold}} 150 {{cost|exp}} 70
+|align=left|{{cost|gold}} 25 /hr
+|-
+|align=center|2
+|align=right|6:00:00
+|align=left|{{cost|gold}} 250 {{cost|exp}} 100
+|align=left|{{cost|gold}} 41 /hr
+|-
+|align=center|3
+|align=right|6:00:00
+|align=left|{{cost|gold}} 400 {{cost|exp}} 140
+|align=left|{{cost|gold}} 66 /hr
+|-
+|align=center|4
+|align=right|6:00:00
+|align=left|{{cost|gold}} 500 {{cost|exp}} 200
+|align=left|{{cost|gold}} 83 /hr
+|}
+
+==== [[Nacre House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:NacreHouseLevel4.png|centre|thumb|106x106px]]
+|1
+|6.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|6.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|6.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|6.00.00
+|{{cost|gold}} 650 {{cost|exp}} ??
+|{{cost|gold}} 108.3 /hr
+|}
+
+==== [[Northern House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:NorthernHouseLevel4.png|centre|thumb|100x100px]]
+|1
+|4.30.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|4.30.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|4.30.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|4.30.00
+|{{cost|gold}} 550 {{cost|exp}} ??
+|{{cost|gold}} 122.3 /hr
+|}
+
+====[[Household]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:HouseholdLevel4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|6:00:00
+|align=left|{{cost|gold}} 200 {{cost|exp}} 80
+|align=left|{{cost|gold}} 33 /hr
+|-
+|align=center|2
+|align=right|6:00:00
+|align=left|{{cost|gold}} 300 {{cost|exp}} 130
+|align=left|{{cost|gold}} 50 /hr
+|-
+|align=center|3
+|align=right|6:00:00
+|align=left|{{cost|gold}} 500 {{cost|exp}} 180
+|align=left|{{cost|gold}} 83 /hr
+|-
+|align=center|4
+|align=right|6:00:00
+|align=left|{{cost|gold}} 700 {{cost|exp}} 250
+|align=left|{{cost|gold}} 116 /hr
+|}
+
+==== [[House on Piles]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:HouseOnPilesLevel4.jpg|centre|thumb|104x104px]]
+|1
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|5.00.00
+|{{cost|gold}} 700 {{cost|exp}} ??
+|{{cost|gold}} 140 /hr
+|}
+
+==== [[Runic House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:RunicHouseLevel4.jpg|centre|thumb|100x100px]]
+|1
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|5.00.00
+|{{cost|gold}} 650 {{cost|exp}} ??
+|{{cost|gold}} 130 /hr
+|}
+
+==== [[Summer House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:SummerHouseLevel4.png|centre|thumb|102x102px]]
+|1
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|5.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|5.00.00
+|{{cost|gold}} 450 {{cost|exp}} ??
+|{{cost|gold}} 90 /hr
+|}
+
+====[[Coral Household]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:CoralHouseholdLevel4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|6:00:00
+|align=left|{{cost|gold}} 300 {{cost|exp}} 100
+|align=left|{{cost|gold}} 50 /hr
+|-
+|align=center|2
+|align=right|6:00:00
+|align=left|{{cost|gold}} 300 {{cost|exp}} 130
+|align=left|{{cost|gold}} 50 /hr
+|-
+|align=center|3
+|align=right|6:00:00
+|align=left|{{cost|gold}} 500 {{cost|exp}} 180
+|align=left|{{cost|gold}} 83 /hr
+|-
+|align=center|4
+|align=right|6:00:00
+|align=left|{{cost|gold}} 700 {{cost|exp}} 250
+|align=left|{{cost|gold}} 116 /hr
+|}
+
+==== [[Amber Villa]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate *
+|-
+| rowspan="4" |[[File:AmberVillaLevel4.png|centre|thumb|100x100px]]
+|1
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|8.00.00
+|1000 gold
+|{{cost|gold}} 125 /hr
+|}
+
+==== [[Wigwam]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:WigwamLevel4.jpg|centre|thumb|100x100px]]
+|1
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|8.00.00
+|1000 gold
+|{{cost|gold}} 125 /hr
+|}
+
+====[[Fortress House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:FortressHouseLevel4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|6:00:00
+|align=left|{{cost|gold}} 500 {{cost|exp}} 130
+|align=left|{{cost|gold}} 83 /hr
+|-
+|align=center|2
+|align=right|6:00:00
+| align="left" |{{cost|gold}} 550 {{cost|exp}} 130
+| align="left" |{{cost|gold}} 92 /hr
+|-
+|align=center|3
+|align=right|6:00:00
+| align="left" |{{cost|gold}} 600 {{cost|exp}} 180
+| align="left" |{{cost|gold}} 100 /hr
+|-
+|align=center|4
+|align=right|6:00:00
+|align=left|{{cost|gold}} 700 {{cost|exp}} 250
+|align=left|{{cost|gold}} 116 /hr
+|}
+
+==== [[Amber Palace]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:AmberPalaceLevel4.jpg|centre|thumb|130x130px]]
+|1
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|8.00.00
+|1200 gold
+|{{cost|gold}} 150 /hr
+|}
+
+==== [[Fazenda]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:FazendaLevel4.png|centre|thumb|108x108px]]
+|1
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|8.00.00
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|8.00.00
+|1000 gold
+|{{cost|gold}} 125 /hr
+|}
+
+==== [[Chief's Pavilion]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:ChiefsPavilionLevel4.jpg|centre|thumb|100x100px]]
+|1
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|1.00.00
+|1500 gold
+|{{cost|gold}} 1500 /hr
+|}
+
+====[[Tower House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:TowerHouseLevel4.jpg|centre|thumb|108x108px]]
+|align=center|1
+|align=right|6:00:00
+| align="left" |{{cost|gold}} 750 {{cost|exp}} 100
+|align=left|{{cost|gold}} 125 /hr
+|-
+|align=center|2
+|align=right|6:00:00
+| align="left" |{{cost|gold}} 800 {{cost|exp}} 130
+| align="left" |{{cost|gold}} 133 /hr
+|-
+|align=center|3
+|align=right|6:00:00
+| align="left" |{{cost|gold}} 850 {{cost|exp}} 180
+| align="left" |{{cost|gold}} 142 /hr
+|-
+|align=center|4
+|align=right|6:00:00
+| align="left" |{{cost|gold}} 900 {{cost|exp}} 250
+| align="left" |{{cost|gold}} 150 /hr
+|}
+
+==== [[Composing House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:ComposingHouseLevel4.jpg|centre|thumb|101x101px]]
+|1
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|3.00.00
+|1200 gold
+|{{cost|gold}} 400 /hr
+|}
+
+==== [[Stained-Glass House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:StainedGlassHouseLevel4.png|centre|thumb|100x100px]]
+|1
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|2
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|3
+|
+|{{cost|gold}} ??? {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|4.00.00
+|1000 gold
+|{{cost|gold}} 250 /hr
+|}
+
+====[[Mud House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:100px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:MudHouseLevel4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|2:00:00
+|align=left|{{cost|gold}} 400 {{cost|exp}} 100
+|align=left|{{cost|gold}} 200 /hr
+|-
+|align=center|2
+|align=right|2:00:00
+|align=left|{{cost|gold}} 400 {{cost|exp}} 100
+|align=left|{{cost|gold}} 200 /hr
+|-
+|align=center|3
+|align=right|2:00:00
+|align=left|{{cost|gold}} 600 {{cost|exp}} 150
+|align=left|{{cost|gold}} 300 /hr
+|-
+|align=center|4
+|align=right|2:00:00
+|align=left|{{cost|gold}} 800 {{cost|exp}} 240
+|align=left|{{cost|gold}} 400 /hr
+|}
+====[[Mushroom House]]====
+{|cellpadding="1" cellspacing="1" class="article-table"
+!
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:110px;"|Tax
+! scope="col" style="width:85px;"|Earn Rate*
+|-
+| rowspan="4" |[[File:MushroomHouseLevel4.jpg|centre|thumb|100x100px]]
+|align=center|1
+|align=right|8:00:00
+|align=left|{{cost|gold}} 600 {{cost|exp}} 150
+|align=left|{{cost|gold}} 75 /hr
+|-
+|align=center|2
+|align=right|8:00:00
+| align="left" |{{cost|gold}} 700 {{cost|exp}} 200
+| align="left" |{{cost|gold}} 87,5 /hr
+|-
+|align=center|3
+|align=right|8:00:00
+|align=left|{{cost|gold}} 800 {{cost|exp}} 250
+|align=left|{{cost|gold}} 100 /hr
+|-
+|align=center|4
+|align=right|8:00:00
+|align=left|{{cost|gold}} 1000 {{cost|exp}} 300
+|align=left|{{cost|gold}} 125 /hr
+|}
+
+==== [[Rock House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+| rowspan="4" |[[File:RockHouseLevel4.png|centre|thumb|107x107px]]
+|1
+|6.00.00
+|{{cost|gold}} 800 {{cost|exp}} 180
+|{{cost|gold}} 133.33 /hr
+|-
+|2
+|6.00.00
+|{{cost|gold}} 900 {{cost|exp}} 230
+|{{cost|gold}} 150 /hr
+|-
+|3
+|6.00.00
+|{{cost|gold}} 1000 {{cost|exp}} 280
+|{{cost|gold}} 166.66 /hr
+|-
+|4
+|6.00.00
+|{{Cost|gold}}1200 {{cost|exp}} 330
+|{{cost|gold}} 200 /hr
+|}
+
+==== [[Moon House]] ====
+{| class="article-table"
+!
+!Lvl
+!
+{{Cost|time}}
+!Tax
+!Earn Rate*
+|-
+! rowspan="4" |[[File:MoonHouseLevel4.png|centre|thumb|103x103px]]
+|1
+|7.00.00
+|{{cost|gold}} 2 100{{cost|exp}} ??
+|{{cost|gold}}300 /hr
+|-
+|2
+|7.00.00
+|{{cost|gold}} 2200 {{cost|exp}} 500
+|{{cost|gold}} ?? /hr
+|-
+|3
+|7.00.00
+|{{cost|gold}} 2300 {{cost|exp}} ??
+|{{cost|gold}} ?? /hr
+|-
+|4
+|7.00.00
+|{{cost|gold}} 2400 {{cost|exp}} ??
+|{{cost|gold}} 342.8 /hr
+|}
+[[Category:Houses]]

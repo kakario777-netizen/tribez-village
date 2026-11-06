@@ -1,0 +1,170 @@
+'''Dino's Lair.''' Giving rides on a Dinosaur is a highly lucrative business.
+<gallery width="250" orientation="[right]">
+DinosLairRegular.png|right|Regular
+DinosLairElite.png|right|Elite
+DinosLairExclusive.png|right|Exclusive
+DinosLairRegularOnDeal.png|right|Regular on Deal
+</gallery>
+==Requirements==
+*[[Level]]: 9
+*[[Main Building]] Level: 1
+*[[Quests|Quest]]: {{cost|island1|25px}} Explore the cave.
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+!width="19px"|Lvl
+!width="17px"|{{cost|level}}
+!width="10px"|{{cost|time}}
+!width="10px" colspan="5"|Build / Upgrade Cost
+!width="49px" colspan="3"|Reward
+!width="38px"|{{cost|speed up}}
+|-
+|align="center"|1
+|align="center"|9
+|align="right"|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 150
+|style="padding:6px 2px;"|{{cost|gold}} 300
+|style="padding:6px 2px;"|{{cost|stone}} 60
+| style="padding:6px 2px;" |{{cost|dino egg}}1
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 50
+|style="padding:6px 2px;"|{{cost|gold}} 100
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 15
+|{{cost|gem}} 4
+|-
+|align="center"|2
+|align="center"|9
+|align="right"|01:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 100
+|style="padding:6px 2px;"|{{cost|gold}} 100
+|style="padding:6px 2px;"|
+| style="padding:6px 2px;" |{{cost|dino egg}}1
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|style="padding:6px 2px;"|{{cost|gold}} 10
+|style="padding:6px 2px 6px 12px;"|
+|Free
+|-
+|align="center"|3
+|align="center"|11
+|align="right"|02:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 120
+|style="padding:6px 2px;"|{{cost|gold}} 250
+|style="padding:6px 2px;"|
+| style="padding:6px 2px;" |{{cost|dino egg}}1
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|style="padding:6px 2px;"|{{cost|gold}} 10
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 1
+|-
+|align="center"|4
+|align="center"|13
+|align="right"|03:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 150
+|style="padding:6px 2px;"|{{cost|gold}} 500
+|style="padding:6px 2px;"|
+| style="padding:6px 2px;" |{{cost|dino egg}}1
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 2
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|style="padding:6px 2px;"|{{cost|gold}} 10
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|gem}} 1
+|-
+| colspan="12" style="font-size:10px" |*You can find {{cost|dino egg}}Dino's eggs by exploring the Cave.
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:71px;"|Earn Rate*
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|15:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 30
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 160
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 10
+|{{cost|gold}} 640/hr
+|{{cost|gem}} 1
+|-
+|align=center|2
+|Standard
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 150
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 450
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 50
+|{{cost|gold}} 450/hr
+|{{cost|gem}} 6
+|-
+|align=center|3
+|Lengthy
+|align=right|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 300
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 70
+|{{cost|gold}} 400/hr
+|{{cost|gem}} 11
+|-
+|align=center|4
+|Long-Term
+|align=right|3:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 450
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 1
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 90
+|{{cost|gold}} 400/hr
+|{{cost|gem}} 16
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+
+
+{{multi col|h|entry=Deals:|col=4}}
+{{multi col|b|entry=Golden Fish Scales (30%)}}
+{{multi col|b|entry=Golden Statue (25%)}}
+{{multi col|f}}
+[[File:CostComplexLens.png|left|thumb|33x33px]]
+Complex Lens, used tu buy [[Island of the Ancients#Territories|territories]]
+
+== Strategies ==
+* To get an egg, you will need to explore the Mysterious Cave.
+* Feed the dino {{cost|food}} 80 Food and it will give you {{cost|gold}} 50 Gold and patrol for 60:00.
+* If you start a deal at the beginning of those 60:00, you lose them. They '''''do''''' continue after the time is up on the Quick deal, but they do '''''not''''' add onto the end of the Standard, Lengthy, or Long-Term deals. To get the best use of your 80 food, wait till the 60:00 is almost up and then start a deal.
+* If the dino is patrolling alone, when you just feed him and don't start a deal, he will walk around the village. He will only run when a Murlod gets within a certain proximity of the dino.
+* If the dino is off somewhere elsewhere on the map, the timer on the deal does not start until the dino gets back to the lair and picks up his rider. Switching to another island or going to the Zepplin map starts the timer instantly.
+* If you start a deal and have a rider on the dino, he will run for the entire duration of the deal.
+* With the above in mind, the best food saving method is feed the dino, wait 55 minutes then do a long term deal, this gets you an active dino for just under 4 hours per feed.
+
+==Trivia==
+*Size: {{size|2x2}}
+*The T-Rex will leave footprints in the snow on [[Marble Fiord Quests|Marble Fiord]].
+*A similar dino appears in [[DinoPark]] 
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Dino's Lair
+|ru={{tip|Логово Дино|Logovo Dino}}
+|de=Dinos Höhle
+|fr=Tanière de Dino
+|es=Guarida de Dino
+|it=Tana di dinosauro
+|zh={{tip|恐龙的巢穴|Kǒnglóng de Cháoxué}}
+|ko={{tip|디노의 둥지|Dinoui Dungji}}
+|ja={{tip|ディノの巣|Dino no Su}}
+|pt=Covil de dinossauro
+}}
+[[Category:Trade Buildings]]

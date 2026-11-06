@@ -1,0 +1,65 @@
+'''Fire Station.''' Provides temporary protection from fires.<gallery>
+FireStationElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 62
+*[[Main Building]]: Level 13
+*{{cost|island7|35px}} ''Find Item'' [[Christmas Update 2013#New Quests! for Piedmont Lands|Quest]] required to unlock: "The Bravest"
+**Find 8 Firefighter's Helmets in the [[Laundromat]]
+
+==Construction==
+*Build: {{cost|time}} 12:00:00 {{cost|food}} 2,000 {{cost|gold}} 2M {{cost|coal}} 450 {{cost|worker}} 4 - {{cost|speed up}} Speed Up! {{cost|gem}} 24
+**Income: {{cost|happy}} 6,000 {{cost|exp}} 1,200
+*Elite upgrade: {{cost|gem}} 90
+**Income: {{cost|happy}} 1,800 {{cost|exp}} 500
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! width="19px" |Lvl
+! width="70px" |Deal*
+! width="50px" align="center" |{{cost|time}}
+! colspan="2" width="85px" |Cost
+! width="47px" |Income
+|-
+| align="center" |1
+|Quick
+| align="right" |5:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,000
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} N/A
+|-
+| align="center" |2
+|Standard
+| align="right" |24:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 1
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| align="center" |3
+|Lengthy
+| align="right" |72:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 2
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| align="center" |4
+|Long-Term
+| align="right" |168:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 3
+| style="padding:6px 12px 6px 2px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|-
+| colspan="10" style="font-size:10px" |
+<nowiki>*</nowiki>During the duration of the deal, you will have protection from Murlod fires.
+|}
+
+==Trivia==
+*Released with the [[Christmas Update 2013]]
+*Size: {{size|3x3}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{L10n|en = Fire Station|ko = 소방서|de = Feuerwache|fr = Caserne de pompiers|es = Bomberos|it = Caserma dei pompieri}}[[Category:Social Buildings]]

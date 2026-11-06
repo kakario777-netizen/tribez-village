@@ -1,0 +1,143 @@
+'''Organ. '''Musicians flock to concerts played on an organ and bring a sea of gold with them. This is the most certain place to get {{Cost|treble clef}} !<gallery>
+OrganRegularOnDeal.png|Regular on Deal
+</gallery>
+
+== Requirements ==
+* Level 50
+* Main Building level ??
+* 
+
+== Construction ==
+{| class="article-table"
+!Lvl
+!{{cost|level}}
+!{{cost|time}}
+!colspan=4|Cost
+!Reward
+!{{cost|speed up}}
+|-
+|1
+|??
+|3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}}60
+|style="padding:6px 2px;"|{{cost|worker}} 10
+|style="padding:6px 2px;"|
+|style="padding:6px 2px 6px 12px;"|
+|{{cost|exp}} 1,500
+|{{cost|gem}} 6
+|-
+|2
+|??
+|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|food}} 1,000
+|style="padding:6px 2px;"|{{Cost|treble clef}} 150
+|style="padding:6px 2px;"|{{Cost|gold}} 1.2M
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 15
+|{{cost|exp}} 1,000
+|{{cost|gem}} 8
+|-
+|3
+|??
+|5:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|food}} 1,000
+|style="padding:6px 2px;"|{{Cost|treble clef}} 200
+|style="padding:6px 2px;"|{{Cost|gold}} 1.5M
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 20
+|{{cost|exp}} 1,000
+|{{cost|gem}} 10
+|-
+|4
+|??
+|6:00:00
+|style="padding:6px 2px 6px 12px;"|{{Cost|food}} 1,000
+|style="padding:6px 2px;"|{{Cost|treble clef}} 250
+|style="padding:6px 2px;"|{{Cost|gold}} 1.7M
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 25
+|{{cost|exp}} 1,000
+|{{cost|gem}} 12
+|}
+Can also be purchased from the Traveling Merchant's Shop (Chief's Residence upgrades) for 2.2k Golden Nuts
+
+== Deals ==
+{| class="article-table"
+!Lvl
+!width=60px|Deal
+!{{cost|time}}
+!colspan=3|Cost
+!colspan=2|Income
+!
+!Earn Rate
+!{{cost|speed up}}
+|-
+|1`
+|Quick
+|30:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 50
+|style="padding:6px 2px;"|{{cost|gold}} 5,000
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 15k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,000
+|{{Cost|treble clef}} 1
+|{{cost|gold}} 2,500 / hr
+|{{cost|gem}} 56
+|-
+|2
+|Standard
+|2:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 60
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 8
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 23k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,200
+|{{Cost|treble clef}} 1
+|{{cost|gold}} 500 / hr
+|{{cost|gem}} 179
+|-
+|3
+|Lengthy
+|4:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 70
+| style="padding:6px 2px;" |{{cost|gold}} 20k
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 30k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 1,500
+|{{Cost|treble clef}} 2
+|{{cost|gold}} 250 / hr
+|{{cost|gem}} 224
+|-
+|4
+|Long-Term
+|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 80
+| style="padding:6px 2px;" |{{cost|gold}} 25k
+|style="padding:6px 2px 6px 12px;"|{{cost|worker}} 12
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 50k
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 2,000
+|{{Cost|treble clef}} 3
+|{{cost|gold}} 260.4 / hr
+|{{cost|gem}} 557
+|-
+| colspan="11" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection by a single worker (excludes collection and preparation time).
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*[[Wish]] Reward: {{cost|gold}} ?? {{cost|exp}} ??
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+==Localization==
+{{l10n
+|en=Organ
+|ru=
+|de=Orgel
+|fr=Orgue
+|es=Órgano
+|it=Organo
+|zh={{tip|风琴|Fēngqín}}
+|ko=
+|ja=
+|pt=
+}}
+[[Category:Trade Buildings]]
+[[Category:Costs Gems]]

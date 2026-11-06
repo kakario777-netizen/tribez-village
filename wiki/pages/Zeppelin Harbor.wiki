@@ -1,0 +1,158 @@
+'''Zeppelin Harbor''' uses {{cost|zeppelin}} airships to transport resources between islands.
+<gallery width="250" orientation="[right]">
+ZeppelinHarborRegular.jpg|Regular
+ZeppelinHarborElite.png|Elite
+</gallery>
+
+==Requirements==
+*[[Level]]: 19
+*[[Main Building]]: Level 6
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:220px;" |Build / Upgrade Cost
+! colspan="2" scope="col" style="width:110px;" |Income
+! scope="col" style="width:40px;" |Zeppelins
+! scope="col" style="width:35px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 1,500
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="center" |{{cost|zeppelin}} 1
+| align="left" |{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|cut stone}} 400
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 200
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="center" |{{cost|zeppelin}} 2
+| align="left" |{{cost|gem}} 2
+|-
+| align="center" |3
+| align="right" |6:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|marble}} 300
+| style="padding:6px 2px;" |{{cost|gold}} 3,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 300
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="center" |{{cost|zeppelin}} 3
+| align="left" |{{cost|gem}} 2
+|-
+| align="center" |4
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 10
+| style="padding:6px 2px;" |{{cost|worker}} 3
+| style="padding:6px 2px;" |
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+| align="center" |{{cost|zeppelin}} 4
+| align="left" |{{cost|gem}} 2
+|-
+| align="center" |Elite
+| align="right" |4:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 50
+| style="padding:6px 2px;" |{{cost|worker}} 4
+| style="padding:6px 2px;" |
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+| align="center" |{{cost|zeppelin}} 4
+| align="left" |{{cost|gem}} 9
+|}
+
+==Delivery Time==
+{|
+!Item
+!Time per unit
+|-
+|{{cost|food}}||0:30
+|-
+|{{cost|wood}}||0:30
+|-
+|{{cost|stone}}||0:30
+|-
+|{{cost|lumber}}||1:00
+|-
+|{{cost|suntile}}||0:45
+|-
+|{{cost|cut stone}}||1:00
+|-
+|{{cost|frrainbow}}||1:00
+|-
+|{{cost|marble}}||1:00
+|-
+|{{cost|jewel}}
+|1:00
+|-
+|{{cost|eternal ice}}
+|1:00
+|-
+|{{cost|sand}}||1:00
+|-
+|{{cost|cut marble}}||1:00
+|-
+|{{cost|runestone}}
+|1:00
+|-
+|{{cost|starclay}}
+|1:00
+|-
+|{{cost|fabric}}
+|1:00
+|-
+|{{cost|coral}}||1:00
+|-
+|{{cost|glass}}||1:00
+|-
+|{{cost|wool}}
+|1:00
+|-
+|{{cost|copper}}||1:00
+|-
+|{{cost|lavaglass}}
+|1:00
+|-
+|{{cost|paint}}||1:00
+|-
+|{{cost|coal}}||1:00
+|-
+|{{cost|polunarium}}||1:00
+|-
+|{{cost|moon graphite}}
+|1:00
+|}
+*The delivery time is 30% faster for Elite Zeppelin Harbors
+
+==Trivia==
+*Size: {{size|3x3}}
+*Zeppelin Harbor has Zeppelins button when you click the building. When you click zeppelins, you will be taken to map where zeppelins are there to send resources.
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}} {{cost|island8|30px}}
+
+==Localization==
+{{l10n
+|en=Zeppelin Harbor
+|ru=Гавань Дирижаблей
+|de=Luftschiffstation
+|fr=Station de Dirigeables
+|es=Estación Aérea
+|it=Aeroscalo
+|zh={{tip|飞艇站|Fēitǐng zhàn}}
+|ko=비행선 선착장
+|ja=飛行船ステーション
+|pt=Torre de Dirigível
+}}
+[[Category:Resource Production]]

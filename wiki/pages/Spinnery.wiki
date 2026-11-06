@@ -1,0 +1,151 @@
+'''Spinnery''' produces {{cost|fabric}} Fabric from {{Cost|silk}}.
+
+<gallery>
+SpinneryRegular.jpg|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: 40
+*[[Main Building]]: Level 10
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="4" scope="col" style="width:135px;" |Build / Upgrade Cost
+! colspan="1" scope="col" style="width:70px;" |Income
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 10
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|gem}} 8
+|-
+| align="center" |2
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 700
+| style="padding:6px 2px;" |{{cost|cut marble}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 5,000
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 500
+|{{cost|gem}} 1
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,000
+| style="padding:6px 2px;" |{{cost|cut marble}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 10k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 1,500
+| style="padding:6px 2px;" |{{cost|cut marble}} 750
+| style="padding:6px 2px;" |{{cost|gold}} 15k
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} ??
+|{{cost|gem}} 16
+|}
+
+==Deals==
+{| class="article-table" cellspacing="1" cellpadding="1"
+|-
+! scope="col" style="width:10px;" |Lvl
+! scope="col" style="width:70px;" |Deal
+! scope="col" style="width:15px;" align="center" |{{cost|time}}
+! colspan="3" scope="col" style="width:65px;" |Cost
+! scope="col" style="width:60px;" |Income
+! colspan="2" scope="col" style="width:80px;" |Earn Rate*
+! scope="col" style="width:38px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+|Quick
+| align="right" |3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 100
+| style="padding:6px 2px;" |{{cost|silk}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 25
+|{{cost|fabric}} 166.7/hr
+|{{cost|fabric}} 8.33/silk
+|{{cost|gem}} 1
+|-
+| align="center" |2
+|Standard
+| align="right" |20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 200
+| style="padding:6px 2px;" |{{cost|silk}} 25
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 80
+|{{cost|fabric}} 80/hr
+|{{cost|fabric}} 3.20/silk
+|{{cost|gem}} 14
+|-
+| align="center" |3
+|Lengthy
+| align="right" |1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 350
+| style="padding:6px 2px;" |{{cost|silk}} 80
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 120
+|{{cost|fabric}} 40/hr
+|{{cost|fabric}} 1.50/silk
+|{{cost|gem}} 45
+|-
+| align="center" |4
+|Long-Term
+| align="right" |1:30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|silk}} 130
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|fabric}} 160
+|{{cost|fabric}} 35.6/hr
+|{{cost|fabric}} 1.23/silk
+|{{cost|gem}} 72
+|-
+| colspan="10" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection and is calculated per worker. (excludes collection and preparation time)
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Maximum number per island: 6
+*Available on these islands: {{cost|island8|30px}} 
+
+== Quest Items ==
+{| class="article-table"
+!Lvl
+!On Deal
+|-
+|1
+|Lasso (??%)
+|-
+|2
+|Lasso (??%)
+|-
+|3
+|Lasso (??%)
+|-
+|4
+|Lasso (??%)
+|}
+
+==Localization==
+{{l10n
+|en=Spinnery
+|ru=
+|de=Weberei
+|fr=Filature
+|es=Hilanderia
+|it=Filanda
+|zh={{tip|纺纱厂|Fǎngshā chǎng}}
+|ko=방적 공장
+|ja=
+|pt=
+}}
+[[Category:Resource Production]]
+[[Category:Farmer's Bay]]

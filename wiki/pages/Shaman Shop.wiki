@@ -1,0 +1,165 @@
+'''Shaman Shop.''' A Shaman's predictions aren't cheap and yield lots of gold.
+<gallery width="250" orientation="[right]">
+ShamanShopElite.png|Elite
+ShamanShopExclusive.png|Exclusive
+ShamanShopRegularOnDeal.png|Regular on Deal
+ShamanShopEliteOnDeal.jpg|Elite on Deal
+ShamanShopExclusiveOnDeal.png|Exclusive on Deal
+</gallery>
+
+==Requirements==
+*[[Level]]: 22
+*[[Main Building]]: Level 7
+*{{cost|island1|35px}} [[Island of the Ancients Quests|Quest]] ''Find Item'' required to unlock:
+**Find 3 Ancient Shaman Masks in the [[Mysterious Cave]]
+**Find a Glass Ball in the [[Airplane]]
+
+==Construction==
+{|cellpadding="1" cellspacing="1" class="article-table"
+! scope="col" style="width:20px;"|Lvl
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:190px;" colspan="4"|Build / Upgrade Cost
+! scope="col" style="width:70px;" colspan=2|Income
+! align=center scope="col" style="width:37px;"|{{cost|speed up}}
+|-
+|align=center|1
+|align=right|8:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|food}} 850
+| style="padding:6px 2px;" |{{cost|cut stone}} 200
+|style="padding:6px 2px;"|{{cost|gold}} 1,200
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 140
+|style="padding:6px 2px 6px 12px;"|{{cost|happy}} 50
+|align=left|{{cost|gem}} 16
+|-
+|align=center|2
+|align=right|3:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 350
+| style="padding:6px 2px;" |{{cost|cut stone}} 150
+| style="padding:6px 2px;" |{{cost|gold}} 500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 1
+|-
+|align=center|3
+|align=right|20:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 500
+| style="padding:6px 2px;" |{{cost|cut stone}} 200
+| style="padding:6px 2px;" |{{cost|gold}} 1,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 1
+|-
+|align=center|4
+|align=right|1:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|food}} 850
+| style="padding:6px 2px;" |{{cost|cut stone}} 350
+| style="padding:6px 2px;" |{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 20
+|style="padding:6px 2px 6px 12px;"|{{cost|exp}} 20
+|align=left|{{cost|gem}} 2
+|}
+
+==Deals==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:70px;"|Deal
+! align=center scope="col" style="width:20px;"|{{cost|time}}
+! scope="col" style="width:70px;" colspan=2|Cost
+! scope="col" style="width:77px;" colspan=2|Income
+! scope="col" style="width:75px;"|Earn Rate*
+! align=center scope="col" style="width:38px;"|{{cost|speed up}}
+|-
+|align=center|1
+|Quick
+|align=right|1:00:00
+|style="padding:6px 2px 6px 12px;"|{{cost|gold}} 800
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 200
+|{{cost|gold}} 2,000/hr
+|{{cost|gem}} 8
+|-
+|align=center|2
+|Standard
+|align=right|2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 1,500
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 3,300
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 300
+|{{cost|gold}} 1,650/hr
+|{{cost|gem}} 12
+|-
+|align=center|3
+|Lengthy
+|align=right|4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 2,400
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 5,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 400
+|{{cost|gold}} 1,250/hr
+|{{cost|gem}} 17
+|-
+|align=center|4
+|Long-Term
+|align=right|8:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 4,000
+|style="padding:6px 12px 6px 2px;"|{{cost|worker}} 3
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 8,000
+|style="padding:6px 12px 6px 2px;"|{{cost|exp}} 500
+|{{cost|gold}} 1,000/hr
+|{{cost|gem}} 90
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Quest Items==
+{|cellpadding="1" cellspacing="1" class="article-table"
+|-
+! scope="col" style="width:20px;"|Lvl
+! scope="col" style="width:300px;"|On Build / Upgrade
+! scope="col" style="width:300px;"|On Deal
+|-
+|align=center|1
+|??
+|??
+|-
+|align=center|2
+|??
+|??
+|-
+|align=center|3
+|??
+|??
+|-
+|align=center|4
+|??
+|??
+|-
+|colspan="9" style="font-size:10px"|
+|}
+
+==Trivia==
+*Size: {{size|2x2}}
+*Each [[File:Shaman.shop.wish.png|30px]] [[Wishes|wish]] satisfied costs {{cost|food}} 10 and earns {{cost|gold}} 50 and {{cost|exp}} 10.
+*Maximum number per island: ''unlimited''
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+==Localization==
+{{l10n
+|en=Shaman Shop
+|ru=Лавка шамана
+|de=Schmanenladen
+|fr=Boutique du chamane
+|es=Tienda del chamán
+|it=Negozio dello sciamano
+|zh={{tip|萨满商店|Sàmǎn shāngdiàn}}
+|ko=샤먼의 가게
+|ja=
+|pt=
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Trade Buildings]]

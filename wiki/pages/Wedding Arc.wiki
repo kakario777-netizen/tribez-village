@@ -1,0 +1,40 @@
+'''Wedding Arc.'''<gallery>
+WeddingArcRegular.png|right|Regular
+</gallery>
+
+==Requirements==
+*[[Level]]: ??
+*[[Main Building]]: Level ?
+
+==Construction==
+*Build: {{cost|time}} 00:00 {{cost|food}} ?? {{cost|gold}} ?? {{cost|wood}} ? {{cost|worker}} ? - {{cost|speed up}} {{cost|gem}} ?
+**Income: {{cost|happy}} 1800 {{cost|exp}}2 50
+**Income on [[Wishes|wish]] satisfied: {{cost|gold}} ? {{cost|exp}} ?
+
+==Ritual==
+*Cost: {{cost|time}} 2:00:00 ? {{cost|gold}} 100 ? {{cost|worker}} 0 {{cost|speed up}}  {{cost|gem}} 4 ?
+**Income: {{cost|exp}} 75 ?
+
+==Trivia==
+*Size: {{size|3x4}}
+*Maximum number per island: 1
+*Available on these islands: {{cost|island1|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+*This item is available as a limited offer or 2.99€ when [[level]] 20 is reached
+*Its operation is similar to that of the '''[[Altar of Feelings]]'''
+
+==Localization==
+{{l10n
+|en=Wedding Arc
+|ru=Свадебная арка
+|de=Hochzeitsbogen
+|fr=Arche de mariage
+|es=Arco Nupcial
+|it=Arco di nozze
+|zh=婚礼穹顶
+|ko=결혼 아치
+|ja=
+|pt=Arco de casamento
+}}
+[[Category:Satisfy Wishes]]
+[[Category:Social Buildings]]
+[[Category:Premium Building Options]]

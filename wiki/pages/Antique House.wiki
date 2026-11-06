@@ -1,0 +1,170 @@
+'''Antique House.''' Adds 2 villagers, produces significant income in gold.
+
+{{Cost|build}}''This page needs some information. Help us make this page more informative for fellow Chiefs [[Contributors' Corner|by contributing]]!''
+<gallery width="250" orientation="[right]">
+AntiqueHouseLevel1.jpg|Level 1
+AntiqueHouseLevel2.jpg|Level 2
+AntiqueHouseLevel3.jpg|Level 3
+AntiqueHouseLevel4.png|Level 4
+</gallery>
+
+==Requirements==
+*[[Level]]: 19
+*[[Main Building]]: Level ??
+
+==Construction==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:160px;" |Build / Upgrade Cost
+! colspan="3" scope="col" style="width:135px;" |Income
+! scope="col" style="width:45px;" align="center" |{{cost|speed up}}
+|-
+| align="center" |1
+| align="right" |Instant
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 45
+| style="padding:6px 2px 6px 12px;" |
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 2
+|{{cost|gem}} ??
+|-
+| align="center" |2
+| align="right" |2:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 2
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+|
+|{{cost|gem}} 4
+|-
+| align="center" |3
+| align="right" |3:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 4
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+|
+|{{cost|gem}} 6
+|-
+| align="center" |4
+| align="right" |4:00:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gem}} 6
+| style="padding:6px 2px 6px 12px;" |{{cost|worker}} 1
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} ??
+| style="padding:6px 2px;" |{{cost|exp}} ??
+|
+|{{cost|gem}} ??
+|- style="background-color:#aadd99;"
+|'''Total'''
+|7:00:00
+|{{cost|gem}} 57
+|
+|{{cost|gold}} ??
+|{{cost|exp}} ??
+|
+|{{cost|gem}} ??
+|}
+
+==Tax Income==
+{| class="article-table" cellspacing="1" cellpadding="1"
+! scope="col" style="width:20px;" |Lvl
+! scope="col" style="width:20px;" align="center" |{{cost|time}}
+! colspan="2" scope="col" style="width:70px;" align="center" |{{cost|houseincome|35px}}
+! scope="col" style="width:74px;" |Earn Rate*
+|-
+| align="center" |1
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 150
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 50
+|{{cost|gold}} 300/hr
+|-
+| align="center" |2
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 250
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 100
+|{{cost|gold}} 500/hr
+|-
+| align="center" |3
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 400
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 150
+|{{cost|gold}} 800/hr
+|-
+| align="center" |4
+| align="right" |30:00
+| style="padding:6px 2px 6px 12px;" |{{cost|gold}} 500
+| style="padding:6px 2px 6px 12px;" |{{cost|exp}} 200
+|{{cost|gold}} 1,000/hr
+|-
+| colspan="9" style="font-size:10px" |*'''Earn Rate''' /hr assumes perfect collection.
+|}
+
+==Dedicated Quests==
+When built, there will be some quests following the end of the construction of the Antique House.
+{| class="article-table article-table-selected" style="width: 700px;" cellspacing="1" cellpadding="1" border="0"
+|-
+! scope="col" width="205px" |Quest Title
+! scope="col" width="315px" |Requirements to Complete
+! scope="col" width="50px" |Rewards
+! scope="col" width="130px" |When it Appears
+|- id="Home for Jamboa"
+|[[File:Antique.house.quest.png|left|40px]] Home for Jamboa
+|
+#Build an Antique House
+#Build a Bench
+#Build a Mail Box
+|{{cost|gold}} 5,000<br />{{cost|exp}} 300
+|The instant an Antique House is built
+|- id="Friendship Over Tea"
+|[[File:Antique.house.up.quest.png|left|40px]] Friendship Over Tea
+|
+#Upgrade the Antique House to level 2
+#Build a Bench
+|{{cost|gold}} 1,000<br />{{cost|food}} 50<br />{{cost|exp}} 300
+|After [[Antique House#Home for Jamboa|<span style="color:#3A3A3A">Home for Jamboa</span>]]
+|- id="Nest on the Roof"
+|[[File:Antique.house.up.quest.png|left|40px]] Nest on the Roof
+|
+#Upgrade the Antique House to level 3
+#Build a Bench
+|{{cost|gold}} 1,500<br />{{cost|food}} 60<br />{{cost|exp}} 400
+|After [[Antique House#Friendship Over Tea|<span style="color:#3A3A3A">Friendship Over Tea</span>]]
+|- id="Revealing a Mystery"
+|[[File:Antique.house.up.quest.png|left|40px]] Revealing a Mystery
+|
+#Upgrade the Antique House to level 4
+#Build a Bench
+|{{cost|gold}} 2,000<br />{{cost|food}} 70<br />{{cost|exp}} 450
+|After [[Antique House#Nest on the Roof|<span style="color:#3A3A3A">Nest on the Roof</span>]]
+|- id="Treasure in the House"
+|[[File:Antique.house.quest.png|left|40px]] Treasure in the House
+|
+#Collect income from an Antique House 100 times
+|{{cost|comb}} 2<br />{{cost|ball2}} 2<br />{{cost|maracas}} 2
+|After [[Antique House#Revealing a Mystery|<span style="color:#3A3A3A">Revealing a Mystery</span>]]
+|-
+| colspan="6" style="font-size:10px;" |*End of Quest Line.
+|}
+
+==Trivia==
+*Size: {{size|3x3}}
+*Max number per island: 3
+*Available on these islands: {{cost|island1|30px}} {{cost|island2|30px}} {{cost|island3|30px}} {{cost|island4|30px}} {{cost|island5|30px}} {{cost|island6|30px}} {{cost|island7|30px}}
+
+== Localization ==
+{{l10n
+|en=Antique House
+|ru=
+|de=Antikes Haus
+|fr=Maison antique
+|es=Casa antigua
+|it=Casa antica
+|zh={{tip|古董房|Gǔdǒngfáng}}
+|ko=골동품 집
+|ja=
+|pt=
+}}
+[[Category:Costs Gems]]
+[[Category:Houses]]
+[[Category:Info needed]]

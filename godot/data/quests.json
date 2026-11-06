@@ -1,5 +1,5 @@
 {
- "_source": "tribez.fandom.com/wiki/Island_of_the_Ancients_Quests (안드로이드판 순서). 걸음 타입: build, upgrade(상태 기준), deal, tax, clear, gather",
+ "_source": "tribez.fandom.com Island of the Ancients Quests (튜토리얼 ~ 영토 2 구매). 유료 결제·리뷰·기간 한정 퀘스트는 뺌. 공룡 → 자이언트 닭",
  "list": [
   {
    "id": "q_berries",
@@ -286,26 +286,6 @@
    "desc": "산딸기가 또 열렸어요! 한 번 더 따 와요."
   },
   {
-   "id": "q_crystal",
-   "title": "마법 수정 찾기",
-   "after": [
-    "q_bar1"
-   ],
-   "implemented": false,
-   "steps": [
-    {
-     "type": "none",
-     "count": 1,
-     "text": "길에서 마법 수정 찾기 (보너스 시스템 미구현)"
-    }
-   ],
-   "reward": {
-    "gold": 50
-   },
-   "giver": "professor",
-   "desc": "길 어딘가에 마법 수정이 떨어져 있을 걸세. 눈을 크게 뜨고 찾아보게."
-  },
-  {
    "id": "q_forester",
    "title": "나무꾼의 오두막 짓기",
    "after": [
@@ -410,13 +390,12 @@
    "after": [
     "q_forester"
    ],
-   "implemented": false,
    "steps": [
     {
      "type": "build",
      "target": "flowerbed",
      "count": 3,
-     "text": "꽃밭 3개 (장식 미구현)"
+     "text": "꽃밭 3개 짓기"
     }
    ],
    "reward": {
@@ -432,12 +411,12 @@
    "after": [
     "q_forester"
    ],
-   "implemented": false,
    "steps": [
     {
-     "type": "none",
+     "type": "clear",
+     "target": "chest",
      "count": 1,
-     "text": "금고 열기 (미구현)"
+     "text": "상자 열기"
     }
    ],
    "reward": {
@@ -445,7 +424,7 @@
     "xp": 65
    },
    "giver": "professor",
-   "desc": "이상한 금고를 발견했네. 열어 보면 뭔가 들어 있겠지?"
+   "desc": "창고 근처 수풀에 낡은 상자가 하나 보이더군. 열어 보면 뭔가 들어 있겠지?"
   },
   {
    "id": "q_forester_up",
@@ -577,17 +556,37 @@
    "desc": "멋진 오두막을 하나 더 짓고, 세 채 모두 손봐 주세요."
   },
   {
+   "id": "q_bushes3",
+   "title": "예쁜 덤불 3그루",
+   "after": [
+    "q_nicehut2"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "pretty_bush",
+     "count": 3,
+     "text": "예쁜 덤불 3그루 심기"
+    }
+   ],
+   "reward": {
+    "xp": 20
+   },
+   "giver": "aurora",
+   "desc": "집 둘레에 덤불을 심으면 다들 좋아할 거예요."
+  },
+  {
    "id": "q_murlods",
    "title": "적 쫓아내기",
    "after": [
     "q_bigtree"
    ],
-   "implemented": false,
    "steps": [
     {
-     "type": "none",
-     "count": 1,
-     "text": "머로드 2마리 쫓아내기 (침입자 미구현)"
+     "type": "clear",
+     "target": "murlod",
+     "count": 2,
+     "text": "머로드 2마리 쫓아내기"
     }
    ],
    "reward": {
@@ -595,7 +594,1188 @@
     "xp": 50
    },
    "giver": "aurora",
-   "desc": "머로드들이 마을을 기웃거려요! 쫓아내 주세요."
+   "desc": "머로드들이 마을을 기웃거려요! 보이면 눌러서 쫓아내 주세요."
+  },
+  {
+   "id": "q_jamboa",
+   "title": "잠보아의 집 고치기",
+   "after": [
+    "q_murlods"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "jamboa_ruin",
+     "count": 1,
+     "text": "잠보아의 부서진 집 고치기"
+    }
+   ],
+   "reward": {
+    "gold": 250,
+    "xp": 50
+   },
+   "giver": "jamboa",
+   "desc": "산사태에 집이 무너졌어… 조금만 도와주면 다시 세울 수 있을 거야."
+  },
+  {
+   "id": "q_stones6",
+   "title": "돌무더기 6개 치우기",
+   "after": [
+    "q_murlods"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "stone",
+     "count": 6,
+     "text": "돌무더기 6개 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   },
+   "giver": "aurora",
+   "desc": "돌이 굴러 내려와 길을 막았어요. 여섯 무더기만 치워 주세요."
+  },
+  {
+   "id": "q_bigstones3",
+   "title": "큰 돌무더기 3개 치우기",
+   "after": [
+    "q_stones6"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "big_stone",
+     "count": 3,
+     "text": "큰 돌무더기 3개 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 20
+   },
+   "giver": "aurora",
+   "desc": "큰 바위도 치워야 땅을 넓게 쓸 수 있어요."
+  },
+  {
+   "id": "q_patch2",
+   "title": "밭 하나 더",
+   "after": [
+    "q_huts_up3"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "patch",
+     "count": 1,
+     "text": "밭 짓기"
+    }
+   ],
+   "reward": {
+    "food": 20,
+    "xp": 10
+   },
+   "giver": "aurora",
+   "desc": "먹을 입이 늘었어요. 밭을 하나 더 만들어요."
+  },
+  {
+   "id": "q_bar2",
+   "title": "주점 하나 더",
+   "after": [
+    "q_huts_up3"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "ancient_bar",
+     "count": 1,
+     "text": "고대 주점 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   },
+   "giver": "professor",
+   "desc": "주점이 하나 더 있으면 장사가 훨씬 잘 될 걸세."
+  },
+  {
+   "id": "q_findchest",
+   "title": "상자 찾기",
+   "after": [
+    "q_jamboa"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "chest_jamboa",
+     "count": 1,
+     "text": "잠보아의 집 옆 상자 열기"
+    }
+   ],
+   "reward": {
+    "xp": 20
+   },
+   "giver": "jamboa",
+   "desc": "집을 치우다 보니 옛 상자가 나왔어! 열어 봐."
+  },
+  {
+   "id": "q_cave",
+   "title": "동굴 탐험",
+   "after": [
+    "q_findchest"
+   ],
+   "steps": [
+    {
+     "type": "gather",
+     "target": "cave",
+     "count": 1,
+     "text": "동굴 처음 탐험하기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 200
+   },
+   "giver": "jamboa",
+   "desc": "상자 속 지도에 동굴이 그려져 있어. 저 바위 언덕 동굴 말이야!"
+  },
+  {
+   "id": "q_pumpkin3",
+   "title": "호박밭 3번",
+   "after": [
+    "q_patch2"
+   ],
+   "steps": [
+    {
+     "type": "deal",
+     "target": "patch",
+     "count": 3,
+     "text": "호박 3번 심기",
+     "deal": "pumpkin"
+    }
+   ],
+   "reward": {
+    "gold": 30,
+    "xp": 10
+   },
+   "giver": "aurora",
+   "desc": "호박죽을 끓이려면 호박이 많이 필요해요."
+  },
+  {
+   "id": "q_wish_bar",
+   "title": "소원 들어주기",
+   "after": [
+    "q_bar2"
+   ],
+   "steps": [
+    {
+     "type": "wish",
+     "target": "ancient_bar",
+     "count": 3,
+     "text": "주점 손님 소원 3번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 20
+   },
+   "giver": "aurora",
+   "desc": "주점 손님들이 뭔가 바라는 눈치예요. 말풍선이 뜨면 눌러 주세요."
+  },
+  {
+   "id": "q_tablets",
+   "title": "돌판 찾기",
+   "after": [
+    "q_bar2"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "stone_tablet",
+     "count": 5,
+     "text": "오두막 세금을 걷으며 돌판 5개 찾기",
+     "from": "tax:hut",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 20
+   },
+   "giver": "shaman",
+   "desc": "옛 조상들의 돌판이 오두막 바닥 밑에 묻혀 있다네."
+  },
+  {
+   "id": "q_goodpumpkins",
+   "title": "좋은 호박 찾기",
+   "after": [
+    "q_tablets"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "good_pumpkin",
+     "count": 3,
+     "text": "호박을 거두며 알맞은 호박 3개 찾기",
+     "from": "dealdone:patch:pumpkin",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   },
+   "giver": "shaman",
+   "desc": "제사에 쓸 잘 생긴 호박이 필요하네."
+  },
+  {
+   "id": "q_forester3",
+   "title": "나무꾼 늘리기",
+   "after": [
+    "q_forester_up"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼의 오두막 짓기"
+    },
+    {
+     "type": "upgrade",
+     "target": "forester",
+     "count": 2,
+     "text": "나무꾼의 오두막 2개를 3레벨로",
+     "level": 3
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 20
+   },
+   "giver": "professor",
+   "desc": "나무가 더 많이 필요하네. 나무꾼을 늘리게."
+  },
+  {
+   "id": "q_fruits",
+   "title": "이국 과일 찾기",
+   "after": [
+    "q_jamboa",
+    "q_bars_lengthy"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "exotic_fruit",
+     "count": 3,
+     "text": "덤불을 치우며 이국 과일 3개 찾기",
+     "from": "clear:bush",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 20
+   },
+   "giver": "jamboa",
+   "desc": "덤불 속에 달콤한 과일이 숨어 있어. 그걸로 식당을 열자! (식당 해금)"
+  },
+  {
+   "id": "q_house",
+   "title": "집 짓기",
+   "after": [
+    "q_jamboa",
+    "q_bars_lengthy"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "house",
+     "count": 1,
+     "text": "집 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "xp": 80
+   },
+   "giver": "aurora",
+   "desc": "여럿이 함께 사는 큰 집을 지어요. 돌이 필요해요."
+  },
+  {
+   "id": "q_cafeteria",
+   "title": "식당 짓기",
+   "after": [
+    "q_fruits"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "cafeteria",
+     "count": 1,
+     "text": "식당 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 250,
+    "xp": 70
+   },
+   "giver": "jamboa",
+   "desc": "과일도 모았으니 이제 식당을 짓자!"
+  },
+  {
+   "id": "q_carnival",
+   "title": "축제 옷 재료",
+   "after": [
+    "q_bars_lengthy",
+    "q_forester_up",
+    "q_cave"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "feather",
+     "count": 5,
+     "text": "산딸기 덤불에서 놀라운새 깃털 5개",
+     "from": "gather:berry_bush",
+     "chance": 0.4
+    },
+    {
+     "type": "find",
+     "target": "gold_scale",
+     "count": 3,
+     "text": "자이언트 닭 둥지 거래에서 금빛 비늘 3개",
+     "from": "dealdone:chicken_lair",
+     "chance": 0.3
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 25
+   },
+   "giver": "aurora",
+   "desc": "축제 옷을 지으려면 깃털과 반짝이는 비늘이 있어야 해요."
+  },
+  {
+   "id": "q_wish_cafe",
+   "title": "식당 소원",
+   "after": [
+    "q_cafeteria"
+   ],
+   "steps": [
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 5,
+     "text": "식당 손님 소원 5번"
+    }
+   ],
+   "reward": {
+    "gold": 30,
+    "xp": 10
+   },
+   "giver": "jamboa",
+   "desc": "식당 손님들 소원도 들어줘!"
+  },
+  {
+   "id": "q_corn",
+   "title": "밭 업그레이드와 옥수수",
+   "after": [
+    "q_cafeteria"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "patch",
+     "count": 3,
+     "text": "밭 3개를 3레벨로",
+     "level": 3
+    },
+    {
+     "type": "deal",
+     "target": "patch",
+     "count": 3,
+     "text": "옥수수 3번 심기",
+     "deal": "corn"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   },
+   "giver": "aurora",
+   "desc": "옥수수를 키울 수 있게 밭을 넓혀요.",
+   "minLevel": 9
+  },
+  {
+   "id": "q_main2",
+   "title": "본관과 오두막 업그레이드",
+   "after": [
+    "q_cafeteria"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관 2레벨",
+     "level": 2
+    },
+    {
+     "type": "upgrade",
+     "target": "hut",
+     "count": 3,
+     "text": "오두막 3채를 4레벨로",
+     "level": 4
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "giver": "professor",
+   "desc": "족장의 집도 이제 커질 때가 됐네.",
+   "minLevel": 9
+  },
+  {
+   "id": "q_safe_mining",
+   "title": "안전한 돌 캐기",
+   "after": [
+    "q_cafeteria"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "pick",
+     "count": 4,
+     "text": "나무꾼 작업이나 머로드에게서 곡괭이 4개",
+     "from": "dealdone:forester|clear:murlod",
+     "chance": 0.4
+    },
+    {
+     "type": "find",
+     "target": "helmet",
+     "count": 4,
+     "text": "오두막 업그레이드·돌·덤불 치우기로 안전모 4개",
+     "from": "upgrade:hut|clear:stone|clear:big_stone|clear:bush",
+     "chance": 0.35
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "professor",
+   "desc": "돌을 캐려면 곡괭이와 머리 보호대가 있어야 하네. (채석장 해금)",
+   "minLevel": 9
+  },
+  {
+   "id": "q_quarry",
+   "title": "채석장 짓기",
+   "after": [
+    "q_safe_mining"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "quarry",
+     "count": 1,
+     "text": "빠른 작업 주문",
+     "deal": "quick"
+    },
+    {
+     "type": "upgrade",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 200
+   },
+   "giver": "professor",
+   "desc": "이제 돌을 캘 수 있겠군. 채석장을 세우게.",
+   "minLevel": 9
+  },
+  {
+   "id": "q_plan",
+   "title": "앞날 준비",
+   "after": [
+    "q_bigtree"
+   ],
+   "steps": [
+    {
+     "type": "deal",
+     "target": "patch",
+     "count": 5,
+     "text": "호박 5번 심기",
+     "deal": "pumpkin"
+    },
+    {
+     "type": "clear",
+     "target": "tree",
+     "count": 5,
+     "text": "나무 5그루 베기"
+    },
+    {
+     "type": "deal",
+     "target": "ancient_bar",
+     "count": 5,
+     "text": "주점 긴 거래 5번",
+     "deal": "lengthy"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "aurora",
+   "desc": "겨울이 오기 전에 미리 넉넉히 준비해 둬요.",
+   "minLevel": 9
+  },
+  {
+   "id": "q_spirits",
+   "title": "나쁜 정령 막기",
+   "after": [
+    "q_forester3"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "ritual_mask",
+     "count": 5,
+     "text": "풀·덤불·돌에서 제사 가면 5개",
+     "from": "clear:grass|clear:bush|clear:stone|clear:big_stone",
+     "chance": 0.35
+    },
+    {
+     "type": "gather",
+     "target": "berry_bush",
+     "count": 5,
+     "text": "산딸기 5번 따기"
+    },
+    {
+     "type": "build",
+     "target": "bonfire",
+     "count": 5,
+     "text": "모닥불 5개 피우기"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 75
+   },
+   "giver": "shaman",
+   "desc": "밤마다 나쁜 정령이 기웃거린다네. 가면과 불로 쫓아야 해."
+  },
+  {
+   "id": "q_lair",
+   "title": "자이언트 닭 둥지 짓기",
+   "after": [
+    "q_cave"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "chicken_lair",
+     "count": 1,
+     "text": "자이언트 닭 둥지 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 300
+   },
+   "giver": "jamboa",
+   "desc": "동굴에서 커다란 알을 주웠어! 부화하면 엄청 큰 닭이 될 거야. 둥지를 지어 주자."
+  },
+  {
+   "id": "q_airplane",
+   "title": "놀라운 발견",
+   "after": [
+    "q_cave"
+   ],
+   "steps": [
+    {
+     "type": "gather",
+     "target": "berry_bush",
+     "count": 2,
+     "text": "산딸기 2번 따기"
+    },
+    {
+     "type": "expand",
+     "target": "t1",
+     "count": 1,
+     "text": "비행기 지역 열기"
+    },
+    {
+     "type": "gather",
+     "target": "airplane",
+     "count": 1,
+     "text": "쇠 새(비행기) 탐험하기"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 100
+   },
+   "giver": "professor",
+   "desc": "동쪽 숲에 쇠로 된 큰 새가 떨어졌다는군! 가 보세."
+  },
+  {
+   "id": "q_warehouse2",
+   "title": "창고 짓기",
+   "after": [
+    "q_house"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "warehouse",
+     "count": 1,
+     "text": "창고 하나 더 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 200
+   },
+   "giver": "aurora",
+   "desc": "물건이 넘쳐요. 창고를 하나 더 지어요."
+  },
+  {
+   "id": "q_benches",
+   "title": "벤치 3개",
+   "after": [
+    "q_house"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "bench",
+     "count": 3,
+     "text": "벤치 3개 놓기"
+    }
+   ],
+   "reward": {
+    "xp": 50
+   },
+   "giver": "aurora",
+   "desc": "쉬어 갈 자리가 있으면 좋겠어요."
+  },
+  {
+   "id": "q_bars4",
+   "title": "주점 2개 더",
+   "after": [
+    "q_house"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "ancient_bar",
+     "count": 2,
+     "text": "고대 주점 2개 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "professor",
+   "desc": "주점을 더 늘리게. 손님이 줄을 섰어."
+  },
+  {
+   "id": "q_nicehut3",
+   "title": "멋진 오두막 3레벨",
+   "after": [
+    "q_house",
+    "q_bars4"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "nice_hut",
+     "count": 3,
+     "text": "멋진 오두막 3채를 3레벨로",
+     "level": 3
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   },
+   "giver": "aurora",
+   "desc": "멋진 오두막을 더 멋지게!"
+  },
+  {
+   "id": "q_samples",
+   "title": "표본 모으기",
+   "after": [
+    "q_cave"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "berry_sample",
+     "count": 5,
+     "text": "주점 거래에서 산딸기 표본 5개",
+     "from": "dealdone:ancient_bar",
+     "chance": 0.4
+    },
+    {
+     "type": "find",
+     "target": "mineral",
+     "count": 3,
+     "text": "집 세금에서 광물 표본 3개",
+     "from": "tax:house",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "cave_water",
+     "count": 1,
+     "text": "동굴에서 지하수 떠 오기",
+     "from": "gather:cave",
+     "chance": 1.0
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "xp": 30
+   },
+   "giver": "professor",
+   "desc": "연구를 하려면 표본이 필요하네."
+  },
+  {
+   "id": "q_cocktail",
+   "title": "칵테일 잔치",
+   "after": [
+    "q_bars4"
+   ],
+   "steps": [
+    {
+     "type": "deal",
+     "target": "ancient_bar",
+     "count": 5,
+     "text": "주점 긴 거래 5번",
+     "deal": "lengthy"
+    },
+    {
+     "type": "wish",
+     "target": "ancient_bar",
+     "count": 5,
+     "text": "주점 손님 소원 5번"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 10
+   },
+   "giver": "aurora",
+   "desc": "오늘은 잔치예요! 주점을 바쁘게 돌려요."
+  },
+  {
+   "id": "q_research",
+   "title": "과학 연구",
+   "after": [
+    "q_plan",
+    "q_cave"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "magnet",
+     "count": 4,
+     "text": "동굴에서 강한 자석 4개",
+     "from": "gather:cave",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "lens",
+     "count": 1,
+     "text": "닭 둥지 거래에서 복잡한 렌즈",
+     "from": "dealdone:chicken_lair",
+     "chance": 0.3
+    }
+   ],
+   "reward": {
+    "gold": 30,
+    "xp": 40
+   },
+   "giver": "professor",
+   "desc": "자석과 렌즈만 있으면 내 기계를 고칠 수 있다네."
+  },
+  {
+   "id": "q_fears",
+   "title": "그럴 만한 걱정",
+   "after": [
+    "q_plan"
+   ],
+   "steps": [
+    {
+     "type": "tax",
+     "target": "hut",
+     "count": 4,
+     "text": "오두막 세금 4번"
+    },
+    {
+     "type": "tax",
+     "target": "nice_hut",
+     "count": 5,
+     "text": "멋진 오두막 세금 5번"
+    }
+   ],
+   "reward": {
+    "food": 30,
+    "xp": 30
+   },
+   "giver": "aurora",
+   "desc": "다들 살림이 걱정이래요. 세금을 걷으며 살펴봐 주세요."
+  },
+  {
+   "id": "q_clearland",
+   "title": "땅 고르기",
+   "after": [
+    "q_nicehut3"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "huge_stone",
+     "count": 1,
+     "text": "잠보아의 집 옆 아주 큰 바위 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "jamboa",
+   "desc": "우리 집 옆 커다란 바위 좀 치워 줄래?"
+  },
+  {
+   "id": "q_resources",
+   "title": "자원 생산 늘리기",
+   "after": [
+    "q_quarry"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "forester",
+     "count": 2,
+     "text": "나무꾼의 오두막 2개를 4레벨로",
+     "level": 4
+    },
+    {
+     "type": "upgrade",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 3레벨",
+     "level": 3
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "professor",
+   "desc": "나무와 돌이 더 많이 필요하네.",
+   "minLevel": 11
+  },
+  {
+   "id": "q_elite_forester",
+   "title": "일 잘하는 나무꾼",
+   "after": [
+    "q_resources"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼의 오두막 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼 장기 작업",
+     "deal": "longterm"
+    }
+   ],
+   "reward": {
+    "gold": 750,
+    "food": 100,
+    "xp": 150
+   },
+   "giver": "professor",
+   "desc": "오래 맡기는 일이 이득일 때가 있지.",
+   "minLevel": 11
+  },
+  {
+   "id": "q_main3",
+   "title": "본관 3레벨",
+   "after": [
+    "q_quarry"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관 3레벨",
+     "level": 3
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 400
+   },
+   "giver": "professor",
+   "desc": "족장의 집을 한 번 더 키우게."
+  },
+  {
+   "id": "q_breakfast",
+   "title": "든든한 아침",
+   "after": [
+    "q_elite_forester"
+   ],
+   "steps": [
+    {
+     "type": "deal",
+     "target": "patch",
+     "count": 3,
+     "text": "옥수수 3번 심기",
+     "deal": "corn"
+    },
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 5,
+     "text": "식당 손님 소원 5번"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "giver": "jamboa",
+   "desc": "아침은 든든하게 먹어야지!"
+  },
+  {
+   "id": "q_gem",
+   "title": "보석 표본",
+   "after": [
+    "q_elite_forester"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "blue_gem",
+     "count": 1,
+     "text": "동굴에서 푸른 보석 표본",
+     "from": "gather:cave",
+     "chance": 0.3
+    },
+    {
+     "type": "find",
+     "target": "mortar",
+     "count": 3,
+     "text": "동굴에서 거친 절구 3개",
+     "from": "gather:cave",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 50
+   },
+   "giver": "professor",
+   "desc": "동굴 깊은 곳에 푸른 보석이 있다는군."
+  },
+  {
+   "id": "q_lair_chase",
+   "title": "자이언트 닭",
+   "after": [
+    "q_lair"
+   ],
+   "steps": [
+    {
+     "type": "chicken",
+     "target": "murlod",
+     "count": 2,
+     "text": "자이언트 닭이 머로드 2마리 쫓기"
+    },
+    {
+     "type": "deal",
+     "target": "chicken_lair",
+     "count": 1,
+     "text": "닭 타기 빠른 거래",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "xp": 50
+   },
+   "giver": "jamboa",
+   "desc": "닭이 다 컸어! 머로드가 오면 닭한테 맡겨 봐."
+  },
+  {
+   "id": "q_party",
+   "title": "즐거운 축제",
+   "after": [
+    "q_lair"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "balloon",
+     "count": 5,
+     "text": "오두막 세금에서 풍선 5개",
+     "from": "tax:hut",
+     "chance": 0.4
+    },
+    {
+     "type": "find",
+     "target": "party_hat",
+     "count": 3,
+     "text": "멋진 오두막 세금에서 고깔모자 3개",
+     "from": "tax:nice_hut",
+     "chance": 0.4
+    },
+    {
+     "type": "find",
+     "target": "party_horn",
+     "count": 3,
+     "text": "주점 거래에서 나팔 3개",
+     "from": "dealdone:ancient_bar",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "aurora",
+   "desc": "축제 준비를 해요! 풍선, 모자, 나팔을 모아요."
+  },
+  {
+   "id": "q_cafe_wish2",
+   "title": "식당 손님 더",
+   "after": [
+    "q_breakfast"
+   ],
+   "steps": [
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 5,
+     "text": "식당 손님 소원 5번"
+    }
+   ],
+   "reward": {
+    "food": 100,
+    "xp": 100
+   },
+   "giver": "jamboa",
+   "desc": "식당이 소문났어. 손님이 더 와!"
+  },
+  {
+   "id": "q_goldveins",
+   "title": "금맥 2개 캐기",
+   "after": [
+    "q_airplane"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "gold_vein",
+     "count": 2,
+     "text": "금맥 2개 캐기"
+    }
+   ],
+   "reward": {
+    "xp": 20
+   },
+   "giver": "professor",
+   "desc": "비행기 근처 바위에 금맥이 보이더군."
+  },
+  {
+   "id": "q_murlodhut",
+   "title": "머로드 오두막 부수기",
+   "after": [
+    "q_airplane"
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "murlod_hut",
+     "count": 1,
+     "text": "머로드 오두막 부수기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   },
+   "giver": "aurora",
+   "desc": "머로드들이 비행기 옆에 오두막을 지었어요! 부숴 버려요."
+  },
+  {
+   "id": "q_house2",
+   "title": "집 업그레이드",
+   "after": [
+    "q_warehouse2"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "house",
+     "count": 1,
+     "text": "집 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 100
+   },
+   "giver": "aurora",
+   "desc": "집을 조금 더 넓혀요."
+  },
+  {
+   "id": "q_territory2",
+   "title": "어두운 숲 사기",
+   "after": [
+    "q_lair_chase"
+   ],
+   "steps": [
+    {
+     "type": "expand",
+     "target": "t2",
+     "count": 1,
+     "text": "영토 2 어두운 숲 열기 (5,500 골드)"
+    }
+   ],
+   "reward": {
+    "xp": 200
+   },
+   "giver": "jamboa",
+   "desc": "큰일이야! 오로라가 머로드들한테 잡혀 어두운 숲으로 끌려갔어!"
   }
  ],
  "givers": {
@@ -610,6 +1790,84 @@
   "shaman": {
    "name": "주술사",
    "emoji": "🧙"
+  },
+  "jamboa": {
+   "name": "잠보아",
+   "emoji": "🧔"
+  }
+ },
+ "items": {
+  "stone_tablet": {
+   "name": "돌판",
+   "emoji": "🪨"
+  },
+  "good_pumpkin": {
+   "name": "알맞은 호박",
+   "emoji": "🎃"
+  },
+  "exotic_fruit": {
+   "name": "이국 과일",
+   "emoji": "🥭"
+  },
+  "feather": {
+   "name": "놀라운새 깃털",
+   "emoji": "🪶"
+  },
+  "gold_scale": {
+   "name": "금빛 비늘",
+   "emoji": "✨"
+  },
+  "pick": {
+   "name": "곡괭이",
+   "emoji": "⛏"
+  },
+  "helmet": {
+   "name": "안전모",
+   "emoji": "⛑"
+  },
+  "ritual_mask": {
+   "name": "제사 가면",
+   "emoji": "🎭"
+  },
+  "berry_sample": {
+   "name": "산딸기 표본",
+   "emoji": "🫐"
+  },
+  "mineral": {
+   "name": "광물 표본",
+   "emoji": "💠"
+  },
+  "cave_water": {
+   "name": "동굴 지하수",
+   "emoji": "💧"
+  },
+  "magnet": {
+   "name": "강한 자석",
+   "emoji": "🧲"
+  },
+  "lens": {
+   "name": "복잡한 렌즈",
+   "emoji": "🔍"
+  },
+  "blue_gem": {
+   "name": "푸른 보석 표본",
+   "emoji": "💎"
+  },
+  "mortar": {
+   "name": "거친 절구",
+   "emoji": "🥣"
+  },
+  "balloon": {
+   "name": "풍선",
+   "emoji": "🎈"
+  },
+  "party_hat": {
+   "name": "고깔모자",
+   "emoji": "🎉"
+  },
+  "party_horn": {
+   "name": "나팔",
+   "emoji": "📯"
   }
  }
 }

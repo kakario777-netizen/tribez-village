@@ -19,6 +19,7 @@ var obstacle_defs: Dictionary = {}
 var quests: Array = []
 var quest_by_id: Dictionary = {}
 var givers: Dictionary = {}
+var items: Dictionary = {}
 var features: Array = []
 var xp_start: Array = []
 var start_res: Dictionary = {}
@@ -98,7 +99,7 @@ func _norm_building(b: Dictionary) -> Dictionary:
 		"emoji": str(b.get("emoji", "")), "category": str(b.get("category", "")),
 		"w": int(size[0]), "h": int(size[1]),
 		"max": (int(mx) if mx != null else -1), "maxByMain": (mbm if mbm is Array else []),
-		"reqLevel": int(b.get("reqLevel", 1)), "reqMain": int(b.get("reqMain", 1)),
+		"reqLevel": int(b.get("reqLevel", 1)), "reqMain": int(b.get("reqMain", 1)), "reqQuest": str(b.get("reqQuest", "")),
 		"implemented": bool(b.get("implemented", true)), "buildable": bool(b.get("buildable", true)),
 		"happinessExempt": bool(b.get("happinessExempt", false)), "note": str(b.get("note", "")),
 		"levels": levels, "tax": tax, "deals": deals,
@@ -139,6 +140,10 @@ func load_all() -> void:
 				"persistent": bool(o.get("persistent", false)), "est": bool(o.get("est", false)),
 				"implemented": bool(o.get("implemented", true)),
 				"anchor": str(o.get("anchor", "")), "note": str(o.get("note", "")),
+				"needQuest": str(o.get("needQuest", "")), "becomes": str(o.get("becomes", "")),
+				"spawn": o.get("spawn", null), "firstCost": res(o.get("firstCost", {})),
+				"firstTime": parse_time(o.get("firstTime", "0")) if o.has("firstTime") else 0.0,
+				"firstReward": res(o.get("firstReward", {})),
 			}
 			obstacles.append(e)
 			obstacle_defs[e["id"]] = e
@@ -150,13 +155,16 @@ func load_all() -> void:
 			for s in q.get("steps", []):
 				steps.append({"type": str(s.get("type", "")), "target": str(s.get("target", "")),
 					"deal": (str(s["deal"]) if s.has("deal") else ""), "count": int(s.get("count", 1)),
-					"level": int(s.get("level", 1)), "text": str(s.get("text", ""))})
+					"level": int(s.get("level", 1)), "text": str(s.get("text", "")),
+					"from": str(s.get("from", "")), "chance": float(s.get("chance", 0.35))})
 			var e := {"id": str(q["id"]), "title": str(q.get("title", "")), "after": q.get("after", []),
 				"steps": steps, "reward": res(q.get("reward", {})), "implemented": bool(q.get("implemented", true)),
-				"giver": str(q.get("giver", "aurora")), "desc": str(q.get("desc", ""))}
+				"giver": str(q.get("giver", "aurora")), "desc": str(q.get("desc", "")),
+				"minLevel": int(q.get("minLevel", 0))}
 			quests.append(e)
 			quest_by_id[e["id"]] = e
 		givers = qd.get("givers", {})
+		items = qd.get("items", {})
 
 	var fd: Variant = read_json("res://data/features.json")
 	if fd is Array:

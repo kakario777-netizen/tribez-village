@@ -310,6 +310,80 @@ def ruin_hut():
     return ex
 building('jamboa_ruin.png', 3, [], ruin_hut())
 
+# ---- 퀘스트 물건: 상자·머로드·잠보아의 집·아주 큰 바위·비행기·금맥·머로드 오두막·닭 둥지·벤치·모닥불
+def chest_obj():
+    ex = [box(0, 0.11, 0, 0.42, 0.22, 0.3, STAKE, mat=1, yaw=0.3),
+          cyl(0, 0.22, 0, 0.15, 0.15, 0.42, [0.58, 0.38, 0.2], mat=1, seg=12, rot=[0, 0.3, PI / 2], sc=[1, 1, 0.68]),
+          box(0, 0.16, 0, 0.44, 0.04, 0.32, [0.55, 0.5, 0.42], mat=6, yaw=0.3),
+          box(0.0, 0.12, 0.0, 0.05, 0.25, 0.33, [0.55, 0.5, 0.42], mat=6, yaw=0.3),
+          box(0.06, 0.16, 0.16, 0.07, 0.08, 0.03, YELLOW, mat=6, yaw=0.3)]
+    ex.append(ball(-0.2, 0.03, 0.18, 0.09, [0.3, 0.55, 0.18], mat=4, detail=1, flat=True, sc=[1.4, 0.6, 1]))
+    return ex
+obstacle('chest.png', 1, [], chest_obj())
+obstacle('chest_jamboa.png', 1, [], chest_obj())
+def murlod():
+    FUR = [0.30, 0.30, 0.40]; SK = [0.55, 0.62, 0.55]
+    ex = [ball(0, 0.2, 0, 0.16, FUR, mat=4, detail=1, flat=True, sc=[1, 1.15, 0.9]),
+          ball(0.03, 0.42, 0.03, 0.12, SK, mat=6, detail=2),
+          cyl(-0.1, 0.5, -0.04, 0.0, 0.05, 0.16, SK, mat=6, seg=6, rot=[0, 0, 1.0]),
+          cyl(0.13, 0.5, 0.1, 0.0, 0.05, 0.16, SK, mat=6, seg=6, rot=[0, 0, -1.0]),
+          ball(0.1, 0.45, 0.12, 0.03, [0.95, 0.2, 0.1], mat=6), ball(0.13, 0.45, 0.07, 0.03, [0.95, 0.2, 0.1], mat=6),
+          ball(0.12, 0.38, 0.13, 0.04, [0.2, 0.15, 0.12], mat=6, sc=[1, 0.6, 1]),
+          cyl(-0.07, 0.06, 0.02, 0.05, 0.05, 0.12, FUR, mat=4), cyl(0.07, 0.06, 0.04, 0.05, 0.05, 0.12, FUR, mat=4),
+          pole(0.2, 0.15, 0.05, 0.3, 0.45, 0.1, r=0.03, col=WOOD), ball(0.31, 0.48, 0.1, 0.06, WOOD, mat=14, detail=1, flat=True)]
+    return ex
+obstacle('murlod.png', 1, [], murlod())
+building('../obstacles/jamboa_house.png', 3, [], round_hut(-0.1, -0.1, 0.78, 0.6, 1.15, 1.0, wall='clay', seed=41, base=True)
+         + pot(0.95, 0.2) + sack(0.3, 1.0) + drying_rack(1.0, -0.5, yaw=1.0) + totem(-1.0, 0.75, 0.9, seed=41))
+building('../obstacles/huge_stone.png', 3, [P('rock_single_E', 2.4, tint=[1.08, 0.98, 0.86]), P('rock_single_C', 1.0, (0.9, 0.7), tint=[1.08, 0.98, 0.86], rot=1.3),
+                                         P('rock_single_A', 0.8, (-0.8, 0.85), tint=[1.08, 0.98, 0.86])])
+def airplane():
+    MET = [0.72, 0.72, 0.68]; RUST = [0.66, 0.40, 0.25]; GRN = [0.42, 0.52, 0.32]
+    ex = [cyl(0, 0.35, 0, 0.26, 0.16, 1.9, GRN, mat=6, seg=14, rot=[0.12, 0.6, PI / 2 - 0.18]),
+          box(0.05, 0.38, 0.1, 0.6, 0.06, 2.4, MET, mat=6, yaw=0.6),
+          box(-0.75, 0.62, -0.45, 0.06, 0.45, 0.32, GRN, mat=6, yaw=0.6),
+          box(-0.75, 0.55, -0.45, 0.5, 0.05, 0.75, MET, mat=6, yaw=0.6),
+          cyl(0.8, 0.28, 0.55, 0.1, 0.18, 0.2, RUST, mat=6, seg=10, rot=[0, 0.6, PI / 2]),
+          box(0.88, 0.3, 0.62, 0.05, 0.75, 0.07, [0.3, 0.25, 0.2], mat=6, yaw=0.6, rot=[0.5, 0.6, 0.3]),
+          ball(0.35, 0.58, 0.22, 0.15, [0.6, 0.8, 0.9], mat=6, sc=[1.4, 0.7, 1.0])]
+    rnd = random.Random(5)
+    for k in range(9):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0.6, 1.2)
+        ex.append(ball(math.cos(a) * r, 0.05, math.sin(a) * r, rnd.uniform(0.1, 0.2), [0.30, 0.55, 0.18], mat=4, detail=1, flat=True, sc=[1.3, 0.6, 1.3]))
+    ex.append(log(-0.6, 0.06, 0.8, 0.9, 0.05, yaw=2.4))
+    return ex
+building('../obstacles/airplane.png', 3, [], airplane())
+def gold_vein():
+    ex = [ball(0, 0.15, 0, 0.3, STONE, mat=3, detail=1, flat=True, sc=[1.1, 0.75, 1.0]),
+          ball(-0.18, 0.1, 0.15, 0.17, [0.58, 0.54, 0.48], mat=3, detail=0, flat=True)]
+    rnd = random.Random(9)
+    for k in range(9):
+        a = rnd.uniform(-0.4, 2.2); h = rnd.uniform(0.08, 0.36)
+        ex.append(ball(math.cos(a) * 0.28, h, math.sin(a) * 0.28, rnd.uniform(0.035, 0.06), [1.0, 0.8, 0.2], mat=6, detail=1, flat=True))
+    return ex
+obstacle('gold_vein.png', 1, [], gold_vein())
+building('../obstacles/murlod_hut.png', 2, [], tepee(0, 0, 0.62, 1.1, seed=13, col=[0.38, 0.34, 0.42], band=[0.6, 0.15, 0.12])
+         + totem(0.7, 0.45, 0.7, seed=13, wings=False) + stakes(0, 0, 0.9, PI * 0.1, PI * 0.7, 5, seed=13)
+         + [ball(0.72, 0.82, 0.47, 0.09, [0.92, 0.9, 0.82], mat=6)])
+def chicken_lair():
+    WH = [0.97, 0.93, 0.85]; BR = [0.82, 0.5, 0.22]; RD = [0.86, 0.16, 0.12]
+    ex = [cyl(0, 0.08, 0, 0.82, 0.88, 0.16, THATCH_D, mat=2, seg=18),
+          ring(0, 0.18, 0, 0.72, 0.12, THATCH, mat=2),
+          ball(-0.05, 0.62, -0.05, 0.42, WH, mat=6, detail=2, sc=[1.15, 1.0, 1.0]),
+          ball(-0.42, 0.78, -0.4, 0.24, BR, mat=6, detail=1, sc=[0.6, 1.3, 0.9]),
+          ball(0.28, 1.08, 0.28, 0.2, WH, mat=6, detail=2),
+          cyl(0.42, 1.08, 0.42, 0.0, 0.07, 0.14, YELLOW, mat=6, seg=8, rot=[PI / 2, -PI / 4, 0]),
+          ball(0.25, 1.3, 0.25, 0.08, RD, mat=6, sc=[0.6, 1.0, 1.4]), ball(0.2, 1.27, 0.18, 0.06, RD, mat=6),
+          ball(0.42, 0.96, 0.42, 0.05, RD, mat=6, sc=[0.8, 1.4, 0.8]),
+          ball(0.36, 1.13, 0.43, 0.03, [0.05, 0.05, 0.05], mat=6), ball(0.43, 1.13, 0.36, 0.03, [0.05, 0.05, 0.05], mat=6),
+          ball(0.2, 0.62, 0.36, 0.18, [0.92, 0.86, 0.76], mat=6, sc=[1.2, 0.6, 0.5])]
+    ex += stakes(0, 0, 0.95, PI * 0.6, PI * 1.6, 7, seed=21)
+    ex += sack(0.8, -0.3) + basket(-0.75, 0.6, fill=[0.95, 0.85, 0.45])
+    return ex
+building('chicken_lair.png', 2, [], chicken_lair())
+building('bench.png', 1, [], [cyl(0.18, 0.06, -0.18, 0.07, 0.08, 0.12, BARK, mat=14), cyl(-0.18, 0.06, 0.18, 0.07, 0.08, 0.12, BARK, mat=14), box(0, 0.15, 0, 0.18, 0.05, 0.7, STAKE, mat=1, yaw=-PI / 4)])
+building('bonfire.png', 1, [], campfire(0, 0, r=0.28, fire=True))
+
 # 열린 땅 경계 표시 (세틀러처럼 작은 말뚝 + 돌) — KayKit post / fence_seperate / rock
 def border_post(seed, band):
     rnd = random.Random(seed)

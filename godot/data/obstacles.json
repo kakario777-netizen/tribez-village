@@ -180,21 +180,36 @@
   },
   {
    "id": "cave",
-   "name": "동굴",
+   "name": "신비한 동굴",
    "emoji": "🕳",
    "size": [
     3,
     3
    ],
    "action": "탐험",
-   "time": "0:10",
-   "cost": {},
+   "firstTime": "4:00:00",
+   "firstCost": {
+    "food": 100,
+    "gold": 800
+   },
+   "firstReward": {
+    "xp": 10
+   },
+   "time": "1:00:00",
+   "cost": {
+    "food": 40,
+    "gold": 100
+   },
    "workers": 1,
-   "reward": {},
+   "reward": {
+    "xp": 10
+   },
    "persistent": true,
+   "regrow": "0:30",
    "anchor": "bottom",
-   "implemented": false,
-   "note": "퀘스트 '동굴 탐험'에서 들어갈 수 있어요"
+   "needQuest": "q_cave",
+   "note": "퀘스트 '동굴 탐험'이 나오면 들어갈 수 있어요",
+   "implemented": true
   },
   {
    "id": "jamboa_ruin",
@@ -205,14 +220,197 @@
     3
    ],
    "action": "고치기",
-   "time": "0:10",
+   "time": "30:00",
+   "cost": {
+    "wood": 80,
+    "gold": 300
+   },
+   "workers": 2,
+   "reward": {
+    "xp": 30
+   },
+   "anchor": "bottom",
+   "needQuest": "q_jamboa",
+   "becomes": "jamboa_house",
+   "spawn": [
+    "chest_jamboa",
+    1,
+    3
+   ],
+   "est": true,
+   "note": "퀘스트 '잠보아의 집 고치기'가 나오면 고칠 수 있어요",
+   "implemented": true
+  },
+  {
+   "id": "jamboa_house",
+   "name": "잠보아의 집",
+   "emoji": "🛖",
+   "size": [
+    3,
+    3
+   ],
+   "action": "세금 걷기",
+   "time": "0:05",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "gold": 40,
+    "xp": 8
+   },
+   "persistent": true,
+   "regrow": "8:00",
+   "anchor": "bottom",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "chest",
+   "name": "수수께끼 상자",
+   "emoji": "🧰",
+   "size": [
+    1,
+    1
+   ],
+   "action": "열기",
+   "time": "0:05",
    "cost": {},
    "workers": 1,
-   "reward": {},
-   "persistent": true,
+   "reward": {
+    "gold": 50,
+    "food": 20
+   },
+   "needQuest": "q_chest",
+   "note": "자물쇠가 굳게 잠겨 있어요 (퀘스트에서 열 수 있어요)",
+   "implemented": true
+  },
+  {
+   "id": "chest_jamboa",
+   "name": "옛 상자",
+   "emoji": "🧰",
+   "size": [
+    1,
+    1
+   ],
+   "action": "열기",
+   "time": "0:05",
+   "cost": {},
+   "workers": 1,
+   "reward": {
+    "gold": 80
+   },
+   "implemented": true
+  },
+  {
+   "id": "murlod",
+   "name": "머로드",
+   "emoji": "👹",
+   "size": [
+    1,
+    1
+   ],
+   "action": "쫓아내기",
+   "time": "0:30",
+   "cost": {},
+   "workers": 1,
+   "reward": {
+    "gold": 10,
+    "xp": 10
+   },
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "huge_stone",
+   "name": "아주 큰 바위",
+   "emoji": "⛰",
+   "size": [
+    3,
+    3
+   ],
+   "action": "치우기",
+   "time": "30:00",
+   "cost": {
+    "gold": 300
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 50
+   },
    "anchor": "bottom",
-   "implemented": false,
-   "note": "퀘스트 '잠보아의 집 고치기'에서 고칠 수 있어요"
+   "needQuest": "q_clearland",
+   "note": "퀘스트 '땅 고르기'가 나오면 치울 수 있어요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "airplane",
+   "name": "쇠 새 (비행기)",
+   "emoji": "✈",
+   "size": [
+    3,
+    3
+   ],
+   "action": "탐험",
+   "firstTime": "8:00:00",
+   "firstCost": {
+    "food": 500,
+    "gold": 4000
+   },
+   "firstReward": {
+    "xp": 200
+   },
+   "time": "1:00:00",
+   "cost": {
+    "food": 60,
+    "gold": 500
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 50
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "gold_vein",
+   "name": "금맥",
+   "emoji": "🪙",
+   "size": [
+    1,
+    1
+   ],
+   "action": "캐기",
+   "time": "5:00",
+   "cost": {},
+   "workers": 1,
+   "reward": {
+    "gold": 100,
+    "xp": 10
+   },
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "murlod_hut",
+   "name": "머로드 오두막",
+   "emoji": "🛖",
+   "size": [
+    2,
+    2
+   ],
+   "action": "부수기",
+   "time": "10:00",
+   "cost": {
+    "gold": 100
+   },
+   "workers": 2,
+   "reward": {
+    "xp": 50
+   },
+   "est": true,
+   "implemented": true
   }
  ]
 }

@@ -1,154 +1,1550 @@
 [
-  {
-    "id": "main", "name": "본관", "nameEn": "Main Building", "emoji": "🏛", "category": "main",
-    "size": [4, 4], "max": 1, "reqLevel": 1, "reqMain": 0, "implemented": true, "buildable": false,
-    "color": "#C9A26B",
-    "note": "게임 시작 시 무료 지급. 크기 4x4는 추정값. 다음 레벨 업그레이드는 해당 집 3채를 4레벨까지 올려야 가능.",
-    "levels": [
-      {"time": "0:00", "cost": {}, "workers": 0, "reward": {}, "villagers": 1},
-      {"time": "4:00:00", "cost": {"food": 100, "wood": 100, "gold": 500}, "workers": 2, "reward": {"xp": 20}, "reqHouse": {"type": "hut", "count": 3, "level": 4}, "speedUp": 20},
-      {"time": "4:00:00", "cost": {"food": 300, "wood": 300, "gold": 700}, "workers": 3, "reward": {}, "reqHouse": {"type": "nice_hut", "count": 3, "level": 4}, "speedUp": 20},
-      {"time": "6:00:00", "cost": {"food": 400, "wood": 400, "gold": 1500}, "workers": 3, "reward": {}, "reqHouse": {"type": "house", "count": 3, "level": 4}, "speedUp": 18},
-      {"time": "6:00:00", "cost": {"food": 600, "stone": 400, "gold": 3000}, "workers": 4, "reward": {}, "reqHouse": {"type": "house", "count": 3, "level": 4}, "speedUp": 20}
-    ]
-  },
-  {
-    "id": "hut", "name": "오두막", "nameEn": "Hut", "emoji": "🛖", "category": "house",
-    "size": [2, 2], "max": 3, "reqLevel": 1, "reqMain": 1, "implemented": true, "buildable": true,
-    "happinessExempt": true, "color": "#B07A4A",
-    "note": "값싼 집. 주민 1명 추가.",
-    "levels": [
-      {"time": "1:00", "cost": {"food": 20, "wood": 20}, "workers": 1, "reward": {"gold": 10, "xp": 10}, "villagers": 1, "speedUp": 1},
-      {"time": "1:00", "cost": {"food": 10, "wood": 10}, "workers": 1, "reward": {"gold": 5, "xp": 10}, "speedUp": 1},
-      {"time": "2:00", "cost": {"food": 20, "wood": 20}, "workers": 1, "reward": {"gold": 5, "xp": 10}, "speedUp": 1},
-      {"time": "3:00", "cost": {"food": 30, "wood": 30}, "workers": 1, "reward": {"gold": 5, "xp": 10}, "speedUp": 1}
-    ],
-    "tax": [
-      {"time": "2:00", "reward": {"gold": 4, "xp": 1}},
-      {"time": "2:00", "reward": {"gold": 9, "xp": 2}},
-      {"time": "2:00", "reward": {"gold": 12, "xp": 3}},
-      {"time": "2:00", "reward": {"gold": 15, "xp": 4}}
-    ]
-  },
-  {
-    "id": "nice_hut", "name": "멋진 오두막", "nameEn": "Nice Hut", "emoji": "🏠", "category": "house",
-    "size": [2, 2], "max": 3, "reqLevel": 5, "reqMain": 1, "implemented": true, "buildable": true,
-    "color": "#C8875A",
-    "note": "주민 1명을 위한 편안한 집.",
-    "levels": [
-      {"time": "3:00", "cost": {"food": 40, "wood": 40, "gold": 50}, "workers": 1, "reward": {"gold": 20, "xp": 20}, "villagers": 1, "speedUp": 1},
-      {"time": "2:00", "cost": {"food": 20, "wood": 20, "gold": 30}, "workers": 1, "reward": {"gold": 10, "xp": 20}, "speedUp": 1},
-      {"time": "2:00", "cost": {"food": 40, "wood": 30, "gold": 50}, "workers": 1, "reward": {"gold": 20, "xp": 20}, "speedUp": 1},
-      {"time": "3:00", "cost": {"food": 60, "wood": 40, "gold": 70}, "workers": 1, "reward": {"gold": 30, "xp": 20}, "speedUp": 1}
-    ],
-    "tax": [
-      {"time": "6:00", "reward": {"gold": 10, "xp": 4}},
-      {"time": "6:00", "reward": {"gold": 20, "xp": 7}},
-      {"time": "6:00", "reward": {"gold": 30, "xp": 10}},
-      {"time": "6:00", "reward": {"gold": 40, "xp": 12}}
-    ]
-  },
-  {
-    "id": "patch", "name": "텃밭", "nameEn": "Patch", "emoji": "🌱", "category": "production",
-    "size": [2, 2], "max": null, "reqLevel": 2, "reqMain": 1, "implemented": true, "buildable": true,
-    "color": "#7A5A3A",
-    "note": "음식 생산. 수박(2레벨), 호박(3), 옥수수(9), 밀(14).",
-    "levels": [
-      {"time": "3:00", "cost": {"gold": 7}, "workers": 1, "reward": {"food": 15, "xp": 3}},
-      {"time": "1:00", "cost": {"gold": 20}, "workers": 1, "reward": {"food": 5, "xp": 2}, "speedUp": 1},
-      {"time": "1:00", "cost": {"gold": 50}, "workers": 1, "reward": {"food": 5, "xp": 2}, "speedUp": 1},
-      {"time": "3:00", "cost": {"gold": 100}, "workers": 1, "reward": {"food": 5, "xp": 2}, "speedUp": 1}
-    ],
-    "deals": [
-      {"id": "watermelon", "name": "수박",   "emoji": "🍉", "minLevel": 1, "reqLevel": 2,  "time": "3:00",    "cost": {"gold": 7},   "workers": 1, "reward": {"food": 15,  "xp": 3},  "speedUp": 1},
-      {"id": "pumpkin",    "name": "호박",   "emoji": "🎃", "minLevel": 2, "reqLevel": 3,  "time": "30:00",   "cost": {"gold": 40},  "workers": 1, "reward": {"food": 50,  "xp": 15}, "speedUp": 3},
-      {"id": "corn",       "name": "옥수수", "emoji": "🌽", "minLevel": 3, "reqLevel": 9,  "time": "1:00:00", "cost": {"gold": 80},  "workers": 1, "reward": {"food": 80,  "xp": 25}, "speedUp": 6},
-      {"id": "wheat",      "name": "밀",     "emoji": "🌾", "minLevel": 4, "reqLevel": 14, "time": "1:30:00", "cost": {"gold": 130}, "workers": 1, "reward": {"food": 140, "xp": 40}, "speedUp": 9}
-    ]
-  },
-  {
-    "id": "forester", "name": "나무꾼의 오두막", "nameEn": "Forester's Hut", "emoji": "🪓", "category": "production",
-    "size": [2, 2], "max": null, "reqLevel": 4, "reqMain": 1, "implemented": true, "buildable": true,
-    "color": "#5E7A3A",
-    "note": "나무 생산. 섬마다 6개 이상 권장.",
-    "levels": [
-      {"time": "1:00", "cost": {"food": 75,  "gold": 100}, "workers": 1, "reward": {"wood": 10, "xp": 10}, "reqLevel": 4,  "speedUp": 1},
-      {"time": "1:00", "cost": {"food": 50,  "gold": 75},  "workers": 1, "reward": {"wood": 5,  "xp": 2},  "reqLevel": 5,  "speedUp": 1},
-      {"time": "1:00", "cost": {"food": 75,  "gold": 120}, "workers": 1, "reward": {"wood": 5,  "xp": 2},  "reqLevel": 8,  "speedUp": 1},
-      {"time": "3:00", "cost": {"food": 100, "gold": 150}, "workers": 1, "reward": {"wood": 5,  "xp": 2},  "reqLevel": 11, "speedUp": 1}
-    ],
-    "deals": [
-      {"id": "quick",    "name": "빠른 작업", "emoji": "🪓", "minLevel": 1, "time": "4:40",    "cost": {"gold": 40},  "workers": 1, "reward": {"wood": 30,  "xp": 3},  "speedUp": 2},
-      {"id": "standard", "name": "보통 작업", "emoji": "🪓", "minLevel": 2, "time": "30:00",   "cost": {"gold": 100}, "workers": 1, "reward": {"wood": 60,  "xp": 6},  "speedUp": 4},
-      {"id": "lengthy",  "name": "긴 작업",   "emoji": "🪓", "minLevel": 3, "time": "1:00:00", "cost": {"gold": 180}, "workers": 1, "reward": {"wood": 100, "xp": 10}, "speedUp": 8},
-      {"id": "longterm", "name": "장기 작업", "emoji": "🪓", "minLevel": 4, "time": "2:00:00", "cost": {"gold": 300}, "workers": 1, "reward": {"wood": 150, "xp": 30}, "speedUp": 12}
-    ]
-  },
-  {
-    "id": "ancient_bar", "name": "고대 주점", "nameEn": "Ancient Bar", "emoji": "🍹", "category": "trade",
-    "size": [2, 2], "max": null, "reqLevel": 4, "reqMain": 1, "implemented": true, "buildable": true,
-    "color": "#B5543A",
-    "note": "거래로 골드를 번다. 초반엔 주민 1명당 1개 + 빠른 거래가 골드벌이 최고.",
-    "levels": [
-      {"time": "1:00", "cost": {"food": 50, "gold": 100, "wood": 30}, "workers": 1, "reward": {"xp": 20, "gold": 20}, "reqLevel": 4},
-      {"time": "1:00", "cost": {"food": 20, "gold": 50,  "wood": 20}, "workers": 1, "reward": {"xp": 5,  "gold": 7},  "reqLevel": 5},
-      {"time": "1:00", "cost": {"food": 30, "gold": 100, "wood": 30}, "workers": 1, "reward": {"xp": 5,  "gold": 7},  "reqLevel": 7},
-      {"time": "3:00", "cost": {"food": 50, "gold": 200, "wood": 50}, "workers": 1, "reward": {"xp": 5,  "gold": 7},  "reqLevel": 14, "speedUp": 1}
-    ],
-    "deals": [
-      {"id": "quick",    "name": "빠른 거래", "emoji": "🍹", "minLevel": 1, "time": "3:00",    "cost": {"gold": 15},  "workers": 1, "reward": {"gold": 80,  "xp": 5},  "speedUp": 2},
-      {"id": "standard", "name": "보통 거래", "emoji": "🍹", "minLevel": 2, "time": "15:00",   "cost": {"gold": 40},  "workers": 1, "reward": {"gold": 160, "xp": 10}, "speedUp": 3},
-      {"id": "lengthy",  "name": "긴 거래",   "emoji": "🍹", "minLevel": 3, "time": "30:00",   "cost": {"gold": 80},  "workers": 1, "reward": {"gold": 300, "xp": 20}, "speedUp": 5},
-      {"id": "longterm", "name": "장기 거래", "emoji": "🍹", "minLevel": 4, "time": "1:00:00", "cost": {"gold": 120}, "workers": 1, "reward": {"gold": 420, "xp": 30}, "speedUp": 6}
-    ]
-  },
-  {
-    "id": "warehouse", "name": "창고", "nameEn": "Warehouse", "emoji": "📦", "category": "storage",
-    "size": [3, 3], "max": null, "reqLevel": 4, "reqMain": 1, "implemented": true, "buildable": true,
-    "color": "#8C6B4F",
-    "note": "모든 자원의 저장 용량. 철거 불가. 시작 시 1레벨 창고 1개가 있다고 가정(시작 용량 150).",
-    "levels": [
-      {"time": "30:00",   "cost": {"food": 150, "wood": 150, "gold": 300}, "workers": 1, "reward": {"xp": 10},  "capacity": 150, "speedUp": 8},
-      {"time": "30:00",   "cost": {"food": 150, "wood": 150, "gold": 300}, "workers": 2, "reward": {"xp": 40},  "capacity": 200, "speedUp": 8},
-      {"time": "6:00:00", "cost": {"food": 200, "lumber": 100, "gold": 500}, "workers": 2, "reward": {"xp": 100}, "capacity": 250, "speedUp": 12},
-      {"time": "15:00",   "cost": {"gems": 15}, "workers": 2, "reward": {"xp": 200}, "capacity": 500,  "speedUp": 1},
-      {"time": "0:00",    "cost": {"gems": 20}, "workers": 2, "reward": {"xp": 300}, "capacity": 750,  "speedUp": 1},
-      {"time": "0:00",    "cost": {"gems": 25}, "workers": 2, "reward": {"xp": 400}, "capacity": 1000, "speedUp": 1},
-      {"time": "0:00",    "cost": {"gems": 30}, "workers": 2, "reward": {"xp": 500}, "capacity": 1250, "speedUp": 1}
-    ]
-  },
-  {
-    "id": "cauldron", "name": "가마솥", "nameEn": "Cauldron", "emoji": "🍲", "category": "social",
-    "size": [1, 1], "max": null, "maxByMain": [3, 6, 9, 12, 15, 18, 21], "reqLevel": 5, "reqMain": 1,
-    "implemented": true, "buildable": true, "color": "#6B6B6B",
-    "note": "행복도 +30. 본관 레벨에 따라 최대 개수 증가.",
-    "levels": [
-      {"time": "0:00", "cost": {"food": 20, "wood": 20, "gold": 150}, "workers": 0, "reward": {"xp": 20}, "happiness": 30}
-    ]
-  },
-  {
-    "id": "cafeteria", "name": "식당", "nameEn": "Cafeteria", "emoji": "🍽", "category": "social",
-    "size": [2, 2], "max": 3, "reqLevel": 7, "reqMain": 2, "implemented": true, "buildable": true,
-    "color": "#D9B23A",
-    "note": "행복도 +230. 원작은 '덤불에서 이국 과일 3개 찾기' 퀘스트로 해금(퀘스트 아이템은 미구현).",
-    "levels": [
-      {"time": "3:00", "cost": {"food": 50, "wood": 100, "gold": 500}, "workers": 1, "reward": {"xp": 20}, "happiness": 230, "speedUp": 1}
-    ]
-  },
-  {
-    "id": "quarry", "name": "채석장", "nameEn": "Quarry", "emoji": "⛏", "category": "production",
-    "size": [2, 2], "max": null, "reqLevel": 9, "reqMain": 2, "implemented": false, "buildable": true,
-    "color": "#8A8A8A", "note": "돌 생산. 돌 자원 구현 후 활성화 예정.",
-    "levels": [
-      {"time": "2:00:00", "cost": {"food": 120, "wood": 120, "gold": 200}, "workers": 2, "reward": {"xp": 10}, "speedUp": 4}
-    ]
-  },
-  {"id": "house",        "name": "집",           "nameEn": "House",         "emoji": "🏡", "category": "house",      "size": [2, 2], "max": 3,    "reqLevel": 10, "reqMain": 2, "implemented": false, "buildable": true, "color": "#A0704A", "levels": [{"time": "0:00", "cost": {}, "workers": 1, "reward": {}}]},
-  {"id": "lumber_mill",  "name": "제재소",       "nameEn": "Lumber Mill",   "emoji": "🪚", "category": "production", "size": [3, 3], "max": null, "reqLevel": 12, "reqMain": 3, "implemented": false, "buildable": true, "color": "#7A5A3A", "levels": [{"time": "0:00", "cost": {}, "workers": 1, "reward": {}}]},
-  {"id": "pig_farm",     "name": "돼지 농장",    "nameEn": "Pig Farm",      "emoji": "🐖", "category": "production", "size": [3, 3], "max": null, "reqLevel": 15, "reqMain": 3, "implemented": false, "buildable": true, "color": "#C98A8A", "levels": [{"time": "0:00", "cost": {}, "workers": 1, "reward": {}}]},
-  {"id": "trading_post", "name": "교역소",       "nameEn": "Trading Post",  "emoji": "⚖", "category": "trade",      "size": [2, 2], "max": null, "reqLevel": 10, "reqMain": 2, "implemented": false, "buildable": true, "color": "#B5843A", "levels": [{"time": "0:00", "cost": {}, "workers": 1, "reward": {}}]},
-  {"id": "shaman_shop",  "name": "주술사 상점",  "nameEn": "Shaman Shop",   "emoji": "🪬", "category": "trade",      "size": [2, 2], "max": null, "reqLevel": 12, "reqMain": 2, "implemented": false, "buildable": true, "color": "#7A4AA0", "levels": [{"time": "0:00", "cost": {}, "workers": 1, "reward": {}}]},
-  {"id": "theater",      "name": "극장",         "nameEn": "Theater",       "emoji": "🎭", "category": "trade",      "size": [3, 3], "max": null, "reqLevel": 14, "reqMain": 3, "implemented": false, "buildable": true, "color": "#A03A5A", "levels": [{"time": "0:00", "cost": {}, "workers": 1, "reward": {}}]},
-  {"id": "flowerbed",    "name": "꽃밭",         "nameEn": "Flowerbed",     "emoji": "🌷", "category": "decor",      "size": [1, 1], "max": null, "reqLevel": 4,  "reqMain": 1, "implemented": false, "buildable": true, "color": "#E07AA0", "levels": [{"time": "0:00", "cost": {}, "workers": 0, "reward": {}}]},
-  {"id": "pretty_bush",  "name": "예쁜 덤불",    "nameEn": "Pretty Bush",   "emoji": "🌳", "category": "decor",      "size": [1, 1], "max": null, "reqLevel": 5,  "reqMain": 1, "implemented": false, "buildable": true, "color": "#4A9A5A", "levels": [{"time": "0:00", "cost": {}, "workers": 0, "reward": {}}]}
+ {
+  "id": "main",
+  "name": "본관",
+  "nameEn": "Main Building",
+  "emoji": "🏛",
+  "category": "main",
+  "size": [
+   4,
+   4
+  ],
+  "max": 1,
+  "reqLevel": 1,
+  "reqMain": 0,
+  "implemented": true,
+  "buildable": false,
+  "color": "#C9A26B",
+  "note": "게임 시작 시 무료 지급. 크기 4x4는 추정값. 다음 레벨 업그레이드는 해당 집 3채를 4레벨까지 올려야 가능.",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {},
+    "workers": 0,
+    "reward": {},
+    "villagers": 1
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 100,
+     "wood": 100,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 20
+    },
+    "reqHouse": {
+     "type": "hut",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 20
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 300,
+     "wood": 300,
+     "gold": 700
+    },
+    "workers": 3,
+    "reward": {},
+    "reqHouse": {
+     "type": "nice_hut",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 20
+   },
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 400,
+     "wood": 400,
+     "gold": 1500
+    },
+    "workers": 3,
+    "reward": {},
+    "reqHouse": {
+     "type": "house",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 18
+   },
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 600,
+     "stone": 400,
+     "gold": 3000
+    },
+    "workers": 4,
+    "reward": {},
+    "reqHouse": {
+     "type": "house",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 20
+   }
+  ]
+ },
+ {
+  "id": "hut",
+  "name": "오두막",
+  "nameEn": "Hut",
+  "emoji": "🛖",
+  "category": "house",
+  "size": [
+   2,
+   2
+  ],
+  "max": 3,
+  "reqLevel": 1,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "happinessExempt": true,
+  "color": "#B07A4A",
+  "note": "값싼 집. 주민 1명 추가.",
+  "levels": [
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 20,
+     "wood": 20
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 10,
+     "xp": 10
+    },
+    "villagers": 1,
+    "speedUp": 1
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 10,
+     "wood": 10
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 5,
+     "xp": 10
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "2:00",
+    "cost": {
+     "food": 20,
+     "wood": 20
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 5,
+     "xp": 10
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 30,
+     "wood": 30
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 5,
+     "xp": 10
+    },
+    "speedUp": 1
+   }
+  ],
+  "tax": [
+   {
+    "time": "2:00",
+    "reward": {
+     "gold": 4,
+     "xp": 1
+    }
+   },
+   {
+    "time": "2:00",
+    "reward": {
+     "gold": 9,
+     "xp": 2
+    }
+   },
+   {
+    "time": "2:00",
+    "reward": {
+     "gold": 12,
+     "xp": 3
+    }
+   },
+   {
+    "time": "2:00",
+    "reward": {
+     "gold": 15,
+     "xp": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "nice_hut",
+  "name": "멋진 오두막",
+  "nameEn": "Nice Hut",
+  "emoji": "🏠",
+  "category": "house",
+  "size": [
+   2,
+   2
+  ],
+  "max": 3,
+  "reqLevel": 5,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#C8875A",
+  "note": "주민 1명을 위한 편안한 집.",
+  "levels": [
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 40,
+     "wood": 40,
+     "gold": 50
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "villagers": 1,
+    "speedUp": 1
+   },
+   {
+    "time": "2:00",
+    "cost": {
+     "food": 20,
+     "wood": 20,
+     "gold": 30
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 10,
+     "xp": 20
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "2:00",
+    "cost": {
+     "food": 40,
+     "wood": 30,
+     "gold": 50
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 60,
+     "wood": 40,
+     "gold": 70
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 30,
+     "xp": 20
+    },
+    "speedUp": 1
+   }
+  ],
+  "tax": [
+   {
+    "time": "6:00",
+    "reward": {
+     "gold": 10,
+     "xp": 4
+    }
+   },
+   {
+    "time": "6:00",
+    "reward": {
+     "gold": 20,
+     "xp": 7
+    }
+   },
+   {
+    "time": "6:00",
+    "reward": {
+     "gold": 30,
+     "xp": 10
+    }
+   },
+   {
+    "time": "6:00",
+    "reward": {
+     "gold": 40,
+     "xp": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "patch",
+  "name": "텃밭",
+  "nameEn": "Patch",
+  "emoji": "🌱",
+  "category": "production",
+  "size": [
+   2,
+   2
+  ],
+  "max": null,
+  "reqLevel": 2,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#7A5A3A",
+  "note": "음식 생산. 수박(2레벨), 호박(3), 옥수수(9), 밀(14).",
+  "levels": [
+   {
+    "time": "3:00",
+    "cost": {
+     "gold": 7
+    },
+    "workers": 1,
+    "reward": {
+     "food": 15,
+     "xp": 3
+    }
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "gold": 20
+    },
+    "workers": 1,
+    "reward": {
+     "food": 5,
+     "xp": 2
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "gold": 50
+    },
+    "workers": 1,
+    "reward": {
+     "food": 5,
+     "xp": 2
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "gold": 100
+    },
+    "workers": 1,
+    "reward": {
+     "food": 5,
+     "xp": 2
+    },
+    "speedUp": 1
+   }
+  ],
+  "deals": [
+   {
+    "id": "watermelon",
+    "name": "수박",
+    "emoji": "🍉",
+    "minLevel": 1,
+    "reqLevel": 2,
+    "time": "3:00",
+    "cost": {
+     "gold": 7
+    },
+    "workers": 1,
+    "reward": {
+     "food": 15,
+     "xp": 3
+    },
+    "speedUp": 1
+   },
+   {
+    "id": "pumpkin",
+    "name": "호박",
+    "emoji": "🎃",
+    "minLevel": 2,
+    "reqLevel": 3,
+    "time": "30:00",
+    "cost": {
+     "gold": 40
+    },
+    "workers": 1,
+    "reward": {
+     "food": 50,
+     "xp": 15
+    },
+    "speedUp": 3
+   },
+   {
+    "id": "corn",
+    "name": "옥수수",
+    "emoji": "🌽",
+    "minLevel": 3,
+    "reqLevel": 9,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 80
+    },
+    "workers": 1,
+    "reward": {
+     "food": 80,
+     "xp": 25
+    },
+    "speedUp": 6
+   },
+   {
+    "id": "wheat",
+    "name": "밀",
+    "emoji": "🌾",
+    "minLevel": 4,
+    "reqLevel": 14,
+    "time": "1:30:00",
+    "cost": {
+     "gold": 130
+    },
+    "workers": 1,
+    "reward": {
+     "food": 140,
+     "xp": 40
+    },
+    "speedUp": 9
+   }
+  ]
+ },
+ {
+  "id": "forester",
+  "name": "나무꾼의 오두막",
+  "nameEn": "Forester's Hut",
+  "emoji": "🪓",
+  "category": "production",
+  "size": [
+   2,
+   2
+  ],
+  "max": null,
+  "reqLevel": 4,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#5E7A3A",
+  "note": "나무 생산. 섬마다 6개 이상 권장.",
+  "levels": [
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 75,
+     "gold": 100
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 10,
+     "xp": 10
+    },
+    "reqLevel": 4,
+    "speedUp": 1
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 50,
+     "gold": 75
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 5,
+     "xp": 2
+    },
+    "reqLevel": 5,
+    "speedUp": 1
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 75,
+     "gold": 120
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 5,
+     "xp": 2
+    },
+    "reqLevel": 8,
+    "speedUp": 1
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 100,
+     "gold": 150
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 5,
+     "xp": 2
+    },
+    "reqLevel": 11,
+    "speedUp": 1
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "emoji": "🪓",
+    "minLevel": 1,
+    "time": "4:40",
+    "cost": {
+     "gold": 40
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 30,
+     "xp": 3
+    },
+    "speedUp": 2
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "emoji": "🪓",
+    "minLevel": 2,
+    "time": "30:00",
+    "cost": {
+     "gold": 100
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 60,
+     "xp": 6
+    },
+    "speedUp": 4
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "emoji": "🪓",
+    "minLevel": 3,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 180
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 100,
+     "xp": 10
+    },
+    "speedUp": 8
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "emoji": "🪓",
+    "minLevel": 4,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 300
+    },
+    "workers": 1,
+    "reward": {
+     "wood": 150,
+     "xp": 30
+    },
+    "speedUp": 12
+   }
+  ]
+ },
+ {
+  "id": "ancient_bar",
+  "name": "고대 주점",
+  "nameEn": "Ancient Bar",
+  "emoji": "🍹",
+  "category": "trade",
+  "size": [
+   2,
+   2
+  ],
+  "max": null,
+  "reqLevel": 4,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#B5543A",
+  "note": "거래로 골드를 번다. 초반엔 주민 1명당 1개 + 빠른 거래가 골드벌이 최고.",
+  "levels": [
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 50,
+     "gold": 100,
+     "wood": 30
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 20,
+     "gold": 20
+    },
+    "reqLevel": 4
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 20,
+     "gold": 50,
+     "wood": 20
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 5,
+     "gold": 7
+    },
+    "reqLevel": 5
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 30,
+     "gold": 100,
+     "wood": 30
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 5,
+     "gold": 7
+    },
+    "reqLevel": 7
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 50,
+     "gold": 200,
+     "wood": 50
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 5,
+     "gold": 7
+    },
+    "reqLevel": 14,
+    "speedUp": 1
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 거래",
+    "emoji": "🍹",
+    "minLevel": 1,
+    "time": "3:00",
+    "cost": {
+     "gold": 15
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 80,
+     "xp": 5
+    },
+    "speedUp": 2
+   },
+   {
+    "id": "standard",
+    "name": "보통 거래",
+    "emoji": "🍹",
+    "minLevel": 2,
+    "time": "15:00",
+    "cost": {
+     "gold": 40
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 160,
+     "xp": 10
+    },
+    "speedUp": 3
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 거래",
+    "emoji": "🍹",
+    "minLevel": 3,
+    "time": "30:00",
+    "cost": {
+     "gold": 80
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 300,
+     "xp": 20
+    },
+    "speedUp": 5
+   },
+   {
+    "id": "longterm",
+    "name": "장기 거래",
+    "emoji": "🍹",
+    "minLevel": 4,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 120
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 420,
+     "xp": 30
+    },
+    "speedUp": 6
+   }
+  ]
+ },
+ {
+  "id": "warehouse",
+  "name": "창고",
+  "nameEn": "Warehouse",
+  "emoji": "📦",
+  "category": "storage",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 4,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#8C6B4F",
+  "note": "모든 자원의 저장 용량. 철거 불가. 시작 시 1레벨 창고 1개가 있다고 가정(시작 용량 150).",
+  "levels": [
+   {
+    "time": "30:00",
+    "cost": {
+     "food": 150,
+     "wood": 150,
+     "gold": 300
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 10
+    },
+    "capacity": 150,
+    "speedUp": 8
+   },
+   {
+    "time": "30:00",
+    "cost": {
+     "food": 150,
+     "wood": 150,
+     "gold": 300
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 40
+    },
+    "capacity": 200,
+    "speedUp": 8
+   },
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 200,
+     "lumber": 100,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 100
+    },
+    "capacity": 250,
+    "speedUp": 12
+   },
+   {
+    "time": "15:00",
+    "cost": {
+     "gems": 15
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 200
+    },
+    "capacity": 500,
+    "speedUp": 1
+   },
+   {
+    "time": "0:00",
+    "cost": {
+     "gems": 20
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 300
+    },
+    "capacity": 750,
+    "speedUp": 1
+   },
+   {
+    "time": "0:00",
+    "cost": {
+     "gems": 25
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 400
+    },
+    "capacity": 1000,
+    "speedUp": 1
+   },
+   {
+    "time": "0:00",
+    "cost": {
+     "gems": 30
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 500
+    },
+    "capacity": 1250,
+    "speedUp": 1
+   }
+  ]
+ },
+ {
+  "id": "cauldron",
+  "name": "가마솥",
+  "nameEn": "Cauldron",
+  "emoji": "🍲",
+  "category": "social",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "maxByMain": [
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "reqLevel": 5,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#6B6B6B",
+  "note": "행복도 +30. 본관 레벨에 따라 최대 개수 증가.",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "food": 20,
+     "wood": 20,
+     "gold": 150
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 20
+    },
+    "happiness": 30
+   }
+  ]
+ },
+ {
+  "id": "cafeteria",
+  "name": "식당",
+  "nameEn": "Cafeteria",
+  "emoji": "🍽",
+  "category": "social",
+  "size": [
+   2,
+   2
+  ],
+  "max": 3,
+  "reqLevel": 7,
+  "reqMain": 2,
+  "implemented": true,
+  "buildable": true,
+  "color": "#D9B23A",
+  "note": "행복도 +230. '이국 과일 3개 찾기' 퀘스트로 해금 (원작대로)",
+  "levels": [
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 50,
+     "wood": 100,
+     "gold": 500
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 20
+    },
+    "happiness": 230,
+    "speedUp": 1
+   }
+  ],
+  "reqQuest": "q_fruits"
+ },
+ {
+  "id": "quarry",
+  "name": "채석장",
+  "nameEn": "Quarry",
+  "emoji": "⛏",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 9,
+  "reqMain": 2,
+  "implemented": true,
+  "buildable": true,
+  "color": "#8A8A8A",
+  "note": "돌 생산 (원작 수치)",
+  "levels": [
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 120,
+     "wood": 120,
+     "gold": 200
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10
+    },
+    "reqLevel": 4,
+    "speedUp": 4
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 50,
+     "wood": 100,
+     "gold": 100
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 5
+    },
+    "reqLevel": 5
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 100,
+     "wood": 150,
+     "gold": 150
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 5
+    },
+    "reqLevel": 8,
+    "speedUp": 1
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 150,
+     "wood": 200,
+     "gold": 250
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 5
+    },
+    "reqLevel": 11,
+    "speedUp": 1
+   }
+  ],
+  "reqQuest": "q_safe_mining",
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "emoji": "⛏",
+    "minLevel": 1,
+    "time": "15:00",
+    "cost": {
+     "gold": 60
+    },
+    "workers": 1,
+    "reward": {
+     "stone": 20,
+     "xp": 10
+    }
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "emoji": "⛏",
+    "minLevel": 2,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 125
+    },
+    "workers": 1,
+    "reward": {
+     "stone": 45,
+     "xp": 30
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "emoji": "⛏",
+    "minLevel": 3,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 280
+    },
+    "workers": 1,
+    "reward": {
+     "stone": 90,
+     "xp": 50
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "emoji": "⛏",
+    "minLevel": 4,
+    "time": "3:00:00",
+    "cost": {
+     "gold": 500
+    },
+    "workers": 1,
+    "reward": {
+     "stone": 150,
+     "xp": 70
+    }
+   }
+  ]
+ },
+ {
+  "id": "house",
+  "name": "집",
+  "nameEn": "House",
+  "emoji": "🏡",
+  "category": "house",
+  "size": [
+   2,
+   2
+  ],
+  "max": 3,
+  "reqLevel": 7,
+  "reqMain": 2,
+  "implemented": true,
+  "buildable": true,
+  "color": "#A0704A",
+  "levels": [
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 100,
+     "stone": 60,
+     "gold": 200
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 30,
+     "xp": 30
+    },
+    "villagers": 2,
+    "speedUp": 2
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 30,
+     "stone": 20,
+     "gold": 100
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 15,
+     "xp": 30
+    },
+    "speedUp": 2
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 50,
+     "stone": 30,
+     "gold": 100
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 15,
+     "xp": 30
+    },
+    "speedUp": 2
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 80,
+     "stone": 30,
+     "gold": 150
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 20,
+     "xp": 30
+    },
+    "speedUp": 2
+   }
+  ],
+  "note": "주민 2명 (원작 수치)",
+  "tax": [
+   {
+    "time": "30:00",
+    "reward": {
+     "gold": 30,
+     "xp": 10
+    }
+   },
+   {
+    "time": "30:00",
+    "reward": {
+     "gold": 60,
+     "xp": 15
+    }
+   },
+   {
+    "time": "30:00",
+    "reward": {
+     "gold": 90,
+     "xp": 20
+    }
+   },
+   {
+    "time": "30:00",
+    "reward": {
+     "gold": 120,
+     "xp": 25
+    }
+   }
+  ]
+ },
+ {
+  "id": "lumber_mill",
+  "name": "제재소",
+  "nameEn": "Lumber Mill",
+  "emoji": "🪚",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 12,
+  "reqMain": 3,
+  "implemented": false,
+  "buildable": true,
+  "color": "#7A5A3A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {},
+    "workers": 1,
+    "reward": {}
+   }
+  ]
+ },
+ {
+  "id": "pig_farm",
+  "name": "돼지 농장",
+  "nameEn": "Pig Farm",
+  "emoji": "🐖",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 15,
+  "reqMain": 3,
+  "implemented": false,
+  "buildable": true,
+  "color": "#C98A8A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {},
+    "workers": 1,
+    "reward": {}
+   }
+  ]
+ },
+ {
+  "id": "trading_post",
+  "name": "교역소",
+  "nameEn": "Trading Post",
+  "emoji": "⚖",
+  "category": "trade",
+  "size": [
+   2,
+   2
+  ],
+  "max": null,
+  "reqLevel": 10,
+  "reqMain": 2,
+  "implemented": false,
+  "buildable": true,
+  "color": "#B5843A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {},
+    "workers": 1,
+    "reward": {}
+   }
+  ]
+ },
+ {
+  "id": "shaman_shop",
+  "name": "주술사 상점",
+  "nameEn": "Shaman Shop",
+  "emoji": "🪬",
+  "category": "trade",
+  "size": [
+   2,
+   2
+  ],
+  "max": null,
+  "reqLevel": 12,
+  "reqMain": 2,
+  "implemented": false,
+  "buildable": true,
+  "color": "#7A4AA0",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {},
+    "workers": 1,
+    "reward": {}
+   }
+  ]
+ },
+ {
+  "id": "theater",
+  "name": "극장",
+  "nameEn": "Theater",
+  "emoji": "🎭",
+  "category": "trade",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 14,
+  "reqMain": 3,
+  "implemented": false,
+  "buildable": true,
+  "color": "#A03A5A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {},
+    "workers": 1,
+    "reward": {}
+   }
+  ]
+ },
+ {
+  "id": "flowerbed",
+  "name": "꽃밭",
+  "nameEn": "Flowerbed",
+  "emoji": "🌷",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 4,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#E07AA0",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 50
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 2
+    },
+    "happiness": 15
+   }
+  ],
+  "est": true
+ },
+ {
+  "id": "pretty_bush",
+  "name": "예쁜 덤불",
+  "nameEn": "Pretty Bush",
+  "emoji": "🌳",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 5,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#4A9A5A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 90
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 2
+    },
+    "happiness": 25
+   }
+  ],
+  "est": true
+ },
+ {
+  "id": "chicken_lair",
+  "name": "자이언트 닭 둥지",
+  "nameEn": "Giant Chicken Lair",
+  "emoji": "🐔",
+  "category": "trade",
+  "size": [
+   2,
+   2
+  ],
+  "max": null,
+  "reqLevel": 9,
+  "reqMain": 1,
+  "reqQuest": "q_cave",
+  "implemented": true,
+  "buildable": true,
+  "color": "#D98A3A",
+  "note": "원작 '디노의 둥지' 대신. 닭 타기 거래로 골드, 머로드를 쫓아냄 (원작 수치)",
+  "levels": [
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 150,
+     "gold": 300,
+     "stone": 60
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 50,
+     "gold": 100
+    },
+    "happiness": 15,
+    "reqLevel": 9,
+    "speedUp": 4
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 100,
+     "gold": 100
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10,
+     "gold": 10
+    },
+    "reqLevel": 9
+   },
+   {
+    "time": "2:00",
+    "cost": {
+     "food": 120,
+     "gold": 250
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10,
+     "gold": 10
+    },
+    "reqLevel": 11,
+    "speedUp": 1
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 150,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10,
+     "gold": 10
+    },
+    "reqLevel": 13,
+    "speedUp": 1
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 닭 타기",
+    "emoji": "🐔",
+    "minLevel": 1,
+    "time": "15:00",
+    "cost": {
+     "gold": 30
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 160,
+     "xp": 10
+    }
+   },
+   {
+    "id": "standard",
+    "name": "보통 닭 타기",
+    "emoji": "🐔",
+    "minLevel": 2,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 150
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 450,
+     "xp": 50
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 닭 타기",
+    "emoji": "🐔",
+    "minLevel": 3,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 300
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 800,
+     "xp": 70
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "장기 닭 타기",
+    "emoji": "🐔",
+    "minLevel": 4,
+    "time": "3:00:00",
+    "cost": {
+     "gold": 450
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 1200,
+     "xp": 90
+    }
+   }
+  ]
+ },
+ {
+  "id": "bench",
+  "name": "벤치",
+  "nameEn": "Bench",
+  "emoji": "🪑",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 7,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#8A6A40",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 120
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 3
+    },
+    "happiness": 20
+   }
+  ]
+ },
+ {
+  "id": "bonfire",
+  "name": "모닥불",
+  "nameEn": "Bonfire",
+  "emoji": "🔥",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 8,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#C0502A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 60,
+     "wood": 10
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 2
+    },
+    "happiness": 10
+   }
+  ]
+ }
 ]

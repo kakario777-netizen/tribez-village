@@ -92,6 +92,11 @@ if os.path.exists(LAYOUT):
             obstacles.append([t, x, y, u]); uid = max(uid, u + 1)
         else:
             print('WARN 시작 물건 자리 겹침/못 지음:', t, x, y)
+    for t, x, y, u in L.get('extra', []):
+        if try_place(t, x, y, False):
+            obstacles.append([t, x, y, u])
+        else:
+            print('WARN 영토 물건 자리 겹침/못 지음:', t, x, y)
     r = random.Random(20121)
 else:
     mx, my = X0 + 10, Y0 + 10

@@ -1,29 +1,184 @@
 [
-  {"id": "gold",  "name": "골드",   "emoji": "🪙", "storable": false, "implemented": true},
-  {"id": "gems",  "name": "보석",   "emoji": "💎", "storable": false, "implemented": true},
-  {"id": "xp",    "name": "경험치", "emoji": "⭐", "storable": false, "implemented": true},
-  {"id": "food",  "name": "음식",   "emoji": "🍉", "storable": true,  "implemented": true},
-  {"id": "wood",  "name": "나무",   "emoji": "🪵", "storable": true,  "implemented": true},
-
-  {"id": "stone",          "name": "돌",           "emoji": "🪨", "storable": true, "implemented": false},
-  {"id": "lumber",         "name": "목재",         "emoji": "🪚", "storable": true, "implemented": false},
-  {"id": "cut_stone",      "name": "다듬은 돌",    "emoji": "🧱", "storable": true, "implemented": false},
-  {"id": "sun_tile",       "name": "태양 타일",    "emoji": "☀", "storable": true, "implemented": false},
-  {"id": "frozen_rainbow", "name": "얼어붙은 무지개", "emoji": "🌈", "storable": true, "implemented": false},
-  {"id": "marble",         "name": "대리석",       "emoji": "⬜", "storable": true, "implemented": false},
-  {"id": "sand",           "name": "모래",         "emoji": "⏳", "storable": true, "implemented": false},
-  {"id": "cut_marble",     "name": "다듬은 대리석", "emoji": "🔲", "storable": true, "implemented": false},
-  {"id": "runestone",      "name": "룬석",         "emoji": "🔮", "storable": true, "implemented": false},
-  {"id": "eternal_ice",    "name": "영원의 얼음",  "emoji": "🧊", "storable": true, "implemented": false},
-  {"id": "starclay",       "name": "별 점토",      "emoji": "✨", "storable": true, "implemented": false},
-  {"id": "fabric",         "name": "천",           "emoji": "🧵", "storable": true, "implemented": false},
-  {"id": "coral",          "name": "산호",         "emoji": "🪸", "storable": true, "implemented": false},
-  {"id": "glass",          "name": "유리",         "emoji": "🥛", "storable": true, "implemented": false},
-  {"id": "wool",           "name": "양모",         "emoji": "🧶", "storable": true, "implemented": false},
-  {"id": "copper",         "name": "구리",         "emoji": "🟠", "storable": true, "implemented": false},
-  {"id": "lava_glass",     "name": "용암 유리",    "emoji": "🌋", "storable": true, "implemented": false},
-  {"id": "paint",          "name": "페인트",       "emoji": "🎨", "storable": true, "implemented": false},
-  {"id": "coal",           "name": "석탄",         "emoji": "⚫", "storable": true, "implemented": false},
-  {"id": "polunarium",     "name": "폴루나리움",   "emoji": "🟣", "storable": true, "implemented": false},
-  {"id": "moon_graphite",  "name": "달 흑연",      "emoji": "🌙", "storable": true, "implemented": false}
+ {
+  "id": "gold",
+  "name": "골드",
+  "emoji": "🪙",
+  "storable": false,
+  "implemented": true
+ },
+ {
+  "id": "gems",
+  "name": "보석",
+  "emoji": "💎",
+  "storable": false,
+  "implemented": true
+ },
+ {
+  "id": "xp",
+  "name": "경험치",
+  "emoji": "⭐",
+  "storable": false,
+  "implemented": true
+ },
+ {
+  "id": "food",
+  "name": "음식",
+  "emoji": "🍉",
+  "storable": true,
+  "implemented": true
+ },
+ {
+  "id": "wood",
+  "name": "나무",
+  "emoji": "🪵",
+  "storable": true,
+  "implemented": true
+ },
+ {
+  "id": "stone",
+  "name": "돌",
+  "emoji": "🪨",
+  "storable": true,
+  "implemented": true
+ },
+ {
+  "id": "lumber",
+  "name": "목재",
+  "emoji": "🪚",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "cut_stone",
+  "name": "다듬은 돌",
+  "emoji": "🧱",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "sun_tile",
+  "name": "태양 타일",
+  "emoji": "☀",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "frozen_rainbow",
+  "name": "얼어붙은 무지개",
+  "emoji": "🌈",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "marble",
+  "name": "대리석",
+  "emoji": "⬜",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "sand",
+  "name": "모래",
+  "emoji": "⏳",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "cut_marble",
+  "name": "다듬은 대리석",
+  "emoji": "🔲",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "runestone",
+  "name": "룬석",
+  "emoji": "🔮",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "eternal_ice",
+  "name": "영원의 얼음",
+  "emoji": "🧊",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "starclay",
+  "name": "별 점토",
+  "emoji": "✨",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "fabric",
+  "name": "천",
+  "emoji": "🧵",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "coral",
+  "name": "산호",
+  "emoji": "🪸",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "glass",
+  "name": "유리",
+  "emoji": "🥛",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "wool",
+  "name": "양모",
+  "emoji": "🧶",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "copper",
+  "name": "구리",
+  "emoji": "🟠",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "lava_glass",
+  "name": "용암 유리",
+  "emoji": "🌋",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "paint",
+  "name": "페인트",
+  "emoji": "🎨",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "coal",
+  "name": "석탄",
+  "emoji": "⚫",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "polunarium",
+  "name": "폴루나리움",
+  "emoji": "🟣",
+  "storable": true,
+  "implemented": false
+ },
+ {
+  "id": "moon_graphite",
+  "name": "달 흑연",
+  "emoji": "🌙",
+  "storable": true,
+  "implemented": false
+ }
 ]

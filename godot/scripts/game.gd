@@ -8,11 +8,12 @@ signal level_up(lv: int)
 signal building_added(uid: int)
 signal obstacle_removed(uid: int)
 signal obstacle_changed(uid: int)
+signal obstacle_added(uid: int)
 signal world_reset()
 signal areas_changed()
 
 const SPEEDS := [1, 10, 60, 600]
-const SAVE_VERSION := 102
+const SAVE_VERSION := 103
 const SAVE_PATH := "user://save.json"
 const SCENERY_UID := 1000000
 
@@ -20,6 +21,8 @@ var gold := 0
 var gems := 0
 var food := 0
 var wood := 0
+var stone := 0
+var murlod_at := 0.0
 var xp := 0
 var level := 1
 var clock := 0.0
@@ -112,6 +115,7 @@ func amount(id: String) -> int:
 		"gems": return gems
 		"food": return food
 		"wood": return wood
+		"stone": return stone
 		"xp": return xp
 	return 0
 
@@ -147,6 +151,7 @@ func new_game() -> void:
 	gold = int(Data.start_res.get("gold", 800))
 	food = int(Data.start_res.get("food", 80))
 	wood = int(Data.start_res.get("wood", 0))
+	stone = 0; murlod_at = 0.0
 	gems = int(Data.start_res.get("gems", 10))
 	xp = 0; level = 1
 	next_uid = 1000
@@ -304,6 +309,7 @@ func pay(cost: Dictionary) -> void:
 			"gems": gems -= v
 			"food": food -= v
 			"wood": wood -= v
+			"stone": stone -= v
 
 
 ## 보상 지급. 창고를 넘치는 음식·나무는 버려지고 알림
@@ -324,6 +330,10 @@ func give(r: Dictionary) -> void:
 				var nv2: int = min(cap, wood + v)
 				if nv2 < wood + v: lost = true
 				wood = max(wood, nv2)
+			"stone":
+				var nv3: int = min(cap, stone + v)
+				if nv3 < stone + v: lost = true
+				stone = max(stone, nv3)
 	if lost:
 		message.emit("📦 창고가 가득 차서 일부 자원을 받지 못했어요")
 
@@ -336,6 +346,7 @@ func _add_xp(v: int) -> void:
 			level += 1
 			Snd.play("levelup")
 			level_up.emit(level)
+			call_deferred("refresh_quests")
 		else:
 			break
 
@@ -386,6 +397,9 @@ func build_block(def: Dictionary) -> String:
 	if not def["buildable"]: return "건설 불가"
 	if level < int(def["reqLevel"]): return "레벨 %d 필요" % int(def["reqLevel"])
 	if main_level() < int(def["reqMain"]): return "본관 %d레벨 필요" % int(def["reqMain"])
+	if def["reqQuest"] != "" and not (def["reqQuest"] in done_quests):
+		var rq: Dictionary = Data.quest_by_id.get(def["reqQuest"], {})
+		return "퀘스트 '%s' 완료 필요" % rq.get("title", def["reqQuest"])
 	var mc := max_count(def)
 	if mc >= 0 and count(def["id"]) >= mc: return "최대 %d개" % mc
 	var l: Dictionary = def["levels"][0]
@@ -508,7 +522,9 @@ func collect(b: Dictionary) -> void:
 			give(d["reward"])
 			Snd.play("reward")
 			message.emit("%s %s" % [d["emoji"], Data.fmt_res(d["reward"])])
+		var did: String = b["dealId"]
 		b["state"] = "idle"; b["dealId"] = ""
+		_event("dealdone", b["type"], did)
 
 
 # ================================================================ 세금
@@ -557,9 +573,13 @@ func obstacle_block(o: Dictionary) -> String:
 	if not d["implemented"]: return d["note"] if d["note"] != "" else "구현 안됨"
 	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 영토예요 (확장 팻말을 눌러 탐험하세요)"
 	if o["state"] == "work": return "작업 중"
-	if o["state"] == "regrow": return "열매가 다시 열리는 중 (%s)" % Data.fmt_time(float(o["jobEnd"]) - clock)
+	if o["state"] == "regrow": return "%s 다시 할 수 있어요 (%s)" % [d["name"], Data.fmt_time(float(o["jobEnd"]) - clock)]
+	if d["needQuest"] != "" and not quest_seen(d["needQuest"]):
+		return d["note"] if d["note"] != "" else "아직 할 수 없어요"
+	if o["type"] == "murlod" and has_chicken():
+		return ""
 	if free_workers() < int(d["workers"]): return "쉬는 일꾼 %d명 필요" % int(d["workers"])
-	if not can_afford(d["cost"]): return "부족: " + Data.fmt_res(missing(d["cost"]))
+	if not can_afford(_first_cost(o, d)): return "부족: " + Data.fmt_res(missing(_first_cost(o, d)))
 	return ""
 
 
@@ -568,10 +588,84 @@ func work_obstacle(o: Dictionary) -> bool:
 	if block != "":
 		Snd.play("error", -4.0); message.emit(block); return false
 	var d := odef(o)
-	pay(d["cost"])
+	if o["type"] == "murlod" and has_chicken():
+		o["state"] = "work"; o["chicken"] = true
+		_begin_job(o, 4.0, 0)
+		message.emit("🐔 자이언트 닭이 머로드를 쫓아가요!")
+		return true
+	pay(_first_cost(o, d))
 	o["state"] = "work"
-	_begin_job(o, float(d["time"]), int(d["workers"]))
+	_begin_job(o, float(_first_time(o, d)), int(d["workers"]))
 	return true
+
+
+## 동굴처럼 첫 탐험만 비싸고 오래 걸리는 것
+func _first_cost(o: Dictionary, d: Dictionary) -> Dictionary:
+	return d["firstCost"] if (not d["firstCost"].is_empty() and not bool(o.get("done1", false))) else d["cost"]
+
+
+func _first_time(o: Dictionary, d: Dictionary) -> float:
+	return float(d["firstTime"]) if (float(d["firstTime"]) > 0.0 and not bool(o.get("done1", false))) else float(d["time"])
+
+
+func has_chicken() -> bool:
+	for b in buildings:
+		if b["type"] == "chicken_lair" and int(b["level"]) >= 1:
+			return true
+	return false
+
+
+func quest_seen(qid: String) -> bool:
+	return active_quests.has(qid) or qid in done_quests
+
+
+# ---------------------------------------------------------------- 소원 (주점·식당 손님이 가끔 원하는 것)
+const WISHES := {"ancient_bar": [{"food": 2}, {"gold": 6, "xp": 1}, "🍹"], "cafeteria": [{"food": 10}, {"gold": 12, "xp": 2}, "🍲"]}
+
+
+func wish_ready(b: Dictionary) -> bool:
+	if not WISHES.has(b["type"]) or int(b["level"]) < 1 or b["state"] != "idle":
+		return false
+	if float(b.get("wishAt", 0.0)) <= 0.0:
+		b["wishAt"] = clock + randf_range(60.0, 240.0)
+	return clock >= float(b["wishAt"])
+
+
+func grant_wish(b: Dictionary) -> void:
+	var w: Array = WISHES[b["type"]]
+	if not can_afford(w[0]):
+		Snd.play("error", -4.0); message.emit("소원 들어주기: 부족 " + Data.fmt_res(missing(w[0]))); return
+	pay(w[0]); give(w[1])
+	b["wishAt"] = clock + randf_range(120.0, 420.0)
+	Snd.play("coins")
+	message.emit("%s 손님 소원 들어줌! %s" % [w[2], Data.fmt_res(w[1])])
+	_event("wish", b["type"])
+
+
+# ---------------------------------------------------------------- 머로드 (큰 나무를 벤 뒤부터 마을에 나타남)
+func _spawn_murlods() -> void:
+	if not quest_seen("q_murlods") or clock < murlod_at:
+		return
+	murlod_at = clock + randf_range(480.0, 900.0)
+	var n := 0
+	for o in obstacles.values():
+		if o["type"] == "murlod":
+			n += 1
+	if n >= 2:
+		return
+	for tries in 200:
+		var a: Rect2i = areas[randi() % areas.size()]
+		var x := a.position.x + randi() % a.size.x
+		var y := a.position.y + randi() % a.size.y
+		if Data.buildable(Data.tile(x, y)) and is_free(x, y, 1, 1):
+			var o := _new_obstacle(next_uid, "murlod", x, y)
+			next_uid += 1
+			obstacles[int(o["uid"])] = o
+			_grid_o(o, int(o["uid"]))
+			obstacle_added.emit(int(o["uid"]))
+			message.emit("👹 머로드가 나타났어요! 눌러서 쫓아내세요")
+			Snd.play("whoosh", -4.0)
+			return
 
 
 # ================================================================ 영토 탐험 (구름 걷기)
@@ -677,6 +771,7 @@ func tick(game_seconds: float) -> void:
 					b["state"] = "ready"; b["jobWorkers"] = 0
 	if not explore.is_empty() and not is_waiting(explore) and clock >= float(explore["jobEnd"]):
 		_finish_explore()
+	_spawn_murlods()
 	var done: Array = []
 	for o in obstacles.values():
 		if o["state"] == "work" and clock >= float(o["jobEnd"]):
@@ -686,9 +781,26 @@ func tick(game_seconds: float) -> void:
 			obstacle_changed.emit(int(o["uid"]))
 	for o in done:
 		var d := odef(o)
-		give(d["reward"])
+		var first := not bool(o.get("done1", false))
+		var rw: Dictionary = d["firstReward"] if (first and not d["firstReward"].is_empty()) else d["reward"]
+		o["done1"] = true
+		give(rw)
 		Snd.play("rustle" if d["persistent"] else "pop", -2.0)
-		message.emit("%s %s" % [d["emoji"], Data.fmt_res(d["reward"])])
+		message.emit("%s %s" % [d["emoji"], Data.fmt_res(rw)])
+		if bool(o.get("chicken", false)):
+			_event("chicken", "murlod")
+		if d["spawn"] is Array and d["spawn"].size() >= 3:
+			var sp: Array = d["spawn"]
+			var so := _new_obstacle(next_uid, str(sp[0]), int(o["x"]) + int(sp[1]), int(o["y"]) + int(sp[2]))
+			next_uid += 1
+			obstacles[int(so["uid"])] = so
+			_grid_o(so, int(so["uid"]))
+			obstacle_added.emit(int(so["uid"]))
+		if d["becomes"] != "":
+			o["type"] = d["becomes"]; o["state"] = "idle"; o["jobWorkers"] = 0; o.erase("done1")
+			obstacle_changed.emit(int(o["uid"]))
+			_event("clear", d["id"])
+			continue
 		if d["persistent"]:
 			o["state"] = "regrow"; o["jobWorkers"] = 0
 			o["jobStart"] = clock; o["jobEnd"] = clock + float(d["regrow"])
@@ -703,6 +815,9 @@ func tick(game_seconds: float) -> void:
 
 # ================================================================ 퀘스트
 func _event(type: String, target: String, deal: String = "") -> void:
+	var keys := [type + ":" + target, type + ":*"]
+	if deal != "":
+		keys.append(type + ":" + target + ":" + deal)
 	for qid in quest_order:
 		if not active_quests.has(qid):
 			continue
@@ -710,6 +825,19 @@ func _event(type: String, target: String, deal: String = "") -> void:
 		var prog: Array = active_quests[qid]
 		for i in q["steps"].size():
 			var s: Dictionary = q["steps"][i]
+			if s["type"] == "find":
+				# 퀘스트 아이템: 정해진 일을 할 때 확률로 나옴 (원작 방식)
+				if int(prog[i]) >= int(s["count"]): continue
+				var hit := false
+				for k in keys:
+					if k in str(s["from"]).split("|"):
+						hit = true
+				if hit and randf() < float(s["chance"]):
+					prog[i] = int(prog[i]) + 1
+					var it: Dictionary = Data.items.get(s["target"], {})
+					message.emit("%s %s 찾았어요! (%d/%d)" % [it.get("emoji", "🎁"), it.get("name", s["target"]), int(prog[i]), int(s["count"])])
+					Snd.play("pop")
+				continue
 			if s["type"] != type: continue
 			if not (target in str(s["target"]).split("|")): continue
 			if s["deal"] != "" and s["deal"] != deal: continue
@@ -726,6 +854,9 @@ func step_progress(q: Dictionary, i: int) -> int:
 			if b["type"] == s["target"] and int(b["level"]) >= int(s["level"]):
 				c += 1
 		return min(c, int(s["count"]))
+	if s["type"] == "expand":
+		var t := territory_by_id(s["target"])
+		return 1 if (not t.is_empty() and territory_open(t)) else 0
 	var prog: Array = active_quests.get(q["id"], [])
 	return int(prog[i]) if i < prog.size() else 0
 
@@ -745,8 +876,8 @@ func step_gem_cost(q: Dictionary, i: int) -> int:
 
 func buy_step(q: Dictionary, i: int) -> bool:
 	var s: Dictionary = q["steps"][i]
-	if s["type"] == "upgrade":
-		message.emit("업그레이드 걸음은 구매할 수 없어요"); return false
+	if s["type"] == "upgrade" or s["type"] == "expand":
+		message.emit("이 걸음은 보석으로 끝낼 수 없어요"); return false
 	var c := step_gem_cost(q, i)
 	if gems < c:
 		message.emit("💎 보석이 부족해요"); return false
@@ -784,7 +915,7 @@ func refresh_quests() -> void:
 		var id: String = q["id"]
 		if id in done_quests or active_quests.has(id):
 			continue
-		var ok := true
+		var ok := level >= int(q["minLevel"])
 		for a in q["after"]:
 			if not (str(a) in done_quests):
 				ok = false
@@ -817,7 +948,7 @@ func save_game() -> void:
 	for qid in quest_order:
 		if active_quests.has(qid):
 			aq[qid] = active_quests[qid]
-	var o := {"v": SAVE_VERSION, "gold": gold, "gems": gems, "food": food, "wood": wood, "xp": xp, "level": level,
+	var o := {"v": SAVE_VERSION, "gold": gold, "gems": gems, "food": food, "wood": wood, "stone": stone, "murlodAt": murlod_at, "xp": xp, "level": level,
 		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
 		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
 		"maxZoom": allow_max_zoom, "explore": explore}
@@ -833,6 +964,7 @@ func load_game() -> bool:
 	if not (d is Dictionary) or int(d.get("v", 0)) != SAVE_VERSION:
 		return false
 	gold = int(d["gold"]); gems = int(d["gems"]); food = int(d["food"]); wood = int(d["wood"])
+	stone = int(d.get("stone", 0)); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
 	next_uid = int(d["nextUid"])
 	areas.clear()
@@ -845,7 +977,7 @@ func load_game() -> bool:
 		buildings.append({"uid": int(b["uid"]), "type": str(b["type"]), "x": int(b["x"]), "y": int(b["y"]),
 			"level": int(b["level"]), "state": str(b["state"]), "jobStart": float(b["jobStart"]), "jobEnd": float(b["jobEnd"]),
 			"jobWorkers": int(b["jobWorkers"]), "dealId": str(b.get("dealId", "")), "taxAt": float(b.get("taxAt", 0.0)),
-			"jobDur": float(b.get("jobDur", 0.0)), "arrived": 0})
+			"jobDur": float(b.get("jobDur", 0.0)), "arrived": 0, "wishAt": float(b.get("wishAt", 0.0))})
 	obstacles.clear()
 	for o in d["obstacles"]:
 		if not Data.obstacle_defs.has(str(o["type"])):
@@ -853,6 +985,8 @@ func load_game() -> bool:
 		var ob := _new_obstacle(int(o["uid"]), str(o["type"]), int(o["x"]), int(o["y"]))
 		ob["state"] = str(o["state"]); ob["jobStart"] = float(o["jobStart"]); ob["jobEnd"] = float(o["jobEnd"])
 		ob["jobWorkers"] = int(o["jobWorkers"]); ob["jobDur"] = float(o.get("jobDur", 0.0))
+		if bool(o.get("done1", false)): ob["done1"] = true
+		if bool(o.get("chicken", false)): ob["chicken"] = true
 		obstacles[int(ob["uid"])] = ob
 	_add_scenery()
 	allow_max_zoom = bool(d.get("maxZoom", false))

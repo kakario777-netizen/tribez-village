@@ -93,6 +93,7 @@ func _ready() -> void:
 	Game.building_added.connect(_on_building_added)
 	Game.obstacle_removed.connect(_on_obstacle_removed)
 	Game.obstacle_changed.connect(_on_obstacle_changed)
+	Game.obstacle_added.connect(_on_obstacle_added)
 	Game.world_reset.connect(_on_world_reset)
 	Game.areas_changed.connect(_on_areas_changed)
 	hud = load("res://scripts/hud.gd").new()
@@ -313,6 +314,7 @@ func _make_obstacle(o: Dictionary) -> void:
 		_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
 	else:
 		_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
+	s.set_meta("otype", o["type"])
 	_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
 
@@ -346,12 +348,22 @@ func _on_obstacle_removed(uid: int) -> void:
 
 
 func _on_obstacle_changed(uid: int) -> void:
-	if not Game.obstacles.has(uid) or not o_sprites.has(uid):
+	if not Game.obstacles.has(uid):
 		return
 	var o: Dictionary = Game.obstacles[uid]
-	var t := Spr.obstacle(o["type"], uid, o["state"] == "regrow")
-	if t != null:
-		o_sprites[uid].texture = t
+	if o_sprites.has(uid) and o_sprites[uid].get_meta("otype", "") == o["type"]:
+		var t := Spr.obstacle(o["type"], uid, o["state"] == "regrow")
+		if t != null:
+			o_sprites[uid].texture = t
+		return
+	if o_sprites.has(uid):          # 종류가 바뀜 (부서진 집 → 고친 집)
+		o_sprites[uid].queue_free(); o_sprites.erase(uid)
+	_make_obstacle(o)
+
+
+func _on_obstacle_added(uid: int) -> void:
+	if Game.obstacles.has(uid):
+		_make_obstacle(Game.obstacles[uid])
 
 
 func _on_areas_changed() -> void:
@@ -785,7 +797,7 @@ func _work_sfx(w: Dictionary) -> void:
 		var t: String = j["type"]
 		if t in ["tree", "apple_tree", "big_tree", "stump"]:
 			snd = "chop"
-		elif t in ["stone", "big_stone"]:
+		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut"]:
 			snd = "mine"
 	Snd.play(snd, -7.0 if cam.zoom.x < 0.7 else -4.0, 0.1)
 
@@ -810,7 +822,9 @@ func draw_overlay(c: CanvasItem) -> void:
 				var dl := Game.current_deal(b)
 				_draw_bubble(c, top, dl.get("emoji", "✅"), now)
 			_:
-				if Game.tax_ready(b):
+				if Game.wish_ready(b):
+					_draw_bubble(c, top, Game.WISHES[b["type"]][2], now)
+				elif Game.tax_ready(b):
 					_draw_bubble(c, top, "🪙", now)
 	for o in Game.obstacles.values():
 		if o["state"] != "work":

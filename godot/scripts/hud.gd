@@ -259,7 +259,7 @@ func input_blocked() -> bool:
 
 func _build_top_right() -> void:
 	var row := K.hbox(8)
-	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"]]:
+	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"], ["stone", "stone"]]:
 		var k: String = spec[0]
 		var p := PanelContainer.new()
 		p.add_theme_stylebox_override("panel", K.pill_box())
@@ -417,6 +417,7 @@ func update_hud() -> void:
 	pills["gold"].text = "%s" % Data.fmt_num(Game.gold)
 	pills["food"].text = "%d/%d" % [Game.food, Game.capacity()]
 	pills["wood"].text = "%d/%d" % [Game.wood, Game.capacity()]
+	pills["stone"].text = "%d/%d" % [Game.stone, Game.capacity()]
 	K.set_caption(speed_btn, "x%d" % Game.speed)
 	var sig := ",".join(PackedStringArray(Game.quest_order))
 	if sig != quest_sig:
@@ -476,6 +477,8 @@ func _quest_icon(q: Dictionary) -> String:
 		return Data.building_defs[t]["emoji"]
 	if Data.obstacle_defs.has(t):
 		return Data.obstacle_defs[t]["emoji"]
+	if Data.items.has(t):
+		return str(Data.items[t].get("emoji", "📜"))
 	return "📜" if q["implemented"] else "🚧"
 
 
@@ -517,6 +520,8 @@ func next_advisor() -> void:
 func on_building_tap(b: Dictionary) -> void:
 	if b["state"] == "ready":
 		Game.collect(b)
+	elif Game.wish_ready(b):
+		Game.grant_wish(b)
 	elif Game.tax_ready(b):
 		Game.collect_tax(b)
 	else:
@@ -535,8 +540,12 @@ func on_obstacle_tap(o: Dictionary) -> void:
 		Game.work_obstacle(o)
 		return
 	var dlg := open_dialog("%s %s" % [d["emoji"], d["name"]])
-	dlg.add_child(K.label("⏱ %s   👷 %d   비용 %s" % [Data.fmt_time(d["time"]), int(d["workers"]), Data.fmt_res(d["cost"])], 20))
-	dlg.add_child(K.label("얻는 것: " + Data.fmt_res(d["reward"]), 21))
+	var first := not bool(o.get("done1", false))
+	var rw: Dictionary = d["firstReward"] if (first and not d["firstReward"].is_empty()) else d["reward"]
+	if first and float(d["firstTime"]) > 0.0:
+		dlg.add_child(K.label("처음 탐험", 18, K.GOLD))
+	dlg.add_child(K.label("⏱ %s   👷 %d   비용 %s" % [Data.fmt_time(Game._first_time(o, d)), int(d["workers"]), Data.fmt_res(Game._first_cost(o, d))], 20))
+	dlg.add_child(K.label("얻는 것: " + Data.fmt_res(rw), 21))
 	if d["est"]:
 		dlg.add_child(K.label("※ 추정 수치", 16, Color.GRAY))
 	dlg.add_child(_action(d["action"], Game.obstacle_block(o), "teal", _seq(func(): Game.work_obstacle(o), close_dialog)))

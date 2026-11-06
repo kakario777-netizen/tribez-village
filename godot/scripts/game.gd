@@ -12,7 +12,7 @@ signal world_reset()
 signal areas_changed()
 
 const SPEEDS := [1, 10, 60, 600]
-const SAVE_VERSION := 101
+const SAVE_VERSION := 102
 const SAVE_PATH := "user://save.json"
 const SCENERY_UID := 1000000
 
@@ -554,7 +554,7 @@ func speed_up(b: Dictionary) -> void:
 # ================================================================ 장애물
 func obstacle_block(o: Dictionary) -> String:
 	var d := odef(o)
-	if not d["implemented"]: return "구현 안됨"
+	if not d["implemented"]: return d["note"] if d["note"] != "" else "구현 안됨"
 	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 영토예요 (확장 팻말을 눌러 탐험하세요)"
 	if o["state"] == "work": return "작업 중"
 	if o["state"] == "regrow": return "열매가 다시 열리는 중 (%s)" % Data.fmt_time(float(o["jobEnd"]) - clock)

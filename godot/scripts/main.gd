@@ -308,7 +308,11 @@ func _make_obstacle(o: Dictionary) -> void:
 	var cx := x + int(d["w"]) / 2.0
 	var cy := y + int(d["h"]) / 2.0
 	var s := Sprite2D.new()
-	_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
+	if d["anchor"] == "bottom":     # 동굴·부서진 집처럼 건물식 그림 (바닥 아래 꼭짓점 기준)
+		var w := int(d["w"]); var h := int(d["h"])
+		_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
+	else:
+		_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
 	_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
 

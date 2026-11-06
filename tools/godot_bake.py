@@ -65,13 +65,10 @@ def in_start(x, y): return X0 <= x < X1 and Y0 <= y < Y1
 
 
 used = np.zeros((N, N), bool)
-mx, my = X0 + 10, Y0 + 10
-buildings = [['main', mx, my, 1, 4], ['warehouse', mx - 4, my + 1, 1, 3]]
-for _, bx_, by_, _, s in buildings:
-    used[max(0, by_ - 1):by_ + s + 1, max(0, bx_ - 1):bx_ + s + 1] = True
 obstacles = []
 uid = 1
-r = random.Random(20121)
+LAYOUT = os.path.join(DATA, 'start_layout_ancients.json')
+BSIZE = {b['id']: b.get('size', [2, 2])[0] for b in json.load(open(os.path.join(DATA, 'buildings.json'), encoding='utf-8'))}
 
 
 def try_place(t, x, y, inside):
@@ -84,13 +81,31 @@ def try_place(t, x, y, inside):
     return True
 
 
-for t, cnt in [('big_tree', 2), ('tree', 34), ('apple_tree', 5), ('stump', 7), ('berry_bush', 5), ('bush', 9), ('grass', 10), ('stone', 6), ('big_stone', 2)]:
-    placed = tries = 0
-    while placed < cnt and tries < 3000:
-        tries += 1
-        x, y = r.randrange(X0, X1), r.randrange(Y0, Y1)
+if os.path.exists(LAYOUT):
+    # 시작 영토는 make_island1.py 가 원작 자리대로 손으로 놓은 것을 그대로 씀
+    L = json.load(open(LAYOUT, encoding='utf-8'))
+    buildings = [[b[0], b[1], b[2], b[3], BSIZE.get(b[0], 2)] for b in L['buildings']]
+    for _, bx_, by_, _, s in buildings:
+        used[by_:by_ + s, bx_:bx_ + s] = True
+    for t, x, y, u in L['obstacles']:
         if try_place(t, x, y, True):
-            obstacles.append([t, x, y, uid]); uid += 1; placed += 1
+            obstacles.append([t, x, y, u]); uid = max(uid, u + 1)
+        else:
+            print('WARN 시작 물건 자리 겹침/못 지음:', t, x, y)
+    r = random.Random(20121)
+else:
+    mx, my = X0 + 10, Y0 + 10
+    buildings = [['main', mx, my, 1, 4], ['warehouse', mx - 4, my + 1, 1, 3]]
+    for _, bx_, by_, _, s in buildings:
+        used[max(0, by_ - 1):by_ + s + 1, max(0, bx_ - 1):bx_ + s + 1] = True
+    r = random.Random(20121)
+    for t, cnt in [('big_tree', 2), ('tree', 34), ('apple_tree', 5), ('stump', 7), ('berry_bush', 5), ('bush', 9), ('grass', 10), ('stone', 6), ('big_stone', 2)]:
+        placed = tries = 0
+        while placed < cnt and tries < 3000:
+            tries += 1
+            x, y = r.randrange(X0, X1), r.randrange(Y0, Y1)
+            if try_place(t, x, y, True):
+                obstacles.append([t, x, y, uid]); uid += 1; placed += 1
 
 r = random.Random(777)
 k = 0
@@ -134,7 +149,7 @@ for y in range(N):
         if lz > 0.6:
             p_ = 0.35 + (lz - 0.6) * 2.5
         if inside:
-            p_ = max(p_, 0.07)          # 시작 영토는 여기저기 풀이 있게
+            p_ = min(p_, 0.04) if os.path.exists(LAYOUT) else max(p_, 0.07)   # 시작 영토는 손 배치 + 드문드문
         if h01(x, y, 91) < min(0.8, p_):
             used[y, x] = True
             if inside:

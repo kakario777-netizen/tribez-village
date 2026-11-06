@@ -1,0 +1,221 @@
+"""고대인의 섬(1번 섬) — 원작 영토 좌표 그대로 섬 틀을 만들고, 시작 영토는 손으로 배치
+ → godot/data/map_ancients.txt          지형 (문자: ~ 바다 . 모래 , 풀 * 꽃풀 f 숲바닥 ^ 바위 w 민물 = 흙길)
+ → godot/data/territories_ancients.json 원작 위키 영토 표 (번호·이름·좌표·크기·비용)
+ → godot/data/start_layout_ancients.json 시작 영토 건물·장애물·명소 자리 (godot_bake.py 가 읽음)
+
+원작 좌표: 시작 영토 (0,0) 25x30, 영토 표는 위키 'Island of the Ancients' (x, y, 가로x세로).
+잠긴 영토 속 지형은 위키 영토 지도를 칸별로 읽은 wiki/terr_tiles.txt 를 다듬어서 씀(없으면 노이즈).
+python3 tools/make_island1.py
+"""
+import json, math, os, random
+import numpy as np
+from scipy import ndimage
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+DATA = os.path.join(ROOT, 'godot/data')
+O = 14                      # 원작 (0,0) 이 지도에서 놓이는 자리
+N = 85 + 2 * O
+rnd = random.Random(2013)
+
+# ---------------------------------------------------------------- 원작 영토 표
+START = (0, 0, 25, 30)
+TERR = [  # 번호, 이름, (x, y), (가로, 세로), 금, 일꾼, 시간, 보석
+    (1, "비행기 지역", (25, 0), (14, 18), 10000, 3, "9:00:00", 100),   # 위키 표의 14x30 은 어두운 숲과 겹쳐서 14x18 로
+    (2, "어두운 숲", (25, 18), (10, 12), 5500, 2, "3:00:00", 70),
+    (3, "호랑이 지역", (6, 30), (10, 25), 10000, 5, "21:00:00", 90),
+    (4, "머로드 숲", (35, 18), (10, 12), 7500, 2, "6:00:00", 80),
+    (5, "신성한 숲", (16, 30), (9, 11), 30000, 4, "15:00:00", 120),
+    (6, "은둔자의 오두막", (25, 30), (10, 11), 30000, 0, "0:00", 130),
+    (7, "뗏목 지역", (35, 30), (15, 18), 15000, 0, "0:00", 110),
+    (8, "사냥터", (16, 41), (9, 13), 45000, 5, "24:00:00", 130),
+    (9, "머로드 지역", (25, 41), (10, 13), 50000, 5, "24:00:00", 150),
+    (10, "외계 석상 지역", (39, 0), (13, 8), 1500000, 5, "24:00:00", 150),
+    (11, "신비한 원 지역 2", (39, 8), (18, 10), 600000, 5, "24:00:00", 120),
+    (12, "조종사 야영지", (45, 18), (16, 12), 400000, 5, "24:00:00", 120),
+    (13, "서커스 지역", (50, 30), (10, 18), 500000, 5, "24:00:00", 120),
+    (14, "신비한 원 지역 1", (60, 30), (12, 18), 600000, 0, "0:00", 140),
+    (15, "연금술사 지역", (18, 54), (17, 20), 3500000, 5, "24:00:00", 160),
+    (16, "폭포 지역", (35, 48), (15, 23), 1500000, 5, "24:00:00", 150),
+    (18, "동쪽 벌판", (50, 48), (22, 15), 1200000, 5, "24:00:00", 100),
+    (19, "옛 광산 지역", (52, 0), (16, 8), 8000000, 0, "0:00", 140),
+    (20, "북동 고원", (57, 8), (16, 10), 4000000, 5, "24:00:00", 120),
+    (21, "우상 지역", (61, 18), (17, 12), 5500000, 0, "0:00", 125),
+    (22, "차원문 지역", (72, 30), (13, 21), 6500000, 0, "0:00", 135),
+]
+RECTS = [START] + [(x, y, x + w, y + h) for (_, _, (x, y), (w, h), *_r) in TERR]
+
+# ---------------------------------------------------------------- 섬 모양
+inside = np.zeros((N, N), bool)
+for x0, y0, x1, y1 in RECTS:
+    inside[y0 + O:y1 + O, x0 + O:x1 + O] = True
+dist_out = ndimage.distance_transform_edt(~inside)          # 영토 밖 칸: 영토까지 거리
+rng = np.random.default_rng(7)
+nz = ndimage.gaussian_filter(rng.random((N, N)), 3.0)
+nz = (nz - nz.min()) / (nz.max() - nz.min())
+land = inside | (dist_out <= 1.0 + nz * 2.6)                 # 영토 둘레 1~3칸 해변
+G = np.full((N, N), '~', dtype='<U1')
+G[land] = ','
+beach = land & ~inside
+G[beach] = '.'
+
+# ---------------------------------------------------------------- 잠긴 땅 속 지형 (위키 지도 칸 읽기)
+rows = open(os.path.join(ROOT, 'wiki/terr_tiles.txt')).read().split('\n')
+src = np.full((N, N), '?', dtype='<U1')
+for j, r in enumerate(rows):
+    y = j - 5
+    for i, c in enumerate(r):
+        x = i - 5
+        if 0 <= x + O < N and 0 <= y + O < N:
+            src[y + O, x + O] = c
+cat = {',': 0, 'f': 1, '^': 2, 'w': 3}
+vote = np.zeros((4, N, N))
+for c, k in cat.items():
+    vote[k] = ndimage.uniform_filter((src == c).astype(float), 3)
+known = (src != '?') & (src != 'C')
+best = vote.argmax(0)
+m1 = ndimage.gaussian_filter(np.random.default_rng(11).random((N, N)), 2.2)
+m1 = (m1 - m1.min()) / (m1.max() - m1.min())
+for y in range(N):
+    for x in range(N):
+        if not inside[y, x]:
+            continue
+        if known[y, x] or vote[:, y, x].sum() > 0.3:
+            k = best[y, x]
+            G[y, x] = ',f^w'[k]
+        else:
+            G[y, x] = 'f' if m1[y, x] > 0.55 else ','
+# 민물 얼룩 정리: 작은 물 조각은 풀로
+lab, n = ndimage.label(G == 'w')
+for i in range(1, n + 1):
+    if (lab == i).sum() < 6:
+        G[lab == i] = ','
+lab, n = ndimage.label(G == '^')
+for i in range(1, n + 1):
+    if (lab == i).sum() < 3:
+        G[lab == i] = 'f'
+for y in range(N):
+    for x in range(N):
+        if G[y, x] == ',' and m1[y, x] < 0.22:
+            G[y, x] = '*'
+
+# ---------------------------------------------------------------- 시작 영토 (원작 초반 화면을 보고 손으로)
+# 왼쪽 위(북서) 바위 절벽에서 폭포가 떨어져 연못, 연못물은 서쪽 바다로.
+# 북쪽 가장자리 바위 능선, 가운데 위 바위 언덕에 동굴, 동굴 오른쪽에 잠보아의 부서진 집.
+# 가운데 아래 넓은 풀밭에 본관, 서쪽 연못 아래 창고, 그 사이 큰 나무.
+S = [
+    # 0         1         2
+    # 0123456789012345678901234
+    "^^^^^^^^^^^^^^^^^^^^^^^^^",  # 0
+    "^^^^^^^^^^^^^^^^^^^^^^^^^",  # 1
+    "^^^^^^^^^f^^^fff^^^^^f^^^",  # 2
+    "^^^^^^^^fff,,ff,,f^,,ff,f",  # 3
+    "^^^^^^^ff,,,,,,,,,,,,,,,,",  # 4
+    "^^^^^^^f,,,,*,,,,,,,,,f,,",  # 5
+    "^^^^w^^f,,,*,,,,,,,,,,,,f",  # 6
+    "^^^^w^^,,,,,,,^^^^,,,,,,,",  # 7
+    "^^^^w^^,,,,,,^^^^^^,,,,,,",  # 8
+    "^^^^w^^,,,,,,^^^^^^^,,,,,",  # 9
+    "^^^ww^^,,,,,,^^^^^^,,,,,,",  # 10
+    "^^^ww^f,,,,,,^,,,^,,,,,,,",  # 11
+    "^^^www^,,,,,,,,,,,,,,,,,,",  # 12
+    "^^wwwww.,,,,,,,,,,,,,,,,,",  # 13
+    "^.wwwwww.,,,,,,,,,,,,,,,,",  # 14
+    "..wwwwww.,,,,,,,,,,,,,,,,",  # 15
+    "wwwwwwww.,,,,,,,,,,,,,,,,",  # 16
+    "wwwwwww.,,,,,,,,,,,,,,,,,",  # 17
+    "..wwww.,,,,,,,,,,,,,,,,,,",  # 18
+    "..,..,,,,,,,,,,,,,,,,,,,,",  # 19
+    "..,,,,,,,,,,,,,,,,,,,,,,,",  # 20
+    ".,,,,,,,,,,,,,,,,,,,,,,,,",  # 21
+    ".,,,,,,,,,,,,,,,,,,,,,,,,",  # 22
+    ".,,,,,,,,,,,,,,,,,,,,,,,,",  # 23
+    ".,,,,,,,,,,,,,,,,,,,,,,,,",  # 24
+    ".,,,,,,,,,,,,,,,,,,,,,,,,",  # 25
+    ".,,*,,,,,,,,,,,,,,,,,,,,,",  # 26
+    ".,,**,,,,,,,,,,,,,,,,,*,,",  # 27
+    ".,,,,,,,,,,,,,,,,,,,,,**,",  # 28
+    ".,,,,,,,,,,,,,,,,,,,,,,,,",  # 29
+]
+assert len(S) == 30 and all(len(r) == 25 for r in S)
+for y, r in enumerate(S):
+    for x, c in enumerate(r):
+        if c == ',':
+            v = m1[y + O, x + O]
+            c = 'f' if v > 0.72 else ('*' if v < 0.2 else ',')
+        G[y + O, x + O] = c
+# 시작 영토 바깥 북·서쪽 해안: 절벽 바로 바깥은 바다
+for x in range(-3, 26):
+    for y in range(-3, 0):
+        G[y + O, x + O] = '~' if y < -1 else '.'
+for y in range(-3, 30):
+    for x in range(-3, 0):
+        G[y + O, x + O] = '~' if x < -1 or y < 13 else '.'
+for y in range(13, 19):           # 연못 물이 바다로 흘러 나감
+    if S[y][0] == 'w':
+        G[y + O, O - 1] = 'w'; G[y + O, O - 2] = 'w'
+
+# 흙길: 본관 앞 → 서쪽 창고 쪽, 남쪽 경계 쪽, 동쪽 비행기 지역 쪽 (원작 초반 흙길)
+def road(pts):
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(abs(bx - ax), abs(by - ay))
+        for s in range(n + 1):
+            x = round(ax + (bx - ax) * s / n); y = round(ay + (by - ay) * s / n)
+            G[y + O, x + O] = '='
+
+
+road([(16, 23), (11, 23), (11, 21)])
+road([(12, 23), (12, 29)])
+road([(20, 23), (24, 23)])
+road([(16, 23), (21, 23)])
+
+# ---------------------------------------------------------------- 시작 영토 물건 (원작 초반 자리)
+B = [["main", 16, 18, 1], ["warehouse", 6, 21, 1]]
+OB = []
+uid = 1
+
+
+def ob(t, x, y):
+    global uid
+    OB.append([t, x + O, y + O, uid]); uid += 1
+
+
+ob('cave', 14, 11)            # 바위 언덕 앞 동굴 (나중에 '동굴 탐험' 퀘스트)
+ob('jamboa_ruin', 20, 8)      # 잠보아의 부서진 집 (나중에 '잠보아의 집 고치기')
+ob('big_tree', 10, 18)        # 마을 가운데 큰 나무 (퀘스트 '큰 나무 베기')
+for x, y in [(12, 17), (13, 16), (14, 17)]:
+    ob('berry_bush', x, y)    # 큰 나무 오른쪽 위 산딸기 덤불
+for x, y in [(8, 18), (7, 20), (9, 16)]:
+    ob('apple_tree', x, y)    # 연못가 사과나무
+for x, y in [(2, 22), (3, 24), (2, 26)]:
+    ob('stone', x, y)         # 창고 왼쪽 흰 돌무더기
+ob('big_stone', 3, 20)
+for x, y in [(11, 13), (12, 14), (10, 12), (17, 14), (19, 13), (22, 12), (23, 15)]:
+    ob('stone', x, y)         # 동굴 둘레 돌무더기
+ob('big_stone', 20, 14)
+for x, y in [(15, 15), (16, 14), (18, 16), (8, 12), (9, 10), (8, 8), (10, 5), (13, 4), (16, 5),
+             (22, 5), (24, 7), (23, 10), (24, 17), (23, 19), (22, 25), (23, 27), (19, 28),
+             (14, 28), (9, 28), (5, 28), (4, 27), (7, 26), (21, 17), (7, 10), (9, 14)]:
+    ob('tree', x, y)
+for x, y in [(17, 25), (15, 27), (8, 25), (20, 20), (13, 20)]:
+    ob('stump', x, y)
+for x, y in [(11, 8), (18, 4), (21, 3), (24, 12), (16, 26), (6, 27), (10, 26)]:
+    ob('bush', x, y)
+for x, y in [(12, 6), (15, 6), (20, 6), (22, 21), (24, 21), (18, 27), (11, 27), (13, 25), (9, 21), (6, 24),
+             (9, 24), (15, 20), (21, 26), (24, 25), (4, 22), (19, 5), (19, 10), (12, 10)]:
+    ob('grass', x, y)
+
+json.dump({"_note": "make_island1.py — 시작 영토 손 배치 (지도 좌표)", "buildings": B and [[b[0], b[1] + O, b[2] + O, b[3]] for b in B],
+           "obstacles": OB}, open(os.path.join(DATA, 'start_layout_ancients.json'), 'w'), ensure_ascii=False, indent=0)
+
+with open(os.path.join(DATA, 'map_ancients.txt'), 'w') as fp:
+    fp.write('\n'.join(''.join(r) for r in G) + '\n')
+
+terr = []
+for (i, name, (x, y), (w, h), gold, workers, time, gems) in TERR:
+    terr.append({"id": f"t{i}", "no": i, "name": name, "size": f"{w}x{h}", "gold": gold, "workers": workers,
+                 "time": time, "gems": gems, "area": [x + O, y + O, x + w + O, y + h + O], "est": False,
+                 "orig": [x, y]})
+json.dump({"_note": "원작 위키 영토 표 (좌표 + %d 만큼 밀어서 지도에 놓음). 23번부터는 좌표가 없어 아직 안 넣음" % O,
+           "offset": O, "startArea": [START[0] + O, START[1] + O, START[2] + O, START[3] + O], "territories": terr},
+          open(os.path.join(DATA, 'territories_ancients.json'), 'w'), ensure_ascii=False, indent=1)
+print('map', N, 'land', int(land.sum()), 'territories', len(terr), 'start objects', len(OB))

@@ -177,6 +177,42 @@
    },
    "est": true,
    "implemented": true
+  },
+  {
+   "id": "cave",
+   "name": "동굴",
+   "emoji": "🕳",
+   "size": [
+    3,
+    3
+   ],
+   "action": "탐험",
+   "time": "0:10",
+   "cost": {},
+   "workers": 1,
+   "reward": {},
+   "persistent": true,
+   "anchor": "bottom",
+   "implemented": false,
+   "note": "퀘스트 '동굴 탐험'에서 들어갈 수 있어요"
+  },
+  {
+   "id": "jamboa_ruin",
+   "name": "잠보아의 부서진 집",
+   "emoji": "🏚",
+   "size": [
+    3,
+    3
+   ],
+   "action": "고치기",
+   "time": "0:10",
+   "cost": {},
+   "workers": 1,
+   "reward": {},
+   "persistent": true,
+   "anchor": "bottom",
+   "implemented": false,
+   "note": "퀘스트 '잠보아의 집 고치기'에서 고칠 수 있어요"
   }
  ]
 }

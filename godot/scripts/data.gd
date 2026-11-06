@@ -138,6 +138,7 @@ func load_all() -> void:
 				"regrow": parse_time(o.get("regrow", "0")) if o.has("regrow") else 0.0,
 				"persistent": bool(o.get("persistent", false)), "est": bool(o.get("est", false)),
 				"implemented": bool(o.get("implemented", true)),
+				"anchor": str(o.get("anchor", "")), "note": str(o.get("note", "")),
 			}
 			obstacles.append(e)
 			obstacle_defs[e["id"]] = e

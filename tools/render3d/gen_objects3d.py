@@ -270,6 +270,46 @@ for i in range(1, 7):
 obstacle('stone.png', 1, [P('rock_single_C', 0.6, tint=[1.08, 0.98, 0.86])])
 obstacle('big_stone.png', 2, [P('rock_single_E', 1.5, tint=[1.08, 0.98, 0.86])])
 
+# 시작 영토 명소: 동굴(바위 언덕에 어두운 입구), 잠보아의 부서진 집
+def cave_mound():
+    ex = [ball(0, 0.05, 0, 1.15, STONE, mat=3, detail=1, flat=True, sc=[1.05, 0.62, 1.0])]
+    rnd = random.Random(31)
+    for k in range(14):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0.45, 1.05)
+        ex.append(ball(math.cos(a) * r, rnd.uniform(0.15, 0.55), math.sin(a) * r, rnd.uniform(0.22, 0.42),
+                       [0.60 * rnd.uniform(0.9, 1.08), 0.55, 0.47], mat=3, detail=0, flat=True))
+    # 이끼·풀
+    for k in range(7):
+        a = rnd.uniform(-2.6, 0.6); r = rnd.uniform(0.3, 0.9)
+        ex.append(ball(math.cos(a) * r, 0.72 + rnd.uniform(-0.1, 0.05), math.sin(a) * r, rnd.uniform(0.12, 0.22), [0.30, 0.55, 0.18], mat=4, detail=1, flat=True, sc=[1.3, 0.5, 1.3]))
+    # 입구 (카메라 쪽 앞면에 파인 검은 굴)
+    ex.append(ball(0.62, 0.32, 0.62, 0.36, [0.05, 0.04, 0.04], mat=6, detail=2, sc=[1.0, 1.15, 0.55]))
+    ex.append(ball(0.64, 0.30, 0.64, 0.30, [0.0, 0.0, 0.0], mat=6, detail=2, sc=[1.0, 1.1, 0.5]))
+    for k in range(6):   # 입구 테두리 돌
+        a = -0.2 + k * 0.62
+        ex.append(ball(0.62 + math.cos(a) * 0.05 * (k % 2), 0.08 + math.sin(a * 0.8) * 0.55, 0.62, 0.11, STONE, mat=3, detail=0, flat=True))
+    ex += campfire(1.15, 0.85, r=0.12, fire=False)
+    return ex
+building('cave.png', 3, [], cave_mound())
+def ruin_hut():
+    rnd = random.Random(77)
+    ex = [cyl(0, 0.06, 0, 0.78, 0.84, 0.12, STONE, mat=3, seg=14)]
+    # 부서진 말뚝 벽 (높이 들쭉날쭉, 군데군데 빔)
+    for k in range(26):
+        a = k / 26 * 6.283
+        if 0.4 < a < 1.3: continue
+        h = rnd.uniform(0.12, 0.55)
+        ex.append(cyl(math.cos(a) * 0.66, 0.12 + h / 2, math.sin(a) * 0.66, 0.045, 0.05, h, STAKE, mat=1, seg=6))
+    # 무너진 지붕 조각 (기울어진 초가)
+    ex.append(cyl(-0.2, 0.38, -0.25, 0.04, 0.72, 0.55, THATCH_D, mat=2, seg=16, rot=[0.95, 0.4, 0.45]))
+    ex += [log(0.55, 0.06, 0.25, 0.9, 0.06, yaw=0.8), log(0.2, 0.06, 0.7, 0.7, 0.05, yaw=2.1), log(-0.5, 0.18, 0.45, 0.8, 0.05, yaw=1.4, tilt=0.35)]
+    ex += pot(0.95, -0.1) + sack(-0.85, 0.55)
+    for k in range(5):
+        a = rnd.uniform(0, 6.283)
+        ex.append(ball(math.cos(a) * 0.95, 0.04, math.sin(a) * 0.95, rnd.uniform(0.06, 0.1), STONE, mat=3, detail=0, flat=True))
+    return ex
+building('jamboa_ruin.png', 3, [], ruin_hut())
+
 # 열린 땅 경계 표시 (세틀러처럼 작은 말뚝 + 돌) — KayKit post / fence_seperate / rock
 def border_post(seed, band):
     rnd = random.Random(seed)

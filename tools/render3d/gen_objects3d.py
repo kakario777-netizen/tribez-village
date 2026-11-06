@@ -24,6 +24,12 @@ for f in glob.glob(ROOT + '/assets/KayKit-*/**/gltf/**/*.gltf', recursive=True):
 
 
 def M(n):
+    if n.startswith('oga:'):             # OpenGameArt CC0 (블렌더 파일을 glb 로 바꿈)
+        return '/assets/oga/%s.glb' % n[4:]
+    if n.startswith('kn:'):              # Kenney Nature Kit (CC0)
+        return '/assets/kn/%s.glb' % n[3:]
+    if n.startswith('ks:'):              # Kenney Survival Kit (CC0)
+        return '/assets/ks/%s.glb' % n[3:]
     if n.startswith('market:'):          # pmndrs market (Kenney 등 CC0) 모델
         return '/assets/market/%s/model.gltf' % n[7:]
     return INDEX[n] if n in INDEX else INDEX[n + '_yellow']
@@ -209,22 +215,24 @@ building('pretty_bush.png', 1, [], shrub(9, r=0.22, col=(0.3, 0.62, 0.3), berrie
 # 텃밭: 흙밭 + 작물 3단계
 GRID = [(x, z) for x in (-0.55, 0, 0.55) for z in (-0.55, 0, 0.55)]
 building('patch_empty.png', 2, [dict(P('building_dirt', 1.9), mat=10)])
-CROPS = {'watermelon': ([0.3, 0.6, 0.22], 0.14), 'pumpkin': ([0.96, 0.55, 0.12], 0.13), 'corn': ([0.98, 0.82, 0.25], 0), 'wheat': ([0.9, 0.75, 0.3], 0)}
-for crop, (col, r) in CROPS.items():
-    building(f'patch_{crop}_1.png', 2, [dict(P('building_dirt', 1.9), mat=10)], [sph(x, z, 0.07, [0.35, 0.7, 0.25], 0.12) for x, z in GRID])
-    if crop == 'wheat':
-        building(f'patch_{crop}_2.png', 2, [dict(P('building_dirt', 1.9), mat=10), P('building_grain', 1.6, tint=[0.6, 1.0, 0.5], scale=0.9)])
-        building(f'patch_{crop}_3.png', 2, [dict(P('building_dirt', 1.9), mat=10), P('building_grain', 1.75)])
-        continue
-    if crop == 'corn':
-        stalk = lambda h, top: [dict(type='box', size=[0.1, h, 0.1], pos=[x, 0.1 + h / 2, z], color=[0.35, 0.65, 0.25]) for x, z in GRID] + \
-            ([dict(type='box', mat=7, size=[0.13, 0.22, 0.13], pos=[x + 0.07, 0.1 + h * 0.7, z], color=col) for x, z in GRID] if top else [])
-        building(f'patch_{crop}_2.png', 2, [dict(P('building_dirt', 1.9), mat=10)], stalk(0.35, False))
-        building(f'patch_{crop}_3.png', 2, [dict(P('building_dirt', 1.9), mat=10)], stalk(0.6, True))
-        continue
-    building(f'patch_{crop}_2.png', 2, [dict(P('building_dirt', 1.9), mat=10)], [sph(x, z, 0.12, [0.32, 0.62, 0.22], 0.16) for x, z in GRID])
-    building(f'patch_{crop}_3.png', 2, [dict(P('building_dirt', 1.9), mat=10)], [sph(x, z, 0.12, [0.32, 0.62, 0.22], 0.14) for x, z in GRID] +
-             [dict(sph(x + 0.1, z + 0.1, r, col, 0.1 + r), mat=6) for x, z in GRID])
+# 작물: Kenney Nature Kit (CC0) 작물 모델을 3x3 으로 심음 (단계마다 다른 모델)
+DIRT = [dict(P('building_dirt', 1.9), mat=10)]
+def crops(stage_models):
+    out = []
+    for i, (x, z) in enumerate(GRID):
+        name, size = stage_models[i % len(stage_models)][:2]
+        tint = stage_models[i % len(stage_models)][2] if len(stage_models[i % len(stage_models)]) > 2 else [1.1, 1.0, 0.45]
+        out.append(P('kn:' + name, size, (x, z), rot=(i * 1.3) % 6.28, tint=tint))
+    return out
+STAGES = {
+    'watermelon': [[('crops_leafsStageA', 0.32)], [('crops_leafsStageB', 0.42)], [('crop_melon', 0.46, [0.75, 1.05, 0.4])]],
+    'pumpkin':    [[('crops_leafsStageA', 0.32)], [('crops_leafsStageB', 0.42)], [('crop_pumpkin', 0.46, [1.05, 0.95, 0.7])]],
+    'corn':       [[('crops_cornStageA', 0.4)], [('crops_cornStageB', 0.45)], [('crops_cornStageD', 0.48)]],
+    'wheat':      [[('crops_wheatStageA', 0.42, [1.0, 1.1, 0.5])], [('crops_wheatStageA', 0.52, [1.3, 1.15, 0.45])], [('crops_wheatStageB', 0.55, [1.6, 1.25, 0.45])]],
+}
+for crop, st in STAGES.items():
+    for k in range(3):
+        building(f'patch_{crop}_{k + 1}.png', 2, DIRT + crops(st[k]))
 
 # ---------------- 나무·돌 ----------------
 obstacle('tree_1.png', 1, [P('tree_single_B', 0.75)])
@@ -232,14 +240,21 @@ obstacle('tree_2.png', 1, [P('tree_single_A', 0.6)])
 obstacle('tree_3.png', 1, [P('trees_B_small', 1.0)])
 obstacle('tree_4.png', 1, [P('tree_single_B', 0.72, tint=[1.15, 1.2, 0.75])])
 obstacle('tree_5.png', 1, [P('tree_pine_yellow_medium', 0.7)])
-obstacle('apple_tree.png', 1, [], leafy(11, fruit=[0.9, 0.15, 0.12]))
-obstacle('tree_6.png', 1, [], leafy(21))
-obstacle('tree_7.png', 1, [], leafy(33, h=0.6, r=0.36, col=(0.46, 0.66, 0.22)))
-obstacle('big_tree.png', 2, [], leafy(44, h=1.0, r=0.62, col=(0.33, 0.58, 0.2)))
+# 나무·덤불: Kenney Nature Kit (CC0) 모델 + 열매만 조금 얹음
+def fruits(seed, n, r, h, col, rad=0.045):
+    rnd = random.Random(seed); ex = []
+    for _ in range(n):
+        a = rnd.uniform(-0.6, 2.4); rr = r * rnd.uniform(0.75, 1.0)
+        ex.append(dict(type='sphere', mat=9, r=rad, pos=[math.cos(a) * rr, h + rnd.uniform(-0.12, 0.12), math.sin(a) * rr], color=col))
+    return ex
+obstacle('apple_tree.png', 1, [P('kn:tree_oak', 0.85, rot=0.4, tint=[1.12, 1.0, 0.42])], fruits(11, 9, 0.3, 0.62, [0.9, 0.15, 0.12]))
+obstacle('tree_6.png', 1, [P('kn:tree_default', 0.8, rot=1.1, tint=[1.05, 1.0, 0.45])])
+obstacle('tree_7.png', 1, [P('kn:tree_detailed', 0.85, rot=2.0, tint=[1.2, 1.05, 0.4])])
+obstacle('big_tree.png', 2, [P('kn:tree_oak', 1.8, rot=2.5, tint=[1.0, 0.95, 0.42]), P('kn:grass_large', 0.5, (0.6, 0.5), tint=[1.0, 1.0, 0.5])])
 obstacle('stump.png', 1, [P('tree_single_B_cut', 0.45)])
-obstacle('bush.png', 1, [], shrub(5))
-obstacle('berry_bush.png', 1, [], shrub(7, berries=[0.72, 0.1, 0.3]))
-obstacle('berry_bush_empty.png', 1, [], shrub(7, col=(0.4, 0.55, 0.24)))
+obstacle('bush.png', 1, [P('kn:plant_bushLarge', 0.85, rot=0.5, tint=[1.05, 1.0, 0.45])])
+obstacle('berry_bush.png', 1, [P('kn:plant_bushLarge', 0.9, rot=1.7, tint=[0.95, 0.95, 0.45])], fruits(7, 14, 0.36, 0.26, [0.78, 0.08, 0.28], rad=0.04))
+obstacle('berry_bush_empty.png', 1, [P('kn:plant_bushLarge', 0.9, rot=1.7, tint=[1.0, 0.92, 0.42])])
 obstacle('grass.png', 1, [P('waterplant_A', 0.45, (-0.1, 0)), P('waterplant_A', 0.35, (0.2, 0.15), rot=1.2)])
 # 치워야 하는 '풀숲': 바닥 풀 장식과 확실히 구분되게 키 크고 빽빽한 풀 다발 + 노란 이삭 (6종)
 def tall_grass(seed):
@@ -267,8 +282,19 @@ def tall_grass(seed):
         col = rnd.choice([[1.0, 0.96, 0.86], [1.0, 0.86, 0.3], [0.95, 0.6, 0.8]])
         ex.append(dict(type='sphere', r=0.04, pos=[math.cos(a) * r, rnd.uniform(0.26, 0.36), math.sin(a) * r], color=col, mat=6, detail=1))
     return ex
+# 치울 풀숲: Kenney 풀·꽃 모델(CC0)을 빽빽하게 모음 (바닥 풀 장식과 구분되게 키 크게)
+def grass_clump(seed):
+    rnd = random.Random(seed); parts = []
+    for k in range(7):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 0.22)
+        parts.append(P(rnd.choice(['kn:grass_large', 'kn:grass_leafsLarge', 'kn:grass_large']), rnd.uniform(0.5, 0.62),
+                       (math.cos(a) * r, math.sin(a) * r), rot=rnd.uniform(0, 6.28), tint=[1.08, 1.0, 0.42]))
+    for k in range(rnd.randint(1, 2)):
+        a = rnd.uniform(0, 6.283)
+        parts.append(P(rnd.choice(['kn:flower_yellowA', 'kn:flower_redA', 'kn:flower_purpleA']), 0.18, (math.cos(a) * 0.15, math.sin(a) * 0.15), rot=rnd.uniform(0, 6.28)))
+    return parts
 for i in range(1, 7):
-    obstacle(f'grass_{i}.png', 1, [], tall_grass(700 + i))
+    obstacle(f'grass_{i}.png', 1, grass_clump(700 + i))
 obstacle('stone.png', 1, [P('rock_single_C', 0.6, tint=[1.08, 0.98, 0.86])])
 obstacle('big_stone.png', 2, [P('rock_single_E', 1.5, tint=[1.08, 0.98, 0.86])])
 
@@ -364,28 +390,18 @@ def gold_vein():
         a = rnd.uniform(-0.4, 2.2); h = rnd.uniform(0.08, 0.36)
         ex.append(ball(math.cos(a) * 0.28, h, math.sin(a) * 0.28, rnd.uniform(0.035, 0.06), [1.0, 0.8, 0.2], mat=6, detail=1, flat=True))
     return ex
-obstacle('gold_vein.png', 1, [], gold_vein())
-building('../obstacles/murlod_hut.png', 2, [], tepee(0, 0, 0.62, 1.1, seed=13, col=[0.38, 0.34, 0.42], band=[0.6, 0.15, 0.12])
-         + totem(0.7, 0.45, 0.7, seed=13, wings=False) + stakes(0, 0, 0.9, PI * 0.1, PI * 0.7, 5, seed=13)
-         + [ball(0.72, 0.82, 0.47, 0.09, [0.92, 0.9, 0.82], mat=6)])
-def chicken_lair():
-    WH = [0.97, 0.93, 0.85]; BR = [0.82, 0.5, 0.22]; RD = [0.86, 0.16, 0.12]
-    ex = [cyl(0, 0.08, 0, 0.82, 0.88, 0.16, THATCH_D, mat=2, seg=18),
-          ring(0, 0.18, 0, 0.72, 0.12, THATCH, mat=2),
-          ball(-0.05, 0.62, -0.05, 0.42, WH, mat=6, detail=2, sc=[1.15, 1.0, 1.0]),
-          ball(-0.42, 0.78, -0.4, 0.24, BR, mat=6, detail=1, sc=[0.6, 1.3, 0.9]),
-          ball(0.28, 1.08, 0.28, 0.2, WH, mat=6, detail=2),
-          cyl(0.42, 1.08, 0.42, 0.0, 0.07, 0.14, YELLOW, mat=6, seg=8, rot=[PI / 2, -PI / 4, 0]),
-          ball(0.25, 1.3, 0.25, 0.08, RD, mat=6, sc=[0.6, 1.0, 1.4]), ball(0.2, 1.27, 0.18, 0.06, RD, mat=6),
-          ball(0.42, 0.96, 0.42, 0.05, RD, mat=6, sc=[0.8, 1.4, 0.8]),
-          ball(0.36, 1.13, 0.43, 0.03, [0.05, 0.05, 0.05], mat=6), ball(0.43, 1.13, 0.36, 0.03, [0.05, 0.05, 0.05], mat=6),
-          ball(0.2, 0.62, 0.36, 0.18, [0.92, 0.86, 0.76], mat=6, sc=[1.2, 0.6, 0.5])]
-    ex += stakes(0, 0, 0.95, PI * 0.6, PI * 1.6, 7, seed=21)
-    ex += sack(0.8, -0.3) + basket(-0.75, 0.6, fill=[0.95, 0.85, 0.45])
-    return ex
-building('chicken_lair.png', 2, [], chicken_lair())
+obstacle('gold_vein.png', 1, [P('kn:rock_tallA', 0.7, rot=0.6, tint=[1.15, 1.08, 0.95])], [e for e in gold_vein()[2:]])
+building('../obstacles/murlod_hut.png', 2, [P('ks:tent-canvas', 1.5, rot=PI / 4 + 0.3, tint=[0.62, 0.55, 0.75]), P('ks:campfire-pit', 0.5, (0.75, 0.6)), P('kn:log_stack', 0.55, (-0.75, 0.6), rot=0.7)])
+def chicken_lair_parts():
+    # 수탉: OpenGameArt 'Rooster (Animated)' by Čestmír Dammer (CC0), 둥지 주변은 Kenney 통나무·풀 (CC0)
+    return [dict(P('oga:rooster', 1.35, (-0.05, -0.05), rot=PI / 2, tint=[1.4, 1.25, 1.1]), anim='Idle', t=0.3),
+            P('kn:log_large', 0.9, (-0.75, 0.35), rot=0.4), P('kn:log', 0.7, (0.4, -0.8), rot=1.9),
+            P('kn:grass_large', 0.45, (0.75, 0.55), tint=[1.05, 1.0, 0.45]), P('kn:grass_leafsLarge', 0.4, (-0.6, -0.7), tint=[1.05, 1.0, 0.45])]
+def chicken_nest():
+    return [cyl(0, 0.07, 0, 0.78, 0.85, 0.14, THATCH_D, mat=2, seg=18), ring(0, 0.16, 0, 0.66, 0.12, THATCH, mat=2)]
+building('chicken_lair.png', 2, chicken_lair_parts(), chicken_nest())
 building('bench.png', 1, [], [cyl(0.18, 0.06, -0.18, 0.07, 0.08, 0.12, BARK, mat=14), cyl(-0.18, 0.06, 0.18, 0.07, 0.08, 0.12, BARK, mat=14), box(0, 0.15, 0, 0.18, 0.05, 0.7, STAKE, mat=1, yaw=-PI / 4)])
-building('bonfire.png', 1, [], campfire(0, 0, r=0.28, fire=True))
+building('bonfire.png', 1, [P('kn:campfire_logs', 0.6)], [dict(type='sphere', mat=6, r=0.09, pos=[0, 0.2, 0], color=[1.0, 0.6, 0.15], sc=[1, 1.8, 1]), dict(type='sphere', mat=6, r=0.05, pos=[0, 0.3, 0], color=[1.0, 0.9, 0.4], sc=[1, 1.8, 1])])
 
 # 열린 땅 경계 표시 (세틀러처럼 작은 말뚝 + 돌) — KayKit post / fence_seperate / rock
 def border_post(seed, band):

@@ -24,6 +24,8 @@ for f in glob.glob(ROOT + '/assets/KayKit-*/**/gltf/**/*.gltf', recursive=True):
 
 
 def M(n):
+    if n.startswith('rts:'):             # Quaternius Ultimate Fantasy RTS (CC0)
+        return '/assets/rts/%s.gltf' % n[4:]
     if n.startswith('qm:'):              # Quaternius Cute Animated Monsters (CC0)
         return '/assets/qm/%s.gltf' % n[3:]
     if n.startswith('oga:'):             # OpenGameArt CC0 (블렌더 파일을 glb 로 바꿈)
@@ -454,6 +456,36 @@ for i in range(1, 9):
 for i, (n, rot) in enumerate([('cloud_big', 0), ('cloud_small', 0), ('cloud_big', 2.2)], 1):
     free(f'cloud_{i}.png', (512, 340), [P(n, 1.0, rot=rot)], shadow=False, light=dict(dir=[-2, 10, 4], hemi=1.6))
 
+# ===== 건물: Quaternius Ultimate Fantasy RTS (CC0) '첫 시대' 나무 건물로 교체 (단계별 모델이 있어 레벨에 맞춤)
+def RT(name, foot, pos=(0, 0), rot=PI / 4, **kw):
+    return P('rts:' + name, foot, pos, rot=rot, **kw)
+for lv, nm in enumerate(['Houses_FirstAge_1_Level1', 'Houses_FirstAge_1_Level2', 'Houses_FirstAge_1_Level3', 'Houses_FirstAge_1_Level3'], 1):
+    building(f'hut_{lv}.png', 2, [RT(nm, 1.75)], ([] if lv < 4 else pot(0.8, 0.55) + sack(0.55, 0.85)))
+for lv, nm in enumerate(['Houses_FirstAge_2_Level1', 'Houses_FirstAge_2_Level2', 'Houses_FirstAge_2_Level3', 'Houses_FirstAge_2_Level3'], 1):
+    building(f'nice_hut_{lv}.png', 2, [RT(nm, 1.8)], ([] if lv < 4 else [] + drum(0.8, 0.6)))
+building('house.png', 2, [RT('Houses_FirstAge_3_Level3', 1.85)])
+for lv, nm in enumerate(['Temple_FirstAge_Level1', 'Temple_FirstAge_Level2', 'Temple_FirstAge_Level3', 'Temple_FirstAge_Level3', 'Wonder_FirstAge_Level1'], 1):
+    building(f'main_{lv}.png', 4, [RT(nm, 3.6 if lv < 5 else 3.8)] + ([RT('Logs', 1.0, (1.4, 1.2), rot=0.3)] if lv >= 2 else []),
+             campfire(1.5, -1.3) if lv >= 3 else [])
+for lv, nm in enumerate(['Storage_FirstAge_Level1', 'Storage_FirstAge_Level2', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3'], 1):
+    extra = [RT('Crate_Stack2', 0.6, (1.1, 1.1))] if lv >= 4 else []
+    extra += [RT('Barrel', 0.35, (-1.15, 1.15))] if lv >= 5 else []
+    extra += [RT('Crate_Big_Stack2', 0.7, (1.15, -1.1))] if lv >= 6 else []
+    building(f'warehouse_{lv}.png', 3, [RT(nm, 2.6)] + extra)
+for lv, nm in enumerate(['Market_FirstAge_Level1', 'Market_FirstAge_Level2', 'Market_FirstAge_Level3', 'Market_FirstAge_Level3'], 1):
+    building(f'ancient_bar_{lv}.png', 2, [RT(nm, 1.85)] + ([RT('Barrel', 0.3, (0.8, 0.8))] if lv == 4 else []))
+for lv in range(1, 5):
+    building(f'forester_{lv}.png', 2, [RT('Houses_FirstAge_3_Level1', 1.3, (-0.25, -0.25)), RT('Logs', 0.8 + lv * 0.08, (0.55, 0.6), rot=0.2)]
+             + ([RT('Logs', 0.7, (0.75, -0.25), rot=1.4)] if lv >= 3 else []), stump_axe(-0.7, 0.7))
+building('quarry.png', 3, [RT('Mine', 2.6)])
+building('cafeteria.png', 2, [RT('Market_FirstAge_Level2', 1.85, rot=PI / 4 + PI / 2)])
+obstacle('gold_vein.png', 1, [RT('Resource_Gold_1', 0.85, rot=0.5)])
+
+# 같은 그림을 두 번 정의하면 나중 것만
+_seen = {}
+for _j in JOBS:
+    _seen[_j['out']] = _j
+JOBS[:] = list(_seen.values())
 if ONLY:
     JOBS[:] = [j for j in JOBS if ONLY in j['out']]
 for k, j in enumerate(JOBS):

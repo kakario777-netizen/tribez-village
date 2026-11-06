@@ -464,9 +464,15 @@ for lv, nm in enumerate(['Houses_FirstAge_1_Level1', 'Houses_FirstAge_1_Level2',
 for lv, nm in enumerate(['Houses_FirstAge_2_Level1', 'Houses_FirstAge_2_Level2', 'Houses_FirstAge_2_Level3', 'Houses_FirstAge_2_Level3'], 1):
     building(f'nice_hut_{lv}.png', 2, [RT(nm, 1.8)], ([] if lv < 4 else [] + drum(0.8, 0.6)))
 building('house.png', 2, [RT('Houses_FirstAge_3_Level3', 1.85)])
-for lv, nm in enumerate(['Temple_FirstAge_Level1', 'Temple_FirstAge_Level2', 'Temple_FirstAge_Level3', 'Temple_FirstAge_Level3', 'Wonder_FirstAge_Level1'], 1):
-    building(f'main_{lv}.png', 4, [RT(nm, 3.6 if lv < 5 else 3.8)] + ([RT('Logs', 1.0, (1.4, 1.2), rot=0.3)] if lv >= 2 else []),
-             campfire(1.5, -1.3) if lv >= 3 else [])
+# 본관: 큰 집 + 둘레 장식이 레벨마다 늘어남 (마을 한가운데 족장 집)
+MAIN = ['Houses_FirstAge_2_Level1', 'Houses_FirstAge_2_Level2', 'Houses_FirstAge_2_Level3', 'Houses_FirstAge_2_Level3', 'Houses_FirstAge_2_Level3']
+for lv, nm in enumerate(MAIN, 1):
+    parts = [RT(nm, 3.0, (-0.25, -0.25))]
+    if lv >= 2: parts.append(RT('Logs', 0.9, (1.3, 1.2), rot=0.3))
+    if lv >= 3: parts.append(RT('Barrel', 0.35, (-1.45, 1.3)))
+    if lv >= 4: parts.append(RT('Crate_Stack2', 0.6, (1.45, -1.2)))
+    if lv >= 5: parts.append(RT('Houses_FirstAge_1_Level3', 1.4, (-1.3, 1.0), rot=PI / 4 + PI / 2))
+    building(f'main_{lv}.png', 4, parts, totem(1.5, -0.2, 1.0 + lv * 0.08, seed=lv) + (campfire(0.9, 1.6) if lv >= 3 else []))
 for lv, nm in enumerate(['Storage_FirstAge_Level1', 'Storage_FirstAge_Level2', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3', 'Storage_FirstAge_Leve3'], 1):
     extra = [RT('Crate_Stack2', 0.6, (1.1, 1.1))] if lv >= 4 else []
     extra += [RT('Barrel', 0.35, (-1.15, 1.15))] if lv >= 5 else []

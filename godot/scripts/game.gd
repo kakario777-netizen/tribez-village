@@ -590,7 +590,7 @@ func work_obstacle(o: Dictionary) -> bool:
 	var d := odef(o)
 	if o["type"] == "murlod" and has_chicken():
 		o["state"] = "work"; o["chicken"] = true
-		_begin_job(o, 4.0, 0)
+		_begin_job(o, 40.0, 0)
 		message.emit("🐔 자이언트 닭이 머로드를 쫓아가요!")
 		return true
 	pay(_first_cost(o, d))

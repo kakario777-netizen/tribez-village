@@ -603,6 +603,77 @@ func _build_clouds() -> void:
 		clouds.append([s, float(c[0]), float(c[1])])
 
 
+# ================================================================ 자이언트 닭 (원작 디노처럼 둥지 둘레를 거닐고 머로드를 쫓음)
+var pet: Dictionary = {}
+
+
+func _update_pet(dt: float) -> void:
+	var lair: Dictionary = {}
+	for b in Game.buildings:
+		if b["type"] == "chicken_lair" and int(b["level"]) >= 1:
+			lair = b
+			break
+	if lair.is_empty():
+		if not pet.is_empty():
+			pet["sprite"].queue_free(); pet = {}
+		return
+	var home := Vector2(int(lair["x"]) + 1.0, int(lair["y"]) + 2.4)
+	if pet.is_empty():
+		var s := Sprite2D.new()
+		s.centered = false
+		objects_layer.add_child(s)
+		pet = {"x": home.x, "y": home.y, "tx": home.x, "ty": home.y, "wait": 1.0, "phase": 0.0, "left": false, "back": false,
+			"peck": 0.0, "sprite": s}
+	# 쫓는 머로드가 있으면 그쪽으로 달려감
+	var chase: Dictionary = {}
+	for o in Game.obstacles.values():
+		if o["type"] == "murlod" and bool(o.get("chicken", false)) and o["state"] == "work":
+			chase = o
+			break
+	var speed := 1.1
+	if not chase.is_empty():
+		pet["tx"] = float(chase["x"]) + 0.5; pet["ty"] = float(chase["y"]) + 0.5; speed = 4.5; pet["wait"] = 0.0
+	var dx: float = float(pet["tx"]) - float(pet["x"])
+	var dy: float = float(pet["ty"]) - float(pet["y"])
+	var dist := sqrt(dx * dx + dy * dy)
+	var fr := "idle%d" % (int(Time.get_ticks_msec() / 600) % 2)
+	if dist > 0.05:
+		var step: float = min(dist, speed * dt)
+		pet["x"] = float(pet["x"]) + dx / dist * step
+		pet["y"] = float(pet["y"]) + dy / dist * step
+		pet["left"] = (dx - dy) < 0
+		pet["back"] = (dx + dy) < -0.01
+		pet["phase"] = float(pet["phase"]) + step * 6.0
+		fr = "walk%d" % (int(floor(float(pet["phase"]))) & 7)
+	else:
+		pet["wait"] = float(pet["wait"]) - dt
+		if float(pet["peck"]) > 0.0:
+			pet["peck"] = float(pet["peck"]) - dt
+			fr = "peck%d" % (int(Time.get_ticks_msec() / 150) % 4)
+		if float(pet["wait"]) <= 0.0:
+			# 둥지 둘레 아무 데나 (걸을 수 있는 땅만)
+			for k in 12:
+				var nx := home.x + randf_range(-3.5, 3.5)
+				var ny := home.y + randf_range(-3.0, 3.5)
+				if Game.is_unlocked(int(nx), int(ny)) and Data.buildable(Data.tile(int(nx), int(ny))) and Game.building_at(int(nx), int(ny)).is_empty():
+					pet["tx"] = nx; pet["ty"] = ny
+					break
+			pet["wait"] = randf_range(2.0, 5.0)
+			pet["peck"] = randf_range(0.0, 1.6) if randf() < 0.5 else 0.0
+	if bool(pet["back"]):
+		fr += "_b"
+	var t := Spr.tex("pets/rooster_" + fr)
+	if t == null:
+		return
+	var sp: Sprite2D = pet["sprite"]
+	sp.texture = t
+	var kk := 70.0 / float(t.get_height())
+	sp.scale = Vector2(kk, kk)
+	sp.flip_h = bool(pet["left"])
+	sp.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+	sp.position = Vector2(Data.bx(float(pet["x"]), float(pet["y"])), Data.by(float(pet["x"]), float(pet["y"])) + 3.0)
+
+
 # ================================================================ 주민 (한가하면 산책, 일이 생기면 그 자리로 가서 일함)
 func _new_walker(x: float, y: float, seed: int) -> Dictionary:
 	var s := Sprite2D.new()
@@ -1246,6 +1317,7 @@ func _process(delta: float) -> void:
 	decal_layer.visible = not far
 	if not far:
 		_update_walkers(min(delta, 0.2))
+		_update_pet(min(delta, 0.2))
 	else:
 		_auto_arrive()
 	# 화면에 보이는 묶음만 켬 (그림은 위로 솟으니 아래쪽 여유를 더 둠)

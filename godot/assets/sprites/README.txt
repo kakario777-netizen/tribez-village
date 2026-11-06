@@ -17,6 +17,7 @@ villager.png                     걸어다니는 주민
 - Kenney Pirate Kit 상자 (Kenney, CC0, pmndrs/market-assets 경유) — obstacles/chest*.png
 - Kenney Nature Kit (CC0) — 사과나무·활엽수·큰 나무·덤불·산딸기 덤불·치울 풀숲·작물(수박·호박·옥수수·밀)·모닥불·금맥 바위
 - Kenney Survival Kit (CC0) — 머로드 오두막 천막·화덕
-- OpenGameArt 'Rooster (Animated)' by Čestmír Dammer (CC0) — 자이언트 닭 둥지의 수탉
+- OpenGameArt 'Rooster (Animated)' by Čestmír Dammer (CC0) — 자이언트 닭 둥지의 수탉, 둥지 둘레를 걷는 자이언트 닭(pets/)
+- Quaternius Cute Animated Monsters 'GreenDemon' (CC0) — 머로드
 - 바닥 질감: OpenGameArt 'Hand Painted Grass' (CC0) → 풀·꽃풀·숲바닥, 'Simple Seamless tiles of dirt and sand' (CC0) → 모래·흙길
 - 그 밖에 tools/render3d/prim.py 로 만든 임시 그림(오두막·머로드·닭 둥지 등)은 맞는 무료 에셋을 찾으면 교체 예정

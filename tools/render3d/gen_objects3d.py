@@ -24,6 +24,8 @@ for f in glob.glob(ROOT + '/assets/KayKit-*/**/gltf/**/*.gltf', recursive=True):
 
 
 def M(n):
+    if n.startswith('qm:'):              # Quaternius Cute Animated Monsters (CC0)
+        return '/assets/qm/%s.gltf' % n[3:]
     if n.startswith('oga:'):             # OpenGameArt CC0 (블렌더 파일을 glb 로 바꿈)
         return '/assets/oga/%s.glb' % n[4:]
     if n.startswith('kn:'):              # Kenney Nature Kit (CC0)
@@ -361,7 +363,8 @@ def murlod():
           cyl(-0.07, 0.06, 0.02, 0.05, 0.05, 0.12, FUR, mat=4), cyl(0.07, 0.06, 0.04, 0.05, 0.05, 0.12, FUR, mat=4),
           pole(0.2, 0.15, 0.05, 0.3, 0.45, 0.1, r=0.03, col=WOOD), ball(0.31, 0.48, 0.1, 0.06, WOOD, mat=14, detail=1, flat=True)]
     return ex
-obstacle('murlod.png', 1, [], murlod())
+# 머로드: Quaternius Cute Animated Monsters 'GreenDemon' (CC0)
+obstacle('murlod.png', 1, [dict(P('qm:GreenDemon', 0.62, rot=PI / 2), anim='Idle', t=0.2)])
 building('../obstacles/jamboa_house.png', 3, [], round_hut(-0.1, -0.1, 0.78, 0.6, 1.15, 1.0, wall='clay', seed=41, base=True)
          + pot(0.95, 0.2) + sack(0.3, 1.0) + drying_rack(1.0, -0.5, yaw=1.0) + totem(-1.0, 0.75, 0.9, seed=41))
 building('../obstacles/huge_stone.png', 3, [P('rock_single_E', 2.4, tint=[1.08, 0.98, 0.86]), P('rock_single_C', 1.0, (0.9, 0.7), tint=[1.08, 0.98, 0.86], rot=1.3),

@@ -595,6 +595,7 @@ func work_obstacle(o: Dictionary) -> bool:
 		return true
 	pay(_first_cost(o, d))
 	o["state"] = "work"
+	obstacle_changed.emit(int(o["uid"]))
 	_begin_job(o, float(_first_time(o, d)), int(d["workers"]))
 	return true
 

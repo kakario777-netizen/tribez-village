@@ -4,6 +4,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
 renderer.setPixelRatio(1);
@@ -109,6 +110,7 @@ void main() {`).replace('#include <color_fragment>',`#include <color_fragment>
 }
 
 const loader = new GLTFLoader();
+{ const dl = new DRACOLoader(); dl.setDecoderPath('/threejs/examples/jsm/libs/draco/gltf/'); loader.setDRACOLoader(dl); }
 const cache = {};
 async function load(url){ if(!cache[url]) cache[url] = await loader.loadAsync(url); return cache[url]; }
 const texLoader = new THREE.TextureLoader();

@@ -315,8 +315,41 @@ func _make_obstacle(o: Dictionary) -> void:
 	else:
 		_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
 	s.set_meta("otype", o["type"])
+	if o["type"] == "berry_bush":
+		_add_glow(s, t)
 	_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
+	_update_glow(o)
+
+
+var _glow_mat: ShaderMaterial
+var _glow_tex: Texture2D
+
+
+## 딸 수 있을 때만 덤불 뒤에 아주 약한 빛
+func _add_glow(s: Sprite2D, t: Texture2D) -> void:
+	if _glow_mat == null:
+		_glow_mat = ShaderMaterial.new()
+		_glow_mat.shader = load("res://shaders/glow.gdshader")
+		var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+		img.fill(Color.WHITE)
+		_glow_tex = ImageTexture.create_from_image(img)
+	var g := Sprite2D.new()
+	g.name = "glow"
+	g.texture = _glow_tex
+	g.material = _glow_mat
+	g.show_behind_parent = true
+	var k := s.scale.x
+	g.scale = Vector2.ONE * (110.0 / k) / 64.0      # 화면에서 약 1.7칸 폭
+	g.position = Vector2(0, -t.get_height() * 0.30)
+	s.add_child(g)
+
+
+func _update_glow(o: Dictionary) -> void:
+	var s: Sprite2D = o_sprites.get(int(o["uid"]))
+	if s == null or not s.has_node("glow"):
+		return
+	s.get_node("glow").visible = o["state"] == "idle" and Game.is_unlocked(int(o["x"]), int(o["y"]))
 
 
 func _rebuild_objects() -> void:
@@ -355,6 +388,7 @@ func _on_obstacle_changed(uid: int) -> void:
 		var t := Spr.obstacle(o["type"], uid, o["state"] == "regrow")
 		if t != null:
 			o_sprites[uid].texture = t
+		_update_glow(o)
 		return
 	if o_sprites.has(uid):          # 종류가 바뀜 (부서진 집 → 고친 집)
 		o_sprites[uid].queue_free(); o_sprites.erase(uid)
@@ -368,6 +402,9 @@ func _on_obstacle_added(uid: int) -> void:
 
 func _on_areas_changed() -> void:
 	_refresh_unlocked()
+	for o in Game.obstacles.values():
+		if o["type"] == "berry_bush":
+			_update_glow(o)
 	_rebuild_border()
 	last_view = Rect2()
 

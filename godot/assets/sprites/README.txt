@@ -11,3 +11,8 @@ villager.png                     걸어다니는 주민
 
 그림 기준점: 바닥(마름모) 아래 꼭짓점 쪽 가운데. 그림의 가로 폭 = 바닥 마름모 폭.
 배경은 투명하게.
+
+출처 (모두 무료·CC0)
+- KayKit Medieval Hexagon / City Builder / Halloween / Character Pack Adventures (Kay Lousberg, CC0) — 바위·나무·구름·일부 건물 조각·주민
+- Kenney Pirate Kit 상자 (Kenney, CC0, pmndrs/market-assets 경유) — obstacles/chest*.png
+- 그 밖에 tools/render3d/prim.py 로 만든 임시 그림(오두막·머로드·닭 둥지 등)은 맞는 무료 에셋을 찾으면 교체 예정

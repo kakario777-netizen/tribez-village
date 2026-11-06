@@ -24,6 +24,8 @@ for f in glob.glob(ROOT + '/assets/KayKit-*/**/gltf/**/*.gltf', recursive=True):
 
 
 def M(n):
+    if n.startswith('market:'):          # pmndrs market (Kenney 등 CC0) 모델
+        return '/assets/market/%s/model.gltf' % n[7:]
     return INDEX[n] if n in INDEX else INDEX[n + '_yellow']
 
 
@@ -319,8 +321,9 @@ def chest_obj():
           box(0.06, 0.16, 0.16, 0.07, 0.08, 0.03, YELLOW, mat=6, yaw=0.3)]
     ex.append(ball(-0.2, 0.03, 0.18, 0.09, [0.3, 0.55, 0.18], mat=4, detail=1, flat=True, sc=[1.4, 0.6, 1]))
     return ex
-obstacle('chest.png', 1, [], chest_obj())
-obstacle('chest_jamboa.png', 1, [], chest_obj())
+# 상자: Kenney 해적 키트 상자 (CC0)
+obstacle('chest.png', 1, [P('market:chest', 0.62, rot=0.5, tint=[1.05, 0.95, 0.85])], [ball(-0.25, 0.03, 0.2, 0.09, [0.3, 0.55, 0.18], mat=4, detail=1, flat=True, sc=[1.4, 0.6, 1])])
+obstacle('chest_jamboa.png', 1, [P('market:chest', 0.62, rot=-0.3, tint=[0.95, 0.88, 0.8])], [])
 def murlod():
     FUR = [0.30, 0.30, 0.40]; SK = [0.55, 0.62, 0.55]
     ex = [ball(0, 0.2, 0, 0.16, FUR, mat=4, detail=1, flat=True, sc=[1, 1.15, 0.9]),

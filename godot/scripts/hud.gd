@@ -419,6 +419,7 @@ func update_hud() -> void:
 	pills["wood"].text = "%d/%d" % [Game.wood, Game.capacity()]
 	pills["stone"].text = "%d/%d" % [Game.stone, Game.capacity()]
 	K.set_caption(speed_btn, "x%d" % Game.speed)
+	K.set_caption(zoom_btn, "%d%%" % int(round(island.cam.zoom.x * 100)))
 	var sig := ",".join(PackedStringArray(Game.quest_order))
 	if sig != quest_sig:
 		quest_sig = sig

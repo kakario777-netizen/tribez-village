@@ -100,7 +100,7 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_apply_fullscreen(_cfg_get("display", "fullscreen", false))
+	_apply_fullscreen(_cfg_get("display", "fullscreen", true))
 	_apply_safe_area()
 	_build_top_left()
 	_build_top_right()
@@ -1006,7 +1006,7 @@ func settings_dialog() -> void:
 	body.add_child(row)
 	body.add_child(_section("화면"))
 	var zt := CheckButton.new()
-	zt.text = "최대 확대 허용 (기본은 원작 수준까지만)"
+	zt.text = "화면 크기 고정 끄기 (기본: 150~220% 사이로 고정)"
 	zt.add_theme_font_size_override("font_size", 20)
 	zt.add_theme_color_override("font_color", K.INK)
 	zt.button_pressed = Game.allow_max_zoom
@@ -1016,7 +1016,7 @@ func settings_dialog() -> void:
 	ft.text = "완전 전체화면 (상태바·아래 버튼 줄 숨김)"
 	ft.add_theme_font_size_override("font_size", 20)
 	ft.add_theme_color_override("font_color", K.INK)
-	ft.button_pressed = _cfg_get("display", "fullscreen", false)
+	ft.button_pressed = _cfg_get("display", "fullscreen", true)
 	ft.toggled.connect(_set_fullscreen)
 	body.add_child(ft)
 	body.add_child(_section("소리"))

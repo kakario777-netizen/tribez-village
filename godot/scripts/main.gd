@@ -6,10 +6,14 @@ const CHUNK := 24                 # 물체를 묶는 칸 단위 (화면 밖 묶�
 const OVERVIEW_ZOOM := 0.42       # 이보다 멀리 보면 숲 미니 그림으로 바꿈
 const SPRITE_RES := 4.25          # 그림이 기본 크기의 4배 해상도 → 실제 화면 배율이 이보다 크면 흐려지니 확대 제한
 const ZOOMS := [0.3, 0.8, 1.5, 2.2]
-const DEFAULT_ZOOM := 1.5          # 원작 기본 화면 크기 (본관·밭이 큼직하게 보이는 정도)
+const ZOOMS_LOCKED := [1.5, 1.85, 2.2]
+const DEFAULT_ZOOM := 2.2          # 기본 화면 크기 220%
+const LOCK_MIN := 1.5             # 화면 크기 고정(기본): 150~220%
+const LOCK_MAX := 2.2
 const NORMAL_MAX := 2.4           # 설정에서 "최대 확대"를 켜면 더 크게
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const TAP_SLOP := 14.0
+const SPR_PX := 4.0                # 건물 그림: 게임 1단위 = 4픽셀 (바닥 아래 꼭짓점이 그림 아래 가운데)
 const USE_PUFFS := false          # 덩어리 구름은 플레이를 가려서 끔 (뿌연 안개만)
 
 var cam: Camera2D
@@ -46,6 +50,11 @@ var mouse_down := false
 
 var ghost: Dictionary = {}        # 짓는 중인 건물 정의 (비어 있으면 미리보기 없음)
 var ghost_pos := Vector2i.ZERO
+var moving_uid := -1               # 옮기는 중인 건물 (-1 = 새로 짓기)
+const HOLD_START := 0.25          # 꾹 누르기: 이만큼 지나면 게이지 시작
+const HOLD_FULL := 1.0            # 게이지가 다 차는 시간
+var hold_uid := -1
+var hold_t := 0.0
 
 var zoom_min := 0.12
 var zoom_max := 2.4
@@ -91,6 +100,7 @@ func _ready() -> void:
 	_build_camera()
 	_rebuild_objects()
 	Game.building_added.connect(_on_building_added)
+	Game.building_moved.connect(_on_building_moved)
 	Game.obstacle_removed.connect(_on_obstacle_removed)
 	Game.obstacle_changed.connect(_on_obstacle_changed)
 	Game.obstacle_added.connect(_on_obstacle_added)
@@ -142,10 +152,12 @@ func _refresh_unlocked() -> void:
 	if sig == areas_sig:
 		return
 	areas_sig = sig
-	var img := Image.create(Data.n, Data.n, false, Image.FORMAT_L8)
-	img.fill(Color(0, 0, 0))
-	for a in Game.areas:
-		img.fill_rect(a, Color(1, 1, 1))
+	_compute_view_open()
+	var vb := PackedByteArray()
+	vb.resize(view_open.size())
+	for i in view_open.size():
+		vb[i] = 255 if view_open[i] == 1 else 0
+	var img := Image.create_from_data(Data.n, Data.n, false, Image.FORMAT_L8, vb)
 	unlocked_tex = ImageTexture.create_from_image(img)
 	terrain_mat.set_shader_parameter("unlocked", unlocked_tex)
 	# 거리 마스크: 연 땅에서 몇 칸 떨어졌는지 (최대 FOG_DMAX 칸) — 경계 근처는 흐림만, 안쪽부터 구름
@@ -157,6 +169,48 @@ func _refresh_unlocked() -> void:
 
 
 const FOG_DMAX := 16
+var view_open := PackedByteArray()   # 화면상 '내 땅'으로 보이는 칸: 연 영토 + 그 앞 바다(어느 영토에도 안 속한 칸은 가장 가까운 영토를 따름)
+
+
+func _compute_view_open() -> void:
+	var nn := Data.n
+	view_open.resize(nn * nn)
+	view_open.fill(2)                # 2 = 아직 모름
+	var q := PackedInt32Array()
+	for t in Data.territories:
+		var r: Rect2i = t["area"]
+		var v := 1 if Game.territory_open(t) else 0
+		for y in range(max(0, r.position.y), min(nn, r.end.y)):
+			for x in range(max(0, r.position.x), min(nn, r.end.x)):
+				var i := y * nn + x
+				if view_open[i] == 2:
+					q.append(i)
+				if view_open[i] != 1:
+					view_open[i] = v
+	for a in Game.areas:          # 시작 땅 등 영토 목록 밖의 연 땅
+		var r: Rect2i = a
+		for y in range(max(0, r.position.y), min(nn, r.end.y)):
+			for x in range(max(0, r.position.x), min(nn, r.end.x)):
+				var i := y * nn + x
+				if view_open[i] == 2:
+					q.append(i)
+				view_open[i] = 1
+	var head := 0
+	while head < q.size():
+		var i := q[head]
+		head += 1
+		var x := i % nn
+		var y := i / nn
+		for nb in [i - 1 if x > 0 else -1, i + 1 if x < nn - 1 else -1, i - nn if y > 0 else -1, i + nn if y < nn - 1 else -1]:
+			if nb >= 0 and view_open[nb] == 2:
+				view_open[nb] = view_open[i]
+				q.append(nb)
+
+
+func view_is_open(x: int, y: int) -> bool:
+	if x < 0 or y < 0 or x >= Data.n or y >= Data.n:
+		return true
+	return view_open.size() > 0 and view_open[y * Data.n + x] == 1
 
 
 ## 연 땅에서의 칸 거리 (여러 출발점 너비 우선 탐색). 0 = 연 땅, 255 = FOG_DMAX 칸 이상
@@ -166,14 +220,10 @@ func _dist_image() -> Image:
 	dist.resize(nn * nn)
 	dist.fill(FOG_DMAX)
 	var q := PackedInt32Array()
-	for a in Game.areas:
-		var r: Rect2i = a
-		for y in range(max(0, r.position.y), min(nn, r.end.y)):
-			for x in range(max(0, r.position.x), min(nn, r.end.x)):
-				var i := y * nn + x
-				if dist[i] != 0:
-					dist[i] = 0
-					q.append(i)
+	for i in nn * nn:
+		if view_open[i] == 1:
+			dist[i] = 0
+			q.append(i)
 	var head := 0
 	while head < q.size():
 		var i := q[head]
@@ -294,7 +344,7 @@ func _make_building(b: Dictionary) -> void:
 	var x := int(b["x"]); var y := int(b["y"])
 	var w := int(d["w"]); var h := int(d["h"])
 	var s := Sprite2D.new()
-	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
+	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), t.get_width() / SPR_PX)
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
 	b_sprites[int(b["uid"])] = s
@@ -368,6 +418,13 @@ func _rebuild_objects() -> void:
 	last_view = Rect2()
 
 
+func _on_building_moved(uid: int) -> void:
+	if b_sprites.has(uid):
+		b_sprites[uid].queue_free()
+		b_sprites.erase(uid)
+	_on_building_added(uid)
+
+
 func _on_building_added(uid: int) -> void:
 	var b := Game.building_by_uid(uid)
 	if not b.is_empty():
@@ -431,7 +488,7 @@ func _rebuild_border() -> void:
 				for dv in dirs:
 					var nx: int = x + dv.x
 					var ny: int = y + dv.y
-					if Game.is_unlocked(nx, ny) or Data.tile(nx, ny) == "~":
+					if Game.is_unlocked(nx, ny) or view_is_open(nx, ny) or Data.tile(nx, ny) == "~":
 						continue
 					var px: float = x + 0.5 + dv.x * 0.38
 					var py: float = y + 0.5 + dv.y * 0.38
@@ -461,7 +518,7 @@ func _sync_buildings() -> void:
 			var d := Game.bdef(b)
 			var x := int(b["x"]); var y := int(b["y"])
 			var w := int(d["w"]); var h := int(d["h"])
-			_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
+			_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), t.get_width() / SPR_PX)
 			s.set_meta("tex", t)
 
 
@@ -501,7 +558,7 @@ func _build_fog() -> void:
 
 
 func _locked_land(x: int, y: int) -> bool:
-	return x >= 0 and y >= 0 and x < Data.n and y < Data.n and not Game.is_unlocked(x, y)
+	return x >= 0 and y >= 0 and x < Data.n and y < Data.n and not Game.is_unlocked(x, y) and not view_is_open(x, y)
 
 
 func _near_open(x: int, y: int, r: int) -> bool:
@@ -946,6 +1003,7 @@ func draw_overlay(c: CanvasItem) -> void:
 	_draw_territory_signs(c, view)
 	if not ghost.is_empty():
 		_draw_ghost(c)
+	_draw_hold(c)
 
 
 ## 구름 위 표지판: 탐험 가능한(맞닿은) 영토 이름 + 탐험 중이면 진행바
@@ -1046,16 +1104,20 @@ func _draw_bubble(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
 func _draw_ghost(c: CanvasItem) -> void:
 	var x := float(ghost_pos.x); var y := float(ghost_pos.y)
 	var w := float(ghost["w"]); var h := float(ghost["h"])
-	var ok := Game.can_place(ghost, ghost_pos.x, ghost_pos.y)
+	var ok := _ghost_ok()
 	var pts := PackedVector2Array([Vector2(Data.bx(x, y), Data.by(x, y)), Vector2(Data.bx(x + w, y), Data.by(x + w, y)),
 		Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), Vector2(Data.bx(x, y + h), Data.by(x, y + h))])
 	c.draw_colored_polygon(pts, Color(0.3, 0.9, 0.3, 0.45) if ok else Color(0.95, 0.25, 0.25, 0.45))
 	var line := pts.duplicate()
 	line.append(pts[0])
 	c.draw_polyline(line, Color(0.16, 0.63, 0.16) if ok else Color(0.75, 0.12, 0.12), 2.5)
-	var t := Spr.building(ghost["id"], 1)
+	var t: Texture2D = Spr.building(ghost["id"], 1)
+	if moving_uid >= 0:
+		var mb := Game.building_by_uid(moving_uid)
+		if not mb.is_empty():
+			t = building_tex(mb)
 	if t != null:
-		var fw := (w + h) * 32.0
+		var fw := t.get_width() / SPR_PX
 		var fh := fw * t.get_height() / float(t.get_width())
 		var bxp := Data.bx(x + w, y + h)
 		var byp := Data.by(x + w, y + h)
@@ -1082,8 +1144,34 @@ func start_ghost(def: Dictionary) -> void:
 			break
 
 
+func start_move(b: Dictionary) -> void:
+	cancel_ghost()
+	var d := Game.bdef(b)
+	ghost = d.duplicate()
+	ghost["id"] = b["type"]
+	ghost["w"] = int(d["w"]); ghost["h"] = int(d["h"])
+	ghost_pos = Vector2i(int(b["x"]), int(b["y"]))
+	moving_uid = int(b["uid"])
+	if b_sprites.has(moving_uid):
+		b_sprites[moving_uid].modulate = Color(1, 1, 1, 0.25)
+	Snd.play("pop")
+
+
+func _ghost_ok() -> bool:
+	if moving_uid >= 0:
+		var b := Game.building_by_uid(moving_uid)
+		return not b.is_empty() and Game.can_move(b, ghost_pos.x, ghost_pos.y)
+	return Game.can_place(ghost, ghost_pos.x, ghost_pos.y)
+
+
 func confirm_ghost() -> bool:
 	if ghost.is_empty():
+		return false
+	if moving_uid >= 0:
+		var b := Game.building_by_uid(moving_uid)
+		if not b.is_empty() and Game.move_building(b, ghost_pos.x, ghost_pos.y):
+			cancel_ghost()
+			return true
 		return false
 	if Game.build(ghost, ghost_pos.x, ghost_pos.y):
 		cancel_ghost()
@@ -1092,6 +1180,9 @@ func confirm_ghost() -> bool:
 
 
 func cancel_ghost() -> void:
+	if moving_uid >= 0 and b_sprites.has(moving_uid):
+		b_sprites[moving_uid].modulate = Color.WHITE
+	moving_uid = -1
 	ghost = {}
 	dragging_ghost = false
 
@@ -1132,7 +1223,12 @@ func update_zoom_limits() -> void:
 
 
 func _update_zoom_limits() -> void:
-	zoom_max = min(3.2 if Game.allow_max_zoom else NORMAL_MAX, SPRITE_RES / max(0.5, _screen_factor()))
+	if Game.allow_max_zoom:      # 고정 끔: 자유롭게
+		zoom_min = 0.12
+		zoom_max = min(3.2, SPRITE_RES / max(0.5, _screen_factor()))
+	else:
+		zoom_min = LOCK_MIN
+		zoom_max = LOCK_MAX
 	_set_zoom(cam.zoom.x)
 
 
@@ -1150,10 +1246,11 @@ func zoom_at(z: float, screen_pt: Vector2) -> void:
 
 func cycle_zoom() -> int:
 	var cur := -1
-	for i in ZOOMS.size():
-		if abs(ZOOMS[i] - cam.zoom.x) < 0.05:
+	var zs: Array = ZOOMS if Game.allow_max_zoom else ZOOMS_LOCKED
+	for i in zs.size():
+		if abs(zs[i] - cam.zoom.x) < 0.05:
 			cur = i
-	var nz: float = ZOOMS[(1 if cur < 0 else cur + 1) % ZOOMS.size()]
+	var nz: float = zs[(1 if cur < 0 else cur + 1) % zs.size()]
 	zoom_at(nz, get_viewport().get_visible_rect().size / 2.0)
 	return int(round(cam.zoom.x * 100))
 
@@ -1224,6 +1321,12 @@ func _press(p: Vector2) -> void:
 	multi = touches.size() >= 2
 	press_ms = Time.get_ticks_msec()
 	dragging_ghost = false
+	hold_uid = -1
+	hold_t = 0.0
+	if ghost.is_empty() and not hud.input_blocked():
+		var hb := _building_under(p)
+		if not hb.is_empty():
+			hold_uid = int(hb["uid"])
 	if not ghost.is_empty():
 		var t := tile_at_screen(p)
 		if t.x >= ghost_pos.x - 1 and t.x <= ghost_pos.x + int(ghost["w"]) and t.y >= ghost_pos.y - 1 and t.y <= ghost_pos.y + int(ghost["h"]):
@@ -1239,6 +1342,49 @@ func _drag(p: Vector2, rel: Vector2) -> void:
 	else:
 		cam.position -= rel / cam.zoom.x
 		_clamp_camera()
+
+
+func _building_under(p: Vector2) -> Dictionary:
+	var wp := screen_to_world(p)
+	var best_y := -1e9
+	var best: Dictionary = {}
+	for b in Game.buildings:
+		var s: Sprite2D = b_sprites.get(int(b["uid"]))
+		if s != null and _sprite_rect(s).has_point(wp) and s.position.y > best_y:
+			best_y = s.position.y; best = b
+	if best.is_empty():
+		var t := tile_at_screen(p)
+		best = Game.building_at(t.x, t.y)
+	return best
+
+
+## 꾹 누르기 게이지 (원작처럼 동그라미가 차면 옮기기 시작)
+func _update_hold(delta: float) -> void:
+	if hold_uid < 0:
+		return
+	if not mouse_down or press_moved or multi or not ghost.is_empty():
+		hold_uid = -1; hold_t = 0.0; return
+	hold_t += delta
+	if hold_t >= HOLD_START + HOLD_FULL:
+		var b := Game.building_by_uid(hold_uid)
+		hold_uid = -1; hold_t = 0.0
+		press_moved = true          # 손을 떼도 탭으로 치지 않게
+		if not b.is_empty():
+			start_move(b)
+			dragging_ghost = true
+			grab = tile_at_screen(press_pos) - ghost_pos
+
+
+func _draw_hold(c: CanvasItem) -> void:
+	if hold_uid < 0 or hold_t < HOLD_START:
+		return
+	var k: float = clamp((hold_t - HOLD_START) / HOLD_FULL, 0.0, 1.0)
+	var at := screen_to_world(press_pos) + Vector2(0, -40.0 / cam.zoom.x)
+	var r := 26.0 / cam.zoom.x
+	var wd := 7.0 / cam.zoom.x
+	c.draw_circle(at, r + wd, Color(0, 0, 0, 0.45))
+	c.draw_arc(at, r, 0, TAU, 40, Color(1, 1, 1, 0.35), wd)
+	c.draw_arc(at, r, -PI / 2, -PI / 2 + TAU * k, 40, Color8(120, 220, 90), wd)
 
 
 func _release(p: Vector2) -> void:
@@ -1302,6 +1448,7 @@ func _sprite_rect(s: Sprite2D) -> Rect2:
 
 # ================================================================ 매 프레임
 func _process(delta: float) -> void:
+	_update_hold(delta)
 	frame += 1
 	Game.advance(delta)
 	save_timer += delta

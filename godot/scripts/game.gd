@@ -6,6 +6,7 @@ signal message(text: String)
 signal quest_done(qid: String)
 signal level_up(lv: int)
 signal building_added(uid: int)
+signal building_moved(uid: int)
 signal obstacle_removed(uid: int)
 signal obstacle_changed(uid: int)
 signal obstacle_added(uid: int)
@@ -409,6 +410,25 @@ func build_block(def: Dictionary) -> String:
 	if free_workers() < int(l["workers"]): return "쉬는 일꾼 %d명 필요" % int(l["workers"])
 	if not can_afford(l["cost"]): return "부족: " + Data.fmt_res(missing(l["cost"]))
 	return ""
+
+
+## 건물 옮기기 (꾹 눌러 게이지가 차면)
+func can_move(b: Dictionary, x: int, y: int) -> bool:
+	var d := bdef(b)
+	var w := int(d["w"]); var h := int(d["h"])
+	return is_unlocked_rect(x, y, w, h) and terrain_ok(x, y, w, h) and is_free(x, y, w, h, int(b["uid"]))
+
+
+func move_building(b: Dictionary, x: int, y: int) -> bool:
+	if not can_move(b, x, y):
+		message.emit("그 자리로는 옮길 수 없어요"); return false
+	_grid_b(b, 0)
+	b["x"] = x; b["y"] = y
+	_grid_b(b, int(b["uid"]))
+	Snd.play("drop")
+	building_moved.emit(int(b["uid"]))
+	save_game()
+	return true
 
 
 func build(def: Dictionary, x: int, y: int) -> bool:

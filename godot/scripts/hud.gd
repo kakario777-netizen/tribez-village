@@ -446,10 +446,15 @@ func _portrait(size: int, look: int = 1) -> Control:
 	c.add_child(bg)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.offset_left = size * 0.1; bg.offset_top = size * 0.1; bg.offset_right = -size * 0.1; bg.offset_bottom = -size * 0.1
-	var face := K.tex_rect(Spr.tex("people/villager_%d_idle0" % look), size, size)
+	var pt := Spr.tex("portraits/girl")
+	var face := K.tex_rect(pt if pt != null else Spr.tex("people/villager_%d_idle0" % look), size, size)
 	c.add_child(face)
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	face.offset_top = size * 0.08; face.offset_bottom = size * 0.02
+	if pt != null:   # 초상: 원 안에 얼굴이 차도록
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		face.offset_left = size * 0.1; face.offset_right = -size * 0.1; face.offset_top = size * 0.06; face.offset_bottom = -size * 0.1
+		face.clip_contents = true
 	var ring := K.tex_rect(Spr.tex("ui/ring"), size, size)
 	c.add_child(ring)
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

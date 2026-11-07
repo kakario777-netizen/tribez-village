@@ -22,3 +22,7 @@ villager.png                     걸어다니는 주민
 - Quaternius Cute Animated Monsters 'GreenDemon' (CC0) — 머로드
 - 바닥 질감: OpenGameArt 'Hand Painted Grass' (CC0) → 풀·꽃풀·숲바닥, 'Simple Seamless tiles of dirt and sand' (CC0) → 모래·흙길
 - 그 밖에 tools/render3d/prim.py 로 만든 임시 그림(오두막·머로드·닭 둥지 등)은 맞는 무료 에셋을 찾으면 교체 예정
+
+[사용자 제작 그림 (GPT 이미지 생성)]
+건물(오두막·좋은 오두막·큰집·족장의 집·창고·나무꾼 집·고대 술집·채석장·구내식당·밭), 나무·사과나무·큰 나무·덤불·산딸기 덤불,
+바닥 질감(풀밭·꽃밭·숲·모래·물), 자원·경험치 아이콘, items/ 아이템 아이콘, portraits/ 초상 — 사용자가 직접 만들어 제공. tools/import_art.py 로 정리.

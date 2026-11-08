@@ -7,6 +7,7 @@ signal quest_done(qid: String)
 signal level_up(lv: int)
 signal building_added(uid: int)
 signal building_moved(uid: int)
+signal reward_fx(x: float, y: float, r: Dictionary)   # 받은 자원이 그 자리에서 튀어오르는 효과
 signal obstacle_removed(uid: int)
 signal obstacle_changed(uid: int)
 signal obstacle_added(uid: int)
@@ -502,6 +503,7 @@ func _finish_construct(b: Dictionary) -> void:
 	if def["tax"].size() > 0:
 		b["taxAt"] = clock + float(def["tax"][0]["time"])
 	give(def["levels"][0]["reward"])
+	reward_fx.emit(float(b["x"]) + int(def["w"]) / 2.0, float(b["y"]) + int(def["h"]) / 2.0, def["levels"][0]["reward"])
 	Snd.play("reward")
 	message.emit("%s %s 완성!" % [def["emoji"], def["name"]])
 
@@ -540,6 +542,8 @@ func collect(b: Dictionary) -> void:
 		var d := current_deal(b)
 		if not d.is_empty():
 			give(d["reward"])
+			var bd := bdef(b)
+			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, d["reward"])
 			Snd.play("reward")
 			message.emit("%s %s" % [d["emoji"], Data.fmt_res(d["reward"])])
 		var did: String = b["dealId"]
@@ -557,6 +561,8 @@ func collect_tax(b: Dictionary) -> void:
 		return
 	var t: Dictionary = bdef(b)["tax"][int(b["level"]) - 1]
 	give(t["reward"])
+	var bd := bdef(b)
+	reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, t["reward"])
 	Snd.play("coins")
 	b["taxAt"] = clock + float(t["time"])
 	message.emit("💰 " + Data.fmt_res(t["reward"]))
@@ -806,6 +812,7 @@ func tick(game_seconds: float) -> void:
 		var rw: Dictionary = d["firstReward"] if (first and not d["firstReward"].is_empty()) else d["reward"]
 		o["done1"] = true
 		give(rw)
+		reward_fx.emit(float(o["x"]) + int(d["w"]) / 2.0, float(o["y"]) + int(d["h"]) / 2.0, rw)
 		Snd.play("rustle" if d["persistent"] else "pop", -2.0)
 		message.emit("%s %s" % [d["emoji"], Data.fmt_res(rw)])
 		if bool(o.get("chicken", false)):

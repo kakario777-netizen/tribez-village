@@ -743,14 +743,14 @@ func building_dialog(b: Dictionary) -> void:
 	# 딜 카드 (원작처럼 가로로)
 	if d["deals"].size() > 0 and lv >= 1:
 		body.add_child(_section("거래 주문" if d["category"] == "trade" else "생산 주문"))
-		var sc := ScrollContainer.new()
-		sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		sc.custom_minimum_size = Vector2(0, 250)
-		var cards := K.hbox(10)
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 12)
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for deal in d["deals"]:
-			cards.add_child(_deal_card(b, deal))
-		sc.add_child(cards)
-		body.add_child(sc)
+			grid.add_child(_deal_card(b, deal))
+		body.add_child(grid)
 	# 업그레이드
 	if lv >= 1 and lv < d["levels"].size():
 		var l2: Dictionary = d["levels"][lv]
@@ -766,25 +766,39 @@ func building_dialog(b: Dictionary) -> void:
 	elif lv >= d["levels"].size() and lv > 0:
 		body.add_child(K.label("최대 레벨이에요", 17, Color.GRAY))
 	var foot := K.hbox(8)
-	foot.add_child(K.button("↔ 이동", "gray", 17, func(): not_impl("건물 이동")))
+	foot.add_child(K.button("↔ 옮기기", "teal", 18, _seq(close_dialog, func(): island.start_move(b))))
 	foot.add_child(K.button("👑 엘리트", "gray", 17, func(): not_impl("엘리트·익스클루시브")))
 	body.add_child(foot)
 
 
+## 원작 거래 칸: 왼쪽 시간·그림, 오른쪽 비용·수입, 아래 시작 버튼
 func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
 	var block := Game.deal_block(b, deal)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.card_green() if block == "" else K.card())
-	p.custom_minimum_size = Vector2(176, 0)
-	if block != "":
-		p.modulate = Color(1, 1, 1, 0.8)
-	var v := K.vbox(3)
-	for spec in [[deal["emoji"], 34, K.INK], [deal["name"], 20, K.INK], ["⏱ " + Data.fmt_time(deal["time"]), 17, K.INK],
-			["%s 👷%d" % [Data.fmt_res(deal["cost"]), int(deal["workers"])], 17, K.INK], ["→ " + Data.fmt_res(deal["reward"]), 17, K.GREEN_TXT]]:
-		var l := K.label(str(spec[0]), int(spec[1]), spec[2])
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(l)
-	v.add_child(_action("시작", block, "teal", _seq(func(): Game.start_deal(b, deal), close_dialog), 18))
+	p.add_theme_stylebox_override("panel", K.card())
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := K.vbox(6)
+	var title := K.label(deal["name"], 22, K.GOLD)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(title)
+	var h := K.hbox(14)
+	var left := K.vbox(2)
+	left.add_child(K.label("⏳ " + Data.fmt_time(deal["time"]), 21))
+	var em := K.label(str(deal["emoji"]), 46)
+	em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	left.add_child(em)
+	h.add_child(left)
+	var right := K.vbox(2)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_child(K.label("비용", 17, K.SUB))
+	right.add_child(K.label("%s  👷%d" % [Data.fmt_res(deal["cost"]), int(deal["workers"])], 20))
+	right.add_child(K.label("수입", 17, K.SUB))
+	right.add_child(K.label(Data.fmt_res(deal["reward"]), 20, K.GREEN_TXT))
+	h.add_child(right)
+	v.add_child(h)
+	var act := _action("시작", block, "teal", _seq(func(): Game.start_deal(b, deal), close_dialog), 20)
+	act.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(act)
 	p.add_child(v)
 	return p
 
@@ -803,7 +817,7 @@ func open_store(tab: String) -> void:
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.gui_input.connect(func(e): _click(e, close_dialog))
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", K.parchment())
+	panel.add_theme_stylebox_override("panel", K.tex_box("panel_parch", 38, 22))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var v := K.vbox(8)
 	var top := K.hbox(6)
@@ -821,8 +835,8 @@ func open_store(tab: String) -> void:
 	v.add_child(top)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, 360)
-	var cards := K.hbox(12)
+	sc.custom_minimum_size = Vector2(0, 390)
+	var cards := K.hbox(14)
 	var list: Array = []
 	for d in Data.buildings:
 		if d["category"] == tab and d["buildable"]:
@@ -841,53 +855,67 @@ func open_store(tab: String) -> void:
 	panel.anchor_left = 0; panel.anchor_right = 1; panel.anchor_top = 1; panel.anchor_bottom = 1
 	panel.offset_left = 10; panel.offset_right = -10; panel.offset_bottom = -8
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	panel.offset_top = -470
+	panel.offset_top = -500
 	K.slide_up(panel)
 
 
+## 원작처럼 크림색 카드: 카드 자체를 누르면 짓기 (막혀 있으면 이유를 보여 줌)
 func _store_card(d: Dictionary) -> Control:
 	var block := Game.build_block(d)
+	if not d["implemented"]:
+		block = "구현 안됨"
 	var l: Dictionary = d["levels"][0]
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.card_green() if block == "" else K.card())
-	p.custom_minimum_size = Vector2(224, 0)
+	p.add_theme_stylebox_override("panel", K.tex_box("panel_card", 30, 14))
+	p.custom_minimum_size = Vector2(236, 0)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dark := K.INK_DARK
+	var sub := Color8(120, 88, 46)
 	var v := K.vbox(4)
-	var nm := K.label(d["name"], 24, Color8(232, 236, 150) if block == "" else K.INK)
+	var nm := K.label(d["name"], 25, dark)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(nm)
 	var pic := TextureRect.new()
-	pic.custom_minimum_size = Vector2(196, 136)
+	pic.custom_minimum_size = Vector2(206, 150)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pic.texture = Spr.building(d["id"], 1)
 	if pic.texture == null:
-		var em := K.label(d["emoji"], 52)
+		var em := K.label(d["emoji"], 60)
 		em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		em.custom_minimum_size = Vector2(196, 136)
+		em.custom_minimum_size = Vector2(206, 150)
 		v.add_child(em)
 	else:
 		v.add_child(pic)
 	var mc := Game.max_count(d)
 	if mc >= 0:
-		var cl := K.label("%d/%d" % [Game.count(d["id"]), mc], 19, K.SUB)
+		var cl := K.label("%d/%d" % [Game.count(d["id"]), mc], 19, sub)
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(cl)
-	if not d["implemented"]:
-		var u := K.label("🚧 구현 안됨", 20, Color8(255, 170, 96))
-		u.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(u)
-	else:
-		var c := K.label(Data.fmt_res(l["cost"]), 21)
+	if d["implemented"]:
+		var c := K.label(Data.fmt_res(l["cost"]), 23, dark)
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(c)
 		var ex := "⏱%s 👷%d" % [Data.fmt_time(l["time"]), int(l["workers"])]
 		if int(l["villagers"]) > 0: ex += " 주민+%d" % int(l["villagers"])
 		if int(l["happiness"]) > 0: ex += " 😊+%d" % int(l["happiness"])
-		var e := K.label(ex, 18, K.SUB)
+		var e := K.label(ex, 19, sub)
 		e.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(e)
-	v.add_child(_action("짓기", block, "green", _seq(close_dialog, func(): island.start_ghost(d)), 22))
+	if block != "":
+		var bl := K.label("⛔ " + block, 18, Color8(196, 60, 40), true)
+		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(bl)
+		p.modulate = Color(0.82, 0.82, 0.82)
 	p.add_child(v)
+	p.gui_input.connect(func(e):
+		_click(e, func():
+			if block != "":
+				show_msg(block)
+			else:
+				close_dialog()
+				island.start_ghost(d)))
 	return p
 
 

@@ -101,6 +101,7 @@ func _ready() -> void:
 	_rebuild_objects()
 	Game.building_added.connect(_on_building_added)
 	Game.building_moved.connect(_on_building_moved)
+	Game.reward_fx.connect(_on_reward_fx)
 	Game.obstacle_removed.connect(_on_obstacle_removed)
 	Game.obstacle_changed.connect(_on_obstacle_changed)
 	Game.obstacle_added.connect(_on_obstacle_added)
@@ -332,6 +333,15 @@ func _chunk_for(x: int, y: int) -> Node2D:
 	return chunks[k]
 
 
+## 건물: 그림은 바닥 아래 꼭짓점에 맞추되, 앞뒤 순서는 바닥 가운데 기준 (옆에 붙은 나무·그루터기가 건물에 먹히지 않게)
+func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
+	var anchor := Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h))
+	_place_sprite(s, t, anchor, width)
+	var center := Vector2(Data.bx(x + w / 2.0, y + h / 2.0), Data.by(x + w / 2.0, y + h / 2.0))
+	s.offset += (anchor - center) / s.scale.x
+	s.position = center
+
+
 func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> void:
 	s.texture = t
 	s.centered = false
@@ -368,7 +378,7 @@ func _make_building(b: Dictionary) -> void:
 	var x := int(b["x"]); var y := int(b["y"])
 	var w := int(d["w"]); var h := int(d["h"])
 	var s := Sprite2D.new()
-	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), t.get_width() / SPR_PX)
+	_place_footprint(s, t, x, y, w, h, t.get_width() / SPR_PX)
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
 	b_sprites[int(b["uid"])] = s
@@ -385,7 +395,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var s := Sprite2D.new()
 	if d["anchor"] == "bottom":     # 동굴·부서진 집처럼 건물식 그림 (바닥 아래 꼭짓점 기준)
 		var w := int(d["w"]); var h := int(d["h"])
-		_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), (w + h) * 32.0)
+		_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
 	else:
 		_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
 	s.set_meta("otype", o["type"])
@@ -440,6 +450,47 @@ func _rebuild_objects() -> void:
 	border_sprites.clear()   # (연못·폭포 그림은 바닥과 어울리지 않아 뺌)
 	_rebuild_border()
 	last_view = Rect2()
+
+
+## 원작처럼 받은 자원 아이콘이 그 자리에서 떠오르며 사라짐
+var floaters: Array = []
+const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "gems": "ui/icon_gem"}
+
+
+func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
+	var i := 0
+	var now := Time.get_ticks_msec() / 1000.0
+	for k in r.keys():
+		if int(r[k]) <= 0:
+			continue
+		floaters.append({"pos": Vector2(Data.bx(x, y), Data.by(x, y)), "key": str(k), "n": int(r[k]), "t0": now + i * 0.18, "dx": (i - (r.size() - 1) / 2.0) * 34.0})
+		i += 1
+
+
+func _draw_floaters(c: CanvasItem, now: float) -> void:
+	var keep: Array = []
+	for f in floaters:
+		var t: float = now - float(f["t0"])
+		if t > 1.6:
+			continue
+		keep.append(f)
+		if t < 0.0:
+			continue
+		var at: Vector2 = f["pos"]
+		_scl(c, at)
+		var rise := 70.0 * (1.0 - pow(1.0 - min(t / 1.2, 1.0), 2.0))
+		var a: float = clamp((1.6 - t) / 0.4, 0.0, 1.0)
+		var pop: float = 1.0 + 0.35 * max(0.0, 1.0 - t / 0.2)
+		var center: Vector2 = at + Vector2(float(f["dx"]), -40.0 - rise)
+		var tex := Spr.tex(str(FX_ICON.get(f["key"], "ui/icon_star")))
+		var sz := 34.0 * pop
+		if tex != null:
+			c.draw_texture_rect(tex, Rect2(center - Vector2(sz, sz) / 2.0, Vector2(sz, sz)), false, Color(1, 1, 1, a))
+		var label := "+%d" % int(f["n"])
+		c.draw_string_outline(font, center + Vector2(-40, 30), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 17, 5, Color(0.15, 0.08, 0.02, a))
+		c.draw_string(font, center + Vector2(-40, 30), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 17, Color(1, 0.96, 0.7, a))
+		_unscl(c)
+	floaters = keep
 
 
 func _on_building_moved(uid: int) -> void:
@@ -542,7 +593,7 @@ func _sync_buildings() -> void:
 			var d := Game.bdef(b)
 			var x := int(b["x"]); var y := int(b["y"])
 			var w := int(d["w"]); var h := int(d["h"])
-			_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), t.get_width() / SPR_PX)
+			_place_footprint(s, t, x, y, w, h, t.get_width() / SPR_PX)
 			s.set_meta("tex", t)
 
 
@@ -1025,6 +1076,7 @@ func draw_overlay(c: CanvasItem) -> void:
 		if view.has_point(p):
 			_draw_progress(c, p, float(o["jobStart"]), float(o["jobEnd"]))
 	_draw_territory_signs(c, view)
+	_draw_floaters(c, now)
 	if not ghost.is_empty():
 		_draw_ghost(c)
 	_draw_hold(c)
@@ -1045,6 +1097,7 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 			continue
 		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
 		# 원작처럼 주황 나무 팻말에 흰 + (탐험 중이면 살짝 어둡게)
+		_scl(c, p, 0.8)
 		var tex := Spr.tex("ui/sign_plus")
 		var sw := 66.0
 		var sh := sw * 150.0 / 120.0
@@ -1054,10 +1107,17 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 		c.draw_string_outline(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, 5, Color(0.1, 0.07, 0.03, 0.85))
 		c.draw_string(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, Color8(250, 240, 214))
 		if exploring:
-			_draw_progress(c, Vector2(p.x, p.y - 84), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
+			_draw_progress_raw(c, Vector2(p.x, p.y - 84), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
+		_unscl(c)
 
 
 func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
+	_scl(c, at)
+	_draw_progress_raw(c, at, start, end)
+	_unscl(c)
+
+
+func _draw_progress_raw(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
 	if start < 0.0:
 		_draw_waiting(c, at)
 		return
@@ -1106,10 +1166,29 @@ func _auto_arrive() -> void:
 			Game.arrive(int(j["uid"]))
 
 
-## 원작처럼 흰 네모 말풍선 (위아래로 살짝 흔들림)
+## 건물 위 표시는 확대·축소와 상관없이 화면에서 늘 같은 크기
+const OVERLAY_PX := 2.0
+
+
+func _scl(c: CanvasItem, at: Vector2, mul: float = 1.0) -> void:
+	var k := OVERLAY_PX * mul / cam.zoom.x
+	c.draw_set_transform(at * (1.0 - k), 0.0, Vector2(k, k))
+
+
+func _unscl(c: CanvasItem) -> void:
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## 원작처럼 흰 방패 말풍선 (위아래로 살짝 흔들림)
 func _draw_bubble(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
+	_scl(c, at)
+	_draw_bubble_raw(c, at, icon, now)
+	_unscl(c)
+
+
+func _draw_bubble_raw(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
 	var bob := sin(now * 4.0) * 2.5
-	var s := 28.0
+	var s := 30.0
 	var r := Rect2(at.x - s / 2, at.y - s - 8 + bob, s, s)
 	var sh := StyleBoxFlat.new()
 	sh.bg_color = Color(0, 0, 0, 0.25)
@@ -1122,7 +1201,11 @@ func _draw_bubble(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
 	sb.set_corner_radius_all(7)
 	c.draw_style_box(sb, r)
 	c.draw_colored_polygon(PackedVector2Array([Vector2(at.x - 5, r.end.y - 1), Vector2(at.x + 5, r.end.y - 1), Vector2(at.x, r.end.y + 6)]), Color.WHITE)
-	c.draw_string(font, Vector2(r.position.x, r.position.y + s * 0.74), icon, HORIZONTAL_ALIGNMENT_CENTER, s, 18)
+	var it: Texture2D = Spr.tex("ui/icon_coin") if icon == "🪙" else null
+	if it != null:
+		c.draw_texture_rect(it, r.grow(-3), false)
+	else:
+		c.draw_string(font, Vector2(r.position.x, r.position.y + s * 0.74), icon, HORIZONTAL_ALIGNMENT_CENTER, s, 19)
 
 
 func _draw_ghost(c: CanvasItem) -> void:
@@ -1359,11 +1442,15 @@ func _press(p: Vector2) -> void:
 
 
 func _drag(p: Vector2, rel: Vector2) -> void:
-	if p.distance_to(press_pos) > TAP_SLOP:
+	# 가만히 꾹 누르는 중(손가락 떨림)엔 화면이 움직이지 않게: 일정 거리 이상 끌어야 화면 이동 시작
+	var slop := TAP_SLOP * (2.0 if hold_uid >= 0 and hold_t >= HOLD_START else 1.0)
+	if not press_moved and p.distance_to(press_pos) > slop:
 		press_moved = true
+		if not dragging_ghost:
+			rel = p - press_pos          # 그동안 참았던 만큼 한 번에 따라감
 	if dragging_ghost:
 		ghost_pos = tile_at_screen(p) - grab
-	else:
+	elif press_moved:
 		cam.position -= rel / cam.zoom.x
 		_clamp_camera()
 

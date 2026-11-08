@@ -191,3 +191,15 @@ for im, (nm, w, h) in zip(bits, [("speech", 160, 140), ("nameplate", 160, 72), (
 bar = clean(Image.open(IN + "ui_bar.png")); fit_h(bar, 64).save(U + "res_bar.png")
 pg = cells("ui_progress", 1, 2); fit_h(pg[0], 48).save(U + "prog_bg.png"); fit_h(pg[1], 48).save(U + "prog_fill.png")
 print("ui ok")
+
+# ---------------------------------------------------------------- 9칸 늘이기용 정리: 가운데 테두리 띠의 장식(지그재그·꽃·잎)을 민무늬로
+def nine(path, l, t, r, b):
+    im = Image.open(path).convert("RGBA"); a = np.asarray(im).copy(); H, W = a.shape[:2]
+    a[:t, l:W - r] = a[:t, l:l + 1]; a[H - b:, l:W - r] = a[H - b:, l:l + 1]
+    a[t:H - b, :l] = a[t:t + 1, :l]; a[t:H - b, W - r:] = a[t:t + 1, W - r:]
+    Image.fromarray(a, "RGBA").save(path)
+for nm, m in [("panel_dark", (46,) * 4), ("panel_quest", (38,) * 4), ("panel_parch", (38,) * 4), ("card_dark", (30,) * 4), ("card_green", (30,) * 4),
+              ("row_blue", (30,) * 4), ("nameplate", (30, 26, 30, 30)), ("banner", (46, 30, 46, 30)), ("speech", (34, 50, 70, 44)),
+              ("tab_on", (30, 30, 30, 6)), ("tab_off", (30, 30, 30, 6)), ("res_bar", (66, 20, 26, 20))] + [("btn_" + c, (28,) * 4) for c in ["green", "orange", "brown", "red", "gray", "teal"]]:
+    nine(U + nm + ".png", *m)
+print("nine ok")

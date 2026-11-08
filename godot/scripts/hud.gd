@@ -345,7 +345,11 @@ func _build_advisor() -> void:
 	adv_face = Label.new()
 	face_col.add_child(face)
 	var np := PanelContainer.new()
-	np.add_theme_stylebox_override("panel", K.tex_box("nameplate", 32, 22))
+	var nsb := K.tex_box("nameplate", 30, 22)
+	var nst := nsb as StyleBoxTexture
+	if nst != null:
+		nst.texture_margin_top = 26
+	np.add_theme_stylebox_override("panel", nsb)
 	np.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	adv_name = K.label("오로라", 17, Color.WHITE)
 	np.add_child(adv_name)

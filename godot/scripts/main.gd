@@ -297,6 +297,30 @@ func _build_decals() -> void:
 		decal_layer.add_child(mmi)
 
 
+## 시작 땅 연못·폭포 그림 (바닥 물 위에 덮음, 시작 땅 기준 칸)
+var water_deco: Array = []
+
+
+func _build_water_deco() -> void:
+	for d in water_deco:
+		if is_instance_valid(d):
+			d.queue_free()
+	water_deco.clear()
+	var sa := Data.start_area
+	for spec in [["deco/pond", 1, 12, 6, false], ["deco/waterfall", 2, 7, 4, true]]:
+		var t := Spr.tex(spec[0])
+		if t == null:
+			continue
+		var x: int = sa.position.x + int(spec[1]); var y: int = sa.position.y + int(spec[2]); var n: int = spec[3]
+		var s := Sprite2D.new()
+		_place_sprite(s, t, Vector2(Data.bx(x + n, y + n), Data.by(x + n, y + n)), t.get_width() / SPR_PX)
+		water_deco.append(s)
+		if spec[4]:
+			_chunk_for(x + n - 1, y + n - 1).add_child(s)
+		else:
+			decal_layer.add_child(s)
+
+
 # ================================================================ 나무·돌·건물 (앞뒤 순서는 y 정렬)
 func _chunk_for(x: int, y: int) -> Node2D:
 	var k := Vector2i(x / CHUNK, y / CHUNK)
@@ -413,6 +437,7 @@ func _rebuild_objects() -> void:
 		_make_building(b)
 	for o in Game.obstacles.values():
 		_make_obstacle(o)
+	_build_water_deco()
 	border_sprites.clear()
 	_rebuild_border()
 	last_view = Rect2()

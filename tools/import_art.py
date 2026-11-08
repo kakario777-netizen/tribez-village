@@ -102,3 +102,92 @@ for i, nm in enumerate(names):
     c = sheet.crop(((i % 4) * cw, (i // 4) * ch, (i % 4 + 1) * cw, (i // 4 + 1) * ch))
     c = clean(c); c.thumbnail((96, 96), Image.LANCZOS); c.save(S + f"items/{nm}.png")
 print("items ok")
+
+# ---------------------------------------------------------------- 2차: 장식·연못·폭포·초상·길
+def key_bg(im, tol=60):
+    """투명 배경이 아닌 그림: 테두리 색과 이어진 배경 + 그 둘레 빛번짐 제거"""
+    im = im.convert("RGBA"); a = np.asarray(im).astype(np.int16)
+    rgb = a[..., :3]
+    if (a[..., 3] < 250).mean() > 0.2:   # 이미 투명
+        return im
+    bd = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    ref = np.median(bd, 0)
+    # 배경 = 테두리에서 이어지고, 어둡거나(검정 배경) 테두리색과 비슷한 칸
+    lum = rgb.mean(-1); sat = rgb.max(-1) - rgb.min(-1)
+    near = (np.abs(rgb - ref).sum(-1) < tol) | ((lum < 70) & (sat < 60))
+    lab, _ = ndimage.label(near)
+    ids = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    bg = np.isin(lab, ids[ids > 0])
+    obj = ndimage.binary_fill_holes(~bg)
+    obj = ndimage.binary_opening(obj, iterations=3)
+    lab, n = ndimage.label(obj)
+    if n:
+        sz = ndimage.sum(obj, lab, range(1, n + 1)); obj = lab == (int(np.argmax(sz)) + 1)
+    out = np.asarray(im).copy(); out[..., 3] = np.where(obj, 255, 0)
+    return Image.fromarray(out, "RGBA")
+
+def deco(name, dest, width):
+    im = clean(key_bg(Image.open(IN + name + ".png")))
+    fit_w(im, width).save(S + dest + ".png"); print(name, "→", dest)
+
+put_b("chicken_lair", ["buildings/chicken_lair"], 2)
+for n_ in ["bonfire", "flowerbed", "bench", "cauldron"]:
+    deco(n_, "buildings/" + n_, 230)          # 1x1 칸: 바닥 폭 256px, 장식은 살짝 작게
+os.makedirs(S + "deco", exist_ok=True)
+put_b("pond", ["deco/pond"], 6)
+put_b("waterfall", ["deco/waterfall"], 4)
+put("p_shaman", ["portraits/shaman"], 512); put("p_strongman", ["portraits/jamboa"], 512)
+seamless("path", "path")
+
+# ---------------------------------------------------------------- UI
+U = S + "ui/"
+def cells(name, cols, rows, bg=False):
+    im = Image.open(IN + name + ".png").convert("RGBA")
+    if bg: im = key_bg(im, 80)
+    a = np.asarray(im)[..., 3] > 40
+    # 빈 줄(투명)로 칸 나누기
+    def split(prof, k):
+        idx = np.nonzero(prof)[0]; segs = []; s0 = idx[0]; prev = idx[0]
+        for i in idx[1:]:
+            if i - prev > 6: segs.append((s0, prev + 1)); s0 = i
+            prev = i
+        segs.append((s0, prev + 1))
+        return segs if len(segs) == k else [(round(i * len(prof) / k), round((i + 1) * len(prof) / k)) for i in range(k)]
+    out = []
+    for (y0, y1) in split(a.any(1), rows):
+        row = a[y0:y1]
+        for (x0, x1) in split(row.any(0), cols):
+            out.append(clean(im.crop((x0, y0, x1, y1))))
+    return out
+
+def fit_h(im, h): return im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
+def fit_box(im, w, h): c = im.copy(); c.thumbnail((w, h), Image.LANCZOS); return c
+
+b = cells("ui_buttons", 2, 3, bg=True)
+for im, nm in zip(b, ["green", "orange", "brown", "red", "gray", "teal"]): fit_h(im, 72).save(U + f"btn_{nm}.png")
+r = cells("ui_round_buttons", 2, 2)
+for im, nm, sz in zip(r, ["ok", "no", "close", "plus"], [96, 96, 96, 64]): fit_box(im, sz, sz).save(U + f"btn_{nm}.png")
+p = cells("ui_panels", 2, 2)
+fit_box(p[1], 200, 200).save(U + "panel_dark.png")       # 큰 창: 나무판
+fit_box(p[2], 160, 160).save(U + "panel_quest.png")      # 퀘스트 창: 청록
+fit_box(p[0], 160, 160).save(U + "panel_parch.png")
+fit_box(p[3], 120, 120).save(U + "panel_card.png")
+fit_box(p[1], 120, 120).save(U + "card_dark.png")
+fit_box(p[2], 120, 120).save(U + "card_green.png")
+fit_box(p[2], 128, 128).save(U + "row_blue.png")
+lv_ = cells("ui_level", 3, 1)
+fit_box(lv_[0], 128, 128).save(U + "star_blue.png"); fit_box(lv_[1], 96, 96).save(U + "icon_gem.png"); fit_box(lv_[2], 96, 96).save(U + "icon_smile.png")
+m = cells("ui_menu_icons", 4, 3)
+order = ["scroll", "map", "people", "bag", "trophy", "magnifier", "hourglass", "tools", "gear", "hammer"]
+flat = []
+mi = Image.open(IN + "ui_menu_icons.png").convert("RGBA"); cw = mi.width / 4; ch = mi.height / 3
+for i, nm in enumerate(order):
+    c = clean(mi.crop((round((i % 4) * cw), round((i // 4) * ch), round((i % 4 + 1) * cw), round((i // 4 + 1) * ch))))
+    fit_box(c, 160, 160).save(U + f"ic_{nm}.png")
+bits = cells("ui_bits", 3, 3)
+for im, (nm, w, h) in zip(bits, [("speech", 160, 140), ("nameplate", 160, 72), ("banner", 300, 90), ("tab_on", 150, 80), ("tab_off", 150, 80),
+                                 ("slot", 128, 128), ("slot_gold", 112, 112), ("ring", 160, 160), ("sign_plus", 140, 140)]):
+    fit_box(im, w, h).save(U + nm + ".png")
+bar = clean(Image.open(IN + "ui_bar.png")); fit_h(bar, 64).save(U + "res_bar.png")
+pg = cells("ui_progress", 1, 2); fit_h(pg[0], 48).save(U + "prog_bg.png"); fit_h(pg[1], 48).save(U + "prog_fill.png")
+print("ui ok")

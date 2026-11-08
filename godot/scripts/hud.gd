@@ -262,9 +262,10 @@ func _build_top_right() -> void:
 	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"], ["stone", "stone"]]:
 		var k: String = spec[0]
 		var p := PanelContainer.new()
-		p.add_theme_stylebox_override("panel", K.pill_box())
-		var h := K.hbox(6)
-		h.add_child(K.icon(spec[1], 38))
+		p.add_theme_stylebox_override("panel", K.res_box())
+		p.custom_minimum_size = Vector2(0, 64)
+		var h := K.hbox(10)
+		h.add_child(K.icon(spec[1], 42))
 		var l := K.shadow_label("0", 22)
 		l.custom_minimum_size = Vector2(70, 0)
 		h.add_child(l)
@@ -344,7 +345,7 @@ func _build_advisor() -> void:
 	adv_face = Label.new()
 	face_col.add_child(face)
 	var np := PanelContainer.new()
-	np.add_theme_stylebox_override("panel", K.tex_box("nameplate", 12, 14))
+	np.add_theme_stylebox_override("panel", K.tex_box("nameplate", 32, 22))
 	np.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	adv_name = K.label("오로라", 17, Color.WHITE)
 	np.add_child(adv_name)
@@ -433,7 +434,15 @@ func update_hud() -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-func _portrait(size: int, look: int = 1) -> Control:
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa"}
+var adv_portrait: TextureRect
+
+
+func _portrait_tex(giver: String) -> Texture2D:
+	return Spr.tex("portraits/" + str(PORTRAITS.get(giver, "girl")))
+
+
+func _portrait(size: int, look: int = 1, giver: String = "aurora") -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(size, size)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -446,7 +455,7 @@ func _portrait(size: int, look: int = 1) -> Control:
 	c.add_child(bg)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.offset_left = size * 0.1; bg.offset_top = size * 0.1; bg.offset_right = -size * 0.1; bg.offset_bottom = -size * 0.1
-	var pt := Spr.tex("portraits/girl")
+	var pt := _portrait_tex(giver)
 	var face := K.tex_rect(pt if pt != null else Spr.tex("people/villager_%d_idle0" % look), size, size)
 	c.add_child(face)
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -455,6 +464,9 @@ func _portrait(size: int, look: int = 1) -> Control:
 		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		face.offset_left = size * 0.1; face.offset_right = -size * 0.1; face.offset_top = size * 0.06; face.offset_bottom = -size * 0.1
 		face.clip_contents = true
+		face.set_meta("portrait", true)
+	if adv_portrait == null and size == 104:
+		adv_portrait = face
 	var ring := K.tex_rect(Spr.tex("ui/ring"), size, size)
 	c.add_child(ring)
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -518,6 +530,10 @@ func next_advisor() -> void:
 	var q: Dictionary = advisor_queue.pop_front()
 	var g: Dictionary = Data.givers.get(q["giver"], {})
 	adv_name.text = g.get("name", "오로라")
+	if adv_portrait != null and adv_portrait.has_meta("portrait"):
+		var pt := _portrait_tex(str(q["giver"]))
+		if pt != null:
+			adv_portrait.texture = pt
 	adv_text.text = "%s\n\n📜 %s" % [q["desc"], q["title"]]
 	advisor.visible = true
 
@@ -818,7 +834,7 @@ func quest_dialog(q: Dictionary) -> void:
 	var body := open_dialog(q["title"], 0.66, true)
 	var g: Dictionary = Data.givers.get(q["giver"], {})
 	var head := K.hbox(12)
-	var face := _portrait(100)
+	var face := _portrait(100, 1, str(q["giver"]))
 	head.add_child(face)
 	var bubble := PanelContainer.new()
 	bubble.add_theme_stylebox_override("panel", K.speech(16))

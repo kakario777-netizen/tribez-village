@@ -57,29 +57,43 @@ static func tex_box(name: String, margin: int, pad: int = 14, modulate: Color = 
 
 ## 큰 창: 놋쇠 테두리 + 어두운 반투명 안쪽
 static func parchment(_radius: int = 18) -> StyleBox:
-	return tex_box("panel_dark", 40, 28)
+	return tex_box("panel_dark", 46, 34)
 
 
 ## 퀘스트 창 바탕 (테두리 없이 옅게)
 static func blue_panel(_radius: int = 18) -> StyleBox:
-	return tex_box("panel_quest", 24, 24)
+	return tex_box("panel_quest", 38, 32)
 
 
 ## 베이지 말풍선 (글씨는 INK_DARK)
 static func speech(pad: int = 16) -> StyleBox:
-	return tex_box("speech", 26, pad)
+	return tex_box("speech", 40, pad + 6)
 
 
 static func card() -> StyleBox:
-	return tex_box("card_dark", 22, 12)
+	return tex_box("card_dark", 30, 16)
 
 
 static func card_green() -> StyleBox:
-	return tex_box("card_green", 22, 12)
+	return tex_box("card_green", 30, 16)
 
 
 static func row_blue() -> StyleBox:
-	return tex_box("row_blue", 18, 12)
+	return tex_box("row_blue", 30, 16)
+
+
+## 위쪽 자원 칸: 왼쪽 동그란 홈에 아이콘
+static func res_box() -> StyleBox:
+	var path := "res://assets/sprites/ui/res_bar.png"
+	if not ResourceLoader.exists(path):
+		return pill_box()
+	var sb := StyleBoxTexture.new()
+	sb.texture = load(path)
+	sb.texture_margin_left = 66; sb.texture_margin_right = 26
+	sb.texture_margin_top = 20; sb.texture_margin_bottom = 20
+	sb.content_margin_left = 12; sb.content_margin_right = 8
+	sb.content_margin_top = 6; sb.content_margin_bottom = 6
+	return sb
 
 
 static func pill_box() -> StyleBox:
@@ -145,8 +159,8 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_disabled_color", Color(0.9, 0.9, 0.9))
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
-	var n := tex_box("btn_" + kind, 18, 18)
-	var p := tex_box("btn_" + kind, 18, 18, Color(0.8, 0.8, 0.8))
+	var n := tex_box("btn_" + kind, 28, 22)
+	var p := tex_box("btn_" + kind, 28, 22, Color(0.8, 0.8, 0.8))
 	n.content_margin_top = 9; n.content_margin_bottom = 13
 	p.content_margin_top = 11; p.content_margin_bottom = 11
 	b.add_theme_stylebox_override("normal", n)
@@ -190,9 +204,18 @@ static func square(icon_: Variant, size: int = 60, cb: Callable = Callable(), fo
 		var r := tex_rect(tex, size, size)
 		b.add_child(r)
 		r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		# 원작처럼 그림이 테두리를 살짝 넘어감
-		r.offset_left = -size * 0.04; r.offset_right = size * 0.04
-		r.offset_top = -size * 0.08; r.offset_bottom = -size * 0.02 if caption == "" else -size * 0.24
+		if str(icon_).begins_with("ic:"):   # 새 아이콘은 바탕까지 그려져 있음 → 타일 바탕 없이
+			var e := StyleBoxEmpty.new()
+			for st in ["normal", "hover", "focus", "pressed"]:
+				b.add_theme_stylebox_override(st, e)
+			b.button_down.connect(func(): r.modulate = Color(0.8, 0.8, 0.8))
+			b.button_up.connect(func(): r.modulate = Color.WHITE)
+			if caption != "":
+				r.offset_bottom = -size * 0.12
+		else:
+			# 원작처럼 그림이 테두리를 살짝 넘어감
+			r.offset_left = -size * 0.04; r.offset_right = size * 0.04
+			r.offset_top = -size * 0.08; r.offset_bottom = -size * 0.02 if caption == "" else -size * 0.24
 	if caption != "":
 		var cl := shadow_label(caption, int(size * 0.27))
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -266,10 +289,10 @@ static func banner(t: String, size: int = 26) -> PanelContainer:
 	var pc := PanelContainer.new()
 	var sb := StyleBoxTexture.new()
 	sb.texture = load("res://assets/sprites/ui/banner.png")
-	sb.texture_margin_left = 30; sb.texture_margin_right = 30
-	sb.texture_margin_top = 12; sb.texture_margin_bottom = 12
-	sb.content_margin_left = 60; sb.content_margin_right = 60
-	sb.content_margin_top = 8; sb.content_margin_bottom = 10
+	sb.texture_margin_left = 46; sb.texture_margin_right = 46
+	sb.texture_margin_top = 30; sb.texture_margin_bottom = 30
+	sb.content_margin_left = 64; sb.content_margin_right = 64
+	sb.content_margin_top = 22; sb.content_margin_bottom = 26
 	pc.add_theme_stylebox_override("panel", sb)
 	var l := shadow_label(t, size, Color8(246, 234, 204))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

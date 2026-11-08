@@ -5,7 +5,7 @@ extends Node
 
 const PACK := "user://update.pck"
 const CFG := "user://update.cfg"
-const BASE := "https://github.com/kakario777-netizen/tribez-village/releases/download/latest/"
+const BASE := "https://raw.githubusercontent.com/kakario777-netizen/art-lab/tribez-update/"   # 공개 저장소(비공개 게임 저장소는 앱이 못 받음)
 
 signal checked(latest: int)          # 새 버전 번호 (없으면 0)
 signal progress(done: int, total: int)

@@ -866,7 +866,9 @@ func _store_card(d: Dictionary) -> Control:
 		block = "구현 안됨"
 	var l: Dictionary = d["levels"][0]
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.tex_box("panel_card", 30, 14))
+	var csb := K.tex_box("panel_card", 30, 14)
+	csb.content_margin_top = 30; csb.content_margin_bottom = 18
+	p.add_theme_stylebox_override("panel", csb)
 	p.custom_minimum_size = Vector2(236, 0)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var dark := K.INK_DARK

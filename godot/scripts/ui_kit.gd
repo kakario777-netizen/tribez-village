@@ -67,12 +67,12 @@ static func blue_panel(_radius: int = 18) -> StyleBox:
 
 ## 베이지 말풍선 (글씨는 INK_DARK)
 static func speech(pad: int = 16) -> StyleBox:
-	var sb := tex_box("speech", 34, pad + 6)
+	var sb := tex_box("speech", 29, pad + 6)
 	var st := sb as StyleBoxTexture
 	if st != null:
-		st.texture_margin_top = 50; st.texture_margin_right = 70; st.texture_margin_bottom = 44
-		st.content_margin_right = pad + 22; st.content_margin_bottom = pad + 10
-		st.content_margin_top = pad + 14; st.content_margin_left = pad + 8
+		st.texture_margin_top = 52; st.texture_margin_right = 78; st.texture_margin_bottom = 48
+		st.content_margin_right = pad + 44; st.content_margin_bottom = pad + 10
+		st.content_margin_top = pad + 12; st.content_margin_left = pad + 8
 	return sb
 
 

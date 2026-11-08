@@ -199,7 +199,18 @@ def nine(path, l, t, r, b):
     a[t:H - b, :l] = a[t:t + 1, :l]; a[t:H - b, W - r:] = a[t:t + 1, W - r:]
     Image.fromarray(a, "RGBA").save(path)
 for nm, m in [("panel_dark", (46,) * 4), ("panel_quest", (38,) * 4), ("panel_parch", (38,) * 4), ("card_dark", (30,) * 4), ("card_green", (30,) * 4),
-              ("row_blue", (30,) * 4), ("nameplate", (30, 26, 30, 30)), ("banner", (46, 30, 46, 30)), ("speech", (34, 50, 70, 44)),
+              ("row_blue", (30,) * 4), ("nameplate", (30, 26, 30, 30)), ("banner", (46, 30, 46, 30)), 
               ("tab_on", (30, 30, 30, 6)), ("tab_off", (30, 30, 30, 6)), ("res_bar", (66, 20, 26, 20))] + [("btn_" + c, (28,) * 4) for c in ["green", "orange", "brown", "red", "gray", "teal"]]:
     nine(U + nm + ".png", *m)
 print("nine ok")
+
+for c in ["green", "orange", "brown", "red", "gray", "teal"]:
+    im = Image.open(U + f"btn_{c}.png"); im.resize((round(im.width * 40 / im.height), 40), Image.LANCZOS).save(U + f"btn_{c}_s.png")
+
+# 말풍선: 둥근 모양이라 왼쪽 30%·가운데 높이에 곧은 띠를 끼워 넣어 9칸 늘이기용으로 (꼬리·꽃은 모서리 칸에)
+sp = fit_box(bits[0], 110, 100); a = np.asarray(sp.convert("RGBA")); H, W = a.shape[:2]
+cx = int(W * 0.28); cy = int(H * 0.52); k = 8
+a = np.concatenate([a[:, :cx], np.repeat(a[:, cx:cx + 1], k, 1), a[:, cx:]], 1)
+a = np.concatenate([a[:cy], np.repeat(a[cy:cy + 1], k, 0), a[cy:]], 0)
+Image.fromarray(a, "RGBA").save(U + "speech.png")
+print("speech", a.shape[1], a.shape[0], "margins", cx, cy, a.shape[1] - cx - k, a.shape[0] - cy - k)

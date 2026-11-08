@@ -72,6 +72,7 @@ static func speech(pad: int = 16) -> StyleBox:
 	if st != null:
 		st.texture_margin_top = 50; st.texture_margin_right = 70; st.texture_margin_bottom = 44
 		st.content_margin_right = pad + 22; st.content_margin_bottom = pad + 10
+		st.content_margin_top = pad + 14; st.content_margin_left = pad + 8
 	return sb
 
 
@@ -164,10 +165,15 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_disabled_color", Color(0.9, 0.9, 0.9))
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
-	var n := tex_box("btn_" + kind, 28, 22)
-	var p := tex_box("btn_" + kind, 28, 22, Color(0.8, 0.8, 0.8))
-	n.content_margin_top = 9; n.content_margin_bottom = 13
-	p.content_margin_top = 11; p.content_margin_bottom = 11
+	var small := size <= 18     # 작은 버튼: 테두리가 얇은 작은 그림 (장식이 글씨를 누르지 않게)
+	var tn := "btn_" + kind + ("_s" if small else "")
+	var mg := 15 if small else 28
+	var n := tex_box(tn, mg, 22)
+	var p := tex_box(tn, mg, 22, Color(0.8, 0.8, 0.8))
+	n.content_margin_left = 16 if small else 24; n.content_margin_right = n.content_margin_left
+	p.content_margin_left = n.content_margin_left; p.content_margin_right = n.content_margin_left
+	n.content_margin_top = 6 if small else 9; n.content_margin_bottom = 8 if small else 13
+	p.content_margin_top = 7 if small else 11; p.content_margin_bottom = 7 if small else 11
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", n)
 	b.add_theme_stylebox_override("focus", n)

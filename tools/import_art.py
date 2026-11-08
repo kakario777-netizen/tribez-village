@@ -46,23 +46,39 @@ def seamless(name, dest, size=1024):
     Image.fromarray((a * w + sh * (1 - w)).astype(np.uint8)).save(S + "terrain/" + dest + ".png"); print(name, "→ terrain/" + dest)
 
 def fit_diamond(im, n):
-    """바닥 마름모의 왼쪽·오른쪽·아래 꼭짓점을 찾아 n×n 칸 마름모(1단위=4px)에 맞추고, 아래 꼭짓점이 그림 아래 가운데에 오게."""
+    """바닥 마름모 맞추기: 좌우 꼭짓점(가장 왼쪽·오른쪽)과, 꼭짓점 가까운 쪽 아래 윤곽으로 그은 두 변의 교점(아래 꼭짓점)을 찾음.
+    앞에 튀어나온 깔개·항아리는 가운데라 무시됨. 가로·세로를 따로 늘여 바닥이 정확히 n×n 칸(2:1)이 되게, 아래 꼭짓점을 그림 아래 가운데로."""
     a = np.asarray(im)[..., 3] > 128
     H, W = a.shape
-    ys, xs = np.nonzero(a)
-    B = ys.max(); tipx = xs[ys >= B - 3].mean()
-    low = ys > H * 0.45
-    L = xs[low].min(); R = xs[low].max()
-    Ly = ys[low & (xs <= L + 3)].mean(); Ry = ys[low & (xs >= R - 3)].mean()
-    tw = n * 128.0; th = n * 64.0                       # 꼭짓점까지 가로 거리, 세로 높이(px)
-    sx = (tw / max(tipx - L, 1) + tw / max(R - tipx, 1)) / 2
-    sy = (th / max(B - Ly, 1) + th / max(B - Ry, 1)) / 2
-    sy = min(max(sy, sx * 0.8), sx * 1.25)              # 너무 찌그러지지 않게
-    im = im.resize((max(1, round(W * sx)), max(1, round(H * sy))), Image.LANCZOS)
-    tx = tipx * sx; by = (B + 1) * sy
-    half = int(np.ceil(max(tx, im.width - tx)))
-    out = Image.new("RGBA", (half * 2, int(round(by))), (0, 0, 0, 0))
-    out.alpha_composite(im.crop((0, 0, im.width, int(round(by)))), (int(round(half - tx)), 0))
+    low = a.copy(); low[: int(H * 0.45)] = False
+    cols = np.nonzero(low.any(0))[0]; L, R = cols.min(), cols.max(); w = R - L
+    bot = {x: np.nonzero(a[:, x])[0].max() for x in range(L, R + 1) if a[:, x].any()}
+    def edge(x0, x1):
+        xs = np.array([x for x in range(x0, x1) if x in bot], float); ys = np.array([bot[int(x)] for x in xs], float)
+        k, c = np.polyfit(xs, ys, 1)
+        r = np.abs(ys - (k * xs + c)); m = r < np.percentile(r, 70)      # 튀는 것 빼고 다시
+        return np.polyfit(xs[m], ys[m], 1)
+    k1, c1 = edge(int(L + w * 0.06), int(L + w * 0.32))
+    k2, c2 = edge(int(R - w * 0.32), int(R - w * 0.06))
+    x0 = (c2 - c1) / (k1 - k2); y0 = k1 * x0 + c1
+    Ly = k1 * L + c1; Ry = k2 * R + c2
+    # 세 꼭짓점(왼쪽·오른쪽·아래)을 n×n 칸 마름모 꼭짓점에 정확히 옮기는 1차 변환 (조금 비스듬한 그림도 칸에 딱 맞게)
+    hw = n * 128.0; hh = n * 64.0
+    src = np.array([[L, Ly, 1], [R, Ry, 1], [x0, y0, 1]], float)
+    # 결과 그림 좌표: 아래 꼭짓점 (cx, by)
+    sxe = hw / max((R - L) / 2, 1)
+    top = y0 - min(Ly, Ry)                  # 꼭짓점 위로 그림 높이 가늠
+    by = int(round(np.nonzero(a.any(1))[0].min() * 0 + (y0 - np.nonzero(a.any(1))[0].min()) * sxe * 1.05 + hh * 0.2))
+    half = int(np.ceil((max(x0 - np.nonzero(a.any(0))[0].min(), np.nonzero(a.any(0))[0].max() - x0)) * sxe * 1.15)) + 4
+    cx = half
+    dst = np.array([[cx - hw, by - hh], [cx + hw, by - hh], [cx, by]], float)
+    # 결과 좌표 → 원본 좌표 (역변환) 를 구함
+    M = np.linalg.solve(np.c_[dst, np.ones(3)], src[:, :2])     # 3x2
+    data = (M[0, 0], M[1, 0], M[2, 0], M[0, 1], M[1, 1], M[2, 1])
+    out = im.transform((half * 2, by), Image.AFFINE, data, resample=Image.BICUBIC)
+    bb = out.getchannel("A").getbbox()
+    if bb:   # 위쪽 빈 곳만 자름 (아래 꼭짓점 = 맨 아래 가운데 유지)
+        out = out.crop((0, bb[1], half * 2, by))
     return out
 
 def put_b(name, dests, n):

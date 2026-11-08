@@ -437,8 +437,7 @@ func _rebuild_objects() -> void:
 		_make_building(b)
 	for o in Game.obstacles.values():
 		_make_obstacle(o)
-	_build_water_deco()
-	border_sprites.clear()
+	border_sprites.clear()   # (연못·폭포 그림은 바닥과 어울리지 않아 뺌)
 	_rebuild_border()
 	last_view = Rect2()
 

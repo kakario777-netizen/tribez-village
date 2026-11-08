@@ -539,7 +539,10 @@ func next_advisor() -> void:
 		if pt != null:
 			adv_portrait.texture = pt
 	adv_text.text = "%s\n\n📜 %s" % [q["desc"], q["title"]]
+	var was := advisor.visible
 	advisor.visible = true
+	if not was:
+		K.pop_in(advisor, 0.8)
 
 
 # ---------------------------------------------------------------- 섬에서 탭
@@ -614,6 +617,7 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	close.size_flags_horizontal = Control.SIZE_SHRINK_END
 	close.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_fit(sc, body, vs.y * 0.66)
+	K.pop_in(panel)
 	return body
 
 
@@ -649,7 +653,7 @@ func _action(t: String, block: String, kind: String, cb: Callable, size: int = 2
 		return K.button(t, kind, size, cb)
 	var v := K.vbox(2)
 	v.add_child(K.button(t, "gray", size, func(): show_msg(block)))
-	var l := K.label("⛔ " + block, 15, K.RED_TXT, true)
+	var l := K.label("⛔ " + block, 17, K.RED_TXT, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(l)
 	return v
@@ -753,7 +757,7 @@ func open_store(tab: String) -> void:
 	var tsc := ScrollContainer.new()
 	tsc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	tsc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tsc.custom_minimum_size = Vector2(0, 58)
+	tsc.custom_minimum_size = Vector2(0, 66)
 	var tabs := K.hbox(2)
 	for t in STORE_TABS:
 		var id: String = t[0]
@@ -764,8 +768,8 @@ func open_store(tab: String) -> void:
 	v.add_child(top)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, 300)
-	var cards := K.hbox(10)
+	sc.custom_minimum_size = Vector2(0, 360)
+	var cards := K.hbox(12)
 	var list: Array = []
 	for d in Data.buildings:
 		if d["category"] == tab and d["buildable"]:
@@ -784,7 +788,8 @@ func open_store(tab: String) -> void:
 	panel.anchor_left = 0; panel.anchor_right = 1; panel.anchor_top = 1; panel.anchor_bottom = 1
 	panel.offset_left = 10; panel.offset_right = -10; panel.offset_bottom = -8
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	panel.offset_top = -400
+	panel.offset_top = -470
+	K.slide_up(panel)
 
 
 func _store_card(d: Dictionary) -> Control:
@@ -792,43 +797,43 @@ func _store_card(d: Dictionary) -> Control:
 	var l: Dictionary = d["levels"][0]
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", K.card_green() if block == "" else K.card())
-	p.custom_minimum_size = Vector2(186, 0)
-	var v := K.vbox(3)
-	var nm := K.label(d["name"], 20, Color8(232, 236, 150) if block == "" else K.INK)
+	p.custom_minimum_size = Vector2(224, 0)
+	var v := K.vbox(4)
+	var nm := K.label(d["name"], 24, Color8(232, 236, 150) if block == "" else K.INK)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(nm)
 	var pic := TextureRect.new()
-	pic.custom_minimum_size = Vector2(160, 110)
+	pic.custom_minimum_size = Vector2(196, 136)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.texture = Spr.building(d["id"], 1)
 	if pic.texture == null:
 		var em := K.label(d["emoji"], 52)
 		em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		em.custom_minimum_size = Vector2(160, 110)
+		em.custom_minimum_size = Vector2(196, 136)
 		v.add_child(em)
 	else:
 		v.add_child(pic)
 	var mc := Game.max_count(d)
 	if mc >= 0:
-		var cl := K.label("%d/%d" % [Game.count(d["id"]), mc], 16, K.SUB)
+		var cl := K.label("%d/%d" % [Game.count(d["id"]), mc], 19, K.SUB)
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(cl)
 	if not d["implemented"]:
-		var u := K.label("🚧 구현 안됨", 17, Color8(255, 170, 96))
+		var u := K.label("🚧 구현 안됨", 20, Color8(255, 170, 96))
 		u.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(u)
 	else:
-		var c := K.label(Data.fmt_res(l["cost"]), 17)
+		var c := K.label(Data.fmt_res(l["cost"]), 21)
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(c)
 		var ex := "⏱%s 👷%d" % [Data.fmt_time(l["time"]), int(l["workers"])]
 		if int(l["villagers"]) > 0: ex += " 주민+%d" % int(l["villagers"])
 		if int(l["happiness"]) > 0: ex += " 😊+%d" % int(l["happiness"])
-		var e := K.label(ex, 15, K.SUB)
+		var e := K.label(ex, 18, K.SUB)
 		e.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(e)
-	v.add_child(_action("짓기", block, "green", _seq(close_dialog, func(): island.start_ghost(d)), 18))
+	v.add_child(_action("짓기", block, "green", _seq(close_dialog, func(): island.start_ghost(d)), 22))
 	p.add_child(v)
 	return p
 

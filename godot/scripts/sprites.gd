@@ -5,12 +5,32 @@ var _cache: Dictionary = {}
 var _variants: Dictionary = {}
 
 
+var _warm: Array = []
+
+
+## 처음 창을 열 때 그림을 읽느라 멈추지 않게, 게임 시작 뒤 건물·UI·초상 그림을 뒤에서 미리 읽어 둠
+func _ready() -> void:
+	for dir in ["ui", "buildings", "portraits", "items", "obstacles"]:
+		var d := DirAccess.open("res://assets/sprites/" + dir)
+		if d == null:
+			continue
+		for f in d.get_files():
+			var nm := f.trim_suffix(".import")
+			if nm.ends_with(".png"):
+				var full := "res://assets/sprites/%s/%s" % [dir, nm]
+				if ResourceLoader.load_threaded_request(full) == OK:
+					_warm.append(full)
+
+
 func tex(path: String) -> Texture2D:
 	if _cache.has(path):
 		return _cache[path]
 	var full := "res://assets/sprites/%s.png" % path
 	var t: Texture2D = null
-	if ResourceLoader.exists(full):
+	if full in _warm:
+		t = ResourceLoader.load_threaded_get(full) as Texture2D
+		_warm.erase(full)
+	elif ResourceLoader.exists(full):
 		t = load(full) as Texture2D
 	_cache[path] = t
 	return t

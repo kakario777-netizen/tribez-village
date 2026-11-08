@@ -165,7 +165,7 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_disabled_color", Color(0.9, 0.9, 0.9))
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
-	var small := size <= 18     # 작은 버튼: 테두리가 얇은 작은 그림 (장식이 글씨를 누르지 않게)
+	var small := size <= 15     # 작은 버튼: 테두리가 얇은 작은 그림 (장식이 글씨를 누르지 않게)
 	var tn := "btn_" + kind + ("_s" if small else "")
 	var mg := 15 if small else 28
 	var n := tex_box(tn, mg, 22)
@@ -179,6 +179,7 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_stylebox_override("focus", n)
 	b.add_theme_stylebox_override("pressed", p)
 	b.add_theme_stylebox_override("disabled", n)
+	b.custom_minimum_size.y = max(40.0, size * 2.3)
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_click_sfx)
 	if cb.is_valid():
@@ -251,7 +252,9 @@ static func set_caption(b: Button, t: String) -> void:
 static func tab(t: String, on: bool, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.add_theme_font_size_override("font_size", 18)
+	b.add_theme_font_size_override("font_size", 22)
+	b.custom_minimum_size = Vector2(150, 0)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_theme_color_override("font_color", Color.WHITE if on else Color8(230, 216, 180))
 	b.add_theme_color_override("font_outline_color", Color(0.15, 0.09, 0.02, 0.9))
 	b.add_theme_constant_override("outline_size", 6)
@@ -259,7 +262,7 @@ static func tab(t: String, on: bool, cb: Callable) -> Button:
 	sb.texture = load("res://assets/sprites/ui/%s.png" % ("tab_on" if on else "tab_off"))
 	sb.texture_margin_left = 30; sb.texture_margin_right = 30
 	sb.texture_margin_top = 30; sb.texture_margin_bottom = 6
-	sb.content_margin_left = 22; sb.content_margin_right = 22
+	sb.content_margin_left = 40; sb.content_margin_right = 40
 	sb.content_margin_top = 14 if on else 18; sb.content_margin_bottom = 8
 	for st in ["normal", "hover", "focus", "pressed"]:
 		b.add_theme_stylebox_override(st, sb)
@@ -321,3 +324,29 @@ static func vbox(sep: int = 8) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", sep)
 	return v
+
+
+## 원작처럼 창이 톡 튀어나오듯 커지며 나타남
+static func pop_in(c: Control, from: float = 0.6) -> void:
+	c.modulate.a = 0.0
+	await c.get_tree().process_frame
+	if not is_instance_valid(c):
+		return
+	c.pivot_offset = c.size / 2.0
+	c.scale = Vector2.ONE * from
+	var tw := c.create_tween().set_parallel(true)
+	tw.tween_property(c, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "modulate:a", 1.0, 0.12)
+
+
+## 아래에서 올라오며 나타남 (상점)
+static func slide_up(c: Control) -> void:
+	c.modulate.a = 0.0
+	await c.get_tree().process_frame
+	if not is_instance_valid(c):
+		return
+	var y := c.position.y
+	c.position.y = y + 120.0
+	var tw := c.create_tween().set_parallel(true)
+	tw.tween_property(c, "position:y", y, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "modulate:a", 1.0, 0.12)

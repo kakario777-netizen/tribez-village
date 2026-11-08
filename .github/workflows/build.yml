@@ -50,10 +50,16 @@ jobs:
           cd godot
           code=$((1000 + ${{ github.run_number }}))
           sed -i "s/^version\/code=.*/version\/code=$code/; s/^version\/name=.*/version\/name=\"2.0.${{ github.run_number }}\"/" export_presets.cfg
+          echo '{"build": ${{ github.run_number }}}' > data/build.json
           mkdir -p ../build
           timeout 1200 godot --headless --export-release "Android" ../build/tribe-village-test.apk 2>&1 | tee ../export.log
           ls -la ../build
           test -s ../build/tribe-village-test.apk
+          # 앱 안 업데이트용 데이터 묶음 (다시 설치 없이 교체)
+          timeout 1200 godot --headless --export-pack "Android" ../build/game.pck 2>&1 | tail -5
+          test -s ../build/game.pck
+          echo '{"build": ${{ github.run_number }}}' > ../build/version.json
+          ls -la ../build
 
       - name: Report errors
         if: failure()
@@ -71,7 +77,10 @@ jobs:
           body: "커밋 ${{ github.sha }} 자동 빌드 (고도판). 휴대폰에서 아래 APK를 받아 설치하세요."
           prerelease: true
           make_latest: false
-          files: build/tribe-village-test.apk
+          files: |
+            build/tribe-village-test.apk
+            build/game.pck
+            build/version.json
 
       - name: Screenshot (software GPU, parallel)
         continue-on-error: true

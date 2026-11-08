@@ -102,6 +102,12 @@ func _ready() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_apply_fullscreen(_cfg_get("display", "fullscreen", true))
 	_apply_safe_area()
+	Updater.checked.connect(_on_update_checked)
+	Updater.progress.connect(_on_update_progress)
+	Updater.finished.connect(_on_update_finished)
+	get_tree().create_timer(5.0).timeout.connect(func():
+		Updater.mark_ok()
+		Updater.check())
 	_build_top_left()
 	_build_top_right()
 	_build_quest_column()
@@ -141,6 +147,53 @@ func _apply_fullscreen(on: bool) -> void:
 	if OS.get_name() != "Android":
 		return
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_MAXIMIZED)
+
+
+# ---------------------------------------------------------------- 앱 안 업데이트 (다시 설치 없이 데이터만 교체)
+var _update_manual := false
+var _update_lbl: Label
+
+
+func _on_update_checked(v: int) -> void:
+	var manual := _update_manual
+	_update_manual = false
+	if v <= 0:
+		if manual:
+			show_msg("이미 최신 버전이에요 (%s)" % Updater.version_text())
+		return
+	var body := open_dialog("새 버전 있음", 0.5)
+	body.add_child(K.label("새 버전 2.0.%d 이 나왔어요.\n다시 설치하지 않고 게임 안에서 바로 받아 바꿀 수 있어요.\n(지금 %s · 저장한 진행은 그대로)" % [v, Updater.version_text()], 21, K.INK, true))
+	_update_lbl = K.label("", 20, K.GOLD)
+	body.add_child(_update_lbl)
+	var row := K.hbox(14)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(K.button("받기", "green", 22, func():
+		_update_lbl.text = "받는 중..."
+		Updater.download()))
+	row.add_child(K.button("나중에", "gray", 22, close_dialog))
+	body.add_child(row)
+
+
+func _on_update_progress(done: int, total: int) -> void:
+	if _update_lbl != null and is_instance_valid(_update_lbl):
+		_update_lbl.text = "받는 중... %.1f / %.1f MB" % [done / 1048576.0, max(total, 0) / 1048576.0] if total > 0 else "받는 중... %.1f MB" % (done / 1048576.0)
+
+
+func _on_update_finished(ok: bool, msg: String) -> void:
+	if not ok:
+		if _update_lbl != null and is_instance_valid(_update_lbl):
+			_update_lbl.text = msg
+		else:
+			show_msg(msg)
+		return
+	Game.save_game()
+	var body := open_dialog("업데이트 준비 완료", 0.5)
+	body.add_child(K.label("새 버전을 받았어요. 게임을 다시 켜면 적용돼요.\n(진행은 방금 저장했어요)", 21, K.INK, true))
+	var row := K.hbox(14)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(K.button("지금 끄기", "green", 22, func(): get_tree().quit()))
+	row.add_child(K.button("나중에", "gray", 22, close_dialog))
+	body.add_child(row)
 
 
 func _set_fullscreen(on: bool) -> void:
@@ -1044,6 +1097,13 @@ func settings_dialog() -> void:
 	ft.button_pressed = _cfg_get("display", "fullscreen", true)
 	ft.toggled.connect(_set_fullscreen)
 	body.add_child(ft)
+	body.add_child(_section("업데이트"))
+	var ur := K.hbox(12)
+	ur.add_child(K.label("지금 버전 " + Updater.version_text(), 20))
+	ur.add_child(K.button("새 버전 확인", "teal", 18, func():
+		_update_manual = true
+		Updater.check()))
+	body.add_child(ur)
 	body.add_child(_section("소리"))
 	for spec in [["배경음악 (무료 CC0 음원)", Snd.music_on, "music"], ["효과음", Snd.sfx_on, "sfx"]]:
 		var t := CheckButton.new()

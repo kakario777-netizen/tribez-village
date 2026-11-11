@@ -1212,12 +1212,23 @@ func _draw_ghost(c: CanvasItem) -> void:
 	var x := float(ghost_pos.x); var y := float(ghost_pos.y)
 	var w := float(ghost["w"]); var h := float(ghost["h"])
 	var ok := _ghost_ok()
-	var pts := PackedVector2Array([Vector2(Data.bx(x, y), Data.by(x, y)), Vector2(Data.bx(x + w, y), Data.by(x + w, y)),
-		Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), Vector2(Data.bx(x, y + h), Data.by(x, y + h))])
-	c.draw_colored_polygon(pts, Color(0.3, 0.9, 0.3, 0.45) if ok else Color(0.95, 0.25, 0.25, 0.45))
-	var line := pts.duplicate()
-	line.append(pts[0])
-	c.draw_polyline(line, Color(0.16, 0.63, 0.16) if ok else Color(0.75, 0.12, 0.12), 2.5)
+	# 주변에 지을 수 있는 칸을 옅게 보여 줌 (어디로 옮길 수 있는지 한눈에)
+	var okt := Spr.tex("ui/place_ok"); var not_ := Spr.tex("ui/place_no")
+	var R := 12
+	var gx := int(x); var gy := int(y)
+	if okt != null:
+		for j in range(gy - R, gy + int(h) + R):
+			for i in range(gx - R, gx + int(w) + R):
+				if i >= gx and i < gx + int(w) and j >= gy and j < gy + int(h):
+					continue
+				if Game.is_unlocked_rect(i, j, 1, 1) and Game.terrain_ok(i, j, 1, 1) and Game.is_free(i, j, 1, 1, moving_uid):
+					c.draw_texture_rect(okt, Rect2(Data.bx(i, j) + 2, Data.by(i, j) + 2, Data.T - 4, Data.T - 4), false, Color(1, 1, 1, 0.35))
+	# 건물 자리: 칸마다 초록(가능)/빨강(불가)
+	var ft: Texture2D = okt if ok else not_
+	if ft != null:
+		for j in range(gy, gy + int(h)):
+			for i in range(gx, gx + int(w)):
+				c.draw_texture_rect(ft, Rect2(Data.bx(i, j) + 1, Data.by(i, j) + 1, Data.T - 2, Data.T - 2), false)
 	var t: Texture2D = Spr.building(ghost["id"], 1)
 	if moving_uid >= 0:
 		var mb := Game.building_by_uid(moving_uid)
@@ -1229,7 +1240,6 @@ func _draw_ghost(c: CanvasItem) -> void:
 		var bxp := Data.bx(x + w / 2, 0)
 		var byp := Data.by(0, y + h)
 		c.draw_texture_rect(t, Rect2(bxp - fw / 2, byp - fh, fw, fh), false, Color(1, 1, 1, 0.72))
-	c.draw_string(font, Vector2(Data.bx(x + w / 2, y + h / 2) - 30, Data.by(x + w, y + h) + 22), "✥", HORIZONTAL_ALIGNMENT_CENTER, 60, 22, Color.WHITE)
 
 
 # ================================================================ 건설 모드

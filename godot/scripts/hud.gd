@@ -100,8 +100,10 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui_scale = float(_cfg_get("display", "ui_scale", 1.0))
 	_apply_fullscreen(_cfg_get("display", "fullscreen", true))
 	_apply_safe_area()
+	get_viewport().size_changed.connect(_apply_safe_area)
 	Updater.checked.connect(_on_update_checked)
 	Updater.progress.connect(_on_update_progress)
 	Updater.finished.connect(_on_update_finished)
@@ -205,21 +207,25 @@ func _set_fullscreen(on: bool) -> void:
 
 
 func _apply_safe_area() -> void:
-	var safe := DisplayServer.get_display_safe_area()
-	var win := DisplayServer.window_get_size()
+	# 카메라 구멍(노치)은 무시하고 화면 끝까지 씀 (사용자 요청)
 	var vis := root.get_viewport().get_visible_rect().size
-	if safe.size.x <= 0 or win.x <= 0 or vis.y <= 0:
-		return
-	# 안전 영역은 화면 기준이라 창 위치를 빼서 창 안 기준으로 바꿈 (상태바가 보이는 모드 대응)
-	var wp := DisplayServer.window_get_position()
-	var loc := Rect2i(safe.position - wp, safe.size).intersection(Rect2i(Vector2i.ZERO, win))
-	if loc.size.x <= 0:
-		loc = Rect2i(Vector2i.ZERO, win)
-	var f := float(win.y) / vis.y
-	root.offset_left = loc.position.x / f
-	root.offset_top = loc.position.y / f
-	root.offset_right = -(win.x - loc.end.x) / f
-	root.offset_bottom = -(win.y - loc.end.y) / f
+	var L := 0.0; var T := 0.0; var R := 0.0; var B := 0.0
+	# UI 크기 (설정에서 조절): 화면 전체를 그 배율로 키우고, 그만큼 좁은 영역에 배치
+	var k: float = ui_scale
+	root.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	root.position = Vector2(L, T)
+	root.scale = Vector2(k, k)
+	root.size = Vector2(vis.x - L - R, vis.y - T - B) / k
+
+
+var ui_scale: float = 1.0
+const UI_SCALES := [0.9, 1.0, 1.1, 1.2, 1.3]
+
+
+func _set_ui_scale(v: float) -> void:
+	ui_scale = v
+	_cfg_set("display", "ui_scale", v)
+	_apply_safe_area()
 
 
 func _corner(c: Control, preset: int, margin: int, grow_h: int, grow_v: int) -> void:
@@ -347,11 +353,11 @@ func _build_quest_column() -> void:
 
 func _build_bottom_left() -> void:
 	var row := K.hbox(6)
-	row.add_child(K.square("ic:scroll", 66, quest_book))
-	row.add_child(K.square("ic:map", 66, island_dialog))
-	row.add_child(K.square("ic:people", 66, func(): not_impl("이웃")))
-	row.add_child(K.square("ic:bag", 66, func(): not_impl("가방(보관함)")))
-	row.add_child(K.square("ic:trophy", 66, func(): not_impl("업적")))
+	row.add_child(K.square("ic:scroll", 84, quest_book))
+	row.add_child(K.square("ic:map", 84, island_dialog))
+	row.add_child(K.square("ic:people", 84, func(): not_impl("이웃")))
+	row.add_child(K.square("ic:bag", 84, func(): not_impl("가방(보관함)")))
+	row.add_child(K.square("ic:trophy", 84, func(): not_impl("업적")))
 	_corner(row, Control.PRESET_BOTTOM_LEFT, 10, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_BEGIN)
 
 
@@ -360,14 +366,14 @@ func _build_bottom_right() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_END
 	var small := K.hbox(6)
 	small.size_flags_vertical = Control.SIZE_SHRINK_END
-	zoom_btn = K.square("ic:magnifier", 56, _cycle_zoom, 0, "100%")
-	speed_btn = K.square("ic:hourglass", 56, settings_dialog, 0, "x10")
+	zoom_btn = K.square("ic:magnifier", 72, _cycle_zoom, 0, "100%")
+	speed_btn = K.square("ic:hourglass", 72, settings_dialog, 0, "x10")
 	small.add_child(zoom_btn)
 	small.add_child(speed_btn)
-	small.add_child(K.square("ic:tools", 56, progress_dialog))
-	small.add_child(K.square("ic:gear", 56, settings_dialog))
+	small.add_child(K.square("ic:tools", 72, progress_dialog))
+	small.add_child(K.square("ic:gear", 72, settings_dialog))
 	row.add_child(small)
-	var hammer := K.square("ic:hammer", 92, func(): open_store("house"))
+	var hammer := K.square("ic:hammer", 112, func(): open_store("house"))
 	row.add_child(hammer)
 	_corner(row, Control.PRESET_BOTTOM_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_BEGIN)
 
@@ -1127,6 +1133,18 @@ func settings_dialog() -> void:
 	ft.button_pressed = _cfg_get("display", "fullscreen", true)
 	ft.toggled.connect(_set_fullscreen)
 	body.add_child(ft)
+	var ur0 := K.hbox(8)
+	ur0.add_child(K.label("UI 크기", 20))
+	for v in UI_SCALES:
+		var vb := K.button("%d%%" % int(round(v * 100)), "green" if abs(v - ui_scale) < 0.01 else "brown", 18)
+		vb.pressed.connect(func():
+			_set_ui_scale(v)
+			for ch in ur0.get_children():
+				if ch is Button:
+					ch.modulate = Color.WHITE
+			vb.modulate = Color(0.7, 1.0, 0.7))
+		ur0.add_child(vb)
+	body.add_child(ur0)
 	body.add_child(_section("업데이트"))
 	var ur := K.hbox(12)
 	ur.add_child(K.label("지금 버전 " + Updater.version_text(), 20))

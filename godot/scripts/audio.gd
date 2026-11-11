@@ -4,7 +4,7 @@ extends Node
 
 const MUSIC := ["happy_african_village", "forest_frolic", "west_in_africa", "ambient_bongos", "le_grand_village"]
 const MUSIC_DB := -9.0
-const AMB_DB := -14.0
+const AMB_DB := -26.0   # 새소리·휘파람 거슬려서 크게 줄임(고음도 깎아 둠)
 const POOL := 10
 
 var music_on := true
@@ -65,6 +65,13 @@ func _next_track() -> void:
 	create_tween().tween_property(_music, "volume_db", MUSIC_DB, 2.5)
 
 
+## 새소리는 가끔만: 한 번 울리고 2~5분 쉼
+func _amb_rest() -> void:
+	get_tree().create_timer(randf_range(120.0, 300.0)).timeout.connect(func():
+		if music_on and not _amb.playing and _amb.stream != null:
+			_amb.play())
+
+
 func _apply() -> void:
 	if music_on:
 		if not _music.playing:
@@ -73,9 +80,11 @@ func _apply() -> void:
 			var a := _stream("res://assets/audio/music/amb_birds.ogg")
 			if a != null:
 				if a is AudioStreamOggVorbis:
-					(a as AudioStreamOggVorbis).loop = true
+					(a as AudioStreamOggVorbis).loop = false
 				_amb.stream = a
-				_amb.play()
+				if not _amb.finished.is_connected(_amb_rest):
+					_amb.finished.connect(_amb_rest)
+				_amb_rest()
 	else:
 		_music.stop()
 		_amb.stop()

@@ -1652,6 +1652,14 @@ func _shot_ui() -> void:
 		"quest":
 			if not Game.quest_order.is_empty():
 				hud.quest_dialog(Data.quest_by_id[Game.quest_order[0]])
+		"book":
+			hud.quest_book()
+		"island":
+			hud.island_dialog()
+		"settings":
+			hud.settings_dialog()
+		"progress":
+			hud.progress_dialog()
 		"work":
 			Game.give({"gold": 2000, "food": 300, "wood": 300})
 			var n := 0

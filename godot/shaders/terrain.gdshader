@@ -69,10 +69,8 @@ void fragment() {
 
 	// 바다: 해안은 밝은 청록, 멀수록 짙은 파랑
 	float wsea = edge(a.g, nz, 0.08);
-	vec3 seatex = texture(tex_sea, tuv * 0.7 + vec2(TIME * 0.003, TIME * 0.0015)).rgb;
-	vec3 shallow = vec3(0.45, 0.84, 0.86);
-	vec3 deep = vec3(0.13, 0.55, 0.74);
-	vec3 seacol = mix(shallow, deep, smoothstep(0.0, 1.0, b.a)) * (0.82 + 0.36 * seatex.b);
+	vec3 seatex = texture(tex_sea, tuv + vec2(TIME * 0.003, TIME * 0.0015)).rgb;
+	vec3 seacol = mix(seatex, seatex * vec3(0.55, 0.7, 0.85), smoothstep(0.0, 1.0, b.a));
 	col = mix(col, seacol, wsea);
 
 	// 물가 거품 (바다·민물 경계에서 출렁임)

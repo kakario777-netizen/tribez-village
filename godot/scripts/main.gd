@@ -281,6 +281,8 @@ func _build_decals() -> void:
 	add_child(decal_layer)
 	var quad := _quad_mesh()
 	for dname in Data.decals.keys():
+		if not ResourceLoader.exists("res://assets/sprites2d/terrain/%s.png" % dname):
+			continue   # 옛 화풍 바닥 장식은 쓰지 않음
 		var t := Spr.tex("terrain/" + str(dname))
 		if t == null:
 			continue
@@ -567,7 +569,7 @@ func _rebuild_border() -> void:
 					var py: float = y + 0.5 + dv.y * 0.38
 					var t: Texture2D = tex[(x * 7 + y * 3) % 2]
 					var sp := Sprite2D.new()
-					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 15.0)
+					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 8.0)
 					_chunk_for(x, y).add_child(sp)
 					border_sprites.append(sp)
 					break
@@ -1096,11 +1098,11 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
 		# 원작처럼 주황 나무 팻말에 흰 + (탐험 중이면 살짝 어둡게)
 		_scl(c, p, 0.8)
-		var tex := Spr.tex("ui/sign_plus")
+		var tex := Spr.tex("ui/sign_explore" if exploring else "ui/sign_plus")
 		var sw := 66.0
-		var sh := sw * 150.0 / 120.0
 		if tex != null:
-			c.draw_texture_rect(tex, Rect2(p.x - sw / 2, p.y - sh + 8, sw, sh), false, Color(0.75, 0.75, 0.75) if exploring else Color.WHITE)
+			var sh := sw * float(tex.get_height()) / float(tex.get_width())
+			c.draw_texture_rect(tex, Rect2(p.x - sw / 2, p.y - sh + 8, sw, sh), false)
 		var name_: String = ("탐험 중 · " if exploring else "") + str(t["name"])
 		c.draw_string_outline(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, 5, Color(0.1, 0.07, 0.03, 0.85))
 		c.draw_string(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, Color8(250, 240, 214))

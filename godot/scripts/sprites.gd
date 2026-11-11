@@ -42,7 +42,8 @@ func tex(path: String) -> Texture2D:
 
 func building(id: String, level: int, constructing: bool = false) -> Texture2D:
 	if constructing:
-		return tex("buildings/%s_build" % id)
+		var c := tex("buildings/%s_build" % id)
+		return c if c != null else tex("buildings/construction")
 	var t := tex("buildings/%s_%d" % [id, level])
 	if t == null:
 		t = tex("buildings/" + id)

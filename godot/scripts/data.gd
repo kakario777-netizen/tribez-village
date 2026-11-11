@@ -2,7 +2,7 @@ extends Node
 ## 게임 데이터 (팬위키 기반 JSON) + 지도 + 미리 계산한 배치. 자동 로드 이름: Data
 ## 예전 안드로이드판 GameData.kt 를 옮긴 것 — JSON 의 빠진 값은 같은 기본값으로 채움
 
-const T := 64.0          # 네모 칸 한 변 (기본 px) — 위에서 보는 2D
+const T := 48.0          # 네모 칸 한 변 (기본 px) — 위에서 보는 2D
 const TW := T
 const TH := T
 

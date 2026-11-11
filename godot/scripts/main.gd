@@ -375,7 +375,7 @@ func _make_building(b: Dictionary) -> void:
 	var x := int(b["x"]); var y := int(b["y"])
 	var w := int(d["w"]); var h := int(d["h"])
 	var s := Sprite2D.new()
-	_place_footprint(s, t, x, y, w, h, t.get_width() / SPR_PX)
+	_place_footprint(s, t, x, y, w, h, w * Data.T)
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
 	b_sprites[int(b["uid"])] = s
@@ -392,9 +392,10 @@ func _make_obstacle(o: Dictionary) -> void:
 	var s := Sprite2D.new()
 	if d["anchor"] == "bottom":     # 동굴·부서진 집처럼 건물식 그림 (바닥 아래 꼭짓점 기준)
 		var w := int(d["w"]); var h := int(d["h"])
-		_place_footprint(s, t, x, y, w, h, t.get_width() / SPR_PX)
+		_place_footprint(s, t, x, y, w, h, w * Data.T)
 	else:
-		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), t.get_width() / SPR_PX)
+		var small := 0.6 if o["type"] in ["grass", "stone", "stump", "chest", "chest_jamboa"] else 1.0
+		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), int(d["w"]) * Data.T * small)
 	s.set_meta("otype", o["type"])
 	if o["type"] == "berry_bush":
 		_add_glow(s, t)
@@ -590,7 +591,7 @@ func _sync_buildings() -> void:
 			var d := Game.bdef(b)
 			var x := int(b["x"]); var y := int(b["y"])
 			var w := int(d["w"]); var h := int(d["h"])
-			_place_footprint(s, t, x, y, w, h, t.get_width() / SPR_PX)
+			_place_footprint(s, t, x, y, w, h, w * Data.T)
 			s.set_meta("tex", t)
 
 
@@ -1221,7 +1222,7 @@ func _draw_ghost(c: CanvasItem) -> void:
 		if not mb.is_empty():
 			t = building_tex(mb)
 	if t != null:
-		var fw := t.get_width() / SPR_PX
+		var fw := w * Data.T
 		var fh := fw * t.get_height() / float(t.get_width())
 		var bxp := Data.bx(x + w / 2, 0)
 		var byp := Data.by(0, y + h)

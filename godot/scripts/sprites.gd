@@ -25,7 +25,11 @@ func _ready() -> void:
 func tex(path: String) -> Texture2D:
 	if _cache.has(path):
 		return _cache[path]
-	var full := "res://assets/sprites/%s.png" % path
+	var full := "res://assets/sprites2d/%s.png" % path          # 2D 개편 그림 먼저
+	if not ResourceLoader.exists(full) and (path.begins_with("buildings/") or path.begins_with("obstacles/") or path.begins_with("people/") or path.begins_with("pets/")):
+		return null                                              # 옛 비스듬한 그림은 쓰지 않음
+	if not ResourceLoader.exists(full):
+		full = "res://assets/sprites/%s.png" % path
 	var t: Texture2D = null
 	if full in _warm:
 		t = ResourceLoader.load_threaded_get(full) as Texture2D
@@ -54,7 +58,7 @@ func obstacle(id: String, uid: int, regrow: bool = false) -> Texture2D:
 	if not _variants.has(id):
 		var vs: Array = []
 		for i in range(1, 21):
-			if ResourceLoader.exists("res://assets/sprites/obstacles/%s_%d.png" % [id, i]):
+			if ResourceLoader.exists("res://assets/sprites2d/obstacles/%s_%d.png" % [id, i]):
 				vs.append(i)
 		_variants[id] = vs
 	var v: Array = _variants[id]

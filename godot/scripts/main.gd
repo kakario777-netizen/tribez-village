@@ -13,7 +13,7 @@ const LOCK_MAX := 2.2
 const NORMAL_MAX := 2.4           # 설정에서 "최대 확대"를 켜면 더 크게
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const TAP_SLOP := 14.0
-const SPR_PX := 4.0                # 건물 그림: 게임 1단위 = 4픽셀 (바닥 아래 꼭짓점이 그림 아래 가운데)
+const SPR_PX := 2.0                # 건물 그림: 게임 1단위 = 4픽셀 (바닥 아래 꼭짓점이 그림 아래 가운데)
 const USE_PUFFS := false          # 덩어리 구름은 플레이를 가려서 끔 (뿌연 안개만)
 
 var cam: Camera2D
@@ -334,12 +334,9 @@ func _chunk_for(x: int, y: int) -> Node2D:
 
 
 ## 건물: 그림은 바닥 아래 꼭짓점에 맞추되, 앞뒤 순서는 바닥 가운데 기준 (옆에 붙은 나무·그루터기가 건물에 먹히지 않게)
+## 위에서 보는 2D: 그림 아래 가운데를 바닥 아래 변 가운데에 (앞뒤 순서 = 아래 변 y)
 func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
-	var anchor := Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h))
-	_place_sprite(s, t, anchor, width)
-	var center := Vector2(Data.bx(x + w / 2.0, y + h / 2.0), Data.by(x + w / 2.0, y + h / 2.0))
-	s.offset += (anchor - center) / s.scale.x
-	s.position = center
+	_place_sprite(s, t, Vector2(Data.bx(x + w / 2.0, 0), Data.by(0, y + h)), width)
 
 
 func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> void:
@@ -395,9 +392,9 @@ func _make_obstacle(o: Dictionary) -> void:
 	var s := Sprite2D.new()
 	if d["anchor"] == "bottom":     # 동굴·부서진 집처럼 건물식 그림 (바닥 아래 꼭짓점 기준)
 		var w := int(d["w"]); var h := int(d["h"])
-		_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
+		_place_footprint(s, t, x, y, w, h, t.get_width() / SPR_PX)
 	else:
-		_place_sprite(s, t, Vector2(Data.bx(cx, cy), Data.by(cx, cy) + 4.0), (int(d["w"]) + int(d["h"])) * 32.0 * 1.1)
+		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), t.get_width() / SPR_PX)
 	s.set_meta("otype", o["type"])
 	if o["type"] == "berry_bush":
 		_add_glow(s, t)
@@ -773,8 +770,8 @@ func _update_pet(dt: float) -> void:
 		var step: float = min(dist, speed * dt)
 		pet["x"] = float(pet["x"]) + dx / dist * step
 		pet["y"] = float(pet["y"]) + dy / dist * step
-		pet["left"] = (dx - dy) < 0
-		pet["back"] = (dx + dy) < -0.01
+		pet["left"] = dx < 0
+		pet["back"] = dy < -0.01 and abs(dy) > abs(dx)
 		pet["phase"] = float(pet["phase"]) + step * 6.0
 		fr = "walk%d" % (int(floor(float(pet["phase"]))) & 7)
 	else:
@@ -960,8 +957,8 @@ func _update_walkers(dt: float) -> void:
 				var step: float = min(dist, spd * dt)
 				w["x"] = w["x"] + dx / dist * step
 				w["y"] = w["y"] + dy / dist * step
-				w["left"] = (dx - dy) < 0
-				w["back"] = (dx + dy) < -0.01
+				w["left"] = dx < 0
+				w["back"] = dy < -0.01 and abs(dy) > abs(dx)
 				w["phase"] = fmod(w["phase"] + dt * (14.0 if int(w["job"]) >= 0 else 5.0), TAU)
 			continue
 		if int(w["job"]) >= 0:
@@ -996,8 +993,8 @@ func _update_walkers(dt: float) -> void:
 			if not jj.is_empty() and jj.has("x"):
 				var jx: float = float(jj["x"]) + float(jj.get("w", 1)) * 0.5 - float(w["x"])
 				var jy: float = float(jj["y"]) + float(jj.get("h", 1)) * 0.5 - float(w["y"])
-				w["left"] = (jx - jy) < 0
-				w["back"] = (jx + jy) < -0.01
+				w["left"] = jx < 0
+				w["back"] = jy < -0.01 and abs(jy) > abs(jx)
 			var wf := int(now * 6.0 + float(w["seed"]) * 0.37) % 4
 			fr = "work%d" % wf
 			if wf == 2 and int(w.get("lastf", 0)) != 2:
@@ -1226,8 +1223,8 @@ func _draw_ghost(c: CanvasItem) -> void:
 	if t != null:
 		var fw := t.get_width() / SPR_PX
 		var fh := fw * t.get_height() / float(t.get_width())
-		var bxp := Data.bx(x + w, y + h)
-		var byp := Data.by(x + w, y + h)
+		var bxp := Data.bx(x + w / 2, 0)
+		var byp := Data.by(0, y + h)
 		c.draw_texture_rect(t, Rect2(bxp - fw / 2, byp - fh, fw, fh), false, Color(1, 1, 1, 0.72))
 	c.draw_string(font, Vector2(Data.bx(x + w / 2, y + h / 2) - 30, Data.by(x + w, y + h) + 22), "✥", HORIZONTAL_ALIGNMENT_CENTER, 60, 22, Color.WHITE)
 
@@ -1570,7 +1567,7 @@ func _process(delta: float) -> void:
 	_sync_buildings()
 	var z := cam.zoom.x
 	var far := z < OVERVIEW_ZOOM
-	overview.visible = far
+	overview.visible = false   # 멀리 보기 그림은 옛 비스듬한 판 기준이라 2D 개편 동안 끔
 	objects_layer.visible = not far
 	decal_layer.visible = not far
 	if not far:

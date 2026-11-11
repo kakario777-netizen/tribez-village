@@ -2,20 +2,23 @@ extends RefCounted
 ## 원작풍 UI 조각 모음 — 원작 영상의 화풍(놋쇠 테 어두운 창, 광택 청록 타일, 베이지 말풍선, 손그림 아이콘)을
 ## 참고해 새로 그린 텍스처(tools/sprites/ui_html)를 씀
 
-const INK := Color8(242, 230, 202)        # 어두운 창 위 글씨 (크림색)
+const INK := Color8(84, 54, 24)           # 밝은 양피지 창 위 글씨 (진한 갈색)
 const INK_DARK := Color8(74, 50, 22)      # 베이지 말풍선 위 글씨
-const SUB := Color8(196, 180, 146)        # 보조 글씨
+const SUB := Color8(132, 96, 52)          # 보조 글씨
+const CREAM := Color8(250, 238, 210)      # 어두운 나무 카드 위 글씨
 const PARCH := Color8(247, 232, 196)
 const PARCH_DARK := Color8(232, 210, 160)
 const PARCH_EDGE := Color8(140, 92, 44)
 const BLUE := Color8(30, 70, 110)
 const BLUE_DARK := Color8(20, 48, 80)
 const BLUE_ROW := Color8(36, 84, 128)
-const GOLD := Color8(250, 206, 90)
+const GOLD := Color8(178, 98, 20)
+const GOLD_LIGHT := Color8(255, 214, 96)
 const PILL := Color8(78, 48, 26)
 const PILL_EDGE := Color8(40, 24, 10)
-const GREEN_TXT := Color8(150, 226, 96)
-const RED_TXT := Color8(255, 132, 108)
+const GREEN_TXT := Color8(62, 132, 30)
+const GREEN_LIGHT := Color8(160, 236, 100)
+const RED_TXT := Color8(196, 56, 36)
 const OUTLINE := Color8(28, 18, 8)
 
 
@@ -57,12 +60,12 @@ static func tex_box(name: String, margin: int, pad: int = 14, modulate: Color = 
 
 ## 큰 창: 놋쇠 테두리 + 어두운 반투명 안쪽
 static func parchment(_radius: int = 18) -> StyleBox:
-	return tex_box("panel_dark", 46, 34)
+	return tex_box("p_parch", 64, 46)
 
 
 ## 퀘스트 창 바탕 (테두리 없이 옅게)
 static func blue_panel(_radius: int = 18) -> StyleBox:
-	return tex_box("panel_quest", 38, 32)
+	return tex_box("p_teal", 64, 46)
 
 
 ## 베이지 말풍선 (글씨는 INK_DARK)
@@ -77,7 +80,11 @@ static func speech(pad: int = 16) -> StyleBox:
 
 
 static func card() -> StyleBox:
-	return tex_box("card_dark", 30, 16)
+	return tex_box("p_wood", 52, 30)
+
+
+static func cream() -> StyleBox:
+	return tex_box("p_cream", 52, 30)
 
 
 static func card_green() -> StyleBox:
@@ -298,20 +305,53 @@ static func close_button(cb: Callable, size: int = 52) -> TextureButton:
 	return tex_button("btn_close", cb, size)
 
 
-## 창 제목: 어두운 홈에 위아래 놋쇠 선, 크림색 글씨
-static func banner(t: String, size: int = 26) -> PanelContainer:
-	var pc := PanelContainer.new()
-	var sb := StyleBoxTexture.new()
-	sb.texture = load("res://assets/sprites/ui/banner.png")
-	sb.texture_margin_left = 46; sb.texture_margin_right = 46
-	sb.texture_margin_top = 30; sb.texture_margin_bottom = 30
-	sb.content_margin_left = 64; sb.content_margin_right = 64
-	sb.content_margin_top = 22; sb.content_margin_bottom = 26
-	pc.add_theme_stylebox_override("panel", sb)
-	var l := shadow_label(t, size, Color8(246, 234, 204))
+## 창 제목: 원작처럼 창 위쪽에 굵은 이름만 (흰 글씨 + 진한 외곽선)
+static func banner(t: String, size: int = 30) -> Control:
+	var l := label(t, size, Color.WHITE)
+	l.add_theme_color_override("font_outline_color", Color8(92, 52, 18))
+	l.add_theme_constant_override("outline_size", 10)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pc.add_child(l)
-	return pc
+	return l
+
+
+## 자원 이름 → 아이콘 그림
+const RES_ICON := {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "gems": "gem",
+	"xp": "star", "happiness": "smile", "workers": "worker", "villagers": "worker"}
+
+
+static func icon_for(key: String) -> String:
+	return RES_ICON.get(key, "")
+
+
+## 아이콘 + 숫자 한 쌍 (이모지 대신 그림)
+static func chip(icon_name: String, t: String, size: int = 22, color: Color = INK, outline: bool = false) -> HBoxContainer:
+	var h := hbox(4)
+	if icon_name != "":
+		var r := icon(icon_name, int(size * 1.35))
+		r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(r)
+	var l := shadow_label(t, size, color) if outline else label(t, size, color)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return h
+
+
+## 비용·보상 줄: {gold: 20, wood: 5} → [동전 20] [나무 5]
+static func res_row(r: Dictionary, size: int = 22, color: Color = INK, outline: bool = false) -> HBoxContainer:
+	var h := hbox(14)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if r.is_empty():
+		h.add_child(label("무료", size, color))
+		return h
+	var D = Engine.get_main_loop().root.get_node_or_null("Data")
+	for k in r.keys():
+		var ic := icon_for(str(k))
+		var txt: String = D.fmt_num(int(r[k])) if D != null else str(r[k])
+		if ic == "" and D != null and D.res_by_id.has(k):
+			txt = str(D.res_by_id[k]["name"]) + " " + txt
+		h.add_child(chip(ic, txt, size, color, outline))
+	return h
 
 
 static func hbox(sep: int = 8) -> HBoxContainer:

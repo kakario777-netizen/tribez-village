@@ -35,7 +35,7 @@ vec3 blur(vec2 uv, vec2 px) {
 
 void fragment() {
 	vec2 p = wpos;
-	vec2 t = (p - vec2(ox, oy)) / 48.0;   // 네모 칸 좌표
+	vec2 t = (p - vec2(ox, oy)) / 32.0;   // 네모 칸 좌표
 	vec2 suv = t / map_n;
 	if (suv.x < 0.0 || suv.y < 0.0 || suv.x > 1.0 || suv.y > 1.0) {
 		COLOR = vec4(0.0);

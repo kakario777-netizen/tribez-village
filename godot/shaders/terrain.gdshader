@@ -31,7 +31,7 @@ float edge(float w, float n, float soft) {
 
 void fragment() {
 	vec2 p = wpos;
-	vec2 t = (p - vec2(ox, oy)) / 48.0;   // 네모 칸 좌표   // 칸 좌표
+	vec2 t = (p - vec2(ox, oy)) / 32.0;   // 네모 칸 좌표   // 칸 좌표
 	vec2 suv = t / map_n;
 	vec3 sa3 = texture(splat_a, suv).rgb;
 	vec3 sb3 = texture(splat_b, suv).rgb;

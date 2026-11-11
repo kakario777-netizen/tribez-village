@@ -253,8 +253,23 @@ func building_by_uid(uid: int) -> Dictionary:
 	return _b_by_uid.get(uid, {})
 
 
+## NPC 집 구역 (건축 불가): 오로라 = 시작 땅 남서쪽 해안 끝 5×5
+func npc_zones() -> Array:
+	var sa: Rect2i = Data.start_area
+	return [Rect2i(sa.position.x, sa.position.y + 25, 5, 5)]
+
+
+func in_npc_zone(x: int, y: int, w: int = 1, h: int = 1) -> bool:
+	for z in npc_zones():
+		if (z as Rect2i).intersects(Rect2i(x, y, w, h)):
+			return true
+	return false
+
+
 func is_free(x: int, y: int, w: int, h: int, ignore_uid: int = -1) -> bool:
 	if x < 0 or y < 0 or x + w > Data.n or y + h > Data.n:
+		return false
+	if in_npc_zone(x, y, w, h):
 		return false
 	for j in range(y, y + h):
 		for i in range(x, x + w):

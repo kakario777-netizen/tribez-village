@@ -13,6 +13,7 @@ uniform sampler2D tex_sand : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_water : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_sea : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_path : repeat_enable, filter_linear_mipmap;
+uniform sampler2D tex_rock : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_macro : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
 uniform float map_n = 384.0;
@@ -56,7 +57,7 @@ void fragment() {
 	col = mix(col, texture(tex_flower, tuv).rgb, edge(b.r, nz, 0.2));
 	col = mix(col, texture(tex_forest, tuv).rgb, edge(a.a, nz, 0.22));
 	col = mix(col, texture(tex_path, tuv).rgb, edge(b.g, nz, 0.12));
-	col = mix(col, col * vec3(0.9, 0.92, 0.85), edge(b.b, nz, 0.25));   // 바위 언덕 밑 흙빛
+	col = mix(col, texture(tex_rock, tuv * 0.8).rgb, edge(b.b, nz, 0.12));   // 바위 고원 바닥
 
 	// 모래 (해변)
 	float ws = edge(a.r, nz, 0.14);

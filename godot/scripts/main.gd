@@ -114,7 +114,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_update_zoom_limits)
 	_set_zoom(DEFAULT_ZOOM)
 	if shot_zoom == "far":
-		_set_zoom(0.2)
+		Game.allow_max_zoom = true
+		_update_zoom_limits()
+		_set_zoom(0.45)
 	elif shot_zoom == "near":
 		_set_zoom(9.0)
 
@@ -136,7 +138,7 @@ func _build_terrain() -> void:
 	for k in ["splat_a", "splat_b", "splat_c", "noise"]:
 		var pname: String = "tex_noise" if k == "noise" else k
 		terrain_mat.set_shader_parameter(pname, load("res://assets/bake/%s.png" % k))
-	for k in ["grass", "flower", "forest", "sand", "water", "sea", "path"]:
+	for k in ["grass", "flower", "forest", "sand", "water", "sea", "path", "rock"]:
 		terrain_mat.set_shader_parameter("tex_" + k, Spr.tex("terrain/" + k))
 	terrain_mat.set_shader_parameter("tex_macro", Spr.tex("terrain/grass_macro"))
 	terrain_mat.set_shader_parameter("map_n", float(Data.n))
@@ -300,6 +302,96 @@ func _build_decals() -> void:
 		decal_layer.add_child(mmi)
 
 
+## 바위(^) 지형: 아래쪽 끝은 절벽 면, 옆은 바위 덩어리, 안쪽은 바위 바닥 + 가끔 바위 무더기
+## 북쪽 본토 절벽 곳곳에 동굴 입구, 시작 땅 서쪽 절벽엔 폭포
+func _is_rock(x: int, y: int) -> bool:
+	if x < 0 or y < 0 or x >= Data.n or y >= Data.n:
+		return true
+	return Data.tile(x, y) == "^"
+
+
+func _h01(x: int, y: int, k: int) -> float:
+	var v := (x * 374761393 + y * 668265263 + k * 1274126177) & 0x7fffffff
+	v = ((v ^ (v >> 13)) * 1274126177) & 0x7fffffff
+	return float((v ^ (v >> 16)) & 0xffff) / 65535.0
+
+
+func _build_cliffs() -> void:
+	var face := Spr.tex("deco/cliff_face_h")
+	var cave := Spr.tex("deco/cliff_cave")
+	var fall := Spr.tex("deco/cliff_waterfall")
+	var rs := Spr.tex("obstacles/big_stone")
+	var rm := Spr.tex("obstacles/huge_stone")
+	if face == null:
+		return
+	var sa := Data.start_area
+	var fall_x: int = sa.position.x + 4
+	var fall_y: int = sa.position.y + 13
+	var nn := Data.n
+	var pieces: Array = []      # [x0, y(아래 끝 칸), 칸 수]
+	for y in nn:
+		var x := 0
+		while x < nn:
+			if _is_rock(x, y) and not _is_rock(x, y + 1) and y + 1 < nn:
+				var x0 := x
+				while x < nn and _is_rock(x, y) and not _is_rock(x, y + 1):
+					x += 1
+				var run := x - x0
+				var k := x0
+				while k < x0 + run:
+					var w: int = min(3, x0 + run - k)
+					if run >= 3 and w < 3:
+						k = x0 + run - 3; w = 3
+					pieces.append([k, y, w])
+					k += 3
+			else:
+				x += 1
+	# 동굴 자리: 시작 땅·비행기 땅 북쪽 절벽 중 가장 가까운 3칸 조각
+	var cave_at := {}
+	for tx in [sa.position.x + 9, sa.position.x + 44]:
+		var best := -1; var bd := 1e9
+		for i in pieces.size():
+			var pc: Array = pieces[i]
+			if pc[2] == 3 and pc[1] < sa.position.y + 3:
+				var d: float = abs(pc[0] + 1 - tx) + abs(pc[1] - sa.position.y) * 2.0
+				if d < bd:
+					bd = d; best = i
+		if best >= 0:
+			cave_at[best] = true
+	for i in pieces.size():
+		var pc: Array = pieces[i]
+		var x0: int = pc[0]; var yb: int = pc[1]; var w: int = pc[2]
+		if abs(x0 + w / 2.0 - (fall_x + 0.5)) < 3.0 and yb >= sa.position.y + 4 and yb <= fall_y:
+			continue
+		var t: Texture2D = cave if cave_at.has(i) and cave != null else (face if w == 3 else rm)
+		var s := Sprite2D.new()
+		var ww := float(w) * Data.T * (1.04 if w == 3 else 1.15)
+		_place_sprite(s, t, Vector2(Data.bx(x0 + w / 2.0, 0), Data.by(0, yb + 1) + 2.0), ww)
+		_chunk_for(x0, yb).add_child(s)
+	# 옆 가장자리·안쪽 바위
+	for y in nn:
+		for x in nn:
+			if not _is_rock(x, y) or not _is_rock(x, y + 1):
+				continue
+			var edge := not _is_rock(x - 1, y) or not _is_rock(x + 1, y)
+			var t: Texture2D = null
+			var ww := 0.0
+			if edge:
+				t = rs; ww = Data.T * 1.5
+			elif _h01(x, y, 7) < 0.16 and _is_rock(x - 1, y - 1) and _is_rock(x + 1, y + 2):
+				t = rm; ww = Data.T * 1.7
+			if t == null:
+				continue
+			var s := Sprite2D.new()
+			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 3) - 0.5) * 0.3, 0), Data.by(0, y + 1)), ww)
+			_chunk_for(x, y).add_child(s)
+	# 폭포 (시작 땅 서쪽 절벽 → 연못)
+	if fall != null:
+		var s := Sprite2D.new()
+		_place_sprite(s, fall, Vector2(Data.bx(fall_x + 0.5, 0), Data.by(0, fall_y) + 4.0), Data.T * 4.2)
+		_chunk_for(fall_x, fall_y).add_child(s)
+
+
 ## 시작 땅 연못·폭포 그림 (바닥 물 위에 덮음, 시작 땅 기준 칸)
 var water_deco: Array = []
 
@@ -449,6 +541,7 @@ func _rebuild_objects() -> void:
 		_make_obstacle(o)
 	border_sprites.clear()   # (연못·폭포 그림은 바닥과 어울리지 않아 뺌)
 	_rebuild_border()
+	_build_cliffs()
 	last_view = Rect2()
 
 
@@ -804,6 +897,76 @@ func _update_pet(dt: float) -> void:
 	sp.flip_h = bool(pet["left"])
 	sp.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 	sp.position = Vector2(Data.bx(float(pet["x"]), float(pet["y"])), Data.by(float(pet["x"]), float(pet["y"])) + 3.0)
+
+
+# ================================================================ NPC (자기 집 구역 안에서만 지냄)
+var npc: Dictionary = {}
+
+
+func _update_npc(dt: float) -> void:
+	var zs: Array = Game.npc_zones()
+	if zs.is_empty():
+		return
+	var z: Rect2i = zs[0]
+	if npc.is_empty():
+		var s := Sprite2D.new()
+		s.centered = false
+		objects_layer.add_child(s)
+		npc = {"x": z.position.x + 2.5, "y": z.position.y + 2.5, "tx": -1.0, "ty": -1.0, "wait": 1.0, "left": false,
+			"back": false, "phase": 0.0, "mode": "idle", "sprite": s}
+	var now := Time.get_ticks_msec() / 1000.0
+	if npc["tx"] >= 0.0:
+		var dx: float = npc["tx"] - npc["x"]
+		var dy: float = npc["ty"] - npc["y"]
+		var d := sqrt(dx * dx + dy * dy)
+		if d < 0.05:
+			npc["tx"] = -1.0
+			npc["wait"] = 2.5 + randf() * 5.0
+			npc["mode"] = ["idle", "idle", "work", "wave"][randi() % 4]
+		else:
+			var st: float = min(d, 0.45 * dt)
+			npc["x"] += dx / d * st; npc["y"] += dy / d * st
+			npc["left"] = dx < 0
+			npc["back"] = dy < -0.01 and abs(dy) > abs(dx)
+			npc["phase"] = fmod(npc["phase"] + dt * 7.0, 4.0)
+	else:
+		npc["wait"] -= dt
+		if npc["wait"] <= 0.0:
+			for k in 10:
+				var tx := randf_range(z.position.x + 0.6, z.end.x - 0.6)
+				var ty := randf_range(z.position.y + 0.6, z.end.y - 0.6)
+				if Data.walkable(Data.tile(int(tx), int(ty))) and Game.obstacle_at(int(tx), int(ty)).is_empty():
+					npc["tx"] = tx; npc["ty"] = ty
+					break
+			npc["wait"] = 2.0
+	var fr := ""
+	var flip := false
+	if npc["tx"] >= 0.0:
+		var dir := "side"
+		if npc["back"]:
+			dir = "back"
+		elif abs(npc["ty"] - npc["y"]) > abs(npc["tx"] - npc["x"]):
+			dir = "front"
+		fr = "npc/aurora_walk_%s_%d" % [dir, int(npc["phase"]) % 4]
+		flip = dir == "side" and npc["left"]
+	else:
+		match npc["mode"]:
+			"work":
+				fr = "npc/aurora_work_%d" % (int(now * 3.0) % 4)
+			"wave":
+				fr = "npc/aurora_wave_%d" % (int(now * 3.0) % 2)
+			_:
+				fr = "npc/aurora_idle_%d" % (1 if fmod(now, 3.2) > 3.0 else 0)
+	var t := Spr.tex(fr)
+	var s: Sprite2D = npc["sprite"]
+	if t == null:
+		return
+	s.texture = t
+	s.flip_h = flip
+	var k := Data.T * 1.35 / float(t.get_height())
+	s.scale = Vector2(k, k)
+	s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+	s.position = Vector2(Data.bx(float(npc["x"]), 0), Data.by(0, float(npc["y"])))
 
 
 # ================================================================ 주민 (한가하면 산책, 일이 생기면 그 자리로 가서 일함)
@@ -1604,6 +1767,7 @@ func _process(delta: float) -> void:
 	if not far:
 		_update_walkers(min(delta, 0.2))
 		_update_pet(min(delta, 0.2))
+		_update_npc(min(delta, 0.2))
 	else:
 		_auto_arrive()
 	# 화면에 보이는 묶음만 켬 (그림은 위로 솟으니 아래쪽 여유를 더 둠)

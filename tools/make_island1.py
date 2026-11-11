@@ -154,6 +154,16 @@ for y in range(13, 19):           # 연못 물이 바다로 흘러 나감
     if S[y][0] == 'w':
         G[y + O, O - 1] = 'w'; G[y + O, O - 2] = 'w'
 
+# 북쪽은 바다가 아니라 본토 바위 고원(원작처럼 섬이 어딘가에 붙어 있는 느낌, 나중에 동굴 콘텐츠)
+cols = np.where(land[O:, :].any(axis=0))[0]
+cx0, cx1 = int(cols.min()), int(cols.max())
+for y in range(0, O):
+    for x in range(cx0 - 2, cx1 + 3):
+        G[y, x] = '^'
+for y in range(O, O + 13):          # 시작 땅 서쪽 위(폭포 절벽 뒤)도 바위
+    for x in range(cx0 - 2, O):
+        G[y, x] = '^'
+
 # 흙길: 본관 앞 → 서쪽 창고 쪽, 남쪽 경계 쪽, 동쪽 비행기 지역 쪽 (원작 초반 흙길)
 def road(pts):
     for (ax, ay), (bx, by) in zip(pts, pts[1:]):
@@ -174,8 +184,14 @@ OB = []
 uid = 1
 
 
+NPC_ZONE = (0, 25, 5, 5)   # 오로라 집 자리 (시작 땅 남서쪽 해안 끝, 건축 불가)
+
+
 def ob(t, x, y):
     global uid
+    zx, zy, zw, zh = NPC_ZONE
+    if zx <= x < zx + zw and zy <= y < zy + zh:
+        return
     OB.append([t, x + O, y + O, uid]); uid += 1
 
 

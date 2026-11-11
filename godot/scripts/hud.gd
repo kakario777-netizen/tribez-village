@@ -1114,7 +1114,7 @@ func settings_dialog() -> void:
 	body.add_child(row)
 	body.add_child(_section("화면"))
 	var zt := CheckButton.new()
-	zt.text = "화면 크기 고정 끄기 (기본: 150~220% 사이로 고정)"
+	zt.text = "화면 크기 고정 끄기 (기본: 130~240% 사이로 고정)"
 	zt.add_theme_font_size_override("font_size", 20)
 	zt.add_theme_color_override("font_color", K.INK)
 	zt.button_pressed = Game.allow_max_zoom

@@ -1296,7 +1296,23 @@ func confirm_ghost() -> bool:
 	return false
 
 
+## 짓기·옮기기 때 다른 건물을 반투명하게 (원작 '건물 숨기기'처럼 땅을 보기 쉽게)
+var hide_buildings := false
+
+
+func set_hide_buildings(on: bool) -> void:
+	hide_buildings = on
+	for uid in b_sprites.keys():
+		if uid == moving_uid:
+			continue
+		var sp: Sprite2D = b_sprites[uid]
+		if is_instance_valid(sp):
+			sp.modulate = Color(1, 1, 1, 0.25) if on else Color.WHITE
+
+
 func cancel_ghost() -> void:
+	if hide_buildings:
+		set_hide_buildings(false)
 	if moving_uid >= 0 and b_sprites.has(moving_uid):
 		b_sprites[moving_uid].modulate = Color.WHITE
 	moving_uid = -1

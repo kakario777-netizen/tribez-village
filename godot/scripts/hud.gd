@@ -385,6 +385,14 @@ func _build_build_bar() -> void:
 	var hl := K.label("끌거나 탭해서 옮기세요", 19)
 	hl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(hl)
+	var hide_t := CheckButton.new()
+	hide_t.text = "건물 숨기기"
+	hide_t.add_theme_font_size_override("font_size", 19)
+	hide_t.add_theme_color_override("font_color", K.INK)
+	hide_t.focus_mode = Control.FOCUS_NONE
+	hide_t.toggled.connect(func(on): island.set_hide_buildings(on))
+	build_bar.visibility_changed.connect(func(): hide_t.set_pressed_no_signal(false))
+	h.add_child(hide_t)
 	h.add_child(K.tex_button("btn_ok", func(): island.confirm_ghost(), 58))
 	h.add_child(K.tex_button("btn_no", func(): island.cancel_ghost(), 58))
 	build_bar.add_child(h)

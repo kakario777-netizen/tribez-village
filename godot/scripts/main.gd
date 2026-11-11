@@ -1060,7 +1060,7 @@ func draw_overlay(c: CanvasItem) -> void:
 				_draw_progress(c, top, float(b["jobStart"]), float(b["jobEnd"]))
 			"ready":
 				var dl := Game.current_deal(b)
-				_draw_bubble(c, top, dl.get("emoji", "✅"), now)
+				_draw_bubble(c, top, "id:" + str(dl.get("id", "")) + "|" + str(dl.get("emoji", "✅")), now)
 			_:
 				if Game.wish_ready(b):
 					_draw_bubble(c, top, Game.WISHES[b["type"]][2], now)
@@ -1187,25 +1187,27 @@ func _draw_bubble(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
 
 
 func _draw_bubble_raw(c: CanvasItem, at: Vector2, icon: String, now: float) -> void:
+	# 원작처럼 크림 방패 안에 그림 (그림이 없으면 글자 그림문자)
 	var bob := sin(now * 4.0) * 2.5
-	var s := 30.0
-	var r := Rect2(at.x - s / 2, at.y - s - 8 + bob, s, s)
-	var sh := StyleBoxFlat.new()
-	sh.bg_color = Color(0, 0, 0, 0.25)
-	sh.set_corner_radius_all(7)
-	c.draw_style_box(sh, Rect2(r.position + Vector2(2, 3), r.size))
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color.WHITE
-	sb.border_color = Color(0.8, 0.7, 0.5)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(7)
-	c.draw_style_box(sb, r)
-	c.draw_colored_polygon(PackedVector2Array([Vector2(at.x - 5, r.end.y - 1), Vector2(at.x + 5, r.end.y - 1), Vector2(at.x, r.end.y + 6)]), Color.WHITE)
-	var it: Texture2D = Spr.tex("ui/icon_coin") if icon == "🪙" else null
+	var sw := 34.0
+	var sh_t := Spr.tex("ui2/shield_cream")
+	var sh := sw * (float(sh_t.get_height()) / sh_t.get_width() if sh_t != null else 1.2)
+	var r := Rect2(at.x - sw / 2, at.y - sh - 4 + bob, sw, sh)
+	if sh_t != null:
+		c.draw_texture_rect(sh_t, r, false)
+	var it: Texture2D = null
+	var em := icon
+	if icon == "🪙":
+		it = Spr.tex("ui/icon_coin")
+	elif icon.begins_with("id:"):
+		var parts := icon.substr(3).split("|")
+		em = parts[1] if parts.size() > 1 else "✅"
+		it = Spr.tex("items/crop_" + parts[0])
+	var ir := Rect2(r.position.x + sw * 0.16, r.position.y + sh * 0.14, sw * 0.68, sw * 0.68)
 	if it != null:
-		c.draw_texture_rect(it, r.grow(-3), false)
+		c.draw_texture_rect(it, ir, false)
 	else:
-		c.draw_string(font, Vector2(r.position.x, r.position.y + s * 0.74), icon, HORIZONTAL_ALIGNMENT_CENTER, s, 19)
+		c.draw_string(font, Vector2(ir.position.x, ir.position.y + ir.size.y * 0.8), em, HORIZONTAL_ALIGNMENT_CENTER, ir.size.x, 18)
 
 
 func _draw_ghost(c: CanvasItem) -> void:

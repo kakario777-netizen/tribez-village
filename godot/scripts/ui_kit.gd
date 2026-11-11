@@ -58,17 +58,35 @@ static func tex_box(name: String, margin: int, pad: int = 14, modulate: Color = 
 	return sb
 
 
+## 새 UI 그림(sprites2d/ui2) 9칸 상자: 가운데가 단색이라 늘려도 찌그러지지 않음
+static func box2(name: String, ml: int, mt: int, mr: int, mb: int, pl: int, pt: int, pr: int, pb: int, scale: float = 1.0) -> StyleBox:
+	var path := "res://assets/sprites2d/ui2/%s.png" % name
+	if not ResourceLoader.exists(path):
+		return box(Color8(233, 220, 184), Color8(201, 162, 74), 16, 3, 12)
+	var sb := StyleBoxTexture.new()
+	sb.texture = load(path)
+	sb.texture_margin_left = ml; sb.texture_margin_top = mt
+	sb.texture_margin_right = mr; sb.texture_margin_bottom = mb
+	sb.content_margin_left = pl; sb.content_margin_top = pt
+	sb.content_margin_right = pr; sb.content_margin_bottom = pb
+	return sb
+
+
 ## 큰 창: 놋쇠 테두리 + 어두운 반투명 안쪽
 static func parchment(_radius: int = 18) -> StyleBox:
-	return tex_box("p_parch", 64, 46)
+	return box2("win_info", 24, 24, 24, 24, 26, 18, 26, 20)
 
 
 ## 퀘스트 창 바탕 (테두리 없이 옅게)
 static func blue_panel(_radius: int = 18) -> StyleBox:
-	return tex_box("p_teal", 64, 46)
+	return box2("win_blue", 22, 22, 22, 22, 26, 18, 26, 20)
 
 
 ## 베이지 말풍선 (글씨는 INK_DARK)
+static func speech2() -> StyleBox:
+	return box2("speech", 40, 18, 18, 18, 50, 12, 22, 12)
+
+
 static func speech(pad: int = 16) -> StyleBox:
 	var sb := tex_box("speech", 29, pad + 6)
 	var st := sb as StyleBoxTexture
@@ -172,21 +190,18 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_disabled_color", Color(0.9, 0.9, 0.9))
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
-	var small := size <= 15     # 작은 버튼: 테두리가 얇은 작은 그림 (장식이 글씨를 누르지 않게)
-	var tn := "btn_" + kind + ("_s" if small else "")
-	var mg := 15 if small else 28
-	var n := tex_box(tn, mg, 22)
-	var p := tex_box(tn, mg, 22, Color(0.8, 0.8, 0.8))
-	n.content_margin_left = 16 if small else 24; n.content_margin_right = n.content_margin_left
-	p.content_margin_left = n.content_margin_left; p.content_margin_right = n.content_margin_left
-	n.content_margin_top = 6 if small else 9; n.content_margin_bottom = 8 if small else 13
-	p.content_margin_top = 7 if small else 11; p.content_margin_bottom = 7 if small else 11
+	var col: String = {"teal": "teal", "orange": "orange", "green": "green", "gray": "gray", "brown": "gray", "red": "orange"}.get(kind, "teal")
+	var n := box2("btn_" + col, 23, 22, 23, 22, 24, 2, 24, 5)
+	var p := box2("btn_" + col, 23, 22, 23, 22, 24, 4, 24, 3)
+	if p is StyleBoxTexture:
+		(p as StyleBoxTexture).modulate_color = Color(0.82, 0.82, 0.82)
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", n)
 	b.add_theme_stylebox_override("focus", n)
 	b.add_theme_stylebox_override("pressed", p)
 	b.add_theme_stylebox_override("disabled", n)
-	b.custom_minimum_size.y = max(40.0, size * 2.3)
+	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.45))
+	b.custom_minimum_size = Vector2(max(120.0, size * 5.5), max(50.0, size * 2.5))
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_click_sfx)
 	if cb.is_valid():
@@ -256,23 +271,18 @@ static func set_caption(b: Button, t: String) -> void:
 
 
 ## 상점 탭 (놋쇠 가죽): on = 고른 탭
-static func tab(t: String, on: bool, cb: Callable) -> Button:
+static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = t
-	b.add_theme_font_size_override("font_size", 22)
-	b.custom_minimum_size = Vector2(150, 0)
-	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.add_theme_color_override("font_color", Color.WHITE if on else Color8(230, 216, 180))
-	b.add_theme_color_override("font_outline_color", Color(0.15, 0.09, 0.02, 0.9))
-	b.add_theme_constant_override("outline_size", 6)
-	var sb := StyleBoxTexture.new()
-	sb.texture = load("res://assets/sprites/ui/%s.png" % ("tab_on" if on else "tab_off"))
-	sb.texture_margin_left = 30; sb.texture_margin_right = 30
-	sb.texture_margin_top = 30; sb.texture_margin_bottom = 6
-	sb.content_margin_left = 40; sb.content_margin_right = 40
-	sb.content_margin_top = 14 if on else 18; sb.content_margin_bottom = 8
+	var w := 110.0 if on else 100.0
+	var h := 58.0 if on else 52.0
+	b.custom_minimum_size = Vector2(w, h)
+	var sb := box2("store_tab_on" if on else "store_tab_off", 14, 14, 14, 2, 0, 0, 0, 0)
 	for st in ["normal", "hover", "focus", "pressed"]:
 		b.add_theme_stylebox_override(st, sb)
+	var ic := tex_rect(load("res://assets/sprites2d/ui2/tab_%s.png" % icon_id) if ResourceLoader.exists("res://assets/sprites2d/ui2/tab_%s.png" % icon_id) else null, h * 0.8, h * 0.8)
+	b.add_child(ic)
+	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ic.offset_top = 4; ic.offset_bottom = -4
 	b.focus_mode = Control.FOCUS_NONE
 	b.size_flags_vertical = Control.SIZE_SHRINK_END
 	b.pressed.connect(_click_sfx)
@@ -302,7 +312,26 @@ static func tex_button(name: String, cb: Callable, size: int = 52) -> TextureBut
 
 
 static func close_button(cb: Callable, size: int = 52) -> TextureButton:
-	return tex_button("btn_close", cb, size)
+	var b := tex_button("btn_close", cb, size)
+	var p := "res://assets/sprites2d/ui2/btn_close.png"
+	if ResourceLoader.exists(p):
+		b.texture_normal = load(p)
+	return b
+
+
+## 그림 버튼 (sprites2d/ui2)
+static func tex_button2(name: String, cb: Callable, w: float, h: float) -> TextureButton:
+	var b := TextureButton.new()
+	b.texture_normal = load("res://assets/sprites2d/ui2/%s.png" % name)
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	b.custom_minimum_size = Vector2(w, h)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(_click_sfx)
+	b.pressed.connect(cb)
+	b.button_down.connect(func(): b.modulate = Color(0.8, 0.8, 0.8))
+	b.button_up.connect(func(): b.modulate = Color.WHITE)
+	return b
 
 
 ## 창 제목: 원작처럼 창 위쪽에 굵은 이름만 (흰 글씨 + 진한 외곽선)

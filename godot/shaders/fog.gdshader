@@ -52,7 +52,7 @@ void fragment() {
 		float cloud = smoothstep(2.8, 6.5, d + (wisp - 0.5) * 2.4) * landm;
 		float dens = 0.80 + 0.14 * smoothstep(0.3, 0.75, wisp);
 		float ca = cloud * dens;
-		vec3 fogc = mix(vec3(0.86, 0.89, 0.93), vec3(0.98, 0.985, 0.99), smoothstep(0.25, 0.8, wisp));
+		vec3 fogc = mix(vec3(0.70, 0.77, 0.86), vec3(0.98, 0.99, 1.0), smoothstep(0.2, 0.85, wisp));
 		if (haze < 0.01) {
 			COLOR = vec4(0.0);
 		} else {

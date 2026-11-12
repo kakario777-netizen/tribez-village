@@ -435,6 +435,30 @@ func can_move(b: Dictionary, x: int, y: int) -> bool:
 	return is_unlocked_rect(x, y, w, h) and terrain_ok(x, y, w, h) and is_free(x, y, w, h, int(b["uid"]))
 
 
+## 다시 열리는 덤불(산딸기 등)은 따고 나서 옮길 수 있음
+func can_move_obstacle(o: Dictionary, x: int, y: int) -> bool:
+	var d := odef(o)
+	return o["state"] != "work" and is_unlocked_rect(x, y, int(d["w"]), int(d["h"])) and terrain_ok(x, y, int(d["w"]), int(d["h"])) \
+		and is_free(x, y, int(d["w"]), int(d["h"]), int(o["uid"]))
+
+
+func movable_obstacle(o: Dictionary) -> bool:
+	return str(o.get("type", "")) == "berry_bush"
+
+
+func move_obstacle(o: Dictionary, x: int, y: int) -> bool:
+	if not can_move_obstacle(o, x, y):
+		message.emit("그 자리로는 옮길 수 없어요"); return false
+	_grid_o(o, 0)
+	o["x"] = x; o["y"] = y
+	_grid_o(o, int(o["uid"]))
+	Snd.play("drop")
+	obstacle_removed.emit(int(o["uid"]))
+	obstacle_added.emit(int(o["uid"]))
+	save_game()
+	return true
+
+
 func move_building(b: Dictionary, x: int, y: int) -> bool:
 	if not can_move(b, x, y):
 		message.emit("그 자리로는 옮길 수 없어요"); return false

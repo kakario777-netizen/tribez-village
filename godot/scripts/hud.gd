@@ -1086,7 +1086,7 @@ func _find(s: Dictionary) -> void:
 						bd = dd; best = o
 			if not best.is_empty():
 				island.center_on(int(best["x"]) + 0.5, int(best["y"]) + 0.5)
-				show_msg("%s 여기를 탭하세요" % Game.odef(best)["emoji"])
+				island.point_at("o", int(best["uid"]))
 			else:
 				show_msg("근처에 대상이 없어요")
 		_:
@@ -1094,7 +1094,7 @@ func _find(s: Dictionary) -> void:
 				if b["type"] == s["target"]:
 					var d := Game.bdef(b)
 					island.center_on(int(b["x"]) + d["w"] / 2.0, int(b["y"]) + d["h"] / 2.0)
-					building_dialog(b)
+					island.point_at("b", int(b["uid"]))
 					return
 			if Data.building_defs.has(s["target"]):
 				open_store(Data.building_defs[s["target"]]["category"])

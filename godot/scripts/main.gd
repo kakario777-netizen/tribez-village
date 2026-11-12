@@ -119,6 +119,11 @@ func _ready() -> void:
 		_set_zoom(0.45)
 	elif shot_zoom == "near":
 		_set_zoom(9.0)
+	elif shot_zoom == "mid":
+		Game.allow_max_zoom = true
+		_update_zoom_limits()
+		_set_zoom(1.0)
+		call_deferred("center_on", Data.start_area.position.x + 12.0, Data.start_area.position.y + 4.0)
 
 
 func _notification(what: int) -> void:
@@ -316,7 +321,15 @@ func _h01(x: int, y: int, k: int) -> float:
 	return float((v ^ (v >> 16)) & 0xffff) / 65535.0
 
 
+var cliff_cells := {}
+
+
+func _cliff_cover(x: int, y: int) -> bool:
+	return cliff_cells.has(Vector2i(x, y))
+
+
 func _build_cliffs() -> void:
+	cliff_cells.clear()
 	var face := Spr.tex("deco/cliff_face_h")
 	var cave := Spr.tex("deco/cliff_cave")
 	var fall := Spr.tex("deco/cliff_waterfall")
@@ -337,6 +350,8 @@ func _build_cliffs() -> void:
 				while x < nn and _is_rock(x, y) and not _is_rock(x, y + 1):
 					x += 1
 				var run := x - x0
+				if run < 6:
+					continue
 				var k := x0
 				while k < x0 + run:
 					var w: int = min(3, x0 + run - k)
@@ -363,27 +378,47 @@ func _build_cliffs() -> void:
 		var x0: int = pc[0]; var yb: int = pc[1]; var w: int = pc[2]
 		if abs(x0 + w / 2.0 - (fall_x + 0.5)) < 3.0 and yb >= sa.position.y + 4 and yb <= fall_y:
 			continue
+		for cx in range(x0, x0 + w):
+			cliff_cells[Vector2i(cx, yb)] = true
+			cliff_cells[Vector2i(cx, yb - 1)] = true
 		var t: Texture2D = cave if cave_at.has(i) and cave != null else (face if w == 3 else rm)
 		var s := Sprite2D.new()
 		var ww := float(w) * Data.T * (1.04 if w == 3 else 1.15)
 		_place_sprite(s, t, Vector2(Data.bx(x0 + w / 2.0, 0), Data.by(0, yb + 1) + 2.0), ww)
 		_chunk_for(x0, yb).add_child(s)
-	# 옆 가장자리·안쪽 바위
+	# 바위 고원 전체를 바위 무더기로 빽빽하게 채움 (평평한 바닥이 보이지 않게 → 솟은 바위산처럼)
+	for y in range(0, nn, 2):
+		for x0_ in range(-1, nn, 2):
+			var x: int = x0_ + (1 if (y / 2) % 2 == 0 else 0)   # 줄마다 엇갈리게 (벽돌 쌓듯)
+			var cnt := 0
+			for dy in 2:
+				for dx in 2:
+					if _is_rock(x + dx, y + dy):
+						cnt += 1
+			if cnt < 3:
+				continue
+			var below_open := not _is_rock(x, y + 2) or not _is_rock(x + 1, y + 2)
+			if below_open and _cliff_cover(x, y + 1):
+				continue          # 절벽 면이 이미 덮은 자리
+			var s := Sprite2D.new()
+			var jx := (_h01(x, y, 3) - 0.5) * 0.9
+			var jy := (_h01(x, y, 5) - 0.5) * 0.7
+			var big := _h01(x, y, 9) < 0.55
+			_place_sprite(s, rm if big else rs, Vector2(Data.bx(x + 1.0 + jx, 0), Data.by(0, y + 2.0 + jy)), Data.T * ((2.3 if big else 2.0) + _h01(x, y, 11) * 0.6))
+			s.flip_h = _h01(x, y, 13) < 0.5
+			_chunk_for(x, y).add_child(s)
+	# 고원 옆·아래 가장자리 칸: 작은 바위로 테두리 메움
 	for y in nn:
 		for x in nn:
-			if not _is_rock(x, y) or not _is_rock(x, y + 1):
+			if not _is_rock(x, y):
 				continue
-			var edge := not _is_rock(x - 1, y) or not _is_rock(x + 1, y)
-			var t: Texture2D = null
-			var ww := 0.0
-			if edge and (y % 2 == 0):
-				t = rs; ww = Data.T * 1.7
-			elif not edge and _h01(x, y, 7) < 0.035 and _is_rock(x - 1, y - 1) and _is_rock(x + 1, y + 2) and _is_rock(x - 2, y) and _is_rock(x + 2, y):
-				t = rm; ww = Data.T * 1.7
-			if t == null:
+			var e := not _is_rock(x - 1, y) or not _is_rock(x + 1, y) or not _is_rock(x, y + 1)
+			if not e or _cliff_cover(x, y):
+				continue
+			if (x + y) % 2 == 1 and _is_rock(x, y + 1):
 				continue
 			var s := Sprite2D.new()
-			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 3) - 0.5) * 0.3, 0), Data.by(0, y + 1)), ww)
+			_place_sprite(s, rs, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 3) - 0.5) * 0.3, 0), Data.by(0, y + 1.0)), Data.T * 1.7)
 			_chunk_for(x, y).add_child(s)
 	# 강 다리: 강 폭이 2~3칸이고 양쪽이 땅인 곳 중 섬 가운데 가까운 두 곳
 	var br := Spr.tex("deco/bridge_rope")
@@ -695,7 +730,7 @@ func _rebuild_border() -> void:
 					var py: float = y + 0.5 + dv.y * 0.38
 					var t: Texture2D = tex[(x * 7 + y * 3) % 2]
 					var sp := Sprite2D.new()
-					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 8.0)
+					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 4.5)
 					_chunk_for(x, y).add_child(sp)
 					border_sprites.append(sp)
 					break
@@ -1089,7 +1124,7 @@ func _near(j: Dictionary, x: int, y: int) -> bool:
 		var r := Rect2i(int(j["x"]), int(j["y"]), int(j["w"]), int(j["h"]))
 		return r.has_point(Vector2i(x + 1, y)) or r.has_point(Vector2i(x - 1, y)) or r.has_point(Vector2i(x, y + 1)) or r.has_point(Vector2i(x, y - 1))
 	var inside: bool = x >= j["x"] and x < j["x"] + j["w"] and y >= j["y"] and y < j["y"] + j["h"]
-	return x >= j["x"] - 1 and x <= j["x"] + j["w"] and y >= j["y"] - 1 and y <= j["y"] + j["h"] and not inside
+	return x >= j["x"] - 1 and x <= j["x"] + j["w"] and y >= j["y"] + j["h"] - 1 and y <= j["y"] + j["h"] and not inside
 
 
 func _update_walkers(dt: float) -> void:
@@ -1163,6 +1198,19 @@ func _update_walkers(dt: float) -> void:
 		if int(w["job"]) >= 0:
 			if w["at_job"] and not w["arrived"]:
 				w["arrived"] = true
+				# 그림 밑동 바로 옆에 붙어 서기
+				var jb: Dictionary = {}
+				for jq in jobs:
+					if int(jq["uid"]) == int(w["job"]):
+						jb = jq
+				if not jb.is_empty() and not jb.get("explore", false):
+					var jx := float(jb["x"]); var jy := float(jb["y"])
+					var jw := float(jb.get("w", 1)); var jh := float(jb.get("h", 1))
+					if float(w["x"]) < jx:
+						w["x"] = jx - 0.12
+					elif float(w["x"]) > jx + jw:
+						w["x"] = jx + jw + 0.12
+					w["y"] = jy + jh - 0.05 if float(w["y"]) < jy + jh + 0.5 else jy + jh + 0.35
 				Game.arrive(int(w["job"]))
 			continue
 		if w["wait"] > 0:
@@ -1243,12 +1291,49 @@ func _top_of(x: float, y: float, w: float, h: float) -> Vector2:
 	return Vector2(Data.bx(x + w / 2.0, y + h / 2.0), Data.by(x + w / 2.0, y + h / 2.0) - (30.0 + 18.0 * min(w, h)))
 
 
+func _sprite_top(s: Sprite2D, fallback: Vector2) -> Vector2:
+	if s == null or not is_instance_valid(s) or s.texture == null:
+		return fallback
+	var r := _sprite_rect(s)
+	return Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y * 0.12)
+
+
+## 퀘스트 찾기: 대상 위에 통통 튀는 화살표 (몇 초)
+var pointer := {}
+
+
+func point_at(kind: String, uid: int) -> void:
+	pointer = {"kind": kind, "uid": uid, "until": Time.get_ticks_msec() / 1000.0 + 6.0}
+
+
+func _draw_pointer(c: CanvasItem, now: float) -> void:
+	if pointer.is_empty():
+		return
+	if now > float(pointer["until"]):
+		pointer = {}
+		return
+	var s: Sprite2D = (b_sprites if pointer["kind"] == "b" else o_sprites).get(int(pointer["uid"]))
+	if s == null or not is_instance_valid(s):
+		return
+	var r := _sprite_rect(s)
+	var at := Vector2(r.position.x + r.size.x * 0.5, r.position.y + 2.0)
+	var t := Spr.tex("ui/s_down")
+	if t == null:
+		return
+	_scl(c, at)
+	var bounce: float = abs(sin(now * 6.0)) * 14.0
+	var sz := 44.0
+	c.draw_texture_rect(t, Rect2(at.x - sz / 2, at.y - sz - 6 - bounce, sz, sz), false)
+	_unscl(c)
+
+
 func draw_overlay(c: CanvasItem) -> void:
 	var view := _view_rect().grow(120)
 	var now := Time.get_ticks_msec() / 1000.0
+	_draw_pointer(c, now)
 	for b in Game.buildings:
 		var d := Game.bdef(b)
-		var top := _top_of(int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"]))
+		var top := _sprite_top(b_sprites.get(int(b["uid"])), _top_of(int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"])))
 		if not view.has_point(top):
 			continue
 		match b["state"]:
@@ -1459,6 +1544,20 @@ func start_ghost(def: Dictionary) -> void:
 			break
 
 
+var moving_obs := -1
+
+
+func start_move_obstacle(o: Dictionary) -> void:
+	cancel_ghost()
+	var d := Game.odef(o)
+	ghost = {"id": o["type"], "w": int(d["w"]), "h": int(d["h"]), "obstacle": true}
+	ghost_pos = Vector2i(int(o["x"]), int(o["y"]))
+	moving_obs = int(o["uid"])
+	if o_sprites.has(moving_obs):
+		o_sprites[moving_obs].modulate = Color(1, 1, 1, 0.25)
+	Snd.play("pop")
+
+
 func start_move(b: Dictionary) -> void:
 	cancel_ghost()
 	var d := Game.bdef(b)
@@ -1473,6 +1572,8 @@ func start_move(b: Dictionary) -> void:
 
 
 func _ghost_ok() -> bool:
+	if moving_obs >= 0:
+		return Game.obstacles.has(moving_obs) and Game.can_move_obstacle(Game.obstacles[moving_obs], ghost_pos.x, ghost_pos.y)
 	if moving_uid >= 0:
 		var b := Game.building_by_uid(moving_uid)
 		return not b.is_empty() and Game.can_move(b, ghost_pos.x, ghost_pos.y)
@@ -1481,6 +1582,11 @@ func _ghost_ok() -> bool:
 
 func confirm_ghost() -> bool:
 	if ghost.is_empty():
+		return false
+	if moving_obs >= 0:
+		if Game.obstacles.has(moving_obs) and Game.move_obstacle(Game.obstacles[moving_obs], ghost_pos.x, ghost_pos.y):
+			cancel_ghost()
+			return true
 		return false
 	if moving_uid >= 0:
 		var b := Game.building_by_uid(moving_uid)
@@ -1509,6 +1615,9 @@ func set_hide_buildings(on: bool) -> void:
 
 
 func cancel_ghost() -> void:
+	if moving_obs >= 0 and o_sprites.has(moving_obs):
+		o_sprites[moving_obs].modulate = Color.WHITE
+	moving_obs = -1
 	if hide_buildings:
 		set_hide_buildings(false)
 	if moving_uid >= 0 and b_sprites.has(moving_uid):
@@ -1658,6 +1767,10 @@ func _press(p: Vector2) -> void:
 		var hb := _building_under(p)
 		if not hb.is_empty():
 			hold_uid = int(hb["uid"])
+		else:
+			var ho := Game.obstacle_at(tile_at_screen(p).x, tile_at_screen(p).y)
+			if not ho.is_empty() and Game.movable_obstacle(ho):
+				hold_uid = -2 - int(ho["uid"])
 	if not ghost.is_empty():
 		var t := tile_at_screen(p)
 		if t.x >= ghost_pos.x - 1 and t.x <= ghost_pos.x + int(ghost["w"]) and t.y >= ghost_pos.y - 1 and t.y <= ghost_pos.y + int(ghost["h"]):
@@ -1695,15 +1808,23 @@ func _building_under(p: Vector2) -> Dictionary:
 
 ## 꾹 누르기 게이지 (원작처럼 동그라미가 차면 옮기기 시작)
 func _update_hold(delta: float) -> void:
-	if hold_uid < 0:
+	if hold_uid == -1:
 		return
 	if not mouse_down or press_moved or multi or not ghost.is_empty():
 		hold_uid = -1; hold_t = 0.0; return
 	hold_t += delta
 	if hold_t >= HOLD_START + HOLD_FULL:
-		var b := Game.building_by_uid(hold_uid)
+		var hu := hold_uid
 		hold_uid = -1; hold_t = 0.0
 		press_moved = true          # 손을 떼도 탭으로 치지 않게
+		if hu <= -2:
+			var o: Dictionary = Game.obstacles.get(-2 - hu, {})
+			if not o.is_empty():
+				start_move_obstacle(o)
+				dragging_ghost = true
+				grab = tile_at_screen(press_pos) - ghost_pos
+			return
+		var b := Game.building_by_uid(hu)
 		if not b.is_empty():
 			start_move(b)
 			dragging_ghost = true

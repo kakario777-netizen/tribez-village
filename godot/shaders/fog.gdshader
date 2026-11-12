@@ -56,10 +56,12 @@ void fragment() {
 		if (haze < 0.01) {
 			COLOR = vec4(0.0);
 		} else {
-			vec3 b = ca < 0.98 ? blur(SCREEN_UV, SCREEN_PIXEL_SIZE) : fogc;
-			b = mix(b, vec3(0.93, 0.95, 0.97), 0.16);    // 살짝 뿌옇게
-			vec3 col = mix(b, fogc, ca);
-			COLOR = vec4(col, max(haze * 0.92, ca));
+			// 흰 구름 대신: 잠긴 땅은 그대로 보이되 흐리고 어둡고 색이 빠진 느낌 (원작처럼 열면 밝아짐)
+			vec3 b = blur(SCREEN_UV, SCREEN_PIXEL_SIZE);
+			float g = dot(b, vec3(0.3, 0.59, 0.11));
+			vec3 dim = mix(vec3(g), b, 0.55) * mix(0.86, 0.6, cloud) * (0.95 + 0.1 * wisp);
+			dim += vec3(0.0, 0.02, 0.05) * cloud;
+			COLOR = vec4(dim, haze);
 		}
 	}
 }

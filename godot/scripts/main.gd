@@ -322,6 +322,16 @@ func _h01(x: int, y: int, k: int) -> float:
 
 
 var cliff_cells := {}
+var anim_sprites: Array = []     # 움직이는 그림 (폭포·연못): 그림 몇 장을 번갈아 보여 줌
+
+
+func _update_anim() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	for a in anim_sprites:
+		var sp: Sprite2D = a["s"]
+		if is_instance_valid(sp):
+			var fr: Array = a["f"]
+			sp.texture = fr[int(now * float(a["fps"])) % fr.size()]
 
 
 func _cliff_cover(x: int, y: int) -> bool:
@@ -329,17 +339,20 @@ func _cliff_cover(x: int, y: int) -> bool:
 
 
 func _build_cliffs() -> void:
+	# 2D 탑다운 게임(스타듀밸리·RPG 메이커 등)처럼: 고원 윗면은 그냥 땅, 아래(남쪽) 가장자리에만 세로 절벽 면,
+	# 옆 가장자리는 낮은 바위 테두리, 위(북쪽) 가장자리는 선만 → 사람이 못 오르는 '솟은 땅'으로 보임
 	cliff_cells.clear()
+	for a_ in anim_sprites:
+		if is_instance_valid(a_["s"]):
+			a_["s"].queue_free()
+	anim_sprites.clear()
 	var face := Spr.tex("deco/cliff_face_h")
 	var cave := Spr.tex("deco/cliff_cave")
-	var fall := Spr.tex("deco/cliff_waterfall")
 	var rs := Spr.tex("obstacles/big_stone")
 	var rm := Spr.tex("obstacles/huge_stone")
 	if face == null:
 		return
 	var sa := Data.start_area
-	var fall_x: int = sa.position.x + 4
-	var fall_y: int = sa.position.y + 13
 	var nn := Data.n
 	var pieces: Array = []      # [x0, y(아래 끝 칸), 칸 수]
 	for y in nn:
@@ -349,15 +362,9 @@ func _build_cliffs() -> void:
 				var x0 := x
 				while x < nn and _is_rock(x, y) and not _is_rock(x, y + 1):
 					x += 1
-				var run := x - x0
-				if run < 6:
-					continue
 				var k := x0
-				while k < x0 + run:
-					var w: int = min(3, x0 + run - k)
-					if run >= 3 and w < 3:
-						k = x0 + run - 3; w = 3
-					pieces.append([k, y, w])
+				while k < x:
+					pieces.append([k, y, min(3, x - k)])
 					k += 3
 			else:
 				x += 1
@@ -373,53 +380,69 @@ func _build_cliffs() -> void:
 					bd = d; best = i
 		if best >= 0:
 			cave_at[best] = true
+	var fw := float(face.get_width())
+	var fh := float(face.get_height())
+	var k3 := Data.T * 3.0 / fw
 	for i in pieces.size():
 		var pc: Array = pieces[i]
 		var x0: int = pc[0]; var yb: int = pc[1]; var w: int = pc[2]
-		if abs(x0 + w / 2.0 - (fall_x + 0.5)) < 3.0 and yb >= sa.position.y + 4 and yb <= fall_y:
-			continue
 		for cx in range(x0, x0 + w):
 			cliff_cells[Vector2i(cx, yb)] = true
-			cliff_cells[Vector2i(cx, yb - 1)] = true
-		var t: Texture2D = cave if cave_at.has(i) and cave != null else (face if w == 3 else rm)
 		var s := Sprite2D.new()
-		var ww := float(w) * Data.T * (1.04 if w == 3 else 1.15)
-		_place_sprite(s, t, Vector2(Data.bx(x0 + w / 2.0, 0), Data.by(0, yb + 1) + 2.0), ww)
+		var t: Texture2D = cave if cave_at.has(i) and cave != null else face
+		s.texture = t
+		s.centered = false
+		var tw := float(t.get_width()); var th := float(t.get_height())
+		var kk := Data.T * 3.0 / tw
+		if w < 3:
+			# 남는 1~2칸은 절벽 그림을 잘라서(늘리지 않고) 씀
+			s.region_enabled = true
+			var off := (_h01(x0, yb, 2) * (3 - w)) * tw / 3.0
+			s.region_rect = Rect2(off, 0, tw * w / 3.0, th)
+			s.offset = Vector2(-tw * w / 6.0, -th)
+		else:
+			s.offset = Vector2(-tw / 2.0, -th)
+		s.scale = Vector2(kk, kk)
+		s.position = Vector2(Data.bx(x0 + w / 2.0, 0), Data.by(0, yb + 1) + 3.0)
 		_chunk_for(x0, yb).add_child(s)
-	# 바위 고원 전체를 바위 무더기로 빽빽하게 채움 (평평한 바닥이 보이지 않게 → 솟은 바위산처럼)
-	for y in range(0, nn, 2):
-		for x0_ in range(-1, nn, 2):
-			var x: int = x0_ + (1 if (y / 2) % 2 == 0 else 0)   # 줄마다 엇갈리게 (벽돌 쌓듯)
-			var cnt := 0
-			for dy in 2:
-				for dx in 2:
-					if _is_rock(x + dx, y + dy):
-						cnt += 1
-			if cnt < 3:
-				continue
-			var below_open := not _is_rock(x, y + 2) or not _is_rock(x + 1, y + 2)
-			if below_open and _cliff_cover(x, y + 1):
-				continue          # 절벽 면이 이미 덮은 자리
-			var s := Sprite2D.new()
-			var jx := (_h01(x, y, 3) - 0.5) * 0.9
-			var jy := (_h01(x, y, 5) - 0.5) * 0.7
-			var big := _h01(x, y, 9) < 0.55
-			_place_sprite(s, rm if big else rs, Vector2(Data.bx(x + 1.0 + jx, 0), Data.by(0, y + 2.0 + jy)), Data.T * ((2.3 if big else 2.0) + _h01(x, y, 11) * 0.6))
-			s.flip_h = _h01(x, y, 13) < 0.5
-			_chunk_for(x, y).add_child(s)
-	# 고원 옆·아래 가장자리 칸: 작은 바위로 테두리 메움
+	# 옆 가장자리: 낮은 바위 테두리 (한 칸씩)
 	for y in nn:
 		for x in nn:
-			if not _is_rock(x, y):
+			if not _is_rock(x, y) or cliff_cells.has(Vector2i(x, y)):
 				continue
-			var e := not _is_rock(x - 1, y) or not _is_rock(x + 1, y) or not _is_rock(x, y + 1)
-			if not e or _cliff_cover(x, y):
-				continue
-			if (x + y) % 2 == 1 and _is_rock(x, y + 1):
-				continue
-			var s := Sprite2D.new()
-			_place_sprite(s, rs, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 3) - 0.5) * 0.3, 0), Data.by(0, y + 1.0)), Data.T * 1.7)
-			_chunk_for(x, y).add_child(s)
+			var side := not _is_rock(x - 1, y) or not _is_rock(x + 1, y)
+			if side:
+				var s := Sprite2D.new()
+				var dx := -0.15 if not _is_rock(x - 1, y) else 0.15
+				_place_sprite(s, rs, Vector2(Data.bx(x + 0.5 + dx, 0), Data.by(0, y + 1.0)), Data.T * 1.35)
+				s.flip_h = _h01(x, y, 13) < 0.5
+				_chunk_for(x, y).add_child(s)
+			elif _h01(x, y, 7) < 0.025 and _is_rock(x, y + 2) and _is_rock(x - 1, y) and _is_rock(x + 1, y):
+				var s := Sprite2D.new()     # 고원 위에 가끔 바위
+				_place_sprite(s, rm, Vector2(Data.bx(x + 0.5, 0), Data.by(0, y + 1.0)), Data.T * 1.8)
+				_chunk_for(x, y).add_child(s)
+	# 폭포 + 연못 (움직이는 그림): 시작 땅 서쪽 민물 덩어리 위
+	var wf := [Spr.tex("deco/waterfall_f1"), Spr.tex("deco/waterfall_f2"), Spr.tex("deco/waterfall_f3")]
+	var pd := [Spr.tex("deco/pond_f1"), Spr.tex("deco/pond_f2")]
+	if wf[0] != null and pd[0] != null:
+		var lx0 := 1e9; var lx1 := -1e9; var ly0 := 1e9; var ly1 := -1e9
+		for y in range(sa.position.y - 4, sa.position.y + 16):
+			for x in range(sa.position.x - 8, sa.position.x + 8):
+				if Data.tile(x, y) == "w":
+					lx0 = min(lx0, x); lx1 = max(lx1, x + 1); ly0 = min(ly0, y); ly1 = max(ly1, y + 1)
+		if lx1 > lx0:
+			var pw: float = max(3.5, (lx1 - lx0) + 1.0)
+			var ps := Sprite2D.new()
+			_place_sprite(ps, pd[0], Vector2(Data.bx((lx0 + lx1) / 2.0, 0), Data.by(0, ly1 + 0.4)), Data.T * pw)
+			add_child(ps)
+			move_child(ps, objects_layer.get_index())
+			anim_sprites.append({"s": ps, "f": pd, "fps": 1.6})
+			var pond_top: float = Data.by(0, ly1 + 0.4) - Data.T * pw * float(pd[0].get_height()) / float(pd[0].get_width())
+			var fs := Sprite2D.new()
+			_place_sprite(fs, wf[0], Vector2(Data.bx((lx0 + lx1) / 2.0, 0), pond_top + Data.T * 0.9), Data.T * pw * 1.05)
+			add_child(fs)
+			move_child(fs, objects_layer.get_index())
+			anim_sprites.append({"s": fs, "f": wf, "fps": 6.0})
 	# 강 다리: 강 폭이 2~3칸이고 양쪽이 땅인 곳 중 섬 가운데 가까운 두 곳
 	var br := Spr.tex("deco/bridge_rope")
 	if br != null:
@@ -453,11 +476,6 @@ func _build_cliffs() -> void:
 			_chunk_for(cd[1], cd[2]).add_child(s)
 			if used.size() >= 2:
 				break
-	# 폭포 (시작 땅 서쪽 절벽 → 연못)
-	if fall != null:
-		var s := Sprite2D.new()
-		_place_sprite(s, fall, Vector2(Data.bx(fall_x + 0.5, 0), Data.by(0, fall_y) + 4.0), Data.T * 4.2)
-		_chunk_for(fall_x, fall_y).add_child(s)
 
 
 ## 시작 땅 연못·폭포 그림 (바닥 물 위에 덮음, 시작 땅 기준 칸)
@@ -1380,7 +1398,7 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 		# 원작처럼 주황 나무 팻말에 흰 + (탐험 중이면 살짝 어둡게)
 		_scl(c, p, 0.8)
 		var tex := Spr.tex("ui/sign_explore" if exploring else "ui/sign_plus")
-		var sw := 66.0
+		var sw := 44.0
 		if tex != null:
 			var sh := sw * float(tex.get_height()) / float(tex.get_width())
 			c.draw_texture_rect(tex, Rect2(p.x - sw / 2, p.y - sh + 8, sw, sh), false)
@@ -1710,10 +1728,20 @@ func _view_rect() -> Rect2:
 	return Rect2(cam.position - vs / 2.0 / cam.zoom.x, vs / cam.zoom.x)
 
 
+## 화면은 내 영토(+ 옆 영토 팻말이 보일 만큼) 밖으로 나가지 않게
 func _clamp_camera() -> void:
-	var w := Data.n * Data.TW
-	var h := Data.n * Data.TH + Data.oy
-	cam.position = Vector2(clamp(cam.position.x, 0.0, w), clamp(cam.position.y, 0.0, h))
+	if shot_zoom == "far" or Game.areas.is_empty():
+		return
+	var r: Rect2i = Game.areas[0]
+	for a in Game.areas:
+		r = r.merge(a)
+	r = r.grow(7)   # 옆 영토 팻말까지는 보이게
+	var x0 := Data.bx(r.position.x, 0); var x1 := Data.bx(r.end.x, 0)
+	var y0 := Data.by(0, r.position.y); var y1 := Data.by(0, r.end.y)
+	var half := get_viewport().get_visible_rect().size / (2.0 * cam.zoom.x)
+	var cx: float = (x0 + x1) / 2.0 if x1 - x0 <= half.x * 2.0 else clamp(cam.position.x, x0 + half.x, x1 - half.x)
+	var cy: float = (y0 + y1) / 2.0 if y1 - y0 <= half.y * 2.0 else clamp(cam.position.y, y0 + half.y, y1 - half.y)
+	cam.position = Vector2(cx, cy)
 
 
 # ================================================================ 입력
@@ -1929,6 +1957,7 @@ func _process(delta: float) -> void:
 		_update_walkers(min(delta, 0.2))
 		_update_pet(min(delta, 0.2))
 		_update_npc(min(delta, 0.2))
+		_update_anim()
 	else:
 		_auto_arrive()
 	# 화면에 보이는 묶음만 켬 (그림은 위로 솟으니 아래쪽 여유를 더 둠)

@@ -53,12 +53,12 @@ rng = np.random.default_rng(7)
 nz = ndimage.gaussian_filter(rng.random((N, N)), 3.0)
 nz = (nz - nz.min()) / (nz.max() - nz.min())
 # 해안선을 네모 대신 구불구불하게: 영토 모양을 크게 뭉갠 뒤 노이즈로 만·곶을 만듦 (모서리는 둥글게)
-nz2 = ndimage.gaussian_filter(np.random.default_rng(23).random((N, N)), 6.0)
+nz2 = ndimage.gaussian_filter(np.random.default_rng(23).random((N, N)), 9.0)
 nz2 = (nz2 - nz2.min()) / (nz2.max() - nz2.min())
-soft = ndimage.gaussian_filter(inside.astype(float), 3.2)
-shape = soft + (nz2 - 0.5) * 0.55 + (nz - 0.5) * 0.12 > 0.36
+soft = ndimage.gaussian_filter(inside.astype(float), 4.5)
+shape = soft + (nz2 - 0.5) * 0.95 + (nz - 0.5) * 0.15 > 0.34
 sx0, sy0, sx1, sy1 = START
-shape[sy0 + O:sy1 + O, sx0 + O:sx1 + O] = True            # 시작 땅은 손으로 그린 그대로
+shape[sy0 + O + 1:sy1 + O - 2, sx0 + O + 2:sx1 + O - 1] = True   # 시작 땅 안쪽은 그대로, 가장자리는 해안선 따라 들쭉날쭉
 lab, n_ = ndimage.label(shape)
 if n_ > 1:
     sz = ndimage.sum(shape, lab, range(1, n_ + 1))
@@ -169,11 +169,21 @@ for y in range(13, 19):           # 연못 물이 바다로 흘러 나감
 # 북쪽은 바다가 아니라 본토 바위 고원(원작처럼 섬이 어딘가에 붙어 있는 느낌, 나중에 동굴 콘텐츠)
 cols = np.where(land[O:, :].any(axis=0))[0]
 cx0, cx1 = int(cols.min()), int(cols.max())
-for y in range(0, O):
-    for x in range(cx0 - 2, cx1 + 3):
-        G[y, x] = '^'
+_wv = ndimage.gaussian_filter(np.random.default_rng(31).random(N), 3.0)
+_wv = (_wv - _wv.min()) / (_wv.max() - _wv.min())
+for x in range(cx0 - 2, cx1 + 3):
+    edge_y = O + int(round((_wv[x] - 0.5) * 4))          # 바위 고원 아래 끝을 물결치게 (일자 경계 X)
+    for y in range(0, edge_y):
+        # 바다 쪽 양 끝도 둥글게 깎음 (네모로 툭 잘리지 않게)
+        cut = (cx0 - 2 + (O - y) * 0.0 + _wv[y] * 5) if x < cx0 + 6 else None
+        if x < cx0 + 4 and x < cx0 - 2 + int(_wv[y % N] * 6) + max(0, (y - O + 6) // 2):
+            continue
+        if x > cx1 - 2 and x > cx1 + 2 - int(_wv[(y * 7) % N] * 6) - max(0, (y - O + 6) // 2):
+            continue
+        if G[y, x] != '~' or y < O:
+            G[y, x] = '^'
 for y in range(O, O + 13):          # 시작 땅 서쪽 위(폭포 절벽 뒤)도 바위
-    for x in range(cx0 - 2, O):
+    for x in range(cx0 - 2, O - 1 + int(round((_wv[y] - 0.5) * 3))):
         G[y, x] = '^'
 
 # 흙길: 본관 앞 → 서쪽 창고 쪽, 남쪽 경계 쪽, 동쪽 비행기 지역 쪽 (원작 초반 흙길)
@@ -238,14 +248,22 @@ for x, y in [(12, 6), (15, 6), (18, 6), (22, 21), (24, 21), (18, 27), (11, 27), 
 EXTRA = []   # 시작 영토 밖(잠긴 땅)에 원작 자리대로 놓는 것: 비행기 지역
 for t, x, y in [('airplane', 27, 5), ('murlod_hut', 34, 10), ('gold_vein', 36, 3), ('gold_vein', 31, 14), ('gold_vein', 37, 15)]:
     EXTRA.append([t, x + O, y + O, 3_000_000 + len(EXTRA)])
+OB = [o for o in OB if G[o[2], o[1]] not in ('~', 'w')] if OB and isinstance(OB[0], list) else OB
 json.dump({"_note": "make_island1.py — 시작 영토 손 배치 (지도 좌표)", "extra": EXTRA, "buildings": B and [[b[0], b[1] + O, b[2] + O, b[3]] for b in B],
            "obstacles": OB}, open(os.path.join(DATA, 'start_layout_ancients.json'), 'w'), ensure_ascii=False, indent=0)
 
 with open(os.path.join(DATA, 'map_ancients.txt'), 'w') as fp:
     fp.write('\n'.join(''.join(r) for r in G) + '\n')
 
+# 탐험 시간: 원작(9~24시간)은 초반에 너무 길어서, 싼 영토부터 30분·1시간·2시간… 순으로 늘어나게
+_LADDER = ["0:30:00", "1:00:00", "2:00:00", "3:00:00", "4:00:00", "6:00:00", "8:00:00", "10:00:00", "12:00:00",
+           "14:00:00", "16:00:00", "18:00:00", "20:00:00", "22:00:00", "24:00:00"]
+_timed = sorted([t for t in TERR if t[6] not in ("0:00", "0")], key=lambda t: t[4])
+_RANK = {t[0]: i for i, t in enumerate(_timed)}
 terr = []
 for (i, name, (x, y), (w, h), gold, workers, time, gems) in TERR:
+    if i in _RANK:
+        time = _LADDER[min(_RANK[i], len(_LADDER) - 1)]
     terr.append({"id": f"t{i}", "no": i, "name": name, "size": f"{w}x{h}", "gold": gold, "workers": workers,
                  "time": time, "gems": gems, "area": [x + O, y + O, x + w + O, y + h + O], "est": False,
                  "orig": [x, y]})

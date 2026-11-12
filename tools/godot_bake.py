@@ -38,9 +38,22 @@ A = np.zeros((N, N, 3), np.uint8); B = np.zeros((N, N, 3), np.uint8); C = np.zer
 A[..., 0] = (T == '.') * 255; A[..., 1] = sea * 255; A[..., 2] = ((T == 'w') | (T == 'b')) * 255
 B[..., 0] = (T == 'f') * 255; B[..., 1] = (T == '*') * 255; B[..., 2] = (T == '=') * 255
 C[..., 0] = (T == '^') * 255; C[..., 1] = (depth * 255).astype(np.uint8)
-Image.fromarray(A, 'RGB').save(os.path.join(BAKE, 'splat_a.png'))
-Image.fromarray(B, 'RGB').save(os.path.join(BAKE, 'splat_b.png'))
-Image.fromarray(C, 'RGB').save(os.path.join(BAKE, 'splat_c.png'))
+# 칸 1개 = 4텍셀로 키우고 부드럽게 → 경계가 계단(격자)이 아니라 둥근 곡선으로
+UP = 4
+
+
+def _smooth_up(img):
+    out = np.zeros((N * UP, N * UP, 3), np.uint8)
+    for ch in range(3):
+        f = ndimage.zoom(img[..., ch].astype(np.float32) / 255.0, UP, order=1)
+        f = ndimage.gaussian_filter(f, UP * 0.55)
+        out[..., ch] = np.clip(f * 255, 0, 255).astype(np.uint8)
+    return out
+
+
+Image.fromarray(_smooth_up(A), 'RGB').save(os.path.join(BAKE, 'splat_a.png'))
+Image.fromarray(_smooth_up(B), 'RGB').save(os.path.join(BAKE, 'splat_b.png'))
+Image.fromarray(_smooth_up(C), 'RGB').save(os.path.join(BAKE, 'splat_c.png'))
 
 rng = np.random.default_rng(5)
 nz = sum(ndimage.gaussian_filter(rng.random((256, 256)), s, mode='wrap') * w for s, w in ((14, 1.0), (5, 0.5), (2, 0.25)))

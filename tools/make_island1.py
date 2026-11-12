@@ -52,10 +52,22 @@ dist_out = ndimage.distance_transform_edt(~inside)          # 영토 밖 칸: �
 rng = np.random.default_rng(7)
 nz = ndimage.gaussian_filter(rng.random((N, N)), 3.0)
 nz = (nz - nz.min()) / (nz.max() - nz.min())
-land = inside | (dist_out <= 1.0 + nz * 2.6)                 # 영토 둘레 1~3칸 해변
+# 해안선을 네모 대신 구불구불하게: 영토 모양을 크게 뭉갠 뒤 노이즈로 만·곶을 만듦 (모서리는 둥글게)
+nz2 = ndimage.gaussian_filter(np.random.default_rng(23).random((N, N)), 6.0)
+nz2 = (nz2 - nz2.min()) / (nz2.max() - nz2.min())
+soft = ndimage.gaussian_filter(inside.astype(float), 3.2)
+shape = soft + (nz2 - 0.5) * 0.55 + (nz - 0.5) * 0.12 > 0.36
+sx0, sy0, sx1, sy1 = START
+shape[sy0 + O:sy1 + O, sx0 + O:sx1 + O] = True            # 시작 땅은 손으로 그린 그대로
+lab, n_ = ndimage.label(shape)
+if n_ > 1:
+    sz = ndimage.sum(shape, lab, range(1, n_ + 1))
+    shape = lab == (1 + int(np.argmax(sz)))
+land = ndimage.binary_fill_holes(shape)
+inside = inside & land                                     # 영토 칸 중 바다가 된 곳은 물 (짓기 불가)
 G = np.full((N, N), '~', dtype='<U1')
 G[land] = ','
-beach = land & ~inside
+beach = land & (ndimage.distance_transform_edt(land) <= 1.6 + nz * 3.0)
 G[beach] = '.'
 
 # ---------------------------------------------------------------- 잠긴 땅 속 지형 (위키 지도 칸 읽기)

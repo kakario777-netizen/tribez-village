@@ -1708,6 +1708,13 @@ func _tap(p: Vector2) -> void:
 		return
 	# 그려진 모양 기준으로 먼저 (나무 윗부분을 눌러도 나무가 선택되게)
 	var wp := screen_to_world(p)
+	# 오로라를 누르면 퀘스트 목록
+	if not npc.is_empty():
+		var np_: Vector2 = npc["sprite"].position
+		if Rect2(np_.x - 16, np_.y - 46, 32, 48).has_point(wp):
+			Snd.play("click", -6.0)
+			hud.quest_book()
+			return
 	var best_y := -1e9
 	var best_b: Dictionary = {}
 	var best_o: Dictionary = {}

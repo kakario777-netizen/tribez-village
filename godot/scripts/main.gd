@@ -376,9 +376,9 @@ func _build_cliffs() -> void:
 			var edge := not _is_rock(x - 1, y) or not _is_rock(x + 1, y)
 			var t: Texture2D = null
 			var ww := 0.0
-			if edge:
-				t = rs; ww = Data.T * 1.5
-			elif _h01(x, y, 7) < 0.16 and _is_rock(x - 1, y - 1) and _is_rock(x + 1, y + 2):
+			if edge and (y % 2 == 0):
+				t = rs; ww = Data.T * 1.7
+			elif not edge and _h01(x, y, 7) < 0.035 and _is_rock(x - 1, y - 1) and _is_rock(x + 1, y + 2) and _is_rock(x - 2, y) and _is_rock(x + 2, y):
 				t = rm; ww = Data.T * 1.7
 			if t == null:
 				continue
@@ -589,7 +589,7 @@ func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
 	for k in r.keys():
 		if int(r[k]) <= 0:
 			continue
-		floaters.append({"pos": Vector2(Data.bx(x, y), Data.by(x, y)), "key": str(k), "n": int(r[k]), "t0": now + i * 0.18, "dx": (i - (r.size() - 1) / 2.0) * 34.0})
+		floaters.append({"pos": Vector2(Data.bx(x, y), Data.by(x, y)), "key": str(k), "n": int(r[k]), "t0": now + i * 0.18, "dx": (i - (r.size() - 1) / 2.0) * 50.0})
 		i += 1
 
 
@@ -609,12 +609,12 @@ func _draw_floaters(c: CanvasItem, now: float) -> void:
 		var pop: float = 1.0 + 0.35 * max(0.0, 1.0 - t / 0.2)
 		var center: Vector2 = at + Vector2(float(f["dx"]), -40.0 - rise)
 		var tex := Spr.tex(str(FX_ICON.get(f["key"], "ui/icon_star")))
-		var sz := 34.0 * pop
+		var sz := 46.0 * pop
 		if tex != null:
 			c.draw_texture_rect(tex, Rect2(center - Vector2(sz, sz) / 2.0, Vector2(sz, sz)), false, Color(1, 1, 1, a))
 		var label := "+%d" % int(f["n"])
-		c.draw_string_outline(font, center + Vector2(-40, 30), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 17, 5, Color(0.15, 0.08, 0.02, a))
-		c.draw_string(font, center + Vector2(-40, 30), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 17, Color(1, 0.96, 0.7, a))
+		c.draw_string_outline(font, center + Vector2(-50, 44), label, HORIZONTAL_ALIGNMENT_CENTER, 100, 26, 7, Color(0.15, 0.08, 0.02, a))
+		c.draw_string(font, center + Vector2(-50, 44), label, HORIZONTAL_ALIGNMENT_CENTER, 100, 26, Color(1, 0.96, 0.7, a))
 		_unscl(c)
 	floaters = keep
 
@@ -1333,8 +1333,8 @@ func _draw_progress_raw(c: CanvasItem, at: Vector2, start: float, end: float) ->
 		fill.set_corner_radius_all(4)
 		c.draw_style_box(fill, Rect2(r.position, Vector2(bw * p, bh)))
 	var label := Data.fmt_time(end - Game.clock)
-	c.draw_string_outline(font, Vector2(at.x - 40, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, 3, Color(0.2, 0.12, 0.04))
-	c.draw_string(font, Vector2(at.x - 40, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, Color.WHITE)
+	c.draw_string_outline(font, Vector2(at.x - 50, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 100, 16, 4, Color(0.2, 0.12, 0.04))
+	c.draw_string(font, Vector2(at.x - 50, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 100, 16, Color.WHITE)
 
 
 ## 주민이 오는 중: 빈 진행바 + 달리는 표시
@@ -1350,8 +1350,8 @@ func _draw_waiting(c: CanvasItem, at: Vector2) -> void:
 	c.draw_style_box(sb, r.grow(1))
 	var dots := ".".repeat(1 + int(Time.get_ticks_msec() / 400) % 3)
 	var label := "일꾼 오는 중" + dots
-	c.draw_string_outline(font, Vector2(at.x - 60, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 120, 12, 3, Color(0.2, 0.12, 0.04))
-	c.draw_string(font, Vector2(at.x - 60, at.y - bh - 4), label, HORIZONTAL_ALIGNMENT_CENTER, 120, 12, Color(1, 0.93, 0.6))
+	c.draw_string_outline(font, Vector2(at.x - 70, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 140, 16, 4, Color(0.2, 0.12, 0.04))
+	c.draw_string(font, Vector2(at.x - 70, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 140, 16, Color(1, 0.93, 0.6))
 
 
 ## 멀리 볼 때는 주민을 안 움직이니 기다리는 일은 바로 시작

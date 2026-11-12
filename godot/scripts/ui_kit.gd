@@ -343,6 +343,17 @@ static func banner(t: String, size: int = 30) -> Control:
 	return l
 
 
+## 한글 줄바꿈: 글자 중간에서 끊기지 않게(띄어쓰기에서만) 글자 사이에 보이지 않는 이음표
+static func kr(t: String) -> String:
+	var out := ""
+	for i in t.length():
+		var ch := t[i]
+		out += ch
+		if i + 1 < t.length() and ch != " " and t[i + 1] != " " and ch != "\n" and t[i + 1] != "\n":
+			out += "\u2060"
+	return out
+
+
 ## 자원 이름 → 아이콘 그림
 const RES_ICON := {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "gems": "gem",
 	"xp": "star", "happiness": "smile", "workers": "worker", "villagers": "worker"}

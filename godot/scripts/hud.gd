@@ -63,6 +63,7 @@ class Bar extends Control:
 	var fraction := 0.0
 	var text := ""
 	var icon := ""
+	var icon_tex: Texture2D = null
 	var col := Color8(150, 226, 70)
 	var col2 := Color8(60, 150, 30)
 	func _draw() -> void:
@@ -84,7 +85,15 @@ class Bar extends Control:
 			draw_style_box(hi, Rect2(rr.position + Vector2(3, 1), Vector2(max(0.0, rr.size.x - 6), rr.size.y * 0.38)))
 		var font := get_theme_default_font()
 		var fs := int(size.y * 0.66)
-		var t := (icon + " " if icon != "" else "") + text
+		var t := text
+		if icon_tex != null:
+			var isz := size.y * 0.9
+			var tw := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var x0 := (size.x - tw - isz - 4) / 2.0
+			draw_texture_rect(icon_tex, Rect2(x0, (size.y - isz) / 2.0, isz, isz), false)
+			draw_string_outline(font, Vector2(x0 + isz + 4, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0.05, 0.03, 0.01, 0.9))
+			draw_string(font, Vector2(x0 + isz + 4, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+			return
 		draw_string_outline(font, Vector2(0, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, 5, Color(0.05, 0.03, 0.01, 0.9))
 		draw_string(font, Vector2(0, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color.WHITE)
 
@@ -238,26 +247,29 @@ func _corner(c: Control, preset: int, margin: int, grow_h: int, grow_v: int) -> 
 func _build_top_left() -> void:
 	var box := K.hbox(0)
 	star = StarBadge.new()
-	star.custom_minimum_size = Vector2(84, 84)
+	star.custom_minimum_size = Vector2(100, 100)
 	star.mouse_filter = Control.MOUSE_FILTER_STOP
 	star.gui_input.connect(func(e): _click(e, func(): show_msg("레벨 %d · 경험치 %d" % [Game.level, Game.xp])))
 	box.add_child(star)
 	var bars := K.vbox(3)
 	xp_bar = Bar.new()
-	xp_bar.custom_minimum_size = Vector2(190, 24)
+	xp_bar.custom_minimum_size = Vector2(230, 34)
 	xp_bar.col = Color8(84, 182, 246)
 	bars.add_child(xp_bar)
 	happy_bar = Bar.new()
-	happy_bar.custom_minimum_size = Vector2(210, 26)
-	happy_bar.icon = "😊"
+	happy_bar.custom_minimum_size = Vector2(230, 34)
+	happy_bar.icon_tex = Spr.tex("ui/icon_smile")
 	happy_bar.col = Color8(250, 196, 64)
 	happy_bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d · 새 집은 (주민 + 늘어날 주민) 이상 필요" % Game.happiness())))
 	bars.add_child(happy_bar)
 	var wp := PanelContainer.new()
 	wp.add_theme_stylebox_override("panel", K.pill_box())
-	workers_lbl = K.shadow_label("👷 1/1", 19)
-	wp.add_child(workers_lbl)
+	var wh := K.hbox(4)
+	wh.add_child(K.icon("worker", 30))
+	workers_lbl = K.shadow_label("1/1", 24)
+	wh.add_child(workers_lbl)
+	wp.add_child(wh)
 	wp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	wp.mouse_filter = Control.MOUSE_FILTER_STOP
 	wp.gui_input.connect(func(e): _click(e, func(): show_msg("주민 %d명 중 %d명 작업 중" % [Game.population(), Game.busy_workers()])))
@@ -421,7 +433,8 @@ func _build_advisor() -> void:
 	var bubble := PanelContainer.new()
 	bubble.add_theme_stylebox_override("panel", K.speech(18))
 	var bv := K.vbox(4)
-	adv_text = K.label("", 19, K.INK_DARK, true)
+	adv_text = K.label("", 22, K.INK_DARK, true)
+	adv_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	adv_text.custom_minimum_size = Vector2(380, 0)
 	bv.add_child(adv_text)
 	var more := K.label("탭해서 계속", 15, Color8(40, 120, 40))
@@ -444,7 +457,7 @@ func _build_advisor() -> void:
 func _build_toast() -> void:
 	toast = PanelContainer.new()
 	toast.add_theme_stylebox_override("panel", K.pill_box())
-	toast_lbl = K.shadow_label("", 20)
+	toast_lbl = K.shadow_label("", 26)
 	toast.add_child(toast_lbl)
 	toast.visible = false
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -480,7 +493,7 @@ func update_hud() -> void:
 	happy_bar.fraction = float(Game.happiness()) / max(1, need)
 	happy_bar.text = "%d / %d" % [Game.happiness(), need]
 	happy_bar.queue_redraw()
-	workers_lbl.text = "👷 %d / %d" % [Game.free_workers(), Game.population()]
+	workers_lbl.text = "%d / %d" % [Game.free_workers(), Game.population()]
 	pills["gems"].text = "%d" % Game.gems
 	pills["gold"].text = "%s" % Data.fmt_num(Game.gold)
 	pills["food"].text = "%d/%d" % [Game.food, Game.capacity()]
@@ -579,7 +592,7 @@ func next_advisor() -> void:
 		var fp := "res://assets/sprites2d/faces/%s.png" % str(PORTRAITS.get(str(q["giver"]), "girl"))
 		if ResourceLoader.exists(fp):
 			adv_portrait.texture = load(fp)
-	adv_text.text = "%s\n\n%s" % [q["desc"], q["title"]]
+	adv_text.text = K.kr("%s\n\n%s" % [q["desc"], q["title"]])
 	var was := advisor.visible
 	advisor.visible = true
 	if not was:
@@ -656,7 +669,14 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.custom_minimum_size = Vector2(w, 0)
 	var v := K.vbox(8)
-	v.add_child(K.banner(title, 26))
+	var trow := K.hbox(0)
+	var lsp := Control.new(); lsp.custom_minimum_size = Vector2(54, 0)
+	trow.add_child(lsp)
+	var bn := K.banner(title, 26)
+	bn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	trow.add_child(bn)
+	trow.add_child(K.close_button(close_dialog, 54))
+	v.add_child(trow)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.custom_minimum_size = Vector2(w - 40, 120)
@@ -666,10 +686,6 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	v.add_child(sc)
 	panel.add_child(v)
 	cc.add_child(panel)
-	var close := K.close_button(close_dialog, 54)
-	panel.add_child(close)
-	close.size_flags_horizontal = Control.SIZE_SHRINK_END
-	close.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_fit(sc, body, vs.y * 0.66)
 	K.pop_in(panel)
 	return body
@@ -896,6 +912,8 @@ func _store_card(d: Dictionary) -> Control:
 	picbox.custom_minimum_size = Vector2(200, 168)
 	picbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var pt := Spr.building(d["id"], 1)
+	if pt != null and not d["implemented"]:
+		pt = null
 	if pt != null:
 		var pic := K.tex_rect(pt, 196, 150)
 		picbox.add_child(pic)
@@ -976,7 +994,7 @@ func quest_dialog(q: Dictionary) -> void:
 	bubble.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var bv := K.vbox(4)
 	bv.add_child(K.label(q["title"], 24, K.GOLD))
-	bv.add_child(K.label(q["desc"], 20, K.INK_DARK, true))
+	bv.add_child(K.label(K.kr(q["desc"]), 22, K.INK_DARK, true))
 	bubble.add_child(bv)
 	head.add_child(bubble)
 	col.add_child(head)
@@ -994,10 +1012,10 @@ func quest_dialog(q: Dictionary) -> void:
 		var pr := Game.step_progress(q, i)
 		var ok := pr >= int(s["count"])
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", K.box2("quest_bar", 118, 18, 18, 18, 14, 8, 16, 8))
-		var h := K.hbox(14)
+		row.add_theme_stylebox_override("panel", K.box2("quest_bar", 118, 18, 18, 18, 8, 6, 16, 6))
+		var h := K.hbox(22)
 		var slot := K.vbox(0)
-		slot.custom_minimum_size = Vector2(84, 78)
+		slot.custom_minimum_size = Vector2(98, 78)
 		slot.add_child(K.tex_rect(_quest_tex(q) if i == 0 else Spr.tex("ui/ic_scroll"), 84, 56))
 		var cnt := K.label("%d/%d" % [min(pr, int(s["count"])), int(s["count"])], 18, K.GREEN_TXT if ok else K.INK_DARK)
 		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1040,9 +1058,10 @@ func _ring_portrait(size: int, giver: String) -> Control:
 	var fp := "res://assets/sprites2d/faces/%s.png" % str(PORTRAITS.get(giver, "girl"))
 	if ResourceLoader.exists(fp):
 		var face := K.tex_rect(load(fp), size, size)
+		face.custom_minimum_size = Vector2.ZERO   # 여백 안쪽에 딱 맞게 (최소 크기 때문에 밀려나지 않게)
 		c.add_child(face)
 		face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		var m := size * 0.075
+		var m := size * 0.085
 		face.offset_left = m; face.offset_top = m; face.offset_right = -m; face.offset_bottom = -m
 	var ring := K.tex_rect(load("res://assets/sprites2d/ui2/portrait_ring.png"), size, size)
 	c.add_child(ring)
@@ -1086,10 +1105,10 @@ func quest_book() -> void:
 	for qid in Game.quest_order:
 		var q: Dictionary = Data.quest_by_id[qid]
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", K.box2("quest_bar", 118, 18, 18, 18, 14, 6, 16, 6))
+		row.add_theme_stylebox_override("panel", K.box2("quest_bar", 118, 18, 18, 18, 8, 6, 16, 6))
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
-		var h := K.hbox(14)
-		h.add_child(K.tex_rect(_quest_tex(q), 84, 60))
+		var h := K.hbox(22)
+		h.add_child(K.tex_rect(_quest_tex(q), 98, 62))
 		var tl := K.label(q["title"], 22, Color.WHITE if q["implemented"] else Color8(190, 200, 210), true)
 		tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		h.add_child(tl)

@@ -352,7 +352,7 @@ func give(r: Dictionary) -> void:
 				if nv3 < stone + v: lost = true
 				stone = max(stone, nv3)
 	if lost:
-		message.emit("📦 창고가 가득 차서 일부 자원을 받지 못했어요")
+		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
 
 func _add_xp(v: int) -> void:
@@ -520,7 +520,7 @@ func _finish_construct(b: Dictionary) -> void:
 	give(def["levels"][0]["reward"])
 	reward_fx.emit(float(b["x"]) + int(def["w"]) / 2.0, float(b["y"]) + int(def["h"]) / 2.0, def["levels"][0]["reward"])
 	Snd.play("reward")
-	message.emit("%s %s 완성!" % [def["emoji"], def["name"]])
+	message.emit("%s 완성!" % def["name"])
 
 
 # ================================================================ 딜(생산·거래)
@@ -560,7 +560,7 @@ func collect(b: Dictionary) -> void:
 			var bd := bdef(b)
 			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, d["reward"])
 			Snd.play("reward")
-			message.emit("%s %s" % [d["emoji"], Data.fmt_res(d["reward"])])
+			pass   # 받은 것은 그 자리에서 아이콘으로 튀어오름
 		var did: String = b["dealId"]
 		b["state"] = "idle"; b["dealId"] = ""
 		_event("dealdone", b["type"], did)
@@ -580,7 +580,7 @@ func collect_tax(b: Dictionary) -> void:
 	reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, t["reward"])
 	Snd.play("coins")
 	b["taxAt"] = clock + float(t["time"])
-	message.emit("💰 " + Data.fmt_res(t["reward"]))
+	pass
 	_event("tax", b["type"])
 
 
@@ -601,7 +601,7 @@ func speed_up_cost(b: Dictionary) -> int:
 func speed_up(b: Dictionary) -> void:
 	var c := speed_up_cost(b)
 	if gems < c:
-		message.emit("💎 보석이 부족해요"); return
+		message.emit("보석이 부족해요"); return
 	gems -= c
 	b["jobStart"] = clock
 	b["jobEnd"] = clock
@@ -632,7 +632,7 @@ func work_obstacle(o: Dictionary) -> bool:
 	if o["type"] == "murlod" and has_chicken():
 		o["state"] = "work"; o["chicken"] = true
 		_begin_job(o, 40.0, 0)
-		message.emit("🐔 자이언트 닭이 머로드를 쫓아가요!")
+		message.emit("자이언트 닭이 머로드를 쫓아가요!")
 		return true
 	pay(_first_cost(o, d))
 	o["state"] = "work"
@@ -705,7 +705,7 @@ func _spawn_murlods() -> void:
 			obstacles[int(o["uid"])] = o
 			_grid_o(o, int(o["uid"]))
 			obstacle_added.emit(int(o["uid"]))
-			message.emit("👹 머로드가 나타났어요! 눌러서 쫓아내세요")
+			message.emit("머로드가 나타났어요! 눌러서 쫓아내세요")
 			Snd.play("whoosh", -4.0)
 			return
 
@@ -753,7 +753,7 @@ func start_explore(t: Dictionary) -> bool:
 	explore = {"tid": t["id"], "uid": EXPLORE_UID, "state": "work"}
 	_begin_job(explore, float(t["time"]), int(t["workers"]))
 	Snd.play("whoosh")
-	message.emit("🧭 %s 탐험을 시작해요" % t["name"])
+	message.emit("%s 탐험을 시작해요" % t["name"])
 	return true
 
 
@@ -763,7 +763,7 @@ func explore_now(t: Dictionary) -> bool:
 	if not territory_adjacent(t):
 		message.emit("연 땅과 맞닿은 영토부터 탐험할 수 있어요"); return false
 	if gems < int(t["gems"]):
-		message.emit("💎 보석이 부족해요"); return false
+		message.emit("보석이 부족해요"); return false
 	gems -= int(t["gems"])
 	if not explore.is_empty() and explore["tid"] == t["id"]:
 		explore = {}
@@ -781,7 +781,7 @@ func _finish_explore() -> void:
 func _unlock(t: Dictionary) -> void:
 	areas.append(t["area"])
 	Snd.play("unlock")
-	message.emit("☀ %s 구름이 걷혔어요!" % t["name"])
+	message.emit("%s 구름이 걷혔어요!" % t["name"])
 	areas_changed.emit()
 	_event("expand", t["id"])
 
@@ -923,7 +923,7 @@ func buy_step(q: Dictionary, i: int) -> bool:
 		message.emit("이 걸음은 보석으로 끝낼 수 없어요"); return false
 	var c := step_gem_cost(q, i)
 	if gems < c:
-		message.emit("💎 보석이 부족해요"); return false
+		message.emit("보석이 부족해요"); return false
 	gems -= c
 	if active_quests.has(q["id"]):
 		active_quests[q["id"]][i] = int(s["count"])

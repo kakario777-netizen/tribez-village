@@ -43,7 +43,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=3
 textures/vram_compression/import_etc2_astc=true
 2d/snap/snap_2d_transforms_to_pixel=false
-environment/defaults/default_clear_color=Color(0.157, 0.588, 0.745, 1)
+environment/defaults/default_clear_color=Color(0.38, 0.5, 0.24, 1)
 anti_aliasing/quality/msaa_2d=0
 
 [autoload]

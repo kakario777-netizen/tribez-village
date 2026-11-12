@@ -385,6 +385,39 @@ func _build_cliffs() -> void:
 			var s := Sprite2D.new()
 			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 3) - 0.5) * 0.3, 0), Data.by(0, y + 1)), ww)
 			_chunk_for(x, y).add_child(s)
+	# 강 다리: 강 폭이 2~3칸이고 양쪽이 땅인 곳 중 섬 가운데 가까운 두 곳
+	var br := Spr.tex("deco/bridge_rope")
+	if br != null:
+		var cands: Array = []
+		for y in range(1, nn - 1):
+			var x := 1
+			while x < nn - 1:
+				if Data.tile(x, y) == "w" and Data.tile(x - 1, y) != "w":
+					var x0 := x
+					while x < nn and Data.tile(x, y) == "w":
+						x += 1
+					var run := x - x0
+					if run >= 2 and run <= 3 and Data.walkable(Data.tile(x0 - 1, y)) and Data.walkable(Data.tile(x, y)) \
+							and Data.tile(x0, y - 1) == "w" and Data.tile(x0, y + 1) == "w":
+						var c := Vector2(nn / 2.0, nn / 2.0)
+						cands.append([Vector2(x0 + run / 2.0, y).distance_to(c), x0, y, run])
+				else:
+					x += 1
+		cands.sort_custom(func(a, b): return a[0] < b[0])
+		var used: Array = []
+		for cd in cands:
+			var far := true
+			for u in used:
+				if abs(u[2] - cd[2]) < 8:
+					far = false
+			if not far:
+				continue
+			used.append(cd)
+			var s := Sprite2D.new()
+			_place_sprite(s, br, Vector2(Data.bx(cd[1] + cd[3] / 2.0, 0), Data.by(0, cd[2] + 1) + 3.0), (cd[3] + 1.2) * Data.T)
+			_chunk_for(cd[1], cd[2]).add_child(s)
+			if used.size() >= 2:
+				break
 	# 폭포 (시작 땅 서쪽 절벽 → 연못)
 	if fall != null:
 		var s := Sprite2D.new()

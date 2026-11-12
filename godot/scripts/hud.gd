@@ -412,11 +412,7 @@ func _build_advisor() -> void:
 	adv_face = Label.new()
 	face_col.add_child(face)
 	var np := PanelContainer.new()
-	var nsb := K.tex_box("nameplate", 30, 22)
-	var nst := nsb as StyleBoxTexture
-	if nst != null:
-		nst.texture_margin_top = 26
-	np.add_theme_stylebox_override("panel", nsb)
+	np.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 14, 2, 14, 4))
 	np.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	adv_name = K.label("오로라", 17, Color.WHITE)
 	np.add_child(adv_name)
@@ -513,34 +509,12 @@ func _portrait_tex(giver: String) -> Texture2D:
 	return Spr.tex("portraits/" + str(PORTRAITS.get(giver, "girl")))
 
 
-func _portrait(size: int, look: int = 1, giver: String = "aurora") -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(size, size)
+func _portrait(size: int, _look: int = 1, giver: String = "aurora") -> Control:
+	var c := _ring_portrait(size, giver)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
-	var bg := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color8(96, 168, 196)
-	sb.set_corner_radius_all(size / 2)
-	bg.add_theme_stylebox_override("panel", sb)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.add_child(bg)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.offset_left = size * 0.1; bg.offset_top = size * 0.1; bg.offset_right = -size * 0.1; bg.offset_bottom = -size * 0.1
-	var pt := _portrait_tex(giver)
-	var face := K.tex_rect(pt if pt != null else Spr.tex("people/villager_%d_idle0" % look), size, size)
-	c.add_child(face)
-	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	face.offset_top = size * 0.08; face.offset_bottom = size * 0.02
-	if pt != null:   # 초상: 원 안에 얼굴이 차도록
-		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		face.offset_left = size * 0.1; face.offset_right = -size * 0.1; face.offset_top = size * 0.06; face.offset_bottom = -size * 0.1
-		face.clip_contents = true
-		face.set_meta("portrait", true)
 	if adv_portrait == null and size == 104:
-		adv_portrait = face
-	var ring := K.tex_rect(Spr.tex("ui/ring"), size, size)
-	c.add_child(ring)
-	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		adv_portrait = c.get_child(0) as TextureRect
+		adv_portrait.set_meta("portrait", true)
 	return c
 
 
@@ -602,10 +576,10 @@ func next_advisor() -> void:
 	var g: Dictionary = Data.givers.get(q["giver"], {})
 	adv_name.text = g.get("name", "오로라")
 	if adv_portrait != null and adv_portrait.has_meta("portrait"):
-		var pt := _portrait_tex(str(q["giver"]))
-		if pt != null:
-			adv_portrait.texture = pt
-	adv_text.text = "%s\n\n📜 %s" % [q["desc"], q["title"]]
+		var fp := "res://assets/sprites2d/faces/%s.png" % str(PORTRAITS.get(str(q["giver"]), "girl"))
+		if ResourceLoader.exists(fp):
+			adv_portrait.texture = load(fp)
+	adv_text.text = "%s\n\n%s" % [q["desc"], q["title"]]
 	var was := advisor.visible
 	advisor.visible = true
 	if not was:
@@ -635,14 +609,29 @@ func on_obstacle_tap(o: Dictionary) -> void:
 	if d["cost"].is_empty() and int(d["workers"]) <= 1:
 		Game.work_obstacle(o)
 		return
-	var dlg := open_dialog("%s %s" % [d["emoji"], d["name"]])
+	var dlg := open_dialog(str(d["name"]), 0.46)
 	var first := not bool(o.get("done1", false))
 	var rw: Dictionary = d["firstReward"] if (first and not d["firstReward"].is_empty()) else d["reward"]
 	if first and float(d["firstTime"]) > 0.0:
 		dlg.add_child(K.label("처음 탐험", 18, K.GOLD))
-	dlg.add_child(K.label("⏱ %s   👷 %d   비용 %s" % [Data.fmt_time(Game._first_time(o, d)), int(d["workers"]), Data.fmt_res(Game._first_cost(o, d))], 20))
-	dlg.add_child(K.label("얻는 것: " + Data.fmt_res(rw), 21))
-	dlg.add_child(_action(d["action"], Game.obstacle_block(o), "teal", _seq(func(): Game.work_obstacle(o), close_dialog)))
+	var pic := Spr.obstacle(str(o["type"]), int(o.get("uid", 0)))
+	var top := K.hbox(18)
+	top.alignment = BoxContainer.ALIGNMENT_CENTER
+	if pic != null:
+		top.add_child(K.tex_rect(pic, 120, 110))
+	var info := K.vbox(6)
+	info.add_child(K.label("비용", 18, K.SUB))
+	var cr := K.res_row(Game._first_cost(o, d), 22)
+	cr.add_child(K.chip("worker", str(int(d["workers"])), 22))
+	cr.add_child(K.chip("hourglass", Data.fmt_time(Game._first_time(o, d)), 22))
+	info.add_child(cr)
+	info.add_child(K.label("얻는 것", 18, K.SUB))
+	info.add_child(K.res_row(rw, 22))
+	top.add_child(info)
+	dlg.add_child(top)
+	var ac := _action(d["action"], Game.obstacle_block(o), "teal", _seq(func(): Game.work_obstacle(o), close_dialog))
+	ac.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	dlg.add_child(ac)
 
 
 # ---------------------------------------------------------------- 창 공통
@@ -1019,7 +1008,13 @@ func quest_dialog(q: Dictionary) -> void:
 		h.add_child(tl)
 		if not ok and q["implemented"]:
 			if s["type"] != "upgrade":
-				h.add_child(K.button("💎%d" % Game.step_gem_cost(q, i), "orange", 18, func(): _buy(q, i)))
+				var gb := K.button("", "orange", 18, func(): _buy(q, i))
+				var gc := K.chip("gem", str(Game.step_gem_cost(q, i)), 22, Color.WHITE, true)
+				gb.add_child(gc)
+				gc.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+				gb.custom_minimum_size = Vector2(110, 52)
+				gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				h.add_child(gb)
 			var fb := K.tex_button2("btn_find", func(): _find(s), 84, 64)
 			fb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(fb)
@@ -1042,31 +1037,17 @@ func _ring_portrait(size: int, giver: String) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(size, size)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color8(110, 176, 200)
-	sb.set_corner_radius_all(size / 2)
-	bg.add_theme_stylebox_override("panel", sb)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.add_child(bg)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var m := size * 0.07
-	bg.offset_left = m; bg.offset_top = m; bg.offset_right = -m; bg.offset_bottom = -m
-	var pt := _portrait_tex(giver)
-	if pt != null:
-		var face := K.tex_rect(pt, size, size)
-		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		face.clip_contents = true
+	var fp := "res://assets/sprites2d/faces/%s.png" % str(PORTRAITS.get(giver, "girl"))
+	if ResourceLoader.exists(fp):
+		var face := K.tex_rect(load(fp), size, size)
 		c.add_child(face)
 		face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var m := size * 0.075
 		face.offset_left = m; face.offset_top = m; face.offset_right = -m; face.offset_bottom = -m
 	var ring := K.tex_rect(load("res://assets/sprites2d/ui2/portrait_ring.png"), size, size)
 	c.add_child(ring)
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
-
-
-## 퀘스트 '찾기': 관련 건물·장애물로 카메라 이동, 짓기 걸음이면 상점 열기
 
 func _find(s: Dictionary) -> void:
 	close_dialog()
@@ -1119,11 +1100,12 @@ func quest_book() -> void:
 
 func quest_done_dialog(q: Dictionary) -> void:
 	var body := open_dialog("퀘스트 완료!", 0.46, true)
-	var t := K.label("🎉 " + q["title"], 24, Color.WHITE)
+	var t := K.label(q["title"], 24, Color.WHITE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(t)
-	var r := K.label("보상  " + Data.fmt_res(q["reward"]), 22, K.GOLD)
-	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var r := K.res_row(q["reward"], 30, Color.WHITE, true)
+	r.alignment = BoxContainer.ALIGNMENT_CENTER
 	body.add_child(r)
 	var cr := CenterContainer.new()
 	cr.add_child(K.button("받기", "green", 22, close_dialog))
@@ -1141,7 +1123,7 @@ func level_up_dialog(lv: int) -> void:
 	var names := PackedStringArray()
 	for d in Data.buildings:
 		if int(d["reqLevel"]) == lv and d["buildable"]:
-			names.append("%s %s%s" % [d["emoji"], d["name"], "" if d["implemented"] else "🚧"])
+			names.append(str(d["name"]))
 	if names.size() > 0:
 		var a := K.label("새로 열린 건물", 18, K.GOLD)
 		a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1153,7 +1135,7 @@ func level_up_dialog(lv: int) -> void:
 	for d in Data.buildings:
 		for dl in d["deals"]:
 			if int(dl["reqLevel"]) == lv:
-				deals.append("%s %s: %s" % [dl["emoji"], d["name"], dl["name"]])
+				deals.append("%s: %s" % [d["name"], dl["name"]])
 	if deals.size() > 0:
 		var c := K.label("\n".join(deals), 19, Color.WHITE, true)
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1165,39 +1147,45 @@ func level_up_dialog(lv: int) -> void:
 
 # ---------------------------------------------------------------- 기타 창
 func island_dialog() -> void:
-	var body := open_dialog("🗺 섬 지도")
+	var body := open_dialog("섬 지도", 0.5)
 	for isl in Data.islands:
 		var here: bool = isl.get("id", "") == "ancients"
-		body.add_child(_action("%s %s%s" % ["📍" if here else "🏝", isl.get("name", ""), "  (지금 섬)" if here else ""],
+		body.add_child(_action("%s%s" % [isl.get("name", ""), "  (지금 섬)" if here else ""],
 			"" if isl.get("implemented", false) else "아직 갈 수 없어요", "teal" if here else "gray", close_dialog))
 
 
 func expansion_dialog(t: Dictionary) -> void:
-	var body := open_dialog("🗺 영토 확장", 0.5)
+	var body := open_dialog("영토 확장", 0.5)
 	if t.is_empty():
-		body.add_child(K.label("☁ 아직 구름에 가려진 땅이에요", 22))
+		body.add_child(K.label("아직 구름에 가려진 땅이에요", 22))
 		return
-	body.add_child(K.label("🪧 %s  (%s)" % [t["name"], t["size"]], 26))
+	var tn := K.label("%s  (%s)" % [t["name"], t["size"]], 26)
+	tn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(tn)
 	var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
 	if exploring:
 		var left := "일꾼이 가는 중" if Game.is_waiting(Game.explore) else Data.fmt_time(float(Game.explore["jobEnd"]) - Game.clock) + " 남음"
-		body.add_child(K.label("🧭 탐험 중 · " + left, 21, Color8(255, 206, 120)))
+		body.add_child(K.chip("magnifier", "탐험 중 · " + left, 21, K.GOLD))
 	else:
-		body.add_child(K.label("🪙 %s   👷 %d   ⏱ %s" % [Data.fmt_num(t["gold"]), int(t["workers"]), Data.fmt_time(t["time"])], 21))
+		var er := K.res_row({"gold": int(t["gold"])}, 22)
+		er.alignment = BoxContainer.ALIGNMENT_CENTER
+		er.add_child(K.chip("worker", str(int(t["workers"])), 22))
+		er.add_child(K.chip("hourglass", Data.fmt_time(t["time"]), 22))
+		body.add_child(er)
 		body.add_child(_action("탐험하기", Game.explore_block(t), "green", _seq(func(): Game.start_explore(t), close_dialog)))
 	var gem_block := ""
 	if not Game.territory_adjacent(t):
 		gem_block = "연 땅과 맞닿은 영토부터 탐험할 수 있어요"
 	elif Game.gems < int(t["gems"]):
 		gem_block = "보석 %d개 필요" % int(t["gems"])
-	body.add_child(_action("바로 열기 💎%d" % int(t["gems"]), gem_block, "orange", _seq(func(): Game.explore_now(t), close_dialog)))
+	body.add_child(_action("바로 열기  보석 %d" % int(t["gems"]), gem_block, "orange", _seq(func(): Game.explore_now(t), close_dialog)))
 
 
 func progress_dialog() -> void:
-	var body := open_dialog("🛠 개발 현황")
+	var body := open_dialog("개발 현황")
 	for f in Data.features:
 		var ok: bool = f.get("implemented", false)
-		body.add_child(K.label("%s %s %s" % ["✅" if ok else "🚧", f.get("emoji", ""), f.get("name", "")], 19, K.GREEN_TXT if ok else K.SUB))
+		body.add_child(K.label("%s  %s" % ["완료" if ok else "준비 중", f.get("name", "")], 19, K.GREEN_TXT if ok else K.SUB))
 	body.add_child(_section("자원"))
 	var parts := PackedStringArray()
 	for r in Data.resources:

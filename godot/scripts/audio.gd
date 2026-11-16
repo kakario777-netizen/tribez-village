@@ -2,7 +2,9 @@ extends Node
 ## 배경음악·환경음·효과음 (자동 로드 이름: Snd). 음원은 전부 무료(CC0) — assets/audio/CREDITS.txt
 ## 설정(배경음악/효과음 켜기)은 user://settings.cfg 에 따로 저장
 
-const MUSIC := ["happy_african_village", "forest_frolic", "west_in_africa", "ambient_bongos", "le_grand_village"]
+## 시작할 때 인트로 한 번 → 그다음부터는 마을 배경음악만 계속 반복 (둘 다 Suno로 만든 곡)
+const INTRO := "intro_sunrise"
+const MUSIC := ["bgm_village"]
 const MUSIC_DB := -9.0
 const AMB_DB := -26.0   # 새소리·휘파람 거슬려서 크게 줄임(고음도 깎아 둠)
 const POOL := 10
@@ -34,11 +36,7 @@ func _ready() -> void:
 		_pool.append(p)
 	if DisplayServer.get_name() == "headless":
 		return
-	_order = MUSIC.duplicate()
-	_order.shuffle()
-	# 첫 곡은 원작처럼 밝은 마을 곡으로
-	_order.erase("happy_african_village")
-	_order.push_front("happy_african_village")
+	_order = [INTRO] + MUSIC
 	_apply()
 
 
@@ -53,7 +51,9 @@ func _stream(path: String) -> AudioStream:
 func _next_track() -> void:
 	if not music_on or _order.is_empty():
 		return
-	_track = (_track + 1) % _order.size()
+	_track = _track + 1
+	if _track >= _order.size():
+		_track = 1 if _order.size() > 1 else 0   # 인트로는 처음 한 번만
 	var s := _stream("res://assets/audio/music/%s.ogg" % _order[_track])
 	if s == null:
 		return

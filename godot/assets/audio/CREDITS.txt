@@ -1,7 +1,5 @@
 배경음악·효과음 출처 (모두 무료 · CC0 퍼블릭 도메인)
-- John Bartmann — Happy African Village, West in Africa (CC0, freemusicarchive / chosic)
-- Komiku — Le Grand Village (CC0)
-- FreePD.com — Forest Frolic Loop, Ambient Bongos (퍼블릭 도메인)
+- 인트로 "Sunrise Adventure", 배경음악 "Tropical Village BGM" — 사용자가 Suno(유료)로 직접 만든 곡
 - qubodup (freesound) — bird water whistle (CC0)
 - Kenney (kenney.nl) — RPG Audio, Impact Sounds, Music Jingles(Steel), Interface Sounds (CC0)
 모음 출처: github.com/SoundSafari/CC0-1.0-Music, github.com/lavenderdotpet/CC0-Public-Domain-Sounds, github.com/Calinou/kenney-interface-sounds

@@ -5,7 +5,8 @@ extends Node
 
 const PACK := "user://update.pck"
 const CFG := "user://update.cfg"
-const BASE := "https://raw.githubusercontent.com/kakario777-netizen/art-lab/tribez-update/"   # 공개 저장소(비공개 게임 저장소는 앱이 못 받음)
+## 업데이트 파일은 공개 릴리스 저장소(tribez-village-release)의 최신 릴리스에서 받음 (코드 저장소는 비공개, 토큰 없음)
+const BASE := "https://github.com/kakario777-netizen/tribez-village-release/releases/latest/download/"
 
 signal checked(latest: int)          # 새 버전 번호 (없으면 0)
 signal progress(done: int, total: int)
@@ -63,6 +64,7 @@ func _ready() -> void:
 	_http.timeout = 30.0
 	add_child(_http)
 	_http.request_completed.connect(_on_done)
+	_http.max_redirects = 8   # 릴리스 파일 주소는 다른 주소로 넘겨줌
 
 
 func check() -> void:

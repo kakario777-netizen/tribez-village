@@ -164,6 +164,8 @@ static func label(t: String, size: int = 20, color: Color = INK, wrap: bool = fa
 	l.add_theme_color_override("font_color", color)
 	# 어두운 창 위 밝은 글씨는 원작처럼 얇은 그림자
 	if color.get_luminance() > 0.5:
+		l.add_theme_color_override("font_outline_color", Color8(52, 30, 10, 220))
+		l.add_theme_constant_override("outline_size", max(3, int(size / 6.0)))
 		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
 		l.add_theme_constant_override("shadow_offset_x", 0)
 		l.add_theme_constant_override("shadow_offset_y", 2)
@@ -204,6 +206,7 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.custom_minimum_size = Vector2(max(120.0, size * 5.5), max(50.0, size * 2.5))
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_click_sfx)
+	press_fx(b)
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	return b
@@ -260,6 +263,7 @@ static func square(icon_: Variant, size: int = 60, cb: Callable = Callable(), fo
 		cl.offset_bottom = -m * 0.12
 		b.set_meta("caption", cl)
 	b.pressed.connect(_click_sfx)
+	press_fx(b)
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	return b
@@ -286,8 +290,40 @@ static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.size_flags_vertical = Control.SIZE_SHRINK_END
 	b.pressed.connect(_click_sfx)
+	press_fx(b)
 	b.pressed.connect(cb)
 	return b
+
+
+## 누르면 살짝 눌렸다가 손을 떼면 통 튀어 오름 (원작 버튼 느낌)
+static func press_fx(b: BaseButton) -> void:
+	b.button_down.connect(func():
+		b.pivot_offset = b.size / 2.0
+		var tw := b.create_tween()
+		tw.tween_property(b, "scale", Vector2(0.9, 0.9), 0.06))
+	b.button_up.connect(func():
+		b.pivot_offset = b.size / 2.0
+		var tw := b.create_tween()
+		tw.tween_property(b, "scale", Vector2(1.06, 1.06), 0.08).set_ease(Tween.EASE_OUT)
+		tw.tween_property(b, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
+
+
+## 숫자나 아이콘이 한 번 톡 커졌다 돌아옴
+static func pulse(c: CanvasItem, amount: float = 1.25) -> void:
+	if not is_instance_valid(c):
+		return
+	if c is Control:
+		(c as Control).pivot_offset = (c as Control).size / 2.0
+	var old: Variant = c.get_meta("pt", null)
+	if old is Tween and (old as Tween).is_valid() and (old as Tween).is_running():
+		(old as Tween).kill()
+		c.scale = c.get_meta("base_scale", c.scale)
+	var base: Vector2 = c.scale
+	c.set_meta("base_scale", base)
+	var tw := c.create_tween()
+	c.set_meta("pt", tw)
+	tw.tween_property(c, "scale", base * amount, 0.07)
+	tw.tween_property(c, "scale", base, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 static func _click_sfx() -> void:
@@ -308,6 +344,7 @@ static func tex_button(name: String, cb: Callable, size: int = 52) -> TextureBut
 	b.pressed.connect(cb)
 	b.button_down.connect(func(): b.modulate = Color(0.8, 0.8, 0.8))
 	b.button_up.connect(func(): b.modulate = Color.WHITE)
+	press_fx(b)
 	return b
 
 
@@ -331,6 +368,7 @@ static func tex_button2(name: String, cb: Callable, w: float, h: float) -> Textu
 	b.pressed.connect(cb)
 	b.button_down.connect(func(): b.modulate = Color(0.8, 0.8, 0.8))
 	b.button_up.connect(func(): b.modulate = Color.WHITE)
+	press_fx(b)
 	return b
 
 

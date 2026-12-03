@@ -13,6 +13,10 @@ var xp_bar: Bar
 var happy_bar: Bar
 var workers_lbl: Label
 var pills: Dictionary = {}
+var pill_icons: Dictionary = {}     # 자원 → 위쪽 칸 아이콘 (날아가는 아이콘의 도착점)
+var shown: Dictionary = {}          # 화면에 보이는 숫자 (실제 값으로 차르르 올라감)
+var hold_until: Dictionary = {}     # 아이콘이 도착할 때까지 숫자를 붙잡아 둠
+var fx_layer: Control
 var quest_col: VBoxContainer
 var zoom_btn: Button
 var speed_btn: Button
@@ -118,7 +122,8 @@ func _ready() -> void:
 	Updater.finished.connect(_on_update_finished)
 	get_tree().create_timer(5.0).timeout.connect(func():
 		Updater.mark_ok()
-		Updater.check())
+		if not "--shot" in " ".join(OS.get_cmdline_user_args()):   # 화면 찍기 확인 중엔 업데이트 창 안 띄움
+			Updater.check())
 	_build_top_left()
 	_build_top_right()
 	_build_quest_column()
@@ -136,6 +141,11 @@ func _ready() -> void:
 	Game.quest_done.connect(func(qid): quest_done_dialog(Data.quest_by_id[qid]))
 	Game.level_up.connect(level_up_dialog)
 	Game.world_reset.connect(_on_world_reset)
+	Game.reward_fx.connect(_fly_rewards)
+	fx_layer = Control.new()
+	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fx_layer)
+	fx_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	update_hud()
 
 
@@ -336,7 +346,9 @@ func _build_top_right() -> void:
 		p.add_theme_stylebox_override("panel", K.res_box())
 		p.custom_minimum_size = Vector2(0, 64)
 		var h := K.hbox(10)
-		h.add_child(K.icon(spec[1], 42))
+		var ic := K.icon(spec[1], 42)
+		h.add_child(ic)
+		pill_icons[k] = ic
 		var l := K.shadow_label("0", 22)
 		l.custom_minimum_size = Vector2(70, 0)
 		h.add_child(l)
@@ -494,11 +506,11 @@ func update_hud() -> void:
 	happy_bar.text = "%d / %d" % [Game.happiness(), need]
 	happy_bar.queue_redraw()
 	workers_lbl.text = "%d / %d" % [Game.free_workers(), Game.population()]
-	pills["gems"].text = "%d" % Game.gems
-	pills["gold"].text = "%s" % Data.fmt_num(Game.gold)
-	pills["food"].text = "%d/%d" % [Game.food, Game.capacity()]
-	pills["wood"].text = "%d/%d" % [Game.wood, Game.capacity()]
-	pills["stone"].text = "%d/%d" % [Game.stone, Game.capacity()]
+	pills["gems"].text = "%d" % _shown("gems", Game.gems)
+	pills["gold"].text = "%s" % Data.fmt_num(_shown("gold", Game.gold))
+	pills["food"].text = "%d/%d" % [_shown("food", Game.food), Game.capacity()]
+	pills["wood"].text = "%d/%d" % [_shown("wood", Game.wood), Game.capacity()]
+	pills["stone"].text = "%d/%d" % [_shown("stone", Game.stone), Game.capacity()]
 	K.set_caption(speed_btn, "x%d" % Game.speed)
 	K.set_caption(zoom_btn, "%d%%" % int(round(island.cam.zoom.x * 100)))
 	var sig := ",".join(PackedStringArray(Game.quest_order))
@@ -511,6 +523,105 @@ func update_hud() -> void:
 				advisor_queue.append(Data.quest_by_id[qid])
 		if not advisor.visible and not advisor_queue.is_empty() and dialog_layer.get_child_count() == 0:
 			next_advisor()
+
+
+## 보이는 숫자를 실제 값 쪽으로 몇 번에 나눠 올림 (줄어들 땐 바로)
+func _shown(k: String, real: int) -> int:
+	if not shown.has(k) or real < int(shown[k]):
+		shown[k] = real
+		return real
+	if Time.get_ticks_msec() < int(hold_until.get(k, 0)):
+		return int(shown[k])
+	var cur: int = int(shown[k])
+	if cur < real:
+		cur += max(1, int(ceil((real - cur) * 0.35)))
+		shown[k] = min(cur, real)
+	return int(shown[k])
+
+
+## 받은 자원 아이콘이 건물에서 위쪽 칸으로 날아가 꽂힘 (원작 느낌)
+func _fly_rewards(x: float, y: float, r: Dictionary) -> void:
+	if island == null:
+		return
+	var wp := Vector2(Data.bx(x, y), Data.by(x, y))
+	var from: Vector2 = island.get_viewport().get_canvas_transform() * wp + Vector2(0, -60)
+	var i := 0
+	for k in r.keys():
+		var key := str(k)
+		var n := int(r[k])
+		if n <= 0:
+			continue
+		var target: Control = pill_icons.get(key, null)
+		if key == "xp":
+			target = star
+		if target == null or not is_instance_valid(target):
+			continue
+		var cnt: int = clamp(int(ceil(n / 5.0)), 2, 6)
+		var delay := 0.45 + i * 0.12
+		var fly_t := 0.55
+		hold_until[key] = Time.get_ticks_msec() + int((delay + fly_t + 0.05 * cnt) * 1000.0)
+		var tex: Texture2D = Spr.tex("ui/icon_" + K.icon_for(key))
+		for j in cnt:
+			_fly_one(tex, from + Vector2(randf_range(-36, 36), randf_range(-20, 20)), target, delay + j * 0.05, fly_t, j == 0)
+		i += 1
+
+
+func _fly_one(tex: Texture2D, from: Vector2, target: Control, delay: float, dur: float, first: bool) -> void:
+	if tex == null:
+		return
+	var r := TextureRect.new()
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.size = Vector2(44, 44)
+	r.pivot_offset = r.size / 2.0
+	r.position = from - r.size / 2.0
+	r.modulate.a = 0.0
+	fx_layer.add_child(r)
+	var tw := r.create_tween()
+	tw.tween_interval(delay)
+	tw.tween_property(r, "modulate:a", 1.0, 0.05)
+	# 위로 살짝 튀었다가 곡선으로 날아감
+	var mid := from + Vector2(randf_range(-80, 80), -90)
+	tw.tween_method(func(t: float):
+		if not is_instance_valid(target):
+			return
+		var to: Vector2 = target.get_global_rect().get_center()
+		var p := from.lerp(mid, t).lerp(mid.lerp(to, t), t)
+		r.position = p - r.size / 2.0
+		r.scale = Vector2.ONE * lerpf(1.15, 0.7, t), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		if is_instance_valid(target):
+			K.pulse(target, 1.3)
+		if first:
+			Snd.play("click", -10.0, 0.1)
+		r.queue_free())
+
+
+## 레벨업: 별이 사방으로 터져 나감
+func _star_burst(center: Vector2) -> void:
+	var tex: Texture2D = Spr.tex("ui/icon_star")
+	if tex == null:
+		return
+	for j in 14:
+		var r := TextureRect.new()
+		r.texture = tex
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sz := randf_range(30, 56)
+		r.size = Vector2(sz, sz)
+		r.pivot_offset = r.size / 2.0
+		r.position = center - r.size / 2.0
+		fx_layer.add_child(r)
+		var ang := TAU * j / 14.0 + randf_range(-0.2, 0.2)
+		var dist := randf_range(180, 320)
+		var tw := r.create_tween().set_parallel(true)
+		tw.tween_property(r, "position", center + Vector2.from_angle(ang) * dist - r.size / 2.0, 0.8).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		tw.tween_property(r, "rotation", randf_range(-3.0, 3.0), 0.8)
+		tw.tween_property(r, "modulate:a", 0.0, 0.35).set_delay(0.5)
+		tw.chain().tween_callback(r.queue_free)
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
@@ -657,6 +768,8 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	dim.color = Color(0, 0, 0, 0.45)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	dialog_layer.add_child(dim)
+	dim.self_modulate.a = 0.0
+	dim.create_tween().tween_property(dim, "self_modulate:a", 1.0, 0.15)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.gui_input.connect(func(e): _click(e, close_dialog))
 	var cc := CenterContainer.new()
@@ -1139,6 +1252,11 @@ func level_up_dialog(lv: int) -> void:
 	st.custom_minimum_size = Vector2(120, 120)
 	cs.add_child(st)
 	body.add_child(cs)
+	K.pulse(star, 1.4)
+	get_tree().create_timer(0.3).timeout.connect(func():
+		if is_instance_valid(st):
+			_star_burst(st.get_global_rect().get_center())
+			K.pulse(st, 1.35))
 	var names := PackedStringArray()
 	for d in Data.buildings:
 		if int(d["reqLevel"]) == lv and d["buildable"]:

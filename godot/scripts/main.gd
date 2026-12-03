@@ -61,6 +61,8 @@ var zoom_max := 2.4
 var shot_path := ""
 var shot_zoom := ""
 var shot_ui := ""
+var shot_ms := 0          # --shotms=N: 창을 띄운 뒤 N밀리초 지나서 찍기 (연출 확인용)
+var _ui_at := 0
 var autoquit := -1
 var frame := 0
 var last_view := Rect2()
@@ -82,6 +84,8 @@ func _ready() -> void:
 			autoquit = int(a.substr(11))
 		elif a.begins_with("--zoom="):
 			shot_zoom = a.substr(7)
+		elif a.begins_with("--shotms="):
+			shot_ms = int(a.substr(9))
 		elif a.begins_with("--ui="):
 			shot_ui = a.substr(5)
 	font = load("res://assets/fonts/Jua-Regular.ttf")
@@ -577,11 +581,47 @@ func _make_obstacle(o: Dictionary) -> void:
 		var small := 0.6 if o["type"] in ["grass", "stone", "stump", "chest", "chest_jamboa"] else 1.0
 		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), int(d["w"]) * Data.T * small)
 	s.set_meta("otype", o["type"])
+	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
 		_add_glow(s, t)
 	_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
 	_update_glow(o)
+
+
+var _sway_mat: ShaderMaterial
+
+
+## 나무·덤불·풀은 바람에 살랑 (그림은 그대로, 위쪽만 살짝 기울어짐)
+func _maybe_sway(s: Sprite2D, otype: String) -> void:
+	if not ("tree" in otype or "palm" in otype or "bush" in otype or otype == "grass"):
+		return
+	if _sway_mat == null:
+		_sway_mat = ShaderMaterial.new()
+		_sway_mat.shader = load("res://shaders/sway.gdshader")
+	s.material = _sway_mat
+
+
+## 건물이 통 튀듯 눌렸다 늘어남 (아래 가운데 기준)
+func bounce(s: Node2D) -> void:
+	if not is_instance_valid(s):
+		return
+	_stop_bounce(s)
+	var base: Vector2 = s.scale
+	s.set_meta("base_scale", base)
+	var tw := s.create_tween()
+	s.set_meta("bt", tw)
+	tw.tween_property(s, "scale", Vector2(base.x * 1.1, base.y * 0.88), 0.08)
+	tw.tween_property(s, "scale", Vector2(base.x * 0.95, base.y * 1.07), 0.1)
+	tw.tween_property(s, "scale", base, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 튀는 중이면 멈추고 원래 크기로
+func _stop_bounce(s: Node2D) -> void:
+	var old: Variant = s.get_meta("bt", null)
+	if old is Tween and (old as Tween).is_valid() and (old as Tween).is_running():
+		(old as Tween).kill()
+		s.scale = s.get_meta("base_scale", s.scale)
 
 
 var _glow_mat: ShaderMaterial
@@ -637,6 +677,9 @@ const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon
 
 
 func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
+	var bb := Game.building_at(int(floor(x)), int(floor(y)))
+	if not bb.is_empty() and b_sprites.has(int(bb["uid"])):
+		bounce(b_sprites[int(bb["uid"])])
 	var i := 0
 	var now := Time.get_ticks_msec() / 1000.0
 	for k in r.keys():
@@ -683,6 +726,8 @@ func _on_building_added(uid: int) -> void:
 	var b := Game.building_by_uid(uid)
 	if not b.is_empty():
 		_make_building(b)
+		if b_sprites.has(uid):
+			bounce(b_sprites[uid])
 
 
 func _on_obstacle_removed(uid: int) -> void:
@@ -772,8 +817,10 @@ func _sync_buildings() -> void:
 			var d := Game.bdef(b)
 			var x := int(b["x"]); var y := int(b["y"])
 			var w := int(d["w"]); var h := int(d["h"])
+			_stop_bounce(s)
 			_place_footprint(s, t, x, y, w, h, w * Data.T)
 			s.set_meta("tex", t)
+			bounce(s)
 
 
 func _build_overview() -> void:
@@ -1994,8 +2041,10 @@ func _process(delta: float) -> void:
 	overlay.visible = not far
 	overlay.queue_redraw()
 	if shot_ui != "" and frame == 20:
+		_ui_at = Time.get_ticks_msec()
 		_shot_ui()
-	if shot_path != "" and frame == 60:
+	if shot_path != "" and ((shot_ms == 0 and frame == 60) or (shot_ms > 0 and _ui_at > 0 and Time.get_ticks_msec() - _ui_at >= shot_ms)):
+		shot_ms = -1
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(shot_path)
 		print("SHOT_SAVED ", shot_path)
@@ -2028,6 +2077,13 @@ func _shot_ui() -> void:
 			hud.quest_book()
 		"island":
 			hud.island_dialog()
+		"fx":   # 보상 연출 확인용: 본채에서 자원이 날아감
+			for b in Game.buildings:
+				if b["type"] == "main":
+					var d := Game.bdef(b)
+					Game.reward_fx.emit(float(b["x"]) + int(d["w"]) / 2.0, float(b["y"]) + int(d["h"]) / 2.0, {"gold": 40, "wood": 10, "xp": 15})
+		"levelup":
+			hud.level_up_dialog(2)
 		"settings":
 			hud.settings_dialog()
 		"progress":

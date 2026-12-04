@@ -409,10 +409,7 @@ func _build_build_bar() -> void:
 	var hl := K.label("끌거나 탭해서 옮기세요", 19)
 	hl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(hl)
-	var hide_t := CheckButton.new()
-	hide_t.text = "건물 숨기기"
-	hide_t.add_theme_font_size_override("font_size", 19)
-	hide_t.add_theme_color_override("font_color", K.INK)
+	var hide_t := K.toggle("건물 숨기기", 19)
 	hide_t.focus_mode = Control.FOCUS_NONE
 	hide_t.toggled.connect(func(on): island.set_hide_buildings(on))
 	build_bar.visibility_changed.connect(func(): hide_t.set_pressed_no_signal(false))
@@ -831,9 +828,11 @@ func _section(t: String) -> Label:
 
 
 ## 막힌 이유가 있으면 회색 버튼 + 이유, 없으면 누를 수 있는 버튼
-func _action(t: String, block: String, kind: String, cb: Callable, size: int = 20) -> Control:
+func _action(t: String, block: String, kind: String, cb: Callable, size: int = 20, show_block: bool = true) -> Control:
 	if block == "":
 		return K.button(t, kind, size, cb)
+	if not show_block:
+		return K.button(t, "gray", size, func(): show_msg(block))
 	var v := K.vbox(2)
 	v.add_child(K.button(t, "gray", size, func(): show_msg(block)))
 	var l := K.label(block, 17, K.RED_TXT, true)
@@ -900,8 +899,13 @@ func building_dialog(b: Dictionary) -> void:
 		if int(l2["capacity"]) > 0:
 			info2.add_child(K.label("저장 용량 %d" % int(l2["capacity"]), 18, Color8(255, 230, 190)))
 		info2.add_child(K.res_row(rw2, 18, Color8(255, 230, 190), true))
+		var ub := Game.upgrade_block(b)
+		if ub != "":   # 막힌 이유는 빨간 띠 위에서도 읽히게 밝은 글씨로, 띠 폭 전체에
+			info2.add_child(K.label(K.kr("필요: " + ub), 20, Color8(255, 236, 170), true))
 		row2.add_child(info2)
-		row2.add_child(_action("업그레이드", Game.upgrade_block(b), "orange", _seq(func(): Game.upgrade(b), close_dialog), 22))
+		var ubtn := _action("업그레이드", ub, "orange", _seq(func(): Game.upgrade(b), close_dialog), 22, false)
+		ubtn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row2.add_child(ubtn)
 		band.add_child(row2)
 		body.add_child(band)
 	elif lv >= d["levels"].size() and lv > 0:
@@ -1340,17 +1344,11 @@ func settings_dialog() -> void:
 		row.add_child(K.button("x%d" % sp, "orange" if Game.speed == sp else "brown", 20, func(): _set_speed(sp)))
 	body.add_child(row)
 	body.add_child(_section("화면"))
-	var zt := CheckButton.new()
-	zt.text = "화면 크기 고정 끄기 (기본: 130~240% 사이로 고정)"
-	zt.add_theme_font_size_override("font_size", 20)
-	zt.add_theme_color_override("font_color", K.INK)
+	var zt := K.toggle("화면 크기 고정 끄기 (기본: 130~240% 사이로 고정)", 20)
 	zt.button_pressed = Game.allow_max_zoom
 	zt.toggled.connect(_set_max_zoom)
 	body.add_child(zt)
-	var ft := CheckButton.new()
-	ft.text = "완전 전체화면 (상태바·아래 버튼 줄 숨김)"
-	ft.add_theme_font_size_override("font_size", 20)
-	ft.add_theme_color_override("font_color", K.INK)
+	var ft := K.toggle("완전 전체화면 (상태바·아래 버튼 줄 숨김)", 20)
 	ft.button_pressed = _cfg_get("display", "fullscreen", true)
 	ft.toggled.connect(_set_fullscreen)
 	body.add_child(ft)
@@ -1374,11 +1372,8 @@ func settings_dialog() -> void:
 		Updater.check()))
 	body.add_child(ur)
 	body.add_child(_section("소리"))
-	for spec in [["배경음악 (무료 CC0 음원)", Snd.music_on, "music"], ["효과음", Snd.sfx_on, "sfx"]]:
-		var t := CheckButton.new()
-		t.text = spec[0]
-		t.add_theme_font_size_override("font_size", 20)
-		t.add_theme_color_override("font_color", K.INK)
+	for spec in [["배경음악", Snd.music_on, "music"], ["효과음", Snd.sfx_on, "sfx"]]:
+		var t := K.toggle(spec[0], 20)
 		t.button_pressed = spec[1]
 		if spec[2] == "music":
 			t.toggled.connect(Snd.set_music)

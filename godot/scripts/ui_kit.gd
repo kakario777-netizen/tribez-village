@@ -157,9 +157,23 @@ static func tex_rect(t: Texture2D, w: float, h: float) -> TextureRect:
 	return r
 
 
+## 글자 크기 단계: 폰에서 작게 보이던 작은 글씨를 한 단계씩 키움 (제목·큰 숫자는 그대로)
+static func fs(size: int) -> int:
+	if size <= 19:
+		return 22
+	if size <= 21:
+		return 24
+	if size <= 23:
+		return 26
+	if size <= 25:
+		return 28
+	return size
+
+
 static func label(t: String, size: int = 20, color: Color = INK, wrap: bool = false) -> Label:
 	var l := Label.new()
 	l.text = t
+	size = fs(size)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	# 어두운 창 위 밝은 글씨는 원작처럼 얇은 그림자
@@ -185,7 +199,9 @@ static func shadow_label(t: String, size: int = 20, color: Color = Color.WHITE) 
 static func button(t: String, kind: String = "teal", size: int = 20, cb: Callable = Callable()) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_font_size_override("font_size", fs(size))
+	b.add_theme_color_override("font_outline_color", Color8(40, 24, 8, 200))
+	b.add_theme_constant_override("outline_size", max(3, int(fs(size) / 7.0)))
 	b.add_theme_color_override("font_color", Color.WHITE)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color(1, 1, 0.88))
@@ -293,6 +309,17 @@ static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	press_fx(b)
 	b.pressed.connect(cb)
 	return b
+
+
+## 켜고 끄는 스위치: 켜져 있어도 글자가 하얗게 바뀌지 않게 모든 상태 글자색을 진한 갈색으로
+static func toggle(t: String, size: int = 20) -> CheckButton:
+	var c := CheckButton.new()
+	c.text = t
+	c.focus_mode = Control.FOCUS_NONE
+	c.add_theme_font_size_override("font_size", fs(size))
+	for k in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+		c.add_theme_color_override(k, INK)
+	return c
 
 
 ## 누르면 살짝 눌렸다가 손을 떼면 통 튀어 오름 (원작 버튼 느낌)

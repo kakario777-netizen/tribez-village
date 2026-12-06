@@ -52,7 +52,7 @@ void fragment() {
 		// 아주 먼 미탐험 땅만 구름
 		float cloud = smoothstep(8.0, 12.0, d + (wisp - 0.5) * 2.4) * landm;
 		vec3 fogc = mix(vec3(0.82, 0.87, 0.93), vec3(0.98, 0.99, 1.0), smoothstep(0.2, 0.85, wisp));
-		vec3 c = mix(vec3(0.05, 0.07, 0.04), fogc, cloud);
-		COLOR = vec4(c, max(dark * 0.42, cloud * 0.9));
+		// 흰 구름은 쓰지 않음 (사용자: 하얀 건 싫음) → 멀수록 조금 더 어둡게만
+		COLOR = vec4(vec3(0.04, 0.06, 0.03), dark * 0.38 + cloud * 0.12);
 	}
 }

@@ -394,15 +394,66 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 			for j in n:
 				if not edge and _h01(x, y, 21 + j) > 0.85:
 					continue
-				var big := _h01(x, y, 23 + j) < 0.55
+				var big := _h01(x, y, 23 + j) < 0.5
 				var t: Texture2D = rm if big else rs
-				var wdt := Data.T * (2.0 if big else 1.5) * (0.85 + 0.3 * _h01(x, y, 25 + j))
+				var wdt := Data.T * (2.0 if big else 1.4) * (0.6 + 0.65 * _h01(x, y, 25 + j))
 				var jx := (_h01(x, y, 27 + j) - 0.5) * 0.7
 				var jy := (_h01(x, y, 29 + j) - 0.5) * 0.6 + (0.5 if j == 1 else 0.0)
 				var s := Sprite2D.new()
 				_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + jx, 0), Data.by(0, y + 0.75 + jy)), wdt)
 				s.flip_h = _h01(x, y, 31 + j) < 0.5
+				# 높이감: 아래(남쪽)가 트인 가장자리는 그늘져 어둡게, 안쪽은 볕 받아 조금 밝게
+				var south := not _is_rock(x, y + 1) or not _is_rock(x, y + 2)
+				var v := 0.78 if south else (1.0 if edge else 1.08)
+				v *= 0.94 + 0.12 * _h01(x, y, 33 + j)
+				s.modulate = Color(v, v, v * 0.97)
 				_chunk_for(x, y).add_child(s)
+	_build_forest_decor()
+
+
+## 원작처럼 숲을 빽빽하게: 아직 안 연 숲 칸의 빈자리에 나무·덤불을 겹쳐 채움 (장식, 누를 수 없음)
+## 땅을 열면 그 칸 장식은 사라짐 (_prune_forest_decor)
+var forest_decor := {}
+
+
+func _build_forest_decor() -> void:
+	for k in forest_decor.keys():
+		if is_instance_valid(forest_decor[k]):
+			forest_decor[k].queue_free()
+	forest_decor.clear()
+	var texs: Array = []
+	for n in ["obstacles/tree_1", "obstacles/tree_2", "obstacles/tree_3", "obstacles/tree_6", "obstacles/bush", "obstacles/big_tree"]:
+		var t: Texture2D = Spr.tex(n)
+		if t != null:
+			texs.append(t)
+	if texs.is_empty():
+		return
+	for y in Data.n:
+		for x in Data.n:
+			if Data.tile(x, y) != "f" or Game.is_unlocked(x, y) or not Game.obstacle_at(x, y).is_empty():
+				continue
+			if _h01(x, y, 51) > 0.7:
+				continue
+			var t: Texture2D = texs[int(_h01(x, y, 53) * texs.size()) % texs.size()]
+			var w := Data.T * (1.3 + 0.6 * _h01(x, y, 55))
+			if t == texs[texs.size() - 1]:
+				w *= 1.4
+			var s := Sprite2D.new()
+			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, 0), Data.by(0, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3)), w)
+			s.flip_h = _h01(x, y, 61) < 0.5
+			var v := 0.88 + 0.12 * _h01(x, y, 63)
+			s.modulate = Color(v, v, v)
+			_maybe_sway(s, "tree")
+			_chunk_for(x, y).add_child(s)
+			forest_decor[Vector2i(x, y)] = s
+
+
+func _prune_forest_decor() -> void:
+	for k in forest_decor.keys():
+		if Game.is_unlocked(k.x, k.y):
+			if is_instance_valid(forest_decor[k]):
+				forest_decor[k].queue_free()
+			forest_decor.erase(k)
 
 
 func _build_cliffs() -> void:
@@ -824,6 +875,7 @@ func _on_obstacle_added(uid: int) -> void:
 
 
 func _on_areas_changed() -> void:
+	_prune_forest_decor()
 	_refresh_unlocked()
 	for o in Game.obstacles.values():
 		if o["type"] == "berry_bush":

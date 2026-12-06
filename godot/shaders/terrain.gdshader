@@ -58,6 +58,9 @@ void fragment() {
 	col = mix(col, texture(tex_forest, tuv).rgb, edge(a.a, nz, 0.22));
 	col = mix(col, texture(tex_path, tuv).rgb, edge(b.g, nz, 0.12));
 	col = mix(col, texture(tex_rock, tuv * 0.8).rgb, edge(b.b, nz, 0.12));   // 바위 고원 바닥
+	// 원작처럼 연두 대신 진하고 깊은 풀색 (길은 덜 바뀌게)
+	vec3 deep = col * vec3(0.74, 0.86, 0.58);
+	col = mix(deep, col * vec3(0.95, 0.92, 0.88), edge(b.g, nz, 0.12));
 
 	// 모래 (해변)
 	float ws = edge(a.r, nz, 0.14);
@@ -90,6 +93,17 @@ void fragment() {
 	float fw = max(fwidth(ul), 1e-4);
 	float line = 1.0 - clamp(abs(ul - 0.5) / fw - 0.6, 0.0, 1.0);
 	float dash = step(0.0, sin((p.x + p.y * 2.0) * 0.18));
+	// 원작처럼 잠긴 땅은 주황 격자 (칸마다 밝기 번갈아, 칸 사이 진한 줄)
+	float lk = (1.0 - open_) * land * (1.0 - wl);
+	vec2 tc = (p - vec2(ox, oy)) / 32.0;
+	vec2 fr = fract(tc);
+	float chk = mod(floor(tc.x) + floor(tc.y), 2.0);
+	float gap = 1.0 - step(0.05, fr.x) * step(0.05, fr.y) * step(fr.x, 0.95) * step(fr.y, 0.95);
+	vec3 org = mix(vec3(0.84, 0.47, 0.20), vec3(0.92, 0.58, 0.28), chk);
+	org = mix(org, vec3(0.66, 0.33, 0.12), gap * 0.75);
+	vec3 lockc = mix(col * vec3(1.05, 0.72, 0.45), org, 0.7);
+	col = mix(col, lockc, lk);
+	col = mix(col, vec3(1.0, 0.92, 0.65), line * land * 0.7);
 
 	COLOR = vec4(col, 1.0);
 }

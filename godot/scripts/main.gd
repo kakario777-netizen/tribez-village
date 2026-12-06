@@ -309,6 +309,42 @@ func _build_decals() -> void:
 		mmi.multimesh = mm
 		mmi.texture = t
 		decal_layer.add_child(mmi)
+	_scatter_flora(quad)
+
+
+## 원작처럼 빈 땅을 채움: 풀밭엔 들꽃, 숲 바닥엔 버섯을 칸마다 흩뿌림 (그림은 그대로, 크기만 칸에 맞춤)
+func _scatter_flora(quad: Mesh) -> void:
+	var specs := [["deco/flowers_1", ",", 0.16, 0.55], ["deco/flowers_2", ",", 0.16, 0.55], ["deco/flowers_3", ",", 0.14, 0.55],
+		["deco/mushrooms", "f", 0.22, 0.6], ["deco/flowers_2", "f", 0.08, 0.5]]
+	for si in specs.size():
+		var sp: Array = specs[si]
+		var t: Texture2D = Spr.tex(sp[0])
+		if t == null:
+			continue
+		var w: float = Data.T * float(sp[3])
+		var h: float = w * t.get_height() / t.get_width()
+		var pts: Array = []
+		for y in Data.n:
+			for x in Data.n:
+				if Data.tile(x, y) != sp[1] or _h01(x, y, 40 + si) > float(sp[2]):
+					continue
+				var jx := (_h01(x, y, 60 + si) - 0.5) * Data.T * 0.7
+				var jy := (_h01(x, y, 80 + si) - 0.5) * Data.T * 0.7
+				var k := 0.8 + 0.4 * _h01(x, y, 90 + si)
+				pts.append(Vector3(Data.bx(x + 0.5, y + 0.5) + jx, Data.by(x + 0.5, y + 0.5) + jy, k))
+		if pts.is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_2D
+		mm.mesh = quad
+		mm.instance_count = pts.size()
+		for i in pts.size():
+			var v: Vector3 = pts[i]
+			mm.set_instance_transform_2d(i, Transform2D(Vector2(w * v.z, 0), Vector2(0, h * v.z), Vector2(v.x, v.y)))
+		var mmi := MultiMeshInstance2D.new()
+		mmi.multimesh = mm
+		mmi.texture = t
+		decal_layer.add_child(mmi)
 
 
 ## 바위(^) 지형: 아래쪽 끝은 절벽 면, 옆은 바위 덩어리, 안쪽은 바위 바닥 + 가끔 바위 무더기

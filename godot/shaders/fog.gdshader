@@ -47,21 +47,12 @@ void fragment() {
 		float n3 = texture(tex_noise, p / 240.0 + vec2(TIME * 0.008, -TIME * 0.002)).r;
 		float wisp = n1 * 0.58 + n2 * 0.32 + n3 * 0.10;
 		// 1) 경계 바로 안쪽: 흐림만 (경계선에서 0 → 한 칸 안에서 다 흐려짐)
+		// 잠긴 땅: 위에 놓인 것도 살짝 주황빛으로 (바닥 주황 격자는 terrain 셰이더). 흐림·어둡게는 안 함
 		float haze = smoothstep(0.5, 1.1, d) * landm;
-		// 2) 약 3칸 안쪽부터 구름, 6~7칸이면 거의 덮임 (가장자리는 결 따라 들쭉날쭉)
-		float cloud = smoothstep(2.8, 6.5, d + (wisp - 0.5) * 2.4) * landm;
-		float dens = 0.80 + 0.14 * smoothstep(0.3, 0.75, wisp);
-		float ca = cloud * dens;
-		vec3 fogc = mix(vec3(0.70, 0.77, 0.86), vec3(0.98, 0.99, 1.0), smoothstep(0.2, 0.85, wisp));
-		if (haze < 0.01) {
-			COLOR = vec4(0.0);
-		} else {
-			// 흰 구름 대신: 잠긴 땅은 그대로 보이되 흐리고 어둡고 색이 빠진 느낌 (원작처럼 열면 밝아짐)
-			vec3 b = blur(SCREEN_UV, SCREEN_PIXEL_SIZE);
-			float g = dot(b, vec3(0.3, 0.59, 0.11));
-			vec3 dim = mix(vec3(g), b, 0.55) * mix(0.86, 0.6, cloud) * (0.95 + 0.1 * wisp);
-			dim += vec3(0.0, 0.02, 0.05) * cloud;
-			COLOR = vec4(dim, haze);
-		}
+		// 아주 먼 미탐험 땅만 구름
+		float cloud = smoothstep(8.0, 12.0, d + (wisp - 0.5) * 2.4) * landm;
+		vec3 fogc = mix(vec3(0.82, 0.87, 0.93), vec3(0.98, 0.99, 1.0), smoothstep(0.2, 0.85, wisp));
+		vec3 c = mix(vec3(0.95, 0.55, 0.22), fogc, cloud);
+		COLOR = vec4(c, max(haze * 0.16, cloud * 0.9));
 	}
 }

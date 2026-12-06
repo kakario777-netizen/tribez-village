@@ -378,6 +378,33 @@ func _cliff_cover(x: int, y: int) -> bool:
 	return cliff_cells.has(Vector2i(x, y))
 
 
+## 원작처럼 바위 땅을 둥근 바위 덩어리 무더기로 덮음 (반듯한 절벽 면 대신)
+const BOULDER_CLIFFS := true
+
+
+func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
+	if rs == null or rm == null:
+		return
+	for y in Data.n:
+		for x in Data.n:
+			if not _is_rock(x, y) or cliff_cells.has(Vector2i(x, y)) or x <= 0 or y <= 0 or x >= Data.n - 1 or y >= Data.n - 1:
+				continue
+			var edge := not _is_rock(x - 1, y) or not _is_rock(x + 1, y) or not _is_rock(x, y - 1) or not _is_rock(x, y + 1)
+			var n := 2 if edge else 1
+			for j in n:
+				if not edge and _h01(x, y, 21 + j) > 0.85:
+					continue
+				var big := _h01(x, y, 23 + j) < 0.55
+				var t: Texture2D = rm if big else rs
+				var wdt := Data.T * (2.0 if big else 1.5) * (0.85 + 0.3 * _h01(x, y, 25 + j))
+				var jx := (_h01(x, y, 27 + j) - 0.5) * 0.7
+				var jy := (_h01(x, y, 29 + j) - 0.5) * 0.6 + (0.5 if j == 1 else 0.0)
+				var s := Sprite2D.new()
+				_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + jx, 0), Data.by(0, y + 0.75 + jy)), wdt)
+				s.flip_h = _h01(x, y, 31 + j) < 0.5
+				_chunk_for(x, y).add_child(s)
+
+
 func _build_cliffs() -> void:
 	# 2D 탑다운 게임(스타듀밸리·RPG 메이커 등)처럼: 고원 윗면은 그냥 땅, 아래(남쪽) 가장자리에만 세로 절벽 면,
 	# 옆 가장자리는 낮은 바위 테두리, 위(북쪽) 가장자리는 선만 → 사람이 못 오르는 '솟은 땅'으로 보임
@@ -426,6 +453,8 @@ func _build_cliffs() -> void:
 	for i in pieces.size():
 		var pc: Array = pieces[i]
 		var x0: int = pc[0]; var yb: int = pc[1]; var w: int = pc[2]
+		if BOULDER_CLIFFS and not cave_at.has(i):
+			continue
 		for cx in range(x0, x0 + w):
 			cliff_cells[Vector2i(cx, yb)] = true
 		var s := Sprite2D.new()
@@ -448,7 +477,7 @@ func _build_cliffs() -> void:
 	# 옆 가장자리: 낮은 바위 테두리 (한 칸씩)
 	for y in nn:
 		for x in nn:
-			if not _is_rock(x, y) or cliff_cells.has(Vector2i(x, y)):
+			if BOULDER_CLIFFS or not _is_rock(x, y) or cliff_cells.has(Vector2i(x, y)):
 				continue
 			var side := not _is_rock(x - 1, y) or not _is_rock(x + 1, y)
 			if side:
@@ -461,6 +490,8 @@ func _build_cliffs() -> void:
 				var s := Sprite2D.new()     # 고원 위에 가끔 바위
 				_place_sprite(s, rm, Vector2(Data.bx(x + 0.5, 0), Data.by(0, y + 1.0)), Data.T * 1.8)
 				_chunk_for(x, y).add_child(s)
+	if BOULDER_CLIFFS:
+		_build_boulders(rs, rm)
 	# 폭포 + 연못 (움직이는 그림): 시작 땅 서쪽 민물 덩어리 위
 	var wf := [Spr.tex("deco/waterfall_f1"), Spr.tex("deco/waterfall_f2"), Spr.tex("deco/waterfall_f3")]
 	var pd := [Spr.tex("deco/pond_f1"), Spr.tex("deco/pond_f2")]

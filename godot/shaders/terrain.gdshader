@@ -6,6 +6,7 @@ uniform sampler2D splat_a : filter_linear;   // R 모래, G 바다, B 민물
 uniform sampler2D splat_b : filter_linear;   // R 숲바닥, G 꽃풀, B 돌길
 uniform sampler2D splat_c : filter_linear;   // R 바위, G 바다 깊이
 uniform sampler2D unlocked : filter_linear;  // 열린 땅 1, 잠긴 땅 0
+uniform float grid_mode = 0.0;   // 1: 건물 숨기기 모드 주황 격자
 uniform sampler2D tex_grass : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_flower : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_forest : repeat_enable, filter_linear_mipmap;
@@ -93,17 +94,16 @@ void fragment() {
 	float fw = max(fwidth(ul), 1e-4);
 	float line = 1.0 - clamp(abs(ul - 0.5) / fw - 0.6, 0.0, 1.0);
 	float dash = step(0.0, sin((p.x + p.y * 2.0) * 0.18));
-	// 원작처럼 잠긴 땅은 주황 격자 (칸마다 밝기 번갈아, 칸 사이 진한 줄)
-	float lk = (1.0 - open_) * land * (1.0 - wl);
-	vec2 tc = (p - vec2(ox, oy)) / 32.0;
-	vec2 fr = fract(tc);
-	float chk = mod(floor(tc.x) + floor(tc.y), 2.0);
-	float gap = 1.0 - step(0.05, fr.x) * step(0.05, fr.y) * step(fr.x, 0.95) * step(fr.y, 0.95);
-	vec3 org = mix(vec3(0.84, 0.47, 0.20), vec3(0.92, 0.58, 0.28), chk);
-	org = mix(org, vec3(0.66, 0.33, 0.12), gap * 0.75);
-	vec3 lockc = mix(col * vec3(1.05, 0.72, 0.45), org, 0.7);
-	col = mix(col, lockc, lk);
-	col = mix(col, vec3(1.0, 0.92, 0.65), line * land * 0.7);
-
+	// 건물 숨기기(배치 보기) 모드: 원작처럼 열린 땅에 주황 격자 (칸마다 밝기 번갈아, 칸 사이 진한 줄)
+	if (grid_mode > 0.5) {
+		float op = open_ * land * (1.0 - wl);
+		vec2 tc = (p - vec2(ox, oy)) / 32.0;
+		vec2 fr = fract(tc);
+		float chk = mod(floor(tc.x) + floor(tc.y), 2.0);
+		float gap = 1.0 - step(0.05, fr.x) * step(0.05, fr.y) * step(fr.x, 0.95) * step(fr.y, 0.95);
+		vec3 org = mix(vec3(0.84, 0.47, 0.20), vec3(0.92, 0.58, 0.28), chk);
+		org = mix(org, vec3(0.66, 0.33, 0.12), gap * 0.75);
+		col = mix(col, mix(col * vec3(1.05, 0.72, 0.45), org, 0.7), op);
+	}
 	COLOR = vec4(col, 1.0);
 }

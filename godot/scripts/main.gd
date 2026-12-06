@@ -1707,6 +1707,8 @@ var hide_buildings := false
 
 func set_hide_buildings(on: bool) -> void:
 	hide_buildings = on
+	if terrain_mat != null:
+		terrain_mat.set_shader_parameter("grid_mode", 1.0 if on else 0.0)
 	for uid in b_sprites.keys():
 		if uid == moving_uid:
 			continue
@@ -2124,6 +2126,8 @@ func _shot_ui() -> void:
 				if b["type"] == "main":
 					var d := Game.bdef(b)
 					Game.reward_fx.emit(float(b["x"]) + int(d["w"]) / 2.0, float(b["y"]) + int(d["h"]) / 2.0, {"gold": 40, "wood": 10, "xp": 15})
+		"hide":   # 건물 숨기기 모드 확인용
+			set_hide_buildings(true)
 		"levelup":
 			hud.level_up_dialog(2)
 		"settings":

@@ -47,12 +47,12 @@ void fragment() {
 		float n3 = texture(tex_noise, p / 240.0 + vec2(TIME * 0.008, -TIME * 0.002)).r;
 		float wisp = n1 * 0.58 + n2 * 0.32 + n3 * 0.10;
 		// 1) 경계 바로 안쪽: 흐림만 (경계선에서 0 → 한 칸 안에서 다 흐려짐)
-		// 잠긴 땅: 위에 놓인 것도 살짝 주황빛으로 (바닥 주황 격자는 terrain 셰이더). 흐림·어둡게는 안 함
-		float haze = smoothstep(0.5, 1.1, d) * landm;
+		// 못 짓는(잠긴) 땅: 경계에서 안쪽으로 갈수록 살짝씩 어두워지는 그라데이션 (흐리게는 안 함)
+		float dark = smoothstep(0.3, 5.0, d) * landm;
 		// 아주 먼 미탐험 땅만 구름
 		float cloud = smoothstep(8.0, 12.0, d + (wisp - 0.5) * 2.4) * landm;
 		vec3 fogc = mix(vec3(0.82, 0.87, 0.93), vec3(0.98, 0.99, 1.0), smoothstep(0.2, 0.85, wisp));
-		vec3 c = mix(vec3(0.95, 0.55, 0.22), fogc, cloud);
-		COLOR = vec4(c, max(haze * 0.16, cloud * 0.9));
+		vec3 c = mix(vec3(0.05, 0.07, 0.04), fogc, cloud);
+		COLOR = vec4(c, max(dark * 0.42, cloud * 0.9));
 	}
 }

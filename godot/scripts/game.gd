@@ -163,10 +163,16 @@ func new_game() -> void:
 		nb["level"] = int(b[3])
 		buildings.append(nb)
 	for o in Data.objects.get("obstacles", []):
+		if str(o[0]) in REMOVED_OBSTACLES:
+			continue
 		obstacles[int(o[3])] = _new_obstacle(int(o[3]), str(o[0]), int(o[1]), int(o[2]))
 	_rebuild_grid()
 	refresh_quests()
 	world_reset.emit()
+
+
+## 이 섬에서는 쓰지 않는 장애물 (뽑는 풀: 사용자 요청으로 뺌, 퀘스트는 덤불로도 채워짐)
+const REMOVED_OBSTACLES := ["grass"]
 
 
 func _new_building(type: String, x: int, y: int) -> Dictionary:
@@ -184,7 +190,7 @@ func _new_obstacle(uid: int, type: String, x: int, y: int) -> Dictionary:
 func _add_scenery() -> void:
 	for o in Data.objects.get("obstacles", []):
 		var uid := int(o[3])
-		if uid < SCENERY_UID or obstacles.has(uid):
+		if uid < SCENERY_UID or obstacles.has(uid) or str(o[0]) in REMOVED_OBSTACLES:
 			continue
 		if is_unlocked(int(o[1]), int(o[2])):
 			continue
@@ -1047,7 +1053,7 @@ func load_game() -> bool:
 			"jobDur": float(b.get("jobDur", 0.0)), "arrived": 0, "wishAt": float(b.get("wishAt", 0.0))})
 	obstacles.clear()
 	for o in d["obstacles"]:
-		if not Data.obstacle_defs.has(str(o["type"])):
+		if not Data.obstacle_defs.has(str(o["type"])) or str(o["type"]) in REMOVED_OBSTACLES:
 			continue
 		var ob := _new_obstacle(int(o["uid"]), str(o["type"]), int(o["x"]), int(o["y"]))
 		ob["state"] = str(o["state"]); ob["jobStart"] = float(o["jobStart"]); ob["jobEnd"] = float(o["jobEnd"])

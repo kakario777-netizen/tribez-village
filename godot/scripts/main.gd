@@ -2064,6 +2064,12 @@ func _shot_ui() -> void:
 			for b in Game.buildings:
 				if b["type"] == "main":
 					hud.building_dialog(b)
+		"deal":   # 거래 건물 창 확인용: 거래가 있는 건물 하나를 1레벨로 세워 창을 띄움
+			for d in Data.buildings:
+				if d["deals"].size() >= 4:
+					var nb := {"uid": 99999, "type": d["id"], "x": 0, "y": 0, "level": 1, "state": "idle", "jobEnd": 0.0, "taxAt": 0.0}
+					hud.building_dialog(nb)
+					break
 		"explore":
 			if not sign_territories.is_empty():
 				var t: Dictionary = sign_territories[0]

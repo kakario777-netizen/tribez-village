@@ -842,119 +842,340 @@ func _action(t: String, block: String, kind: String, cb: Callable, size: int = 2
 
 
 # ---------------------------------------------------------------- 건물 창
+# ---------------------------------------------------------------- 건물 창 (원작 배치 그대로)
+# 수치는 원작 스크린샷(1080 높이)에서 잰 값 × S. 카드 그림(card_deal 330×214)은 비율 그대로 깔고
+# 그 위 정해진 칸(왼쪽 칸 29%, 비용 띠 0~10%, 수입 띠 34~43%, 아래 버튼 칸 65~100%)에 내용을 얹음
+const S := 720.0 / 1080.0
+const CARD_W := 555.0 * S
+const CARD_H := CARD_W * 214.0 / 330.0
+const CREAM_TXT := Color8(255, 248, 232)
+const GOLD_HEAD := Color8(240, 196, 96)
+
+
+## 글자 크기를 원작 그대로 (작은 글씨 단계 올림 없이)
+func _t(t: String, size: int, color: Color = K.INK) -> Label:
+	var l := K.label(t, size, color)
+	l.add_theme_font_size_override("font_size", size)
+	if color.get_luminance() > 0.5:
+		l.add_theme_constant_override("outline_size", max(3, int(size / 6.0)))
+	return l
+
+
+func _place(parent: Control, c: Control, pos: Vector2, sz: Vector2 = Vector2.ZERO) -> Control:
+	parent.add_child(c)
+	c.position = pos
+	if sz != Vector2.ZERO:
+		c.size = sz
+		c.custom_minimum_size = sz
+	return c
+
+
+## 아이콘+숫자 한 칸
+func _item(key: String, n: int, size: int = 21, color: Color = CREAM_TXT) -> HBoxContainer:
+	var h := K.hbox(4)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := K.icon_for(key)
+	var txt := Data.fmt_num(n)
+	if ic == "" and Data.res_by_id.has(key):
+		txt = str(Data.res_by_id[key]["name"]) + " " + txt
+	if ic != "":
+		var r := K.icon(ic, int(size * 1.3))
+		r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(r)
+	var l := _t(txt, size, color)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l)
+	return h
+
+
+## 2열 격자 (원작: 비용·수입 칸 안에 두 개씩)
+func _item_grid(items: Array, w: float, size: int = 21) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 0)
+	g.add_theme_constant_override("v_separation", 0)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for it in items:
+		var c := _item(str(it[0]), int(it[1]), size)
+		c.custom_minimum_size = Vector2(w / 2.0, 0)
+		g.add_child(c)
+	return g
+
+
+## 원작풍 창: 양피지 바탕 + 위 가운데 작은 제목 + 오른쪽 위 둥근 X
+func _window(title: String, w: float, move_cb: Callable = Callable()) -> VBoxContainer:
+	_clear_dialog()
+	Snd.play("open", -5.0)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.35)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	dialog_layer.add_child(dim)
+	dim.self_modulate.a = 0.0
+	dim.create_tween().tween_property(dim, "self_modulate:a", 1.0, 0.15)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.gui_input.connect(func(e): _click(e, close_dialog))
+	var cc := CenterContainer.new()
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dim.add_child(cc)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", K.box2("win_info", 24, 24, 24, 24, int(18 * S * 1.5), int(8 * S * 1.5), int(18 * S * 1.5), int(14 * S * 1.5)))
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.custom_minimum_size = Vector2(w, 0)
+	var v := K.vbox(int(4))
+	var trow := K.hbox(0)
+	var left := Control.new(); left.custom_minimum_size = Vector2(110, 0)
+	if move_cb.is_valid():
+		var mb := K.button("옮기기", "teal", 16, move_cb)
+		mb.custom_minimum_size = Vector2(100, 34)
+		mb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		left.add_child(mb)
+		mb.position = Vector2(0, 2)
+	trow.add_child(left)
+	var tl := _t(title, 22, K.INK)
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	trow.add_child(tl)
+	var rsp := Control.new(); rsp.custom_minimum_size = Vector2(110, 40)
+	var xb := K.close_button(close_dialog, 56)
+	rsp.add_child(xb)
+	xb.position = Vector2(110 - 30, -26)   # 원작처럼 창 모서리에 걸침
+	trow.add_child(rsp)
+	v.add_child(trow)
+	var body := K.vbox(int(2))
+	v.add_child(body)
+	panel.add_child(v)
+	cc.add_child(panel)
+	_fit_scale(panel)
+	K.pop_in(panel)
+	return body
+
+
+## 화면보다 크면 비율 그대로 줄임 (늘리거나 찌그러뜨리지 않음)
+func _fit_scale(panel: Control) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_instance_valid(panel):
+		return
+	var avail := root.size - Vector2(20, 20)
+	var k: float = min(1.0, min(avail.x / panel.size.x, avail.y / panel.size.y))
+	panel.pivot_offset = panel.size / 2.0
+	if k < 1.0:
+		panel.set_meta("base_scale", Vector2(k, k))
+		panel.scale = Vector2(k, k)
+
+
+## 카드 하나 (원작 거래·업그레이드 카드 공통 틀)
+func _card(w: float, time_s: float, pic: Control, cost: Array, gain: Array, btn: Control, extra: Control = null) -> Control:
+	var h := w * 214.0 / 330.0
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(w, h)
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	var bg := TextureRect.new()
+	bg.texture = load("res://assets/sprites2d/ui2/card_deal.png")
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_SCALE   # 카드 크기를 그림 비율 그대로 잡았으므로 찌그러지지 않음
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(c, bg, Vector2.ZERO, Vector2(w, h))
+	var lw := w * 97.0 / 330.0
+	var rx := lw + w * 0.035
+	var rw := w - rx - w * 0.02
+	var fs: int = int(round(w / 18.0))   # 카드 폭에 맞춘 글자 크기 (원작 비율)
+	# 왼쪽 칸: 모래시계 + 시간, 아래 큰 그림
+	var tr := K.hbox(6)
+	tr.add_child(K.icon("hourglass", int(fs * 1.3)))
+	var tl := _t(Data.fmt_time(time_s), fs if Data.fmt_time(time_s).length() <= 5 else int(fs * 0.9), CREAM_TXT)
+	tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tr.add_child(tl)
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(c, tr, Vector2(w * 0.03, h * 0.035))
+	if pic != null:
+		var ps := Vector2(lw * 0.8, h * 0.4)
+		_place(c, pic, Vector2((lw - ps.x) / 2.0, h * 0.22), ps)
+	# 비용 띠 + 칸
+	for hd in [["비용", 0.0, 0.103], ["수입", 0.336, 0.435]]:
+		if hd[0] == "수입" and gain.size() == 0 and extra == null:
+			continue
+		var hl := _t(hd[0], fs, GOLD_HEAD)
+		hl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_place(c, hl, Vector2(rx + w * 0.02, h * hd[1]), Vector2(rw, h * (hd[2] - hd[1])))
+	_place(c, _item_grid(cost, rw, fs), Vector2(rx + w * 0.01, h * 0.115))
+	if gain.size() > 0:
+		_place(c, _item_grid(gain, rw, fs), Vector2(rx + w * 0.01, h * 0.455))
+	if extra != null:
+		_place(c, extra, Vector2(rx + w * 0.02, h * 0.46), Vector2(rw, h * 0.18))
+	# 아래 칸 가운데 넓은 버튼
+	var bs := Vector2(w * 0.67, h * 0.205)
+	btn.custom_minimum_size = bs
+	_place(c, btn, Vector2((w - bs.x) / 2.0, h * 0.655 + (h * 0.345 - bs.y) / 2.0), bs)
+	return c
+
+
+func _btn(t: String, block: String, kind: String, cb: Callable, size: int) -> Button:
+	if block != "":
+		return K.button(t, "gray", size, func(): show_msg(block))
+	return K.button(t, kind, size, cb)
+
+
+func _pic(tex: Texture2D) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+func _pairs(r: Dictionary) -> Array:
+	var out: Array = []
+	for k in r.keys():
+		out.append([str(k), int(r[k])])
+	return out
+
+
 func building_dialog(b: Dictionary) -> void:
 	var d := Game.bdef(b)
 	var lv := int(b["level"])
-	var body := open_dialog("%s%s" % [d["name"], (" · %d레벨" % lv) if lv > 0 else ""], 0.7)
+	var has_deals: bool = d["deals"].size() > 0 and lv >= 1
+	var w := (CARD_W * 2 + 24 * S + 40 * S) if has_deals else (CARD_W * 1.25 + 60 * S)
+	var title := "%s%s" % [d["name"], (" (레벨. %d)" % lv) if lv > 0 else ""]
+	var body := _window(title, w, _seq(close_dialog, func(): island.start_move(b)))
+	# 진행 중
 	if b["state"] in ["construct", "upgrade", "deal"]:
 		var what := "건설 중" if b["state"] == "construct" else ("업그레이드 중" if b["state"] == "upgrade" else "%s 진행 중" % Game.current_deal(b).get("name", "작업"))
-		var row := K.hbox(10)
-		var l := K.label("⏱ %s · %s 남음" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 21, Color8(255, 206, 120))
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var row := K.hbox(12)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_child(K.icon("hourglass", 34))
+		var l := _t("%s · %s 남음" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 22, K.INK)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
-		row.add_child(K.button("즉시 완료 💎%d" % Game.speed_up_cost(b), "orange", 19, _seq(func(): Game.speed_up(b), close_dialog)))
+		var sb := K.button("즉시 완료 💎%d" % Game.speed_up_cost(b), "orange", 18, _seq(func(): Game.speed_up(b), close_dialog))
+		sb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(sb)
 		body.add_child(row)
-	var info := K.hbox(20)
+	# 효과 줄 (주민·용량·행복·세금)
+	var info := K.hbox(26)
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
 	if lv >= 1:
 		var l: Dictionary = d["levels"][lv - 1]
-		if int(d["levels"][0]["villagers"]) > 0: info.add_child(K.chip("worker", "주민 +%d" % int(d["levels"][0]["villagers"]), 22))
-		if int(l["capacity"]) > 0: info.add_child(K.chip("", "저장 용량 %d" % int(l["capacity"]), 22))
-		if int(l["happiness"]) > 0: info.add_child(K.chip("smile", "행복도 +%d" % int(l["happiness"]), 22))
+		if int(d["levels"][0]["villagers"]) > 0: info.add_child(_item("villagers", int(d["levels"][0]["villagers"]), 22, K.INK))
+		if int(l["capacity"]) > 0: info.add_child(_t("저장 용량 %d" % int(l["capacity"]), 22, K.INK))
+		if int(l["happiness"]) > 0: info.add_child(_item("happiness", int(l["happiness"]), 22, K.INK))
 		if d["tax"].size() > 0:
 			var t: Dictionary = d["tax"][lv - 1]
-			var tr := K.res_row(t["reward"], 22)
-			tr.add_child(K.chip("hourglass", Data.fmt_time(t["time"]), 22))
-			info.add_child(tr)
+			for k in t["reward"].keys():
+				info.add_child(_item(str(k), int(t["reward"][k]), 22, K.INK))
+			info.add_child(_t("/ %s" % Data.fmt_time(t["time"]), 22, K.SUB))
 			if b["state"] == "idle":
-				info.add_child(K.chip("", "다음 세금 %s" % Data.fmt_time(float(b["taxAt"]) - Game.clock), 20, K.SUB))
+				info.add_child(_t("다음 세금 %s" % Data.fmt_time(float(b["taxAt"]) - Game.clock), 20, K.SUB))
 	if info.get_child_count() > 0:
 		body.add_child(info)
-	# 딜 카드 (원작처럼 가로로)
-	if d["deals"].size() > 0 and lv >= 1:
+	if has_deals:
 		var grid := GridContainer.new()
 		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 12)
-		grid.add_theme_constant_override("v_separation", 12)
-		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override("h_separation", int(24 * S))
+		grid.add_theme_constant_override("v_separation", 0)
 		for deal in d["deals"]:
 			grid.add_child(_deal_card(b, deal))
-		body.add_child(grid)
-	# 업그레이드 (원작: 아래 빨간 띠 + 설명 + 버튼)
-	if lv >= 1 and lv < d["levels"].size():
-		var l2: Dictionary = d["levels"][lv]
-		var up_t := K.label("업그레이드 - %d레벨" % (lv + 1), 22, K.INK)
-		up_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(up_t)
-		var band := PanelContainer.new()
-		band.add_theme_stylebox_override("panel", K.box2("band_upgrade", 18, 18, 18, 18, 22, 10, 16, 14))
-		var row2 := K.hbox(14)
-		var info2 := K.vbox(2)
-		info2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var r1 := K.res_row(l2["cost"], 20, Color.WHITE, true)
-		r1.add_child(K.chip("hourglass", Data.fmt_time(l2["time"]), 20, Color.WHITE, true))
-		r1.add_child(K.chip("worker", str(int(l2["workers"])), 20, Color.WHITE, true))
-		info2.add_child(r1)
-		var rw2: Dictionary = l2["reward"].duplicate()
-		if int(l2["capacity"]) > 0:
-			info2.add_child(K.label("저장 용량 %d" % int(l2["capacity"]), 18, Color8(255, 230, 190)))
-		info2.add_child(K.res_row(rw2, 18, Color8(255, 230, 190), true))
+		var gc := CenterContainer.new()
+		gc.add_child(grid)
+		body.add_child(gc)
+		if lv < d["levels"].size():
+			body.add_child(_upgrade_band(b, d, lv, w))
+	elif lv >= 1 and lv < d["levels"].size():
+		var ut := _t("업그레이드: 레벨 %d" % (lv + 1), 22, K.INK)
+		ut.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(ut)
+		var cc := CenterContainer.new()
+		cc.add_child(_upgrade_card(b, d, lv, CARD_W * 1.25))
+		body.add_child(cc)
 		var ub := Game.upgrade_block(b)
-		if ub != "":   # 막힌 이유는 빨간 띠 위에서도 읽히게 밝은 글씨로, 띠 폭 전체에
-			info2.add_child(K.label(K.kr("필요: " + ub), 20, Color8(255, 236, 170), true))
-		row2.add_child(info2)
-		var ubtn := _action("업그레이드", ub, "orange", _seq(func(): Game.upgrade(b), close_dialog), 22, false)
-		ubtn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row2.add_child(ubtn)
-		band.add_child(row2)
-		body.add_child(band)
+		if ub != "":
+			var bl := _t(K.kr(ub), 22, Color8(214, 120, 20))
+			bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			bl.custom_minimum_size = Vector2(CARD_W * 1.25, 0)
+			var bc := CenterContainer.new(); bc.add_child(bl)
+			body.add_child(bc)
 	elif lv >= d["levels"].size() and lv > 0:
-		body.add_child(K.label("최대 레벨이에요", 17, Color.GRAY))
-	var foot := K.hbox(8)
-	foot.alignment = BoxContainer.ALIGNMENT_CENTER
-	foot.add_child(K.button("옮기기", "teal", 20, _seq(close_dialog, func(): island.start_move(b))))
-	body.add_child(foot)
+		var mx := _t("최대 레벨이에요", 20, K.SUB)
+		mx.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(mx)
 
 
 func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
 	var block := Game.deal_block(b, deal)
-	var outer := K.vbox(2)
-	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var title := K.label(deal["name"], 22, K.INK)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	outer.add_child(title)
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.box2("card_deal", 16, 16, 16, 16, 12, 10, 12, 12))
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var v := K.vbox(6)
-	var h := K.hbox(12)
-	var left := K.vbox(4)
-	left.custom_minimum_size = Vector2(110, 0)
-	left.add_child(K.chip("hourglass", Data.fmt_time(deal["time"]), 22, Color.WHITE, true))
-	var pic: Texture2D = Spr.tex("items/crop_" + str(deal.get("id", "")))
-	if pic != null:
-		left.add_child(K.tex_rect(pic, 90, 72))
-	else:
-		var em := K.label(str(deal["emoji"]), 46, Color.WHITE)
-		em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		left.add_child(em)
-	h.add_child(left)
-	var right := K.vbox(3)
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_child(K.label("비용", 18, K.GOLD_LIGHT))
-	var cr := K.res_row(deal["cost"], 22, Color.WHITE, true)
-	cr.add_child(K.chip("worker", str(int(deal["workers"])), 22, Color.WHITE, true))
-	right.add_child(cr)
-	right.add_child(K.label("수입", 18, K.GOLD_LIGHT))
-	right.add_child(K.res_row(deal["reward"], 22, Color.WHITE, true))
-	h.add_child(right)
-	v.add_child(h)
-	var act := _action("시작", block, "teal", _seq(func(): Game.start_deal(b, deal), close_dialog), 22)
-	act.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(act)
-	p.add_child(v)
-	outer.add_child(p)
-	return outer
+	var v := K.vbox(0)
+	var tt := _t(str(deal["name"]), 21, K.INK)
+	tt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(tt)
+	var tex: Texture2D = Spr.tex("items/crop_" + str(deal.get("id", "")))
+	if tex == null:
+		for k in deal["reward"].keys():
+			if str(k) != "xp":
+				tex = Spr.tex("ui/icon_" + K.icon_for(str(k)))
+				break
+	var cost := _pairs(deal["cost"])
+	cost.append(["workers", int(deal["workers"])])
+	var btn := _btn("시작", block, "teal", _seq(func(): Game.start_deal(b, deal), close_dialog), 22)
+	v.add_child(_card(CARD_W, float(deal["time"]), _pic(tex) if tex != null else null, cost, _pairs(deal["reward"]), btn))
+	return v
+
+
+func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
+	var l2: Dictionary = d["levels"][lv]
+	var cost := _pairs(l2["cost"])
+	cost.append(["workers", int(l2["workers"])])
+	var gain := _pairs(l2["reward"])
+	var extra: Control = null
+	if int(l2["capacity"]) > 0:
+		extra = _t("용량 %d" % int(l2["capacity"]), int(round(w / 18.0)), CREAM_TXT)
+		gain = []
+	var pic := _pic(Spr.tex("ui/s_up"))
+	var btn := _btn("업그레이드: 레벨 %d" % (lv + 1), Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog), 22)
+	return _card(w, float(l2["time"]), pic, cost, gain, btn, extra)
+
+
+## 거래 건물 아래 빨간 띠 (원작: 왼쪽 건물 그림 + 설명 + 오른쪽 주황 버튼)
+func _upgrade_band(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
+	var l2: Dictionary = d["levels"][lv]
+	var v := K.vbox(0)
+	var ut := _t("업그레이드 - 레벨 %d" % (lv + 1), 22, K.INK)
+	ut.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ut)
+	var bw := w - 40 * S
+	var bh := 135.0 * S
+	var band := Control.new()
+	band.custom_minimum_size = Vector2(bw, bh)
+	var bg := Panel.new()
+	bg.add_theme_stylebox_override("panel", K.box2("band_upgrade", 18, 18, 18, 18, 0, 0, 0, 0))
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(band, bg, Vector2.ZERO, Vector2(bw, bh))
+	var bt: Texture2D = Spr.building(d["id"], lv + 1)
+	if bt != null:
+		var pw := 210.0 * S
+		_place(band, _pic(bt), Vector2(12 * S, -40 * S), Vector2(pw, bh + 36 * S))   # 원작처럼 띠 위로 살짝 튀어나옴
+	var ub := Game.upgrade_block(b)
+	var mid := K.vbox(2)
+	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var r1 := K.hbox(16)
+	for it in _pairs(l2["cost"]):
+		r1.add_child(_item(it[0], it[1], 19))
+	r1.add_child(_t("⏱ " + Data.fmt_time(l2["time"]), 19, CREAM_TXT))
+	r1.add_child(_item("workers", int(l2["workers"]), 19))
+	mid.add_child(r1)
+	var desc := ("필요: " + ub) if ub != "" else ("다음 레벨에서 거래가 더 좋아져요")
+	var dl := _t(K.kr(desc), 18, Color8(255, 226, 170))
+	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dl.custom_minimum_size = Vector2(bw * 0.46, 0)
+	mid.add_child(dl)
+	_place(band, mid, Vector2(250 * S, 14 * S))
+	var bs := Vector2(380 * S, 90 * S)
+	var btn := _btn("업그레이드", ub, "orange", _seq(func(): Game.upgrade(b), close_dialog), 24)
+	_place(band, btn, Vector2(bw - bs.x - 14 * S, (bh - bs.y) / 2.0), bs)
+	v.add_child(band)
+	return v
+
 
 # ---------------------------------------------------------------- 상점 (원작처럼 아래쪽 카드 패널)
 const STORE_TABS := [["house", "house"], ["production", "production"], ["trade", "trade"], ["social", "social"],

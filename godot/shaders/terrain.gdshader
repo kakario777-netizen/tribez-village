@@ -58,10 +58,10 @@ void fragment() {
 	col = mix(col, texture(tex_flower, tuv).rgb, edge(b.r, nz, 0.2));
 	col = mix(col, texture(tex_forest, tuv).rgb, edge(a.a, nz, 0.22));
 	col = mix(col, texture(tex_path, tuv).rgb, edge(b.g, nz, 0.12));
-	col = mix(col, texture(tex_rock, tuv * 0.8).rgb, edge(b.b, nz, 0.12));   // 바위 고원 바닥
 	// 원작처럼 연두 대신 진하고 깊은 풀색 (길은 덜 바뀌게)
 	vec3 deep = col * vec3(0.74, 0.86, 0.58);
 	col = mix(deep, col * vec3(0.95, 0.92, 0.88), edge(b.g, nz, 0.12));
+	col = mix(col, texture(tex_rock, tuv * 0.8).rgb, edge(b.b, nz, 0.12));   // 바위 땅 바닥 (자갈·이끼)
 
 	// 모래 (해변)
 	float ws = edge(a.r, nz, 0.14);

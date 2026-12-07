@@ -383,7 +383,12 @@ const BOULDER_CLIFFS := true
 
 
 func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
-	if rs == null or rm == null:
+	var bt: Array = []
+	for n in ["deco/boulder_1", "deco/boulder_2", "deco/boulder_3", "deco/boulder_4"]:
+		var t: Texture2D = Spr.tex(n)
+		if t != null:
+			bt.append(t)
+	if bt.size() < 4:
 		return
 	for y in Data.n:
 		for x in Data.n:
@@ -394,9 +399,11 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 			for j in n:
 				if not edge and _h01(x, y, 21 + j) > 0.85:
 					continue
-				var big := _h01(x, y, 23 + j) < 0.5
-				var t: Texture2D = rm if big else rs
-				var wdt := Data.T * (2.0 if big else 1.4) * (0.6 + 0.65 * _h01(x, y, 25 + j))
+				# 큰 바위(1·2)는 가장자리에, 작은 돌(3·4)은 사이사이 빈틈에
+				var r := _h01(x, y, 23 + j)
+				var bi := (0 if r < 0.4 else 1) if (edge and j == 0) else (2 if r < 0.55 else (3 if r < 0.8 else 0))
+				var t: Texture2D = bt[bi]
+				var wdt: float = Data.T * float([2.0, 2.0, 1.1, 1.0][bi]) * (0.8 + 0.4 * _h01(x, y, 25 + j))
 				var jx := (_h01(x, y, 27 + j) - 0.5) * 0.7
 				var jy := (_h01(x, y, 29 + j) - 0.5) * 0.6 + (0.5 if j == 1 else 0.0)
 				var s := Sprite2D.new()
@@ -422,7 +429,7 @@ func _build_forest_decor() -> void:
 			forest_decor[k].queue_free()
 	forest_decor.clear()
 	var texs: Array = []
-	for n in ["obstacles/tree_1", "obstacles/tree_2", "obstacles/tree_3", "obstacles/tree_6", "obstacles/bush", "obstacles/big_tree"]:
+	for n in ["deco/forest_clump_1", "deco/forest_clump_2", "deco/forest_clump_3"]:
 		var t: Texture2D = Spr.tex(n)
 		if t != null:
 			texs.append(t)
@@ -435,9 +442,9 @@ func _build_forest_decor() -> void:
 			if _h01(x, y, 51) > 0.7:
 				continue
 			var t: Texture2D = texs[int(_h01(x, y, 53) * texs.size()) % texs.size()]
-			var w := Data.T * (1.3 + 0.6 * _h01(x, y, 55))
+			var w := Data.T * (1.6 + 0.5 * _h01(x, y, 55))
 			if t == texs[texs.size() - 1]:
-				w *= 1.4
+				w *= 0.6   # 덤불 뭉치는 작게
 			var s := Sprite2D.new()
 			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, 0), Data.by(0, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3)), w)
 			s.flip_h = _h01(x, y, 61) < 0.5
@@ -639,6 +646,37 @@ func _chunk_for(x: int, y: int) -> Node2D:
 ## 위에서 보는 2D: 그림 아래 가운데를 바닥 아래 변 가운데에 (앞뒤 순서 = 아래 변 y)
 func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
 	_place_sprite(s, t, Vector2(Data.bx(x + w / 2.0, 0), Data.by(0, y + h)), width)
+	_set_shadow(s, w * Data.T)
+
+
+## 원작처럼 물체 아래 부드러운 그림자 (그림 한 장을 칸 폭에 맞춰 깔기, 비율 유지)
+## 물체들 바로 아래 층에 따로 깔고, 물체가 사라지면 같이 사라짐
+var _shadow_tex: Texture2D
+var shadow_layer: Node2D
+func _set_shadow(s: Sprite2D, foot_w: float) -> void:
+	if _shadow_tex == null:
+		_shadow_tex = Spr.tex("deco/shadow_blob")
+		if _shadow_tex == null:
+			return
+	if shadow_layer == null or not is_instance_valid(shadow_layer):
+		shadow_layer = Node2D.new()
+		objects_layer.add_child(shadow_layer)
+		objects_layer.move_child(shadow_layer, 0)   # 물체 층 맨 앞(=맨 아래): 바닥 위, 모든 물체 아래
+		shadow_layer.position = Vector2(0, -100000)   # y 정렬에서 늘 가장 먼저 그려지게
+		shadow_layer.y_sort_enabled = false
+	var sh: Sprite2D = s.get_meta("shadow") if s.has_meta("shadow") else null
+	if sh == null or not is_instance_valid(sh):
+		sh = Sprite2D.new()
+		sh.texture = _shadow_tex
+		shadow_layer.add_child(sh)
+		s.set_meta("shadow", sh)
+		s.tree_exiting.connect(func():
+			if is_instance_valid(sh): sh.queue_free())
+		s.visibility_changed.connect(func():
+			if is_instance_valid(sh): sh.visible = s.visible)
+	var sw := foot_w * 1.35
+	sh.scale = Vector2(sw / _shadow_tex.get_width(), sw * 0.5 / _shadow_tex.get_height())
+	sh.position = s.global_position - shadow_layer.global_position + Vector2(foot_w * 0.14, foot_w * 0.02)   # 바닥선 걸쳐 오른쪽 아래로
 
 
 func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> void:
@@ -786,6 +824,7 @@ func _rebuild_objects() -> void:
 	border_sprites.clear()   # (연못·폭포 그림은 바닥과 어울리지 않아 뺌)
 	_rebuild_border()
 	_build_cliffs()
+
 	last_view = Rect2()
 
 

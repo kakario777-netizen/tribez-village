@@ -61,6 +61,7 @@ var zoom_max := 2.4
 var shot_path := ""
 var shot_zoom := ""
 var shot_ui := ""
+var shot_uiscale := 0.0
 var shot_ms := 0          # --shotms=N: 창을 띄운 뒤 N밀리초 지나서 찍기 (연출 확인용)
 var _ui_at := 0
 var autoquit := -1
@@ -84,6 +85,8 @@ func _ready() -> void:
 			autoquit = int(a.substr(11))
 		elif a.begins_with("--zoom="):
 			shot_zoom = a.substr(7)
+		elif a.begins_with("--uiscale="):   # 화면 확인용: UI 크기 배율
+			shot_uiscale = float(a.substr(10))
 		elif a.begins_with("--shotms="):
 			shot_ms = int(a.substr(9))
 		elif a.begins_with("--ui="):
@@ -721,6 +724,11 @@ func _make_building(b: Dictionary) -> void:
 	b_sprites[int(b["uid"])] = s
 
 
+## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
+const OBST_VIS := {"tree": 1.75, "apple_tree": 1.6, "big_tree": 1.3, "bush": 1.2, "berry_bush": 1.2,
+	"grass": 0.6, "stone": 0.8, "stump": 0.75, "chest": 0.7, "chest_jamboa": 0.7, "big_stone": 1.05, "huge_stone": 1.0}
+
+
 func _make_obstacle(o: Dictionary) -> void:
 	var d := Game.odef(o)
 	var t := Spr.obstacle(o["type"], int(o["uid"]), o["state"] == "regrow")
@@ -734,8 +742,12 @@ func _make_obstacle(o: Dictionary) -> void:
 		var w := int(d["w"]); var h := int(d["h"])
 		_place_footprint(s, t, x, y, w, h, w * Data.T)
 	else:
-		var small := 0.6 if o["type"] in ["grass", "stone", "stump", "chest", "chest_jamboa"] else 1.0
-		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), int(d["w"]) * Data.T * small)
+		# 보이는 크기는 칸보다 크게 (원작처럼 나무는 칸을 넘어 풍성하게), 숲 장식 나무 뭉치와 같은 크기대로 맞춤
+		var vis: float = OBST_VIS.get(str(o["type"]), 1.0)
+		var vw: float = int(d["w"]) * Data.T * vis
+		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), vw)
+		if vis >= 0.9:
+			_set_shadow(s, int(d["w"]) * Data.T * min(vis, 1.4) * 0.75)
 	s.set_meta("otype", o["type"])
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
@@ -2202,6 +2214,8 @@ func _process(delta: float) -> void:
 	overlay.queue_redraw()
 	if shot_ui != "" and frame == 20:
 		_ui_at = Time.get_ticks_msec()
+		if shot_uiscale > 0.0:
+			hud._set_ui_scale(shot_uiscale)
 		_shot_ui()
 	if shot_path != "" and ((shot_ms == 0 and frame == 60) or (shot_ms > 0 and _ui_at > 0 and Time.get_ticks_msec() - _ui_at >= shot_ms)):
 		shot_ms = -1

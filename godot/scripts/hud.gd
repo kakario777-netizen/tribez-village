@@ -957,12 +957,15 @@ func _fit_scale(panel: Control) -> void:
 	await get_tree().process_frame
 	if not is_instance_valid(panel):
 		return
-	var avail := root.size - Vector2(20, 20)
+	# 창이 놓인 칸(대화 층) 크기 기준, 위로 걸친 X 자리와 여백까지 빼고 맞춤
+	var host := panel.get_parent() as Control
+	var avail := (host.size if host != null and host.size.x > 0 else root.size) - Vector2(40, 90)
 	var k: float = min(1.0, min(avail.x / panel.size.x, avail.y / panel.size.y))
 	panel.pivot_offset = panel.size / 2.0
 	if k < 1.0:
 		panel.set_meta("base_scale", Vector2(k, k))
 		panel.scale = Vector2(k, k)
+		panel.position.y += 18 * k   # 위로 걸친 X가 잘리지 않게 살짝 아래로
 
 
 ## 카드 하나 (원작 거래·업그레이드 카드 공통 틀)

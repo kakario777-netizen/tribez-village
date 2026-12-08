@@ -60,7 +60,9 @@ func _run() -> void:
 			break
 		Game.tick(_next_dt())
 	_report()
-	get_tree().quit()
+	var ok := Game.done_quests.size() >= Data.quests.size() and problems.is_empty()
+	print("BOTRESULT %s 퀘스트 %d/%d · %.1f시간 · 레벨 %d · 문제 %d" % ["OK" if ok else "FAIL", Game.done_quests.size(), Data.quests.size(), Game.clock / 3600.0, Game.level, problems.size()])
+	get_tree().quit(0 if ok else 1)
 
 
 # ---------------------------------------------------------------- 기본 동작

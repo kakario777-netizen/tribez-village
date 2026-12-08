@@ -22,19 +22,8 @@ jobs:
         run: |
           cd godot
           timeout 900 godot --headless res://bot.tscn -- --bot-days=60 --bot-seed=${{ matrix.seed }} > ../bot.log 2>&1 || true
-          grep -E "SCRIPT ERROR|BOTREPORT" ../bot.log | cut -c1-400
-          python3 - <<'P'
-          import json, sys
-          lines = [l for l in open('../bot.log') if l.startswith('BOTREPORT')]
-          if not lines: print('봇 보고서 없음'); sys.exit(1)
-          r = json.loads(lines[0][10:])
-          print(f"퀘스트 {r['done']}/{r['total']} · {r['hours']}시간 · 레벨 {r['level']}")
-          for q in r['active']:
-              print('막힘', q['id'], [s['block'] for s in q['steps'] if s['block']])
-          bad = r['done'] < r['total'] or r['problems']
-          if r['problems']: print('문제', r['problems'])
-          sys.exit(1 if bad else 0)
-          P
+          grep -E "SCRIPT ERROR|막힘|BOTRESULT" ../bot.log | tail -20
+          grep -q "BOTRESULT OK" ../bot.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

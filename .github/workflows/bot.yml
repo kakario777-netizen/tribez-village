@@ -7,6 +7,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 18 * * *'   # 매일 새벽 3시 17분(한국)
+concurrency:
+  group: bot
+  cancel-in-progress: true
+
 jobs:
   bot:
     runs-on: ubuntu-latest
@@ -23,8 +27,9 @@ jobs:
       - name: Run bot
         run: |
           cd godot
-          timeout 900 godot --headless res://bot.tscn -- --bot-days=60 --bot-seed=${{ matrix.seed }} > ../bot.log 2>&1 || true
+          timeout 900 godot --headless res://bot.tscn -- --bot-days=60 --bot-seed=${{ matrix.seed }} --bot-md=$GITHUB_WORKSPACE/bot.md > ../bot.log 2>&1 || true
           grep -E "SCRIPT ERROR|막힘|BOTRESULT" ../bot.log | tail -20
+          { echo "## 씨앗 ${{ matrix.seed }}"; cat ../bot.md 2>/dev/null || echo "결과 없음(중간에 멈춤)"; grep -A2 "SCRIPT ERROR" ../bot.log | head -20; } >> $GITHUB_STEP_SUMMARY
           grep -q "BOTRESULT OK" ../bot.log
       - uses: actions/upload-artifact@v4
         if: always()

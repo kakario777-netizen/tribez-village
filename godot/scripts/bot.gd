@@ -62,7 +62,39 @@ func _run() -> void:
 	_report()
 	var ok := Game.done_quests.size() >= Data.quests.size() and problems.is_empty()
 	print("BOTRESULT %s 퀘스트 %d/%d · %.1f시간 · 레벨 %d · 문제 %d" % ["OK" if ok else "FAIL", Game.done_quests.size(), Data.quests.size(), Game.clock / 3600.0, Game.level, problems.size()])
+	_write_md(ok)
 	get_tree().quit(0 if ok else 1)
+
+
+## 사람이 보는 요약 (GitHub Actions 결과 화면에 붙음): 레벨 속도, 오래 기다린 구간, 막힌 곳
+func _write_md(ok: bool) -> void:
+	var path := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--bot-md="): path = a.substr(9)
+	if path == "": return
+	var L := PackedStringArray()
+	L.append("### %s 퀘스트 %d/%d · 게임 시간 %.1f시간 · 레벨 %d · 주민 %d · 문제 %d" % ["✅" if ok else "❌", Game.done_quests.size(), Data.quests.size(), Game.clock / 3600.0, Game.level, Game.population(), problems.size()])
+	var lv := PackedStringArray()
+	for k in level_time.keys(): lv.append("Lv%d %.1fh" % [int(k), float(level_time[k])])
+	L.append("레벨 도달: " + " · ".join(lv))
+	# 퀘스트 사이에 오래 기다린 구간 (지루한 곳 후보)
+	var qs: Array = quest_time.keys()
+	qs.sort_custom(func(a, b): return float(quest_time[a]) < float(quest_time[b]))
+	var gaps: Array = []
+	var prev := 0.0
+	for q in qs:
+		gaps.append([float(quest_time[q]) - prev, q]); prev = float(quest_time[q])
+	gaps.sort_custom(func(a, b): return a[0] > b[0])
+	L.append("")
+	L.append("오래 기다린 퀘스트 (앞 퀘스트 끝나고 걸린 시간):")
+	for g in gaps.slice(0, 5):
+		L.append("- %s %s: %.1f시간" % [g[1], Data.quest_by_id[g[1]]["title"], g[0]])
+	for qid in Game.quest_order:
+		if Game.active_quests.has(qid):
+			L.append("- 막힘 %s %s" % [qid, Data.quest_by_id[qid]["title"]])
+	for pr in problems: L.append("- 문제: " + str(pr))
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f: f.store_string("\n".join(L) + "\n\n"); f.close()
 
 
 # ---------------------------------------------------------------- 기본 동작

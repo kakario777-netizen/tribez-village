@@ -31,7 +31,7 @@ def save(obj, out, pre=""):
     # 응답 안의 이미지(URL·base64)를 모두 찾아 저장
     n = 0
     if isinstance(obj, dict):
-        if obj.get("type") == "base64" and obj.get("base64"):
+        if obj.get("base64") and obj.get("type", "base64") == "base64":
             open(f"{out}/{pre or 'img'}.png", "wb").write(base64.b64decode(obj["base64"])); return 1
         for k, v in obj.items(): n += save(v, out, f"{pre}_{k}" if pre else k)
     elif isinstance(obj, list):
@@ -60,6 +60,11 @@ for t in job["tasks"]:
             if str(pr.get("status", "completed")) not in ("processing", "pending", "queued"): break
             time.sleep(5)
         print("폴링", pid, pr.get("status"), "저장", save(pr, out, "p"))
+        def strip(o):
+            if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if k != "base64"}
+            if isinstance(o, list): return [strip(v) for v in o]
+            return o
+        json.dump(strip(pr), open(f"{out}/poll.json", "w"), ensure_ascii=False, indent=1)
     print("직접 저장", save({k: v for k, v in r.items() if k != "usage"}, out, "r"))
     jobs = r.get("background_job_ids") or ([r["background_job_id"]] if r.get("background_job_id") else [])
     for jb in jobs:

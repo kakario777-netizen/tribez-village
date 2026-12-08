@@ -114,6 +114,7 @@ func _ready() -> void:
 	Game.obstacle_added.connect(_on_obstacle_added)
 	Game.world_reset.connect(_on_world_reset)
 	Game.areas_changed.connect(_on_areas_changed)
+	_add_grade()
 	hud = load("res://scripts/hud.gd").new()
 	hud.island = self
 	add_child(hud)
@@ -677,9 +678,74 @@ func _set_shadow(s: Sprite2D, foot_w: float) -> void:
 			if is_instance_valid(sh): sh.queue_free())
 		s.visibility_changed.connect(func():
 			if is_instance_valid(sh): sh.visible = s.visible)
-	var sw := foot_w * 1.35
-	sh.scale = Vector2(sw / _shadow_tex.get_width(), sw * 0.5 / _shadow_tex.get_height())
-	sh.position = s.global_position - shadow_layer.global_position + Vector2(foot_w * 0.14, foot_w * 0.02)   # 바닥선 걸쳐 오른쪽 아래로
+	# 접지 그늘: 물체가 땅에 닿는 곳만 작고 진하게 (원작: 진한 청록, 회색 아님)
+	var sw := foot_w * 1.05
+	sh.scale = Vector2(sw / _shadow_tex.get_width(), sw * 0.42 / _shadow_tex.get_height())
+	sh.position = s.global_position - shadow_layer.global_position + Vector2(foot_w * 0.08, -foot_w * 0.02)
+	sh.modulate = SHADOW_TINT
+	# 던진 그림자: 물체 윤곽을 바닥선에서 뒤집어 짧게 눕히고 오른쪽으로 기울임 (빛은 왼쪽 위)
+	var cs: Sprite2D = s.get_meta("cast") if s.has_meta("cast") else null
+	if cs == null or not is_instance_valid(cs):
+		cs = Sprite2D.new()
+		cs.material = _cast_mat()
+		shadow_layer.add_child(cs)
+		s.set_meta("cast", cs)
+		s.tree_exiting.connect(func():
+			if is_instance_valid(cs): cs.queue_free())
+		s.visibility_changed.connect(func():
+			if is_instance_valid(cs): cs.visible = s.visible)
+	cs.texture = s.texture
+	cs.centered = s.centered
+	cs.offset = s.offset
+	cs.flip_h = s.flip_h
+	cs.scale = Vector2(s.scale.x, -s.scale.y * CAST_LEN)
+	cs.skew = CAST_SKEW
+	cs.position = s.global_position - shadow_layer.global_position
+
+
+## 원작 광원 느낌: 밝은 곳은 따뜻하게(노랑), 어두운 곳은 차갑게(청록), 채도·대비 조금 올림
+## 섬 화면에만 (HUD는 그 위 층이라 영향 없음)
+func _add_grade() -> void:
+	var cl := CanvasLayer.new()
+	cl.layer = 2
+	var r := ColorRect.new()
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform sampler2D scr : hint_screen_texture, filter_linear;
+uniform float sat = 1.14;
+uniform float con = 1.08;
+uniform vec3 cool = vec3(-0.035, 0.01, 0.05);
+uniform vec3 warm = vec3(0.05, 0.03, -0.035);
+void fragment(){
+	vec3 c = texture(scr, SCREEN_UV).rgb;
+	float l = dot(c, vec3(0.299, 0.587, 0.114));
+	c = mix(vec3(l), c, sat);
+	c = (c - 0.5) * con + 0.5;
+	float sh = 1.0 - smoothstep(0.1, 0.55, l);
+	float hi = smoothstep(0.45, 0.95, l);
+	c += cool * sh + warm * hi;
+	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	r.material = m
+	cl.add_child(r)
+	add_child(cl)
+
+
+const SHADOW_TINT := Color(0.06, 0.22, 0.2, 0.55)
+const CAST_LEN := 0.3
+const CAST_SKEW := 0.9
+var _cast_material: ShaderMaterial
+func _cast_mat() -> ShaderMaterial:
+	if _cast_material == null:
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item;\nuniform vec4 tint : source_color = vec4(0.04, 0.2, 0.18, 0.42);\nvoid fragment(){ float a = texture(TEXTURE, UV).a; COLOR = vec4(tint.rgb, step(0.3, a) * tint.a); }"
+		_cast_material = ShaderMaterial.new()
+		_cast_material.shader = sh
+	return _cast_material
 
 
 func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> void:

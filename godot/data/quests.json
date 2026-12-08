@@ -640,7 +640,7 @@
   },
   {
    "id": "q_bigstones3",
-   "title": "큰 돌무더기 3개 치우기",
+   "title": "큰 돌무더기 2개 치우기",
    "after": [
     "q_stones6"
    ],
@@ -648,8 +648,8 @@
     {
      "type": "clear",
      "target": "big_stone",
-     "count": 3,
-     "text": "큰 돌무더기 3개 치우기"
+     "count": 2,
+     "text": "큰 돌무더기 2개 치우기"
     }
    ],
    "reward": {
@@ -871,8 +871,8 @@
      "type": "find",
      "target": "exotic_fruit",
      "count": 3,
-     "text": "덤불을 치우며 이국 과일 3개 찾기",
-     "from": "clear:bush",
+     "text": "덤불·오두막 세금에서 이국 과일 3개 찾기",
+     "from": "clear:bush|tax:hut",
      "chance": 0.5
     }
    ],
@@ -1059,8 +1059,8 @@
      "type": "find",
      "target": "helmet",
      "count": 4,
-     "text": "오두막 업그레이드·돌·덤불 치우기로 안전모 4개",
-     "from": "upgrade:hut|clear:stone|clear:big_stone|clear:bush",
+     "text": "오두막(업그레이드·세금)·돌·덤불에서 안전모 4개",
+     "from": "upgrade:hut|clear:stone|clear:big_stone|clear:bush|tax:hut",
      "chance": 0.35
     }
    ],
@@ -1155,8 +1155,8 @@
      "type": "find",
      "target": "ritual_mask",
      "count": 5,
-     "text": "풀·덤불·돌에서 제사 가면 5개",
-     "from": "clear:grass|clear:bush|clear:stone|clear:big_stone",
+     "text": "덤불·돌·오두막 세금에서 제사 가면 5개",
+     "from": "clear:bush|clear:stone|clear:big_stone|tax:hut",
      "chance": 0.35
     },
     {

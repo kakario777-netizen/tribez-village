@@ -361,12 +361,16 @@ func give(r: Dictionary) -> void:
 		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
 
+const LEVELUP_GEMS := 2
+
+
 func _add_xp(v: int) -> void:
 	xp += v
 	while true:
 		var nx := xp_for_next()
 		if nx >= 0 and xp >= nx:
 			level += 1
+			gems += LEVELUP_GEMS   # 결제가 없으니 보석은 레벨업으로 모음 (창고 확장 등에 필요)
 			Snd.play("levelup")
 			level_up.emit(level)
 			call_deferred("refresh_quests")
@@ -931,7 +935,62 @@ func step_progress(q: Dictionary, i: int) -> int:
 		var t := territory_by_id(s["target"])
 		return 1 if (not t.is_empty() and territory_open(t)) else 0
 	var prog: Array = active_quests.get(q["id"], [])
-	return int(prog[i]) if i < prog.size() else 0
+	var p: int = int(prog[i]) if i < prog.size() else 0
+	# 섬에 남은 장애물이 모자라 끝낼 수 없게 되면(퀘스트가 나오기 전에 미리 치운 경우) 그 걸음은 끝난 것으로 침
+	if s["type"] == "clear" and p + obstacles_left(str(s["target"]).split("|")) < int(s["count"]):
+		return int(s["count"])
+	if s["type"] == "find" and p < int(s["count"]):
+		var possible := false
+		for src in str(s["from"]).split("|"):
+			if _find_source_possible(src):
+				possible = true
+				break
+		if not possible:
+			return int(s["count"])
+	return p
+
+
+## 섬 전체(잠긴 땅 포함)에 남은 그 종류 장애물 수
+var _ocount := {}
+var _ocount_key := -1
+func obstacles_left(types: Array) -> int:
+	var key := obstacles.size() * 1000003 + next_uid + areas.size() * 7919
+	if key != _ocount_key:   # 장애물이 늘거나 줄었을 때만 다시 셈
+		_ocount_key = key
+		_ocount.clear()
+		for o in obstacles.values():
+			# 앞으로라도 손댈 수 있는 것만 (열린 땅이나 탐험할 영토 안). 섬 밖 장식 숲은 뺌
+			var ox := int(o["x"]); var oy := int(o["y"])
+			if not is_unlocked(ox, oy) and territory_at(ox, oy).is_empty():
+				continue
+			var t := str(o["type"])
+			_ocount[t] = int(_ocount.get(t, 0)) + 1
+	var c := 0
+	for t in types:
+		c += int(_ocount.get(str(t), 0))
+	return c
+
+
+## 퀘스트 아이템이 나올 일이 아직 남아 있는지
+func _find_source_possible(src: String) -> bool:
+	var p := src.split(":")
+	if p.size() < 2:
+		return true
+	match p[0]:
+		"clear":
+			return obstacles_left([p[1]]) > 0
+		"upgrade":
+			if not Data.building_defs.has(p[1]):
+				return false
+			var def: Dictionary = Data.building_defs[p[1]]
+			var mc := max_count(def)
+			if mc < 0 or count(p[1]) < mc:
+				return true
+			for b in buildings:
+				if b["type"] == p[1] and int(b["level"]) < def["levels"].size():
+					return true
+			return false
+	return true
 
 
 func quest_complete(q: Dictionary) -> bool:

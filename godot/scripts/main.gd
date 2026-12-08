@@ -791,7 +791,7 @@ func _make_building(b: Dictionary) -> void:
 
 
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
-const OBST_VIS := {"tree": 1.75, "apple_tree": 1.6, "big_tree": 1.3, "bush": 1.2, "berry_bush": 1.2,
+const OBST_VIS := {"tree": 2.0, "apple_tree": 1.9, "big_tree": 1.5, "bush": 1.2, "berry_bush": 1.2,
 	"grass": 0.6, "stone": 0.8, "stump": 0.75, "chest": 0.7, "chest_jamboa": 0.7, "big_stone": 1.05, "huge_stone": 1.0}
 
 

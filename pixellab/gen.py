@@ -49,6 +49,15 @@ for t in job["tasks"]:
     r = {"character_id": t["fetch"]} if t.get("fetch") else req("POST", t["path"], t["body"])
     if not r: continue
     if not t.get("fetch"): print("응답:", {k: v for k, v in r.items() if k != "usage"}, "사용:", r.get("usage"))
+    # 폴링형(타일·맵 오브젝트): 완료될 때까지 상태 조회
+    if t.get("poll"):
+        pid = r.get(t["poll_key"]) or r.get("id")
+        for _ in range(200):
+            pr = req("GET", t["poll"].format(id=pid)) or {}
+            if str(pr.get("status", "completed")) not in ("processing", "pending", "queued"): break
+            time.sleep(5)
+        print("폴링", pid, pr.get("status"), "저장", save(pr, out, "p"))
+    print("직접 저장", save({k: v for k, v in r.items() if k != "usage"}, out, "r"))
     jobs = r.get("background_job_ids") or ([r["background_job_id"]] if r.get("background_job_id") else [])
     for jb in jobs:
         j = wait(jb); print("작업", jb, (j or {}).get("status"))

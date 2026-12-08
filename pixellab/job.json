@@ -1,42 +1,73 @@
 {
  "tasks": [
   {
-   "name": "villager_man",
-   "path": "/create-character-v3",
+   "name": "iso_grass",
+   "path": "/create-isometric-tile",
+   "poll": "/isometric-tiles/{id}",
+   "poll_key": "tile_id",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly caveman villager, tan skin, messy brown hair, leopard-print fur tunic over one shoulder, bare feet, leather wristbands",
-    "n_directions": 8,
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark outline. lush green grass tile with tiny lighter blades and a few small flowers",
     "image_size": {
      "width": 64,
      "height": 64
     },
-    "view": "high top-down"
+    "isometric_tile_size": 32,
+    "isometric_tile_shape": "thin tile",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "medium detail"
    }
   },
   {
-   "name": "villager_woman",
-   "path": "/create-character-v3",
+   "name": "iso_path",
+   "path": "/create-isometric-tile",
+   "poll": "/isometric-tiles/{id}",
+   "poll_key": "tile_id",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly cavewoman villager, tan skin, long red hair tied with a bone clip, green leaf-and-fur dress, bare feet, bead necklace",
-    "n_directions": 8,
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark outline. packed light brown dirt path tile with small pebbles",
     "image_size": {
      "width": 64,
      "height": 64
     },
-    "view": "high top-down"
+    "isometric_tile_size": 32,
+    "isometric_tile_shape": "thin tile",
+    "outline": "lineless",
+    "shading": "basic shading",
+    "detail": "medium detail"
    }
   },
   {
-   "name": "giant_chicken",
-   "path": "/create-character-v3",
+   "name": "iso_hut",
+   "path": "/map-objects",
+   "poll": "/map-objects/{id}",
+   "poll_key": "object_id",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. giant farm chicken as big as a person, round fluffy white and cream body, red comb and wattle, orange beak and legs, tiny wings, cute derpy eyes",
-    "n_directions": 8,
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark outline. isometric 2:1 view, building sits on a diamond-shaped footprint, seen from the south corner, no background. small round stone age hut made of wooden poles and straw thatched cone roof, hide curtain door facing the viewer, stones around the base",
     "image_size": {
-     "width": 64,
-     "height": 64
+     "width": 128,
+     "height": 128
     },
-    "view": "high top-down"
+    "view": "high top-down",
+    "outline": "single color outline",
+    "shading": "medium shading",
+    "detail": "medium detail"
+   }
+  },
+  {
+   "name": "iso_tree",
+   "path": "/map-objects",
+   "poll": "/map-objects/{id}",
+   "poll_key": "object_id",
+   "body": {
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark outline. isometric 2:1 view, building sits on a diamond-shaped footprint, seen from the south corner, no background. round leafy cartoon tree, thick brown trunk, bushy bright green crown, small shadow at the base",
+    "image_size": {
+     "width": 96,
+     "height": 96
+    },
+    "view": "high top-down",
+    "outline": "single color outline",
+    "shading": "medium shading",
+    "detail": "medium detail"
    }
   }
  ]

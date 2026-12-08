@@ -4,7 +4,7 @@ API = "https://api.pixellab.ai/v2"
 T = os.environ.get("PIXELLAB_TOKEN", "")
 if not T: sys.exit("토큰 없음")
 
-def req(method, path, body=None, auth=True):
+def req(method, path, body=None, auth=True, _retry=0):
     url = path if path.startswith("http") else API + path
     h = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept": "*/*"}
     if auth and url.startswith(API): h["Authorization"] = "Bearer " + T
@@ -14,7 +14,10 @@ def req(method, path, body=None, auth=True):
             d = f.read()
             return json.loads(d) if f.headers.get_content_type() == "application/json" else d
     except urllib.error.HTTPError as e:
-        print("HTTP", e.code, method, path, e.read()[:800].decode(errors="replace")); return None
+        msg = e.read()[:800].decode(errors="replace")
+        if e.code == 429 and method == "POST" and _retry < 60:   # 동시 작업 한도(다른 게임과 계정 공유) → 기다렸다 다시
+            print("한도 대기", path); time.sleep(30); return req(method, path, body, auth, _retry + 1)
+        print("HTTP", e.code, method, path, msg); return None
 
 def wait(job):
     for _ in range(400):

@@ -15,6 +15,8 @@ def req(method, path, body=None, auth=True, _retry=0):
             return json.loads(d) if f.headers.get_content_type() == "application/json" else d
     except urllib.error.HTTPError as e:
         msg = e.read()[:800].decode(errors="replace")
+        if e.code == 423 and _retry < 60:   # 아직 생성 중
+            time.sleep(20); return req(method, path, body, auth, _retry + 1)
         if e.code == 429 and method == "POST" and _retry < 60:   # 동시 작업 한도(다른 게임과 계정 공유) → 기다렸다 다시
             print("한도 대기", path); time.sleep(30); return req(method, path, body, auth, _retry + 1)
         print("HTTP", e.code, method, path, msg); return None
@@ -49,9 +51,10 @@ for t in job["tasks"]:
     print("==", t["name"], t.get("path", "fetch"))
     b = t.get("body", {})
     if str(b.get("character_id", "")).startswith("@"): b["character_id"] = ids.get(b["character_id"][1:], "")
-    r = {"character_id": t["fetch"]} if t.get("fetch") else req("POST", t["path"], t["body"])
+    if t.get("poll_id"): r = {t["poll_key"]: t["poll_id"]}   # 이미 만든 것 결과만 받기
+    else: r = {"character_id": t["fetch"]} if t.get("fetch") else req("POST", t["path"], t["body"])
     if not r: continue
-    if not t.get("fetch"): print("응답:", {k: v for k, v in r.items() if k != "usage"}, "사용:", r.get("usage"))
+    if not t.get("fetch") and not t.get("poll_id"): print("응답:", {k: v for k, v in r.items() if k != "usage"}, "사용:", r.get("usage"))
     # 폴링형(타일·맵 오브젝트): 완료될 때까지 상태 조회
     if t.get("poll"):
         pid = r.get(t["poll_key"]) or r.get("id")

@@ -5,7 +5,7 @@
    "path": "/create-character-v3",
    "body": {
     "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly caveman villager, tan skin, messy brown hair, leopard-print fur tunic over one shoulder, bare feet, leather wristbands",
-    "n_directions": 4,
+    "n_directions": 8,
     "image_size": {
      "width": 64,
      "height": 64
@@ -18,7 +18,7 @@
    "path": "/create-character-v3",
    "body": {
     "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly cavewoman villager, tan skin, long red hair tied with a bone clip, green leaf-and-fur dress, bare feet, bead necklace",
-    "n_directions": 4,
+    "n_directions": 8,
     "image_size": {
      "width": 64,
      "height": 64
@@ -31,7 +31,7 @@
    "path": "/create-character-v3",
    "body": {
     "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. giant farm chicken as big as a person, round fluffy white and cream body, red comb and wattle, orange beak and legs, tiny wings, cute derpy eyes",
-    "n_directions": 4,
+    "n_directions": 8,
     "image_size": {
      "width": 64,
      "height": 64

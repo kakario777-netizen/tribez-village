@@ -1,10 +1,10 @@
 {
  "tasks": [
   {
-   "name": "n_aurora",
+   "name": "n2_aurora",
    "path": "/create-character-v3",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. main heroine girl, same 3-heads-tall chunky body as the villagers but an extra cute face: big round shiny dark eyes with white highlights, rosy pink cheeks, small happy smile, bright orange hair in two long braids, green leaf headband with two leaves on top, short brown fur dress with orange zigzag hem, white shell necklace, small shell pouch at the hip, bare feet",
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. main heroine teenage girl, slim and slender, extra cute face: big round shiny dark eyes with white highlights, rosy pink cheeks, small happy smile, bright orange hair in two long braids, green leaf headband with two leaves on top, short brown fur dress with orange zigzag hem, white shell necklace, small shell pouch at the hip, bare feet",
     "n_directions": 8,
     "image_size": {
      "width": 64,
@@ -14,10 +14,10 @@
    }
   },
   {
-   "name": "n_villager_m1",
+   "name": "n2_professor",
    "path": "/create-character-v3",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly strong caveman villager, tan skin, short brown beard, messy brown hair, leopard-print fur tunic over one shoulder, leather wristbands, bare feet",
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. slim young explorer professor who crash-landed on the island, messy blond hair, brass aviator goggles on his forehead, khaki shirt with rolled sleeves, brown shorts, leather satchel, brown boots, small bandage on cheek",
     "n_directions": 8,
     "image_size": {
      "width": 64,
@@ -27,10 +27,10 @@
    }
   },
   {
-   "name": "n_villager_m2",
+   "name": "n2_shaman",
    "path": "/create-character-v3",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly young skinny caveman villager, light brown skin, black spiky hair with a red cloth headband, short brown fur shorts and vest, bone necklace, bare feet",
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. slim kind old grandma tribal shaman, slightly bent, white hair in a big bun with a yellow hibiscus flower and red feathers, white face paint dots, purple woven shawl, bead necklaces, holding a tall wooden staff with feathers",
     "n_directions": 8,
     "image_size": {
      "width": 64,
@@ -40,88 +40,10 @@
    }
   },
   {
-   "name": "n_villager_f1",
+   "name": "n2_jamboa",
    "path": "/create-character-v3",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly cavewoman villager, tan skin, long red hair tied with a bone clip, green leaf-and-fur dress, bead necklace, bare feet",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n_villager_f2",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly plump cavewoman villager, warm brown skin, black hair in a round top bun with a flower, orange striped fur dress, wooden bracelets, bare feet",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n_professor",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. friendly young explorer professor who crash-landed on the island, messy blond hair, brass aviator goggles on his forehead, khaki shirt with rolled sleeves, brown shorts, leather satchel, brown boots, small bandage on cheek",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n_shaman",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. kind old grandma tribal shaman, white hair in a big bun with a yellow hibiscus flower and red feathers, white face paint dots, purple woven shawl, bead necklaces, holding a short wooden staff with feathers",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n_jamboa",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. jolly old island chief of a neighbor tribe, big straw hat with a red hibiscus flower, short grey beard, white face paint stripes, orange cloth wrap over one shoulder, shell necklace, bare feet",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n_murlod",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. small mischievous green forest monster, round green body, two small yellow horns, huge round black eyes, wide toothy grin, short stubby arms and legs, cute not scary, about knee height of a villager",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n_giant_chicken",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, chunky proportions about 3 heads tall, big friendly face, warm saturated colors, soft simple shading, clean dark outline, no background. giant farm hen as tall as a villager, round fluffy white body, big red comb and wattle, orange beak and feet, teal-blue tail feathers, big friendly eyes",
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. jolly old chief of a neighbor tribe, lean build, big straw hat with a red hibiscus flower, short grey beard, white face paint stripes, orange cloth wrap over one shoulder, shell necklace, bare feet",
     "n_directions": 8,
     "image_size": {
      "width": 64,

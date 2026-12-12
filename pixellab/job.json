@@ -1,60 +1,6 @@
 {
  "tasks": [
   {
-   "name": "n3_aurora",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark brown outline, no background. slim natural proportions about 5 heads tall but with a slightly big cute head. main heroine teenage girl, very cute big round sparkling dark eyes taking much of the face with two white highlights each, tiny nose, small happy open-mouth smile, rosy pink cheeks, soft round face, bright orange hair in two long braids, green leaf headband with two leaves on top, short brown fur dress with orange zigzag hem, white shell necklace, bare feet",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "n2_murlod",
-   "path": "/create-character-v3",
-   "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark brown outline, no background. chunky proportions. small cute mischievous forest imp, round soft green body like a plush toy, two tiny yellow horn nubs, huge round shiny black eyes with white highlights, small cheeky grin with one tiny tooth, short stubby arms and legs, playful not scary, knee height of a villager",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
-   }
-  },
-  {
-   "name": "a_m1_walk",
-   "path": "/animate-character",
-   "body": {
-    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
-    "directions": [
-     "south-east",
-     "north-east"
-    ],
-    "frame_count": 8,
-    "mode": "v3",
-    "template_action": "walking"
-   }
-  },
-  {
-   "name": "a_m1_idle",
-   "path": "/animate-character",
-   "body": {
-    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
-    "directions": [
-     "south-east",
-     "north-east"
-    ],
-    "frame_count": 8,
-    "mode": "v3",
-    "action_description": "standing still, idle breathing, gentle relaxed sway, seamless loop"
-   }
-  },
-  {
    "name": "a_m1_chop",
    "path": "/animate-character",
    "body": {
@@ -65,7 +11,7 @@
     ],
     "frame_count": 8,
     "mode": "v3",
-    "action_description": "chopping wood with a stone axe held in both hands, raise axe over shoulder then swing down forward, standing in place, seamless loop"
+    "action_description": "chopping a tree with a stone axe held in both hands from the very first frame, raise axe over shoulder then swing down forward, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
    }
   },
   {
@@ -79,7 +25,903 @@
     ],
     "frame_count": 8,
     "mode": "v3",
-    "action_description": "breaking rocks with a stone pickaxe held in both hands, raise pickaxe high then strike down at the ground in front, standing in place, seamless loop"
+    "action_description": "breaking a rock with a stone pickaxe held in both hands from the very first frame, raise it high then strike down at the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_hammer",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "building, holding a stone hammer in one hand from the very first frame, hammering a wooden post in front at chest height with repeated taps, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_weed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "pulling up weeds with bare hands, bending down and tugging grass from the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_hoe",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "hoeing a garden field with a wooden hoe held in both hands from the very first frame, lift and chop it into the soil in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_water",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "watering a small sapling, holding a round gourd water bowl in both hands from the very first frame, tilting it forward to pour, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_pour",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "bartender pouring a drink from a clay jug in one hand into a wooden cup in the other hand, both held from the very first frame, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_feed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "feeding chickens, holding a small woven basket in one arm from the very first frame, tossing grain forward with the other hand, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_dig",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "digging the ground with a wooden shovel held in both hands from the very first frame, push it into the ground and toss dirt aside, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m1_shoo",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "shooing away a pest, holding a long wooden stick from the very first frame, waving it forward angrily with small hops, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_m2_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle relaxed sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_m2_chop",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "chopping a tree with a stone axe held in both hands from the very first frame, raise axe over shoulder then swing down forward, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_pick",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "breaking a rock with a stone pickaxe held in both hands from the very first frame, raise it high then strike down at the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_hammer",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "building, holding a stone hammer in one hand from the very first frame, hammering a wooden post in front at chest height with repeated taps, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_weed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "pulling up weeds with bare hands, bending down and tugging grass from the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_hoe",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "hoeing a garden field with a wooden hoe held in both hands from the very first frame, lift and chop it into the soil in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_water",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "watering a small sapling, holding a round gourd water bowl in both hands from the very first frame, tilting it forward to pour, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_pour",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "bartender pouring a drink from a clay jug in one hand into a wooden cup in the other hand, both held from the very first frame, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_feed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "feeding chickens, holding a small woven basket in one arm from the very first frame, tossing grain forward with the other hand, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_dig",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "digging the ground with a wooden shovel held in both hands from the very first frame, push it into the ground and toss dirt aside, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_m2_shoo",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5b8b2cf5-ff16-40b0-92b5-2809d41fe35a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "shooing away a pest, holding a long wooden stick from the very first frame, waving it forward angrily with small hops, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_f1_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle relaxed sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_f1_chop",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "chopping a tree with a stone axe held in both hands from the very first frame, raise axe over shoulder then swing down forward, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_pick",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "breaking a rock with a stone pickaxe held in both hands from the very first frame, raise it high then strike down at the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_hammer",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "building, holding a stone hammer in one hand from the very first frame, hammering a wooden post in front at chest height with repeated taps, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_weed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "pulling up weeds with bare hands, bending down and tugging grass from the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_hoe",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "hoeing a garden field with a wooden hoe held in both hands from the very first frame, lift and chop it into the soil in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_water",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "watering a small sapling, holding a round gourd water bowl in both hands from the very first frame, tilting it forward to pour, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_pour",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "bartender pouring a drink from a clay jug in one hand into a wooden cup in the other hand, both held from the very first frame, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_feed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "feeding chickens, holding a small woven basket in one arm from the very first frame, tossing grain forward with the other hand, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_dig",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "digging the ground with a wooden shovel held in both hands from the very first frame, push it into the ground and toss dirt aside, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f1_shoo",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "f05bfad1-cfe8-4611-930d-b4609806f4c7",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "shooing away a pest, holding a long wooden stick from the very first frame, waving it forward angrily with small hops, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_f2_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle relaxed sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_f2_chop",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "chopping a tree with a stone axe held in both hands from the very first frame, raise axe over shoulder then swing down forward, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_pick",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "breaking a rock with a stone pickaxe held in both hands from the very first frame, raise it high then strike down at the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_hammer",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "building, holding a stone hammer in one hand from the very first frame, hammering a wooden post in front at chest height with repeated taps, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_weed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "pulling up weeds with bare hands, bending down and tugging grass from the ground in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_hoe",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "hoeing a garden field with a wooden hoe held in both hands from the very first frame, lift and chop it into the soil in front, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_water",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "watering a small sapling, holding a round gourd water bowl in both hands from the very first frame, tilting it forward to pour, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_pour",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "bartender pouring a drink from a clay jug in one hand into a wooden cup in the other hand, both held from the very first frame, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_feed",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "feeding chickens, holding a small woven basket in one arm from the very first frame, tossing grain forward with the other hand, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_dig",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "digging the ground with a wooden shovel held in both hands from the very first frame, push it into the ground and toss dirt aside, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_f2_shoo",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "5023e9d6-1428-4270-afff-8cf26cccec9a",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "shooing away a pest, holding a long wooden stick from the very first frame, waving it forward angrily with small hops, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_aurora_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "7452de2f-8102-4d8d-b1fa-460ee402f214",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_aurora_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "7452de2f-8102-4d8d-b1fa-460ee402f214",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, cheerful small sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_aurora_wave",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "7452de2f-8102-4d8d-b1fa-460ee402f214",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "waving hello cheerfully with one hand raised high, small happy bounce, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_aurora_talk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "7452de2f-8102-4d8d-b1fa-460ee402f214",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "talking and pointing forward with one hand, nodding, explaining, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_professor_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "87d90c77-df52-4f28-9ec2-1411a0d83c41",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_professor_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "87d90c77-df52-4f28-9ec2-1411a0d83c41",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_professor_talk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "87d90c77-df52-4f28-9ec2-1411a0d83c41",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "talking and gesturing with both hands, explaining excitedly, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_shaman_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "76a7fc7a-fcf9-4867-9f12-2c68a752d183",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_shaman_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "76a7fc7a-fcf9-4867-9f12-2c68a752d183",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_shaman_talk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "76a7fc7a-fcf9-4867-9f12-2c68a752d183",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "raising her feathered staff and gently shaking it, chanting, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_jamboa_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "9cd77fc1-046b-42bd-9fd6-0e3bd5ef527c",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_jamboa_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "9cd77fc1-046b-42bd-9fd6-0e3bd5ef527c",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_jamboa_talk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "9cd77fc1-046b-42bd-9fd6-0e3bd5ef527c",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "laughing heartily with hands on his belly, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_murlod_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "3f03e7f5-f6f5-4e5d-b960-d8a066259b94",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
+   }
+  },
+  {
+   "name": "a_murlod_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "3f03e7f5-f6f5-4e5d-b960-d8a066259b94",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "bouncing in place mischievously, giggling and rubbing hands, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_murlod_run",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "3f03e7f5-f6f5-4e5d-b960-d8a066259b94",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "running"
+   }
+  },
+  {
+   "name": "a_chicken_walk",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "c7c22d47-c980-427a-aa68-a2d8697193c3",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "giant chicken walking forward, bobbing head, legs stepping, seamless walk cycle"
+   }
+  },
+  {
+   "name": "a_chicken_idle",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "c7c22d47-c980-427a-aa68-a2d8697193c3",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "giant chicken standing, blinking and fluffing feathers, seamless loop"
+   }
+  },
+  {
+   "name": "a_chicken_peck",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "c7c22d47-c980-427a-aa68-a2d8697193c3",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "giant chicken pecking the ground in front, head bobbing down and up, standing in place, repeating motion that returns exactly to the starting pose, no motion blur, no swoosh or effect lines, no particles"
+   }
+  },
+  {
+   "name": "a_chicken_run",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "c7c22d47-c980-427a-aa68-a2d8697193c3",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "giant chicken running fast forward, flapping wings, seamless run cycle"
    }
   }
  ]

@@ -1,10 +1,10 @@
 {
  "tasks": [
   {
-   "name": "n2_aurora",
+   "name": "n3_aurora",
    "path": "/create-character-v3",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. main heroine teenage girl, slim and slender, extra cute face: big round shiny dark eyes with white highlights, rosy pink cheeks, small happy smile, bright orange hair in two long braids, green leaf headband with two leaves on top, short brown fur dress with orange zigzag hem, white shell necklace, small shell pouch at the hip, bare feet",
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark brown outline, no background. slim natural proportions about 5 heads tall but with a slightly big cute head. main heroine teenage girl, very cute big round sparkling dark eyes taking much of the face with two white highlights each, tiny nose, small happy open-mouth smile, rosy pink cheeks, soft round face, bright orange hair in two long braids, green leaf headband with two leaves on top, short brown fur dress with orange zigzag hem, white shell necklace, bare feet",
     "n_directions": 8,
     "image_size": {
      "width": 64,
@@ -14,10 +14,10 @@
    }
   },
   {
-   "name": "n2_professor",
+   "name": "n2_murlod",
    "path": "/create-character-v3",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. slim young explorer professor who crash-landed on the island, messy blond hair, brass aviator goggles on his forehead, khaki shirt with rolled sleeves, brown shorts, leather satchel, brown boots, small bandage on cheek",
+    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, warm saturated colors, soft simple shading, clean dark brown outline, no background. chunky proportions. small cute mischievous forest imp, round soft green body like a plush toy, two tiny yellow horn nubs, huge round shiny black eyes with white highlights, small cheeky grin with one tiny tooth, short stubby arms and legs, playful not scary, knee height of a villager",
     "n_directions": 8,
     "image_size": {
      "width": 64,
@@ -27,29 +27,59 @@
    }
   },
   {
-   "name": "n2_shaman",
-   "path": "/create-character-v3",
+   "name": "a_m1_walk",
+   "path": "/animate-character",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. slim kind old grandma tribal shaman, slightly bent, white hair in a big bun with a yellow hibiscus flower and red feathers, white face paint dots, purple woven shawl, bead necklaces, holding a tall wooden staff with feathers",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "template_action": "walking"
    }
   },
   {
-   "name": "n2_jamboa",
-   "path": "/create-character-v3",
+   "name": "a_m1_idle",
+   "path": "/animate-character",
    "body": {
-    "description": "cute cartoon pixel art, The Tribez style cozy stone age village game, slim natural proportions about 5 heads tall, slender limbs, warm saturated colors, soft simple shading, clean dark brown outline, no background. jolly old chief of a neighbor tribe, lean build, big straw hat with a red hibiscus flower, short grey beard, white face paint stripes, orange cloth wrap over one shoulder, shell necklace, bare feet",
-    "n_directions": 8,
-    "image_size": {
-     "width": 64,
-     "height": 64
-    },
-    "view": "high top-down"
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "standing still, idle breathing, gentle relaxed sway, seamless loop"
+   }
+  },
+  {
+   "name": "a_m1_chop",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "chopping wood with a stone axe held in both hands, raise axe over shoulder then swing down forward, standing in place, seamless loop"
+   }
+  },
+  {
+   "name": "a_m1_pick",
+   "path": "/animate-character",
+   "body": {
+    "character_id": "88da93ab-053f-4f9b-9642-3e15986f2339",
+    "directions": [
+     "south-east",
+     "north-east"
+    ],
+    "frame_count": 8,
+    "mode": "v3",
+    "action_description": "breaking rocks with a stone pickaxe held in both hands, raise pickaxe high then strike down at the ground in front, standing in place, seamless loop"
    }
   }
  ]

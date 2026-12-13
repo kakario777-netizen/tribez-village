@@ -978,9 +978,9 @@ func _refresh_occ() -> void:
 	if sig == _occ_sig:
 		return
 	_occ_sig = sig
-	# 칸당 4텍셀, 건물 둘레 0.75칸까지 길을 지워 건물과 길 사이에 풀 띠가 생기게
+	# 칸당 4텍셀, 건물 둘레 0.25칸까지 길이 번지지 않게
 	const R := 4
-	const M := 3
+	const M := 1
 	var nn := Data.n * R
 	var bytes := PackedByteArray()
 	bytes.resize(nn * nn)

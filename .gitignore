@@ -5,3 +5,4 @@ local.properties
 .idea/
 captures/
 art_in/
+__pycache__/

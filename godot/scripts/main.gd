@@ -92,6 +92,8 @@ func _ready() -> void:
 			shot_ms = int(a.substr(9))
 		elif a.begins_with("--ui="):
 			shot_ui = a.substr(5)
+		elif a == "--grid":   # 화면 확인용: 다른 --ui 와 함께 자리 테두리·격자
+			debug_grid = true
 	font = load("res://assets/fonts/Jua-Regular.ttf")
 	_build_terrain()
 	_build_decals()
@@ -804,7 +806,42 @@ func _make_building(b: Dictionary) -> void:
 
 
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
-const OBST_VIS := {"tree": 2.0, "apple_tree": 1.9, "big_tree": 1.5, "bush": 1.2, "berry_bush": 1.2,
+## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
+const OBST_COVER := {"stone": 0.7, "stump": 0.65, "grass": 0.7, "chest": 0.6, "chest_jamboa": 0.65, "bush": 0.95,
+	"berry_bush": 0.95, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6}
+
+var _used_cache := {}
+
+
+## 그림의 불투명한 부분 상자 (투명 여백 빼고) — 한 번만 계산
+func _used_rect(t: Texture2D) -> Rect2:
+	var key := t.get_rid()
+	if _used_cache.has(key):
+		return _used_cache[key]
+	var r := Rect2(Vector2.ZERO, t.get_size())
+	var img := t.get_image()
+	if img != null:
+		if img.is_compressed():
+			img.decompress()
+		var u := img.get_used_rect()
+		if u.size.x > 0:
+			r = Rect2(u)
+	_used_cache[key] = r
+	return r
+
+
+## 그림의 불투명한 맨 아래 가운데를 땅 위 점 p에 맞춤. width: by_used면 불투명 폭 기준, 아니면 그림 전체 폭 기준
+func _place_on_ground(s: Sprite2D, t: Texture2D, p: Vector2, width: float, by_used: bool) -> void:
+	var u := _used_rect(t)
+	s.texture = t
+	s.centered = false
+	s.offset = -Vector2(u.position.x + u.size.x / 2.0, u.end.y)
+	var k := width / (u.size.x if by_used else float(t.get_width()))
+	s.scale = Vector2(k, k)
+	s.position = p
+
+
+const OBST_VIS := {"tree": 2.0, "apple_tree": 1.9, "big_tree": 2.4, "bush": 1.2, "berry_bush": 1.2,
 	"grass": 0.6, "stone": 0.8, "stump": 0.75, "chest": 0.7, "chest_jamboa": 0.7, "big_stone": 1.05, "huge_stone": 1.0}
 
 
@@ -817,16 +854,20 @@ func _make_obstacle(o: Dictionary) -> void:
 	var cx := x + int(d["w"]) / 2.0
 	var cy := y + int(d["h"]) / 2.0
 	var s := Sprite2D.new()
-	if d["anchor"] == "bottom":     # 동굴·부서진 집처럼 건물식 그림 (바닥 아래 꼭짓점 기준)
-		var w := int(d["w"]); var h := int(d["h"])
-		_place_footprint(s, t, x, y, w, h, (w + h) * 32.0 * 0.8)
+	var w := int(d["w"]); var h := int(d["h"])
+	var otype := str(o["type"])
+	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
+	var dh := dw * 0.5                # 바닥 마름모 세로 높이
+	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
+	if "tree" in otype or "palm" in otype:
+		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
+		var vis: float = OBST_VIS.get(otype, 1.0)
+		_place_on_ground(s, t, c, w * Data.T * vis, false)
 	else:
-		# 보이는 크기는 칸보다 크게 (원작처럼 나무는 칸을 넘어 풍성하게), 숲 장식 나무 뭉치와 같은 크기대로 맞춤
-		var vis: float = OBST_VIS.get(str(o["type"]), 1.0)
-		var vw: float = int(d["w"]) * Data.T * vis
-		var ay := y + int(d["h"]) * 0.5   # 정마름모 칸 가운데에 밑동
-		var ax := x + int(d["w"]) * 0.5
-		_place_sprite(s, t, Vector2(Data.bx(ax, ay), Data.by(ax, ay)), vw)
+		# 돌·덤불·그루터기·동굴 같은 바닥을 덮는 물체: 그림의 불투명한 폭을 마름모 폭에 맞추고, 밑면을 마름모 아래쪽에
+		var cover: float = OBST_COVER.get(otype, 0.95 if d["anchor"] == "bottom" else 0.8)
+		var lift := 0.10 if d["anchor"] == "bottom" else 0.15
+		_place_on_ground(s, t, c + Vector2(0, dh * (0.5 - lift)), dw * cover, true)
 	s.set_meta("otype", o["type"])
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
@@ -990,9 +1031,12 @@ func _on_obstacle_changed(uid: int) -> void:
 	var o: Dictionary = Game.obstacles[uid]
 	if o_sprites.has(uid) and o_sprites[uid].get_meta("otype", "") == o["type"]:
 		var t := Spr.obstacle(o["type"], uid, o["state"] == "regrow")
-		if t != null:
-			o_sprites[uid].texture = t
-		_update_glow(o)
+		if t == null or t == o_sprites[uid].texture:
+			_update_glow(o)
+			return
+		# 그림이 바뀌면(열매 다 땀 등) 불투명 상자 기준으로 다시 놓기
+		o_sprites[uid].queue_free(); o_sprites.erase(uid)
+		_make_obstacle(o)
 		return
 	if o_sprites.has(uid):          # 종류가 바뀜 (부서진 집 → 고친 집)
 		o_sprites[uid].queue_free(); o_sprites.erase(uid)
@@ -2465,3 +2509,6 @@ func _shot_ui() -> void:
 					if Game.work_obstacle(o):
 						n += 1
 			center_on(int(mb["x"]) + 2.0, int(mb["y"]) + 4.0)
+			if debug_grid:
+				hud.visible = false
+				terrain_mat.set_shader_parameter("grid_mode", 1.0)

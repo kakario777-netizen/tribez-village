@@ -107,6 +107,7 @@ func _ready() -> void:
 	_build_clouds()
 	_build_camera()
 	_rebuild_objects()
+	_refresh_occ()
 	Game.building_added.connect(_on_building_added)
 	Game.building_moved.connect(_on_building_moved)
 	Game.reward_fx.connect(_on_reward_fx)
@@ -961,13 +962,36 @@ func _draw_floaters(c: CanvasItem, now: float) -> void:
 
 
 func _on_building_moved(uid: int) -> void:
+	_refresh_occ()
 	if b_sprites.has(uid):
 		b_sprites[uid].queue_free()
 		b_sprites.erase(uid)
 	_on_building_added(uid)
 
 
+## 건물 자리 표시 (바닥 셰이더가 건물 밑 길을 지움)
+var _occ_sig := ""
+func _refresh_occ() -> void:
+	var sig := ""
+	for b in Game.buildings:
+		sig += "%d,%d,%s;" % [int(b["x"]), int(b["y"]), b["type"]]
+	if sig == _occ_sig:
+		return
+	_occ_sig = sig
+	var nn := Data.n
+	var bytes := PackedByteArray()
+	bytes.resize(nn * nn)
+	for b in Game.buildings:
+		var d := Game.bdef(b)
+		for yy in range(int(b["y"]), int(b["y"]) + int(d["h"])):
+			for xx in range(int(b["x"]), int(b["x"]) + int(d["w"])):
+				if xx >= 0 and yy >= 0 and xx < nn and yy < nn:
+					bytes[yy * nn + xx] = 255
+	terrain_mat.set_shader_parameter("occupied", ImageTexture.create_from_image(Image.create_from_data(nn, nn, false, Image.FORMAT_L8, bytes)))
+
+
 func _on_building_added(uid: int) -> void:
+	_refresh_occ()
 	var b := Game.building_by_uid(uid)
 	if not b.is_empty():
 		_make_building(b)
@@ -1047,6 +1071,7 @@ func _rebuild_border() -> void:
 
 func _on_world_reset() -> void:
 	cancel_ghost()
+	_refresh_occ()
 	_rebuild_objects()
 	_refresh_unlocked()
 	center_on_main()

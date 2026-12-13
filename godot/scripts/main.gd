@@ -653,14 +653,14 @@ func _chunk_for(x: int, y: int) -> Node2D:
 func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
 	# 정마름모: 그림 아래 가운데 = 바닥 마름모 아래 꼭짓점
 	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), width)
-	_set_shadow(s, (w + h) * 16.0)
+	_set_shadow(s, (w + h) * 16.0, true)
 
 
 ## 원작처럼 물체 아래 부드러운 그림자 (그림 한 장을 칸 폭에 맞춰 깔기, 비율 유지)
 ## 물체들 바로 아래 층에 따로 깔고, 물체가 사라지면 같이 사라짐
 var _shadow_tex: Texture2D
 var shadow_layer: Node2D
-func _set_shadow(s: Sprite2D, foot_w: float) -> void:
+func _set_shadow(s: Sprite2D, foot_w: float, iso_floor := false) -> void:
 	if _shadow_tex == null:
 		_shadow_tex = Spr.tex("deco/shadow_blob")
 		if _shadow_tex == null:
@@ -704,6 +704,12 @@ func _set_shadow(s: Sprite2D, foot_w: float) -> void:
 	cs.scale = Vector2(s.scale.x, -s.scale.y * CAST_LEN)
 	cs.skew = CAST_SKEW
 	cs.position = s.global_position - shadow_layer.global_position
+	if iso_floor:
+		# 정마름모 건물: 바닥 가운데 줄에서 뒤집어 오른쪽(빛 반대편)으로 눕힘 — 앞쪽 길 위로 안 떨어지게
+		cs.skew = -CAST_SKEW
+		cs.position += Vector2(0, -foot_w * 0.5)
+		sh.position = s.global_position - shadow_layer.global_position + Vector2(0, -foot_w * 0.5)
+		sh.scale = Vector2(foot_w * 2.0 / _shadow_tex.get_width(), foot_w * 1.0 / _shadow_tex.get_height())
 
 
 ## 원작 광원 느낌: 밝은 곳은 따뜻하게(노랑), 어두운 곳은 차갑게(청록), 채도·대비 조금 올림
@@ -2373,6 +2379,9 @@ func _process(delta: float) -> void:
 func _shot_ui() -> void:
 	hud.advisor.visible = false
 	match shot_ui:
+		"clean":   # 화면 확인용: 말풍선·창 없이 맵만
+			hud.close_dialog()
+			hud.visible = false
 		"store":
 			hud.open_store("house")
 		"building":

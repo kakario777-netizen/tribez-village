@@ -978,15 +978,19 @@ func _refresh_occ() -> void:
 	if sig == _occ_sig:
 		return
 	_occ_sig = sig
-	var nn := Data.n
+	# 칸당 4텍셀, 건물 둘레 0.75칸까지 길을 지워 건물과 길 사이에 풀 띠가 생기게
+	const R := 4
+	const M := 3
+	var nn := Data.n * R
 	var bytes := PackedByteArray()
 	bytes.resize(nn * nn)
 	for b in Game.buildings:
 		var d := Game.bdef(b)
-		for yy in range(int(b["y"]), int(b["y"]) + int(d["h"])):
-			for xx in range(int(b["x"]), int(b["x"]) + int(d["w"])):
-				if xx >= 0 and yy >= 0 and xx < nn and yy < nn:
-					bytes[yy * nn + xx] = 255
+		var x0 := int(b["x"]) * R - M; var y0 := int(b["y"]) * R - M
+		var x1 := (int(b["x"]) + int(d["w"])) * R + M; var y1 := (int(b["y"]) + int(d["h"])) * R + M
+		for yy in range(max(0, y0), min(nn, y1)):
+			for xx in range(max(0, x0), min(nn, x1)):
+				bytes[yy * nn + xx] = 255
 	terrain_mat.set_shader_parameter("occupied", ImageTexture.create_from_image(Image.create_from_data(nn, nn, false, Image.FORMAT_L8, bytes)))
 
 

@@ -23,6 +23,12 @@ uniform float oy = 70.0;
 
 varying vec2 wpos;
 
+vec2 isot(vec2 q) {   // 화면 → 정마름모 칸 좌표
+	float u = (q.x - ox) / 32.0;
+	float v = (q.y - oy) / 16.0;
+	return vec2((u + v) * 0.5, (v - u) * 0.5);
+}
+
 void vertex() {
 	wpos = VERTEX;   // 노드가 원점에 있으므로 정점 좌표 = 세계 좌표(기본 px)
 }
@@ -33,7 +39,7 @@ float edge(float w, float n, float soft) {
 
 void fragment() {
 	vec2 p = wpos;
-	vec2 t = (p - vec2(ox, oy)) / 32.0;   // 네모 칸 좌표   // 칸 좌표
+	vec2 t = isot(p);   // 네모 칸 좌표   // 칸 좌표
 	vec2 suv = t / map_n;
 	vec3 sa3 = texture(splat_a, suv).rgb;
 	vec3 sb3 = texture(splat_b, suv).rgb;
@@ -97,7 +103,7 @@ void fragment() {
 	// 건물 숨기기(배치 보기) 모드: 원작처럼 열린 땅에 주황 격자 (칸마다 밝기 번갈아, 칸 사이 진한 줄)
 	if (grid_mode > 0.5) {
 		float op = open_ * land * (1.0 - wl);
-		vec2 tc = (p - vec2(ox, oy)) / 32.0;
+		vec2 tc = isot(p);
 		vec2 fr = fract(tc);
 		float chk = mod(floor(tc.x) + floor(tc.y), 2.0);
 		float gap = 1.0 - step(0.05, fr.x) * step(0.05, fr.y) * step(fr.x, 0.95) * step(fr.y, 0.95);

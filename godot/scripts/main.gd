@@ -6,13 +6,14 @@ const CHUNK := 24                 # 물체를 묶는 칸 단위 (화면 밖 묶�
 const OVERVIEW_ZOOM := 0.42       # 이보다 멀리 보면 숲 미니 그림으로 바꿈
 const SPRITE_RES := 4.25          # 그림이 기본 크기의 4배 해상도 → 실제 화면 배율이 이보다 크면 흐려지니 확대 제한
 const ZOOMS := [0.3, 0.8, 1.5, 2.2]
-const ZOOMS_LOCKED := [1.3, 1.8, 2.2, 2.4]
-const DEFAULT_ZOOM := 2.2          # 기본 화면 크기 220%
-const LOCK_MIN := 1.3             # 화면 크기 고정(기본): 130~240%
+const ZOOMS_LOCKED := [1.0, 1.4, 1.8, 2.4]
+const DEFAULT_ZOOM := 1.6          # 기본 화면 크기 160% (정마름모 칸 기준)
+const LOCK_MIN := 1.0             # 화면 크기 고정(기본): 100~240%
 const LOCK_MAX := 2.4
 const NORMAL_MAX := 2.4           # 설정에서 "최대 확대"를 켜면 더 크게
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const TAP_SLOP := 14.0
+const VILLAGER_H := 50.0          # 주민 그림 높이 (정마름모 칸 가로 64 기준)
 const SPR_PX := 2.0                # 건물 그림: 게임 1단위 = 4픽셀 (바닥 아래 꼭짓점이 그림 아래 가운데)
 const USE_PUFFS := false          # 덩어리 구름은 플레이를 가려서 끔 (뿌연 안개만)
 
@@ -411,7 +412,7 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 				var jx := (_h01(x, y, 27 + j) - 0.5) * 0.7
 				var jy := (_h01(x, y, 29 + j) - 0.5) * 0.6 + (0.5 if j == 1 else 0.0)
 				var s := Sprite2D.new()
-				_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + jx, 0), Data.by(0, y + 0.75 + jy)), wdt)
+				_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + jx, y + 0.75 + jy), Data.by(x + 0.5 + jx, y + 0.75 + jy)), wdt)
 				s.flip_h = _h01(x, y, 31 + j) < 0.5
 				# 높이감: 아래(남쪽)가 트인 가장자리는 그늘져 어둡게, 안쪽은 볕 받아 조금 밝게
 				var south := not _is_rock(x, y + 1) or not _is_rock(x, y + 2)
@@ -450,7 +451,7 @@ func _build_forest_decor() -> void:
 			if t == texs[texs.size() - 1]:
 				w *= 0.6   # 덤불 뭉치는 작게
 			var s := Sprite2D.new()
-			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, 0), Data.by(0, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3)), w)
+			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3), Data.by(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3)), w)
 			s.flip_h = _h01(x, y, 61) < 0.5
 			var v := 0.88 + 0.12 * _h01(x, y, 63)
 			s.modulate = Color(v, v, v)
@@ -534,7 +535,7 @@ func _build_cliffs() -> void:
 		else:
 			s.offset = Vector2(-tw / 2.0, -th)
 		s.scale = Vector2(kk, kk)
-		s.position = Vector2(Data.bx(x0 + w / 2.0, 0), Data.by(0, yb + 1) + 3.0)
+		s.position = Vector2(Data.bx(x0 + w / 2.0, yb + 1), Data.by(x0 + w / 2.0, yb + 1) + 3.0)
 		_chunk_for(x0, yb).add_child(s)
 	# 옆 가장자리: 낮은 바위 테두리 (한 칸씩)
 	for y in nn:
@@ -545,12 +546,12 @@ func _build_cliffs() -> void:
 			if side:
 				var s := Sprite2D.new()
 				var dx := -0.15 if not _is_rock(x - 1, y) else 0.15
-				_place_sprite(s, rs, Vector2(Data.bx(x + 0.5 + dx, 0), Data.by(0, y + 1.0)), Data.T * 1.35)
+				_place_sprite(s, rs, Vector2(Data.bx(x + 0.5 + dx, y + 1.0), Data.by(x + 0.5 + dx, y + 1.0)), Data.T * 1.35)
 				s.flip_h = _h01(x, y, 13) < 0.5
 				_chunk_for(x, y).add_child(s)
 			elif _h01(x, y, 7) < 0.025 and _is_rock(x, y + 2) and _is_rock(x - 1, y) and _is_rock(x + 1, y):
 				var s := Sprite2D.new()     # 고원 위에 가끔 바위
-				_place_sprite(s, rm, Vector2(Data.bx(x + 0.5, 0), Data.by(0, y + 1.0)), Data.T * 1.8)
+				_place_sprite(s, rm, Vector2(Data.bx(x + 0.5, y + 1.0), Data.by(x + 0.5, y + 1.0)), Data.T * 1.8)
 				_chunk_for(x, y).add_child(s)
 	if BOULDER_CLIFFS:
 		_build_boulders(rs, rm)
@@ -566,13 +567,13 @@ func _build_cliffs() -> void:
 		if lx1 > lx0:
 			var pw: float = max(3.5, (lx1 - lx0) + 1.0)
 			var ps := Sprite2D.new()
-			_place_sprite(ps, pd[0], Vector2(Data.bx((lx0 + lx1) / 2.0, 0), Data.by(0, ly1 + 0.4)), Data.T * pw)
+			_place_sprite(ps, pd[0], Vector2(Data.bx((lx0 + lx1) / 2.0, ly1 + 0.4), Data.by((lx0 + lx1) / 2.0, ly1 + 0.4)), Data.T * pw)
 			add_child(ps)
 			move_child(ps, objects_layer.get_index())
 			anim_sprites.append({"s": ps, "f": pd, "fps": 1.6})
-			var pond_top: float = Data.by(0, ly1 + 0.4) - Data.T * pw * float(pd[0].get_height()) / float(pd[0].get_width())
+			var pond_top: float = Data.by((lx0 + lx1) / 2.0, ly1 + 0.4) - Data.T * pw * float(pd[0].get_height()) / float(pd[0].get_width())
 			var fs := Sprite2D.new()
-			_place_sprite(fs, wf[0], Vector2(Data.bx((lx0 + lx1) / 2.0, 0), pond_top + Data.T * 0.9), Data.T * pw * 1.05)
+			_place_sprite(fs, wf[0], Vector2(Data.bx((lx0 + lx1) / 2.0, ly1 + 0.4), pond_top + Data.T * 0.9), Data.T * pw * 1.05)
 			add_child(fs)
 			move_child(fs, objects_layer.get_index())
 			anim_sprites.append({"s": fs, "f": wf, "fps": 6.0})
@@ -605,7 +606,7 @@ func _build_cliffs() -> void:
 				continue
 			used.append(cd)
 			var s := Sprite2D.new()
-			_place_sprite(s, br, Vector2(Data.bx(cd[1] + cd[3] / 2.0, 0), Data.by(0, cd[2] + 1) + 3.0), (cd[3] + 1.2) * Data.T)
+			_place_sprite(s, br, Vector2(Data.bx(cd[1] + cd[3] / 2.0, cd[2] + 1), Data.by(cd[1] + cd[3] / 2.0, cd[2] + 1) + 3.0), (cd[3] + 1.2) * Data.T)
 			_chunk_for(cd[1], cd[2]).add_child(s)
 			if used.size() >= 2:
 				break
@@ -649,8 +650,9 @@ func _chunk_for(x: int, y: int) -> Node2D:
 ## 건물: 그림은 바닥 아래 꼭짓점에 맞추되, 앞뒤 순서는 바닥 가운데 기준 (옆에 붙은 나무·그루터기가 건물에 먹히지 않게)
 ## 위에서 보는 2D: 그림 아래 가운데를 바닥 아래 변 가운데에 (앞뒤 순서 = 아래 변 y)
 func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
-	_place_sprite(s, t, Vector2(Data.bx(x + w / 2.0, 0), Data.by(0, y + h)), width)
-	_set_shadow(s, w * Data.T)
+	# 정마름모: 그림 아래 가운데 = 바닥 마름모 아래 꼭짓점
+	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), width)
+	_set_shadow(s, (w + h) * 16.0)
 
 
 ## 원작처럼 물체 아래 부드러운 그림자 (그림 한 장을 칸 폭에 맞춰 깔기, 비율 유지)
@@ -760,10 +762,16 @@ func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> 
 func building_tex(b: Dictionary) -> Texture2D:
 	var id: String = b["type"]
 	if b["state"] == "construct":
-		var c := Spr.building(id, 1, true)
+		# 공사장: 칸 수에 맞는 정마름모 공사장 그림 (1칸은 2칸 그림을 줄여 씀)
+		var fw: int = int(Game.bdef(b)["w"])
+		var c := Spr.tex("buildings/construction_%d" % clamp(fw, 2, 4))
+		if c == null:
+			c = Spr.building(id, 1, true)
 		if c != null:
 			return c
 	if id == "patch":
+		if Spr.tex("buildings/patch_iso_wheat_1") == null:
+			return Spr.tex("buildings/patch_empty")   # 작물 그림은 정마름모로 새로 뽑을 때까지 빈 밭
 		var crop: String = b["dealId"]
 		if crop == "" or not (b["state"] in ["deal", "ready"]):
 			return Spr.tex("buildings/patch_empty")
@@ -784,7 +792,7 @@ func _make_building(b: Dictionary) -> void:
 	var x := int(b["x"]); var y := int(b["y"])
 	var w := int(d["w"]); var h := int(d["h"])
 	var s := Sprite2D.new()
-	_place_footprint(s, t, x, y, w, h, w * Data.T)
+	_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
 	b_sprites[int(b["uid"])] = s
@@ -806,12 +814,14 @@ func _make_obstacle(o: Dictionary) -> void:
 	var s := Sprite2D.new()
 	if d["anchor"] == "bottom":     # 동굴·부서진 집처럼 건물식 그림 (바닥 아래 꼭짓점 기준)
 		var w := int(d["w"]); var h := int(d["h"])
-		_place_footprint(s, t, x, y, w, h, w * Data.T)
+		_place_footprint(s, t, x, y, w, h, (w + h) * 32.0 * 0.8)
 	else:
 		# 보이는 크기는 칸보다 크게 (원작처럼 나무는 칸을 넘어 풍성하게), 숲 장식 나무 뭉치와 같은 크기대로 맞춤
 		var vis: float = OBST_VIS.get(str(o["type"]), 1.0)
 		var vw: float = int(d["w"]) * Data.T * vis
-		_place_sprite(s, t, Vector2(Data.bx(cx, 0), Data.by(0, y + int(d["h"])) - 2.0), vw)
+		var ay := y + int(d["h"]) - 0.3
+		var ax := x + int(d["w"]) - 0.3
+		_place_sprite(s, t, Vector2(Data.bx(ax, ay), Data.by(ax, ay)), vw)
 		if vis >= 0.9:
 			_set_shadow(s, int(d["w"]) * Data.T * min(vis, 1.4) * 0.75)
 	s.set_meta("otype", o["type"])
@@ -1054,7 +1064,7 @@ func _sync_buildings() -> void:
 			var x := int(b["x"]); var y := int(b["y"])
 			var w := int(d["w"]); var h := int(d["h"])
 			_stop_bounce(s)
-			_place_footprint(s, t, x, y, w, h, w * Data.T)
+			_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
 			s.set_meta("tex", t)
 			bounce(s)
 
@@ -1230,20 +1240,20 @@ func _update_pet(dt: float) -> void:
 	var dx: float = float(pet["tx"]) - float(pet["x"])
 	var dy: float = float(pet["ty"]) - float(pet["y"])
 	var dist := sqrt(dx * dx + dy * dy)
-	var fr := "idle%d" % (int(Time.get_ticks_msec() / 600) % 2)
+	var fr := "idle%d" % (int(Time.get_ticks_msec() / 160) % 9)
 	if dist > 0.05:
 		var step: float = min(dist, speed * dt)
 		pet["x"] = float(pet["x"]) + dx / dist * step
 		pet["y"] = float(pet["y"]) + dy / dist * step
-		pet["left"] = dx < 0
-		pet["back"] = dy < -0.01 and abs(dy) > abs(dx)
+		pet["left"] = (dx - dy) < 0
+		pet["back"] = (dx + dy) < -0.01
 		pet["phase"] = float(pet["phase"]) + step * 6.0
-		fr = "walk%d" % (int(floor(float(pet["phase"]))) & 7)
+		fr = ("run%d" if speed > 2.0 else "walk%d") % (int(floor(float(pet["phase"]))) & 7)
 	else:
 		pet["wait"] = float(pet["wait"]) - dt
 		if float(pet["peck"]) > 0.0:
 			pet["peck"] = float(pet["peck"]) - dt
-			fr = "peck%d" % (int(Time.get_ticks_msec() / 150) % 4)
+			fr = "peck%d" % (int(Time.get_ticks_msec() / 110) % 8)
 		if float(pet["wait"]) <= 0.0:
 			# 둥지 둘레 아무 데나 (걸을 수 있는 땅만)
 			for k in 12:
@@ -1261,7 +1271,7 @@ func _update_pet(dt: float) -> void:
 		return
 	var sp: Sprite2D = pet["sprite"]
 	sp.texture = t
-	var kk := 70.0 / float(t.get_height())
+	var kk := VILLAGER_H * 1.9 / float(t.get_height())
 	sp.scale = Vector2(kk, kk)
 	sp.flip_h = bool(pet["left"])
 	sp.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
@@ -1295,9 +1305,9 @@ func _update_npc(dt: float) -> void:
 		else:
 			var st: float = min(d, 0.45 * dt)
 			npc["x"] += dx / d * st; npc["y"] += dy / d * st
-			npc["left"] = dx < 0
-			npc["back"] = dy < -0.01 and abs(dy) > abs(dx)
-			npc["phase"] = fmod(npc["phase"] + dt * 7.0, 4.0)
+			npc["left"] = (dx - dy) < 0
+			npc["back"] = (dx + dy) < -0.01
+			npc["phase"] = fmod(npc["phase"] + dt * 9.0, 8.0)
 	else:
 		npc["wait"] -= dt
 		if npc["wait"] <= 0.0:
@@ -1316,26 +1326,26 @@ func _update_npc(dt: float) -> void:
 			dir = "back"
 		elif abs(npc["ty"] - npc["y"]) > abs(npc["tx"] - npc["x"]):
 			dir = "front"
-		fr = "npc/aurora_walk_%s_%d" % [dir, int(npc["phase"]) % 4]
-		flip = dir == "side" and npc["left"]
+		fr = "npc/aurora_walk_%s_%d" % [dir, int(npc["phase"]) % 8]
+		flip = npc["left"]   # 픽셀랩 대각선 그림: 왼쪽은 뒤집기
 	else:
 		match npc["mode"]:
 			"work":
-				fr = "npc/aurora_work_%d" % (int(now * 3.0) % 4)
+				fr = "npc/aurora_work_%d" % (int(now * 8.0) % 8)
 			"wave":
-				fr = "npc/aurora_wave_%d" % (int(now * 3.0) % 2)
+				fr = "npc/aurora_wave_%d" % (int(now * 8.0) % 8)
 			_:
-				fr = "npc/aurora_idle_%d" % (1 if fmod(now, 3.2) > 3.0 else 0)
+				fr = "npc/aurora_idle_%d" % (int(now * 6.0) % 9)
 	var t := Spr.tex(fr)
 	var s: Sprite2D = npc["sprite"]
 	if t == null:
 		return
 	s.texture = t
 	s.flip_h = flip
-	var k := Data.T * 1.35 / float(t.get_height())
+	var k := VILLAGER_H * 1.15 / float(t.get_height())
 	s.scale = Vector2(k, k)
 	s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
-	s.position = Vector2(Data.bx(float(npc["x"]), 0), Data.by(0, float(npc["y"])))
+	s.position = Vector2(Data.bx(float(npc["x"]), float(npc["y"])), Data.by(float(npc["x"]), float(npc["y"])))
 
 
 # ================================================================ 주민 (한가하면 산책, 일이 생기면 그 자리로 가서 일함)
@@ -1492,8 +1502,8 @@ func _update_walkers(dt: float) -> void:
 				var step: float = min(dist, spd * dt)
 				w["x"] = w["x"] + dx / dist * step
 				w["y"] = w["y"] + dy / dist * step
-				w["left"] = dx < 0
-				w["back"] = dy < -0.01 and abs(dy) > abs(dx)
+				w["left"] = (dx - dy) < 0
+				w["back"] = (dx + dy) < -0.01
 				w["phase"] = fmod(w["phase"] + dt * (14.0 if int(w["job"]) >= 0 else 5.0), TAU)
 			continue
 		if int(w["job"]) >= 0:
@@ -1534,18 +1544,18 @@ func _update_walkers(dt: float) -> void:
 	for w in walkers:
 		var s: Sprite2D = w["sprite"]
 		var look: int = int(w["seed"]) % 4
-		var fr := "idle%d" % (int(now * 1.3 + float(w["seed"]) * 0.21) % 2)
+		var fr := "idle%d" % (int(now * 6.0 + float(w["seed"]) * 2.1) % 9)
 		if w["at_job"]:
 			# 일터 쪽을 바라보고 일함 (4장)
 			var jj := Game.job_by_uid(int(w["job"]))
 			if not jj.is_empty() and jj.has("x"):
 				var jx: float = float(jj["x"]) + float(jj.get("w", 1)) * 0.5 - float(w["x"])
 				var jy: float = float(jj["y"]) + float(jj.get("h", 1)) * 0.5 - float(w["y"])
-				w["left"] = jx < 0
-				w["back"] = jy < -0.01 and abs(jy) > abs(jx)
-			var wf := int(now * 6.0 + float(w["seed"]) * 0.37) % 4
-			fr = "work%d" % wf
-			if wf == 2 and int(w.get("lastf", 0)) != 2:
+				w["left"] = (jx - jy) < 0
+				w["back"] = (jx + jy) < -0.01
+			var wf := int(now * 8.0 + float(w["seed"]) * 0.37) % 8
+			fr = "%s%d" % [_work_anim(int(w["job"])), wf]
+			if wf == 4 and int(w.get("lastf", 0)) != 4:
 				_work_sfx(w)
 			w["lastf"] = wf
 		elif not w["path"].is_empty():
@@ -1556,11 +1566,41 @@ func _update_walkers(dt: float) -> void:
 		if t == null:
 			continue
 		s.texture = t
-		var k := 36.0 / float(t.get_height())
+		var k := VILLAGER_H / float(t.get_height())
 		s.scale = Vector2(k, k)
 		s.flip_h = w["left"]
 		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 		s.position = Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]) + 3.0)
+
+
+## 일터에 맞는 일하는 동작 (픽셀랩 주민 동작 10가지)
+func _work_anim(uid: int) -> String:
+	if uid == Game.EXPLORE_UID:
+		return "dig"
+	var b := Game.building_by_uid(uid)
+	if not b.is_empty():
+		if b["state"] == "construct" or b["state"] == "upgrade":
+			return "hammer"
+		match String(b["type"]):
+			"patch": return "hoe"
+			"forester": return "water"
+			"ancient_bar": return "pour"
+			"quarry": return "pick"
+			"chicken_lair": return "feed"
+		return "hammer"
+	var j := Game.job_by_uid(uid)
+	var t: String = j.get("type", "")
+	if t in ["tree", "apple_tree", "big_tree", "stump"]:
+		return "chop"
+	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "cave", "jamboa_ruin", "airplane"]:
+		return "pick"
+	if t in ["bush", "grass", "berry_bush"]:
+		return "weed"
+	if t in ["chest", "chest_jamboa"]:
+		return "dig"
+	if t == "murlod":
+		return "shoo"
+	return "hammer"
 
 
 ## 일하는 소리: 화면 안에 보이고 너무 멀리 축소하지 않았을 때만 (나무 찍기·돌 깨기·망치질·풀 헤치기)
@@ -1792,6 +1832,13 @@ func _draw_bubble_raw(c: CanvasItem, at: Vector2, icon: String, now: float) -> v
 		c.draw_string(font, Vector2(ir.position.x, ir.position.y + ir.size.y * 0.8), em, HORIZONTAL_ALIGNMENT_CENTER, ir.size.x, 18)
 
 
+## 칸 하나를 마름모로 칠함 (m: 안쪽 여백, 칸 비율)
+func _draw_tile(c: CanvasItem, i: float, j: float, col: Color, m: float) -> void:
+	var a := i + m; var b := j + m; var e := i + 1.0 - m; var f := j + 1.0 - m
+	c.draw_colored_polygon(PackedVector2Array([Vector2(Data.bx(a, b), Data.by(a, b)), Vector2(Data.bx(e, b), Data.by(e, b)),
+		Vector2(Data.bx(e, f), Data.by(e, f)), Vector2(Data.bx(a, f), Data.by(a, f))]), col)
+
+
 func _draw_ghost(c: CanvasItem) -> void:
 	var x := float(ghost_pos.x); var y := float(ghost_pos.y)
 	var w := float(ghost["w"]); var h := float(ghost["h"])
@@ -1806,23 +1853,21 @@ func _draw_ghost(c: CanvasItem) -> void:
 				if i >= gx and i < gx + int(w) and j >= gy and j < gy + int(h):
 					continue
 				if Game.is_unlocked_rect(i, j, 1, 1) and Game.terrain_ok(i, j, 1, 1) and Game.is_free(i, j, 1, 1, moving_uid):
-					c.draw_texture_rect(okt, Rect2(Data.bx(i, j) + 2, Data.by(i, j) + 2, Data.T - 4, Data.T - 4), false, Color(1, 1, 1, 0.35))
+					_draw_tile(c, i, j, Color(0.45, 1.0, 0.45, 0.22), 0.1)
 	# 건물 자리: 칸마다 초록(가능)/빨강(불가)
-	var ft: Texture2D = okt if ok else not_
-	if ft != null:
-		for j in range(gy, gy + int(h)):
-			for i in range(gx, gx + int(w)):
-				c.draw_texture_rect(ft, Rect2(Data.bx(i, j) + 1, Data.by(i, j) + 1, Data.T - 2, Data.T - 2), false)
+	for j in range(gy, gy + int(h)):
+		for i in range(gx, gx + int(w)):
+			_draw_tile(c, i, j, Color(0.3, 0.95, 0.3, 0.6) if ok else Color(1.0, 0.25, 0.2, 0.6), 0.04)
 	var t: Texture2D = Spr.building(ghost["id"], 1)
 	if moving_uid >= 0:
 		var mb := Game.building_by_uid(moving_uid)
 		if not mb.is_empty():
 			t = building_tex(mb)
 	if t != null:
-		var fw := w * Data.T
+		var fw := (w + h) * 32.0
 		var fh := fw * t.get_height() / float(t.get_width())
-		var bxp := Data.bx(x + w / 2, 0)
-		var byp := Data.by(0, y + h)
+		var bxp := Data.bx(x + w, y + h)
+		var byp := Data.by(x + w, y + h)
 		c.draw_texture_rect(t, Rect2(bxp - fw / 2, byp - fh, fw, fh), false, Color(1, 1, 1, 0.72))
 
 
@@ -2021,8 +2066,9 @@ func _clamp_camera() -> void:
 	for a in Game.areas:
 		r = r.merge(a)
 	r = r.grow(7)   # 옆 영토 팻말까지는 보이게
-	var x0 := Data.bx(r.position.x, 0); var x1 := Data.bx(r.end.x, 0)
-	var y0 := Data.by(0, r.position.y); var y1 := Data.by(0, r.end.y)
+	# 정마름모: 영토 사각형의 네 꼭짓점 → 화면 범위
+	var x0 := Data.bx(r.position.x, r.end.y); var x1 := Data.bx(r.end.x, r.position.y)
+	var y0 := Data.by(r.position.x, r.position.y); var y1 := Data.by(r.end.x, r.end.y)
 	var half := get_viewport().get_visible_rect().size / (2.0 * cam.zoom.x)
 	var cx: float = (x0 + x1) / 2.0 if x1 - x0 <= half.x * 2.0 else clamp(cam.position.x, x0 + half.x, x1 - half.x)
 	var cy: float = (y0 + y1) / 2.0 if y1 - y0 <= half.y * 2.0 else clamp(cam.position.y, y0 + half.y, y1 - half.y)
@@ -2345,3 +2391,50 @@ func _shot_ui() -> void:
 						n += 1
 			var hut: Dictionary = Data.building_defs["hut"]
 			start_ghost(hut)
+		"village":   # 화면 확인용: 시작 땅에 건물을 여러 채 세우고 주민들이 일하게 함
+			Game.give({"gold": 50000, "food": 5000, "wood": 5000, "stone": 5000})
+			var want := [["hut", 4], ["nice_hut", 2], ["hut", 1], ["house", 3], ["forester", 2], ["patch", 1], ["patch", 1],
+				["chicken_lair", 1], ["quarry", 1], ["cafeteria", 1], ["trading_post", 1], ["lumber_mill", 1],
+				["shaman_shop", 1], ["cauldron", 1], ["flowerbed", 1], ["bonfire", 1], ["pretty_bush", 1], ["bench", 1], ["hut", 2], ["nice_hut", 4]]
+			var mb: Dictionary = {}
+			for b in Game.buildings:
+				if b["type"] == "main":
+					mb = b
+			var area: Rect2i = Game.areas[0]
+			for wv in want:
+				if not Data.building_defs.has(wv[0]):
+					continue
+				var def: Dictionary = Data.building_defs[wv[0]]
+				var w := int(def["w"]); var h := int(def["h"])
+				var placed := false
+				for r in 20:
+					for dy in range(-r, r + 1):
+						for dx in range(-r, r + 1):
+							if placed or (abs(dx) != r and abs(dy) != r):
+								continue
+							var px := int(mb["x"]) + 2 + dx * 1; var py := int(mb["y"]) + 2 + dy * 1
+							if Game.is_unlocked_rect(px - 1, py - 1, w + 2, h + 2) and Game.terrain_ok(px, py, w, h) and Game.is_free(px - 1, py - 1, w + 2, h + 2) \
+									and not Game.in_npc_zone(px, py, w, h):
+								var nb := Game._new_building(wv[0], px, py)
+								nb["level"] = int(wv[1])
+								Game.buildings.append(nb)
+								Game._b_by_uid[int(nb["uid"])] = nb
+								Game._grid_b(nb, int(nb["uid"]))
+								Game.building_added.emit(int(nb["uid"]))
+								placed = true
+			# 일: 밭 하나는 농사, 하나는 공사 중, 나무·돌 몇 개
+			var did_patch := false
+			for b in Game.buildings:
+				if b["type"] == "patch" and not did_patch:
+					var d: Dictionary = Game.bdef(b)["deals"][0]
+					Game.start_deal(b, d); did_patch = true
+				elif b["type"] == "forester" or b["type"] == "chicken_lair" or b["type"] == "quarry":
+					var ds: Array = Game.bdef(b)["deals"]
+					if not ds.is_empty():
+						Game.start_deal(b, ds[0])
+			var n := 0
+			for o in Game.obstacles.values():
+				if Game.is_unlocked(int(o["x"]), int(o["y"])) and n < 4 and o["type"] in ["tree", "stone", "bush", "big_tree", "apple_tree"]:
+					if Game.work_obstacle(o):
+						n += 1
+			center_on(int(mb["x"]) + 2.0, int(mb["y"]) + 4.0)

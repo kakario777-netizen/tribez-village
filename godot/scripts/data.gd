@@ -2,13 +2,13 @@ extends Node
 ## 게임 데이터 (팬위키 기반 JSON) + 지도 + 미리 계산한 배치. 자동 로드 이름: Data
 ## 예전 안드로이드판 GameData.kt 를 옮긴 것 — JSON 의 빠진 값은 같은 기본값으로 채움
 
-const T := 32.0          # 네모 칸 한 변 (기본 px) — 위에서 보는 2D
-const TW := T
-const TH := T
+const T := 32.0          # 크기 기준 단위 (기본 px)
+const TW := 64.0         # 정마름모 칸: 가로 64, 세로 32 (2:1)
+const TH := 32.0
 
 var n: int = 384
 var ox: float = 0.0
-var oy: float = 0.0
+var oy: float = 70.0
 var map_rows: PackedStringArray = PackedStringArray()
 
 var resources: Array = []          # [{id,name,emoji,storable,implemented}]
@@ -111,7 +111,7 @@ func load_all() -> void:
 	var txt := FileAccess.get_file_as_string("res://data/map_ancients.txt")
 	map_rows = txt.strip_edges().split("\n")
 	n = map_rows.size()
-	ox = 0.0
+	ox = n * 32.0
 
 	var rs: Variant = read_json("res://data/resources.json")
 	if rs is Array:
@@ -202,17 +202,19 @@ func load_all() -> void:
 
 # ---------------------------------------------------------------- 좌표
 ## 칸 좌표 → 화면(기본 px). 위에서 보는 네모 칸: x 오른쪽, y 아래쪽
-func bx(x: float, _y: float = 0.0) -> float:
-	return x * T + ox
+func bx(x: float, y: float = 0.0) -> float:
+	return (x - y) * 32.0 + ox
 
 
-func by(_x: float, y: float) -> float:
-	return y * T + oy
+func by(x: float, y: float) -> float:
+	return (x + y) * 16.0 + oy
 
 
 ## 화면(기본 px) 좌표 → 칸 좌표 (실수)
 func to_tile(p: Vector2) -> Vector2:
-	return Vector2((p.x - ox) / T, (p.y - oy) / T)
+	var u := (p.x - ox) / 32.0
+	var v := (p.y - oy) / 16.0
+	return Vector2((u + v) * 0.5, (v - u) * 0.5)
 
 
 func tile(x: int, y: int) -> String:

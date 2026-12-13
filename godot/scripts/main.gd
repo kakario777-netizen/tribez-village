@@ -830,6 +830,32 @@ func _used_rect(t: Texture2D) -> Rect2:
 	return r
 
 
+var _trunk_cache := {}
+
+
+## 나무 그림의 밑동 자리 (그림 픽셀 좌표)
+func _trunk_base(t: Texture2D) -> Vector2:
+	var key := t.get_rid()
+	if _trunk_cache.has(key):
+		return _trunk_cache[key]
+	var u := _used_rect(t)
+	var res := Vector2(u.position.x + u.size.x / 2.0, u.end.y)
+	var img := t.get_image()
+	if img != null:
+		if img.is_compressed():
+			img.decompress()
+		var y0 := int(u.end.y - u.size.y * 0.12)
+		var sx := 0.0; var n := 0
+		for yy in range(y0, int(u.end.y)):
+			for xx in range(int(u.position.x), int(u.end.x), 2):
+				if img.get_pixel(xx, yy).a > 0.08:
+					sx += xx; n += 1
+		if n > 0:
+			res = Vector2(sx / n, u.end.y - u.size.y * 0.07)
+	_trunk_cache[key] = res
+	return res
+
+
 ## 그림의 불투명한 맨 아래 가운데를 땅 위 점 p에 맞춤. width: by_used면 불투명 폭 기준, 아니면 그림 전체 폭 기준
 func _place_on_ground(s: Sprite2D, t: Texture2D, p: Vector2, width: float, by_used: bool) -> void:
 	var u := _used_rect(t)
@@ -863,6 +889,9 @@ func _make_obstacle(o: Dictionary) -> void:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
 		var vis: float = OBST_VIS.get(otype, 1.0)
 		_place_on_ground(s, t, c, w * Data.T * vis, false)
+		# 밑동 맞춤: 뿌리 끝이 아니라 줄기·뿌리 퍼진 가운데(아래 12% 띠의 가운데, 맨 아래보다 7% 위)를 칸 가운데에
+		var base := _trunk_base(t)
+		s.offset = -base
 	else:
 		# 돌·덤불·그루터기·동굴 같은 바닥을 덮는 물체: 그림의 불투명한 폭을 마름모 폭에 맞추고, 밑면을 마름모 아래쪽에
 		var cover: float = OBST_COVER.get(otype, 0.95 if d["anchor"] == "bottom" else 0.8)

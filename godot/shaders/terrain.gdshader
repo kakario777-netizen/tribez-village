@@ -6,7 +6,6 @@ uniform sampler2D splat_a : filter_linear;   // R 모래, G 바다, B 민물
 uniform sampler2D splat_b : filter_linear;   // R 숲바닥, G 꽃풀, B 돌길
 uniform sampler2D splat_c : filter_linear;   // R 바위, G 바다 깊이
 uniform sampler2D unlocked : filter_linear;  // 열린 땅 1, 잠긴 땅 0
-uniform sampler2D occupied : filter_linear;  // 건물 자리 1 (그 밑은 길을 지움)
 uniform float grid_mode = 0.0;   // 1: 건물 숨기기 모드 주황 격자
 uniform sampler2D tex_grass : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_flower : repeat_enable, filter_linear_mipmap;
@@ -51,7 +50,6 @@ void fragment() {
 	// 예전 이름으로 맞춤: a = (모래, 바다, 민물, 숲), b = (꽃, 길, 바위, 깊이)
 	vec4 a = vec4(sa3, sb3.r);
 	vec4 b = vec4(sb3.g, sb3.b, sc3.r, sc3.g);
-	b.g *= 1.0 - smoothstep(0.15, 0.6, texture(occupied, suv).r);   // 건물이 길을 덮지 않게: 건물 밑은 풀밭
 	vec2 tuv = p / 512.0;                          // 질감 1px = 기본 0.5px
 	float n1 = texture(tex_noise, p / 900.0).r;
 	float n2 = texture(tex_noise, p / 260.0 + vec2(0.37, 0.71)).r;

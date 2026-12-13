@@ -107,7 +107,6 @@ func _ready() -> void:
 	_build_clouds()
 	_build_camera()
 	_rebuild_objects()
-	_refresh_occ()
 	Game.building_added.connect(_on_building_added)
 	Game.building_moved.connect(_on_building_moved)
 	Game.reward_fx.connect(_on_reward_fx)
@@ -653,7 +652,6 @@ func _chunk_for(x: int, y: int) -> Node2D:
 func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
 	# 정마름모: 그림 아래 가운데 = 바닥 마름모 아래 꼭짓점
 	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), width)
-	_set_shadow(s, (w + h) * 16.0, true)
 
 
 ## 원작처럼 물체 아래 부드러운 그림자 (그림 한 장을 칸 폭에 맞춰 깔기, 비율 유지)
@@ -826,11 +824,9 @@ func _make_obstacle(o: Dictionary) -> void:
 		# 보이는 크기는 칸보다 크게 (원작처럼 나무는 칸을 넘어 풍성하게), 숲 장식 나무 뭉치와 같은 크기대로 맞춤
 		var vis: float = OBST_VIS.get(str(o["type"]), 1.0)
 		var vw: float = int(d["w"]) * Data.T * vis
-		var ay := y + int(d["h"]) - 0.3
-		var ax := x + int(d["w"]) - 0.3
+		var ay := y + int(d["h"]) * 0.5   # 정마름모 칸 가운데에 밑동
+		var ax := x + int(d["w"]) * 0.5
 		_place_sprite(s, t, Vector2(Data.bx(ax, ay), Data.by(ax, ay)), vw)
-		if vis >= 0.9:
-			_set_shadow(s, int(d["w"]) * Data.T * min(vis, 1.4) * 0.75)
 	s.set_meta("otype", o["type"])
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
@@ -968,40 +964,13 @@ func _draw_floaters(c: CanvasItem, now: float) -> void:
 
 
 func _on_building_moved(uid: int) -> void:
-	_refresh_occ()
 	if b_sprites.has(uid):
 		b_sprites[uid].queue_free()
 		b_sprites.erase(uid)
 	_on_building_added(uid)
 
 
-## 건물 자리 표시 (바닥 셰이더가 건물 밑 길을 지움)
-var _occ_sig := ""
-func _refresh_occ() -> void:
-	var sig := ""
-	for b in Game.buildings:
-		sig += "%d,%d,%s;" % [int(b["x"]), int(b["y"]), b["type"]]
-	if sig == _occ_sig:
-		return
-	_occ_sig = sig
-	# 칸당 4텍셀, 건물 둘레 0.25칸까지 길이 번지지 않게
-	const R := 4
-	const M := 1
-	var nn := Data.n * R
-	var bytes := PackedByteArray()
-	bytes.resize(nn * nn)
-	for b in Game.buildings:
-		var d := Game.bdef(b)
-		var x0 := int(b["x"]) * R - M; var y0 := int(b["y"]) * R - M
-		var x1 := (int(b["x"]) + int(d["w"])) * R + M; var y1 := (int(b["y"]) + int(d["h"])) * R + M
-		for yy in range(max(0, y0), min(nn, y1)):
-			for xx in range(max(0, x0), min(nn, x1)):
-				bytes[yy * nn + xx] = 255
-	terrain_mat.set_shader_parameter("occupied", ImageTexture.create_from_image(Image.create_from_data(nn, nn, false, Image.FORMAT_L8, bytes)))
-
-
 func _on_building_added(uid: int) -> void:
-	_refresh_occ()
 	var b := Game.building_by_uid(uid)
 	if not b.is_empty():
 		_make_building(b)
@@ -1081,7 +1050,6 @@ func _rebuild_border() -> void:
 
 func _on_world_reset() -> void:
 	cancel_ghost()
-	_refresh_occ()
 	_rebuild_objects()
 	_refresh_unlocked()
 	center_on_main()
@@ -1703,7 +1671,23 @@ func _draw_pointer(c: CanvasItem, now: float) -> void:
 	_unscl(c)
 
 
+var debug_grid := false   # 화면 확인용(--ui=grid): 건물·장애물 자리 마름모 테두리
+
+
+func _draw_foot(c: CanvasItem, x: float, y: float, w: float, h: float, col: Color) -> void:
+	var pts := PackedVector2Array([Vector2(Data.bx(x, y), Data.by(x, y)), Vector2(Data.bx(x + w, y), Data.by(x + w, y)),
+		Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), Vector2(Data.bx(x, y + h), Data.by(x, y + h)), Vector2(Data.bx(x, y), Data.by(x, y))])
+	c.draw_polyline(pts, col, 2.0)
+
+
 func draw_overlay(c: CanvasItem) -> void:
+	if debug_grid:
+		for b in Game.buildings:
+			var d := Game.bdef(b)
+			_draw_foot(c, int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"]), Color(0, 1, 1, 0.9))
+		for o in Game.obstacles.values():
+			var od: Dictionary = Data.obstacle_defs.get(o["type"], {})
+			_draw_foot(c, int(o["x"]), int(o["y"]), int(od.get("w", 1)), int(od.get("h", 1)), Color(1, 0.9, 0, 0.9))
 	var view := _view_rect().grow(120)
 	var now := Time.get_ticks_msec() / 1000.0
 	_draw_pointer(c, now)
@@ -2379,6 +2363,11 @@ func _process(delta: float) -> void:
 func _shot_ui() -> void:
 	hud.advisor.visible = false
 	match shot_ui:
+		"grid":   # 화면 확인용: 격자 + 자리 테두리 (건물은 그대로 보임)
+			hud.close_dialog()
+			hud.visible = false
+			terrain_mat.set_shader_parameter("grid_mode", 1.0)
+			debug_grid = true
 		"clean":   # 화면 확인용: 말풍선·창 없이 맵만
 			hud.close_dialog()
 			hud.visible = false

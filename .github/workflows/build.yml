@@ -3,6 +3,7 @@ name: Build APK (Godot)
 on:
   push:
     branches: [ main ]
+    paths-ignore: ['pixellab/**', 'tools/**', '.github/workflows/**']   # 그림 뽑기만 할 땐 앱 빌드 안 함
   workflow_dispatch:
 
 permissions:

@@ -3,6 +3,7 @@ import bpy,math,random
 from mathutils import Vector as V, Matrix
 M={}
 ROOF=['straw','straw','straw3','straw2']   # 지붕 재료: build 에서 ROOF[:]=[...] 로 바꿈
+BAND=['red']   # 지붕 띠 색
 PAL=dict(straw=(.93,.70,.29),straw2=(.80,.54,.19),straw3=(.98,.81,.45),red=(.78,.2,.14),cream=(1,.93,.78),log=(.66,.34,.16),log2=(.52,.25,.11),end=(.95,.74,.45),
  plank=(.8,.5,.25),plank2=(.7,.41,.19),dark=(.10,.07,.07),sand=(.93,.76,.48),sand2=(.85,.65,.38),under=(.5,.34,.2),stone3=(.78,.76,.75),palm=(.45,.66,.22),palm2=(.3,.5,.18),palm3=(.62,.76,.3),purp=(.5,.28,.62),purp2=(.38,.2,.5),bone=(.95,.9,.78),pig=(.97,.66,.62),pig2=(.88,.5,.48),mud=(.48,.32,.2),mud2=(.38,.25,.16),orange=(.96,.52,.1),orange2=(.86,.4,.08),mel=(.25,.55,.18),mel2=(.55,.78,.3),wheat=(.93,.74,.3),shing=(.62,.4,.26),shing2=(.5,.31,.2),rk=(.62,.57,.52),rk2=(.52,.47,.45),rk3=(.72,.67,.6),moss=(.45,.6,.22),twig=(.6,.42,.24),twig2=(.45,.3,.17),glow=(1,.8,.3),terra=(.85,.4,.24),terra2=(.7,.3,.18),leaf=(.36,.6,.18),leaf2=(.26,.48,.16),pink=(.95,.5,.6),white=(1,.97,.92),hide=(.86,.66,.42),hide2=(.55,.34,.19),grass=(.45,.72,.2),grass2=(.34,.6,.15),stone=(.66,.64,.66),stone2=(.52,.51,.56),
  rope=(.95,.84,.6),clay=(.93,.42,.14),clay2=(.82,.32,.1),curtain=(.78,.1,.12),curtain2=(.62,.06,.1),teal=(.12,.6,.6),yellow=(1,.78,.1),black=(.12,.08,.06))
@@ -77,7 +78,7 @@ def slope(a0,a1,b0,b1,tiers=8,w=.03,band=None,zig=True,seed=1):
             u=(i+.5)/n;j=(random.uniform(-.3,.1)+.16*math.sin(i*.42+k*2.1)+.1*math.sin(i*.17+k))/tiers*(1 if not isb else .2);p,q=pt(u,max(-.05,t0+j)),pt(u,t1)
             d=(q-p);c=(p+q)/2+nrm*(.055)
             tilt=nrm*.05
-            m='red' if isb else random.choice(ROOF)
+            m=BAND[0] if isb else random.choice(ROOF)
             obox(m,c,al*(L/n*.52),(d/2-tilt),nrm*.018)
         if isb and zig:
             h=1/tiers;m=int(L/.26)
@@ -190,7 +191,7 @@ def cone(c,r,z,h,tiers=6,band=None,r1=.06,seed=2):   # 둥근 짚 지붕
         for i in range(n):
             a=2*math.pi*(i+random.random()*.4)/n;j=(random.uniform(-.28,.1)+.14*math.sin(a*7+k*2))/tiers*(.15 if isb else 1)
             p,q=pt(a,t0+j),pt(a,t1);d=q-p;al=V((-math.sin(a),math.cos(a),0));nr=al.cross(d).normalized()
-            obox('red' if isb else random.choice(ROOF),(p+q)/2+nr*.05,al*(math.pi*(r+(r1-r)*t0)/n*1.15),d/2-nr*.045,nr*.017)
+            obox(BAND[0] if isb else random.choice(ROOF),(p+q)/2+nr*.05,al*(math.pi*(r+(r1-r)*t0)/n*1.15),d/2-nr*.045,nr*.017)
         if isb:
             m=max(8,int(2*math.pi*r*(1-t0*.8)/.2));H=1/tiers
             for i in range(m):
@@ -249,6 +250,14 @@ def flowerbig(c,s=1,m='red'):
     f=Face(c,(-1,-1,.6),s)
     for i in range(5): a=i*1.257;f.disc(m,.1*math.sin(a),.1*math.cos(a),.085,.085,0,.03)
     f.disc('yellow',0,0,.05,.05,.03,.06)
+def leafy(c,r,sz=.8,n=420,cols=('leaf','leaf2','mel2','leaf'),sd=1,fl=None):   # 잎사귀를 겹겹이 붙인 나무 갓 (공처럼 보이지 않게)
+    random.seed(sd);c=V(c);ell('leaf2',c,(r*.86,0,0),(0,r*.86,0),(0,0,r*sz*.86),7)
+    for i in range(n):
+        z=1-2*(i+.5)/n;a=i*2.39996;q=math.sqrt(1-z*z);d=V((q*math.cos(a),q*math.sin(a),z));P=c+V((d.x*r,d.y*r,d.z*r*sz))*random.uniform(.88,1.06)
+        t=(V((d.x,d.y,-.55))).normalized();w=t.cross(d).normalized() if t.cross(d).length>.01 else V((1,0,0));L=r*random.uniform(.13,.2);m='mel2' if d.z>.45 and random.random()<.65 else random.choice(cols)
+        poly(m,[P-t*L,P+w*L*.5+d*.02,P+t*L-d*.01,P-w*L*.5+d*.02],[(0,1,2,3)])
+    if fl:
+        for i in range(16): a=i*2.4;z=random.uniform(-.2,.9);q=math.sqrt(1-z*z);ball(fl,tuple(c+V((q*math.cos(a)*r,q*math.sin(a)*r,z*r*sz))*1.02),.045,1,4)
 def boulder(x,y,s=1,z=0,sd=0):   # 각지고 울퉁불퉁한 바위 두세 덩이
     random.seed(sd+int(x*50));U=random.uniform
     for m,dx,dy,dz,k in(('stone',0,0,.13,1),('stone2',.15,-.11,.08,.62),('stone3',-.12,.06,.1,.55)):
@@ -256,17 +265,17 @@ def boulder(x,y,s=1,z=0,sd=0):   # 각지고 울퉁불퉁한 바위 두세 덩�
         for t,zz in((.75,-.55),(1,0),(.72,.6)):
             for i in range(n+1): a=ph+2*math.pi*i/(n+1)+U(-.2,.2);q=r*t*U(.82,1.15);vs.append(c+V((q*math.cos(a),q*math.sin(a),r*zz*U(.85,1.15))))
         k2=n+1;poly(m,vs,[tuple(range(2*k2,3*k2))]+[(l*k2+i,l*k2+(i+1)%k2,(l+1)*k2+(i+1)%k2,(l+1)*k2+i) for l in(0,1) for i in range(k2)])
-def render(name,n,size=1024):
+def render(name,n,size=1024,tall=1.0):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
     for m,a in A.items():
         me=bpy.data.meshes.new(m);me.from_pydata(a.v,[],a.f);me.update();o=bpy.data.objects.new(m,me);sc.collection.objects.link(o)
         mt=bpy.data.materials.new(m);mt.use_nodes=True;b=next(x for x in mt.node_tree.nodes if x.type=='BSDF_PRINCIPLED')
         c=[v**2.2 for v in PAL[m]];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=.9;me.materials.append(mt)
-    W=n*math.sqrt(2);cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=W*512/504;co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
+    W=n*math.sqrt(2);cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.sensor_fit='HORIZONTAL';cam.ortho_scale=W*512/504;co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
     el=math.radians(30);d=V((math.cos(el)/math.sqrt(2),)*2+(-math.sin(el),));up=V((math.sin(el)/math.sqrt(2),)*2+(math.cos(el),))
     # 앞 꼭짓점(0,0)이 화면 아래에서 6/512 위에 오게
-    co.location=V((0,0,0))-d*30+up*(cam.ortho_scale*(.5-6/512));co.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
+    co.location=V((0,0,0))-d*30+up*(cam.ortho_scale*(.5*tall-6/512));co.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     L=bpy.data.lights.new('s','SUN');L.energy=3.6;L.angle=.15;L.color=(1,.95,.84);lo=bpy.data.objects.new('s',L);lo.rotation_euler=V((.75,-.25,-1)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(lo)
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND');bg.inputs[0].default_value=(.72,.82,1,1);bg.inputs[1].default_value=.75
-    sc.render.engine='CYCLES';sc.cycles.samples=24;sc.cycles.use_denoising=True;sc.cycles.max_bounces=3;sc.render.film_transparent=True;sc.view_settings.view_transform='Standard'
-    sc.render.resolution_x=sc.render.resolution_y=size;sc.render.filepath=f'{__import__('os').getcwd()}/{name}.png';bpy.ops.render.render(write_still=True)
+    sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.cycles.max_bounces=3;sc.render.film_transparent=True;sc.view_settings.view_transform='Standard'
+    sc.render.resolution_x=size;sc.render.resolution_y=round(size*tall);sc.render.filepath=f'{__import__('os').getcwd()}/{name}.png';bpy.ops.render.render(write_still=True)

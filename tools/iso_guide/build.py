@@ -276,10 +276,143 @@ def farm(crop,st):
                         else: ell('mel2',(x,y,.21),(.13,0,0),(0,.19,0),(0,0,.12),7);[ell('leaf2',(x+.036*math.cos(a),y,.21+.034*math.sin(a)),(.1*abs(math.cos(a))+.018,0,.0),(0,.183,0),(0,0,.092*abs(math.sin(a))+.018),6) for a in [-.2+q*.55 for q in range(7)]]
                     else: ball('yellow',(x,y,.2),.04,n=4)
     fence([(.08,.08),(1.92,.08)],.24);fence([(.08,.08),(.08,.78)],.24);fence([(.08,1.22),(.08,1.92)],.24);fence([(1.92,.08),(1.92,1.92),(.08,1.92)],.2);tuft(.04,.5);tuft(1.3,.03);rock(.05,1.85,.6)
+def hutx(lv=1):   # 오두막: 1레벨은 그대로, 덧붙여 커짐
+    hut();c=(1.0,1.0)
+    if lv>=2:
+        fence([(1.9,.08),(1.15,.08)],.24);fence([(.08,1.9),(.08,1.2)],.24)
+        for y in(.0,.5): cyl('log',(.16,1.25+y,0),(.16,1.25+y,.62),.03)
+        cyl('rope',(.16,1.2,.6),(.16,1.8,.6),.014);hide((.14,1.5,.42),(-1,0,0),.55)
+    if lv>=3: cone(c,.34,1.62,.42,4,0,r1=.05,seed=9);tuftop(c,2.02,.8);totem(.22,1.02,.9,.09)
+    if lv>=4:
+        totem(1.45,.2,1.0,.1);skull((c[0]-.55,c[1]-.5,1.12),(-1,-1,.3),.8)
+        for i in range(7): Face((c[0]-.03,c[1]-.03,2.12),(-1,-1,0)).feather(0,0,-1.2+.4*i,.4,('white','red','teal')[i%3],('red','yellow','cream')[i%3],.02)
+def nice(lv=1):   # 좋은 오두막: 돌 기단 위 둥근 집, 밝은 짚에 청록 띠, 앞에 작은 현관 지붕
+    ROOF[:]=['straw3','cream','straw3','straw'];BAND[0]='teal';c=(1.06,1.06);R=.66;D=math.pi*1.13
+    cyl('stone2',(*c,0),(*c,.16),.86,.82,22,cap='stone')
+    for i in range(24): a=i*.2618;ball('stone' if i%2 else 'stone3',(c[0]+.84*math.cos(a),c[1]+.84*math.sin(a),.08),.1,.8,4)
+    XF.append(Matrix.Translation((0,0,.16)));roundwall(c,R,0,.86,D);o=V((math.cos(D),math.sin(D),0));q=V((-o.y,o.x,0));m=V((*c,0))+o*(R+.05)
+    for s in(-1,1):
+        p=m+q*s*.33;cyl('log',p,p+V((0,0,.84)),.07,cap='end');p2=m+o*.26+q*s*.36;cyl('log',p2-V((0,0,.1)),p2+V((0,0,.72)),.05,cap='end')
+    P0,P1=m+o*.38-q*.5+V((0,0,.68)),m+o*.38+q*.5+V((0,0,.68));slope(P0,P1,m-o*.05-q*.5+V((0,0,1.0)),m-o*.05+q*.5+V((0,0,1.0)),3,band=None,seed=3)
+    for a in(4.45,2.6): f=Face((c[0]+(R+.09)*math.cos(a),c[1]+(R+.09)*math.sin(a),.5),(math.cos(a),math.sin(a),0),1);f.disc('plank',0,0,.17,.17,0,.03);f.disc('dark',0,0,.12,.12,.03,.04);f.plate('plank',[(-.015,-.12),(.015,-.12),(.015,.12),(-.015,.12)],.04,.05);f.plate('plank',[(-.12,-.015),(.12,-.015),(.12,.015),(-.12,.015)],.04,.05)
+    cone(c,.9,.84,.62,7,1,r1=.3,seed=4)
+    if lv>=3: cone(c,.46,1.36,.5,4,0,r1=.06,seed=6);top=1.86
+    else: cone(c,.36,1.4,.34,3,None,r1=.06,seed=6);top=1.72
+    tuftop(c,top,.8)
+    for i in range(3+2*min(lv,3)): n=3+2*min(lv,3);Face((c[0]-.04,c[1]-.04,top+.1),(-1,-1,0)).feather(0,0,-1.1+2.2*i/(n-1),.3+.04*lv,('white','teal','red')[i%3],('teal','cream','yellow')[i%3],.02)
+    XF.pop()
+    for i,s in enumerate((.13,.1)): cyl('stone',m+o*(.3+.2*i),m+o*(.3+.2*i)+V((0,0,.05)),s,n=9)
+    bush(1.55,.12,.75);bush(.12,1.7,.8,'yellow');jar(.3,.28,.8);tuft(1.9,.3)
+    if lv>=2: jar(.52,.16,.65,'teal');fence([(1.92,.08),(1.1,.08)],.22);bush(1.2,.16,.55,'red')
+    if lv>=4: totem(.16,1.3,1.05,.1);totem(1.3,.16,1.05,.1)
+def house(lv=1):   # 집: 네모 통나무집, 밤색 나무 널 지붕 + 굴뚝
+    ROOF[:]=['shing','shing','terra2','shing2'];BAND[0]='red';SAG.update(c=1,h=1,z=1.0,amp=.12);x0,x1,y0,y1=.62,1.82,.24,1.76;zt=.92
+    stones((x0,y0-.05,0),(x1,y0-.05,0),.09);stones((x0-.04,y0,0),(x0-.04,y1,0),.09)
+    logwall((x0,y0,0),(x0,.74,0),0,zt,.075);logwall((x0,1.22,0),(x0,y1,0),0,zt,.075);logwall((x0,y0,0),(x1,y0,0),0,zt,.075)
+    box('dark',x0+.02,.72,0,x0+.06,1.24,.74);box('log2',x0-.05,.74,.02,x0+.0,1.0,.7)          # 반쯤 열린 문
+    for y in(.74,1.22): cyl('log',(x0-.05,y,0),(x0-.05,y,.78),.055,cap='end')
+    cyl('log',(x0-.06,.64,.78),(x0-.06,1.32,.78),.06,cap='end')
+    for y in(y0,y1): post(x0-.02,y,0,zt,.075)
+    post(x1,y0,0,zt,.075)
+    f=Face((1.22,y0-.1,.52),(0,-1,0),1);f.plate('plank',[(-.2,-.16),(.2,-.16),(.2,.16),(-.2,.16)],0,.03);f.plate('dark',[(-.14,-.11),(.14,-.11),(.14,.11),(-.14,.11)],.03,.04);f.plate('plank',[(-.015,-.11),(.015,-.11),(.015,.11),(-.015,.11)],.04,.05)
+    for q in(-1,1): f.plate('red',[(q*.21,-.15),(q*.33,-.15),(q*.33,.15),(q*.21,.15)],.0,.04)
+    XM=(x0+x1)/2;poly('plank2',[(x0,y0,zt),(x1,y0,zt),(XM,y0,zt+.68)],[(0,1,2)]);gable(x0,x1,y0,y1,zt,.7,over=.17,tiers=6)
+    for k in range(6): cyl('stone' if k%2 else 'stone2',(1.42,1.45,zt+.3+.11*k),(1.42,1.45,zt+.42+.11*k),.13-.006*k,n=8)
+    f=Face((XM,y0-.03,zt+.3),(0,-1,0),.6);f.disc('yellow',0,0,.2,.2,0,.04);f.disc('red',0,0,.12,.12,.04,.06)
+    for i in range(2): cyl('stone',(.4-.2*i,.98,0),(.4-.2*i,.98,.04),.12,n=9)
+    jar(.25,.4,.85);bush(.2,1.55,.75);bush(1.7,.08,.6,'yellow')
+    if lv>=2:
+        for x in(.95,1.18,1.41): cyl('log',(x,.02,.07),(x,.16,.07),.07,cap='end')
+        cyl('log',(1.06,.02,.19),(1.06,.16,.19),.07,cap='end');cyl('log',(1.3,.02,.19),(1.3,.16,.19),.07,cap='end');jar(.42,.2,.6,'clay2')
+    if lv>=3:   # 앞 현관 지붕
+        for y in(.62,1.34): cyl('log',(.24,y,0),(.24,y,.66),.05,cap='end')
+        slope((.14,1.46,.62),(.14,.5,.62),(x0+.02,1.46,.98),(x0+.02,.5,.98),3,band=None,seed=6)
+    if lv>=4:   # 지붕 다락창
+        box('log',.72,.8,1.2,1.0,1.2,1.5);box('dark',.70,.88,1.24,.73,1.12,1.44);slope((.62,1.3,1.46),(.62,.7,1.46),(1.12,1.3,1.74),(1.12,.7,1.74),2,band=None,seed=8);totem(.16,1.78,.95,.09)
+    if lv>=5:
+        totem(1.86,.2,.95,.09);skull((XM-.02,y0-.16,zt+.72),(0,-1,.1),.8)
+        for i in range(5): Face((XM,y0-.1,zt+.84),(-1,-1,0)).feather(0,0,-1+.5*i,.34,('white','red')[i%2],('red','yellow')[i%2],.02)
+def forester(lv=1):   # 나무집: 굵은 나무 줄기에 문, 가지 위 작은 집
+    c=V((1.08,1.08,0))
+    for i in range(9):
+        a=i*.698+.2;d=V((math.cos(a),math.sin(a),0));cyl('log2' if i%2 else 'log',c+d*.2+V((0,0,.38)),c+d*(.62+.1*(i%3))+V((0,0,.02)),.13,.04,8)
+    lathe('log',c,[(.52,0),(.4,.2),(.34,.5),(.32,.85),(.36,1.15),(.3,1.3)],14)
+    for i in range(14): a=i*.449;d=V((math.cos(a),math.sin(a),0));cyl('log2',c+d*.47+V((0,0,.03)),c+d*.33+V((0,0,.9)),.022,n=5)
+    f=Face((c.x-.4,c.y-.12,.36),(-1,-.25,.2),1);f.plate('plank',[(-.22,-.34),(.22,-.34),(.22,.05),(.13,.24),(0,.31),(-.13,.24),(-.22,.05)],-.06,.05);f.plate('dark',[(-.16,-.34),(.16,-.34),(.16,.03),(.09,.18),(0,.24),(-.09,.18),(-.16,.03)],.05,.06)
+    f=Face((c.x-.06,c.y-.38,.62),(-.1,-1,.1),1);f.disc('plank',0,0,.13,.13,-.03,.05);f.disc('dark',0,0,.09,.09,.05,.06)
+    fl='pink' if lv>=4 else 'red' if lv>=2 else None
+    for x,y,z,r,s in((1.5,1.5,1.62,.5,1),(.62,1.42,1.5,.44,2),(1.44,.64,1.5,.44,3),(1.1,1.1,1.95,.52,4),(.8,.82,1.72,.36,5)): leafy((x,y,z),r,.78,330,sd=s,fl=fl)
+    def nest(x,y,z,k=1):
+        box('plank2',x-.24*k,y-.24*k,z-.04,x+.24*k,y+.24*k,z);box('log',x-.15*k,y-.15*k,z,x+.15*k,y+.15*k,z+.24*k);box('dark',x-.17*k,y-.06*k,z+.02,x-.14*k,y+.06*k,z+.17*k)
+        a=V((x,y,0));cone((x,y),.27*k,z+.2*k,.26*k,3,None,r1=.03,seed=3)
+        cyl('log2',(x,y,z-.04),(1.08,1.08,z-.35),.05)
+    nest(.52,.98,1.18)
+    if lv>=2: nest(1.02,.42,1.05,.9);[cyl('rope',(.28,.8+q,.02),(.44,.86+q,1.16),.016) for q in(0,.16)];[cyl('plank',(.28+.022*i,.8+.008*i,.1+.15*i),(.28+.022*i,.96+.008*i,.1+.15*i),.018) for i in range(7)]
+    if lv>=3: fence([(.08,1.9),(.08,1.3)],.22);fence([(1.9,.08),(1.3,.08)],.22);[cyl('log',(1.5+.13*i,.2,.07),(1.5+.13*i,.44,.07),.065,cap='end') for i in range(3)]
+    if lv>=4: totem(1.84,.5,.9,.09);[ball('glow',(.52+.18*i,.98-.17*i,1.1),.05,1.2,5) for i in range(1,3)]
+    jar(.4,.2,.7);jar(.2,1.12,.6,'clay2');bush(1.55,.16,.6);tuft(.15,1.6);bush(.2,1.75,.6,'yellow');axe(.62,.3,.02,.42)
+def hq(lv=1):   # 본부: 돌 기단 위 두 층짜리 큰 회관 (4x4칸)
+    ROOF[:]=['straw','straw','straw3','straw2'];BAND[0]='red';SAG.update(c=2,h=2,z=1.75,amp=.16)
+    P=.3;box('stone2',.55,.3,0,3.7,3.7,P-.02);wallstone((.55,.3,0),(3.7,.3,0),0,P,.34,.1,3);wallstone((.55,.3,0),(.55,3.7,0),0,P,.34,.1,4);box('stone',.6,.35,P-.03,3.7,3.7,P)
+    for i in range(3): box('stone3' if i%2 else 'stone',.52-.2*(i+1),1.5,0,.55-.2*i,2.5,P-.09*i-.03)
+    for y in(1.4,2.6): box('stone2',.0,y-.1,0,.6,y+.1,.26);ell('stone',(.12,y,.32),(.16,0,0),(0,.13,0),(0,0,.12),6)   # 거북 돌
+    x0,x1,y0,y1=1.25,3.5,.55,3.45;zt=1.55
+    logwall((x0,y0,0),(x0,1.5,0),P,zt,.1);logwall((x0,2.5,0),(x0,y1,0),P,zt,.1);logwall((x0,y0,0),(x1,y0,0),P,zt,.1)
+    poly('dark',[(x0+.06,1.45,P),(x0+.06,2.55,P),(x0+.06,2.55,zt),(x0+.06,1.45,zt)],[(0,1,2,3)])
+    for s in(-1,1):
+        for i in range(4): cyl('cream' if i%2 else 'rope',(x0-.02,2+s*(.5-.07*i),P),(x0-.02,2+s*(.5-.02*i),zt-.05),.045,n=7)     # 휘장
+    for y in(y0,1.45,2.55,y1): post(x0-.05,y,P,zt,.12)
+    post(x1,y0,P,zt,.12)
+    for x in(1.9,2.75): shield((x,y0-.13,1.0),(0,-1,0),1.1)
+    XM=(x0+x1)/2;poly('plank2',[(x0,y0,zt),(x1,y0,zt),(XM,y0,zt+.95)],[(0,1,2)])
+    gable(x0,x1,y0,y1,zt,1.0,over=.26,tiers=7)
+    # 앞 현관 지붕 (왼쪽 앞)
+    for y in(1.3,2.7): post(.82,y,P,1.3,.1)
+    slope((.62,2.95,1.26),(.62,1.05,1.26),(1.3,2.95,1.72),(1.3,1.05,1.72),4,band=1,seed=11)
+    mask((.86,2.0,1.72),(-1,0,.3),.62)
+    XF.append(Matrix.Translation((0,0,2.2)));SAG['z']=9;z2=.5
+    a0,a1,b0,b1=1.85,2.9,1.15,2.85
+    logwall((a0,b0,0),(a0,b1,0),0,z2,.08);logwall((a0,b0,0),(a1,b0,0),0,z2,.08)
+    for y in(1.6,2.4): box('dark',a0-.1,y-.14,.14,a0-.07,y+.14,.38)
+    for y in(b0,b1): post(a0-.03,y,0,z2,.08)
+    XF.pop();SAG['z']=2.75;SAG['amp']=.1;poly('plank2',[(a0,b0,2.7),(a1,b0,2.7),((a0+a1)/2,b0,3.2)],[(0,1,2)]);gable(a0,a1,b0,b1,2.7,.55,over=.22,tiers=4)
+    n=5+2*min(lv,3)
+    for i in range(n): a=-1.25+2.5*i/(n-1);Face((2.1,1.88,3.42),(-1,-.35,.1),1).feather(.16*math.sin(a),0,a,.42+.05*min(lv,3),('white','cream','white')[i%3],('red','teal','red')[i%3] if lv>2 else 'red',.02*(i%2))
+    f=Face((2.0,1.86,3.42),(-1,-.35,.1),1);f.disc('red',0,0,.17,.11,.0,.05);f.disc('yellow',0,0,.09,.07,.05,.08)
+    jar(.3,1.0,1.0);jar(.32,.72,.75,'clay2');bush(.3,3.1,1.0);bush(3.0,.12,.9,'yellow');tuft(1.6,.12)
+    if lv>=2: totem(.45,.2,1.5,.17);totem(.2,3.55,1.5,.17)
+    if lv>=3: totem(3.75,.14,1.5,.17);[Face((x0-.2,y,1.62),(-1,0,0),1).plate('teal',[(-.12,0),(.12,0),(.12,-.36),(0,-.48),(-.12,-.36)],0,.02) for y in(.85,3.15)]
+    if lv>=4:
+        for x in(1.6,2.45,3.3): cyl('log',(x,.2,P),(x,.2,1.2),.07,cap='end')
+        slope((3.55,.06,1.16),(1.4,.06,1.16),(3.55,.5,1.5),(1.4,.5,1.5),3,band=None,seed=12);basket(1.9,.12,1.1,'red');jar(2.3,.12,.9)
+        for y in(1.2,2.8): cyl('log',(.35,y,.2),(.35,y,.8),.045);ball('glow',(.35,y,.9),.11,1.4,6)
+    if lv>=5:
+        for s in(-1,1): Face((2.3,2+s*.95,3.1),(-1,0,0),1).plate('red',[(0,0),(.42*s,-.1),(0,-.24)],0,.02);cyl('log',(2.3,2+s*.95,2.8),(2.3,2+s*.95,3.4),.03)
+        f=Face((1.02,2.0,2.35),(-1,0,.6),1);f.disc('yellow',0,0,.3,.3,0,.06);f.disc('orange',0,0,.2,.2,.06,.09);[f.plate('yellow',[(.3*math.cos(a-.12),.3*math.sin(a-.12)),(.44*math.cos(a),.44*math.sin(a)),(.3*math.cos(a+.12),.3*math.sin(a+.12))],0,.05) for a in[i*.785 for i in range(8)]]
+def build_site(N):   # 공사장: 기초 돌 + 기둥 뼈대 + 자재
+    SAG['z']=9;a,b=.35 if N<3 else .5,N-.22;h=.95 if N<3 else 1.25 if N<4 else 1.5
+    wallstone((a,a,0),(b,a,0),0,.16,.26,.09,3);wallstone((a,a,0),(a,b,0),0,.16,.26,.09,4);m=(a+b)/2;K=[a,b] if N<3 else [a,m,b]
+    for x in K:
+        for y in K:
+            if N>2 and x==m and y==m: continue
+            cyl('log',(x,y,0),(x,y,h+(.25 if (x+y)>2*m else 0)),.065,cap='end');cyl('rope',(x,y,h*.5-.04),(x,y,h*.5+.04),.085)
+    for z in(h*.5,h): 
+        for u in(a,b): cyl('plank',(u,a-.12,z),(u,b+.12,z),.045,cap='end');cyl('plank',(a-.12,u,z),(b+.12,u,z),.045,cap='end')
+    cyl('log2',(b,a,h*.5),(m,a,h),.04);cyl('log2',(a,b,h*.5),(a,m,h),.04)
+    for i in range(int((b-m)/.16)): box('plank' if i%2 else 'plank2',m+.16*i,m,h*.5+.03,m+.16*i+.145,b,h*.5+.08)           # 안쪽 발판
+    logwall((b,a,0),(b,b,0),.05,h*.42,.07);logwall((a+.3,b,0),(b,b,0),.05,h*.42,.07)
+    for s in(-.1,.1): cyl('log2',(a-.24,a+.5+s,0),(a-.02,a+.5+s,h+.1),.025)
+    for i in range(6): z=.12+i*h/6.2;cyl('plank',(a-.23+.22*z/h,a+.38,z),(a-.23+.22*z/h,a+.62,z),.02)
+    for i,(x,z) in enumerate(((0,.08),(.17,.08),(.085,.22))): cyl('log',(N*.5+x,.03,z),(N*.5+x,.3,z),.08,cap='end')
+    for i in range(4): box('plank' if i%2 else 'end',.06,N*.62,.01+.05*i,.28,N*.62+.55,.05+.05*i)
+    boulder(N-.35,.14,.6);boulder(.16,.2,.55,sd=4);basket(.14,N*.45,.7,'stone');tuft(.1,N-.15)
 F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cave_gate':cave_gate,'cave_floor':lambda:0,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}
 for l in(1,2,3,4): F[f'chicken_lair_{l}']=lambda l=l:chick(l);F[f'ancient_bar_{l}']=lambda l=l:bar(l)
 for q in('watermelon','pumpkin','corn','wheat'):
     for l in(1,2,3): F[f'patch_{q}_{l}']=lambda q=q,l=l:farm(q,l)
+for l in(1,2,3,4,5): F[f'house_{l}']=lambda l=l:house(l);F[f'main_{l}']=lambda l=l:hq(l)
+for l in(1,2,3,4): F[f'hut_{l}']=lambda l=l:hutx(l);F[f'nice_hut_{l}']=lambda l=l:nice(l);F[f'forester_{l}']=lambda l=l:forester(l)
+for l in(2,3,4): F[f'construction_{l}']=lambda l=l:build_site(l)
 if __name__=='__main__':
-    N=3 if n in('lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
-    n!='cave_gate' and floor(N);F[n]();render(n,N)
+    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
+    n!='cave_gate' and floor(N);F[n]();render(n,N,768,1.3125 if n.startswith('forester') else 1.1875 if n[:-2] in('hut','nice_hut','house') else 1.0)

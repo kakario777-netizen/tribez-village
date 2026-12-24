@@ -30,6 +30,6 @@ villager.png                     걸어다니는 주민
 [2026-12-24] sprites2d/buildings 의 주점·닭 둥지·식당·주술사 상점·교역소·돼지 농장·채석장·창고·제재소·극장·밭, obstacles 의 cave·jamboa_house,
 deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 밑그림(tools/iso_guide)으로 PixelLab 에서 뽑은 그림 (tools/import_pixellab_buildings.py)
 
-[화풍 통일] 나무·덤불·꽃·그루터기·상자·부서진 집·비행기·머로드 오두막·벤치·모닥불·솥·연잎·갈대 = PixelLab 으로 다시 그림.
-큰 나무 = 위 나무들의 잎 덩어리를 겹쳐 만듦. 본부·오두막·집·나무집·공사장·꽃밭·꽃덤불·버섯·경계 말뚝 = 기존 그림을 같은 도트 크기로 바꿈.
-다시 만들기: python3 tools/import_style_pass.py 4 2 2 2 2
+[화풍 통일] 건물·나무·덤불·꽃·돌·동굴·장식은 모두 PixelLab 으로 새로 뽑은 그림.
+건물(본부·오두막·좋은 오두막·집·나무집·공사장 포함)은 tools/iso_guide 의 입체 밑그림으로 바닥·각도를 고정.
+게임에 넣기: python3 tools/import_style_pass.py (새 그림을 다듬지 않고 여백만 잘라 넣음. 나뭇잎 초록만 조금 눌러 풀밭과 맞춤)

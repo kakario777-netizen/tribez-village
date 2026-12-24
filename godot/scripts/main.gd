@@ -325,8 +325,8 @@ func _build_decals() -> void:
 
 ## 원작처럼 빈 땅을 채움: 풀밭엔 들꽃, 숲 바닥엔 버섯을 칸마다 흩뿌림 (그림은 그대로, 크기만 칸에 맞춤)
 func _scatter_flora(quad: Mesh) -> void:
-	var specs := [["deco/flowers_1", ",", 0.16, 0.55], ["deco/flowers_2", ",", 0.16, 0.55], ["deco/flowers_3", ",", 0.14, 0.55],
-		["deco/mushrooms", "f", 0.22, 0.6], ["deco/flowers_2", "f", 0.08, 0.5]]
+	var specs := [["deco/flowers_1", ",", 0.16, 0.45], ["deco/flowers_2", ",", 0.16, 0.45], ["deco/flowers_3", ",", 0.14, 0.45],
+		["deco/mushrooms", "f", 0.22, 0.5], ["deco/flowers_2", "f", 0.08, 0.42]]
 	for si in specs.size():
 		var sp: Array = specs[si]
 		var t: Texture2D = Spr.tex(sp[0])
@@ -819,8 +819,8 @@ func _make_building(b: Dictionary) -> void:
 
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
 ## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
-const OBST_COVER := {"stone": 0.7, "stump": 0.65, "grass": 0.7, "chest": 0.6, "chest_jamboa": 0.65, "bush": 0.95,
-	"berry_bush": 0.95, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6}
+const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
+	"berry_bush": 0.84, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6}
 
 var _used_cache := {}
 

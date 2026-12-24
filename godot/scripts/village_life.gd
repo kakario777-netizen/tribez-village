@@ -276,8 +276,8 @@ func _try_prop(k: Vector2i) -> void:
 
 
 func solid(x: int, y: int) -> bool:
-	var p: Sprite2D = props.get(Vector2i(x, y))
-	return p != null and p.visible and p.has_meta("solid")
+	var p: Variant = props.get(Vector2i(x, y))   # 지도를 새로 그리면 이미 지워진 그림일 수 있음
+	return is_instance_valid(p) and p.visible and p.has_meta("solid")
 
 
 func reset() -> void:

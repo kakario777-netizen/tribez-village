@@ -4,9 +4,9 @@ extends Node2D
 const K := preload("res://scripts/ui_kit.gd")
 ## 연기 나는 자리: 그림 안 위치 (가로 0~1, 위에서부터 0~1), 색, 세기
 const SMOKE := {
-	"hut": [0.5, 0.04, Color(1, 1, 1, 0.42), 0.6], "nice_hut": [0.5, 0.04, Color(1, 1, 1, 0.42), 0.6], "house": [0.5, 0.06, Color(1, 1, 1, 0.42), 0.6],
-	"cafeteria": [0.41, 0.05, Color(1, 1, 1, 0.6), 1.0], "cauldron": [0.5, 0.2, Color(1, 0.97, 0.9, 0.6), 0.9], "bonfire": [0.5, 0.12, Color(0.9, 0.88, 0.86, 0.5), 1.0],
-	"shaman_shop": [0.47, 0.76, Color(0.75, 1.0, 0.65, 0.55), 0.8]}
+	"hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "nice_hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "house": [0.5, 0.06, Color(1, 1, 1, 0.8), 0.6],
+	"cafeteria": [0.41, 0.05, Color(1, 1, 1, 0.95), 1.0], "cauldron": [0.5, 0.2, Color(1, 0.98, 0.93, 0.9), 0.9], "bonfire": [0.5, 0.12, Color(0.94, 0.92, 0.9, 0.85), 1.0],
+	"shaman_shop": [0.47, 0.76, Color(0.75, 1.0, 0.65, 0.9), 0.8]}
 const GLOW := {"bonfire": [0.5, 0.55, 1.5], "cauldron": [0.5, 0.75, 1.0], "shaman_shop": [0.47, 0.85, 0.7]}
 const EMOTE_ICON := {"food": "ui/icon_food", "smile": "ui/icon_smile", "star": "ui/icon_star", "coin": "ui/icon_coin"}
 
@@ -67,7 +67,7 @@ func _at(s: Sprite2D, fx: float, fy: float) -> Vector2:
 
 func _step_smoke(dt: float) -> void:
 	emit_t += dt
-	if emit_t > 0.55:
+	if emit_t > 0.6:
 		emit_t = 0.0
 		var view: Rect2 = isl._view_rect().grow(80)
 		for b in Game.buildings:
@@ -83,7 +83,7 @@ func _step_smoke(dt: float) -> void:
 			var d: Array = SMOKE[b["type"]]
 			if d[3] < 0.7 and int(b["uid"]) % 3 == 0:   # 집은 셋 중 둘만 밥 짓는 중
 				continue
-			puffs.append({"p": _at(s, d[0], d[1]) + Vector2(randf_range(-1.5, 1.5), 0), "a": 0.0, "life": 2.6 + randf(), "c": d[2], "s": 7.0 + 4.0 * float(d[3]), "v": Vector2(4.0 + randf() * 3.0, -13.0 * float(d[3]) - 4.0)})
+			puffs.append({"p": _at(s, d[0], d[1]) + Vector2(randf_range(-1.5, 1.5), 0), "a": 0.0, "life": 3.2 + randf(), "c": d[2], "s": 10.0 + 6.0 * float(d[3]), "v": Vector2(5.0 + randf() * 3.0, -14.0 * float(d[3]) - 9.0)})
 	for i in range(puffs.size() - 1, -1, -1):
 		var p: Dictionary = puffs[i]
 		p["a"] += dt
@@ -163,8 +163,10 @@ func _draw() -> void:
 				var side := (i + 1) / 2 * (1 if i % 2 == 0 else -1)
 				var d: Vector2 = flock["dir"]
 				var p: Vector2 = flock["from"] + d * (flock["t"] * 85.0 - absf(side) * 20.0) + d.orthogonal() * side * 17.0
-				draw_set_transform(p, d.angle() + PI / 2.0, Vector2(0.72 + 0.28 * sin(tm * 7.0 + i), 1.0))
-				draw_texture_rect(bt, Rect2(-11, -11, 22, 22), false)
+				var fy := 0.7 + 0.3 * sin(tm * 8.0 + i * 1.3)
+				draw_set_transform(p + Vector2(0, sin(tm * 2.0 + i) * 3.0), 0.0, Vector2(1.0 if d.x > 0.0 else -1.0, fy))
+				var bh := 20.0 * bt.get_height() / bt.get_width()
+				draw_texture_rect(bt, Rect2(-10, -bh / 2.0, 20, bh), false)
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for w in isl.walkers:
 		if float(w.get("emote_until", 0.0)) > tm and float(w.get("emote_from", 0.0)) <= tm:
@@ -226,7 +228,11 @@ func _sync_props() -> void:
 						_try_prop(key)
 	for k in props.keys():
 		var p: Sprite2D = props[k]
-		p.visible = Game.building_at(k.x, k.y).is_empty() and Game.obstacle_at(k.x, k.y).is_empty()
+		var ok := Game.obstacle_at(k.x, k.y).is_empty()
+		for dy in range(-1, 2):   # 건물에 붙은 자리는 가려지거나 삐져나와 보이니 비움
+			for dx in range(-1, 2):
+				ok = ok and Game.building_at(k.x + dx, k.y + dy).is_empty()
+		p.visible = ok
 
 
 func _try_prop(k: Vector2i) -> void:
@@ -237,31 +243,41 @@ func _try_prop(k: Vector2i) -> void:
 	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 		if Data.tile(k.x + d.x, k.y + d.y) == "=":
 			by_path = true
+	for dy in range(-1, 2):   # 다닥다닥 붙지 않게
+		for dx in range(-1, 2):
+			if props.has(k + Vector2i(dx, dy)):
+				return
 	var h: float = isl._h01(k.x, k.y, 171)
 	var pick := ""
 	if by_path:
-		if posmod(k.x * 2 + k.y, 5) == 0:
+		if posmod(k.x * 2 + k.y, 7) == 0:
 			pick = "lamp" if posmod(k.x + k.y, 2) == 0 else "banner"
-		elif h < 0.42:
-			pick = ["garden_1", "garden_2", "garden_1", "seat"][int(isl._h01(k.x, k.y, 173) * 4.0) % 4]
-	elif h < 0.05:
-		pick = "garden_1" if isl._h01(k.x, k.y, 175) < 0.5 else "garden_2"
+		elif h < 0.24:
+			pick = ["garden_1", "garden_2", "garden_1", "garden_2", "seat"][int(isl._h01(k.x, k.y, 173) * 5.0) % 5]
+	elif h < 0.035:
+		pick = "garden_1" if isl._h01(k.x, k.y, 175) < 0.4 else "garden_2"
 	if pick == "":
 		return
 	var t := Spr.tex("deco/" + pick)
 	if t == null:
 		return
 	var s := Sprite2D.new()
-	var w: float = {"lamp": 22.0, "banner": 32.0, "garden_1": 46.0, "garden_2": 46.0, "seat": 50.0}[pick]
+	var w: float = {"lamp": 13.0, "banner": 24.0, "garden_1": 34.0, "garden_2": 21.0, "seat": 34.0}[pick]
 	isl._place_sprite(s, t, Vector2(Data.bx(k.x + 0.5, k.y + 0.5), Data.by(k.x + 0.5, k.y + 0.5) + (6.0 if pick in ["lamp", "banner"] else 12.0)), w)
 	if pick == "banner":
 		s.material = flutter
 	if pick == "lamp":
 		s.set_meta("lamp", true)
 	elif pick != "banner":
+		s.set_meta("solid", true)
 		s.flip_h = isl._h01(k.x, k.y, 177) < 0.5
 	isl._chunk_for(k.x, k.y).add_child(s)
 	props[k] = s
+
+
+func solid(x: int, y: int) -> bool:
+	var p: Sprite2D = props.get(Vector2i(x, y))
+	return p != null and p.visible and p.has_meta("solid")
 
 
 func reset() -> void:

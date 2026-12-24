@@ -491,7 +491,7 @@ func _build_cliffs() -> void:
 			a_["s"].queue_free()
 	anim_sprites.clear()
 	var face := Spr.tex("deco/cliff_face_h")
-	var cave := Spr.tex("deco/cliff_cave")
+	var cave: Texture2D = null   # 옛 굵은 도트 동굴 그림은 화풍이 달라 안 씀
 	var rs := Spr.tex("obstacles/big_stone")
 	var rm := Spr.tex("obstacles/huge_stone")
 	if face == null:
@@ -1576,6 +1576,8 @@ func _new_walker(x: float, y: float, seed: int) -> Dictionary:
 
 
 func _blocked(x: int, y: int, except: int) -> bool:
+	if life != null and life.solid(x, y):   # 꽃밭·통나무 의자는 밟지 않고 돌아감
+		return true
 	var b := Game.building_at(x, y)
 	if not b.is_empty() and int(b["uid"]) != except:
 		return true

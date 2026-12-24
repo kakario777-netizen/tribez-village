@@ -345,7 +345,7 @@ func _economy() -> void:
 			# 모자란 그 자원이 창고에 꽉 찼을 때만 (다른 자원이 찼다고 짓지 않음)
 			var full := false
 			for r in ["food", "wood", "stone"]:
-				if str(last_block[k]).find(str(Data.res_by_id[r]["emoji"])) >= 0 and int(Game.get(r)) >= Game.capacity(): full = true
+				if str(last_block[k]).find(str(Data.res_by_id[r]["name"])) >= 0 and int(Game.get(r)) >= Game.capacity(): full = true
 			if full and Game.build_block(Data.building_defs["warehouse"]) == "":
 				_build("warehouse")
 			break

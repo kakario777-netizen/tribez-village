@@ -1132,7 +1132,7 @@ func _rebuild_border() -> void:
 					var py: float = y + 0.5 + dv.y * 0.38
 					var t: Texture2D = tex[(x * 7 + y * 3) % 2]
 					var sp := Sprite2D.new()
-					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 4.5)
+					_place_sprite(sp, t, Vector2(Data.bx(px, py), Data.by(px, py) + 2.0), 22.0 * t.get_width() / t.get_height())
 					_chunk_for(x, y).add_child(sp)
 					border_sprites.append(sp)
 					break

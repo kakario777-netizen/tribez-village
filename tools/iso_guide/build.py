@@ -444,18 +444,32 @@ ROCKS={'boulder_1':[(1,1,.35,.62,.95,'rk3',1),(.45,.75,.22,.38,.8,'rk',2),(1.0,.
  'gold_vein':[(1,1,.4,.58,1.0,'rk',24),(.55,.55,.18,.3,.8,'rk3',25),(1.2,.45,.18,.28,.8,'rk',26)],
  'big_stone':[(1.25,1.25,.75,.62,1.05,'rk3',27),(.55,1.25,.38,.5,.9,'rk',28),(1.3,.5,.4,.52,.9,'rk',29),(.7,.6,.26,.42,.85,'rk3',30),(.25,.9,.1,.2,.75,'rk',31),(1.0,.12,.1,.2,.75,'rk3',32)],
  'huge_stone':[(2.0,1.55,1.15,.82,.9,'rk3',71),(1.15,2.25,.7,.66,.95,'rk',72),(2.25,.7,.6,.6,.95,'rk',73),(1.3,1.2,.62,.62,.72,'rk3',74),(.6,1.75,.3,.42,.85,'rk',75),(1.5,.42,.3,.4,.85,'rk',76),(.75,.95,.18,.28,.8,'rk3',77),(.45,1.3,.09,.17,.75,'rk',78)]}
+CR={  # 크고 각진 바위 덩이: (x,y,z,r,h,색,씨앗,이끼)
+ 'boulder_1':[(1,1,.4,.62,.85,'rk3',1,1),(.42,.85,.18,.34,.7,'rk',2,0),(1.05,.3,.24,.4,.75,'rk',3,0)],
+ 'boulder_2':[(1.05,1.05,.6,.55,1.25,'rk3',4,1),(.5,1.05,.25,.4,.8,'rk',5,0),(1.05,.4,.3,.46,.9,'rk',6,1)],
+ 'boulder_3':[(1.05,1.05,.38,.7,.62,'rk3',8,1),(.45,.6,.16,.32,.7,'rk',9,0)],
+ 'boulder_6':[(1.15,1.15,.3,.5,.75,'rk3',17,1),(.5,1.2,.18,.32,.75,'rk',18,0),(1.2,.5,.2,.36,.75,'rk',19,1)],
+ 'crag_1':[(1.6,1.6,1.1,.85,1.1,'rk3',101,1),(.85,1.9,.55,.68,.95,'rk',102,1),(1.9,.85,.7,.7,1.05,'rk',103,1),(.95,.95,.35,.55,.7,'rk3',104,1),(.35,1.4,.15,.3,.7,'rk',105,0)],
+ 'crag_2':[(1.4,1.8,1.25,.8,1.3,'rk',111,1),(1.9,1.0,.6,.78,.85,'rk3',112,1),(.75,1.35,.5,.62,.9,'rk3',113,1),(1.25,.55,.25,.42,.7,'rk',114,0)],
+ 'crag_3':[(1.75,1.35,.85,1.0,.8,'rk3',121,1),(.95,2.0,.75,.66,1.2,'rk',122,1),(.95,.9,.4,.6,.75,'rk',123,1),(1.9,.4,.3,.42,.8,'rk3',124,0)],
+ 'big_stone':[(1.2,1.2,.7,.66,1.15,'rk3',131,1),(.5,1.2,.32,.48,.8,'rk',132,1),(1.25,.45,.38,.5,.9,'rk',133,0),(.62,.55,.18,.34,.7,'rk3',134,0)],
+ 'huge_stone':[(1.75,1.7,1.15,.95,1.1,'rk3',141,1),(.9,2.05,.6,.72,.95,'rk',142,1),(2.1,.8,.75,.76,1.05,'rk',143,1),(1.05,1.0,.4,.62,.75,'rk3',144,1),(.4,1.45,.16,.32,.7,'rk',145,0),(1.55,.35,.18,.34,.7,'rk3',146,0)]}
+CV=[(2.1,1.8,.95,1.0,1.1,'rk3',151,1),(2.35,.75,.6,.72,1.05,'rk',152,1),(1.6,2.5,.5,.62,1.05,'rk',153,1),(1.5,1.55,1.15,.66,.7,'rk',154,1),(1.5,.5,.34,.5,.85,'rk3',155,0),(1.1,2.6,.18,.34,.8,'rk3',156,0),(2.6,.22,.15,.26,.75,'rk3',157,0)]
+def crags(L,ferns=()):
+    for x,y,z,r,h,m,sd,mo in L:
+        srock(x,y,z,r,h,m,sd,7.5)
+        if mo and False:   # 이끼 원판은 눈처럼 보여서 안 붙임 (픽셀랩 글로만 요청)
+            random.seed(sd)
+            for i in range(3): a=random.uniform(2.5,5.4);q=r*.42;ell('moss' if i%2 else 'leaf2',(x+q*math.cos(a),y+q*math.sin(a),z+r*h*.86),(r*random.uniform(.25,.42),0,-.03),(0,r*random.uniform(.2,.34),-.03),(0,0,.07),6)
+    for x,y,s in ferns: tuft(x,y,s)
 def rockset(n):
+    if n in CR: crags(CR[n],{'crag_1':((.55,.7,1.5),(1.5,.25,1.2)),'crag_2':((.7,.7,1.5),),'crag_3':((.5,1.3,1.4),(1.4,.3,1.4)),'big_stone':((.25,.8,1.2),(.95,.12,1.2)),'huge_stone':((.6,.55,1.6),(.15,1.9,1.3),(2.0,.1,1.3))}.get(n,()));return
     for x,y,z,r,h,m,sd in ROCKS[n]: srock(x,y,z,r,h,m,sd)
     random.seed(len(n))
-    for i in range(4): a=2.6+i*.95;srock(1+1.0*math.cos(a)*(1.35 if n=='huge_stone' else .75),1+1.0*math.sin(a)*(1.35 if n=='huge_stone' else .75),.04,.08,.7,'rk3',50+i)
-    if n in('boulder_4','boulder_6','stone','big_stone','huge_stone'):
-        for i in range(4): a=2.9+i*.75;q=.62 if n[0]!='h' else 1.2;tuft(1+q*math.cos(a)*1.15,1+q*math.sin(a)*1.15,1.2)
-    if n=='gold_vein':
-        f=[(.62,.72,.78),(.74,.6,.62),(.6,.86,.6),(.86,.52,.76),(.95,.8,.98),(.7,.7,.42)]
-        for i,q in enumerate(f): ell('yellow',q,(.13,-.03,.02),(0,.12,.03),(0,0,.09),6)
-def cave2():   # 동굴: 매끈한 바위산 + 통나무 입구
-    for x,y,z,r,h,m,sd in((2.1,1.75,.95,.85,1.1,'rk3',61),(2.3,2.45,.55,.62,1.0,'rk',62),(2.35,.85,.6,.66,1.0,'rk',63),(1.55,2.45,.4,.55,.95,'rk3',64),(1.6,.62,.42,.55,.95,'rk3',65),(1.5,1.55,1.12,.62,.75,'rk',66),(2.05,1.55,1.75,.48,.85,'rk3',67),(1.15,2.6,.2,.34,.85,'rk',68),(1.15,.42,.2,.34,.85,'rk',69),(2.62,.3,.18,.3,.8,'rk3',70)): srock(x,y,z,r,h,m,sd)
-    for y in(.98,2.16): srock(1.1,y,.42,.34,1.2,'rk',int(y*40))
+    for i in range(4): a=2.6+i*.95;srock(1+.75*math.cos(a),1+.75*math.sin(a),.04,.08,.7,'rk3',50+i)
+def cave2():   # 동굴: 크고 각진 바위산 + 통나무 입구
+    crags(CV)
+    for y in(.98,2.16): srock(1.1,y,.42,.34,1.2,'rk',int(y*40),7)
     cave_gate();bush(.2,2.6,.7);tuft(.25,2.0);tuft(1.7,.1);tuft(2.9,.12)
 F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cave_gate':cave_gate,'cave_floor':lambda:0,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}
 for l in(1,2,3,4): F[f'chicken_lair_{l}']=lambda l=l:chick(l);F[f'ancient_bar_{l}']=lambda l=l:bar(l)
@@ -466,8 +480,8 @@ for l in(1,2,3,4): F[f'hut_{l}']=lambda l=l:hutx(l);F[f'nice_hut_{l}']=lambda l=
 for l in(2,3,4): F[f'construction_{l}']=lambda l=l:build_site(l)
 for l in(2,3,4): F[f'quarry_{l}']=lambda l=l:quarryx(l)
 for l in(4,5,6,7): F[f'warehouse_{l}']=lambda l=l:ware4(l)
-for q in ROCKS: F['rk_'+q]=lambda q=q:rockset(q)
+for q in list(ROCKS)+['crag_1','crag_2','crag_3']: F['rk_'+q]=lambda q=q:rockset(q)
 F['cave2']=cave2
 if __name__=='__main__':
-    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('cave2','rk_huge_stone','lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
+    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('cave2','rk_huge_stone','rk_crag_1','rk_crag_2','rk_crag_3','lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
     n!='cave_gate' and n[:3]!='rk_' and floor(N);F[n]();render(n,N,768,1.25 if n in('warehouse_4','warehouse_5','warehouse_6','warehouse_7') else 1.1 if n[:3]=='rk_' else 1.3125 if n.startswith('forester') else 1.1875 if n[:-2] in('hut','nice_hut','house') else 1.0)

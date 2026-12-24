@@ -2,8 +2,8 @@
 import bpy,math,random
 from mathutils import Vector as V, Matrix
 M={}
-PAL=dict(straw=(1,.74,.2),straw2=(.96,.62,.12),straw3=(1,.84,.38),red=(.86,.13,.09),cream=(1,.93,.78),log=(.66,.34,.16),log2=(.52,.25,.11),end=(.95,.74,.45),
- plank=(.8,.5,.25),plank2=(.7,.41,.19),dark=(.10,.07,.07),sand=(.93,.76,.48),sand2=(.85,.65,.38),under=(.5,.34,.2),grass=(.45,.72,.2),grass2=(.34,.6,.15),stone=(.66,.64,.66),stone2=(.52,.51,.56),
+PAL=dict(straw=(.93,.70,.29),straw2=(.80,.54,.19),straw3=(.98,.81,.45),red=(.78,.2,.14),cream=(1,.93,.78),log=(.66,.34,.16),log2=(.52,.25,.11),end=(.95,.74,.45),
+ plank=(.8,.5,.25),plank2=(.7,.41,.19),dark=(.10,.07,.07),sand=(.93,.76,.48),sand2=(.85,.65,.38),under=(.5,.34,.2),leaf=(.36,.6,.18),leaf2=(.26,.48,.16),pink=(.95,.5,.6),white=(1,.97,.92),hide=(.86,.66,.42),hide2=(.55,.34,.19),grass=(.45,.72,.2),grass2=(.34,.6,.15),stone=(.66,.64,.66),stone2=(.52,.51,.56),
  rope=(.95,.84,.6),clay=(.93,.42,.14),clay2=(.82,.32,.1),curtain=(.78,.1,.12),curtain2=(.62,.06,.1),teal=(.12,.6,.6),yellow=(1,.78,.1),black=(.12,.08,.06))
 class Acc:
     def __init__(s): s.v=[];s.f=[]
@@ -49,7 +49,7 @@ def floor(n):
     pts=[]
     for (ax,ay),(bx,by) in(((0,0),(n,0)),((n,0),(n,n)),((n,n),(0,n)),((0,n),(0,0))):
         for i in range(N):
-            t=i/N;j=0 if i==0 else random.uniform(0,.045);x=ax+(bx-ax)*t;y=ay+(by-ay)*t
+            t=i/N;j=.01 if i==0 else max(0,.022+.014*math.sin(i*1.3)+random.uniform(-.01,.012));x=ax+(bx-ax)*t;y=ay+(by-ay)*t
             pts.append((x+(j if ax==bx==0 else -j if ax==bx else 0),y+(j if ay==by==0 else -j if ay==by else 0),0))
     poly('sand',pts,[tuple(range(len(pts)))])
     for i in range(26):
@@ -58,7 +58,7 @@ def floor(n):
     for i in range(10):
         s=random.choice([0,1]);t=random.uniform(.1,n-.1);x,y=(t,.12) if s else(.12,t);r=random.uniform(.07,.14)
         poly('grass',[(x+r*math.cos(a)*random.uniform(.7,1.1),max(.03,y+r*math.sin(a)*random.uniform(.7,1.1)),.016+i*.0006) for a in[k*.6 for k in range(10)]],[tuple(range(10))])
-def slope(a0,a1,b0,b1,tiers=6,w=.055,band=None,zig=True,seed=1):
+def slope(a0,a1,b0,b1,tiers=8,w=.03,band=None,zig=True,seed=1):
     # a0→a1 처마선, b0→b1 용마루선. 짚 가닥을 층층이
     random.seed(seed);a0,a1,b0,b1=map(V,(a0,a1,b0,b1));L=(a1-a0).length;n=int(L/w);al=(a1-a0).normalized();up=((b0+b1)/2-(a0+a1)/2)
     nrm=al.cross(up).normalized();nrm=nrm if nrm.z>0 else -nrm;S=up.length;ud=up.normalized()
@@ -67,7 +67,7 @@ def slope(a0,a1,b0,b1,tiers=6,w=.055,band=None,zig=True,seed=1):
     for k in range(tiers):
         t0=k/tiers;t1=min(1,(k+1.35)/tiers);isb=band is not None and k==band
         for i in range(n):
-            u=(i+.5)/n;j=random.uniform(-.25,.12)/tiers*(1 if not isb else .2);p,q=pt(u,max(-.05,t0+j)),pt(u,t1)
+            u=(i+.5)/n;j=(random.uniform(-.32,.12)+.18*math.sin(i*.55+k*2.1))/tiers*(1 if not isb else .2);p,q=pt(u,max(-.05,t0+j)),pt(u,t1)
             d=(q-p);c=(p+q)/2+nrm*(.055)
             tilt=nrm*.035
             m='red' if isb else random.choice(['straw','straw','straw3','straw2'])
@@ -87,6 +87,7 @@ def gable(x0,x1,y0,y1,z,h,over=.16,tiers=6,band=1):
     cyl('log',(xm,Y0-.08,z+h+.09),(xm,Y1+.08,z+h+.09),.075,cap='end')
     for t in(.12,.5,.88):
         yy=Y0+(Y1-Y0)*t;cyl('rope',(xm,yy-.07,z+h+.09),(xm,yy+.07,z+h+.09),.1)
+    cross(xm,Y0+.02,z+h+.1);cross(xm,Y1-.02,z+h+.1)
     for s in(-1,1): cyl('log2',(xm,Y0+.03,z+h+.05),(xm+s*((x1-x0)/2+over),Y0+.03,z-dz+.03),.05,cap='end')
 def logwall(p,q,z0,z1,r=.085):
     p,q=V(p),V(q);d=(q-p).normalized();n=round((z1-z0)/(2*r));r=(z1-z0)/(2*n)
@@ -95,7 +96,8 @@ def logwall(p,q,z0,z1,r=.085):
 def post(x,y,z0,z1,r=.09,band=True):
     cyl('log',(x,y,z0),(x,y,z1),r,cap='end')
     if band:
-        zz=z0+(z1-z0)*.72
+        for f in(.18,.86): cyl('rope',(x,y,z0+(z1-z0)*f-.03),(x,y,z0+(z1-z0)*f+.03),r+.018)
+        zz=z0+(z1-z0)*.66
         cyl('red',(x,y,zz-.1),(x,y,zz+.1),r+.02);cyl('cream',(x,y,zz-.035),(x,y,zz+.035),r+.03)
 def fence(pts,h=.3):
     for p,q in zip(pts,pts[1:]):
@@ -107,6 +109,71 @@ def feathers(c,n=7,s=.4,axis=(0,1,0)):
     for i in range(n):
         a=math.radians(-65+130*i/(n-1));d=ax*math.sin(a)+V((0,0,1))*math.cos(a);w=d.cross(V((-1,-1,0)).normalized())
         obox('cream',c+d*s*.5,w*.05,d*s*.5,V((-1,-1,0)).normalized()*.012);obox('red',c+d*s*.92,w*.052,d*s*.16,V((-1,-1,0)).normalized()*.02)
+def ell(m,c,ex,ey,ez,n=6):
+    c,ex,ey,ez=map(V,(c,ex,ey,ez));vs=[];fs=[];k=2*n
+    for j in range(n+1):
+        t=math.pi*j/n
+        for i in range(k): a=math.pi*i/n;vs.append(c+ex*math.sin(t)*math.cos(a)+ey*math.sin(t)*math.sin(a)+ez*math.cos(t))
+    for j in range(n):
+        for i in range(k): fs.append((j*k+i,(j+1)*k+i,(j+1)*k+(i+1)%k,j*k+(i+1)%k))
+    poly(m,vs,fs)
+class Face:   # 정면 n 을 보는 판 위에 그리기. a=오른쪽, b=위, k=튀어나온 정도
+    def __init__(s,c,n,sc=1): s.c=V(c);s.n=V(n).normalized();s.w=V((0,0,1)).cross(s.n).normalized();s.u=s.n.cross(s.w);s.s=sc
+    def p(s,a,b,k=0): return s.c+(s.w*a+s.u*b+s.n*k)*s.s
+    def plate(s,m,pts,k0,k1):
+        n=len(pts);poly(m,[s.p(*q,k0) for q in pts]+[s.p(*q,k1) for q in pts],[tuple(range(n)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)])
+    def disc(s,m,a,b,ra,rb,k0,k1,rot=0): s.plate(m,[(a+ra*math.cos(t)*math.cos(rot)-rb*math.sin(t)*math.sin(rot),b+ra*math.cos(t)*math.sin(rot)+rb*math.sin(t)*math.cos(rot)) for t in[2*math.pi*i/16 for i in range(16)]],k0,k1)
+    def feather(s,a,b,ang,L,m,tip,k=0):
+        x,y=math.sin(ang),math.cos(ang)
+        f=lambda t,w:(a+x*L*t+y*w*L,b+y*L*t-x*w*L)
+        s.plate(m,[f(0,-.03),f(.3,-.1),f(.72,-.11),f(.72,.11),f(.3,.1),f(0,.03)],k,k+.03);s.plate(tip,[f(.7,-.11),f(.88,-.08),f(1,0),f(.88,.08),f(.7,.11)],k,k+.035)
+def mask(c,n,sc=1):
+    f=Face(c,n,sc);S=[(0,-.62),(.2,-.52),(.36,-.25),(.42,.1),(.38,.38),(.2,.5),(-.2,.5),(-.38,.38),(-.42,.1),(-.36,-.25),(-.2,-.52)]
+    for i in range(9): a=-1.2+2.4*i/8;f.feather(.3*math.sin(a),.32+.12*math.cos(a),a,.62,('white','red','teal')[i%3],('red','yellow','cream')[i%3],-.06)
+    f.plate('log2',S,-.05,.06);f.plate('clay2',[(a*.86,b*.88) for a,b in S],.06,.1)
+    f.plate('red',[(-.33,.3),(-.2,.42),(.2,.42),(.33,.3),(.3,.23),(-.3,.23)],.1,.13)
+    for i in range(5): x=-.24+.12*i;f.plate('cream',[(x-.045,.26),(x+.045,.26),(x,.36)],.13,.15)
+    for q in(-1,1):
+        f.disc('black',q*.17,.09,.14,.085,.1,.13,q*.25);f.disc('cream',q*.17,.09,.105,.055,.13,.15,q*.25);f.disc('black',q*.16,.09,.038,.045,.15,.17)
+        for j in(0,1): f.plate('cream',[(q*.2,-.12-.09*j),(q*.33,-.06-.09*j),(q*.32,-.11-.09*j),(q*.2,-.17-.09*j)],.1,.125)
+    f.plate('log',[(-.045,.2),(.045,.2),(.085,-.14),(-.085,-.14)],.1,.2)
+    f.disc('black',0,-.33,.17,.095,.1,.125)
+    for i in range(4): x=-.1+.066*i;f.plate('white',[(x-.025,-.27),(x+.025,-.27),(x+.02,-.32),(x-.02,-.32)],.125,.14);f.plate('white',[(x-.02,-.36),(x+.02,-.36),(x+.02,-.4),(x-.02,-.4)],.125,.14)
+def totem(x,y,h=1.25,r=.15,n=(-1,-1,0)):
+    N=V(n).normalized();W=V((0,0,1)).cross(N);seg=h/3;cs=(('log','teal'),('log','yellow'),('log','red'))
+    cyl('stone',(x,y,0),(x,y,.07),r+.06,r+.03,9)
+    for i,(b,pc) in enumerate(cs):
+        z=.05+i*seg;C=V((x,y,z));cyl(b,C,C+V((0,0,seg)),r,cap='end');cyl(pc,C+V((0,0,seg*.84)),C+V((0,0,seg*.99)),r+.02);cyl('log2',C,C+V((0,0,seg*.05)),r+.012)
+        f=Face(C+N*(r*.8)+V((0,0,seg*.5)),N,seg*2.2)
+        for q in(-1,1): f.disc('white',q*.15,.08,.085,.07,0,.1);f.disc('black',q*.14,.08,.04,.045,.1,.12);f.plate(pc,[(q*.04,.13),(q*.26,.2),(q*.26,.15),(q*.04,.09)],.05,.13)
+        if i==1: ell('yellow',f.p(0,-.02,.1),W*.03,N*.1,V((0,0,.035)))
+        else: f.disc('black',0,-.12,.13,.05,.0,.1);f.plate('white',[(-.09,-.09),(.09,-.09),(.07,-.12),(-.07,-.12)],.1,.12);f.plate(pc,[(-.03,.06),(.03,.06),(.05,-.04),(-.05,-.04)],.06,.14)
+    f=Face((x,y,.05+seg*2.45),N,1)
+    for q in(-1,1):
+        for j in range(3): f.feather(q*r*.7,.02-.05*j,q*(1.15+.3*j),.3-.04*j,('red','cream','teal')[j],('yellow','red','cream')[j],-.02)
+    for a in(-.5,0,.5): Face((x,y,.05+h),N,1).feather(.05*a,-.02,a,.27,'white','red',0)
+def axe(x,y,z,s=1):   # 왼쪽 앞을 보는 큰 돌도끼, 밧줄로 묶음
+    f=Face((x,y,z),(-1,0,0),s);a,b=f.p(-.2,0),f.p(.16,.95);cyl('log',a,b,.055*s,cap='end')
+    H=[(-.36,.78),(-.42,.62),(-.33,.44),(-.12,.52),(.12,.44),(.3,.34),(.42,.42),(.46,.56),(.36,.68),(.14,.7),(-.1,.82)]
+    f.plate('stone2',H,-.1,.1);f.plate('stone',[(p*.86+.005,(q-.6)*.8+.6) for p,q in H],.1,.14)
+    for p,q in(((-.3,.7),(-.2,.56)),((.24,.6),(.36,.47))): f.plate('cream',[p,(p[0]+.03,p[1]+.01),(q[0]+.03,q[1]),q],.14,.15)
+    for t in(-.06,0,.06,.12): f.plate('rope',[(-.08+t,.42),(-.05+t,.42),(.02+t,.84),(-.01+t,.84)],-.13,.165)
+    f.plate('rope',[(-.12,.6),(.16,.56),(.17,.6),(-.11,.64)],-.13,.175)
+def bush(x,y,s=1,fl='pink'):
+    random.seed(int(x*97+y*31))
+    for i in range(9): a=i*2.4;r=.035*math.sqrt(i)*3*s;ball('leaf' if i%3 else 'leaf2',(x+r*math.cos(a)*.6,y+r*math.sin(a)*.6,(.1+.05*(i%3))*s),.1*s,.9,4)
+    for i in range(7): a=i*.9+.3;ball(fl if i%2 else 'white',(x-.05*s+.12*s*math.cos(a),y-.05*s+.12*s*math.sin(a),(.2+.03*(i%3))*s),.032*s,1,4)
+def stones(p,q,s=.13):
+    p,q=V(p),V(q);n=max(1,int((q-p).length/(s*1.7)));random.seed(n)
+    for i in range(n+1): c=p.lerp(q,i/n);ball('stone' if i%2 else 'stone2',(c.x,c.y,c.z+.05),s*random.uniform(.8,1.1),.8,4)
+def hide(c,n,s=1):
+    f=Face(c,n,s);H=[(-.1,.3),(-.26,.34),(-.24,.2),(-.18,.08),(-.2,-.1),(-.3,-.26),(-.18,-.24),(-.06,-.2),(0,-.33),(.06,-.2),(.18,-.24),(.3,-.26),(.2,-.1),(.18,.08),(.24,.2),(.26,.34),(.1,.3),(0,.24)]
+    f.plate('hide2',H,0,.02);f.plate('hide',[(a*.8,b*.8) for a,b in H],.02,.035);cyl('plank',f.p(-.3,.33,.02),f.p(.3,.33,.02),.022*s)
+def shield(c,n,s=1):
+    f=Face(c,n,s);f.disc('log2',0,0,.24,.3,0,.03);f.disc('red',0,0,.2,.26,.03,.045);f.disc('cream',0,0,.13,.17,.045,.055);f.disc('teal',0,0,.07,.1,.055,.07)
+def cross(xm,y,z,L=.2):   # 용마루 끝 엇갈린 막대
+    for q in(-1,1): cyl('log',(xm-q*.1,y,z-.12),(xm+q*L*.62,y,z+L),.04,cap='end')
+    cyl('rope',(xm,y-.06,z),(xm,y+.06,z),.075)
 def render(name,n,size=1024):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
     for m,a in A.items():
@@ -120,4 +187,4 @@ def render(name,n,size=1024):
     L=bpy.data.lights.new('s','SUN');L.energy=3.6;L.angle=.15;L.color=(1,.95,.84);lo=bpy.data.objects.new('s',L);lo.rotation_euler=V((.75,-.25,-1)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(lo)
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND');bg.inputs[0].default_value=(.72,.82,1,1);bg.inputs[1].default_value=.75
     sc.render.engine='CYCLES';sc.cycles.samples=24;sc.cycles.use_denoising=True;sc.cycles.max_bounces=3;sc.render.film_transparent=True;sc.view_settings.view_transform='Standard'
-    sc.render.resolution_x=sc.render.resolution_y=size;sc.render.filepath=f'{name}.png';bpy.ops.render.render(write_still=True)
+    sc.render.resolution_x=sc.render.resolution_y=size;sc.render.filepath=f'{__import__('os').getcwd()}/{name}.png';bpy.ops.render.render(write_still=True)

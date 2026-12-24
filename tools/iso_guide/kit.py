@@ -9,8 +9,14 @@ class Acc:
     def __init__(s): s.v=[];s.f=[]
 A={}
 XF=[Matrix.Identity(4)]
+SAG=dict(c=1.5,h=1.5,z=9.,amp=.0)   # 용마루 휨: 가운데가 처지고 양 끝이 들림
+def soft(p):   # 바닥은 그대로 두고 위쪽만 손으로 지은 듯 휘고 비뚤게
+    x,y,z=p;k=min(1,max(0,z-.06)/.5)
+    x2=x+k*(.035*math.sin(2.1*y+1.9*z+.4)+.02*math.sin(4.3*y-z));y2=y+k*(.035*math.sin(2.4*x+2.2*z+1.1)+.02*math.sin(3.9*x+z))
+    r=min(1,max(0,z-SAG['z'])/.7);u=(y-SAG['c'])/SAG['h']
+    return (x2,y2,z+SAG['amp']*r*(u*u-.45)+k*.015*math.sin(3*x+2.6*y))
 def poly(m,vs,fs):
-    a=A.setdefault(m,Acc());n=len(a.v);a.v+=[tuple(XF[-1]@V(p)) for p in vs];a.f+=[[i+n for i in f] for f in fs]
+    a=A.setdefault(m,Acc());n=len(a.v);a.v+=[soft(XF[-1]@V(p)) for p in vs];a.f+=[[i+n for i in f] for f in fs]
 def obox(m,c,ex,ey,ez):  # 중심, 반축 벡터 3개
     c=V(c);ex,ey,ez=V(ex),V(ey),V(ez)
     vs=[c+sx*ex+sy*ey+sz*ez for sz in(-1,1) for sy in(-1,1) for sx in(-1,1)]
@@ -62,14 +68,14 @@ def slope(a0,a1,b0,b1,tiers=8,w=.03,band=None,zig=True,seed=1):
     # a0→a1 처마선, b0→b1 용마루선. 짚 가닥을 층층이
     random.seed(seed);a0,a1,b0,b1=map(V,(a0,a1,b0,b1));L=(a1-a0).length;n=int(L/w);al=(a1-a0).normalized();up=((b0+b1)/2-(a0+a1)/2)
     nrm=al.cross(up).normalized();nrm=nrm if nrm.z>0 else -nrm;S=up.length;ud=up.normalized()
-    pt=lambda u,t:(a0.lerp(a1,u)).lerp(b0.lerp(b1,u),t)
-    box_=[pt(0,0),pt(1,0),pt(1,1),pt(0,1)];poly('straw2',[p-nrm*.02 for p in box_],[(0,1,2,3)]);
+    pt=lambda u,t:(a0.lerp(a1,u)).lerp(b0.lerp(b1,u),t)+nrm*(.17*math.sin(math.pi*min(1,max(0,t*.92+.04)))+.02*math.sin(9*u+5*t))-V((0,0,.05*max(0,.12-t)/.12))
+    gr=[pt(i/12,j/6)-nrm*.03 for j in range(7) for i in range(13)];poly('straw2',gr,[(j*13+i,j*13+i+1,j*13+i+14,j*13+i+13) for j in range(6) for i in range(12)])
     for k in range(tiers):
         t0=k/tiers;t1=min(1,(k+1.35)/tiers);isb=band is not None and k==band
         for i in range(n):
-            u=(i+.5)/n;j=(random.uniform(-.32,.12)+.18*math.sin(i*.55+k*2.1))/tiers*(1 if not isb else .2);p,q=pt(u,max(-.05,t0+j)),pt(u,t1)
+            u=(i+.5)/n;j=(random.uniform(-.3,.1)+.16*math.sin(i*.42+k*2.1)+.1*math.sin(i*.17+k))/tiers*(1 if not isb else .2);p,q=pt(u,max(-.05,t0+j)),pt(u,t1)
             d=(q-p);c=(p+q)/2+nrm*(.055)
-            tilt=nrm*.035
+            tilt=nrm*.05
             m='red' if isb else random.choice(['straw','straw','straw3','straw2'])
             obox(m,c,al*(L/n*.52),(d/2-tilt),nrm*.018)
         if isb and zig:
@@ -84,7 +90,7 @@ def gable(x0,x1,y0,y1,z,h,over=.16,tiers=6,band=1):
     xm=(x0+x1)/2;dz=h*over/((x1-x0)/2);Y0,Y1=y0-over,y1+over
     slope((x0-over,Y1,z-dz),(x0-over,Y0,z-dz),(xm,Y1,z+h),(xm,Y0,z+h),tiers,band=band,seed=3)
     slope((x1+over,Y0,z-dz),(x1+over,Y1,z-dz),(xm,Y0,z+h),(xm,Y1,z+h),tiers,band=band,seed=4)
-    cyl('log',(xm,Y0-.08,z+h+.09),(xm,Y1+.08,z+h+.09),.075,cap='end')
+    for i in range(12): y=Y0-.08+(Y1-Y0+.16)*i/12;cyl('log',(xm,y,z+h+.09),(xm,y+(Y1-Y0+.16)/12+.01,z+h+.09),.08-.012*(i%2)*0,cap='end' if i in(0,11) else None)
     for t in(.12,.5,.88):
         yy=Y0+(Y1-Y0)*t;cyl('rope',(xm,yy-.07,z+h+.09),(xm,yy+.07,z+h+.09),.1)
     cross(xm,Y0+.02,z+h+.1);cross(xm,Y1-.02,z+h+.1)
@@ -152,13 +158,13 @@ def totem(x,y,h=1.25,r=.15,n=(-1,-1,0)):
     for q in(-1,1):
         for j in range(3): f.feather(q*r*.7,.02-.05*j,q*(1.15+.3*j),.3-.04*j,('red','cream','teal')[j],('yellow','red','cream')[j],-.02)
     for a in(-.5,0,.5): Face((x,y,.05+h),N,1).feather(.05*a,-.02,a,.27,'white','red',0)
-def axe(x,y,z,s=1):   # 왼쪽 앞을 보는 큰 돌도끼, 밧줄로 묶음
-    f=Face((x,y,z),(-1,0,0),s);a,b=f.p(-.2,0),f.p(.16,.95);cyl('log',a,b,.055*s,cap='end')
-    H=[(-.36,.78),(-.42,.62),(-.33,.44),(-.12,.52),(.12,.44),(.3,.34),(.42,.42),(.46,.56),(.36,.68),(.14,.7),(-.1,.82)]
-    f.plate('stone2',H,-.1,.1);f.plate('stone',[(p*.86+.005,(q-.6)*.8+.6) for p,q in H],.1,.14)
-    for p,q in(((-.3,.7),(-.2,.56)),((.24,.6),(.36,.47))): f.plate('cream',[p,(p[0]+.03,p[1]+.01),(q[0]+.03,q[1]),q],.14,.15)
-    for t in(-.06,0,.06,.12): f.plate('rope',[(-.08+t,.42),(-.05+t,.42),(.02+t,.84),(-.01+t,.84)],-.13,.165)
-    f.plate('rope',[(-.12,.6),(.16,.56),(.17,.6),(-.11,.64)],-.13,.175)
+def axe(x,y,z,s=1):   # 왼쪽 앞을 보는 큰 돌도끼: 반달 돌날 + 자루
+    f=Face((x,y,z),(-1,0,.1),s);cyl('log',f.p(.3,-.05),f.p(-.12,1.12),.05*s,.065*s,cap='end')
+    dx,dy=-.337,.941;q=lambda a,b:(-.03+a*dy+b*dx,.87+a*(-dx)*1+b*dy)      # a=자루에 직각, b=자루 방향
+    H=[(.16,.1),(.16,-.1),(-.12,-.13),(-.3,-.27),(-.43,-.33),(-.52,-.16),(-.55,.02),(-.5,.2),(-.4,.35),(-.28,.25),(-.12,.13)]
+    f.plate('stone2',[q(*p) for p in H],-.09,.09);f.plate('stone',[q(*p) for p in[(.13,.07),(.13,-.07),(-.13,-.09),(-.3,-.2),(-.38,-.02),(-.31,.2),(-.13,.09)]],.09,.13)
+    f.plate('white',[q(*p) for p in[(-.43,-.33),(-.52,-.16),(-.55,.02),(-.5,.2),(-.4,.35),(-.44,.18),(-.47,.02),(-.45,-.14)]],.09,.12)
+    for t in(-.055,.055): f.plate('rope',[q(-.09,t-.03),q(.09,t-.03),q(.09,t+.03),q(-.09,t+.03)],-.12,.16)
 def bush(x,y,s=1,fl='pink'):
     random.seed(int(x*97+y*31))
     for i in range(9): a=i*2.4;r=.035*math.sqrt(i)*3*s;ball('leaf' if i%3 else 'leaf2',(x+r*math.cos(a)*.6,y+r*math.sin(a)*.6,(.1+.05*(i%3))*s),.1*s,.9,4)
@@ -174,6 +180,43 @@ def shield(c,n,s=1):
 def cross(xm,y,z,L=.2):   # 용마루 끝 엇갈린 막대
     for q in(-1,1): cyl('log',(xm-q*.1,y,z-.12),(xm+q*L*.62,y,z+L),.04,cap='end')
     cyl('rope',(xm,y-.06,z),(xm,y+.06,z),.075)
+def cone(c,r,z,h,tiers=6,band=None,r1=.06,seed=2):   # 둥근 짚 지붕
+    random.seed(seed);cx,cy=c
+    def pt(a,t): t2=min(1,max(-.06,t));rr=r+(r1-r)*t2+.13*r*math.sin(math.pi*max(0,t2));zz=z+h*t2-.05*max(0,.12-t2)/.12;return V((cx+rr*math.cos(a),cy+rr*math.sin(a),zz))
+    lathe('straw2',(cx,cy,0),[((pt(0,i/8)-V((cx,cy,0))).x-.03,pt(0,i/8).z) for i in range(9)],28)
+    for k in range(tiers):
+        t0=k/tiers;t1=min(1,(k+1.4)/tiers);isb=k==band;n=int(2*math.pi*(r+(r1-r)*t0)/.034)+6
+        for i in range(n):
+            a=2*math.pi*(i+random.random()*.4)/n;j=(random.uniform(-.28,.1)+.14*math.sin(a*7+k*2))/tiers*(.15 if isb else 1)
+            p,q=pt(a,t0+j),pt(a,t1);d=q-p;al=V((-math.sin(a),math.cos(a),0));nr=al.cross(d).normalized()
+            obox('red' if isb else random.choice(['straw','straw','straw3','straw2']),(p+q)/2+nr*.05,al*(math.pi*(r+(r1-r)*t0)/n*1.15),d/2-nr*.045,nr*.017)
+        if isb:
+            m=max(8,int(2*math.pi*r*(1-t0*.8)/.2));H=1/tiers
+            for i in range(m):
+                A=lambda f:2*math.pi*(i+f)/m
+                def g(f,t): p=pt(A(f),t);o=V((p.x-cx,p.y-cy,0)).normalized();return p+(o*.8+V((0,0,.5)))*(.14-.06*(t-t0)/H)
+                lo,hi,tk=t0+.12*H,t0+.66*H,.26*H
+                poly('cream',[g(0,lo),g(0,lo+tk),g(.5,hi+tk),g(.5,hi)],[(0,1,2,3)]);poly('cream',[g(.5,hi),g(.5,hi+tk),g(1,lo+tk),g(1,lo)],[(0,1,2,3)])
+def tuftop(c,z,s=1):   # 지붕 꼭대기 짚 꼭지
+    random.seed(8);cyl('straw2',(c[0],c[1],z-.1*s),(c[0],c[1],z+.12*s),.1*s,.07*s);cyl('rope',(c[0],c[1],z+.04*s),(c[0],c[1],z+.12*s),.095*s)
+    for i in range(26): a=i*2.4;r=random.uniform(.06,.2)*s;cyl(('straw','straw3','straw2')[i%3],(c[0],c[1],z+.08*s),(c[0]+r*math.cos(a),c[1]+r*math.sin(a),z+random.uniform(.24,.4)*s),.02*s,.012*s,5)
+def roundwall(c,r,z0,z1,door=math.pi,dw=.42):
+    n=int(2*math.pi*r/.15)
+    for i in range(n):
+        a=2*math.pi*i/n;da=abs((a-door+math.pi)%(2*math.pi)-math.pi)
+        if da<dw: continue
+        x,y=c[0]+r*math.cos(a),c[1]+r*math.sin(a);cyl(('log','log2','log')[i%3],(x,y,z0),(x,y,z1+.03*(i%3)),.082,cap='end')
+    cyl('dark',(c[0],c[1],z0),(c[0],c[1],z1),r*.8,n=24)
+def wallstone(p,q,z0,z1,s=.24,t=.13,seed=5):   # 울퉁불퉁 돌벽
+    random.seed(seed);p,q=V(p),V(q);d=(q-p);L=d.length;d=d/L;w=V((-d.y,d.x,0));rows=max(1,round((z1-z0)/(s*.72)));h=(z1-z0)/rows
+    for r in range(rows):
+        x=-s*.4*(r%2)
+        while x<L-.02:
+            l=s*random.uniform(.75,1.35);a,b=max(0,x),min(L,x+l);x+=l
+            if b-a<.05: continue
+            c=p+d*(a+b)/2+V((0,0,z0+h*(r+.5)));obox(random.choice(['stone','stone','stone2']),c+w*random.uniform(-.015,.015),d*((b-a)/2-.008)+w*random.uniform(-.012,.012),w*t*random.uniform(.9,1.1),V((d.x*.01,d.y*.01,h/2-.008)))
+def boulder(x,y,s=1,z=0,sd=0):
+    random.seed(sd+int(x*50));ell('stone',(x,y,z+.16*s),(.24*s,.05*s,0),(-.05*s,.2*s,0),(.03*s,0,.19*s),4);ell('stone2',(x+.16*s,y-.1*s,z+.09*s),(.14*s,0,0),(0,.13*s,0),(0,0,.11*s),3)
 def render(name,n,size=1024):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
     for m,a in A.items():

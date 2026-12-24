@@ -2,8 +2,9 @@
 import bpy,math,random
 from mathutils import Vector as V, Matrix
 M={}
+ROOF=['straw','straw','straw3','straw2']   # 지붕 재료: build 에서 ROOF[:]=[...] 로 바꿈
 PAL=dict(straw=(.93,.70,.29),straw2=(.80,.54,.19),straw3=(.98,.81,.45),red=(.78,.2,.14),cream=(1,.93,.78),log=(.66,.34,.16),log2=(.52,.25,.11),end=(.95,.74,.45),
- plank=(.8,.5,.25),plank2=(.7,.41,.19),dark=(.10,.07,.07),sand=(.93,.76,.48),sand2=(.85,.65,.38),under=(.5,.34,.2),leaf=(.36,.6,.18),leaf2=(.26,.48,.16),pink=(.95,.5,.6),white=(1,.97,.92),hide=(.86,.66,.42),hide2=(.55,.34,.19),grass=(.45,.72,.2),grass2=(.34,.6,.15),stone=(.66,.64,.66),stone2=(.52,.51,.56),
+ plank=(.8,.5,.25),plank2=(.7,.41,.19),dark=(.10,.07,.07),sand=(.93,.76,.48),sand2=(.85,.65,.38),under=(.5,.34,.2),stone3=(.78,.76,.75),palm=(.45,.66,.22),palm2=(.3,.5,.18),palm3=(.62,.76,.3),purp=(.5,.28,.62),purp2=(.38,.2,.5),bone=(.95,.9,.78),pig=(.97,.66,.62),pig2=(.88,.5,.48),mud=(.48,.32,.2),mud2=(.38,.25,.16),orange=(.96,.52,.1),orange2=(.86,.4,.08),mel=(.25,.55,.18),mel2=(.55,.78,.3),wheat=(.93,.74,.3),shing=(.62,.4,.26),shing2=(.5,.31,.2),rk=(.62,.57,.52),rk2=(.52,.47,.45),rk3=(.72,.67,.6),moss=(.45,.6,.22),twig=(.6,.42,.24),twig2=(.45,.3,.17),glow=(1,.8,.3),terra=(.85,.4,.24),terra2=(.7,.3,.18),leaf=(.36,.6,.18),leaf2=(.26,.48,.16),pink=(.95,.5,.6),white=(1,.97,.92),hide=(.86,.66,.42),hide2=(.55,.34,.19),grass=(.45,.72,.2),grass2=(.34,.6,.15),stone=(.66,.64,.66),stone2=(.52,.51,.56),
  rope=(.95,.84,.6),clay=(.93,.42,.14),clay2=(.82,.32,.1),curtain=(.78,.1,.12),curtain2=(.62,.06,.1),teal=(.12,.6,.6),yellow=(1,.78,.1),black=(.12,.08,.06))
 class Acc:
     def __init__(s): s.v=[];s.f=[]
@@ -69,14 +70,14 @@ def slope(a0,a1,b0,b1,tiers=8,w=.03,band=None,zig=True,seed=1):
     random.seed(seed);a0,a1,b0,b1=map(V,(a0,a1,b0,b1));L=(a1-a0).length;n=int(L/w);al=(a1-a0).normalized();up=((b0+b1)/2-(a0+a1)/2)
     nrm=al.cross(up).normalized();nrm=nrm if nrm.z>0 else -nrm;S=up.length;ud=up.normalized()
     pt=lambda u,t:(a0.lerp(a1,u)).lerp(b0.lerp(b1,u),t)+nrm*(.17*math.sin(math.pi*min(1,max(0,t*.92+.04)))+.02*math.sin(9*u+5*t))-V((0,0,.05*max(0,.12-t)/.12))
-    gr=[pt(i/12,j/6)-nrm*.03 for j in range(7) for i in range(13)];poly('straw2',gr,[(j*13+i,j*13+i+1,j*13+i+14,j*13+i+13) for j in range(6) for i in range(12)])
+    gr=[pt(i/12,j/6)-nrm*.03 for j in range(7) for i in range(13)];poly(ROOF[-1],gr,[(j*13+i,j*13+i+1,j*13+i+14,j*13+i+13) for j in range(6) for i in range(12)])
     for k in range(tiers):
         t0=k/tiers;t1=min(1,(k+1.35)/tiers);isb=band is not None and k==band
         for i in range(n):
             u=(i+.5)/n;j=(random.uniform(-.3,.1)+.16*math.sin(i*.42+k*2.1)+.1*math.sin(i*.17+k))/tiers*(1 if not isb else .2);p,q=pt(u,max(-.05,t0+j)),pt(u,t1)
             d=(q-p);c=(p+q)/2+nrm*(.055)
             tilt=nrm*.05
-            m='red' if isb else random.choice(['straw','straw','straw3','straw2'])
+            m='red' if isb else random.choice(ROOF)
             obox(m,c,al*(L/n*.52),(d/2-tilt),nrm*.018)
         if isb and zig:
             h=1/tiers;m=int(L/.26)
@@ -183,13 +184,13 @@ def cross(xm,y,z,L=.2):   # 용마루 끝 엇갈린 막대
 def cone(c,r,z,h,tiers=6,band=None,r1=.06,seed=2):   # 둥근 짚 지붕
     random.seed(seed);cx,cy=c
     def pt(a,t): t2=min(1,max(-.06,t));rr=r+(r1-r)*t2+.13*r*math.sin(math.pi*max(0,t2));zz=z+h*t2-.05*max(0,.12-t2)/.12;return V((cx+rr*math.cos(a),cy+rr*math.sin(a),zz))
-    lathe('straw2',(cx,cy,0),[((pt(0,i/8)-V((cx,cy,0))).x-.03,pt(0,i/8).z) for i in range(9)],28)
+    lathe(ROOF[-1],(cx,cy,0),[((pt(0,i/8)-V((cx,cy,0))).x-.03,pt(0,i/8).z) for i in range(9)],28)
     for k in range(tiers):
         t0=k/tiers;t1=min(1,(k+1.4)/tiers);isb=k==band;n=int(2*math.pi*(r+(r1-r)*t0)/.034)+6
         for i in range(n):
             a=2*math.pi*(i+random.random()*.4)/n;j=(random.uniform(-.28,.1)+.14*math.sin(a*7+k*2))/tiers*(.15 if isb else 1)
             p,q=pt(a,t0+j),pt(a,t1);d=q-p;al=V((-math.sin(a),math.cos(a),0));nr=al.cross(d).normalized()
-            obox('red' if isb else random.choice(['straw','straw','straw3','straw2']),(p+q)/2+nr*.05,al*(math.pi*(r+(r1-r)*t0)/n*1.15),d/2-nr*.045,nr*.017)
+            obox('red' if isb else random.choice(ROOF),(p+q)/2+nr*.05,al*(math.pi*(r+(r1-r)*t0)/n*1.15),d/2-nr*.045,nr*.017)
         if isb:
             m=max(8,int(2*math.pi*r*(1-t0*.8)/.2));H=1/tiers
             for i in range(m):
@@ -215,8 +216,46 @@ def wallstone(p,q,z0,z1,s=.24,t=.13,seed=5):   # 울퉁불퉁 돌벽
             l=s*random.uniform(.75,1.35);a,b=max(0,x),min(L,x+l);x+=l
             if b-a<.05: continue
             c=p+d*(a+b)/2+V((0,0,z0+h*(r+.5)));obox(random.choice(['stone','stone','stone2']),c+w*random.uniform(-.015,.015),d*((b-a)/2-.008)+w*random.uniform(-.012,.012),w*t*random.uniform(.9,1.1),V((d.x*.01,d.y*.01,h/2-.008)))
-def boulder(x,y,s=1,z=0,sd=0):
-    random.seed(sd+int(x*50));ell('stone',(x,y,z+.16*s),(.24*s,.05*s,0),(-.05*s,.2*s,0),(.03*s,0,.19*s),4);ell('stone2',(x+.16*s,y-.1*s,z+.09*s),(.14*s,0,0),(0,.13*s,0),(0,0,.11*s),3)
+def crag(c,r,h,m,sd,n=8):   # 큰 바위 한 덩이: 층마다 울퉁불퉁
+    random.seed(sd);U=random.uniform;c=V(c);L=[(1,0),(1.04,.28),(.92,.55),(.68,.8),(.32,1)];vs=[];ph=U(0,6)
+    sk=[U(.8,1.15) for _ in range(n)]
+    for t,z in L:
+        for i in range(n): a=ph+2*math.pi*(i+.0)/n;q=r*t*sk[i]*U(.92,1.08);vs.append(c+V((q*math.cos(a),q*math.sin(a),h*z*U(.94,1.05))))
+    poly(m,vs,[tuple(range(4*n,5*n))]+[(l*n+i,l*n+(i+1)%n,(l+1)*n+(i+1)%n,(l+1)*n+i) for l in range(4) for i in range(n)])
+def tent(c,r,z0,z1,cols,k=10,r1=.05,bulge=.12):   # 천막: 색 조각이 번갈아
+    for i in range(k):
+        a0,a1=2*math.pi*i/k,2*math.pi*(i+1)/k;P=[]
+        for j in range(7):
+            t=j/6;rr=r+(r1-r)*t-bulge*r*math.sin(math.pi*t);z=z0+(z1-z0)*t
+            for q in range(4): a=a0+(a1-a0)*q/3;w=1+.05*math.sin(math.pi*q/3)*(1-t);P.append((c[0]+rr*w*math.cos(a),c[1]+rr*w*math.sin(a),z-(.06*math.sin(math.pi*q/3) if j==0 else 0)))
+        poly(cols[i%len(cols)],P,[(j*4+q,j*4+q+1,j*4+q+5,j*4+q+4) for j in range(6) for q in range(3)])
+def awning(x0,x1,y0,y1,z0,z1,cols,k=8):   # 왼쪽 앞으로 내려오는 줄무늬 차양
+    for i in range(k):
+        a=y0+(y1-y0)*i/k;b=y0+(y1-y0)*(i+1)/k;n=6
+        P=[(x0+(x1-x0)*j/n,y,z0+(z1-z0)*(j/n)**.75) for j in range(n+1) for y in(a,b)]
+        poly(cols[i%len(cols)],P,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(n)]);poly(cols[i%len(cols)],[(x0,a,z0),(x0,b,z0),(x0-.02,b,z0-.1),(x0-.02,(a+b)/2,z0-.16),(x0-.02,a,z0-.1)],[(0,1,2,3,4)])
+def pot(x,y,s=1,z=0,stew='orange2'):
+    lathe('black',(x,y,z),[(.05*s,0),(.2*s,.05*s),(.26*s,.2*s),(.22*s,.34*s),(.26*s,.38*s),(.22*s,.38*s),(.2*s,.32*s)]);cyl(stew,(x,y,z+.3*s),(x,y,z+.33*s),.21*s,n=14)
+def skull(c,n,s=1):
+    f=Face(c,n,s);f.disc('bone',0,.05,.17,.15,-.04,.1);f.plate('bone',[(-.09,-.17),(.09,-.17),(.1,-.03),(-.1,-.03)],-.02,.09)
+    for q in(-1,1): f.disc('black',q*.07,.04,.045,.05,.1,.12)
+    f.plate('black',[(-.02,-.06),(.02,-.06),(0,-.01)],.1,.115)
+def pig(x,y,s=1,a=0):
+    d=V((math.cos(a),math.sin(a),0));w=V((-d.y,d.x,0));c=V((x,y,.17*s));ell('pig',c,d*.24*s,w*.16*s,V((0,0,.15*s)),7);h=c+d*.24*s+V((0,0,.05*s));ell('pig',h,d*.13*s,w*.13*s,V((0,0,.12*s)),6);cyl('pig2',h+d*.1*s,h+d*.17*s,.055*s)
+    for q in(-1,1):
+        ball('black',tuple(h+d*.09*s+w*q*.07*s+V((0,0,.05*s))),.02*s,n=4);cyl('pig2',h+w*q*.08*s+V((0,0,.08*s)),h+w*q*.12*s+V((0,0,.17*s)),.045*s,.01,6)
+        for r in(-1,1): cyl('pig2',c+d*r*.13*s+w*q*.09*s,c+d*r*.13*s+w*q*.09*s-V((0,0,.17*s)),.04*s)
+def flowerbig(c,s=1,m='red'):
+    f=Face(c,(-1,-1,.6),s)
+    for i in range(5): a=i*1.257;f.disc(m,.1*math.sin(a),.1*math.cos(a),.085,.085,0,.03)
+    f.disc('yellow',0,0,.05,.05,.03,.06)
+def boulder(x,y,s=1,z=0,sd=0):   # 각지고 울퉁불퉁한 바위 두세 덩이
+    random.seed(sd+int(x*50));U=random.uniform
+    for m,dx,dy,dz,k in(('stone',0,0,.13,1),('stone2',.15,-.11,.08,.62),('stone3',-.12,.06,.1,.55)):
+        r=.23*s*k;n=5;c=V((x+dx*s,y+dy*s,z+dz*s));vs=[];ph=U(0,6)
+        for t,zz in((.75,-.55),(1,0),(.72,.6)):
+            for i in range(n+1): a=ph+2*math.pi*i/(n+1)+U(-.2,.2);q=r*t*U(.82,1.15);vs.append(c+V((q*math.cos(a),q*math.sin(a),r*zz*U(.85,1.15))))
+        k2=n+1;poly(m,vs,[tuple(range(2*k2,3*k2))]+[(l*k2+i,l*k2+(i+1)%k2,(l+1)*k2+(i+1)%k2,(l+1)*k2+i) for l in(0,1) for i in range(k2)])
 def render(name,n,size=1024):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
     for m,a in A.items():

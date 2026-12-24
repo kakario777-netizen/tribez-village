@@ -1370,7 +1370,7 @@ func _update_pet(dt: float) -> void:
 	var kk := CHICKEN_SCALE
 	sp.scale = Vector2(kk, kk)
 	sp.flip_h = bool(pet["left"])
-	sp.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+	sp.offset = Vector2(-t.get_width() / 2.0, -t.get_height() + 6.0)   # 발밑 여백 6점
 	sp.position = Vector2(Data.bx(float(pet["x"]), float(pet["y"])), Data.by(float(pet["x"]), float(pet["y"])) + 3.0)
 
 

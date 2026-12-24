@@ -1304,6 +1304,7 @@ func _build_clouds() -> void:
 
 # ================================================================ 자이언트 닭 (원작 디노처럼 둥지 둘레를 거닐고 머로드를 쫓음)
 var pet: Dictionary = {}
+const CHICKEN_SCALE := 0.88   # 서 있는 키 117점 → 약 103 (주민의 두 배 반, 집보다는 조금 작게)
 
 
 func _update_pet(dt: float) -> void:
@@ -1335,14 +1336,14 @@ func _update_pet(dt: float) -> void:
 	var dx: float = float(pet["tx"]) - float(pet["x"])
 	var dy: float = float(pet["ty"]) - float(pet["y"])
 	var dist := sqrt(dx * dx + dy * dy)
-	var fr := "idle%d" % (int(Time.get_ticks_msec() / 160) % 9)
+	var fr := "idle%d" % (int(Time.get_ticks_msec() / 150) % 9)
 	if dist > 0.05:
 		var step: float = min(dist, speed * dt)
 		pet["x"] = float(pet["x"]) + dx / dist * step
 		pet["y"] = float(pet["y"]) + dy / dist * step
 		pet["left"] = (dx - dy) < 0
 		pet["back"] = (dx + dy) < -0.01
-		pet["phase"] = float(pet["phase"]) + step * 6.0
+		pet["phase"] = float(pet["phase"]) + step * 4.2
 		fr = ("run%d" if speed > 2.0 else "walk%d") % (int(floor(float(pet["phase"]))) & 7)
 	else:
 		pet["wait"] = float(pet["wait"]) - dt
@@ -1366,7 +1367,7 @@ func _update_pet(dt: float) -> void:
 		return
 	var sp: Sprite2D = pet["sprite"]
 	sp.texture = t
-	var kk := VILLAGER_H * 1.9 / float(t.get_height())
+	var kk := CHICKEN_SCALE
 	sp.scale = Vector2(kk, kk)
 	sp.flip_h = bool(pet["left"])
 	sp.offset = Vector2(-t.get_width() / 2.0, -t.get_height())

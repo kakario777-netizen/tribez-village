@@ -16,6 +16,7 @@ jobs:
         env: { PIXELLAB_TOKEN: '${{ secrets.PIXELLAB_TOKEN }}' }
         run: python3 pixellab/gen.py pixellab/job.json pixellab/out
       - name: 결과 올리기
+        if: always()
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add pixellab/out

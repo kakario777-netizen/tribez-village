@@ -20,6 +20,10 @@ def req(method, path, body=None, auth=True, _retry=0):
         if e.code == 429 and method == "POST" and _retry < 60:   # 동시 작업 한도(다른 게임과 계정 공유) → 기다렸다 다시
             print("한도 대기", path); time.sleep(30); return req(method, path, body, auth, _retry + 1)
         print("HTTP", e.code, method, path, msg); return None
+    except OSError as e:   # 연결 끊김: 조회는 다시, 생성 요청은 이중 차감을 피하려고 건너뜀
+        print("연결 끊김", method, path[:80], e)
+        if method == "GET" and _retry < 8: time.sleep(10); return req(method, path, body, auth, _retry + 1)
+        return None
 
 def wait(job):
     for _ in range(400):

@@ -127,6 +127,29 @@ static func res_box() -> StyleBox:
 	return sb
 
 
+## 나무 테두리 칸: 어두운 테 + 주황 나무 테 + 짙은 속 (위쪽 자원 칸 그림과 같은 색). 글자 뒤에는 늘 이걸 깖
+static func draw_wood(c: CanvasItem, r: Rect2, rad: int) -> void:
+	for st in [[0.0, Color8(62, 30, 14)], [1.5, Color8(214, 124, 56)], [4.5, Color8(150, 74, 32)], [5.5, Color8(88, 48, 34)]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = st[1]
+		sb.set_corner_radius_all(maxi(2, rad - int(st[0])))
+		c.draw_style_box(sb, r.grow(-float(st[0])))
+	var hi := StyleBoxFlat.new()   # 위쪽 테 하이라이트
+	hi.bg_color = Color8(246, 178, 98)
+	hi.set_corner_radius_all(1)
+	c.draw_style_box(hi, Rect2(r.position + Vector2(rad, 2.0), Vector2(r.size.x - rad * 2.0, 1.5)))
+
+
+## 칸 한가운데에 숫자: 글자 높이 기준으로 진짜 가운데 (글꼴 여백 때문에 위로 뜨지 않게) + 아래 그림자로 나무에 새긴 느낌
+static func draw_num(c: CanvasItem, t: String, mid: Vector2, size: int, col: Color = Color8(255, 240, 205), left := false) -> void:
+	var f := face(t)
+	var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var p := Vector2(mid.x if left else mid.x - w / 2.0, mid.y + size * 0.37)
+	c.draw_string_outline(f, p + Vector2(0, 2), t, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color8(48, 22, 12))
+	c.draw_string_outline(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 4, Color8(62, 30, 14))
+	c.draw_string(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+
+
 static func pill_box() -> StyleBox:
 	return box2("nameplate", 14, 12, 14, 12, 14, 3, 14, 3)
 
@@ -167,11 +190,31 @@ static func fs(size: int) -> int:
 	return size
 
 
+## 제목·숫자·버튼용 통통한 글꼴 (UI의 굵은 나무 테두리와 어울리게). 긴 설명은 읽기 쉬운 주아체
+static var _bold: Font
+static func bold() -> Font:
+	if _bold == null:
+		_bold = load("res://assets/fonts/BagelFatOne-Regular.ttf")
+	return _bold
+
+
+static var _soft: Font
+## 숫자·영문은 통통한 글꼴, 한글이 섞이면 또렷한 주아체 (작은 한글은 통통한 글꼴에서 뭉개짐)
+static func face(t: String) -> Font:
+	if _soft == null:
+		_soft = load("res://assets/fonts/Jua-Regular.ttf")
+	for i in t.length():
+		if t.unicode_at(i) >= 0x1100:
+			return _soft
+	return bold()
+
+
 static func label(t: String, size: int = 20, color: Color = INK, wrap: bool = false) -> Label:
 	var l := Label.new()
 	l.text = t
 	size = fs(size)
 	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_override("font", face(t))
 	l.add_theme_color_override("font_color", color)
 	# 어두운 창 위 밝은 글씨는 원작처럼 얇은 그림자
 	if color.get_luminance() > 0.5:
@@ -196,10 +239,11 @@ static func shadow_label(t: String, size: int = 20, color: Color = Color8(255, 2
 static func button(t: String, kind: String = "teal", size: int = 20, cb: Callable = Callable()) -> Button:
 	var b := Button.new()
 	b.text = t
+	b.add_theme_font_override("font", face(t))
 	b.add_theme_font_size_override("font_size", fs(size))
 	b.add_theme_color_override("font_outline_color", Color8(40, 24, 8, 200))
 	b.add_theme_constant_override("outline_size", max(3, int(fs(size) / 7.0)))
-	b.add_theme_color_override("font_color", Color.WHITE)
+	b.add_theme_color_override("font_color", Color8(255, 248, 228))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color(1, 1, 0.88))
 	b.add_theme_color_override("font_disabled_color", Color(0.9, 0.9, 0.9))
@@ -215,7 +259,7 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_stylebox_override("focus", n)
 	b.add_theme_stylebox_override("pressed", p)
 	b.add_theme_stylebox_override("disabled", n)
-	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.45))
+	b.add_theme_color_override("font_outline_color", Color8(52, 28, 14, 190))
 	b.custom_minimum_size = Vector2(max(120.0, size * 5.5), max(50.0, size * 2.5))
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_click_sfx)

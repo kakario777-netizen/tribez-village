@@ -61,6 +61,7 @@ var zoom_min := 0.12
 var zoom_max := 2.4
 var shot_path := ""
 var shot_zoom := ""
+const UIK := preload("res://scripts/ui_kit.gd")
 var life: Node2D
 var shot_ui := ""
 var shot_uiscale := 0.0
@@ -403,11 +404,11 @@ const BOULDER_CLIFFS := true
 
 func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 	var bt: Array = []
-	for n in ["deco/boulder_1", "deco/boulder_2", "deco/boulder_3", "deco/boulder_4"]:
+	for n in ["deco/boulder_1", "deco/boulder_2", "deco/boulder_3", "deco/boulder_4", "deco/boulder_5", "deco/boulder_6"]:
 		var t: Texture2D = Spr.tex(n)
 		if t != null:
 			bt.append(t)
-	if bt.size() < 4:
+	if bt.size() < 6:
 		return
 	for y in Data.n:
 		for x in Data.n:
@@ -416,13 +417,14 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 			var edge := not _is_rock(x - 1, y) or not _is_rock(x + 1, y) or not _is_rock(x, y - 1) or not _is_rock(x, y + 1)
 			var n := 2 if edge else 1
 			for j in n:
-				if not edge and _h01(x, y, 21 + j) > 0.85:
-					continue
-				# 큰 바위(1·2)는 가장자리에, 작은 돌(3·4)은 사이사이 빈틈에
+				# 큰 바위 셋(1·2·3)을 겹겹이 쌓고, 앞쪽 틈에만 작은 돌·풀(4·5·6)
 				var r := _h01(x, y, 23 + j)
-				var bi := (0 if r < 0.4 else 1) if (edge and j == 0) else (2 if r < 0.55 else (3 if r < 0.8 else 0))
+				var bi := (int(r / 0.86 * 2.999) if r < 0.86 else 3 + int((r - 0.86) / 0.14 * 2.999)) if (j == 0 or not edge) else (int(r * 2.999) if r < 0.55 else 3 + int((r - 0.55) / 0.45 * 2.999))
 				var t: Texture2D = bt[bi]
-				var wdt: float = Data.T * float([2.0, 2.0, 1.1, 1.0][bi]) * (0.8 + 0.4 * _h01(x, y, 25 + j))
+				var wdt: float = float(t.get_width()) * 0.5 * (0.88 + 0.3 * _h01(x, y, 25 + j))   # 건물 그림과 같은 도트 크기 (2점 = 1)
+				# 뒤쪽이 트인 가장자리는 낮게: 바위 뒤에 선 주민·건물을 가리지 않게
+				if not _is_rock(x - 1, y) or not _is_rock(x, y - 1) or not _is_rock(x - 1, y - 1):
+					wdt *= 0.68
 				var jx := (_h01(x, y, 27 + j) - 0.5) * 0.7
 				var jy := (_h01(x, y, 29 + j) - 0.5) * 0.6 + (0.5 if j == 1 else 0.0)
 				var s := Sprite2D.new()
@@ -430,9 +432,9 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 				s.flip_h = _h01(x, y, 31 + j) < 0.5
 				# 높이감: 아래(남쪽)가 트인 가장자리는 그늘져 어둡게, 안쪽은 볕 받아 조금 밝게
 				var south := not _is_rock(x, y + 1) or not _is_rock(x, y + 2)
-				var v := 0.78 if south else (1.0 if edge else 1.08)
+				var v := 0.9 if south else (1.0 if edge else 1.05)
 				v *= 0.94 + 0.12 * _h01(x, y, 33 + j)
-				s.modulate = Color(v, v, v * 0.97)
+				s.modulate = Color(v, v, v)
 				_chunk_for(x, y).add_child(s)
 	_build_forest_decor()
 
@@ -1947,7 +1949,7 @@ func draw_overlay(c: CanvasItem) -> void:
 	var k := _overlay_px() / cam.zoom.x
 	var used: Array = []
 	for mk in marks:
-		var sz := (Vector2(66, 26) if mk[1] == "time" else Vector2(34, 46)) * k
+		var sz := (Vector2(76, 34) if mk[1] == "time" else Vector2(34, 46)) * k
 		var at: Vector2 = mk[0]
 		for n in 10:
 			var r := Rect2(at.x - sz.x / 2.0, at.y - sz.y, sz.x, sz.y)
@@ -2038,7 +2040,7 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
 		_scl(c, s.position, 0.62)
 		var name_ := str(t["name"])
-		var tw := font.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 22.0
+		var tw := UIK.face(name_).get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 26.0
 		_plate(c, Rect2(s.position.x - tw / 2.0, s.position.y + 3, tw, 24))
 		_plate_text(c, name_, Vector2(s.position.x, s.position.y + 20.5), 16, Color8(255, 240, 208))
 		_unscl(c)
@@ -2047,28 +2049,17 @@ func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 
 
 ## 나무 판 (자원 칸·창 테두리와 같은 갈색 나무 + 밝은 테)
-var _plate_sb: StyleBoxFlat
 func _plate(c: CanvasItem, r: Rect2) -> void:
-	if _plate_sb == null:
-		_plate_sb = StyleBoxFlat.new()
-		_plate_sb.bg_color = Color8(92, 54, 34)
-		_plate_sb.border_color = Color8(214, 142, 72)
-		_plate_sb.set_border_width_all(2)
-		_plate_sb.set_corner_radius_all(7)
-		_plate_sb.shadow_color = Color(0.16, 0.08, 0.03, 0.55)
-		_plate_sb.shadow_size = 2
-	c.draw_style_box(_plate_sb, r)
+	UIK.draw_wood(c, r.grow(2.0), 9)
 
 
 func _plate_text(c: CanvasItem, t: String, base: Vector2, size: int, col: Color) -> void:
-	var p := Vector2(base.x - 100, base.y)
-	c.draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_CENTER, 200, size, 3, Color8(52, 28, 14))
-	c.draw_string(font, p, t, HORIZONTAL_ALIGNMENT_CENTER, 200, size, col)
+	UIK.draw_num(c, t, Vector2(base.x, base.y - size * 0.37), size, col)
 
 
 func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
 	_scl(c, at)
-	var W := 66.0; var H := 26.0
+	var W := 72.0; var H := 30.0
 	var r := Rect2(at.x - W / 2, at.y - H, W, H)
 	_plate(c, r)
 	var label := ""
@@ -2078,8 +2069,8 @@ func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> voi
 	else:
 		p = clamp((Game.clock - start) / max(0.001, end - start), 0.0, 1.0)
 		label = Data.fmt_time(end - Game.clock)
-	_plate_text(c, label, Vector2(at.x, r.position.y + 14.5), 13, Color8(255, 240, 208))
-	var bar := Rect2(r.position.x + 6, r.end.y - 9, W - 12, 5)
+	_plate_text(c, label, Vector2(at.x, r.position.y + 17.0), 15, Color8(255, 240, 208))
+	var bar := Rect2(r.position.x + 7, r.end.y - 9, W - 14, 5)
 	c.draw_rect(bar, Color8(50, 28, 16))
 	if p > 0.0:
 		c.draw_rect(Rect2(bar.position, Vector2(bar.size.x * p, bar.size.y)), Color8(142, 206, 74))

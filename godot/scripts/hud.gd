@@ -11,7 +11,7 @@ var theme_: Theme
 var star: StarBadge
 var xp_bar: Bar
 var happy_bar: Bar
-var workers_lbl: Label
+var workers_lbl: CountPill
 var pills: Dictionary = {}
 var pill_icons: Dictionary = {}     # 자원 → 위쪽 칸 아이콘 (날아가는 아이콘의 도착점)
 var shown: Dictionary = {}          # 화면에 보이는 숫자 (실제 값으로 차르르 올라감)
@@ -49,6 +49,7 @@ class StarBadge extends Control:
 		_lbl = Label.new()
 		_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_lbl.add_theme_font_override("font", K.bold())
 		_lbl.add_theme_color_override("font_color", Color.WHITE)
 		_lbl.add_theme_color_override("font_outline_color", Color8(14, 48, 104))
 		_lbl.add_theme_constant_override("outline_size", 8)
@@ -97,37 +98,60 @@ class Bar extends Control:
 	var col := Color8(150, 226, 70)
 	var col2 := Color8(60, 150, 30)
 	func _draw() -> void:
-		# 원작처럼 아주 어두운 반투명 바탕 + 밝은 채움
-		var bg := StyleBoxFlat.new()
-		bg.bg_color = Color8(66, 38, 24)
-		bg.border_color = Color8(196, 122, 58)
-		bg.set_border_width_all(2)
-		bg.set_corner_radius_all(int(size.y * 0.34))
-		draw_style_box(bg, Rect2(Vector2.ZERO, size))
+		K.draw_wood(self, Rect2(Vector2.ZERO, size), int(size.y * 0.42))
 		var f := clampf(fraction, 0.0, 1.0)
-		if f > 0.02:
+		var inr := Rect2(Vector2(6, 6), size - Vector2(12, 12))
+		if f > 0.03:
 			var fg := StyleBoxFlat.new()
 			fg.bg_color = col
-			fg.set_corner_radius_all(int(size.y * 0.34) - 3)
-			var rr := Rect2(Vector2(4, 4), Vector2((size.x - 8) * f, size.y - 8))
+			fg.border_color = col.darkened(0.28)
+			fg.border_width_bottom = 4
+			fg.set_corner_radius_all(int(inr.size.y * 0.42))
+			var rr := Rect2(inr.position, Vector2(maxf(inr.size.y, inr.size.x * f), inr.size.y))
 			draw_style_box(fg, rr)
 			var hi := StyleBoxFlat.new()
-			hi.bg_color = Color(1, 1, 1, 0.28)
-			hi.set_corner_radius_all(int(size.y * 0.25))
-			draw_style_box(hi, Rect2(rr.position + Vector2(3, 1), Vector2(max(0.0, rr.size.x - 6), rr.size.y * 0.38)))
-		var font := get_theme_default_font()
-		var fs := int(size.y * 0.6)
-		var t := text
+			hi.bg_color = Color(1, 1, 1, 0.35)
+			hi.set_corner_radius_all(3)
+			draw_style_box(hi, Rect2(rr.position + Vector2(6, 3), Vector2(maxf(0.0, rr.size.x - 12), 3)))
+		var fs := int(size.y * 0.56)
 		if icon_tex != null:
-			var isz := size.y * 0.9
-			var tw := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var isz := size.y * 0.86
+			var tw := K.bold().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var x0 := (size.x - tw - isz - 4) / 2.0
 			draw_texture_rect(icon_tex, Rect2(x0, (size.y - isz) / 2.0, isz, isz), false)
-			draw_string_outline(font, Vector2(x0 + isz + 4, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color8(52, 28, 14))
-			draw_string(font, Vector2(x0 + isz + 4, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(255, 243, 216))
+			K.draw_num(self, text, Vector2(x0 + isz + 4, size.y / 2.0), fs, Color8(255, 244, 214), true)
 			return
-		draw_string_outline(font, Vector2(0, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, 6, Color8(52, 28, 14))
-		draw_string(font, Vector2(0, size.y * 0.5 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color8(255, 243, 216))
+		K.draw_num(self, text, size / 2.0, fs, Color8(255, 244, 214))
+
+
+## 위쪽 자원 칸: 원본 그림을 늘리지 않고 그대로, 아이콘은 동그란 홈에, 숫자는 짙은 속판 한가운데
+class ResPill extends Control:
+	var text := "0":
+		set(v):
+			if v != text:
+				text = v
+				queue_redraw()
+	func _draw() -> void:
+		draw_texture_rect(Spr.tex("ui2/res_wood"), Rect2(0, 0, 202, 64), false)
+		var fs := 24
+		while fs > 15 and K.bold().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 100.0:
+			fs -= 1
+		K.draw_num(self, text, Vector2(114, 35), fs)
+
+
+## 아이콘 + 숫자 작은 나무 칸 (주민 수)
+class CountPill extends Control:
+	var icon_tex: Texture2D
+	var text := "":
+		set(v):
+			if v != text:
+				text = v
+				queue_redraw()
+	func _draw() -> void:
+		K.draw_wood(self, Rect2(Vector2.ZERO, size), int(size.y * 0.42))
+		if icon_tex != null:
+			draw_texture_rect(icon_tex, Rect2(9, 3, size.y - 6, size.y - 6), false)
+		K.draw_num(self, text, Vector2((size.x + size.y) / 2.0, size.y / 2.0), int(size.y * 0.56))
 
 
 # ---------------------------------------------------------------- 만들기
@@ -291,23 +315,20 @@ func _build_top_left() -> void:
 	box.add_child(star)
 	var bars := K.vbox(3)
 	xp_bar = Bar.new()
-	xp_bar.custom_minimum_size = Vector2(230, 34)
+	xp_bar.custom_minimum_size = Vector2(230, 38)
 	xp_bar.col = Color8(84, 182, 246)
 	bars.add_child(xp_bar)
 	happy_bar = Bar.new()
-	happy_bar.custom_minimum_size = Vector2(230, 34)
+	happy_bar.custom_minimum_size = Vector2(230, 38)
 	happy_bar.icon_tex = Spr.tex("ui/icon_smile")
 	happy_bar.col = Color8(250, 196, 64)
 	happy_bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d · 새 집은 (주민 + 늘어날 주민) 이상 필요" % Game.happiness())))
 	bars.add_child(happy_bar)
-	var wp := PanelContainer.new()
-	wp.add_theme_stylebox_override("panel", K.pill_box())
-	var wh := K.hbox(4)
-	wh.add_child(K.icon("worker", 30))
-	workers_lbl = K.shadow_label("1/1", 24)
-	wh.add_child(workers_lbl)
-	wp.add_child(wh)
+	var wp := CountPill.new()
+	wp.custom_minimum_size = Vector2(132, 36)
+	wp.icon_tex = K.icon("worker", 30).texture
+	workers_lbl = wp
 	wp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	wp.mouse_filter = Control.MOUSE_FILTER_STOP
 	wp.gui_input.connect(func(e): _click(e, func(): show_msg("주민 %d명 중 %d명 작업 중" % [Game.population(), Game.busy_workers()])))
@@ -367,28 +388,25 @@ func input_blocked() -> bool:
 
 
 func _build_top_right() -> void:
-	var row := K.hbox(8)
+	var row := K.hbox(2)
 	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"], ["stone", "stone"]]:
 		var k: String = spec[0]
-		var p := PanelContainer.new()
-		p.add_theme_stylebox_override("panel", K.res_box())
-		p.custom_minimum_size = Vector2(0, 64)
-		var h := K.hbox(10)
-		var ic := K.icon(spec[1], 42)
-		h.add_child(ic)
+		var p := ResPill.new()
+		p.custom_minimum_size = Vector2(202, 64)
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ic := K.icon(spec[1], 40)
+		p.add_child(ic)
+		ic.position = Vector2(13.5, 15)
 		pill_icons[k] = ic
-		var l := K.shadow_label("0", 22)
-		l.custom_minimum_size = Vector2(70, 0)
-		h.add_child(l)
 		var plus := K.tex_button("btn_plus", func():
 			if k == "gems" or k == "gold":
 				not_impl("보석 상점")
 			else:
-				show_msg("창고 용량 %d · 창고를 짓거나 올리면 늘어나요" % Game.capacity()), 38)
-		h.add_child(plus)
-		p.add_child(h)
+				show_msg("창고 용량 %d · 창고를 짓거나 올리면 늘어나요" % Game.capacity()), 36)
+		p.add_child(plus)
+		plus.position = Vector2(166, 17)
 		row.add_child(p)
-		pills[k] = l
+		pills[k] = p
 	_corner(row, Control.PRESET_TOP_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
 
 
@@ -1476,6 +1494,13 @@ func _find(s: Dictionary) -> void:
 
 func quest_book() -> void:
 	var body := open_dialog("퀘스트", 0.6, true)
+	if Game.quest_order.is_empty():
+		var pc := CenterContainer.new()
+		pc.add_child(_ring_portrait(120, "aurora"))
+		body.add_child(pc)
+		var el := K.label("지금은 부탁할 일이 없어요. 마을을 마음껏 꾸며 보세요!", 22, K.INK, true)
+		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(el)
 	for qid in Game.quest_order:
 		var q: Dictionary = Data.quest_by_id[qid]
 		var row := PanelContainer.new()

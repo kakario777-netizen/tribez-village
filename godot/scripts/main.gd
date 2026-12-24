@@ -532,7 +532,7 @@ func _build_cliffs() -> void:
 	for i in pieces.size():
 		var pc: Array = pieces[i]
 		var x0: int = pc[0]; var yb: int = pc[1]; var w: int = pc[2]
-		if BOULDER_CLIFFS and not cave_at.has(i):
+		if BOULDER_CLIFFS:   # 네모난 절벽 그림은 안 씀 — 전부 둥근 바위로
 			continue
 		for cx in range(x0, x0 + w):
 			cliff_cells[Vector2i(cx, yb)] = true
@@ -571,28 +571,7 @@ func _build_cliffs() -> void:
 				_chunk_for(x, y).add_child(s)
 	if BOULDER_CLIFFS:
 		_build_boulders(rs, rm)
-	# 폭포 + 연못 (움직이는 그림): 시작 땅 서쪽 민물 덩어리 위
-	var wf := [Spr.tex("deco/waterfall_f1"), Spr.tex("deco/waterfall_f2"), Spr.tex("deco/waterfall_f3")]
-	var pd := [Spr.tex("deco/pond_f1"), Spr.tex("deco/pond_f2")]
-	if wf[0] != null and pd[0] != null:
-		var lx0 := 1e9; var lx1 := -1e9; var ly0 := 1e9; var ly1 := -1e9
-		for y in range(sa.position.y - 4, sa.position.y + 16):
-			for x in range(sa.position.x - 8, sa.position.x + 8):
-				if Data.tile(x, y) == "w":
-					lx0 = min(lx0, x); lx1 = max(lx1, x + 1); ly0 = min(ly0, y); ly1 = max(ly1, y + 1)
-		if lx1 > lx0:
-			var pw: float = max(3.5, (lx1 - lx0) + 1.0)
-			var ps := Sprite2D.new()
-			_place_sprite(ps, pd[0], Vector2(Data.bx((lx0 + lx1) / 2.0, ly1 + 0.4), Data.by((lx0 + lx1) / 2.0, ly1 + 0.4)), Data.T * pw)
-			add_child(ps)
-			move_child(ps, objects_layer.get_index())
-			anim_sprites.append({"s": ps, "f": pd, "fps": 1.6})
-			var pond_top: float = Data.by((lx0 + lx1) / 2.0, ly1 + 0.4) - Data.T * pw * float(pd[0].get_height()) / float(pd[0].get_width())
-			var fs := Sprite2D.new()
-			_place_sprite(fs, wf[0], Vector2(Data.bx((lx0 + lx1) / 2.0, ly1 + 0.4), pond_top + Data.T * 0.9), Data.T * pw * 1.05)
-			add_child(fs)
-			move_child(fs, objects_layer.get_index())
-			anim_sprites.append({"s": fs, "f": wf, "fps": 6.0})
+	_build_lake_plants()
 	# 강 다리: 강 폭이 2~3칸이고 양쪽이 땅인 곳 중 섬 가운데 가까운 두 곳
 	var br := Spr.tex("deco/bridge_rope")
 	if br != null:
@@ -630,6 +609,30 @@ func _build_cliffs() -> void:
 
 ## 시작 땅 연못·폭포 그림 (바닥 물 위에 덮음, 시작 땅 기준 칸)
 var water_deco: Array = []
+
+
+## 시작 땅 서쪽 호수: 물 위엔 살랑이는 연잎·연꽃, 물가엔 갈대
+const LAKE_PLANTS := [["lily_1", 18.3, 29.3], ["lily_2", 20.3, 28.6], ["lily_3", 17.0, 30.8], ["lily_2", 19.6, 31.0],
+	["reed_1", 16.3, 29.1], ["reed_2", 21.6, 28.3], ["reed_1", 20.9, 31.5], ["reed_2", 17.4, 32.7], ["reed_1", 18.3, 32.9]]
+
+
+func _build_lake_plants() -> void:
+	for q in LAKE_PLANTS:
+		var t := Spr.tex("deco/" + str(q[0]))
+		var fx: float = q[1]; var fy: float = q[2]
+		if t == null or not Data.tile(int(fx), int(fy)) in ["w", ".", ","]:
+			continue
+		var s := Sprite2D.new()
+		_place_sprite(s, t, Vector2(Data.bx(fx, fy), Data.by(fx, fy)), t.get_width() * 0.5)
+		s.flip_h = _h01(int(fx * 10), int(fy * 10), 5) < 0.5
+		_chunk_for(int(fx), int(fy)).add_child(s)
+		if str(q[0]).begins_with("reed"):
+			_maybe_sway(s, "tree")
+			continue
+		var tw := s.create_tween().set_loops()
+		var d := 1.6 + _h01(int(fx), int(fy), 6)
+		tw.tween_property(s, "offset:y", s.offset.y - 3.0, d).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(s, "offset:y", s.offset.y, d).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _build_water_deco() -> void:
@@ -879,7 +882,7 @@ func _place_on_ground(s: Sprite2D, t: Texture2D, p: Vector2, width: float, by_us
 	s.position = p
 
 
-const OBST_VIS := {"tree": 2.0, "apple_tree": 1.9, "big_tree": 2.4, "bush": 1.2, "berry_bush": 1.2,
+const OBST_VIS := {"tree": 2.0, "apple_tree": 1.9, "big_tree": 1.85, "bush": 1.2, "berry_bush": 1.2,
 	"grass": 0.6, "stone": 0.8, "stump": 0.75, "chest": 0.7, "chest_jamboa": 0.7, "big_stone": 1.05, "huge_stone": 1.0}
 
 

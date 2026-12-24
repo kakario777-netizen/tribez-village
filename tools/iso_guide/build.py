@@ -406,6 +406,57 @@ def build_site(N):   # 공사장: 기초 돌 + 기둥 뼈대 + 자재
     for i,(x,z) in enumerate(((0,.08),(.17,.08),(.085,.22))): cyl('log',(N*.5+x,.03,z),(N*.5+x,.3,z),.08,cap='end')
     for i in range(4): box('plank' if i%2 else 'end',.06,N*.62,.01+.05*i,.28,N*.62+.55,.05+.05*i)
     boulder(N-.35,.14,.6);boulder(.16,.2,.55,sd=4);basket(.14,N*.45,.7,'stone');tuft(.1,N-.15)
+def quarryx(lv):   # 채석장 레벨업: 1레벨 건물에 덧붙임
+    quarry()
+    if lv>=2:   # 돌 드는 나무 기중기
+        cyl('log',(1.12,.98,0),(1.12,.98,1.55),.08,cap='end');cyl('log',(1.3,1.16,1.5),(.5,.36,1.72),.06,cap='end');cyl('log2',(1.12,.98,1.05),(.78,.64,1.62),.045);cyl('rope',(1.12,.98,1.42),(1.12,.98,1.6),.11)
+        cyl('rope',(.54,.4,1.68),(.54,.4,1.12),.018);obox('stone',(.54,.4,.98),(.15,0,0),(0,.15,0),(0,0,.12));cyl('rope',(.54,.4,.85),(.54,.4,1.11),.03)
+    if lv>=3:   # 오른쪽 앞 작업장 지붕
+        for x in(1.42,2.78): cyl('log',(x,.34,0),(x,.34,.8),.06,cap='end')
+        slope((2.92,.2,.76),(1.3,.2,.76),(2.92,.98,1.14),(1.3,.98,1.14),4,band=None,seed=9);totem(.2,2.82,1.2,.13)
+    if lv>=4:
+        for y in(1.42,2.33): cyl('log',(1.02,y,0),(1.02,y,.62),.04);ball('glow',(1.02,y,.7),.09,1.4,6)
+        f=Face((1.4,1.9,1.5),(-1,0,.5),1);f.disc('log2',0,0,.3,.3,-.02,.04);f.disc('yellow',0,0,.25,.25,.04,.08);f.disc('red',0,0,.13,.13,.08,.1)
+        for i in range(7): Face((2.12,1.05,1.98),(-1,-1,0)).feather(0,0,-1.2+.4*i,.45,('white','red','teal')[i%3],('red','yellow','cream')[i%3],.02)
+        totem(2.86,.2,1.15,.12)
+def ware4(lv):   # 창고 4~7레벨
+    ware3();SAG['z']=9
+    totem(2.88,.12,1.2,.13)
+    if lv>=5:   # 줄무늬 차양 진열대
+        for y in(1.98,2.8): cyl('log',(.2,y,0),(.2,y,.78),.05,cap='end')
+        awning(.12,.92,1.9,2.88,.78,1.12,['teal','cream'],8);fence([(.06,.12),(.06,1.15)],.24)
+    if lv>=6:   # 뒤쪽 둥근 탑
+        c=(2.3,2.45)
+        for i in range(16): a=i*.3927;cyl('log' if i%2 else 'log2',(c[0]+.36*math.cos(a),c[1]+.36*math.sin(a),1.3),(c[0]+.36*math.cos(a),c[1]+.36*math.sin(a),2.75),.075,cap='end')
+        for q in(3.6,4.3): f=Face((c[0]+.42*math.cos(q),c[1]+.42*math.sin(q),2.5),(math.cos(q),math.sin(q),0),1);f.disc('dark',0,0,.08,.12,0,.02)
+        cone(c,.6,2.7,.55,5,1,seed=12);tuftop(c,3.22,.7)
+    if lv>=7:
+        f=Face((.98,1.5,1.98),(-1,0,.6),1);f.disc('yellow',0,0,.26,.26,0,.06);f.disc('orange',0,0,.17,.17,.06,.09);[f.plate('yellow',[(.26*math.cos(a-.13),.26*math.sin(a-.13)),(.4*math.cos(a),.4*math.sin(a)),(.26*math.cos(a+.13),.26*math.sin(a+.13))],0,.05) for a in[i*.785 for i in range(8)]]
+        for y in(1.12,1.88): cyl('log',(.12,y,0),(.12,y,.62),.04);ball('glow',(.12,y,.7),.09,1.4,6)
+        for i in range(7): Face((2.22,2.38,3.3),(-1,-1,0)).feather(0,0,-1.2+.4*i,.4,('white','red','teal')[i%3],('red','yellow','cream')[i%3],.02)
+ROCKS={'boulder_1':[(1,1,.35,.62,.95,'rk3',1),(.45,.75,.22,.38,.8,'rk',2),(1.0,.3,.28,.42,.85,'rk',3)],
+ 'boulder_2':[(1.1,1.1,.75,.48,1.1,'rk3',4),(.55,1.0,.3,.42,.85,'rk',5),(1.05,.45,.32,.44,.9,'rk',6),(.55,.45,.18,.28,.8,'rk3',7)],
+ 'boulder_3':[(1.1,1.1,.45,.72,.95,'rk3',8),(.5,.55,.2,.36,.8,'rk',9),(1.25,.35,.2,.32,.8,'rk',10)],
+ 'boulder_4':[(1,1,.2,.34,.75,'rk3',11),(.62,.95,.1,.2,.7,'rk',12),(.95,.6,.12,.22,.75,'rk',13)],
+ 'boulder_5':[(1,1,.3,.44,1.0,'rk3',14),(.95,.45,.16,.28,.8,'rk',15),(.5,.8,.1,.2,.75,'rk',16)],
+ 'boulder_6':[(1.2,1.2,.35,.42,.9,'rk3',17),(.6,1.3,.22,.34,.8,'rk',18),(1.3,.6,.22,.36,.8,'rk',19),(.65,.65,.16,.3,.8,'rk3',20)],
+ 'stone':[(1,1,.24,.4,.85,'rk3',21),(1.0,.5,.14,.25,.8,'rk',22),(.55,.75,.1,.18,.75,'rk',23)],
+ 'gold_vein':[(1,1,.4,.58,1.0,'rk',24),(.55,.55,.18,.3,.8,'rk3',25),(1.2,.45,.18,.28,.8,'rk',26)],
+ 'big_stone':[(1.25,1.25,.75,.62,1.05,'rk3',27),(.55,1.25,.38,.5,.9,'rk',28),(1.3,.5,.4,.52,.9,'rk',29),(.7,.6,.26,.42,.85,'rk3',30),(.25,.9,.1,.2,.75,'rk',31),(1.0,.12,.1,.2,.75,'rk3',32)],
+ 'huge_stone':[(1.75,1.75,1.45,.72,1.1,'rk3',33),(1.1,1.95,.85,.66,1.0,'rk',34),(1.95,1.1,.9,.68,1.0,'rk',35),(1.15,1.15,.75,.62,.95,'rk3',36),(.5,1.7,.36,.5,.85,'rk3',37),(1.75,.45,.36,.52,.85,'rk3',38),(.65,.85,.3,.44,.85,'rk',39),(1.0,.45,.24,.36,.8,'rk',40),(.25,1.15,.1,.2,.75,'rk',41),(1.35,.08,.1,.2,.75,'rk',42)]}
+def rockset(n):
+    for x,y,z,r,h,m,sd in ROCKS[n]: srock(x,y,z,r,h,m,sd)
+    random.seed(len(n))
+    for i in range(4): a=2.6+i*.95;srock(1+1.0*math.cos(a)*(1.35 if n=='huge_stone' else .75),1+1.0*math.sin(a)*(1.35 if n=='huge_stone' else .75),.04,.08,.7,'rk3',50+i)
+    if n in('boulder_4','boulder_6','stone','big_stone','huge_stone'):
+        for i in range(4): a=2.9+i*.75;q=.62 if n[0]!='h' else 1.2;tuft(1+q*math.cos(a)*1.15,1+q*math.sin(a)*1.15,1.2)
+    if n=='gold_vein':
+        f=[(.62,.72,.78),(.74,.6,.62),(.6,.86,.6),(.86,.52,.76),(.95,.8,.98),(.7,.7,.42)]
+        for i,q in enumerate(f): ell('yellow',q,(.13,-.03,.02),(0,.12,.03),(0,0,.09),6)
+def cave2():   # 동굴: 매끈한 바위산 + 통나무 입구
+    for x,y,z,r,h,m,sd in((2.1,1.75,.95,.85,1.1,'rk3',61),(2.3,2.45,.55,.62,1.0,'rk',62),(2.35,.85,.6,.66,1.0,'rk',63),(1.55,2.45,.4,.55,.95,'rk3',64),(1.6,.62,.42,.55,.95,'rk3',65),(1.5,1.55,1.12,.62,.75,'rk',66),(2.05,1.55,1.75,.48,.85,'rk3',67),(1.15,2.6,.2,.34,.85,'rk',68),(1.15,.42,.2,.34,.85,'rk',69),(2.62,.3,.18,.3,.8,'rk3',70)): srock(x,y,z,r,h,m,sd)
+    for y in(.98,2.16): srock(1.1,y,.42,.34,1.2,'rk',int(y*40))
+    cave_gate();bush(.2,2.6,.7);tuft(.25,2.0);tuft(1.7,.1);tuft(2.9,.12)
 F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cave_gate':cave_gate,'cave_floor':lambda:0,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}
 for l in(1,2,3,4): F[f'chicken_lair_{l}']=lambda l=l:chick(l);F[f'ancient_bar_{l}']=lambda l=l:bar(l)
 for q in('watermelon','pumpkin','corn','wheat'):
@@ -413,6 +464,10 @@ for q in('watermelon','pumpkin','corn','wheat'):
 for l in(1,2,3,4,5): F[f'house_{l}']=lambda l=l:house(l);F[f'main_{l}']=lambda l=l:hq(l)
 for l in(1,2,3,4): F[f'hut_{l}']=lambda l=l:hutx(l);F[f'nice_hut_{l}']=lambda l=l:nice(l);F[f'forester_{l}']=lambda l=l:forester(l)
 for l in(2,3,4): F[f'construction_{l}']=lambda l=l:build_site(l)
+for l in(2,3,4): F[f'quarry_{l}']=lambda l=l:quarryx(l)
+for l in(4,5,6,7): F[f'warehouse_{l}']=lambda l=l:ware4(l)
+for q in ROCKS: F['rk_'+q]=lambda q=q:rockset(q)
+F['cave2']=cave2
 if __name__=='__main__':
-    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
-    n!='cave_gate' and floor(N);F[n]();render(n,N,768,1.3125 if n.startswith('forester') else 1.1875 if n[:-2] in('hut','nice_hut','house') else 1.0)
+    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('cave2','lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
+    n!='cave_gate' and n[:3]!='rk_' and floor(N);F[n]();render(n,N,768,1.25 if n in('warehouse_4','warehouse_5','warehouse_6','warehouse_7') else 1.1 if n[:3]=='rk_' else 1.3125 if n.startswith('forester') else 1.1875 if n[:-2] in('hut','nice_hut','house') else 1.0)

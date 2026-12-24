@@ -223,6 +223,18 @@ def crag(c,r,h,m,sd,n=8):   # 큰 바위 한 덩이: 층마다 울퉁불퉁
     for t,z in L:
         for i in range(n): a=ph+2*math.pi*(i+.0)/n;q=r*t*sk[i]*U(.92,1.08);vs.append(c+V((q*math.cos(a),q*math.sin(a),h*z*U(.94,1.05))))
     poly(m,vs,[tuple(range(4*n,5*n))]+[(l*n+i,l*n+(i+1)%n,(l+1)*n+(i+1)%n,(l+1)*n+i) for l in range(4) for i in range(n)])
+def srock(x,y,z,r,h=.8,m='rk',sd=0,flat=.7):   # 매끈하고 둥글넓적한 바위 (금·면 없이 큰 덩어리)
+    random.seed(sd);U=random.uniform;n=16;a0=U(0,3);ax,ay=U(.9,1.15),U(.85,1.05);tx,ty=U(-.18,.18),U(-.18,.18);ph=[U(0,6) for _ in range(4)];vs=[];fs=[];k=2*n
+    e=lambda v:math.copysign(abs(v)**flat,v)
+    for j in range(n+1):
+        t=math.pi*j/n
+        for i in range(k):
+            a=2*math.pi*i/k;X,Y,Z=e(math.sin(t))*e(math.cos(a)),e(math.sin(t))*e(math.sin(a)),e(math.cos(t))
+            w=1+.06*math.sin(2*a+ph[0]+t)+.05*math.sin(3*t+ph[1]+a)+.03*math.sin(5*a+ph[2]);X*=ax*w*(1-.12*Z);Y*=ay*w*(1-.12*Z);Z=Z*h*w+tx*X+ty*Y
+            vs.append((x+r*(X*math.cos(a0)-Y*math.sin(a0)),y+r*(X*math.sin(a0)+Y*math.cos(a0)),z+r*Z))
+    for j in range(n):
+        for i in range(k): fs.append((j*k+i,(j+1)*k+i,(j+1)*k+(i+1)%k,j*k+(i+1)%k))
+    poly(m,vs,fs)
 def tent(c,r,z0,z1,cols,k=10,r1=.05,bulge=.12):   # 천막: 색 조각이 번갈아
     for i in range(k):
         a0,a1=2*math.pi*i/k,2*math.pi*(i+1)/k;P=[]
@@ -268,7 +280,7 @@ def boulder(x,y,s=1,z=0,sd=0):   # 각지고 울퉁불퉁한 바위 두세 덩�
 def render(name,n,size=1024,tall=1.0):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
     for m,a in A.items():
-        me=bpy.data.meshes.new(m);me.from_pydata(a.v,[],a.f);me.update();o=bpy.data.objects.new(m,me);sc.collection.objects.link(o)
+        me=bpy.data.meshes.new(m);me.from_pydata(a.v,[],a.f);me.update();m[:2]=='rk' and me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));o=bpy.data.objects.new(m,me);sc.collection.objects.link(o)
         mt=bpy.data.materials.new(m);mt.use_nodes=True;b=next(x for x in mt.node_tree.nodes if x.type=='BSDF_PRINCIPLED')
         c=[v**2.2 for v in PAL[m]];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=.9;me.materials.append(mt)
     W=n*math.sqrt(2);cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.sensor_fit='HORIZONTAL';cam.ortho_scale=W*512/504;co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co

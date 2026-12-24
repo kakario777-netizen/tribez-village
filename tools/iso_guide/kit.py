@@ -223,15 +223,15 @@ def crag(c,r,h,m,sd,n=8):   # 큰 바위 한 덩이: 층마다 울퉁불퉁
     for t,z in L:
         for i in range(n): a=ph+2*math.pi*(i+.0)/n;q=r*t*sk[i]*U(.92,1.08);vs.append(c+V((q*math.cos(a),q*math.sin(a),h*z*U(.94,1.05))))
     poly(m,vs,[tuple(range(4*n,5*n))]+[(l*n+i,l*n+(i+1)%n,(l+1)*n+(i+1)%n,(l+1)*n+i) for l in range(4) for i in range(n)])
-def srock(x,y,z,r,h=.8,m='rk',sd=0,flat=.7):   # 매끈하고 둥글넓적한 바위 (금·면 없이 큰 덩어리)
-    random.seed(sd);U=random.uniform;n=16;a0=U(0,3);ax,ay=U(.9,1.15),U(.85,1.05);tx,ty=U(-.18,.18),U(-.18,.18);ph=[U(0,6) for _ in range(4)];vs=[];fs=[];k=2*n
-    e=lambda v:math.copysign(abs(v)**flat,v)
+def srock(x,y,z,r,h=.8,m='rk',sd=0,P=3.4):   # 매끈하고 뭉툭한 바위: 모서리가 둥근 상자꼴 + 큰 굴곡 (금 없음)
+    random.seed(sd);U=random.uniform;n=18;k=2*n;a0=U(0,3);ax,ay=U(.92,1.12),U(.85,1.02);tx,ty=U(-.16,.16),U(-.16,.16);ph=[U(0,6) for _ in range(4)];vs=[];fs=[]
+    R=Matrix.Rotation(U(-.28,.28),3,'X')@Matrix.Rotation(U(-.28,.28),3,'Y')
     for j in range(n+1):
         t=math.pi*j/n
         for i in range(k):
-            a=2*math.pi*i/k;X,Y,Z=e(math.sin(t))*e(math.cos(a)),e(math.sin(t))*e(math.sin(a)),e(math.cos(t))
-            w=1+.06*math.sin(2*a+ph[0]+t)+.05*math.sin(3*t+ph[1]+a)+.03*math.sin(5*a+ph[2]);X*=ax*w*(1-.12*Z);Y*=ay*w*(1-.12*Z);Z=Z*h*w+tx*X+ty*Y
-            vs.append((x+r*(X*math.cos(a0)-Y*math.sin(a0)),y+r*(X*math.sin(a0)+Y*math.cos(a0)),z+r*Z))
+            a=2*math.pi*i/k;d=V((math.sin(t)*math.cos(a),math.sin(t)*math.sin(a),math.cos(t)));g=(abs(d.x)**P+abs(d.y)**P+abs(d.z)**P)**(-1/P)
+            w=1+.05*math.sin(2.6*d.x+ph[0])+.05*math.sin(2.9*d.y+ph[1])+.04*math.sin(3.2*d.z+4*d.x*d.y+ph[2]);q=R@(d*g*w*.9);f=1-.13*q.z
+            X,Y,Z=q.x*ax*f,q.y*ay*f,q.z*h+tx*q.x+ty*q.y;vs.append((x+r*(X*math.cos(a0)-Y*math.sin(a0)),y+r*(X*math.sin(a0)+Y*math.cos(a0)),z+r*Z))
     for j in range(n):
         for i in range(k): fs.append((j*k+i,(j+1)*k+i,(j+1)*k+(i+1)%k,j*k+(i+1)%k))
     poly(m,vs,fs)

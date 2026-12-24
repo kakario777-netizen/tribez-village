@@ -261,13 +261,14 @@ def farm(crop,st):
                     h=.62*g+.05;cyl('leaf2',(x,y,.08),(x,y,.1+h),.025);[cyl('leaf' if q%2 else 'mel2',(x,y,.14+h*q/5),(x+.17*math.cos(q*2.1),y+.17*math.sin(q*2.1),.24+h*q/5),.03,.005,5) for q in range(5)]
                     if st==3: [ell('yellow',(x-.05*e,y-.05,.36+.13*e),(.04,0,.01),(0,.04,0),(0,0,.1),5) for e in(0,1)]
                 else:
-                    for q in range(5): a=q*1.257+k;ell('leaf' if q%2 else 'leaf2',(x+.13*math.cos(a),y+.13*math.sin(a),.13),(.08,0,.02),(0,.07,0),(0,0,.03),4)
+                    for q in range(5 if crop=='pumpkin' or st<3 else 2): a=q*1.257+k;ell('leaf' if q%2 else 'leaf2',(x+.13*math.cos(a),y+.13*math.sin(a),.13),(.08,0,.02),(0,.07,0),(0,0,.03),4)
                     if st==3:
                         if crop=='pumpkin':
                             for q in range(7): a=q*.9;ell('orange' if q%2 else 'orange2',(x+.055*math.cos(a),y+.055*math.sin(a),.2),(.08,0,0),(0,.08,0),(0,0,.105),5)
                             cyl('leaf2',(x,y,.28),(x+.02,y,.36),.022)
                         else:
-                            for q in range(10): a=q*.628;ell('mel' if q%2 else 'mel2',(x+.035*math.cos(a),y,.2+.035*math.sin(a)),(.1,0,0),(0,.17,0),(0,0,.1),5) if q%2==0 else ell('mel',(x+.05*math.cos(a),y,.2+.05*math.sin(a)),(.09,0,0),(0,.165,0),(0,0,.09),5)
+ell('mel2',(x,y,.21),(.13,0,0),(0,.19,0),(0,0,.12),7)
+                            for q in range(7): a=-.2+q*.55;ell('leaf2',(x+.036*math.cos(a),y,.21+.034*math.sin(a)),(.1*abs(math.cos(a))+.018,0,.0),(0,.183,0),(0,0,.092*abs(math.sin(a))+.018),6)
                     else: ball('yellow',(x,y,.2),.04,n=4)
     fence([(.08,.08),(1.92,.08)],.24);fence([(.08,.08),(.08,.78)],.24);fence([(.08,1.22),(.08,1.92)],.24);fence([(1.92,.08),(1.92,1.92),(.08,1.92)],.2);tuft(.04,.5);tuft(1.3,.03);rock(.05,1.85,.6)
 F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}

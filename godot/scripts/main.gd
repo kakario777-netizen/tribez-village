@@ -61,6 +61,7 @@ var zoom_min := 0.12
 var zoom_max := 2.4
 var shot_path := ""
 var shot_zoom := ""
+var life: Node2D
 var shot_ui := ""
 var shot_uiscale := 0.0
 var shot_ms := 0          # --shotms=N: 창을 띄운 뒤 N밀리초 지나서 찍기 (연출 확인용)
@@ -104,6 +105,8 @@ func _ready() -> void:
 	overlay = Overlay.new()
 	overlay.host = self
 	overlay.z_index = 18
+	life = load("res://scripts/village_life.gd").new()
+	add_child(life)
 	add_child(overlay)
 	_build_fog()
 	_build_clouds()
@@ -333,7 +336,7 @@ func _scatter_flora(quad: Mesh) -> void:
 		var pts: Array = []
 		for y in Data.n:
 			for x in Data.n:
-				if Data.tile(x, y) != sp[1] or _h01(x, y, 40 + si) > float(sp[2]):
+				if Data.tile(x, y) != sp[1] or _h01(x, y, 40 + si) > float(sp[2]) * _clump(x, y, si):
 					continue
 				var jx := (_h01(x, y, 60 + si) - 0.5) * Data.T * 0.7
 				var jy := (_h01(x, y, 80 + si) - 0.5) * Data.T * 0.7
@@ -352,6 +355,15 @@ func _scatter_flora(quad: Mesh) -> void:
 		mmi.multimesh = mm
 		mmi.texture = t
 		decal_layer.add_child(mmi)
+
+
+## 꽃이 모여 피게 하는 값 (0 = 거의 없음, 3 = 꽃밭)
+func _clump(x: int, y: int, k: int) -> float:
+	var fx := x / 5.0; var fy := y / 5.0
+	var ix := int(floor(fx)); var iy := int(floor(fy))
+	var u := smoothstep(0.0, 1.0, fx - ix); var v := smoothstep(0.0, 1.0, fy - iy)
+	var a := lerpf(lerpf(_h01(ix, iy, 140 + k % 3), _h01(ix + 1, iy, 140 + k % 3), u), lerpf(_h01(ix, iy + 1, 140 + k % 3), _h01(ix + 1, iy + 1, 140 + k % 3), u), v)
+	return 3.2 * smoothstep(0.52, 0.8, a) + 0.12
 
 
 ## 바위(^) 지형: 아래쪽 끝은 절벽 면, 옆은 바위 덩어리, 안쪽은 바위 바닥 + 가끔 바위 무더기
@@ -723,10 +735,10 @@ func _add_grade() -> void:
 	var sh := Shader.new()
 	sh.code = """shader_type canvas_item;
 uniform sampler2D scr : hint_screen_texture, filter_linear;
-uniform float sat = 1.14;
-uniform float con = 1.08;
-uniform vec3 cool = vec3(-0.035, 0.01, 0.05);
-uniform vec3 warm = vec3(0.05, 0.03, -0.035);
+uniform float sat = 1.03;
+uniform float con = 1.04;
+uniform vec3 cool = vec3(-0.02, 0.0, 0.03);
+uniform vec3 warm = vec3(0.035, 0.02, -0.015);
 void fragment(){
 	vec3 c = texture(scr, SCREEN_UV).rgb;
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -777,8 +789,6 @@ func building_tex(b: Dictionary) -> Texture2D:
 		if c != null:
 			return c
 	if id == "patch":
-		if Spr.tex("buildings/patch_iso_wheat_1") == null:
-			return Spr.tex("buildings/patch_empty")   # 작물 그림은 정마름모로 새로 뽑을 때까지 빈 밭
 		var crop: String = b["dealId"]
 		if crop == "" or not (b["state"] in ["deal", "ready"]):
 			return Spr.tex("buildings/patch_empty")
@@ -885,7 +895,9 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if "tree" in otype or "palm" in otype:
+	if otype in ["cave", "jamboa_house"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+		_place_footprint(s, t, x, y, w, h, dw)
+	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
 		var vis: float = OBST_VIS.get(otype, 1.0)
 		_place_on_ground(s, t, c, w * Data.T * vis, false)
@@ -1123,6 +1135,8 @@ func _rebuild_border() -> void:
 
 func _on_world_reset() -> void:
 	cancel_ghost()
+	life.reset()
+	sign_sprites.clear(); sign_sig = ""
 	_rebuild_objects()
 	_refresh_unlocked()
 	center_on_main()
@@ -1424,6 +1438,134 @@ func _update_npc(dt: float) -> void:
 	s.position = Vector2(Data.bx(float(npc["x"]), float(npc["y"])), Data.by(float(npc["x"]), float(npc["y"])))
 
 
+## 일터(또는 놀 곳) 둘레의 빈자리: 앞쪽(왼쪽 앞·오른쪽 앞)부터, 다른 건물·주민과 안 겹치게. 없으면 (-1,-1)
+func _spot_beside(x: int, y: int, w: int, h: int, who: Dictionary) -> Vector2:
+	var front: Array = []
+	var back: Array = []
+	for i in w * 2:
+		front.append(Vector2(x + 0.25 + 0.5 * i, y + h + 0.32)); back.append(Vector2(x + 0.25 + 0.5 * i, y - 0.32))
+	for i in h * 2:
+		front.append(Vector2(x + w + 0.32, y + 0.25 + 0.5 * i)); back.append(Vector2(x - 0.32, y + 0.25 + 0.5 * i))
+	for group in [front, back]:
+		var best := Vector2(-1, -1)
+		var bd := 1e9
+		for p in group:
+			var tx := int(floor(p.x)); var ty := int(floor(p.y))
+			if not Data.walkable(Data.tile(tx, ty)) or _blocked(tx, ty, -1):
+				continue
+			var taken := false
+			for o in walkers:
+				if o != who and (Vector2(o["x"], o["y"]).distance_to(p) < 0.42 or Vector2(o.get("spot", Vector2(-9, -9))).distance_to(p) < 0.42):
+					taken = true; break
+			if taken:
+				continue
+			var d := Vector2(who["x"], who["y"]).distance_to(p)
+			if d < bd:
+				bd = d; best = p
+		if best.x >= 0.0:
+			return best
+	return Vector2(-1, -1)
+
+
+func _path_to_spot(w: Dictionary, sp: Vector2) -> Array:
+	if sp.x < 0.0:
+		return []
+	var gx := int(floor(sp.x)); var gy := int(floor(sp.y))
+	var p := _find_path(int(w["x"]), int(w["y"]), func(a, b): return a == gx and b == gy, -1)
+	if not p.is_empty():
+		if p.size() > 1:
+			p.pop_front()
+			p.pop_back()
+		else:
+			p.clear()
+		p.append(sp - Vector2(0.5, 0.5))   # 마지막은 칸 가운데가 아니라 정한 자리
+	return p
+
+
+func _free_near(x: int, y: int) -> Vector2:
+	for r in range(1, 7):
+		for dy in range(r, -r - 1, -1):
+			for dx in range(r, -r - 1, -1):
+				if maxi(absi(dx), absi(dy)) == r and Data.walkable(Data.tile(x + dx, y + dy)) and not _blocked(x + dx, y + dy, -1):
+					return Vector2(x + dx + 0.5, y + dy + 0.5)
+	return Vector2(-1, -1)
+
+
+const LEISURE := {"bonfire": "smile", "bench": "smile", "flowerbed": "smile", "pretty_bush": "smile", "cauldron": "food", "cafeteria": "food", "ancient_bar": "food", "theater": "star", "trading_post": "coin"}
+
+
+## 쉬는 주민: 모닥불·주점 같은 곳에 놀러 가거나, 다른 주민에게 가서 수다
+func _plan_leisure(w: Dictionary) -> bool:
+	var r := randf()
+	if r < 0.4:
+		var places: Array = []
+		for b in Game.buildings:
+			if LEISURE.has(b["type"]) and int(b["level"]) >= 1 and absf(float(b["x"]) - w["x"]) + absf(float(b["y"]) - w["y"]) < 16.0:
+				places.append(b)
+		if places.is_empty():
+			return false
+		var b: Dictionary = places[randi() % places.size()]
+		var d := Game.bdef(b)
+		var sp := _spot_beside(int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"]), w)
+		var p := _path_to_spot(w, sp)
+		if p.is_empty() or p.size() > 22:
+			return false
+		w["path"] = p; w["spot"] = sp; w["visit"] = LEISURE[b["type"]]
+		w["look"] = Vector2(int(b["x"]) + int(d["w"]) / 2.0, int(b["y"]) + int(d["h"]) / 2.0)
+		return true
+	if r < 0.75:
+		for o in walkers:
+			if o == w or int(o["job"]) >= 0 or not o["path"].is_empty() or o.get("visit", "") == "chat":
+				continue
+			var od := Vector2(o["x"], o["y"])
+			if od.distance_to(Vector2(w["x"], w["y"])) > 9.0:
+				continue
+			for off in [Vector2(0.7, -0.7), Vector2(-0.7, 0.7)]:   # 화면에서 바로 왼쪽·오른쪽 옆
+				var sp: Vector2 = od + off
+				if not Data.walkable(Data.tile(int(sp.x), int(sp.y))) or _blocked(int(sp.x), int(sp.y), -1):
+					continue
+				var p := _path_to_spot(w, sp)
+				if p.is_empty() or p.size() > 14:
+					continue
+				w["path"] = p; w["spot"] = sp; w["visit"] = "chat"; w["friend"] = o; w["look"] = od
+				o["wait"] = 14.0
+				return true
+	return false
+
+
+func _arrive_leisure(w: Dictionary) -> void:
+	w["spot"] = Vector2(-9, -9)
+	var v: String = w.get("visit", "")
+	if v == "":
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	var stay := 6.0 + randf() * 4.0
+	w["wait"] = stay
+	_face(w, w["look"])
+	if v == "chat":
+		var o: Dictionary = w["friend"]
+		var ic: String = ["smile", "food", "star", "smile"][randi() % 4]
+		w["emote"] = ic; w["emote_from"] = now + 0.3; w["emote_until"] = now + stay * 0.45
+		if int(o["job"]) < 0 and o["path"].is_empty():
+			_face(o, Vector2(w["x"], w["y"]))
+			o["wait"] = stay
+			o["emote"] = "smile"; o["emote_from"] = now + stay * 0.5; o["emote_until"] = now + stay * 0.95
+	else:
+		w["emote"] = v; w["emote_from"] = now + 0.8; w["emote_until"] = now + stay * 0.7
+
+
+func _face(w: Dictionary, at: Vector2) -> void:
+	var dx: float = at.x - float(w["x"]); var dy: float = at.y - float(w["y"])
+	w["left"] = (dx - dy) < 0
+	w["back"] = (dx + dy) < -0.4
+
+
+## 축하할 때 주민들이 폴짝폴짝
+var cheer_until := 0.0
+func cheer(sec: float = 3.0) -> void:
+	cheer_until = Time.get_ticks_msec() / 1000.0 + sec
+
+
 # ================================================================ 주민 (한가하면 산책, 일이 생기면 그 자리로 가서 일함)
 func _new_walker(x: float, y: float, seed: int) -> Dictionary:
 	var s := Sprite2D.new()
@@ -1552,12 +1694,22 @@ func _update_walkers(dt: float) -> void:
 						bd = dd; best = w
 			if best.is_empty():
 				break
-			best["job"] = j["uid"]; best["at_job"] = false; best["arrived"] = false
+			best["job"] = j["uid"]; best["at_job"] = false; best["arrived"] = false; best["visit"] = ""
+			best["emote_until"] = 0.0
 			var jj: Dictionary = j
-			best["path"] = _find_path(int(best["x"]), int(best["y"]), func(gx, gy): return _near(jj, gx, gy), int(j["uid"]))
-			if best["path"].is_empty():
-				# 길이 없으면 일터 옆으로 옮겨 바로 시작
-				best["x"] = j["x"] + j["w"] + 0.5; best["y"] = j["y"] + j["h"] * 0.5; best["at_job"] = true
+			if j.get("explore", false):
+				best["spot"] = Vector2(-1, -1)
+				best["path"] = _find_path(int(best["x"]), int(best["y"]), func(gx, gy): return _near(jj, gx, gy), int(j["uid"]))
+				if best["path"].is_empty():
+					best["at_job"] = true
+			else:
+				var sp := _spot_beside(int(j["x"]), int(j["y"]), int(j["w"]), int(j["h"]), best)
+				best["spot"] = sp
+				best["path"] = _path_to_spot(best, sp)
+				if best["path"].is_empty():   # 길이 막혔으면 일터 옆 빈자리로 옮겨 바로 시작
+					if sp.x >= 0.0:
+						best["x"] = sp.x; best["y"] = sp.y
+					best["at_job"] = true
 			have += 1
 	# 걷기
 	for w in walkers:
@@ -1569,11 +1721,13 @@ func _update_walkers(dt: float) -> void:
 			var dy: float = ny - w["y"]
 			var dist := sqrt(dx * dx + dy * dy)
 			# 평소엔 아주 느긋하게, 일이 생기면 부랴부랴 달려감
-			var spd: float = w["speed"] * (3.2 if int(w["job"]) >= 0 else 0.33)
+			var spd: float = w["speed"] * (3.2 if int(w["job"]) >= 0 else 0.55)
 			if dist < 0.04:
 				path.pop_front()
 				if path.is_empty() and int(w["job"]) >= 0:
 					w["at_job"] = true
+				elif path.is_empty():
+					_arrive_leisure(w)
 			else:
 				var step: float = min(dist, spd * dt)
 				w["x"] = w["x"] + dx / dist * step
@@ -1582,26 +1736,21 @@ func _update_walkers(dt: float) -> void:
 				w["back"] = (dx + dy) < -0.01
 				w["phase"] = fmod(w["phase"] + dt * (14.0 if int(w["job"]) >= 0 else 5.0), TAU)
 			continue
+		if _blocked(int(w["x"]), int(w["y"]), -1):   # 서 있던 자리에 건물이 생김 → 가까운 빈자리로 비켜섬
+			var fr2 := _free_near(int(w["x"]), int(w["y"]))
+			if fr2.x >= 0.0:
+				w["x"] = fr2.x; w["y"] = fr2.y
 		if int(w["job"]) >= 0:
 			if w["at_job"] and not w["arrived"]:
 				w["arrived"] = true
-				# 그림 밑동 바로 옆에 붙어 서기
-				var jb: Dictionary = {}
-				for jq in jobs:
-					if int(jq["uid"]) == int(w["job"]):
-						jb = jq
-				if not jb.is_empty() and not jb.get("explore", false):
-					var jx := float(jb["x"]); var jy := float(jb["y"])
-					var jw := float(jb.get("w", 1)); var jh := float(jb.get("h", 1))
-					if float(w["x"]) < jx:
-						w["x"] = jx - 0.12
-					elif float(w["x"]) > jx + jw:
-						w["x"] = jx + jw + 0.12
-					w["y"] = jy + jh - 0.05 if float(w["y"]) < jy + jh + 0.5 else jy + jh + 0.35
 				Game.arrive(int(w["job"]))
 			continue
 		if w["wait"] > 0:
 			w["wait"] = w["wait"] - dt
+			continue
+		w["visit"] = ""
+		if _plan_leisure(w):
+			w["wait"] = 1.0
 			continue
 		for k in 25:
 			var tx := randi_range(area.position.x, area.end.x - 1)
@@ -1614,7 +1763,7 @@ func _update_walkers(dt: float) -> void:
 			if not p.is_empty() and p.size() <= 9:
 				w["path"] = p
 				break
-		w["wait"] = 3.0 + randf() * 6.0     # 한참 멈춰 서 있다가 다시 어슬렁
+		w["wait"] = 1.5 + randf() * 3.5     # 잠깐 멈춰 서 있다가 다시 어슬렁
 	# 그림
 	var now := Time.get_ticks_msec() / 1000.0
 	for w in walkers:
@@ -1647,6 +1796,8 @@ func _update_walkers(dt: float) -> void:
 		s.flip_h = w["left"]
 		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 		s.position = Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]) + 3.0)
+		if now < cheer_until:
+			s.offset.y -= absf(sin(now * 9.0 + float(w["seed"]))) * 9.0 / k
 
 
 ## 일터에 맞는 일하는 동작 (픽셀랩 주민 동작 10가지)
@@ -1764,6 +1915,7 @@ func draw_overlay(c: CanvasItem) -> void:
 	var view := _view_rect().grow(120)
 	var now := Time.get_ticks_msec() / 1000.0
 	_draw_pointer(c, now)
+	var marks: Array = []
 	for b in Game.buildings:
 		var d := Game.bdef(b)
 		var top := _sprite_top(b_sprites.get(int(b["uid"])), _top_of(int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"])))
@@ -1771,15 +1923,14 @@ func draw_overlay(c: CanvasItem) -> void:
 			continue
 		match b["state"]:
 			"construct", "upgrade", "deal":
-				_draw_progress(c, top, float(b["jobStart"]), float(b["jobEnd"]))
+				marks.append([top, "time", b])
 			"ready":
-				var dl := Game.current_deal(b)
-				_draw_bubble(c, top, "id:" + str(dl.get("id", "")) + "|" + str(dl.get("emoji", "✅")), now)
+				marks.append([top, "bubble", _deal_icon(Game.current_deal(b))])
 			_:
 				if Game.wish_ready(b):
-					_draw_bubble(c, top, Game.WISHES[b["type"]][2], now)
+					marks.append([top, "bubble", "ui/icon_food"])
 				elif Game.tax_ready(b):
-					_draw_bubble(c, top, "🪙", now)
+					marks.append([top, "bubble", "ui/icon_coin"])
 	for o in Game.obstacles.values():
 		if o["state"] != "work":
 			continue
@@ -1788,7 +1939,27 @@ func draw_overlay(c: CanvasItem) -> void:
 		var cy := int(o["y"]) + int(d["h"]) / 2.0
 		var p := Vector2(Data.bx(cx, cy), Data.by(cx, cy) - 44.0 * int(d["w"]))
 		if view.has_point(p):
-			_draw_progress(c, p, float(o["jobStart"]), float(o["jobEnd"]))
+			marks.append([p, "time", o])
+	# 앞쪽 것부터 자리를 잡고, 겹치면 위로 밀어 올림
+	marks.sort_custom(func(a, b): return a[0].y > b[0].y)
+	var k := _overlay_px() / cam.zoom.x
+	var used: Array = []
+	for mk in marks:
+		var sz := (Vector2(66, 26) if mk[1] == "time" else Vector2(34, 46)) * k
+		var at: Vector2 = mk[0]
+		for n in 10:
+			var r := Rect2(at.x - sz.x / 2.0, at.y - sz.y, sz.x, sz.y)
+			var hit := false
+			for ur in used:
+				if ur.intersects(r):
+					at.y = ur.position.y - 1.0; hit = true
+			if not hit:
+				break
+		used.append(Rect2(at.x - sz.x / 2.0, at.y - sz.y, sz.x, sz.y))
+		if mk[1] == "time":
+			_draw_progress(c, at, float(mk[2]["jobStart"]), float(mk[2]["jobEnd"]))
+		else:
+			_draw_bubble(c, at, mk[2], now)
 	_draw_territory_signs(c, view)
 	_draw_floaters(c, now)
 	if not ghost.is_empty():
@@ -1796,80 +1967,133 @@ func draw_overlay(c: CanvasItem) -> void:
 	_draw_hold(c)
 
 
-## 구름 위 표지판: 탐험 가능한(맞닿은) 영토 이름 + 탐험 중이면 진행바
+## 새 땅 팻말: 그 땅의 빈 칸에 심어 둔 진짜 물체 (나무 뒤로 가면 가려지고, 확대하면 같이 커짐)
+var sign_sprites: Dictionary = {}
+var sign_sig := ""
+func _sync_signs() -> void:
+	var ids := PackedStringArray()
+	for t in sign_territories:
+		if not Game.territory_open(t):
+			ids.append(str(t["id"]))
+	var sig := ",".join(ids) + "|" + str(Game.explore.get("tid", ""))
+	if sig == sign_sig:
+		return
+	sign_sig = sig
+	for k in sign_sprites.keys():
+		if is_instance_valid(sign_sprites[k]):
+			sign_sprites[k].queue_free()
+	sign_sprites.clear()
+	for t in sign_territories:
+		if Game.territory_open(t):
+			continue
+		var ex: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
+		var tex := Spr.tex("ui/sign_explore" if ex else "ui/sign_plus")
+		if tex == null:
+			continue
+		var at := _sign_tile(t)
+		var s := Sprite2D.new()
+		_place_sprite(s, tex, Vector2(Data.bx(at.x + 0.5, at.y + 0.5), Data.by(at.x + 0.5, at.y + 0.5) + 8.0), 40.0)
+		_chunk_for(at.x, at.y).add_child(s)
+		sign_sprites[t["id"]] = s
+		for dy in range(-1, 3):   # 팻말을 가리는 장식 나무는 비켜 줌
+			for dx in range(-1, 3):
+				var fk := Vector2i(at.x + dx, at.y + dy)
+				if forest_decor.has(fk) and is_instance_valid(forest_decor[fk]):
+					forest_decor[fk].visible = false
+
+
+func _sign_tile(t: Dictionary) -> Vector2i:
+	var a: Rect2i = t["area"]
+	var mid := Vector2(a.position) + Vector2(a.size) / 2.0
+	var best := Vector2i(mid)
+	var bs := 1e9
+	for y in range(a.position.y, a.end.y):
+		for x in range(a.position.x, a.end.x):
+			if not Data.buildable(Data.tile(x, y)) or Game.is_unlocked(x, y) or not Game.obstacle_at(x, y).is_empty():
+				continue
+			var gap := 99.0   # 연 땅까지 거리
+			for o in Game.areas:
+				var r: Rect2i = o
+				var dx := maxi(maxi(r.position.x - x, x - r.end.x + 1), 0)
+				var dy := maxi(maxi(r.position.y - y, y - r.end.y + 1), 0)
+				gap = minf(gap, maxf(dx, dy))
+			var sc := absf(gap - 2.0) * 1.5 + Vector2(x, y).distance_to(mid) * 0.35
+			for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2)]:
+				if not Game.obstacle_at(x + d.x, y + d.y).is_empty():
+					sc += 4.0
+			if sc < bs:
+				bs = sc; best = Vector2i(x, y)
+	return best
+
+
 func _draw_territory_signs(c: CanvasItem, view: Rect2) -> void:
 	if cam.zoom.x < 0.3:
 		return
 	for t in sign_territories:
-		if Game.territory_open(t):
-			continue
-		var a: Rect2i = t["area"]
-		var cx := a.position.x + a.size.x / 2.0
-		var cy := a.position.y + a.size.y / 2.0
-		var p := Vector2(Data.bx(cx, cy), Data.by(cx, cy))
-		if not view.grow(200).has_point(p):
+		var s: Sprite2D = sign_sprites.get(t["id"])
+		if s == null or not is_instance_valid(s) or not view.grow(100).has_point(s.position):
 			continue
 		var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
-		# 원작처럼 주황 나무 팻말에 흰 + (탐험 중이면 살짝 어둡게)
-		_scl(c, p, 0.8)
-		var tex := Spr.tex("ui/sign_explore" if exploring else "ui/sign_plus")
-		var sw := 44.0
-		if tex != null:
-			var sh := sw * float(tex.get_height()) / float(tex.get_width())
-			c.draw_texture_rect(tex, Rect2(p.x - sw / 2, p.y - sh + 8, sw, sh), false)
-		var name_: String = ("탐험 중 · " if exploring else "") + str(t["name"])
-		c.draw_string_outline(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, 5, Color(0.1, 0.07, 0.03, 0.85))
-		c.draw_string(font, Vector2(p.x - 120, p.y + 26), name_, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, Color8(250, 240, 214))
-		if exploring:
-			_draw_progress_raw(c, Vector2(p.x, p.y - 84), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
+		_scl(c, s.position, 0.62)
+		var name_ := str(t["name"])
+		var tw := font.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 22.0
+		_plate(c, Rect2(s.position.x - tw / 2.0, s.position.y + 3, tw, 24))
+		_plate_text(c, name_, Vector2(s.position.x, s.position.y + 20.5), 16, Color8(255, 240, 208))
 		_unscl(c)
+		if exploring:
+			_draw_progress(c, s.position + Vector2(0, -56), float(Game.explore["jobStart"]), float(Game.explore["jobEnd"]))
+
+
+## 나무 판 (자원 칸·창 테두리와 같은 갈색 나무 + 밝은 테)
+var _plate_sb: StyleBoxFlat
+func _plate(c: CanvasItem, r: Rect2) -> void:
+	if _plate_sb == null:
+		_plate_sb = StyleBoxFlat.new()
+		_plate_sb.bg_color = Color8(92, 54, 34)
+		_plate_sb.border_color = Color8(214, 142, 72)
+		_plate_sb.set_border_width_all(2)
+		_plate_sb.set_corner_radius_all(7)
+		_plate_sb.shadow_color = Color(0.16, 0.08, 0.03, 0.55)
+		_plate_sb.shadow_size = 2
+	c.draw_style_box(_plate_sb, r)
+
+
+func _plate_text(c: CanvasItem, t: String, base: Vector2, size: int, col: Color) -> void:
+	var p := Vector2(base.x - 100, base.y)
+	c.draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_CENTER, 200, size, 3, Color8(52, 28, 14))
+	c.draw_string(font, p, t, HORIZONTAL_ALIGNMENT_CENTER, 200, size, col)
 
 
 func _draw_progress(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
 	_scl(c, at)
-	_draw_progress_raw(c, at, start, end)
+	var W := 66.0; var H := 26.0
+	var r := Rect2(at.x - W / 2, at.y - H, W, H)
+	_plate(c, r)
+	var label := ""
+	var p := 0.0
+	if start < 0.0:   # 일꾼이 오는 중
+		label = "가는 중" + ".".repeat(1 + int(Time.get_ticks_msec() / 400) % 3)
+	else:
+		p = clamp((Game.clock - start) / max(0.001, end - start), 0.0, 1.0)
+		label = Data.fmt_time(end - Game.clock)
+	_plate_text(c, label, Vector2(at.x, r.position.y + 14.5), 13, Color8(255, 240, 208))
+	var bar := Rect2(r.position.x + 6, r.end.y - 9, W - 12, 5)
+	c.draw_rect(bar, Color8(50, 28, 16))
+	if p > 0.0:
+		c.draw_rect(Rect2(bar.position, Vector2(bar.size.x * p, bar.size.y)), Color8(142, 206, 74))
+		c.draw_rect(Rect2(bar.position, Vector2(bar.size.x * p, 2)), Color8(196, 236, 128))
 	_unscl(c)
 
 
-func _draw_progress_raw(c: CanvasItem, at: Vector2, start: float, end: float) -> void:
-	if start < 0.0:
-		_draw_waiting(c, at)
-		return
-	var p: float = clamp((Game.clock - start) / max(0.001, end - start), 0.0, 1.0)
-	var bw := 54.0
-	var bh := 9.0
-	var r := Rect2(at.x - bw / 2, at.y - bh, bw, bh)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.12, 0.08, 0.05)
-	sb.border_color = Color(0.27, 0.16, 0.08)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(5)
-	c.draw_style_box(sb, r.grow(1))
-	if p > 0.02:
-		var fill := StyleBoxFlat.new()
-		fill.bg_color = Color(0.47, 0.8, 0.24)
-		fill.set_corner_radius_all(4)
-		c.draw_style_box(fill, Rect2(r.position, Vector2(bw * p, bh)))
-	var label := Data.fmt_time(end - Game.clock)
-	c.draw_string_outline(font, Vector2(at.x - 50, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 100, 16, 4, Color(0.2, 0.12, 0.04))
-	c.draw_string(font, Vector2(at.x - 50, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 100, 16, Color.WHITE)
-
-
-## 주민이 오는 중: 빈 진행바 + 달리는 표시
-func _draw_waiting(c: CanvasItem, at: Vector2) -> void:
-	var bw := 54.0
-	var bh := 9.0
-	var r := Rect2(at.x - bw / 2, at.y - bh, bw, bh)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.12, 0.08, 0.05)
-	sb.border_color = Color(0.27, 0.16, 0.08)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(5)
-	c.draw_style_box(sb, r.grow(1))
-	var dots := ".".repeat(1 + int(Time.get_ticks_msec() / 400) % 3)
-	var label := "일꾼 오는 중" + dots
-	c.draw_string_outline(font, Vector2(at.x - 70, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 140, 16, 4, Color(0.2, 0.12, 0.04))
-	c.draw_string(font, Vector2(at.x - 70, at.y - bh - 5), label, HORIZONTAL_ALIGNMENT_CENTER, 140, 16, Color(1, 0.93, 0.6))
+## 거래가 끝났을 때 말풍선에 넣을 그림: 작물 그림, 없으면 받는 자원
+func _deal_icon(dl: Dictionary) -> String:
+	if Spr.tex("items/crop_" + str(dl.get("id", ""))) != null:
+		return "items/crop_" + str(dl["id"])
+	for key in dl.get("reward", {}).keys():
+		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "gems": "gem"}.get(str(key), "")
+		if n != "":
+			return "ui/icon_" + n
+	return "ui/icon_star"
 
 
 ## 멀리 볼 때는 주민을 안 움직이니 기다리는 일은 바로 시작
@@ -1881,11 +2105,12 @@ func _auto_arrive() -> void:
 
 
 ## 건물 위 표시는 확대·축소와 상관없이 화면에서 늘 같은 크기
-const OVERLAY_PX := 2.0
+func _overlay_px() -> float:
+	return clampf(1.25 + 0.28 * cam.zoom.x, 1.4, 1.95)
 
 
 func _scl(c: CanvasItem, at: Vector2, mul: float = 1.0) -> void:
-	var k := OVERLAY_PX * mul / cam.zoom.x
+	var k := _overlay_px() * mul / cam.zoom.x
 	c.draw_set_transform(at * (1.0 - k), 0.0, Vector2(k, k))
 
 
@@ -1909,19 +2134,9 @@ func _draw_bubble_raw(c: CanvasItem, at: Vector2, icon: String, now: float) -> v
 	var r := Rect2(at.x - sw / 2, at.y - sh - 4 + bob, sw, sh)
 	if sh_t != null:
 		c.draw_texture_rect(sh_t, r, false)
-	var it: Texture2D = null
-	var em := icon
-	if icon == "🪙":
-		it = Spr.tex("ui/icon_coin")
-	elif icon.begins_with("id:"):
-		var parts := icon.substr(3).split("|")
-		em = parts[1] if parts.size() > 1 else "✅"
-		it = Spr.tex("items/crop_" + parts[0])
-	var ir := Rect2(r.position.x + sw * 0.16, r.position.y + sh * 0.14, sw * 0.68, sw * 0.68)
+	var it := Spr.tex(icon)
 	if it != null:
-		c.draw_texture_rect(it, ir, false)
-	else:
-		c.draw_string(font, Vector2(ir.position.x, ir.position.y + ir.size.y * 0.8), em, HORIZONTAL_ALIGNMENT_CENTER, ir.size.x, 18)
+		c.draw_texture_rect(it, Rect2(r.position.x + sw * 0.16, r.position.y + sh * 0.14, sw * 0.68, sw * 0.68), false)
 
 
 ## 칸 하나를 마름모로 칠함 (m: 안쪽 여백, 칸 비율)
@@ -2371,6 +2586,8 @@ func _process(delta: float) -> void:
 		Game.save_game()
 	_refresh_unlocked()
 	_sync_buildings()
+	if frame % 15 == 0:
+		_sync_signs()
 	var z := cam.zoom.x
 	var far := z < OVERVIEW_ZOOM
 	overview.visible = false   # 멀리 보기 그림은 옛 비스듬한 판 기준이라 2D 개편 동안 끔

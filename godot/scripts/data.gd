@@ -261,6 +261,6 @@ func fmt_res(r: Dictionary) -> String:
 		return "무료"
 	var parts := PackedStringArray()
 	for k in r.keys():
-		var e: String = res_by_id[k]["emoji"] if res_by_id.has(k) else str(k)
-		parts.append("%s%s" % [e, fmt_num(int(r[k]))])
-	return "  ".join(parts)
+		var e: String = res_by_id[k]["name"] if res_by_id.has(k) else str(k)
+		parts.append("%s %s" % [e, fmt_num(int(r[k]))])
+	return ", ".join(parts)

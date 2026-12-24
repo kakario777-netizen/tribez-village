@@ -10,7 +10,7 @@ for i in range(1, 5): B[f'ancient_bar_{i}'] = f't4_ancient_bar_{i}_a'; B[f'chick
 B['ancient_bar'] = B['ancient_bar_1']; B['chicken_lair'] = B['chicken_lair_1']
 for c in ('watermelon', 'pumpkin', 'corn', 'wheat'):
     for i in (1, 2, 3): B[f'patch_{c}_{i}'] = f't4_patch_{c}_{i}_a'
-if glob.glob(OUT + 't4_patch_watermelon_3_c/*.png'): B['patch_watermelon_3'] = 't4_patch_watermelon_3_c'
+if glob.glob(OUT + 't5_patch_watermelon_3_c/*.png'): B['patch_watermelon_3'] = 't5_patch_watermelon_3_c'
 O = {'cave': 't4_cave_b', 'jamboa_house': 't4_jamboa_house_b'}
 P = ['banner', 'butterfly', 'butterfly_blue', 'garden_1', 'garden_2', 'lamp', 'seat', 'fence']
 def src(n): return Image.open(sorted(glob.glob(OUT + n + '/*.png'))[0]).convert('RGBA')

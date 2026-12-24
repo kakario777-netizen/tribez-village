@@ -714,7 +714,7 @@ func grant_wish(b: Dictionary) -> void:
 	pay(w[0]); give(w[1])
 	b["wishAt"] = clock + randf_range(120.0, 420.0)
 	Snd.play("coins")
-	message.emit("%s 손님 소원 들어줌! %s" % [w[2], Data.fmt_res(w[1])])
+	message.emit("손님 소원을 들어줬어요! %s" % [Data.fmt_res(w[1])])
 	_event("wish", b["type"])
 
 
@@ -841,7 +841,7 @@ func tick(game_seconds: float) -> void:
 					if def["tax"].size() > 0:
 						b["taxAt"] = min(float(b["taxAt"]), clock + float(def["tax"][int(b["level"]) - 1]["time"]))
 					Snd.play("reward")
-					message.emit("%s %s %d레벨!" % [def["emoji"], def["name"], int(b["level"])])
+					message.emit("%s %d레벨!" % [def["name"], int(b["level"])])
 					_event("upgrade", b["type"])
 				"deal":
 					b["state"] = "ready"; b["jobWorkers"] = 0
@@ -863,7 +863,7 @@ func tick(game_seconds: float) -> void:
 		give(rw)
 		reward_fx.emit(float(o["x"]) + int(d["w"]) / 2.0, float(o["y"]) + int(d["h"]) / 2.0, rw)
 		Snd.play("rustle" if d["persistent"] else "pop", -2.0)
-		message.emit("%s %s" % [d["emoji"], Data.fmt_res(rw)])
+		message.emit("%s 받았어요" % [Data.fmt_res(rw)])
 		if bool(o.get("chicken", false)):
 			_event("chicken", "murlod")
 		if d["spawn"] is Array and d["spawn"].size() >= 3:
@@ -912,7 +912,7 @@ func _event(type: String, target: String, deal: String = "") -> void:
 				if hit and randf() < float(s["chance"]):
 					prog[i] = int(prog[i]) + 1
 					var it: Dictionary = Data.items.get(s["target"], {})
-					message.emit("%s %s 찾았어요! (%d/%d)" % [it.get("emoji", "🎁"), it.get("name", s["target"]), int(prog[i]), int(s["count"])])
+					message.emit("%s 찾았어요! (%d/%d)" % [it.get("name", s["target"]), int(prog[i]), int(s["count"])])
 					Snd.play("pop")
 				continue
 			if s["type"] != type: continue

@@ -19,7 +19,7 @@ const PILL_EDGE := Color8(40, 24, 10)
 const GREEN_TXT := Color8(62, 132, 30)
 const GREEN_LIGHT := Color8(160, 236, 100)
 const RED_TXT := Color8(196, 56, 36)
-const OUTLINE := Color8(28, 18, 8)
+const OUTLINE := Color8(52, 28, 14)
 
 
 static func box(bg: Color, edge: Color, radius: int = 16, border: int = 3, pad: int = 12) -> StyleBoxFlat:
@@ -79,7 +79,7 @@ static func parchment(_radius: int = 18) -> StyleBox:
 
 ## 퀘스트 창 바탕 (테두리 없이 옅게)
 static func blue_panel(_radius: int = 18) -> StyleBox:
-	return box2("win_blue", 22, 22, 22, 22, 26, 18, 26, 20)
+	return box2("win_info", 24, 24, 24, 24, 26, 18, 26, 20)
 
 
 ## 베이지 말풍선 (글씨는 INK_DARK)
@@ -128,10 +128,7 @@ static func res_box() -> StyleBox:
 
 
 static func pill_box() -> StyleBox:
-	var sb := tex_box("pill", 16, 10)
-	sb.content_margin_top = 2
-	sb.content_margin_bottom = 2
-	return sb
+	return box2("nameplate", 14, 12, 14, 12, 14, 3, 14, 3)
 
 
 static func icon(name: String, size: int = 32) -> TextureRect:
@@ -189,7 +186,7 @@ static func label(t: String, size: int = 20, color: Color = INK, wrap: bool = fa
 	return l
 
 
-static func shadow_label(t: String, size: int = 20, color: Color = Color.WHITE) -> Label:
+static func shadow_label(t: String, size: int = 20, color: Color = Color8(255, 243, 216)) -> Label:
 	var l := label(t, size, color)
 	l.add_theme_color_override("font_outline_color", OUTLINE)
 	l.add_theme_constant_override("outline_size", 6)
@@ -401,9 +398,7 @@ static func tex_button2(name: String, cb: Callable, w: float, h: float) -> Textu
 
 ## 창 제목: 원작처럼 창 위쪽에 굵은 이름만 (흰 글씨 + 진한 외곽선)
 static func banner(t: String, size: int = 30) -> Control:
-	var l := label(t, size, Color.WHITE)
-	l.add_theme_color_override("font_outline_color", Color8(92, 52, 18))
-	l.add_theme_constant_override("outline_size", 10)
+	var l := label(t, size, INK)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 

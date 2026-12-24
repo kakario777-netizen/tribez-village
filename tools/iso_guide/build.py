@@ -266,9 +266,7 @@ def farm(crop,st):
                         if crop=='pumpkin':
                             for q in range(7): a=q*.9;ell('orange' if q%2 else 'orange2',(x+.055*math.cos(a),y+.055*math.sin(a),.2),(.08,0,0),(0,.08,0),(0,0,.105),5)
                             cyl('leaf2',(x,y,.28),(x+.02,y,.36),.022)
-                        else:
-ell('mel2',(x,y,.21),(.13,0,0),(0,.19,0),(0,0,.12),7)
-                            for q in range(7): a=-.2+q*.55;ell('leaf2',(x+.036*math.cos(a),y,.21+.034*math.sin(a)),(.1*abs(math.cos(a))+.018,0,.0),(0,.183,0),(0,0,.092*abs(math.sin(a))+.018),6)
+                        else: ell('mel2',(x,y,.21),(.13,0,0),(0,.19,0),(0,0,.12),7);[ell('leaf2',(x+.036*math.cos(a),y,.21+.034*math.sin(a)),(.1*abs(math.cos(a))+.018,0,.0),(0,.183,0),(0,0,.092*abs(math.sin(a))+.018),6) for a in [-.2+q*.55 for q in range(7)]]
                     else: ball('yellow',(x,y,.2),.04,n=4)
     fence([(.08,.08),(1.92,.08)],.24);fence([(.08,.08),(.08,.78)],.24);fence([(.08,1.22),(.08,1.92)],.24);fence([(1.92,.08),(1.92,1.92),(.08,1.92)],.2);tuft(.04,.5);tuft(1.3,.03);rock(.05,1.85,.6)
 F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}

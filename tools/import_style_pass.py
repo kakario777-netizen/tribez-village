@@ -4,7 +4,7 @@ import sys, os, glob, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image
 D = 'godot/assets/sprites2d/'
-PICK = {'obstacles/bush': 'bush_a', 'obstacles/berry_bush': 'berry_bush_b', 'obstacles/stump': 'stump_a', 'obstacles/grass': 'grass_b',
+PICK = {'obstacles/bush': 'bush_a', 'obstacles/berry_bush': 'berry_bush_b', 'obstacles/berry_bush_empty': 'bush_b', 'obstacles/stump': 'stump_a', 'obstacles/grass': 'grass_b',
         'obstacles/chest': 'chest_a', 'obstacles/chest_jamboa': 'chest_jamboa_a', 'obstacles/jamboa_ruin': 'jamboa_ruin_a',
         'obstacles/airplane': 'airplane_a', 'obstacles/murlod_hut': 'murlod_hut_a', 'deco/flowers_1': 'flowers_1_b', 'deco/flowers_2': 'flowers_2_a',
         'deco/flowers_3': 'flowers_3_a', 'deco/forest_clump_1': 'forest_clump_1_a', 'deco/forest_clump_2': 'forest_clump_2_a', 'deco/forest_clump_3': 'forest_clump_3_a'}
@@ -40,5 +40,5 @@ for n, v in (('bench', 's2_bench_a'), ('bonfire', 's2_bonfire_b'), ('cauldron', 
     im = clean(v); x0, y0, x1, y1 = im.getbbox(); r = max(64 - x0, x1 - 64, 56); im.crop((64 - r, y0, 64 + r, y1)).save(f'{D}buildings/{n}.png')
 for n, v in (('deco/mushrooms', 'u_mushrooms_a'), ('terrain/border_1', 'u_border_1_b'), ('terrain/border_2', 'u_border_2_a'), ('obstacles/big_tree', 'u_big_tree_a')):
     im = clean(v); im.crop(im.getbbox()).save(f'{D}{n}.png')
-for n, v in (('big_stone', 'x_big_stone_a'), ('huge_stone', 'x_huge_stone_a'), ('cave', 'x_cave_a'), ('berry_bush_empty', 'x_berry_bush_empty_a')):
+for n, v in (('big_stone', 'z_big_stone_a'), ('huge_stone', 'z_huge_stone_a'), ('cave', 'x_cave_a')):
     if glob.glob(f'pixellab/out/{v}/*.png'): im = clean(v); im.crop(im.getbbox()).save(f'{D}obstacles/{n}.png')

@@ -410,32 +410,44 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 			bt.append(t)
 	if bt.size() < 6:
 		return
+	var crags: Array = []
+	for n in ["deco/crag_1", "deco/crag_2", "deco/crag_3"]:
+		var t: Texture2D = Spr.tex(n)
+		if t != null:
+			crags.append(t)
+	# 산 안쪽은 큰 바위 덩이를 듬성듬성 겹쳐 덮고(자잘한 돌 반복 금지), 가장자리만 작은 바위로 마무리
 	for y in Data.n:
 		for x in Data.n:
-			if not _is_rock(x, y) or cliff_cells.has(Vector2i(x, y)) or x <= 0 or y <= 0 or x >= Data.n - 1 or y >= Data.n - 1:
+			if not _is_rock(x, y) or x <= 0 or y <= 0 or x >= Data.n - 1 or y >= Data.n - 1:
 				continue
-			var edge := not _is_rock(x - 1, y) or not _is_rock(x + 1, y) or not _is_rock(x, y - 1) or not _is_rock(x, y + 1)
-			var n := 2 if edge else 1
-			for j in n:
-				# 큰 바위 셋(1·2·3)을 겹겹이 쌓고, 앞쪽 틈에만 작은 돌·풀(4·5·6)
-				var r := _h01(x, y, 23 + j)
-				var bi := (int(r / 0.86 * 2.999) if r < 0.86 else 3 + int((r - 0.86) / 0.14 * 2.999)) if (j == 0 or not edge) else (int(r * 2.999) if r < 0.55 else 3 + int((r - 0.55) / 0.45 * 2.999))
-				var t: Texture2D = bt[bi]
-				var wdt: float = float(t.get_width()) * 0.5 * (0.88 + 0.3 * _h01(x, y, 25 + j))   # 건물 그림과 같은 도트 크기 (2점 = 1)
-				# 뒤쪽이 트인 가장자리는 낮게: 바위 뒤에 선 주민·건물을 가리지 않게
-				if not _is_rock(x - 1, y) or not _is_rock(x, y - 1) or not _is_rock(x - 1, y - 1):
-					wdt *= 0.68
-				var jx := (_h01(x, y, 27 + j) - 0.5) * 0.7
-				var jy := (_h01(x, y, 29 + j) - 0.5) * 0.6 + (0.5 if j == 1 else 0.0)
-				var s := Sprite2D.new()
-				_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + jx, y + 0.75 + jy), Data.by(x + 0.5 + jx, y + 0.75 + jy)), wdt)
-				s.flip_h = _h01(x, y, 31 + j) < 0.5
-				# 높이감: 아래(남쪽)가 트인 가장자리는 그늘져 어둡게, 안쪽은 볕 받아 조금 밝게
-				var south := not _is_rock(x, y + 1) or not _is_rock(x, y + 2)
-				var v := 0.9 if south else (1.0 if edge else 1.05)
-				v *= 0.94 + 0.12 * _h01(x, y, 33 + j)
-				s.modulate = Color(v, v, v)
-				_chunk_for(x, y).add_child(s)
+			var room := 9   # 바위 아닌 땅까지 거리 (1=가장자리)
+			for r in range(1, 3):
+				for dy in range(-r, r + 1):
+					for dx in range(-r, r + 1):
+						if room > r and not _is_rock(x + dx, y + dy):
+							room = r
+			var back := not _is_rock(x - 1, y) or not _is_rock(x, y - 1) or not _is_rock(x - 1, y - 1)
+			var t: Texture2D
+			var k := 0.5
+			var tall := room >= 2   # 큰 덩이는 뒤쪽 세 칸이 모두 산일 때만 (뒤의 집·주민을 가리지 않게)
+			for q in range(1, 4):
+				tall = tall and _is_rock(x - q, y) and _is_rock(x, y - q) and _is_rock(x - q, y - q)
+			if tall and not crags.is_empty():
+				if posmod(x + 2 * y, 4) != 0:   # 네 칸에 하나, 줄 맞지 않게 엇갈림
+					continue
+				t = crags[int(_h01(x, y, 23) * 2.999)]
+				k *= 0.95 + 0.3 * _h01(x, y, 25)
+			else:
+				t = bt[[0, 1, 2, 5, 4][int(_h01(x, y, 23) * 4.999)]]
+				k *= 0.7 if back else 1.0 + 0.25 * _h01(x, y, 25)
+			var jx := (_h01(x, y, 27) - 0.5) * 0.6
+			var jy := (_h01(x, y, 29) - 0.5) * 0.5
+			var s := Sprite2D.new()
+			_place_sprite(s, t, Vector2(Data.bx(x + 0.6 + jx, y + 0.75 + jy), Data.by(x + 0.6 + jx, y + 0.75 + jy)), t.get_width() * k)
+			var south := not _is_rock(x, y + 1) or not _is_rock(x + 1, y)
+			var v := (0.94 if south else 1.0) * (0.95 + 0.08 * _h01(x, y, 33))
+			s.modulate = Color(v, v, v)
+			_chunk_for(x, y).add_child(s)
 	_build_forest_decor()
 
 
@@ -1304,7 +1316,7 @@ func _build_clouds() -> void:
 
 # ================================================================ 자이언트 닭 (원작 디노처럼 둥지 둘레를 거닐고 머로드를 쫓음)
 var pet: Dictionary = {}
-const CHICKEN_SCALE := 0.88   # 서 있는 키 117점 → 약 103 (주민의 두 배 반, 집보다는 조금 작게)
+const CHICKEN_SCALE := 0.8   # 서 있는 키 122점 → 약 98 (주민의 두 배 반, 집보다는 조금 작게)
 
 
 func _update_pet(dt: float) -> void:

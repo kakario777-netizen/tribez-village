@@ -159,6 +159,13 @@ def cave():
     for y in(1.0,1.2,2.0,2.2): cyl('leaf2',(.92,y,1.35),(.84,y,.9+.1*math.sin(y*9)),.025,.05,5)
     for i in range(3): cyl('stone',(.55-.27*i,1.55,0),(.55-.27*i,1.55,.03),.12,n=8)
     bush(.18,1.15,.7);tuft(.2,2.0);tuft(1.6,.12);cyl('log',(.3,.95,0),(.3,.95,.55),.035);ball('glow',(.3,.95,.62),.09,1.4,6)
+def cave_gate():   # 동굴 입구 틀만 (통나무 기둥·들보·해골·횃불)
+    f=Face((.93,1.58,.45),(-1,0,.12),1);f.plate('dark',[(-.5,-.45),(.5,-.45),(.5,.15),(.3,.45),(0,.55),(-.3,.45),(-.5,.15)],0,.02)
+    for q in(-1,1): post(.72,1.58+q*.55,0,.95,.08)
+    cyl('log',(.72,.9,.95),(.72,2.26,.95),.085,cap='end');skull((.6,1.58,1.02),(-1,0,.1),1.15)
+    for y in(1.0,1.2,2.0,2.2): cyl('leaf2',(.7,y,.95),(.66,y,.55+.1*math.sin(y*9)),.025,.05,5)
+    cyl('log',(.3,.95,0),(.3,.95,.6),.04);ball('glow',(.3,.95,.68),.1,1.4,6)
+    for i in range(3): cyl('stone',(.5-.2*i,1.55,0),(.5-.2*i,1.55,.03),.12,n=8)
 def cafe():
     SAG.update(c=1,h=1,z=.78,amp=.1);ROOF[:]=['terra','terra','terra2','clay'];x0,x1,y0,y1=.85,1.85,.22,1.8;zt=.78
     logwall((x0,1.25,0),(x0,y1,0),0,zt,.07);logwall((x0,y0,0),(x1,y0,0),0,zt,.07);poly('dark',[(x0+.4,y0,0),(x0+.4,y1,0),(x0+.4,y1,zt),(x0+.4,y0,zt)],[(0,1,2,3)])
@@ -269,10 +276,10 @@ def farm(crop,st):
                         else: ell('mel2',(x,y,.21),(.13,0,0),(0,.19,0),(0,0,.12),7);[ell('leaf2',(x+.036*math.cos(a),y,.21+.034*math.sin(a)),(.1*abs(math.cos(a))+.018,0,.0),(0,.183,0),(0,0,.092*abs(math.sin(a))+.018),6) for a in [-.2+q*.55 for q in range(7)]]
                     else: ball('yellow',(x,y,.2),.04,n=4)
     fence([(.08,.08),(1.92,.08)],.24);fence([(.08,.08),(.08,.78)],.24);fence([(.08,1.22),(.08,1.92)],.24);fence([(1.92,.08),(1.92,1.92),(.08,1.92)],.2);tuft(.04,.5);tuft(1.3,.03);rock(.05,1.85,.6)
-F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}
+F={'lumber_mill':lumber,'theater':theater,'warehouse_1':ware,'warehouse_2':ware2,'warehouse_3':ware3,'hut_1':hut,'quarry_1':quarry,'jamboa_house':jamboa,'cave':cave,'cave_gate':cave_gate,'cave_floor':lambda:0,'cafeteria':cafe,'shaman_shop':shaman,'trading_post':trade,'pig_farm':pigs,'patch_empty':lambda:farm('',0)}
 for l in(1,2,3,4): F[f'chicken_lair_{l}']=lambda l=l:chick(l);F[f'ancient_bar_{l}']=lambda l=l:bar(l)
 for q in('watermelon','pumpkin','corn','wheat'):
     for l in(1,2,3): F[f'patch_{q}_{l}']=lambda q=q,l=l:farm(q,l)
 if __name__=='__main__':
-    N=3 if n in('lumber_mill','theater','jamboa_house','cave','pig_farm') or n.startswith(('warehouse','quarry')) else 2
-    floor(N);F[n]();render(n,N)
+    N=3 if n in('lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
+    n!='cave_gate' and floor(N);F[n]();render(n,N)

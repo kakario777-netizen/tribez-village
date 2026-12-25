@@ -437,7 +437,7 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 				t = crags[posmod(int(floor((x + 2 * y) / 4.0)) + y * 2 + (1 if _h01(x, y, 23) > 0.7 else 0), crags.size())]   # 같은 바위가 나란히 오지 않게
 				k *= 0.95 + 0.3 * _h01(x, y, 25)
 			else:
-				t = bt[[0, 1, 2, 5, 3, 0, 2][int(_h01(x, y, 23) * 6.999)]]   # 풀 낀 것은 일곱에 둘
+				t = bt[[0, 1, 2, 5, 3, 0, 5][int(_h01(x, y, 23) * 6.999)]]   # 풀 낀 것은 일곱에 하나
 				k *= 0.7 if back else 1.0 + 0.25 * _h01(x, y, 25)
 			var jx := (_h01(x, y, 27) - 0.5) * 0.6
 			var jy := (_h01(x, y, 29) - 0.5) * 0.5

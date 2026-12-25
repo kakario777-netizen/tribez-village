@@ -41,18 +41,19 @@ for n, v in (('bench', 's2_bench_a'), ('bonfire', 's2_bonfire_b'), ('cauldron', 
 for n, v in (('deco/mushrooms', 'u_mushrooms_a'), ('terrain/border_1', 'u_border_1_b'), ('terrain/border_2', 'u_border_2_a'), ('obstacles/big_tree', 'u_big_tree_a')):
     im = clean(v); im.crop(im.getbbox()).save(f'{D}{n}.png')
 # 바위: 큰 면의 자연석 + 군데군데 풀 낀 바위 (선 적게, 네모반듯하지 않게)
-def leafgreen(im):
+def leafgreen(im, skip=None):
     """형광 연두 잎을 마을 나무 잎 색으로 (돌은 그대로)"""
-    a = np.array(im); c = a[..., :3].astype(float); g = (c[..., 1] > c[..., 2] + 40) & (c[..., 1] >= c[..., 0] - 12) & (a[..., 3] > 0)
+    a = np.array(im); c = a[..., :3].astype(float); g = (c[..., 1] - c[..., 2] > .5 * c[..., 1] + 12) & (c[..., 1] >= c[..., 0] - 12) & (a[..., 3] > 0)   # 잎처럼 진한 초록만 (크림색 돌·모래 제외)
+    if skip: g[skip[1]:skip[3], skip[0]:skip[2]] = False
     y = c[..., 1:2] / 215.; n = np.concatenate([y ** 1.35 * 128, y ** 1.05 * 178, y ** 1.3 * 58], -1); a[g, :3] = np.clip(n, 0, 255)[g].astype('uint8'); return Image.fromarray(a)
 for n, v in (('obstacles/big_stone', 'v2_big_stone_a'), ('obstacles/huge_stone', 'v3_huge_stone_a'), ('obstacles/stone', 'w_stone_a'), ('obstacles/gold_vein', 'k_gold_vein_a'),
-             ('deco/boulder_1', 'v6_boulder_2_b'), ('deco/boulder_2', 'v6_boulder_4_a'), ('deco/boulder_3', 'v6_boulder_3_a'),
-             ('deco/boulder_4', 'v6_boulder_4_b'), ('deco/boulder_5', 'w_stone_a'), ('deco/boulder_6', 'v6_boulder_2_a'),
+             ('deco/boulder_1', 'v7_boulder_1_a'), ('deco/boulder_2', 'v6_boulder_4_a'), ('deco/boulder_3', 'v7_boulder_3_a'),
+             ('deco/boulder_4', 'v7_boulder_2_a'), ('deco/boulder_5', 'w_stone_a'), ('deco/boulder_6', 'v7_boulder_6_a'),
              ('deco/crag_1', 'v2_crag_1_a'), ('deco/crag_2', 'v6_crag_2_b'), ('deco/crag_3', 'v3_crag_3_a'), ('deco/crag_4', 'v6_crag_3_b')):
-    im = clean(v); im = im if v[:3] == 'v6_' else leafgreen(im); im.crop(im.getbbox()).save(f'{D}{n}.png')
-def tile(v, dst):   # 마름모 바닥까지 있는 그림: 바닥 폭에 맞춰 좌우 여백만 자름
-    im = clean(v); m = round(im.width * 4 / 512); b = im.getbbox(); im.crop((m, b[1], im.width - m, b[3])).save(dst)
-tile('v2_cave_a', f'{D}obstacles/cave.png'); leafgreen(Image.open(f'{D}obstacles/cave.png')).save(f'{D}obstacles/cave.png')
+    im = clean(v); im = im if v[:3] in ('v6_', 'v7_') else leafgreen(im); im.crop(im.getbbox()).save(f'{D}{n}.png')
+def tile(v, dst, fix=lambda q: q):   # 마름모 바닥까지 있는 그림: 바닥 폭에 맞춰 좌우 여백만 자름
+    im = fix(clean(v)); m = round(im.width * 4 / 512); b = im.getbbox(); im.crop((m, b[1], im.width - m, b[3])).save(dst)
+tile('v2_cave_a', f'{D}obstacles/cave.png', lambda q: leafgreen(q, (132, 268, 166, 308)))   # 횃불은 빼고
 for i in (2, 3, 4): tile(f'c_quarry_{i}_a', f'{D}buildings/quarry_{i}.png')
 for i in (4, 5, 6, 7): tile(f'c_warehouse_{i}_a', f'{D}buildings/warehouse_{i}.png')
 Image.open(f'{D}buildings/quarry.png').save(f'{D}buildings/quarry_1.png')

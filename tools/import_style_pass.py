@@ -40,14 +40,15 @@ for n, v in (('bench', 's2_bench_a'), ('bonfire', 's2_bonfire_b'), ('cauldron', 
     im = clean(v); x0, y0, x1, y1 = im.getbbox(); r = max(64 - x0, x1 - 64, 56); im.crop((64 - r, y0, 64 + r, y1)).save(f'{D}buildings/{n}.png')
 for n, v in (('deco/mushrooms', 'u_mushrooms_a'), ('terrain/border_1', 'u_border_1_b'), ('terrain/border_2', 'u_border_2_a'), ('obstacles/big_tree', 'u_big_tree_a')):
     im = clean(v); im.crop(im.getbbox()).save(f'{D}{n}.png')
-for n, v in (('obstacles/big_stone', 'h_big_stone_a'), ('obstacles/huge_stone', 'h_huge_stone_b'), ('obstacles/stone', 'e_stone_a'), ('obstacles/gold_vein', 'k_gold_vein_a'),
-             ('deco/boulder_1', 'h_boulder_1_b'), ('deco/boulder_2', 'h_boulder_2_a'), ('deco/boulder_3', 'h_boulder_6_a'),
-             ('deco/boulder_4', 'e_boulder_4_b'), ('deco/boulder_5', 'e_boulder_5_b'), ('deco/boulder_6', 'h_boulder_6_b'),
-             ('deco/crag_1', 'h_crag_1_b'), ('deco/crag_2', 'h_crag_2_a'), ('deco/crag_3', 'h_crag_3_a')):
+# 바위: 자연석 + 풀 (선 적게, 네모반듯하지 않게)
+for n, v in (('obstacles/big_stone', 'v2_big_stone_a'), ('obstacles/huge_stone', 'v3_huge_stone_a'), ('obstacles/stone', 'w_stone_a'), ('obstacles/gold_vein', 'k_gold_vein_a'),
+             ('deco/boulder_1', 'w_boulder_1_b'), ('deco/boulder_2', 'w_boulder_2_a'), ('deco/boulder_3', 'w_boulder_2_a'),
+             ('deco/boulder_4', 'w_stone_a'), ('deco/boulder_5', 'w_stone_a'), ('deco/boulder_6', 'w_boulder_1_b'),
+             ('deco/crag_1', 'v2_crag_1_a'), ('deco/crag_2', 'w_crag_2_a'), ('deco/crag_3', 'v3_crag_3_a')):
     im = clean(v); im.crop(im.getbbox()).save(f'{D}{n}.png')
 def tile(v, dst):   # 마름모 바닥까지 있는 그림: 바닥 폭에 맞춰 좌우 여백만 자름
     im = clean(v); m = round(im.width * 4 / 512); b = im.getbbox(); im.crop((m, b[1], im.width - m, b[3])).save(dst)
-tile('f_cave_b', f'{D}obstacles/cave.png')
+tile('v2_cave_a', f'{D}obstacles/cave.png')
 for i in (2, 3, 4): tile(f'c_quarry_{i}_a', f'{D}buildings/quarry_{i}.png')
 for i in (4, 5, 6, 7): tile(f'c_warehouse_{i}_a', f'{D}buildings/warehouse_{i}.png')
 Image.open(f'{D}buildings/quarry.png').save(f'{D}buildings/quarry_1.png')

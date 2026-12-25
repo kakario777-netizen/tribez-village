@@ -160,7 +160,6 @@ func _build_terrain() -> void:
 		terrain_mat.set_shader_parameter(pname, load("res://assets/bake/%s.png" % k))
 	for k in ["grass", "flower", "forest", "sand", "water", "sea", "path", "rock"]:
 		terrain_mat.set_shader_parameter("tex_" + k, Spr.tex("terrain/" + k))
-	terrain_mat.set_shader_parameter("tex_macro", Spr.tex("terrain/grass_macro"))
 	terrain_mat.set_shader_parameter("map_n", float(Data.n))
 	terrain_mat.set_shader_parameter("ox", Data.ox)
 	terrain_mat.set_shader_parameter("oy", Data.oy)

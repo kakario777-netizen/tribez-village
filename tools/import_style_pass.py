@@ -40,7 +40,7 @@ for n, v in (('bench', 's2_bench_a'), ('bonfire', 's2_bonfire_b'), ('cauldron', 
     im = clean(v); x0, y0, x1, y1 = im.getbbox(); r = max(64 - x0, x1 - 64, 56); im.crop((64 - r, y0, 64 + r, y1)).save(f'{D}buildings/{n}.png')
 for n, v in (('deco/mushrooms', 'u_mushrooms_a'), ('terrain/border_1', 'u_border_1_b'), ('terrain/border_2', 'u_border_2_a'), ('obstacles/big_tree', 'u_big_tree_a')):
     im = clean(v); im.crop(im.getbbox()).save(f'{D}{n}.png')
-for n, v in (('obstacles/big_stone', 'h_big_stone_a'), ('obstacles/huge_stone', 'h_huge_stone_b'), ('obstacles/stone', 'e_stone_a'),
+for n, v in (('obstacles/big_stone', 'h_big_stone_a'), ('obstacles/huge_stone', 'h_huge_stone_b'), ('obstacles/stone', 'e_stone_a'), ('obstacles/gold_vein', 'k_gold_vein_a'),
              ('deco/boulder_1', 'h_boulder_1_b'), ('deco/boulder_2', 'h_boulder_2_a'), ('deco/boulder_3', 'h_boulder_6_a'),
              ('deco/boulder_4', 'e_boulder_4_b'), ('deco/boulder_5', 'e_boulder_5_b'), ('deco/boulder_6', 'h_boulder_6_b'),
              ('deco/crag_1', 'h_crag_1_b'), ('deco/crag_2', 'h_crag_2_a'), ('deco/crag_3', 'h_crag_3_a')):

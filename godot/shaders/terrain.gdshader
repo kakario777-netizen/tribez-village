@@ -15,7 +15,6 @@ uniform sampler2D tex_water : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_sea : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_path : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_rock : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_macro : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
@@ -55,23 +54,16 @@ void fragment() {
 	float n2 = texture(tex_noise, p / 260.0 + vec2(0.37, 0.71)).r;
 	float nz = n1 * 0.7 + n2 * 0.3;
 
-	// 풀밭 + 큰 얼룩 (23도 돌려 3.7배 크게 → 반복 무늬 깨기)
-	vec3 col = texture(tex_grass, tuv).rgb;
-	float ca = 0.92050, sa = 0.39073;
-	vec2 mp = vec2(ca * p.x + sa * p.y, -sa * p.x + ca * p.y) / (512.0 * 3.7);
-	vec4 mc = texture(tex_macro, mp);
-	col = mix(col, mc.rgb, mc.a);
-	col = mix(col, texture(tex_flower, tuv).rgb, edge(b.r, nz, 0.2));
-	col = mix(col, mix(col, texture(tex_forest, tuv).rgb, 0.22), edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
-	col = mix(col, texture(tex_path, tuv).rgb, edge(b.g, nz, 0.12));
-	// 원작처럼 연두 대신 진하고 깊은 풀색 (길은 덜 바뀌게)
-	vec3 deep = col * vec3(0.80, 0.86, 0.72);
-	deep = mix(vec3(dot(deep, vec3(0.3, 0.59, 0.11))), deep, 0.80) * vec3(1.0, 0.985, 0.93);   // 형광 느낌을 가라앉혀 건물이 돋보이게
-	col = mix(deep, mix(vec3(dot(col, vec3(0.3, 0.59, 0.11))), col, 0.78) * vec3(1.0, 0.97, 0.90), edge(b.g, nz, 0.12));
+	// 픽셀 바닥 그림 4장 (400점짜리). 색은 그림 그대로
+	vec2 guv = p / 400.0;
+	vec3 col = texture(tex_grass, guv).rgb;
+	col = mix(col, texture(tex_flower, guv).rgb, edge(b.r, nz, 0.3));
+	col = mix(col, texture(tex_forest, guv).rgb, 0.2 * edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
+	col = mix(col, texture(tex_path, guv).rgb, edge(b.g, nz, 0.07));
 	col = mix(col, texture(tex_rock, tuv * 0.8).rgb, edge(b.b, nz, 0.12));   // 바위 땅 바닥 (자갈·이끼)
 
 	// 모래 (해변)
-	float ws = edge(a.r, nz, 0.14);
+	float ws = edge(a.r, nz, 0.05);   // 번지지 않고 또렷한 모래밭 가장자리
 	col = mix(col, texture(tex_sand, tuv).rgb, ws);
 
 	// 민물 (천천히 흐름)

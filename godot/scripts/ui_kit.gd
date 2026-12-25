@@ -142,7 +142,7 @@ static func draw_wood(c: CanvasItem, r: Rect2, rad: int) -> void:
 
 ## 칸 한가운데에 숫자: 글자 높이 기준으로 진짜 가운데 (글꼴 여백 때문에 위로 뜨지 않게) + 아래 그림자로 나무에 새긴 느낌
 static func draw_num(c: CanvasItem, t: String, mid: Vector2, size: int, col: Color = Color8(255, 240, 205), left := false) -> void:
-	var f := face(t)
+	var f: Font = (face(t) as FontVariation).base_font   # 아래에서 직접 가운데를 맞추므로 원래 글꼴
 	var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var p := Vector2(mid.x if left else mid.x - w / 2.0, mid.y + size * 0.37)
 	c.draw_string_outline(f, p + Vector2(0, 2), t, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color8(48, 22, 12))
@@ -192,23 +192,57 @@ static func fs(size: int) -> int:
 
 ## 제목·숫자·버튼용 통통한 글꼴 (UI의 굵은 나무 테두리와 어울리게). 긴 설명은 읽기 쉬운 주아체
 static var _bold: Font
+static var _raw: Font
+static var _soft: Font
+
+
+## 글꼴마다 글자가 줄 가운데에서 치우친 만큼 되돌림 (주아체는 위로 6%, 베이글은 아래로 6% 치우쳐 있음).
+## 이걸 안 하면 버튼 글자가 전부 위로 뜨고, 한글과 숫자가 나란히 있을 때 어긋남
+static func _centered(path: String, off: float) -> Font:
+	var v := FontVariation.new()
+	v.base_font = load(path)
+	v.baseline_offset = off
+	return v
+
+
 static func bold() -> Font:
 	if _bold == null:
-		_bold = load("res://assets/fonts/BagelFatOne-Regular.ttf")
+		_bold = _centered("res://assets/fonts/BagelFatOne-Regular.ttf", -0.045)
 	return _bold
 
 
-static var _soft: Font
+## 직접 자리를 재서 그리는 곳(draw_num)용 원래 글꼴
+static func bold_raw() -> Font:
+	if _raw == null:
+		_raw = load("res://assets/fonts/BagelFatOne-Regular.ttf")
+	return _raw
+
+
 ## 숫자·영문은 통통한 글꼴, 한글이 섞이면 또렷한 주아체 (작은 한글은 통통한 글꼴에서 뭉개짐)
 static func face(t: String) -> Font:
 	if _soft == null:
-		_soft = load("res://assets/fonts/Jua-Regular.ttf")
+		_soft = _centered("res://assets/fonts/Jua-Regular.ttf", 0.063)
 	if t == "":   # 나중에 글이 들어오는 칸(말풍선·알림)은 한글 글꼴로
 		return _soft
 	for i in t.length():
 		if t.unicode_at(i) >= 0x1100:
 			return _soft
 	return bold()
+
+
+## 손가락으로 어디를 잡아도 밀리는 스크롤. 안쪽 버튼·칸이 밀기를 가로채지 않게 하고, 밀면 누르기는 취소됨
+static func touch_scroll(sc: ScrollContainer) -> void:
+	sc.scroll_deadzone = 14
+	var fix := func(n: Node, me: Callable) -> void:
+		for c in n.get_children():
+			if c is ScrollBar:
+				continue
+			if c is Control and (c as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+				(c as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+			me.call(c, me)
+	sc.ready.connect(func(): fix.call_deferred(sc, fix))
+	if sc.is_inside_tree():
+		fix.call_deferred(sc, fix)
 
 
 static func label(t: String, size: int = 20, color: Color = INK, wrap: bool = false) -> Label:
@@ -252,8 +286,8 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
 	var col: String = {"teal": "teal", "orange": "orange", "green": "green", "gray": "gray", "brown": "gray", "red": "orange"}.get(kind, "teal")
-	var n := box2("btn_" + col, 23, 22, 23, 22, 24, 5, 24, 4)
-	var p := box2("btn_" + col, 23, 22, 23, 22, 24, 7, 24, 2)
+	var n := box2("btn_" + col, 23, 22, 23, 22, 20, 2, 20, 4)
+	var p := box2("btn_" + col, 23, 22, 23, 22, 20, 4, 20, 2)
 	if p is StyleBoxTexture:
 		(p as StyleBoxTexture).modulate_color = Color(0.82, 0.82, 0.82)
 	b.add_theme_stylebox_override("normal", n)
@@ -373,6 +407,7 @@ static func switch_row(t: String, on: bool, cb: Callable, size: int = 20) -> HBo
 		st["on"] = not st["on"]
 		paint.call(b)
 		cb.call(st["on"]))
+	b.custom_minimum_size = Vector2(112, 50)
 	h.add_child(b)
 	return h
 

@@ -203,6 +203,8 @@ static var _soft: Font
 static func face(t: String) -> Font:
 	if _soft == null:
 		_soft = load("res://assets/fonts/Jua-Regular.ttf")
+	if t == "":   # 나중에 글이 들어오는 칸(말풍선·알림)은 한글 글꼴로
+		return _soft
 	for i in t.length():
 		if t.unicode_at(i) >= 0x1100:
 			return _soft
@@ -250,8 +252,8 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
 	var col: String = {"teal": "teal", "orange": "orange", "green": "green", "gray": "gray", "brown": "gray", "red": "orange"}.get(kind, "teal")
-	var n := box2("btn_" + col, 23, 22, 23, 22, 24, 2, 24, 5)
-	var p := box2("btn_" + col, 23, 22, 23, 22, 24, 4, 24, 3)
+	var n := box2("btn_" + col, 23, 22, 23, 22, 24, 5, 24, 4)
+	var p := box2("btn_" + col, 23, 22, 23, 22, 24, 7, 24, 2)
 	if p is StyleBoxTexture:
 		(p as StyleBoxTexture).modulate_color = Color(0.82, 0.82, 0.82)
 	b.add_theme_stylebox_override("normal", n)
@@ -352,15 +354,27 @@ static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	return b
 
 
-## 켜고 끄는 스위치: 켜져 있어도 글자가 하얗게 바뀌지 않게 모든 상태 글자색을 진한 갈색으로
-static func toggle(t: String, size: int = 20) -> CheckButton:
-	var c := CheckButton.new()
-	c.text = t
-	c.focus_mode = Control.FOCUS_NONE
-	c.add_theme_font_size_override("font_size", fs(size))
-	for k in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
-		c.add_theme_color_override(k, INK)
-	return c
+## 켜고 끄기: 왼쪽 이름, 오른쪽 켜짐(초록)/꺼짐(회색) 버튼
+static func switch_row(t: String, on: bool, cb: Callable, size: int = 20) -> HBoxContainer:
+	var h := hbox(12)
+	var l := label(t, size, INK, true)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l)
+	var st := {"on": on}
+	var paint := func(b: Button) -> void:
+		b.text = "켜짐" if st["on"] else "꺼짐"
+		var g := button("", "green" if st["on"] else "gray", size)
+		for k in ["normal", "hover", "focus", "pressed"]:
+			b.add_theme_stylebox_override(k, g.get_theme_stylebox(k))
+		g.free()
+	var b := button("꺼짐", "gray", size)
+	paint.call(b)
+	b.pressed.connect(func():
+		st["on"] = not st["on"]
+		paint.call(b)
+		cb.call(st["on"]))
+	h.add_child(b)
+	return h
 
 
 ## 누르면 살짝 눌렸다가 손을 떼면 통 튀어 오름 (원작 버튼 느낌)

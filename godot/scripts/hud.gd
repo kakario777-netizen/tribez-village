@@ -25,6 +25,7 @@ var advisor: Control
 var adv_face: Label
 var adv_name: Label
 var adv_text: Label
+var adv_title: Label
 var toast: PanelContainer
 var toast_lbl: Label
 var toast_until := 0.0
@@ -56,7 +57,9 @@ class StarBadge extends Control:
 		_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_lbl)
 		_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_lbl.offset_top = custom_minimum_size.y * 0.08
+		# 별 몸통 한가운데 (아래쪽 꽃 장식 때문에 그림 중심보다 위)
+		_lbl.offset_top = -custom_minimum_size.y * 0.07
+		_lbl.offset_bottom = -custom_minimum_size.y * 0.07
 		_lbl.add_theme_font_size_override("font_size", int(custom_minimum_size.y * 0.36))
 		_lbl.text = str(level)
 	func _draw() -> void:
@@ -486,8 +489,10 @@ func _build_advisor() -> void:
 	face_col.add_child(np)
 	h.add_child(face_col)
 	var bubble := PanelContainer.new()
-	bubble.add_theme_stylebox_override("panel", K.speech(18))
+	bubble.add_theme_stylebox_override("panel", K.speech2())
 	var bv := K.vbox(4)
+	adv_title = K.label("", 24, K.GOLD)
+	bv.add_child(adv_title)
 	adv_text = K.label("", 22, K.INK_DARK, true)
 	adv_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	adv_text.custom_minimum_size = Vector2(380, 0)
@@ -687,7 +692,22 @@ func _portrait(size: int, _look: int = 1, giver: String = "aurora") -> Control:
 
 ## 퀘스트 아이콘: 대상 건물·장애물 그림 (없으면 두루마리)
 func _quest_tex(q: Dictionary) -> Texture2D:
-	var s: Dictionary = q["steps"][0]
+	return _step_tex(q["steps"][0])
+
+
+## 할 일마다 어울리는 그림: 건물·장애물·모을 물건·머로드·새 땅
+func _step_tex(s: Dictionary) -> Texture2D:
+	var kind := str(s["type"])
+	if kind == "find" or (kind == "deal" and str(s["target"]) == "patch"):
+		var it := Spr.tex("items/" + ("find_" + str(s["target"]) if kind == "find" else ("crop_pumpkin" if str(s["text"]).contains("호박") else "crop_corn" if str(s["text"]).contains("옥수수") else "crop_wheat" if str(s["text"]).contains("밀") else "crop_watermelon")))
+		if it != null:
+			return it
+	if kind == "expand":
+		return Spr.tex("ui/sign_explore")
+	if str(s["target"]) == "murlod":
+		var mt := Spr.tex("npc/murlod_idle0")
+		if mt != null:
+			return mt
 	var t: String = str(s["target"]).split("|")[0]
 	if Data.building_defs.has(t):
 		var bt := Spr.building(t, 1)
@@ -746,7 +766,8 @@ func next_advisor() -> void:
 		var fp := "res://assets/sprites2d/faces/%s.png" % str(PORTRAITS.get(str(q["giver"]), "girl"))
 		if ResourceLoader.exists(fp):
 			adv_portrait.texture = load(fp)
-	adv_text.text = K.kr("%s\n\n%s" % [q["desc"], q["title"]])
+	adv_title.text = q["title"]
+	adv_text.text = K.kr(q["desc"])
 	var was := advisor.visible
 	advisor.visible = true
 	if not was:
@@ -771,7 +792,7 @@ func on_obstacle_tap(o: Dictionary) -> void:
 		expansion_dialog(Game.territory_at(int(o["x"]), int(o["y"])))
 		return
 	if not d["implemented"]:
-		not_impl("%s 치우기 (돌 자원과 함께 구현 예정)" % d["name"])
+		not_impl("%s 치우기" % d["name"])
 		return
 	if d["cost"].is_empty() and int(d["workers"]) <= 1:
 		Game.work_obstacle(o)
@@ -1043,16 +1064,23 @@ func _card(w: float, time_s: float, pic: Control, cost: Array, gain: Array, btn:
 		var ps := Vector2(lw * 0.8, h * 0.4)
 		_place(c, pic, Vector2((lw - ps.x) / 2.0, h * 0.22), ps)
 	# 비용 띠 + 칸
-	for hd in [["비용", 0.0, 0.103], ["수입", 0.336, 0.435]]:
+	for hd in [["비용", 0.0, 0.103], ["수입" if extra == null else "효과", 0.336, 0.435]]:
 		if hd[0] == "수입" and gain.size() == 0 and extra == null:
 			continue
 		var hl := _t(hd[0], fs - 4, GOLD_HEAD)
 		var bh: float = h * (float(hd[2]) - float(hd[1]))
 		var lh: float = hl.get_combined_minimum_size().y
 		_place(c, hl, Vector2(rx + w * 0.02, h * float(hd[1]) + (bh - lh) / 2.0 + (1.0 if hd[1] == 0.0 else 0.0)))
-	_place(c, _item_grid(cost, rw, fs), Vector2(rx + w * 0.01, h * 0.115))
-	if gain.size() > 0:
-		_place(c, _item_grid(gain, rw, fs), Vector2(rx + w * 0.01, h * 0.455))
+	for gd in [[cost, 0.105, 0.336], [gain, 0.437, 0.645]]:   # 띠 사이 칸 안에 딱 맞게 (두 줄이면 글자를 조금 줄임), 세로 가운데
+		if gd[0].is_empty():
+			continue
+		var room: float = h * (float(gd[2]) - float(gd[1]))
+		var gs := fs
+		var gr := _item_grid(gd[0], rw, gs)
+		while gr.get_combined_minimum_size().y > room and gs > 13:
+			gr.free(); gs -= 1
+			gr = _item_grid(gd[0], rw, gs)
+		_place(c, gr, Vector2(rx + w * 0.01, h * float(gd[1]) + (room - gr.get_combined_minimum_size().y) / 2.0))
 	if extra != null:
 		_place(c, extra, Vector2(rx + w * 0.02, h * 0.46), Vector2(rw, h * 0.18))
 	# 아래 칸 가운데 넓은 버튼
@@ -1089,7 +1117,7 @@ func building_dialog(b: Dictionary) -> void:
 	var lv := int(b["level"])
 	var has_deals: bool = d["deals"].size() > 0 and lv >= 1
 	var w := (CARD_W * 2 + 24 * S + 40 * S) if has_deals else (CARD_W * 1.25 + 60 * S)
-	var title := "%s%s" % [d["name"], (" (레벨. %d)" % lv) if lv > 0 else ""]
+	var title := "%s%s" % [d["name"], ("  레벨 %d" % lv) if lv > 0 else ""]
 	var body := _window(title, w, _seq(close_dialog, func(): island.start_move(b)))
 	# 진행 중
 	if b["state"] in ["construct", "upgrade", "deal"]:
@@ -1142,7 +1170,7 @@ func building_dialog(b: Dictionary) -> void:
 		body.add_child(cc)
 		var ub := Game.upgrade_block(b)
 		if ub != "":
-			var bl := _t(K.kr(ub), 22, Color8(214, 120, 20))
+			var bl := _t(K.kr(ub), 22, K.RED_TXT)
 			bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			bl.custom_minimum_size = Vector2(CARD_W * 1.25, 0)
@@ -1182,6 +1210,8 @@ func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	if int(l2["capacity"]) > 0:
 		extra = _t("용량 %d" % int(l2["capacity"]), int(round(w / 18.0)), CREAM_TXT)
 		gain = []
+	elif gain.is_empty():
+		extra = _t("%s 레벨 %d" % [d["name"], lv + 1], int(round(w / 18.0)), CREAM_TXT)
 	var pic := _pic(Spr.tex("ui/s_up"))
 	var btn := _btn("업그레이드: 레벨 %d" % (lv + 1), Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog), 22)
 	return _card(w, float(l2["time"]), pic, cost, gain, btn, extra)
@@ -1279,6 +1309,13 @@ func open_store(tab: String) -> void:
 	v.add_child(sc)
 	panel.add_child(v)
 	dim.add_child(panel)
+	var rim := Panel.new()   # 다른 창과 같은 놋쇠 테두리
+	var rs := StyleBoxFlat.new()
+	rs.draw_center = false; rs.set_border_width_all(4); rs.border_color = Color8(216, 171, 74); rs.set_corner_radius_all(22)
+	rs.set_expand_margin_all(1)
+	rim.add_theme_stylebox_override("panel", rs)
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(rim)
 	panel.anchor_left = 0; panel.anchor_right = 1; panel.anchor_top = 1; panel.anchor_bottom = 1
 	panel.offset_left = 10; panel.offset_right = -10; panel.offset_bottom = -8
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -1301,6 +1338,7 @@ func _store_card(d: Dictionary) -> Control:
 	v.add_child(nm)
 	var picbox := Control.new()
 	picbox.custom_minimum_size = Vector2(200, 168)
+	picbox.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	picbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var pt := Spr.building(d["id"], 1)
 	if pt != null:
@@ -1327,7 +1365,7 @@ func _store_card(d: Dictionary) -> Control:
 		cl.position = Vector2(4, 140)
 	v.add_child(picbox)
 	var price := CenterContainer.new()
-	price.custom_minimum_size = Vector2(0, 52)
+	price.custom_minimum_size = Vector2(0, 80)
 	if block != "":
 		var bl := K.label(block, 17, K.RED_TXT, true)
 		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1408,20 +1446,26 @@ func quest_dialog(q: Dictionary) -> void:
 		var h := K.hbox(22)
 		var slot := K.vbox(0)
 		slot.custom_minimum_size = Vector2(98, 78)
-		slot.add_child(K.tex_rect(_quest_tex(q) if i == 0 else Spr.tex("ui/ic_scroll"), 84, 56))
+		slot.add_child(K.tex_rect(_step_tex(s), 84, 56))
 		var cnt := K.label("%d/%d" % [min(pr, int(s["count"])), int(s["count"])], 18, K.GREEN_TXT if ok else K.INK_DARK)
 		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		slot.add_child(cnt)
 		h.add_child(slot)
 		var tl := K.label(s["text"], 22, Color8(170, 240, 120) if ok else Color.WHITE, true)
 		tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		h.add_child(tl)
+		var tm := MarginContainer.new()   # 왼쪽 그림 칸과 글자 사이 숨 쉴 틈
+		tm.add_theme_constant_override("margin_left", 14)
+		tm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tm.add_child(tl)
+		h.add_child(tm)
 		if not ok and q["implemented"]:
 			if s["type"] != "upgrade":
 				var gb := K.button("", "orange", 18, func(): _buy(q, i))
 				var gc := K.chip("gem", str(Game.step_gem_cost(q, i)), 22, Color.WHITE, true)
 				gb.add_child(gc)
 				gc.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+				gc.grow_horizontal = Control.GROW_DIRECTION_BOTH; gc.grow_vertical = Control.GROW_DIRECTION_BOTH
+				gc.offset_top = -2; gc.offset_bottom = -2
 				gb.custom_minimum_size = Vector2(110, 52)
 				gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				h.add_child(gb)
@@ -1593,8 +1637,9 @@ func island_dialog() -> void:
 	var body := open_dialog("섬 지도", 0.5)
 	for isl in Data.islands:
 		var here: bool = isl.get("id", "") == "ancients"
-		body.add_child(_action("%s%s" % [isl.get("name", ""), "  (지금 섬)" if here else ""],
-			"" if isl.get("implemented", false) else "아직 갈 수 없어요", "teal" if here else "gray", close_dialog))
+		var open: bool = isl.get("implemented", false)
+		body.add_child(_action("%s  ·  %s" % [isl.get("name", ""), "지금 있는 섬" if here else ("갈 수 있어요" if open else "준비 중")],
+			"" if open else "아직 갈 수 없는 섬이에요", "teal" if here else "gray", close_dialog, 20, false))
 
 
 func expansion_dialog(t: Dictionary) -> void:
@@ -1608,7 +1653,9 @@ func expansion_dialog(t: Dictionary) -> void:
 	var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
 	if exploring:
 		var left := "일꾼이 가는 중" if Game.is_waiting(Game.explore) else Data.fmt_time(float(Game.explore["jobEnd"]) - Game.clock) + " 남음"
-		body.add_child(K.chip("magnifier", "탐험 중 · " + left, 21, K.GOLD))
+		var ec := K.chip("magnifier", "탐험 중 · " + left, 21, K.GOLD)
+		ec.alignment = BoxContainer.ALIGNMENT_CENTER
+		body.add_child(ec)
 	else:
 		var er := K.res_row({"gold": int(t["gold"])}, 22)
 		er.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1646,14 +1693,8 @@ func settings_dialog() -> void:
 		row.add_child(K.button("x%d" % sp, "orange" if Game.speed == sp else "brown", 20, func(): _set_speed(sp)))
 	body.add_child(row)
 	body.add_child(_section("화면"))
-	var zt := K.toggle("화면 크기 고정 끄기 (기본: 130~240% 사이로 고정)", 20)
-	zt.button_pressed = Game.allow_max_zoom
-	zt.toggled.connect(_set_max_zoom)
-	body.add_child(zt)
-	var ft := K.toggle("완전 전체화면 (상태바·아래 버튼 줄 숨김)", 20)
-	ft.button_pressed = _cfg_get("display", "fullscreen", true)
-	ft.toggled.connect(_set_fullscreen)
-	body.add_child(ft)
+	body.add_child(K.switch_row("더 멀리까지 축소하기", Game.allow_max_zoom, _set_max_zoom))
+	body.add_child(K.switch_row("전체 화면 (위아래 시스템 줄 숨김)", _cfg_get("display", "fullscreen", true), _set_fullscreen))
 	var ur0 := K.hbox(8)
 	ur0.add_child(K.label("UI 크기", 20))
 	for v in UI_SCALES:
@@ -1675,13 +1716,7 @@ func settings_dialog() -> void:
 	body.add_child(ur)
 	body.add_child(_section("소리"))
 	for spec in [["배경음악", Snd.music_on, "music"], ["효과음", Snd.sfx_on, "sfx"]]:
-		var t := K.toggle(spec[0], 20)
-		t.button_pressed = spec[1]
-		if spec[2] == "music":
-			t.toggled.connect(Snd.set_music)
-		else:
-			t.toggled.connect(Snd.set_sfx)
-		body.add_child(t)
+		body.add_child(K.switch_row(spec[0], spec[1], Snd.set_music if spec[2] == "music" else Snd.set_sfx))
 	body.add_child(_section("테스트 도구"))
 	body.add_child(K.button("금화 500 · 음식 100 · 나무 100 받기", "teal", 20, _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog)))
 	body.add_child(K.button("보석 20 받기", "teal", 20, _seq(func(): Game.give({"gems": 20}), close_dialog)))
@@ -1705,4 +1740,4 @@ func _confirm_new_game() -> void:
 
 func not_impl(name_: String) -> void:
 	var body := open_dialog("아직 준비 중", 0.46)
-	body.add_child(K.label("%s 기능은 아직 구현 안됨\n원작 데이터를 쌓아가며 차례로 추가할 예정이에요." % name_, 20, K.INK, true))
+	body.add_child(K.label(K.kr("%s 기능은 아직 준비 중이에요. 조금만 기다려 주세요!" % name_), 20, K.INK, true))

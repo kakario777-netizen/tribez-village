@@ -420,7 +420,7 @@ func job_by_uid(uid: int) -> Dictionary:
 
 # ================================================================ 건설
 func build_block(def: Dictionary) -> String:
-	if not def["implemented"]: return "구현 안됨"
+	if not def["implemented"]: return "아직 준비 중이에요"
 	if not def["buildable"]: return "건설 불가"
 	if level < int(def["reqLevel"]): return "레벨 %d 필요" % int(def["reqLevel"])
 	if main_level() < int(def["reqMain"]): return "본관 %d레벨 필요" % int(def["reqMain"])
@@ -522,7 +522,7 @@ func upgrade_block(b: Dictionary) -> String:
 			return "%s %d채를 %d레벨까지 (%d/%d)" % [hname, int(hr["count"]), int(hr["level"]), hn, int(hr["count"])]
 	for k in l["cost"].keys():
 		if Data.res_by_id.has(k) and not Data.res_by_id[k]["implemented"]:
-			return "%s 자원 구현 안됨" % Data.res_by_id[k]["name"]
+			return "%s 재료는 아직 준비 중이에요" % Data.res_by_id[k]["name"]
 	if free_workers() < int(l["workers"]): return "쉬는 일꾼 %d명 필요" % int(l["workers"])
 	if not can_afford(l["cost"]): return "부족: " + Data.fmt_res(missing(l["cost"]))
 	return ""
@@ -645,7 +645,7 @@ func speed_up(b: Dictionary) -> void:
 # ================================================================ 장애물
 func obstacle_block(o: Dictionary) -> String:
 	var d := odef(o)
-	if not d["implemented"]: return d["note"] if d["note"] != "" else "구현 안됨"
+	if not d["implemented"]: return d["note"] if d["note"] != "" else "아직 준비 중이에요"
 	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 영토예요 (확장 팻말을 눌러 탐험하세요)"
 	if o["state"] == "work": return "작업 중"
 	if o["state"] == "regrow": return "%s 다시 할 수 있어요 (%s)" % [d["name"], Data.fmt_time(float(o["jobEnd"]) - clock)]

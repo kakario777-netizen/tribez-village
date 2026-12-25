@@ -462,7 +462,11 @@ def crags(L,ferns=()):
             random.seed(sd)
             for i in range(3): a=random.uniform(2.5,5.4);q=r*.42;ell('moss' if i%2 else 'leaf2',(x+q*math.cos(a),y+q*math.sin(a),z+r*h*.86),(r*random.uniform(.25,.42),0,-.03),(0,r*random.uniform(.2,.34),-.03),(0,0,.07),6)
     for x,y,s in ferns: tuft(x,y,s)
+def goldrock():   # 금맥: 각진 바위 앞면에 각진 금덩이가 박힘 (둥근 동전 모양 금지)
+    crags([(1.15,1.15,.48,.68,.95,'rk3',201,0),(.42,1.2,.2,.36,.75,'rk',202,0),(1.2,.4,.22,.38,.75,'rk',203,0)])
+    for x,y,z,r,sd in((.62,.8,.62,.2,1),(.52,.98,.3,.15,2),(.82,.55,.36,.19,3),(.72,.72,.92,.14,4),(1.02,.46,.74,.15,5),(.62,.62,.12,.13,6),(.28,.95,.36,.1,7)): srock(x,y,z,r,1.0,'yellow',300+sd,9)
 def rockset(n):
+    if n=='gold_vein': goldrock();return
     if n in CR: crags(CR[n],{'crag_1':((.55,.7,1.5),(1.5,.25,1.2)),'crag_2':((.7,.7,1.5),),'crag_3':((.5,1.3,1.4),(1.4,.3,1.4)),'big_stone':((.25,.8,1.2),(.95,.12,1.2)),'huge_stone':((.6,.55,1.6),(.15,1.9,1.3),(2.0,.1,1.3))}.get(n,()));return
     for x,y,z,r,h,m,sd in ROCKS[n]: srock(x,y,z,r,h,m,sd)
     random.seed(len(n))

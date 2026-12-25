@@ -458,10 +458,15 @@ func _build_build_bar() -> void:
 	var hl := K.label("끌거나 탭해서 옮기세요", 19)
 	hl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(hl)
-	var hide_t := K.toggle("건물 숨기기", 19)
-	hide_t.focus_mode = Control.FOCUS_NONE
-	hide_t.toggled.connect(func(on): island.set_hide_buildings(on))
-	build_bar.visibility_changed.connect(func(): hide_t.set_pressed_no_signal(false))
+	var hide_t := K.button("건물 숨기기", "teal", 18)
+	hide_t.toggle_mode = true
+	hide_t.toggled.connect(func(on):
+		hide_t.text = "건물 보이기" if on else "건물 숨기기"
+		island.set_hide_buildings(on))
+	build_bar.visibility_changed.connect(func():
+		hide_t.set_pressed_no_signal(false)
+		hide_t.text = "건물 숨기기")
+	hide_t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(hide_t)
 	h.add_child(K.tex_button("btn_ok", func(): island.confirm_ghost(), 58))
 	h.add_child(K.tex_button("btn_no", func(): island.cancel_ghost(), 58))
@@ -700,14 +705,16 @@ func _step_tex(s: Dictionary) -> Texture2D:
 	var kind := str(s["type"])
 	if kind == "find" or (kind == "deal" and str(s["target"]) == "patch"):
 		var it := Spr.tex("items/" + ("find_" + str(s["target"]) if kind == "find" else ("crop_pumpkin" if str(s["text"]).contains("호박") else "crop_corn" if str(s["text"]).contains("옥수수") else "crop_wheat" if str(s["text"]).contains("밀") else "crop_watermelon")))
+		if it == null and kind == "find":
+			it = Spr.tex("items/" + str(s["target"]))
 		if it != null:
 			return it
 	if kind == "expand":
 		return Spr.tex("ui/sign_explore")
 	if str(s["target"]) == "murlod":
-		var mt := Spr.tex("npc/murlod_idle0")
-		if mt != null:
-			return mt
+		for mn in ["npc/murlod_s0", "npc/murlod_idle0", "people/murlod", "obstacles/murlod"]:
+			if ResourceLoader.exists("res://assets/sprites2d/%s.png" % mn):
+				return Spr.tex(mn)
 	var t: String = str(s["target"]).split("|")[0]
 	if Data.building_defs.has(t):
 		var bt := Spr.building(t, 1)
@@ -1146,7 +1153,8 @@ func building_dialog(b: Dictionary) -> void:
 				info.add_child(_item(str(k), int(t["reward"][k]), 22, K.INK))
 			info.add_child(_t("/ %s" % Data.fmt_time(t["time"]), 22, K.SUB))
 			if b["state"] == "idle":
-				info.add_child(_t("다음 세금 %s" % Data.fmt_time(float(b["taxAt"]) - Game.clock), 20, K.SUB))
+				var tl := float(b["taxAt"]) - Game.clock
+				info.add_child(_t("다음 세금 " + Data.fmt_time(tl) if tl >= 1.0 else "곧 세금이 나와요", 20, K.SUB))
 	if info.get_child_count() > 0:
 		body.add_child(info)
 	if has_deals:
@@ -1309,13 +1317,10 @@ func open_store(tab: String) -> void:
 	v.add_child(sc)
 	panel.add_child(v)
 	dim.add_child(panel)
-	var rim := Panel.new()   # 다른 창과 같은 놋쇠 테두리
-	var rs := StyleBoxFlat.new()
-	rs.draw_center = false; rs.set_border_width_all(4); rs.border_color = Color8(216, 171, 74); rs.set_corner_radius_all(22)
-	rs.set_expand_margin_all(1)
-	rim.add_theme_stylebox_override("panel", rs)
-	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(rim)
+	var rs := StyleBoxFlat.new()   # 다른 창과 같은 놋쇠 테두리 (창 가장자리에)
+	rs.draw_center = false; rs.set_border_width_all(5); rs.border_color = Color8(216, 171, 74); rs.set_corner_radius_all(26)
+	rs.shadow_color = Color8(100, 63, 4, 200); rs.shadow_size = 2
+	panel.draw.connect(func(): panel.draw_style_box(rs, Rect2(Vector2.ZERO, panel.size)))
 	panel.anchor_left = 0; panel.anchor_right = 1; panel.anchor_top = 1; panel.anchor_bottom = 1
 	panel.offset_left = 10; panel.offset_right = -10; panel.offset_bottom = -8
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -1741,3 +1746,4 @@ func _confirm_new_game() -> void:
 func not_impl(name_: String) -> void:
 	var body := open_dialog("아직 준비 중", 0.46)
 	body.add_child(K.label(K.kr("%s 기능은 아직 준비 중이에요. 조금만 기다려 주세요!" % name_), 20, K.INK, true))
+	(body.get_child(0) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

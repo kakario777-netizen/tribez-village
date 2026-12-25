@@ -57,3 +57,7 @@ tile('v2_cave_a', f'{D}obstacles/cave.png', lambda q: leafgreen(q, (132, 268, 16
 for i in (2, 3, 4): tile(f'c_quarry_{i}_a', f'{D}buildings/quarry_{i}.png')
 for i in (4, 5, 6, 7): tile(f'c_warehouse_{i}_a', f'{D}buildings/warehouse_{i}.png')
 Image.open(f'{D}buildings/quarry.png').save(f'{D}buildings/quarry_1.png')
+
+# 퀘스트 수집품 그림 (i1_*) → items/find_*
+for f in glob.glob('pixellab/out/i1_*'):
+    im = clean(os.path.basename(f)); im.crop(im.getbbox()).save(f'{D}items/find_{os.path.basename(f)[3:]}.png')

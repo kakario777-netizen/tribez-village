@@ -419,6 +419,38 @@ def quarryx(lv):   # 채석장 레벨업: 1레벨 건물에 덧붙임
         f=Face((1.4,1.9,1.5),(-1,0,.5),1);f.disc('log2',0,0,.3,.3,-.02,.04);f.disc('yellow',0,0,.25,.25,.04,.08);f.disc('red',0,0,.13,.13,.08,.1)
         for i in range(7): Face((2.12,1.05,1.98),(-1,-1,0)).feather(0,0,-1.2+.4*i,.45,('white','red','teal')[i%3],('red','yellow','cream')[i%3],.02)
         totem(2.86,.2,1.15,.12)
+def lumberx(lv):   # 제재소 레벨업: 1레벨 건물에 덧붙임
+    lumber()
+    if lv>=2:   # 통나무 드는 기중기 + 높아진 판자 더미
+        cyl('log',(1.12,.42,0),(1.12,.42,1.5),.075,cap='end');cyl('log',(1.26,.28,1.46),(.42,1.12,1.68),.055,cap='end');cyl('log2',(1.12,.42,1.0),(.76,.78,1.58),.04);cyl('rope',(1.12,.42,1.36),(1.12,.42,1.54),.1)
+        cyl('rope',(.46,1.08,1.65),(.46,1.08,1.02),.018);cyl('log',(.46,.68,.92),(.46,1.48,.92),.12,cap='end');cyl('rope',(.46,1.0,.92),(.46,1.16,.92),.135)
+        for i in range(4): box('end' if i%2 else 'plank',.2,.55,.27+.05*i,.55,1.25,.31+.05*i)
+    if lv>=3:   # 장승 + 세워 둔 판자 + 두 번째 장작더미
+        totem(.3,2.74,1.15,.12);totem(2.76,.1,1.1,.11)
+        for r,row in enumerate((3,2,1)):
+            for i in range(row): x=.36+.2*(i+r*.5);cyl('log',(x,1.95,.42+.17*r) if 0 else (x-.1,1.9,.1+.17*r),(x-.1,2.55,.1+.17*r),.095,cap='end')
+    if lv>=4:   # 금빛 톱날 간판 + 등불 + 깃털
+        f=Face((1.58,1.5,1.86),(-1,0,.6),1)
+        f.plate('yellow',[(r*math.cos(i*.2618),r*math.sin(i*.2618)) for i in range(24) for r in[(.4 if i%2 else .3)]],0,.05);f.disc('orange',0,0,.2,.2,.05,.08);f.disc('yellow',0,0,.1,.1,.08,.1)
+        for y in(.98,2.72): cyl('log',(1.2,y,0),(1.2,y,.66),.04);ball('glow',(1.2,y,.74),.09,1.4,6)
+        for i in range(7): Face((2.07,.1,2.2),(-1,-1,0)).feather(0,0,-1.2+.4*i,.45,('white','red','teal')[i%3],('red','yellow','cream')[i%3],.02)
+def tradex(lv):   # 교역소 레벨업
+    trade()
+    if lv>=2:   # 삼각 깃발 줄 + 물건 더
+        for x,y in((.36,.1),(.36,1.9)): cyl('log',(x,y,0),(x,y,1.12),.035,cap='end')
+        cyl('rope',(.36,.1,1.08),(.36,1.9,1.08),.012)
+        for i in range(8): y=.2+.21*i;poly(('red','yellow','teal')[i%3],[(.355,y,1.08),(.355,y+.15,1.08),(.355,y+.075,.9)],[(0,1,2)])
+        jar(.55,.14,.6,'teal');basket(.18,1.0,.75,'mel2')
+    if lv>=3:   # 장승 + 오른쪽 앞 작은 차양 진열대
+        totem(1.78,.17,.95,.1);totem(.2,1.8,.95,.1)
+        box('plank',.95,.1,0,1.6,.26,.34);basket(1.1,.18,.6,'orange');
+        for i in range(5): box(('red','cream')[i%2],.9+.15*i,.06,.62,1.05+.15*i,.28,.66)
+        for x in(.92,1.62): cyl('log',(x,.08,0),(x,.08,.62),.03)
+    if lv>=4:   # 해 모양 금화 간판 + 등불 + 깃털
+        f=Face((.95,1.0,1.55),(-1,0,.5),1);[f.plate('yellow',[(.27*math.cos(a-.15),.27*math.sin(a-.15)),(.44*math.cos(a),.44*math.sin(a)),(.27*math.cos(a+.15),.27*math.sin(a+.15))],0,.05) for a in[i*.785 for i in range(8)]]
+        for i in range(9): Face((1.88,1.0,1.62),(-1,-1,0)).feather(0,0,-1.2+.3*i,.42,('white','red','teal')[i%3],('red','yellow','cream')[i%3],.02)
+        for x,y in((.12,.16),): cyl('log',(x,y,0),(x,y,.5),.035);ball('glow',(x,y,.57),.08,1.4,6)
+        for i in range(9): cyl('yellow',(.62+.03*(i%3),.16+.05*(i//3),.01+.03*(i%4)),(.62+.03*(i%3),.16+.05*(i//3),.035+.03*(i%4)),.06,n=10)
 def ware4(lv):   # 창고 4~7레벨
     ware3();SAG['z']=9
     totem(2.88,.12,1.2,.13)
@@ -483,9 +515,10 @@ for l in(1,2,3,4,5): F[f'house_{l}']=lambda l=l:house(l);F[f'main_{l}']=lambda l
 for l in(1,2,3,4): F[f'hut_{l}']=lambda l=l:hutx(l);F[f'nice_hut_{l}']=lambda l=l:nice(l);F[f'forester_{l}']=lambda l=l:forester(l)
 for l in(2,3,4): F[f'construction_{l}']=lambda l=l:build_site(l)
 for l in(2,3,4): F[f'quarry_{l}']=lambda l=l:quarryx(l)
+for l in(2,3,4): F[f'lumber_mill_{l}']=lambda l=l:lumberx(l);F[f'trading_post_{l}']=lambda l=l:tradex(l)
 for l in(4,5,6,7): F[f'warehouse_{l}']=lambda l=l:ware4(l)
 for q in list(ROCKS)+['crag_1','crag_2','crag_3']: F['rk_'+q]=lambda q=q:rockset(q)
 F['cave2']=cave2
 if __name__=='__main__':
-    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('cave2','rk_huge_stone','rk_crag_1','rk_crag_2','rk_crag_3','lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry')) else 2
+    N=4 if n.startswith('main') or n=='construction_4' else 3 if n=='construction_3' or n in('cave2','rk_huge_stone','rk_crag_1','rk_crag_2','rk_crag_3','lumber_mill','theater','jamboa_house','cave','cave_gate','cave_floor','pig_farm') or n.startswith(('warehouse','quarry','lumber_mill')) else 2
     n!='cave_gate' and n[:3]!='rk_' and floor(N);F[n]();render(n,N,768,1.25 if n in('warehouse_4','warehouse_5','warehouse_6','warehouse_7') else 1.1 if n[:3]=='rk_' else 1.3125 if n.startswith('forester') else 1.1875 if n[:-2] in('hut','nice_hut','house') else 1.0)

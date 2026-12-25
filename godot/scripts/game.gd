@@ -432,7 +432,7 @@ func build_block(def: Dictionary) -> String:
 	var l: Dictionary = def["levels"][0]
 	if def["category"] == "house" and not def["happinessExempt"]:
 		var need := population() + int(l["villagers"])
-		if happiness() < need: return "행복도 %d 필요 (현재 %d)" % [need, happiness()]
+		if happiness() < need: return "행복도 %d 필요" % need
 	if free_workers() < int(l["workers"]): return "쉬는 일꾼 %d명 필요" % int(l["workers"])
 	if not can_afford(l["cost"]): return "부족: " + Data.fmt_res(missing(l["cost"]))
 	return ""
@@ -646,7 +646,7 @@ func speed_up(b: Dictionary) -> void:
 func obstacle_block(o: Dictionary) -> String:
 	var d := odef(o)
 	if not d["implemented"]: return d["note"] if d["note"] != "" else "아직 준비 중이에요"
-	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 영토예요 (확장 팻말을 눌러 탐험하세요)"
+	if not is_unlocked(int(o["x"]), int(o["y"])): return "아직 잠긴 땅이에요"
 	if o["state"] == "work": return "작업 중"
 	if o["state"] == "regrow": return "%s 다시 할 수 있어요 (%s)" % [d["name"], Data.fmt_time(float(o["jobEnd"]) - clock)]
 	if d["needQuest"] != "" and not quest_seen(d["needQuest"]):
@@ -773,7 +773,7 @@ func explore_block(t: Dictionary) -> String:
 	if t.is_empty(): return "영토 정보가 없어요"
 	if territory_open(t): return "이미 연 땅이에요"
 	if not explore.is_empty(): return "다른 영토를 탐험 중이에요"
-	if not territory_adjacent(t): return "연 땅과 맞닿은 영토부터 탐험할 수 있어요"
+	if not territory_adjacent(t): return "맞닿은 땅부터 열 수 있어요"
 	if free_workers() < int(t["workers"]): return "쉬는 일꾼 %d명 필요" % int(t["workers"])
 	if gold < int(t["gold"]): return "골드 %s 부족" % Data.fmt_num(int(t["gold"]) - gold)
 	return ""
@@ -795,7 +795,7 @@ func start_explore(t: Dictionary) -> bool:
 func explore_now(t: Dictionary) -> bool:
 	if t.is_empty() or territory_open(t): return false
 	if not territory_adjacent(t):
-		message.emit("연 땅과 맞닿은 영토부터 탐험할 수 있어요"); return false
+		message.emit("맞닿은 땅부터 열 수 있어요"); return false
 	if gems < int(t["gems"]):
 		message.emit("보석이 부족해요"); return false
 	gems -= int(t["gems"])

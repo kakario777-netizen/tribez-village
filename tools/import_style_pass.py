@@ -46,11 +46,11 @@ def leafgreen(im, skip=None):
     a = np.array(im); c = a[..., :3].astype(float); g = (c[..., 1] - c[..., 2] > .5 * c[..., 1] + 12) & (c[..., 1] >= c[..., 0] - 12) & (a[..., 3] > 0)   # 잎처럼 진한 초록만 (크림색 돌·모래 제외)
     if skip: g[skip[1]:skip[3], skip[0]:skip[2]] = False
     y = c[..., 1:2] / 215.; n = np.concatenate([y ** 1.35 * 128, y ** 1.05 * 178, y ** 1.3 * 58], -1); a[g, :3] = np.clip(n, 0, 255)[g].astype('uint8'); return Image.fromarray(a)
-for n, v in (('obstacles/big_stone', 'v2_big_stone_a'), ('obstacles/huge_stone', 'v3_huge_stone_a'), ('obstacles/stone', 'w_stone_a'), ('obstacles/gold_vein', 'k_gold_vein_a'),
+for n, v in (('obstacles/big_stone', 'v2_big_stone_a'), ('obstacles/huge_stone', 'v3_huge_stone_a'), ('obstacles/stone', 'w_stone_a'), ('obstacles/gold_vein', 'v9_gold_vein_a'),
              ('deco/boulder_1', 'v7_boulder_1_a'), ('deco/boulder_2', 'v6_boulder_4_a'), ('deco/boulder_3', 'v7_boulder_3_a'),
              ('deco/boulder_4', 'v7_boulder_2_a'), ('deco/boulder_5', 'w_stone_a'), ('deco/boulder_6', 'v7_boulder_6_a'),
              ('deco/crag_1', 'v2_crag_1_a'), ('deco/crag_2', 'v6_crag_2_b'), ('deco/crag_3', 'v3_crag_3_a'), ('deco/crag_4', 'v6_crag_3_b')):
-    im = clean(v); im = im if v[:3] in ('v6_', 'v7_') else leafgreen(im); im.crop(im.getbbox()).save(f'{D}{n}.png')
+    im = clean(v); im = im if v[:3] in ('v6_', 'v7_', 'v9_') else leafgreen(im); im.crop(im.getbbox()).save(f'{D}{n}.png')
 def tile(v, dst, fix=lambda q: q):   # 마름모 바닥까지 있는 그림: 바닥 폭에 맞춰 좌우 여백만 자름
     im = fix(clean(v)); m = round(im.width * 4 / 512); b = im.getbbox(); im.crop((m, b[1], im.width - m, b[3])).save(dst)
 tile('v2_cave_a', f'{D}obstacles/cave.png', lambda q: leafgreen(q, (132, 268, 166, 308)))   # 횃불은 빼고
@@ -61,3 +61,4 @@ Image.open(f'{D}buildings/quarry.png').save(f'{D}buildings/quarry_1.png')
 # 퀘스트 수집품 그림 (i1_*) → items/find_*
 for f in glob.glob('pixellab/out/i1_*'):
     im = clean(os.path.basename(f)); im.crop(im.getbbox()).save(f'{D}items/find_{os.path.basename(f)[3:]}.png')
+im = clean('i2_pick_a'); im.crop(im.getbbox()).save(f'{D}items/find_pick.png')

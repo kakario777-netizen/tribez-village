@@ -238,7 +238,7 @@ func _on_update_checked(v: int) -> void:
 			show_msg("이미 최신 버전이에요 (%s)" % Updater.version_text())
 		return
 	var body := open_dialog("새 버전 있음", 0.5)
-	body.add_child(K.label("새 버전 2.0.%d 이 나왔어요.\n다시 설치하지 않고 게임 안에서 바로 받아 바꿀 수 있어요.\n(지금 %s · 저장한 진행은 그대로)" % [v, Updater.version_text()], 21, K.INK, true))
+	body.add_child(K.label("2.0.%d" % v, 21, K.INK, true))
 	_update_lbl = K.label("", 20, K.GOLD)
 	body.add_child(_update_lbl)
 	var row := K.hbox(14)
@@ -264,7 +264,7 @@ func _on_update_finished(ok: bool, msg: String) -> void:
 		return
 	Game.save_game()
 	var body := open_dialog("업데이트 준비 완료", 0.5)
-	body.add_child(K.label("새 버전을 받았어요. 게임을 다시 켜면 적용돼요.\n(진행은 방금 저장했어요)", 21, K.INK, true))
+	body.add_child(K.label("게임을 다시 켜면 적용돼요.", 21, K.INK, true))
 	var row := K.hbox(14)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(K.button("지금 끄기", "green", 22, func(): get_tree().quit()))
@@ -326,7 +326,7 @@ func _build_top_left() -> void:
 	happy_bar.icon_tex = Spr.tex("ui/icon_smile")
 	happy_bar.col = Color8(250, 196, 64)
 	happy_bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d · 새 집은 (주민 + 늘어날 주민) 이상 필요" % Game.happiness())))
+	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d" % Game.happiness())))
 	bars.add_child(happy_bar)
 	var wp := CountPill.new()
 	wp.custom_minimum_size = Vector2(132, 36)
@@ -443,7 +443,6 @@ func _build_bottom_right() -> void:
 	speed_btn = K.square("ic:hourglass", 72, settings_dialog, 0, "x10")
 	small.add_child(zoom_btn)
 	small.add_child(speed_btn)
-	small.add_child(K.square("ic:tools", 72, progress_dialog))
 	small.add_child(K.square("ic:gear", 72, settings_dialog))
 	row.add_child(small)
 	var hammer := K.square("ic:hammer", 112, func(): open_store("house"))
@@ -455,9 +454,6 @@ func _build_build_bar() -> void:
 	build_bar = PanelContainer.new()
 	build_bar.add_theme_stylebox_override("panel", K.parchment(18))
 	var h := K.hbox(10)
-	var hl := K.label("끌거나 탭해서 옮기세요", 19)
-	hl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(hl)
 	var hide_t := K.button("건물 숨기기", "teal", 18)
 	hide_t.toggle_mode = true
 	hide_t.toggled.connect(func(on):
@@ -502,9 +498,6 @@ func _build_advisor() -> void:
 	adv_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	adv_text.custom_minimum_size = Vector2(380, 0)
 	bv.add_child(adv_text)
-	var more := K.label("탭해서 계속", 15, Color8(40, 120, 40))
-	more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	bv.add_child(more)
 	bubble.add_child(bv)
 	bubble.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	h.add_child(bubble)
@@ -526,7 +519,9 @@ func _build_toast() -> void:
 	toast.add_child(toast_lbl)
 	toast.visible = false
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(toast)
+	toast.theme = root.theme
+	toast.z_index = 50
+	add_child(toast)   # 창보다 위에 (회색 버튼을 누른 까닭이 가려지지 않게)
 	toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 96)
 
@@ -807,8 +802,6 @@ func on_obstacle_tap(o: Dictionary) -> void:
 	var dlg := open_dialog(str(d["name"]), 0.46)
 	var first := not bool(o.get("done1", false))
 	var rw: Dictionary = d["firstReward"] if (first and not d["firstReward"].is_empty()) else d["reward"]
-	if first and float(d["firstTime"]) > 0.0:
-		dlg.add_child(K.label("처음 탐험", 18, K.GOLD))
 	var pic := Spr.obstacle(str(o["type"]), int(o.get("uid", 0)))
 	var top := K.hbox(18)
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -902,17 +895,11 @@ func _section(t: String) -> Label:
 
 
 ## 막힌 이유가 있으면 회색 버튼 + 이유, 없으면 누를 수 있는 버튼
-func _action(t: String, block: String, kind: String, cb: Callable, size: int = 20, show_block: bool = true) -> Control:
+## 막혀 있으면 회색 버튼. 까닭은 눌렀을 때만 알림으로 (창에 설명 글을 늘어놓지 않음)
+func _action(t: String, block: String, kind: String, cb: Callable, size: int = 20) -> Control:
 	if block == "":
 		return K.button(t, kind, size, cb)
-	if not show_block:
-		return K.button(t, "gray", size, func(): show_msg(block))
-	var v := K.vbox(2)
-	v.add_child(K.button(t, "gray", size, func(): show_msg(block)))
-	var l := K.label(block, 17, K.RED_TXT, true)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(l)
-	return v
+	return K.button(t, "gray", size, func(): show_msg(block))
 
 
 # ---------------------------------------------------------------- 건물 창
@@ -962,15 +949,22 @@ func _item(key: String, n: int, size: int = 21, color: Color = CREAM_TXT) -> HBo
 	return h
 
 
+const SHORT_TXT := Color8(255, 138, 112)   # 모자란 값은 숫자만 붉게
+
+
+func _short(key: String, n: int) -> bool:
+	return Game.free_workers() < n if key == "workers" else not Game.missing({key: n}).is_empty()
+
+
 ## 2열 격자 (원작: 비용·수입 칸 안에 두 개씩)
-func _item_grid(items: Array, w: float, size: int = 21) -> GridContainer:
+func _item_grid(items: Array, w: float, size: int = 21, is_cost: bool = false) -> GridContainer:
 	var g := GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 0)
 	g.add_theme_constant_override("v_separation", 0)
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for it in items:
-		var c := _item(str(it[0]), int(it[1]), size)
+		var c := _item(str(it[0]), int(it[1]), size, SHORT_TXT if is_cost and _short(str(it[0]), int(it[1])) else CREAM_TXT)
 		c.custom_minimum_size = Vector2(w / 2.0, 0)
 		g.add_child(c)
 	return g
@@ -1071,6 +1065,17 @@ func _card(w: float, time_s: float, pic: Control, cost: Array, gain: Array, btn:
 		var ps := Vector2(lw * 0.8, h * 0.4)
 		_place(c, pic, Vector2((lw - ps.x) / 2.0, h * 0.22), ps)
 	# 비용 띠 + 칸
+	var no_gain: bool = gain.is_empty() and extra == null
+	if no_gain:
+		var at := AtlasTexture.new()   # 카드의 띠 없는 부분(위쪽)으로 덮어 이음새가 없게
+		at.atlas = bg.texture
+		at.region = Rect2(0, 28, 330, 38)
+		var cover := TextureRect.new()
+		cover.texture = at
+		cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		cover.stretch_mode = TextureRect.STRETCH_SCALE
+		cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_place(bg, cover, Vector2(0, h * 67.0 / 214.0), Vector2(w, h * 38.0 / 214.0))
 	for hd in [["비용", 0.0, 0.103], ["수입" if extra == null else "효과", 0.336, 0.435]]:
 		if hd[0] == "수입" and gain.size() == 0 and extra == null:
 			continue
@@ -1078,15 +1083,15 @@ func _card(w: float, time_s: float, pic: Control, cost: Array, gain: Array, btn:
 		var bh: float = h * (float(hd[2]) - float(hd[1]))
 		var lh: float = hl.get_combined_minimum_size().y
 		_place(c, hl, Vector2(rx + w * 0.02, h * float(hd[1]) + (bh - lh) / 2.0 + (1.0 if hd[1] == 0.0 else 0.0)))
-	for gd in [[cost, 0.105, 0.336], [gain, 0.437, 0.645]]:   # 띠 사이 칸 안에 딱 맞게 (두 줄이면 글자를 조금 줄임), 세로 가운데
+	for gd in [[cost, 0.105, 0.645 if no_gain else 0.336], [gain, 0.437, 0.645]]:   # 띠 사이 칸 안에 딱 맞게 (두 줄이면 글자를 조금 줄임), 세로 가운데
 		if gd[0].is_empty():
 			continue
 		var room: float = h * (float(gd[2]) - float(gd[1]))
 		var gs := fs
-		var gr := _item_grid(gd[0], rw, gs)
+		var gr := _item_grid(gd[0], rw, gs, gd[0] == cost)
 		while gr.get_combined_minimum_size().y > room and gs > 13:
 			gr.free(); gs -= 1
-			gr = _item_grid(gd[0], rw, gs)
+			gr = _item_grid(gd[0], rw, gs, gd[0] == cost)
 		_place(c, gr, Vector2(rx + w * 0.01, h * float(gd[1]) + (room - gr.get_combined_minimum_size().y) / 2.0))
 	if extra != null:
 		_place(c, extra, Vector2(rx + w * 0.02, h * 0.46), Vector2(rw, h * 0.18))
@@ -1132,7 +1137,7 @@ func building_dialog(b: Dictionary) -> void:
 		var row := K.hbox(12)
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(K.icon("hourglass", 34))
-		var l := _t("%s · %s 남음" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 22, K.INK)
+		var l := _t("%s  %s" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 22, K.INK)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
 		var sb := K.button("즉시 완료 · 보석 %d" % Game.speed_up_cost(b), "orange", 18, _seq(func(): Game.speed_up(b), close_dialog))
@@ -1151,10 +1156,8 @@ func building_dialog(b: Dictionary) -> void:
 			var t: Dictionary = d["tax"][lv - 1]
 			for k in t["reward"].keys():
 				info.add_child(_item(str(k), int(t["reward"][k]), 22, K.INK))
-			info.add_child(_t("/ %s" % Data.fmt_time(t["time"]), 22, K.SUB))
-			if b["state"] == "idle":
-				var tl := float(b["taxAt"]) - Game.clock
-				info.add_child(_t("다음 세금 " + Data.fmt_time(tl) if tl >= 1.0 else "곧 세금이 나와요", 20, K.SUB))
+			var left_s := float(b["taxAt"]) - Game.clock   # 다음 세금까지 남은 시간
+			info.add_child(K.chip("hourglass", Data.fmt_time(left_s if b["state"] == "idle" and left_s >= 1.0 else float(t["time"])), 20, K.INK))
 	if info.get_child_count() > 0:
 		body.add_child(info)
 	if has_deals:
@@ -1170,24 +1173,9 @@ func building_dialog(b: Dictionary) -> void:
 		if lv < d["levels"].size():
 			body.add_child(_upgrade_band(b, d, lv, w))
 	elif lv >= 1 and lv < d["levels"].size():
-		var ut := _t("업그레이드: 레벨 %d" % (lv + 1), 22, K.INK)
-		ut.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(ut)
 		var cc := CenterContainer.new()
 		cc.add_child(_upgrade_card(b, d, lv, CARD_W * 1.25))
 		body.add_child(cc)
-		var ub := Game.upgrade_block(b)
-		if ub != "":
-			var bl := _t(K.kr(ub), 22, K.RED_TXT)
-			bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			bl.custom_minimum_size = Vector2(CARD_W * 1.25, 0)
-			var bc := CenterContainer.new(); bc.add_child(bl)
-			body.add_child(bc)
-	elif lv >= d["levels"].size() and lv > 0:
-		var mx := _t("최대 레벨이에요", 20, K.SUB)
-		mx.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(mx)
 
 
 func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
@@ -1218,10 +1206,8 @@ func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	if int(l2["capacity"]) > 0:
 		extra = _t("용량 %d" % int(l2["capacity"]), int(round(w / 18.0)), CREAM_TXT)
 		gain = []
-	elif gain.is_empty():
-		extra = _t("%s 레벨 %d" % [d["name"], lv + 1], int(round(w / 18.0)), CREAM_TXT)
 	var pic := _pic(Spr.tex("ui/s_up"))
-	var btn := _btn("업그레이드: 레벨 %d" % (lv + 1), Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog), 22)
+	var btn := _btn("레벨 %d로" % (lv + 1), Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog), 22)
 	return _card(w, float(l2["time"]), pic, cost, gain, btn, extra)
 
 
@@ -1229,9 +1215,8 @@ func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 func _upgrade_band(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	var l2: Dictionary = d["levels"][lv]
 	var v := K.vbox(0)
-	var ut := _t("업그레이드 - 레벨 %d" % (lv + 1), 22, K.INK)
-	ut.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(ut)
+	var gap := Control.new(); gap.custom_minimum_size = Vector2(0, 22 * S)   # 건물 그림이 띠 위로 나오는 자리
+	v.add_child(gap)
 	var bw := w - 40 * S
 	var bh := 135.0 * S
 	var band := Control.new()
@@ -1249,18 +1234,13 @@ func _upgrade_band(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var r1 := K.hbox(9)
 	for it in _pairs(l2["cost"]):
-		r1.add_child(_item(it[0], it[1], 19))
-	r1.add_child(K.icon("hourglass", 24)); r1.add_child(_t(Data.fmt_time(l2["time"]), 19, CREAM_TXT))
-	r1.add_child(_item("workers", int(l2["workers"]), 19))
+		r1.add_child(_item(it[0], it[1], 22, SHORT_TXT if _short(it[0], it[1]) else CREAM_TXT))
+	r1.add_child(K.icon("hourglass", 28)); r1.add_child(_t(Data.fmt_time(l2["time"]), 22, CREAM_TXT))
+	r1.add_child(_item("workers", int(l2["workers"]), 22, SHORT_TXT if _short("workers", int(l2["workers"])) else CREAM_TXT))
 	mid.add_child(r1)
-	var desc := ("필요: " + ub) if ub != "" else ("다음 레벨에서 거래가 더 좋아져요")
-	var dl := _t(K.kr(desc), 18, Color8(255, 226, 170))
-	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dl.custom_minimum_size = Vector2(bw * 0.46, 0)
-	mid.add_child(dl)
-	_place(band, mid, Vector2(250 * S, 14 * S))
-	var bs := Vector2(320 * S, 88 * S)
-	var btn := _btn("업그레이드", ub, "orange", _seq(func(): Game.upgrade(b), close_dialog), 24)
+	_place(band, mid, Vector2(250 * S, (bh - mid.get_combined_minimum_size().y) / 2.0))
+	var bs := Vector2(250 * S, 88 * S)
+	var btn := _btn("레벨 %d로" % (lv + 1), ub, "orange", _seq(func(): Game.upgrade(b), close_dialog), 24)
 	_place(band, btn, Vector2(bw - bs.x - 14 * S, (bh - bs.y) / 2.0), bs)
 	v.add_child(band)
 	return v
@@ -1268,7 +1248,7 @@ func _upgrade_band(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 
 # ---------------------------------------------------------------- 상점 (원작처럼 아래쪽 카드 패널)
 const STORE_TABS := [["house", "house"], ["production", "production"], ["trade", "trade"], ["social", "social"],
-	["storage", "storage"], ["decor", "decor"], ["special", "special"]]
+	["storage", "storage"], ["decor", "decor"]]
 
 
 func open_store(tab: String) -> void:
@@ -1306,11 +1286,6 @@ func open_store(tab: String) -> void:
 	for d in Data.buildings:
 		if d["category"] == tab and d["buildable"]:
 			list.append(d)
-	if tab == "special" or list.is_empty():
-		var l := K.label("준비 중이에요", 24, K.SUB)
-		l.custom_minimum_size = Vector2(300, 200)
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		cards.add_child(l)
 	for d in list:
 		cards.add_child(_store_card(d))
 	sc.add_child(cards)
@@ -1372,13 +1347,15 @@ func _store_card(d: Dictionary) -> Control:
 	var price := CenterContainer.new()
 	price.custom_minimum_size = Vector2(0, 80)
 	if block != "":
-		var bl := K.label(block, 17, K.RED_TXT, true)
-		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		bl.custom_minimum_size = Vector2(196, 0)
-		price.add_child(bl)
 		p.modulate = Color(0.85, 0.85, 0.85)
-	else:
-		price.add_child(K.res_row(l["cost"], 24, K.INK_DARK))
+	var full: bool = mc >= 0 and Game.count(d["id"]) >= mc
+	if d["implemented"] and Game.level < int(d["reqLevel"]):
+		price.add_child(K.chip("star", str(int(d["reqLevel"])), 24, K.INK_DARK))
+	elif d["implemented"] and not full:   # 값은 그림으로만, 모자란 것은 붉은 숫자
+		var pr := K.hbox(14)
+		for k in l["cost"].keys():
+			pr.add_child(_item(str(k), int(l["cost"][k]), 26, K.RED_TXT if _short(str(k), int(l["cost"][k])) else K.INK_DARK))
+		price.add_child(pr)
 	v.add_child(price)
 	p.add_child(v)
 	p.gui_input.connect(func(e):
@@ -1547,7 +1524,7 @@ func quest_book() -> void:
 		var pc := CenterContainer.new()
 		pc.add_child(_ring_portrait(120, "aurora"))
 		body.add_child(pc)
-		var el := K.label("지금은 부탁할 일이 없어요. 마을을 마음껏 꾸며 보세요!", 22, K.INK, true)
+		var el := K.label("지금은 부탁할 일이 없어요!", 22, K.INK, true)
 		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(el)
 	for qid in Game.quest_order:
@@ -1612,17 +1589,20 @@ func level_up_dialog(lv: int) -> void:
 		if is_instance_valid(st):
 			_star_burst(st.get_global_rect().get_center())
 			K.pulse(st, 1.35))
-	var names := PackedStringArray()
+	var opened := K.hbox(18)
+	opened.alignment = BoxContainer.ALIGNMENT_CENTER
 	for d in Data.buildings:
-		if int(d["reqLevel"]) == lv and d["buildable"]:
-			names.append(str(d["name"]))
-	if names.size() > 0:
-		var a := K.label("새로 열린 건물", 18, K.GOLD)
-		a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(a)
-		var b := K.label("   ".join(names), 20, K.INK, true)
-		b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(b)
+		if int(d["reqLevel"]) == lv and d["buildable"] and d["implemented"]:
+			var bx := K.vbox(0)
+			var bt := Spr.building(d["id"], 1)
+			if bt != null:
+				bx.add_child(K.tex_rect(bt, 110, 90))
+			var bn := K.label(d["name"], 18, K.INK)
+			bn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			bx.add_child(bn)
+			opened.add_child(bx)
+	if opened.get_child_count() > 0:
+		body.add_child(opened)
 	var deals := PackedStringArray()
 	for d in Data.buildings:
 		for dl in d["deals"]:
@@ -1643,22 +1623,30 @@ func island_dialog() -> void:
 	for isl in Data.islands:
 		var here: bool = isl.get("id", "") == "ancients"
 		var open: bool = isl.get("implemented", false)
-		body.add_child(_action("%s  ·  %s" % [isl.get("name", ""), "지금 있는 섬" if here else ("갈 수 있어요" if open else "준비 중")],
-			"" if open else "아직 갈 수 없는 섬이에요", "teal" if here else "gray", close_dialog, 20, false))
+		body.add_child(_action(str(isl.get("name", "")), "" if open else "준비 중", "teal" if here else "gray", close_dialog))
+
+
+
+## 보석 값이 그림으로 붙은 버튼
+func _gem_button(t: String, n: int, block: String, cb: Callable, size: int = 20) -> Button:
+	var b := K.button(t + "          ", "orange", size, cb) if block == "" else K.button(t + "          ", "gray", size, func(): show_msg(block))
+	var c := K.chip("gem", str(n), size, Color.WHITE, true)
+	b.add_child(c)
+	c.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	c.grow_horizontal = Control.GROW_DIRECTION_BOTH; c.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var w := K.face(t).get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, K.fs(size)).x
+	c.position.x += w / 2.0 + 6.0
+	return b
 
 
 func expansion_dialog(t: Dictionary) -> void:
-	var body := open_dialog("영토 확장", 0.5)
+	var body := open_dialog(str(t.get("name", "잠긴 땅")), 0.5)
 	if t.is_empty():
-		body.add_child(K.label("아직 구름에 가려진 땅이에요", 22))
 		return
-	var tn := K.label("%s  (%s)" % [t["name"], t["size"]], 26)
-	tn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.add_child(tn)
 	var exploring: bool = not Game.explore.is_empty() and Game.explore["tid"] == t["id"]
 	if exploring:
-		var left := "일꾼이 가는 중" if Game.is_waiting(Game.explore) else Data.fmt_time(float(Game.explore["jobEnd"]) - Game.clock) + " 남음"
-		var ec := K.chip("magnifier", "탐험 중 · " + left, 21, K.GOLD)
+		var left := "일꾼이 가는 중" if Game.is_waiting(Game.explore) else Data.fmt_time(float(Game.explore["jobEnd"]) - Game.clock)
+		var ec := K.chip("hourglass", left, 24, K.INK)
 		ec.alignment = BoxContainer.ALIGNMENT_CENTER
 		body.add_child(ec)
 	else:
@@ -1670,28 +1658,15 @@ func expansion_dialog(t: Dictionary) -> void:
 		body.add_child(_action("탐험하기", Game.explore_block(t), "green", _seq(func(): Game.start_explore(t), close_dialog)))
 	var gem_block := ""
 	if not Game.territory_adjacent(t):
-		gem_block = "연 땅과 맞닿은 영토부터 탐험할 수 있어요"
+		gem_block = "맞닿은 땅부터 열 수 있어요"
 	elif Game.gems < int(t["gems"]):
-		gem_block = "보석 %d개 필요" % int(t["gems"])
-	body.add_child(_action("바로 열기  보석 %d" % int(t["gems"]), gem_block, "orange", _seq(func(): Game.explore_now(t), close_dialog)))
-
-
-func progress_dialog() -> void:
-	var body := open_dialog("개발 현황")
-	for f in Data.features:
-		var ok: bool = f.get("implemented", false)
-		body.add_child(K.label("%s  %s" % ["완료" if ok else "준비 중", f.get("name", "")], 19, K.GREEN_TXT if ok else K.SUB))
-	body.add_child(_section("자원"))
-	var parts := PackedStringArray()
-	for r in Data.resources:
-		parts.append("%s%s" % [r["name"], "" if r["implemented"] else "(준비 중)"])
-	body.add_child(K.label("  ".join(parts), 18, K.INK, true))
-	body.add_child(K.label("고도(Godot 4.3)판 · 예전 안드로이드판은 legacy-android 브랜치", 15, Color.GRAY, true))
+		gem_block = "보석이 모자라요"
+	body.add_child(_gem_button("바로 열기", int(t["gems"]), gem_block, _seq(func(): Game.explore_now(t), close_dialog)))
 
 
 func settings_dialog() -> void:
 	var body := open_dialog("설정")
-	body.add_child(_section("시간 배속 (테스트용)"))
+	body.add_child(_section("시간 배속"))
 	var row := K.hbox(8)
 	for s in Game.SPEEDS:
 		var sp: int = s
@@ -1699,7 +1674,7 @@ func settings_dialog() -> void:
 	body.add_child(row)
 	body.add_child(_section("화면"))
 	body.add_child(K.switch_row("더 멀리까지 축소하기", Game.allow_max_zoom, _set_max_zoom))
-	body.add_child(K.switch_row("전체 화면 (위아래 시스템 줄 숨김)", _cfg_get("display", "fullscreen", true), _set_fullscreen))
+	body.add_child(K.switch_row("전체 화면", _cfg_get("display", "fullscreen", true), _set_fullscreen))
 	var ur0 := K.hbox(8)
 	ur0.add_child(K.label("UI 크기", 20))
 	for v in UI_SCALES:
@@ -1714,7 +1689,7 @@ func settings_dialog() -> void:
 	body.add_child(ur0)
 	body.add_child(_section("업데이트"))
 	var ur := K.hbox(12)
-	ur.add_child(K.label("지금 버전 " + Updater.version_text(), 20))
+	ur.add_child(K.label("버전 " + Updater.version_text(), 20))
 	ur.add_child(K.button("새 버전 확인", "teal", 18, func():
 		_update_manual = true
 		Updater.check()))
@@ -1744,6 +1719,4 @@ func _confirm_new_game() -> void:
 
 
 func not_impl(name_: String) -> void:
-	var body := open_dialog("아직 준비 중", 0.46)
-	body.add_child(K.label(K.kr("%s 기능은 아직 준비 중이에요. 조금만 기다려 주세요!" % name_), 20, K.INK, true))
-	(body.get_child(0) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	show_msg("%s 준비 중" % name_)

@@ -2705,8 +2705,6 @@ func _shot_ui() -> void:
 			hud.level_up_dialog(2)
 		"settings":
 			hud.settings_dialog()
-		"progress":
-			hud.progress_dialog()
 		"work":
 			Game.give({"gold": 2000, "food": 300, "wood": 300})
 			var n := 0

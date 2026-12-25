@@ -46,13 +46,13 @@ def leafgreen(im):
     a = np.array(im); c = a[..., :3].astype(float); g = (c[..., 1] > c[..., 2] + 40) & (c[..., 1] >= c[..., 0] - 12) & (a[..., 3] > 0)
     y = c[..., 1:2] / 215.; n = np.concatenate([y ** 1.35 * 128, y ** 1.05 * 178, y ** 1.3 * 58], -1); a[g, :3] = np.clip(n, 0, 255)[g].astype('uint8'); return Image.fromarray(a)
 for n, v in (('obstacles/big_stone', 'v2_big_stone_a'), ('obstacles/huge_stone', 'v3_huge_stone_a'), ('obstacles/stone', 'w_stone_a'), ('obstacles/gold_vein', 'k_gold_vein_a'),
-             ('deco/boulder_1', 'v5_boulder_1_a'), ('deco/boulder_2', 'v5_boulder_2_a'), ('deco/boulder_3', 'v5_boulder_3_a'),
-             ('deco/boulder_4', 'w_boulder_2_a'), ('deco/boulder_5', 'w_stone_a'), ('deco/boulder_6', 'w_boulder_1_b'),
-             ('deco/crag_1', 'v5_crag_1_a'), ('deco/crag_2', 'v5_crag_2_a'), ('deco/crag_3', 'v3_crag_3_a'), ('deco/crag_4', 'v5_crag_3_a')):
-    im = leafgreen(clean(v)); im.crop(im.getbbox()).save(f'{D}{n}.png')
+             ('deco/boulder_1', 'v6_boulder_2_b'), ('deco/boulder_2', 'v6_boulder_4_a'), ('deco/boulder_3', 'v6_boulder_3_a'),
+             ('deco/boulder_4', 'v6_boulder_4_b'), ('deco/boulder_5', 'w_stone_a'), ('deco/boulder_6', 'v6_boulder_2_a'),
+             ('deco/crag_1', 'v2_crag_1_a'), ('deco/crag_2', 'v6_crag_2_b'), ('deco/crag_3', 'v3_crag_3_a'), ('deco/crag_4', 'v6_crag_3_b')):
+    im = clean(v); im = im if v[:3] == 'v6_' else leafgreen(im); im.crop(im.getbbox()).save(f'{D}{n}.png')
 def tile(v, dst):   # 마름모 바닥까지 있는 그림: 바닥 폭에 맞춰 좌우 여백만 자름
     im = clean(v); m = round(im.width * 4 / 512); b = im.getbbox(); im.crop((m, b[1], im.width - m, b[3])).save(dst)
-tile('v5_cave_a', f'{D}obstacles/cave.png')
+tile('v2_cave_a', f'{D}obstacles/cave.png'); leafgreen(Image.open(f'{D}obstacles/cave.png')).save(f'{D}obstacles/cave.png')
 for i in (2, 3, 4): tile(f'c_quarry_{i}_a', f'{D}buildings/quarry_{i}.png')
 for i in (4, 5, 6, 7): tile(f'c_warehouse_{i}_a', f'{D}buildings/warehouse_{i}.png')
 Image.open(f'{D}buildings/quarry.png').save(f'{D}buildings/quarry_1.png')

@@ -71,3 +71,10 @@ for n, v in (('saw', 'y3_saw_a'), ('calculator', 'y1_calculator'), ('statuette',
     im = clean(v); im.crop(im.getbbox()).save(f'{D}items/find_{n}.png')
 im = clean('y3_res_lumber_b'); im = im.crop(im.getbbox())
 for d in (D, 'godot/assets/sprites/'): im.save(f'{d}ui/icon_lumber.png')
+
+# 땅에 고정된 구조물: 건물과 같은 칸 틀 (밑그림 tools/iso_guide/fixed.py)
+for n in ('airplane', 'jamboa_ruin', 'murlod_hut'): tile(f'f1_{n}', f'{D}obstacles/{n}.png')
+for n, d in (('chest', 'obstacles/chest'), ('chest_jamboa', 'obstacles/chest_jamboa'), ('sign_plus', 'ui/sign_plus'), ('sign_explore', 'ui/sign_explore')):
+    im = clean(f'f1_{n}'); im.crop(im.getbbox()).save(f'{D}{d}.png')
+for n in (2, 3):   # 다리: 다리 한가운데(200, 295)가 그림 한가운데가 되게 자름
+    im = clean(f'f1_bridge_{n}'); x0, y0, x1, y1 = im.getbbox(); w = max(200 - x0, x1 - 200); h = max(295 - y0, y1 - 295); im.crop((200 - w, 295 - h, 200 + w, 295 + h)).save(f'{D}deco/bridge_{n}.png')

@@ -584,7 +584,7 @@ func _build_cliffs() -> void:
 		_build_boulders(rs, rm)
 	_build_lake_plants()
 	# 강 다리: 강 폭이 2~3칸이고 양쪽이 땅인 곳 중 섬 가운데 가까운 두 곳
-	var br := Spr.tex("deco/bridge_rope")
+	var br := Spr.tex("deco/bridge_2")
 	if br != null:
 		var cands: Array = []
 		for y in range(1, nn - 1):
@@ -598,7 +598,7 @@ func _build_cliffs() -> void:
 					if run >= 2 and run <= 3 and Data.walkable(Data.tile(x0 - 1, y)) and Data.walkable(Data.tile(x, y)) \
 							and Data.tile(x0, y - 1) == "w" and Data.tile(x0, y + 1) == "w":
 						var c := Vector2(nn / 2.0, nn / 2.0)
-						cands.append([Vector2(x0 + run / 2.0, y).distance_to(c), x0, y, run])
+						cands.append([Vector2(x0 + run / 2.0, y).distance_to(c) + (0.0 if run == 3 else 6.0), x0, y, run])   # 나무에 덜 가리는 넓은 자리 먼저
 				else:
 					x += 1
 		cands.sort_custom(func(a, b): return a[0] < b[0])
@@ -612,10 +612,22 @@ func _build_cliffs() -> void:
 				continue
 			used.append(cd)
 			var s := Sprite2D.new()
-			_place_sprite(s, br, Vector2(Data.bx(cd[1] + cd[3] / 2.0, cd[2] + 1), Data.by(cd[1] + cd[3] / 2.0, cd[2] + 1) + 3.0), (cd[3] + 1.2) * Data.T)
+			s.texture = Spr.tex("deco/bridge_%d" % cd[3])   # 강 폭(2·3칸)에 맞는 그림. 그림 한가운데 = 다리 한가운데
+			s.scale = Vector2(0.5, 0.5)
+			s.position = Vector2(Data.bx(cd[1] + cd[3] / 2.0, cd[2] + 0.5), Data.by(cd[1] + cd[3] / 2.0, cd[2] + 0.5))
 			_chunk_for(cd[1], cd[2]).add_child(s)
+			_clear_bridge_front.call_deferred(cd[1], cd[2], cd[3])
 			if used.size() >= 2:
 				break
+
+
+## 다리를 가리는 장식 나무는 비켜 줌
+func _clear_bridge_front(x0: int, y0: int, run: int) -> void:
+	for y in range(y0 - 1, y0 + 4):
+		for x in range(x0 - 1, x0 + run + 3):
+			var fk := Vector2i(x, y)
+			if forest_decor.has(fk) and is_instance_valid(forest_decor[fk]):
+				forest_decor[fk].visible = false
 
 
 ## 시작 땅 연못·폭포 그림 (바닥 물 위에 덮음, 시작 땅 기준 칸)
@@ -911,7 +923,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게

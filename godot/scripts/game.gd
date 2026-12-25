@@ -24,6 +24,9 @@ var gems := 0
 var food := 0
 var wood := 0
 var stone := 0
+var lumber := 0
+var stats: Dictionary = {}          # 업적용 누적 횟수 {키: 수}
+var claimed: Dictionary = {}        # 업적 id → 받은 단계 수
 var murlod_at := 0.0
 var xp := 0
 var level := 1
@@ -99,7 +102,7 @@ func happiness() -> int:
 		var lv := int(b["level"])
 		var levels: Array = bdef(b)["levels"]
 		if lv >= 1 and lv - 1 < levels.size():
-			s += int(levels[lv - 1]["happiness"])
+			s += max(int(levels[lv - 1]["happiness"]), int(levels[0]["happiness"]))   # 올려도 처음 받은 행복은 그대로
 	return s
 
 
@@ -118,6 +121,7 @@ func amount(id: String) -> int:
 		"food": return food
 		"wood": return wood
 		"stone": return stone
+		"lumber": return lumber
 		"xp": return xp
 	return 0
 
@@ -153,7 +157,7 @@ func new_game() -> void:
 	gold = int(Data.start_res.get("gold", 800))
 	food = int(Data.start_res.get("food", 80))
 	wood = int(Data.start_res.get("wood", 0))
-	stone = 0; murlod_at = 0.0
+	stone = 0; lumber = 0; murlod_at = 0.0; stats = {}; claimed = {}
 	gems = int(Data.start_res.get("gems", 10))
 	xp = 0; level = 1
 	next_uid = 1000
@@ -333,6 +337,7 @@ func pay(cost: Dictionary) -> void:
 			"food": food -= v
 			"wood": wood -= v
 			"stone": stone -= v
+			"lumber": lumber -= v
 
 
 ## 보상 지급. 창고를 넘치는 음식·나무는 버려지고 알림
@@ -342,7 +347,7 @@ func give(r: Dictionary) -> void:
 	for k in r.keys():
 		var v := int(r[k])
 		match k:
-			"gold": gold += v
+			"gold": gold += v; _stat("gold", v)
 			"gems": gems += v
 			"xp": _add_xp(v)
 			"food":
@@ -357,6 +362,10 @@ func give(r: Dictionary) -> void:
 				var nv3: int = min(cap, stone + v)
 				if nv3 < stone + v: lost = true
 				stone = max(stone, nv3)
+			"lumber":
+				var nv4: int = min(cap, lumber + v)
+				if nv4 < lumber + v: lost = true
+				lumber = max(lumber, nv4)
 	if lost:
 		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
@@ -477,6 +486,7 @@ func move_building(b: Dictionary, x: int, y: int) -> bool:
 	_grid_b(b, int(b["uid"]))
 	Snd.play("drop")
 	building_moved.emit(int(b["uid"]))
+	_stat("move")
 	save_game()
 	return true
 
@@ -591,6 +601,8 @@ func collect(b: Dictionary) -> void:
 		var d := current_deal(b)
 		if not d.is_empty():
 			give(d["reward"])
+			for rk in ["wood", "stone", "lumber"]:
+				if d["reward"].has(rk): _stat("res_" + rk, int(d["reward"][rk]))
 			var bd := bdef(b)
 			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, d["reward"])
 			Snd.play("reward")
@@ -637,6 +649,7 @@ func speed_up(b: Dictionary) -> void:
 	if gems < c:
 		message.emit("보석이 부족해요"); return
 	gems -= c
+	_stat("speed")
 	b["jobStart"] = clock
 	b["jobEnd"] = clock
 	tick(0.0)
@@ -892,6 +905,7 @@ func tick(game_seconds: float) -> void:
 
 # ================================================================ 퀘스트
 func _event(type: String, target: String, deal: String = "") -> void:
+	_count_event(type, target)
 	var keys := [type + ":" + target, type + ":*"]
 	if deal != "":
 		keys.append(type + ":" + target + ":" + deal)
@@ -1080,7 +1094,7 @@ func save_game() -> void:
 	for qid in quest_order:
 		if active_quests.has(qid):
 			aq[qid] = active_quests[qid]
-	var o := {"v": SAVE_VERSION, "gold": gold, "gems": gems, "food": food, "wood": wood, "stone": stone, "murlodAt": murlod_at, "xp": xp, "level": level,
+	var o := {"v": SAVE_VERSION, "gold": gold, "gems": gems, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
 		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
 		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
 		"maxZoom": allow_max_zoom, "explore": explore}
@@ -1096,7 +1110,7 @@ func load_game() -> bool:
 	if not (d is Dictionary) or int(d.get("v", 0)) != SAVE_VERSION:
 		return false
 	gold = int(d["gold"]); gems = int(d["gems"]); food = int(d["food"]); wood = int(d["wood"])
-	stone = int(d.get("stone", 0)); murlod_at = float(d.get("murlodAt", 0.0))
+	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
 	next_uid = int(d["nextUid"])
 	areas.clear()
@@ -1144,8 +1158,98 @@ func load_game() -> bool:
 	seen_quests = []
 	for q in d.get("seen", []):
 		seen_quests.append(str(q))
+	_load_stats(d)
 	_rebuild_grid()
 	refresh_quests()
+	return true
+
+
+# ================================================================ 업적 (원작 숫자·보상)
+func _stat(k: String, v: int = 1) -> void:
+	stats[k] = int(stats.get(k, 0)) + v
+
+
+func _count_event(type: String, target: String) -> void:
+	match type:
+		"build":
+			_stat("build")
+			if Data.building_defs[target]["category"] == "decor": _stat("decor")
+			if target == "warehouse": _stat("warehouse")
+		"clear":
+			match target:
+				"bush": _stat("bush")
+				"tree", "apple_tree", "big_tree": _stat("tree")
+				"stone", "big_stone", "huge_stone": _stat("stone")
+				"chest", "chest_jamboa": _stat("treasure")
+				"murlod": _stat("murlod")
+				"gold_vein": _stat("mine")
+		"gather":
+			if target == "airplane": _stat("airplane")
+		"wish":
+			if target == "ancient_bar": _stat("wish_bar")
+		"tax":
+			_stat("profit")
+		"dealdone":
+			_stat("profit")
+			var cat: String = Data.building_defs[target]["category"]
+			if cat == "production": _stat("production")
+			elif cat == "trade": _stat("trade")
+			match target:
+				"patch": _stat("patch")
+				"ancient_bar": _stat("bar")
+				"chicken_lair": _stat("lair")
+
+
+## 예전 저장에는 횟수가 없음: 지금 마을에 보이는 만큼은 이미 한 것으로 셈
+func _load_stats(d: Dictionary) -> void:
+	stats = {}; claimed = {}
+	var ss: Variant = d.get("stats", null)
+	if ss is Dictionary:
+		for k in ss.keys(): stats[str(k)] = int(ss[k])
+		var cc: Variant = d.get("claimed", {})
+		if cc is Dictionary:
+			for k in cc.keys(): claimed[str(k)] = int(cc[k])
+		return
+	for b in buildings:
+		if b["type"] == "main": continue
+		_stat("build")
+		if bdef(b)["category"] == "decor": _stat("decor")
+		if b["type"] == "warehouse": _stat("warehouse")
+	stats["gold"] = gold
+
+
+func ach_value(id: String) -> int:
+	match id:
+		"level": return level
+		"people": return population()
+		"territory": return max(0, areas.size() - 1)
+		"wood": return int(stats.get("res_wood", 0))
+		"stone_res": return int(stats.get("res_stone", 0))
+		"lumber": return int(stats.get("res_lumber", 0))
+	return int(stats.get(id, 0))
+
+
+## 받을 수 있는 업적 수
+func ach_ready(a: Dictionary) -> bool:
+	var i := int(claimed.get(a["id"], 0))
+	return i < a["tiers"].size() and ach_value(a["id"]) >= int(a["tiers"][i]["count"])
+
+
+func ach_ready_count() -> int:
+	var c := 0
+	for a in Data.achievements:
+		if ach_ready(a): c += 1
+	return c
+
+
+func claim_ach(a: Dictionary) -> bool:
+	if not ach_ready(a): return false
+	var i := int(claimed.get(a["id"], 0))
+	claimed[a["id"]] = i + 1
+	var t: Dictionary = a["tiers"][i]
+	give({"gold": int(t["gold"]), "xp": int(t["xp"])})
+	Snd.play("quest")
+	save_game()
 	return true
 
 

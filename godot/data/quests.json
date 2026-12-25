@@ -1776,6 +1776,268 @@
    },
    "giver": "jamboa",
    "desc": "큰일이야! 오로라가 머로드들한테 잡혀 어두운 숲으로 끌려갔어!"
+  },
+  {
+   "id": "q_main4",
+   "title": "본관 4레벨",
+   "after": [
+    "q_main3",
+    "q_warehouse2"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "house",
+     "count": 3,
+     "text": "집 3채를 4레벨로",
+     "level": 4
+    },
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관 4레벨",
+     "level": 4
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 100
+   },
+   "giver": "aurora",
+   "desc": "마을이 이렇게 커졌으니 본관도 더 멋져져야죠!"
+  },
+  {
+   "id": "q_saws",
+   "title": "톱 찾기",
+   "after": [
+    "q_main3"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "saw",
+     "count": 4,
+     "text": "나무꾼의 오두막에서 톱 4개 찾기",
+     "from": "dealdone:forester",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   },
+   "giver": "jamboa",
+   "desc": "통나무를 곱게 켜려면 톱이 있어야 해. 나무꾼들이 어디 뒀을 텐데!",
+   "minLevel": 12
+  },
+  {
+   "id": "q_lumber",
+   "title": "나무를 목재로",
+   "after": [
+    "q_saws",
+    "q_main4"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "lumber_mill",
+     "count": 1,
+     "text": "제재소 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "lumber_mill",
+     "count": 1,
+     "text": "제재소에서 빠른 작업",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "giver": "jamboa",
+   "desc": "이제 제재소를 짓자! 튼튼한 목재가 있으면 뭐든 지을 수 있어."
+  },
+  {
+   "id": "q_lumber_more",
+   "title": "마을에 쓸 목재",
+   "after": [
+    "q_lumber"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼의 오두막 짓기"
+    },
+    {
+     "type": "build",
+     "target": "patch",
+     "count": 1,
+     "text": "텃밭 만들기"
+    },
+    {
+     "type": "deal",
+     "target": "lumber_mill",
+     "count": 2,
+     "text": "제재소에서 장기 작업 2번",
+     "deal": "longterm"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "giver": "jamboa",
+   "desc": "목재가 많이 필요해. 나무와 음식부터 넉넉히 모으자!"
+  },
+  {
+   "id": "q_main5",
+   "title": "본관 5레벨",
+   "after": [
+    "q_lumber"
+   ],
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관 5레벨",
+     "level": 5
+    }
+   ],
+   "reward": {
+    "xp": 100
+   },
+   "giver": "aurora",
+   "desc": "조금만 더 힘내면 섬에서 제일가는 본관이 돼요!"
+  },
+  {
+   "id": "q_conditions",
+   "title": "까다로운 조건",
+   "after": [
+    "q_lumber",
+    "q_airplane"
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "calculator",
+     "count": 1,
+     "text": "쇠 새에서 계산기 찾기",
+     "from": "gather:airplane",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "statuette",
+     "count": 5,
+     "text": "주점과 닭 둥지에서 재물 조각상 5개 찾기",
+     "from": "dealdone:ancient_bar|dealdone:chicken_lair",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 30
+   },
+   "giver": "professor",
+   "desc": "제대로 장사를 하려면 셈부터 정확해야 하네."
+  },
+  {
+   "id": "q_tradepost",
+   "title": "교역소 짓기",
+   "after": [
+    "q_conditions",
+    "q_main5"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "trading_post",
+     "count": 1,
+     "text": "교역소 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "trading_post",
+     "count": 1,
+     "text": "교역소에서 빠른 거래",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "xp": 200
+   },
+   "giver": "professor",
+   "desc": "준비는 끝났네. 이제 큰 장사를 시작해 보세!"
+  },
+  {
+   "id": "q_trade_more",
+   "title": "장사가 잘되면",
+   "after": [
+    "q_tradepost"
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "trading_post",
+     "count": 2,
+     "text": "교역소 2채 더 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "trading_post",
+     "count": 2,
+     "text": "교역소에서 장기 거래 2번",
+     "deal": "longterm"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 100
+   },
+   "giver": "professor",
+   "desc": "거래가 많을수록 마을 금고가 두둑해지는 법이지."
+  },
+  {
+   "id": "q_refine",
+   "title": "곱게 다듬기",
+   "after": [
+    "q_lumber_more"
+   ],
+   "steps": [
+    {
+     "type": "deal",
+     "target": "lumber_mill",
+     "count": 5,
+     "text": "제재소에서 빠른 작업 5번",
+     "deal": "quick"
+    },
+    {
+     "type": "deal",
+     "target": "lumber_mill",
+     "count": 3,
+     "text": "제재소에서 보통 작업 3번",
+     "deal": "standard"
+    },
+    {
+     "type": "deal",
+     "target": "lumber_mill",
+     "count": 2,
+     "text": "제재소에서 긴 작업 2번",
+     "deal": "lengthy"
+    }
+   ],
+   "reward": {
+    "xp": 100,
+    "lumber": 50
+   },
+   "giver": "jamboa",
+   "desc": "솜씨가 늘었는걸! 더 고운 목재를 만들어 보자."
   }
  ],
  "givers": {
@@ -1868,6 +2130,18 @@
   "party_horn": {
    "name": "나팔",
    "emoji": "📯"
+  },
+  "saw": {
+   "name": "톱",
+   "emoji": "🪚"
+  },
+  "calculator": {
+   "name": "계산기",
+   "emoji": "🧮"
+  },
+  "statuette": {
+   "name": "재물 조각상",
+   "emoji": "🗿"
   }
  }
 }

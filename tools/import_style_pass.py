@@ -62,3 +62,12 @@ Image.open(f'{D}buildings/quarry.png').save(f'{D}buildings/quarry_1.png')
 for f in glob.glob('pixellab/out/i1_*'):
     im = clean(os.path.basename(f)); im.crop(im.getbbox()).save(f'{D}items/find_{os.path.basename(f)[3:]}.png')
 im = clean('i2_pick_a'); im.crop(im.getbbox()).save(f'{D}items/find_pick.png')
+
+# 제재소·교역소 2~4레벨, 목재 아이콘, 톱·계산기·조각상
+for n in ('lumber_mill', 'trading_post'):
+    for i in (2, 3, 4): tile(f'y1_{n}_{i}', f'{D}buildings/{n}_{i}.png')
+    Image.open(f'{D}buildings/{n}.png').save(f'{D}buildings/{n}_1.png')
+for n, v in (('saw', 'y3_saw_a'), ('calculator', 'y1_calculator'), ('statuette', 'y1_statuette')):
+    im = clean(v); im.crop(im.getbbox()).save(f'{D}items/find_{n}.png')
+im = clean('y3_res_lumber_b'); im = im.crop(im.getbbox())
+for d in (D, 'godot/assets/sprites/'): im.save(f'{d}ui/icon_lumber.png')

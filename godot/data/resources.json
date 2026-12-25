@@ -46,7 +46,7 @@
   "name": "목재",
   "emoji": "🪚",
   "storable": true,
-  "implemented": false
+  "implemented": true
  },
  {
   "id": "cut_stone",

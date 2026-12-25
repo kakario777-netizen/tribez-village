@@ -46,6 +46,8 @@ func _run() -> void:
 			Game.refresh_quests()
 		_arrive_all()
 		_harvest()
+		for a in Data.achievements:
+			while Game.claim_ach(a): actions += 1
 		_do_quests()
 		_economy()
 		_check_rules()
@@ -308,6 +310,11 @@ func _deal(btype: String, did: String) -> String:
 			if why == "":
 				Game.start_deal(b, d); actions += 1
 				return ""
+			if did != "" and why.find("건물") == 0 and Game.upgrade_block(b) == "":   # 거래에 필요한 레벨까지 올림
+				Game.upgrade(b); actions += 1
+				return ""
+			if did != "" and why.find("건물") == 0:
+				why += " / " + Game.upgrade_block(b)   # 올리는 데 모자란 것도 알림
 			if did != "":
 				return "거래 막힘(%s:%s): %s" % [btype, did, why]
 	if not any:
@@ -334,17 +341,21 @@ func _work_obstacle(types: Array) -> String:
 func _economy() -> void:
 	if need_workers >= 99:
 		return   # 일꾼을 모으는 중
+	var short := {}   # 퀘스트가 모자라다고 한 자원
+	for k in last_block.keys():
+		for rr in ["lumber"]:   # 만드는 데 오래 걸리는 목재만 따로 챙김
+			if str(last_block[k]).find("부족") >= 0 and str(last_block[k]).find(str(Data.res_by_id[rr]["name"])) >= 0: short[rr] = true
 	# 0) 창고가 작아 퀘스트 비용을 못 담으면 창고부터 (보석으로 올리는 단계 포함)
 	for k in last_block.keys():
 		if str(last_block[k]).find("부족") >= 0:
 			for b in Game.buildings:
-				if b["type"] == "warehouse" and Game.upgrade_block(b) == "":
+				if b["type"] == "warehouse" and Game.upgrade_block(b) == "" and not _uses_short(b, short):
 					Game.upgrade(b); actions += 1
 					_log("창고 업그레이드 → %d" % (int(b["level"]) + 1))
 			# 창고가 가득 찼는데도 모자라면 (올릴 수 없으면) 창고를 하나 더 짓기
 			# 모자란 그 자원이 창고에 꽉 찼을 때만 (다른 자원이 찼다고 짓지 않음)
 			var full := false
-			for r in ["food", "wood", "stone"]:
+			for r in ["food", "wood", "stone", "lumber"]:
 				if str(last_block[k]).find(str(Data.res_by_id[r]["name"])) >= 0 and int(Game.get(r)) >= Game.capacity(): full = true
 			if full and Game.build_block(Data.building_defs["warehouse"]) == "":
 				_build("warehouse")
@@ -352,7 +363,7 @@ func _economy() -> void:
 	# 1) 본관·집은 올릴 수 있으면 올림 (사람이 하듯)
 	for b in Game.buildings:
 		var cat: String = Data.building_defs[b["type"]]["category"]
-		if (b["type"] == "main" or cat == "house" or b["type"] in ["warehouse"]) and Game.upgrade_block(b) == "":
+		if (b["type"] == "main" or cat == "house" or b["type"] in ["warehouse"]) and Game.upgrade_block(b) == "" and not _uses_short(b, short):
 			Game.upgrade(b); actions += 1
 			_log("업그레이드 %s → %d" % [b["type"], int(b["level"]) + 1])
 	# 2) 일꾼이 모자라면 집 늘리기
@@ -374,13 +385,24 @@ func _economy() -> void:
 	var reserve: int = max(need_workers, 0 if Game.population() < 10 else 2)
 	var cap := Game.capacity()
 	var want := {}
-	for k in ["food", "wood", "stone"]:
+	for k in ["food", "wood", "stone", "lumber"]:
 		want[k] = 1.0 - float(Game.get(k)) / max(1.0, cap)   # 비어 있을수록 큼
 	want["gold"] = 0.3
 	want["xp"] = 0.1
+	for k in short.keys(): want[k] = float(want.get(k, 0.0)) + 3.0
+	for k in last_block.keys():   # 건물을 올리려는데 돌·나무가 모자라면 그것부터
+		if str(last_block[k]).find(" / 부족") >= 0:
+			for rr in ["wood", "stone"]:
+				if str(last_block[k]).find(str(Data.res_by_id[rr]["name"])) >= 0: want[rr] = float(want[rr]) + 3.0
+	var keep := {}   # 퀘스트가 특정 거래를 원하는 건물은 다른 거래로 채우지 않음
+	for qid in Game.quest_order:
+		if not Game.active_quests.has(qid): continue
+		var q: Dictionary = Data.quest_by_id[qid]
+		for i in q["steps"].size():
+			if q["steps"][i]["type"] == "deal" and q["steps"][i]["deal"] != "" and Game.step_progress(q, i) < int(q["steps"][i]["count"]): keep[q["steps"][i]["target"]] = true
 	var jobs: Array = []   # [점수, 종류, 대상, 거래]
 	for b in Game.buildings:
-		if b["state"] != "idle" or int(b["level"]) < 1:
+		if b["state"] != "idle" or int(b["level"]) < 1 or (keep.has(b["type"]) and not (b["type"] == "lumber_mill" and short.has("lumber"))):
 			continue
 		for d in Data.building_defs[b["type"]]["deals"]:
 			if Game.deal_block(b, d) == "":
@@ -406,6 +428,12 @@ func _economy() -> void:
 			Game.work_obstacle(j[2]); actions += 1
 
 
+func _uses_short(b: Dictionary, short: Dictionary) -> bool:
+	for k in Data.building_defs[b["type"]]["levels"][int(b["level"])]["cost"].keys():
+		if short.has(k) and k != "gold": return true
+	return false
+
+
 func _score(r: Dictionary, want: Dictionary) -> float:
 	var sc := 0.0
 	for k in r.keys():
@@ -415,12 +443,12 @@ func _score(r: Dictionary, want: Dictionary) -> float:
 
 # ---------------------------------------------------------------- 규칙 점검
 func _check_rules() -> void:
-	for k in ["gold", "gems", "food", "wood", "stone"]:
+	for k in ["gold", "gems", "food", "wood", "stone", "lumber"]:
 		if int(Game.get(k)) < 0:
 			_problem("%s 음수: %d" % [k, int(Game.get(k))])
 	if Game.busy_workers() > Game.population():
 		_problem("일하는 일꾼(%d)이 주민 수(%d)보다 많음" % [Game.busy_workers(), Game.population()])
-	for k in ["food", "wood", "stone"]:
+	for k in ["food", "wood", "stone", "lumber"]:
 		if int(Game.get(k)) > Game.capacity() + 1:
 			_problem("%s가 창고 용량 초과: %d/%d" % [k, int(Game.get(k)), Game.capacity()])
 
@@ -450,7 +478,7 @@ func _report() -> void:
 			never.append(q["id"])
 	var rep := {
 		"hours": snappedf(Game.clock / 3600.0, 0.1), "level": Game.level, "done": Game.done_quests.size(), "total": Data.quests.size(),
-		"actions": actions, "gold": Game.gold, "gems": Game.gems, "food": Game.food, "wood": Game.wood, "stone": Game.stone,
+		"actions": actions, "gold": Game.gold, "gems": Game.gems, "food": Game.food, "wood": Game.wood, "stone": Game.stone, "lumber": Game.lumber,
 		"population": Game.population(), "happiness": Game.happiness(), "buildings": Game.buildings.size(), "areas": Game.areas.size(),
 		"quest_hours": quest_time, "level_hours": level_time, "active": stuck, "not_started": never, "problems": problems,
 	}

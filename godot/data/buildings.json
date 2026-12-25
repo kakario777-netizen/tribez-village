@@ -1169,16 +1169,134 @@
   ],
   "max": null,
   "reqLevel": 12,
-  "reqMain": 3,
-  "implemented": false,
+  "reqMain": 4,
+  "implemented": true,
   "buildable": true,
   "color": "#7A5A3A",
   "levels": [
    {
-    "time": "0:00",
-    "cost": {},
+    "time": "2:00:00",
+    "cost": {
+     "food": 250,
+     "stone": 300,
+     "gold": 300
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 100
+    },
+    "speedUp": 4,
+    "reqLevel": 12
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 100,
+     "stone": 210,
+     "gold": 150
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10
+    },
+    "speedUp": 2,
+    "reqLevel": 12
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 200,
+     "stone": 270,
+     "gold": 300
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10
+    },
+    "speedUp": 2,
+    "reqLevel": 14
+   },
+   {
+    "time": "30:00",
+    "cost": {
+     "food": 300,
+     "stone": 330,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 10
+    },
+    "speedUp": 2,
+    "reqLevel": 17
+   }
+  ],
+  "reqQuest": "q_saws",
+  "note": "나무를 목재로 (원작 수치. 크기만 3x3, 원작은 3x2)",
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "minLevel": 1,
+    "time": "30:00",
+    "cost": {
+     "wood": 50,
+     "food": 50
+    },
     "workers": 1,
-    "reward": {}
+    "reward": {
+     "lumber": 25,
+     "xp": 20
+    },
+    "speedUp": 5
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "minLevel": 2,
+    "time": "1:00:00",
+    "cost": {
+     "wood": 120,
+     "food": 100
+    },
+    "workers": 1,
+    "reward": {
+     "lumber": 50,
+     "xp": 60
+    },
+    "speedUp": 10
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "minLevel": 3,
+    "time": "2:00:00",
+    "cost": {
+     "wood": 250,
+     "food": 170
+    },
+    "workers": 1,
+    "reward": {
+     "lumber": 90,
+     "xp": 100
+    },
+    "speedUp": 18
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "minLevel": 4,
+    "time": "4:00:00",
+    "cost": {
+     "wood": 450,
+     "food": 225
+    },
+    "workers": 2,
+    "reward": {
+     "lumber": 160,
+     "xp": 150
+    },
+    "speedUp": 36
    }
   ]
  },
@@ -1218,17 +1336,134 @@
    2
   ],
   "max": null,
-  "reqLevel": 10,
-  "reqMain": 2,
-  "implemented": false,
+  "reqLevel": 17,
+  "reqMain": 5,
+  "implemented": true,
   "buildable": true,
   "color": "#B5843A",
   "levels": [
    {
-    "time": "0:00",
-    "cost": {},
+    "time": "4:00:00",
+    "cost": {
+     "food": 400,
+     "lumber": 200,
+     "gold": 600
+    },
+    "workers": 3,
+    "reward": {
+     "xp": 70
+    },
+    "speedUp": 8,
+    "happiness": 30
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 150,
+     "lumber": 75,
+     "gold": 300
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 1,
+    "happiness": 30
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 300,
+     "lumber": 150,
+     "gold": 600
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 2,
+    "happiness": 30
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 400,
+     "lumber": 250,
+     "gold": 1000
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 4,
+    "happiness": 30
+   }
+  ],
+  "reqQuest": "q_conditions",
+  "note": "금화로 더 큰 금화 (원작 수치)",
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 거래",
+    "minLevel": 1,
+    "time": "30:00",
+    "cost": {
+     "gold": 180
+    },
     "workers": 1,
-    "reward": {}
+    "reward": {
+     "gold": 500,
+     "xp": 10
+    },
+    "speedUp": 12
+   },
+   {
+    "id": "standard",
+    "name": "보통 거래",
+    "minLevel": 2,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 800
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 1800,
+     "xp": 50
+    },
+    "speedUp": 21
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 거래",
+    "minLevel": 3,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 1200
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 2700,
+     "xp": 70
+    },
+    "speedUp": 32
+   },
+   {
+    "id": "longterm",
+    "name": "장기 거래",
+    "minLevel": 4,
+    "time": "6:00:00",
+    "cost": {
+     "gold": 2000
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 4400,
+     "xp": 90
+    },
+    "speedUp": 54
    }
   ]
  },

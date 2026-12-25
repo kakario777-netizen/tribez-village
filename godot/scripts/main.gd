@@ -1019,7 +1019,7 @@ func _rebuild_objects() -> void:
 
 ## 원작처럼 받은 자원 아이콘이 그 자리에서 떠오르며 사라짐
 var floaters: Array = []
-const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "gems": "ui/icon_gem"}
+const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber", "gems": "ui/icon_gem"}
 
 
 func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
@@ -1833,6 +1833,8 @@ func _work_anim(uid: int) -> String:
 			"ancient_bar": return "pour"
 			"quarry": return "pick"
 			"chicken_lair": return "feed"
+			"lumber_mill": return "chop"
+			"trading_post": return "pour"
 		return "hammer"
 	var j := Game.job_by_uid(uid)
 	var t: String = j.get("type", "")
@@ -2098,7 +2100,7 @@ func _deal_icon(dl: Dictionary) -> String:
 	if Spr.tex("items/crop_" + str(dl.get("id", ""))) != null:
 		return "items/crop_" + str(dl["id"])
 	for key in dl.get("reward", {}).keys():
-		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "gems": "gem"}.get(str(key), "")
+		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "gems": "gem"}.get(str(key), "")
 		if n != "":
 			return "ui/icon_" + n
 	return "ui/icon_star"

@@ -13,6 +13,9 @@ var xp_bar: Bar
 var happy_bar: Bar
 var workers_lbl: CountPill
 var pills: Dictionary = {}
+var pill_row: HBoxContainer
+var pill_col: VBoxContainer
+var trophy_badge: Control
 var pill_icons: Dictionary = {}     # 자원 → 위쪽 칸 아이콘 (날아가는 아이콘의 도착점)
 var shown: Dictionary = {}          # 화면에 보이는 숫자 (실제 값으로 차르르 올라감)
 var hold_until: Dictionary = {}     # 아이콘이 도착할 때까지 숫자를 붙잡아 둠
@@ -140,6 +143,18 @@ class ResPill extends Control:
 		while fs > 15 and K.bold_raw().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 100.0:
 			fs -= 1
 		K.draw_num(self, text, Vector2(114, 35), fs)
+
+
+## 받을 것이 있을 때 버튼 모서리에 붙는 빨간 동그라미
+class CountBadge extends Control:
+	var n := 0:
+		set(v):
+			n = v; visible = v > 0; queue_redraw()
+	func _draw() -> void:
+		var c := size / 2.0
+		draw_circle(c, 16.0, Color8(255, 244, 214))
+		draw_circle(c, 13.5, Color8(206, 52, 38))
+		K.draw_num(self, str(n), c, 18 if n < 10 else 15)
 
 
 ## 아이콘 + 숫자 작은 나무 칸 (주민 수)
@@ -401,7 +416,10 @@ func input_blocked() -> bool:
 
 func _build_top_right() -> void:
 	var row := K.hbox(2)
-	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"], ["stone", "stone"]]:
+	pill_row = row
+	pill_col = K.vbox(0)
+	pill_col.add_child(row)
+	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"], ["stone", "stone"], ["lumber", "lumber"]]:
 		var k: String = spec[0]
 		var p := ResPill.new()
 		p.custom_minimum_size = Vector2(202, 64)
@@ -411,15 +429,17 @@ func _build_top_right() -> void:
 		ic.position = Vector2(13.5, 15)
 		pill_icons[k] = ic
 		var plus := K.tex_button("btn_plus", func():
-			if k == "gems" or k == "gold":
-				not_impl("보석 상점")
+			if k == "gems":
+				show_msg("레벨이 오를 때마다 보석 %d개를 받아요" % Game.LEVELUP_GEMS)
+			elif k == "gold":
+				show_msg("금화는 주점 거래와 집 세금으로 모아요")
 			else:
 				show_msg("창고 용량 %d · 창고를 짓거나 올리면 늘어나요" % Game.capacity()), 36)
 		p.add_child(plus)
 		plus.position = Vector2(166, 17)
 		row.add_child(p)
 		pills[k] = p
-	_corner(row, Control.PRESET_TOP_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
+	_corner(pill_col, Control.PRESET_TOP_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
 
 
 func _build_quest_column() -> void:
@@ -438,9 +458,13 @@ func _build_bottom_left() -> void:
 	var row := K.hbox(6)
 	row.add_child(K.square("ic:scroll", 84, quest_book))
 	row.add_child(K.square("ic:map", 84, island_dialog))
-	row.add_child(K.square("ic:people", 84, func(): not_impl("이웃")))
-	row.add_child(K.square("ic:bag", 84, func(): not_impl("가방(보관함)")))
-	row.add_child(K.square("ic:trophy", 84, func(): not_impl("업적")))
+	row.add_child(K.square("ic:bag", 84, bag_dialog))
+	var tr := K.square("ic:trophy", 84, achievements_dialog)
+	trophy_badge = CountBadge.new()
+	trophy_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tr.add_child(trophy_badge)
+	trophy_badge.position = Vector2(56, -4); trophy_badge.size = Vector2(32, 32)
+	row.add_child(tr)
 	_corner(row, Control.PRESET_BOTTOM_LEFT, 10, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_BEGIN)
 
 
@@ -569,6 +593,9 @@ func update_hud() -> void:
 	pills["food"].text = "%d/%d" % [_shown("food", Game.food), Game.capacity()]
 	pills["wood"].text = "%d/%d" % [_shown("wood", Game.wood), Game.capacity()]
 	pills["stone"].text = "%d/%d" % [_shown("stone", Game.stone), Game.capacity()]
+	pills["lumber"].text = "%d/%d" % [_shown("lumber", Game.lumber), Game.capacity()]
+	_place_lumber()
+	trophy_badge.n = Game.ach_ready_count()
 	K.set_caption(speed_btn, "x%d" % Game.speed)
 	K.set_caption(zoom_btn, "%d%%" % int(round(island.cam.zoom.x * 100)))
 	var sig := ",".join(PackedStringArray(Game.quest_order))
@@ -581,6 +608,20 @@ func update_hud() -> void:
 				advisor_queue.append(Data.quest_by_id[qid])
 		if not advisor.visible and not advisor_queue.is_empty() and dialog_layer.get_child_count() == 0:
 			next_advisor()
+
+
+## 목재 칸: 제재소가 열린 뒤부터. 옆으로 넓으면 한 줄, 좁으면 오른쪽 아래 줄에
+func _place_lumber() -> void:
+	var p: Control = pills["lumber"]
+	p.visible = Game.lumber > 0 or Game.count("lumber_mill") > 0 or "q_saws" in Game.done_quests
+	var wide := root.size.x >= 1590.0
+	var want: Node = pill_row if wide else pill_col
+	if p.get_parent() != want:
+		p.get_parent().remove_child(p)
+		want.add_child(p)
+		p.size_flags_horizontal = Control.SIZE_SHRINK_END
+		pill_row.size_flags_horizontal = Control.SIZE_SHRINK_END
+		(func(): pill_col.reset_size(); pill_col.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)).call_deferred()
 
 
 ## 보이는 숫자를 실제 값 쪽으로 몇 번에 나눠 올림 (줄어들 땐 바로)
@@ -1385,8 +1426,18 @@ func _store_card(d: Dictionary) -> Control:
 		pr.add_child(K.label("%d/%d" % [Game.count(d["id"]), mc], 26, K.INK_DARK))
 	else:   # 값은 그림으로만, 모자란 것은 붉은 숫자
 		var n: int = l["cost"].size()
+		var cs := 26 if n < 3 else 21
+		var tot := 999.0
+		while cs > 15:   # 카드 양옆에 여백이 남을 때까지만 크게
+			tot = 0.0
+			for k in l["cost"].keys():
+				var probe := _item(str(k), int(l["cost"][k]), cs)
+				tot += probe.get_combined_minimum_size().x + 12.0
+				probe.free()
+			if tot <= 208.0: break
+			cs -= 1
 		for k in l["cost"].keys():
-			pr.add_child(_item(str(k), int(l["cost"][k]), 26 if n < 3 else 21, K.RED_TXT if _short(str(k), int(l["cost"][k])) else K.INK_DARK))
+			pr.add_child(_item(str(k), int(l["cost"][k]), cs, K.RED_TXT if _short(str(k), int(l["cost"][k])) else K.INK_DARK))
 	_mid(p, pr, Rect2(0, CH - LOW, CW, LOW))
 	p.gui_input.connect(func(e):
 		_click(e, func():
@@ -1459,7 +1510,7 @@ func quest_dialog(q: Dictionary) -> void:
 		var slot := K.vbox(0)
 		slot.custom_minimum_size = Vector2(98, 82)
 		slot.alignment = BoxContainer.ALIGNMENT_CENTER
-		slot.add_child(K.tex_rect(_step_tex(s), 84, 52))
+		slot.add_child(K.tex_rect(_step_tex(s), 84, 48))
 		var cnt := K.label("%d/%d" % [min(pr, int(s["count"])), int(s["count"])], 18, K.GREEN_TXT if ok else K.INK_DARK)
 		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		slot.add_child(cnt)
@@ -1650,6 +1701,117 @@ func level_up_dialog(lv: int) -> void:
 
 
 # ---------------------------------------------------------------- 기타 창
+## 가방: 지금까지 모은 수집품. 찾는 중인 것은 몇 개째인지, 아직인 것은 그림자로
+func bag_dialog() -> void:
+	var body := open_dialog("가방", 928.0 / root.get_viewport().get_visible_rect().size.x)
+	var g := GridContainer.new()
+	g.columns = 7
+	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	g.add_theme_constant_override("h_separation", 10)
+	g.add_theme_constant_override("v_separation", 10)
+	for id in Data.items.keys():
+		var quest: Dictionary = {}
+		var have := 0; var need := 0
+		for q in Data.quests:
+			for i in q["steps"].size():
+				var s: Dictionary = q["steps"][i]
+				if s["type"] != "find" or s["target"] != id: continue
+				need = int(s["count"])
+				if q["id"] in Game.done_quests: have = need
+				elif Game.active_quests.has(q["id"]):
+					have = Game.step_progress(q, i); quest = q
+		var known := have > 0 or not quest.is_empty()
+		var c := Panel.new()
+		c.custom_minimum_size = Vector2(112, 112)
+		c.mouse_filter = Control.MOUSE_FILTER_STOP
+		c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220) if known else Color8(219, 204, 172), Color8(201, 162, 74), 14, 3, 0))
+		var pic := K.tex_rect(_step_tex({"type": "find", "target": id, "text": ""}), 72, 66)
+		if not known: pic.modulate = Color(0.25, 0.17, 0.12, 0.35)
+		_mid(c, pic, Rect2(0, 8, 112, 66 if known else 96))
+		if known:
+			_mid(c, K.label("%d/%d" % [have, need], 20, K.INK_DARK if have < need else Color8(66, 130, 40)), Rect2(0, 76, 112, 30))
+			c.gui_input.connect(func(e): _click(e, (func(): quest_dialog(quest)) if not quest.is_empty() else (func(): show_msg(str(Data.items[id]["name"])))))
+		g.add_child(c)
+	var cc := CenterContainer.new()
+	cc.add_child(g)
+	body.add_child(cc)
+
+
+## 업적: 받을 것 → 진행 중 → 다 한 것 순서
+func achievements_dialog() -> void:
+	var vw := root.get_viewport().get_visible_rect().size.x
+	var w: float = minf(1180.0, vw - 60.0)
+	var body := open_dialog("업적", w / vw)
+	var cw := floorf((w - 52.0 - 14.0) / 2.0)
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 14)
+	g.add_theme_constant_override("v_separation", 10)
+	var list: Array = []
+	for a in Data.achievements:
+		var i := int(Game.claimed.get(a["id"], 0))
+		var n: int = a["tiers"].size()
+		var f := 0.0 if i >= n else clampf(float(Game.ach_value(a["id"])) / float(a["tiers"][i]["count"]), 0.0, 1.0)
+		list.append([-1.0 if i >= n else (2.0 if f >= 1.0 else f), a, mini(i, n - 1), i >= n])
+	list.sort_custom(func(x, y): return x[0] > y[0])
+	for e in list:
+		g.add_child(_ach_card(e[1], e[2], e[3], cw))
+	body.add_child(g)
+
+
+func _ach_tex(ic: String) -> Texture2D:
+	if ic == "murlod": return _step_tex({"type": "clear", "target": "murlod", "text": ""})
+	if ic.begins_with("b:"): return Spr.building(ic.substr(2), 1)
+	if ic.begins_with("o:"): return Spr.obstacle(ic.substr(2), 1)
+	var t := Spr.tex(ic)
+	return t if t != null else load("res://assets/sprites/%s.png" % ic)
+
+
+func _ach_card(a: Dictionary, i: int, all_done: bool, w: float) -> Control:
+	var t: Dictionary = a["tiers"][i]
+	var need := int(t["count"]); var have: int = mini(Game.ach_value(a["id"]), need)
+	var ready := not all_done and have >= need
+	var c := Panel.new()
+	c.custom_minimum_size = Vector2(w, 100)
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220) if not all_done else Color8(226, 212, 180), Color8(201, 162, 74), 14, 3, 0))
+	_mid(c, K.tex_rect(_ach_tex(str(a["icon"])), 72, 72), Rect2(10, 0, 84, 100))
+	var rw := 146.0
+	var tw := w - 104.0 - rw - 14.0
+	var nm := K.label(str(t["name"]), 21, K.INK_DARK)
+	_place(c, nm, Vector2(104, 8), Vector2(tw, 28))
+	nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var num: String = Data.fmt_num(need) if str(a["text"]).contains("%s") else ""
+	var ds := K.label(str(a["text"]) % (num if num != "" else need), 17, K.INK)
+	_place(c, ds, Vector2(104, 35), Vector2(tw, 24))
+	ds.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if all_done:
+		_mid(c, K.tex_rect(load("res://assets/sprites/ui/ic_trophy.png"), 60, 60), Rect2(w - rw - 6, 0, rw, 100))
+	else:
+		var br := Bar.new()
+		br.fraction = float(have) / float(need)
+		br.text = "%s / %s" % [Data.fmt_num(have), Data.fmt_num(need)]
+		br.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_place(c, br, Vector2(104, 63), Vector2(tw, 28))
+		var pay := K.hbox(8)
+		pay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pay.add_child(_item("gold", int(t["gold"]), 19, K.INK_DARK))
+		pay.add_child(_item("xp", int(t["xp"]), 19, K.INK_DARK))
+		_mid(c, pay, Rect2(w - rw - 6, 8 if ready else 0, rw, 30 if ready else 100))
+		if ready:
+			var b := K.button("받기", "green", 19, func():
+				if Game.claim_ach(a): achievements_dialog())
+			b.custom_minimum_size = Vector2(108, 46)
+			_mid(c, b, Rect2(w - rw - 6, 42, rw, 50))
+	for i2 in a["tiers"].size():   # 몇 단계째인지 작은 점
+		var st := Panel.new()
+		var on: bool = i2 < i or all_done
+		st.add_theme_stylebox_override("panel", K.box(Color8(255, 196, 40) if on else Color8(228, 212, 176), Color8(176, 120, 30) if on else Color8(196, 176, 136), 6, 2, 0))
+		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_place(c, st, Vector2(104 + tw - 16 * (5 - i2), 17), Vector2(12, 12))
+	return c
+
+
 func island_dialog() -> void:
 	var body := open_dialog("섬 지도", 0.62)
 	var g := GridContainer.new()

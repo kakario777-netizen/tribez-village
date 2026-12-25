@@ -22,6 +22,7 @@ var quest_by_id: Dictionary = {}
 var givers: Dictionary = {}
 var items: Dictionary = {}
 var features: Array = []
+var achievements: Array = []       # [{id,icon,text,tiers:[{name,count,gold,xp}]}]
 var xp_start: Array = []
 var start_res: Dictionary = {}
 var islands: Array = []
@@ -170,6 +171,9 @@ func load_all() -> void:
 	var fd: Variant = read_json("res://data/features.json")
 	if fd is Array:
 		features = fd
+	var ad: Variant = read_json("res://data/achievements.json")
+	if ad is Dictionary:
+		achievements = ad.get("list", [])
 	var ld: Variant = read_json("res://data/levels.json")
 	if ld is Dictionary:
 		xp_start = ld.get("xpStart", [])

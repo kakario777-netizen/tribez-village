@@ -1,0 +1,967 @@
+{
+ "_source": "The Tribez 위키 Achievements (숫자·보상 그대로, 이 섬에서 할 수 있는 것만)",
+ "list": [
+  {
+   "id": "level",
+   "icon": "ui/icon_star",
+   "text": "레벨 %d 되기",
+   "tiers": [
+    {
+     "name": "추장",
+     "count": 5,
+     "gold": 50,
+     "xp": 10
+    },
+    {
+     "name": "지도자",
+     "count": 10,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "장로",
+     "count": 15,
+     "gold": 150,
+     "xp": 150
+    },
+    {
+     "name": "영주",
+     "count": 25,
+     "gold": 500,
+     "xp": 500
+    },
+    {
+     "name": "사령관",
+     "count": 35,
+     "gold": 1000,
+     "xp": 1000
+    }
+   ]
+  },
+  {
+   "id": "decor",
+   "icon": "b:flowerbed",
+   "text": "장식 %d개 놓기",
+   "tiers": [
+    {
+     "name": "땅 파는 사람",
+     "count": 15,
+     "gold": 50,
+     "xp": 10
+    },
+    {
+     "name": "정원사",
+     "count": 50,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "풍경 화가",
+     "count": 150,
+     "gold": 200,
+     "xp": 100
+    },
+    {
+     "name": "꾸미기 장인",
+     "count": 400,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "건축가",
+     "count": 600,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "bush",
+   "icon": "o:bush",
+   "text": "덤불 %d개 치우기",
+   "tiers": [
+    {
+     "name": "청소부",
+     "count": 4,
+     "gold": 50,
+     "xp": 5
+    },
+    {
+     "name": "조경사",
+     "count": 90,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "대나무 베기꾼",
+     "count": 300,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "잡초의 적",
+     "count": 900,
+     "gold": 150,
+     "xp": 200
+    },
+    {
+     "name": "위대한 정원사",
+     "count": 3000,
+     "gold": 150,
+     "xp": 300
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "icon": "o:tree",
+   "text": "나무 %d그루 베기",
+   "tiers": [
+    {
+     "name": "장작꾼",
+     "count": 15,
+     "gold": 30,
+     "xp": 5
+    },
+    {
+     "name": "채집가",
+     "count": 50,
+     "gold": 50,
+     "xp": 15
+    },
+    {
+     "name": "나무꾼",
+     "count": 150,
+     "gold": 70,
+     "xp": 50
+    },
+    {
+     "name": "벌목꾼",
+     "count": 300,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "도끼의 달인",
+     "count": 500,
+     "gold": 150,
+     "xp": 150
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "icon": "ui/ic_hammer",
+   "text": "건물 %d채 짓기",
+   "tiers": [
+    {
+     "name": "자라는 마을",
+     "count": 10,
+     "gold": 30,
+     "xp": 10
+    },
+    {
+     "name": "큰 마을",
+     "count": 30,
+     "gold": 50,
+     "xp": 20
+    },
+    {
+     "name": "정착지",
+     "count": 150,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "소도시",
+     "count": 300,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "으뜸 도시",
+     "count": 500,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "stone",
+   "icon": "o:stone",
+   "text": "돌무더기 %d개 치우기",
+   "tiers": [
+    {
+     "name": "돌 깨기꾼",
+     "count": 5,
+     "gold": 20,
+     "xp": 10
+    },
+    {
+     "name": "광산 일꾼",
+     "count": 10,
+     "gold": 50,
+     "xp": 50
+    },
+    {
+     "name": "돌 모으기꾼",
+     "count": 20,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "광산 기사",
+     "count": 50,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "지질학자",
+     "count": 100,
+     "gold": 300,
+     "xp": 300
+    }
+   ]
+  },
+  {
+   "id": "wish_bar",
+   "icon": "b:ancient_bar",
+   "text": "주점 소원 %d번 들어주기",
+   "tiers": [
+    {
+     "name": "주점지기",
+     "count": 15,
+     "gold": 50,
+     "xp": 20
+    },
+    {
+     "name": "음료 장인",
+     "count": 50,
+     "gold": 100,
+     "xp": 40
+    },
+    {
+     "name": "바텐더",
+     "count": 100,
+     "gold": 200,
+     "xp": 75
+    },
+    {
+     "name": "미식가",
+     "count": 200,
+     "gold": 300,
+     "xp": 100
+    },
+    {
+     "name": "주점 부자",
+     "count": 500,
+     "gold": 400,
+     "xp": 200
+    }
+   ]
+  },
+  {
+   "id": "murlod",
+   "icon": "murlod",
+   "text": "머로드 %d마리 쫓기",
+   "tiers": [
+    {
+     "name": "파수꾼",
+     "count": 10,
+     "gold": 20,
+     "xp": 10
+    },
+    {
+     "name": "수비대원",
+     "count": 30,
+     "gold": 50,
+     "xp": 50
+    },
+    {
+     "name": "싸움꾼",
+     "count": 50,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "병사",
+     "count": 100,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "전사",
+     "count": 500,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "treasure",
+   "icon": "o:chest",
+   "text": "보물 %d개 찾기",
+   "tiers": [
+    {
+     "name": "보물 사냥꾼",
+     "count": 5,
+     "gold": 50,
+     "xp": 15
+    },
+    {
+     "name": "모험가",
+     "count": 15,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "금 캐기꾼",
+     "count": 50,
+     "gold": 300,
+     "xp": 100
+    },
+    {
+     "name": "보물의 달인",
+     "count": 100,
+     "gold": 500,
+     "xp": 300
+    },
+    {
+     "name": "큰 부자",
+     "count": 200,
+     "gold": 700,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "icon": "ui/icon_worker",
+   "text": "주민 %d명 모으기",
+   "tiers": [
+    {
+     "name": "어른",
+     "count": 15,
+     "gold": 100,
+     "xp": 80
+    },
+    {
+     "name": "길잡이",
+     "count": 35,
+     "gold": 200,
+     "xp": 150
+    },
+    {
+     "name": "총독",
+     "count": 50,
+     "gold": 300,
+     "xp": 200
+    },
+    {
+     "name": "성주",
+     "count": 90,
+     "gold": 500,
+     "xp": 300
+    },
+    {
+     "name": "겨레의 어버이",
+     "count": 150,
+     "gold": 1000,
+     "xp": 1000
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "icon": "ui/icon_coin",
+   "text": "금화 %s 모으기",
+   "tiers": [
+    {
+     "name": "넉넉한 주민",
+     "count": 5000,
+     "gold": 100,
+     "xp": 30
+    },
+    {
+     "name": "건물주",
+     "count": 100000,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "은행가",
+     "count": 500000,
+     "gold": 100,
+     "xp": 300
+    },
+    {
+     "name": "큰손",
+     "count": 1000000,
+     "gold": 100,
+     "xp": 700
+    },
+    {
+     "name": "갑부",
+     "count": 10000000,
+     "gold": 100,
+     "xp": 1000
+    }
+   ]
+  },
+  {
+   "id": "territory",
+   "icon": "ui/sign_explore",
+   "text": "영토 %d곳 열기",
+   "tiers": [
+    {
+     "name": "순례자",
+     "count": 3,
+     "gold": 50,
+     "xp": 50
+    },
+    {
+     "name": "탐험가",
+     "count": 7,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "여행자",
+     "count": 12,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "개척자",
+     "count": 18,
+     "gold": 500,
+     "xp": 500
+    },
+    {
+     "name": "정복자",
+     "count": 21,
+     "gold": 1000,
+     "xp": 1000
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "icon": "o:gold_vein",
+   "text": "금맥 %d개 캐기",
+   "tiers": [
+    {
+     "name": "광맥 찾기꾼",
+     "count": 2,
+     "gold": 10,
+     "xp": 20
+    },
+    {
+     "name": "금 파는 사람",
+     "count": 7,
+     "gold": 50,
+     "xp": 100
+    },
+    {
+     "name": "금덩이",
+     "count": 12,
+     "gold": 100,
+     "xp": 200
+    },
+    {
+     "name": "황금 광부",
+     "count": 17,
+     "gold": 200,
+     "xp": 400
+    },
+    {
+     "name": "금광의 신",
+     "count": 35,
+     "gold": 500,
+     "xp": 1000
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "icon": "ui/ic_gear",
+   "text": "건물 %d번 옮기기",
+   "tiers": [
+    {
+     "name": "짓는 사람",
+     "count": 10,
+     "gold": 10,
+     "xp": 1
+    },
+    {
+     "name": "계획가",
+     "count": 50,
+     "gold": 10,
+     "xp": 3
+    },
+    {
+     "name": "관리인",
+     "count": 100,
+     "gold": 10,
+     "xp": 5
+    },
+    {
+     "name": "시장",
+     "count": 500,
+     "gold": 10,
+     "xp": 10
+    },
+    {
+     "name": "도시 설계자",
+     "count": 1000,
+     "gold": 50,
+     "xp": 20
+    }
+   ]
+  },
+  {
+   "id": "warehouse",
+   "icon": "b:warehouse",
+   "text": "창고 %d채 짓기",
+   "tiers": [
+    {
+     "name": "창고지기",
+     "count": 2,
+     "gold": 100,
+     "xp": 20
+    },
+    {
+     "name": "보급 담당",
+     "count": 4,
+     "gold": 300,
+     "xp": 70
+    },
+    {
+     "name": "물류 장인",
+     "count": 10,
+     "gold": 600,
+     "xp": 150
+    },
+    {
+     "name": "수호자",
+     "count": 20,
+     "gold": 900,
+     "xp": 300
+    },
+    {
+     "name": "도매상",
+     "count": 30,
+     "gold": 1500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "profit",
+   "icon": "ui/icon_coin",
+   "text": "건물 수입 %d번 걷기",
+   "tiers": [
+    {
+     "name": "금화 더하기",
+     "count": 10,
+     "gold": 30,
+     "xp": 5
+    },
+    {
+     "name": "세금 걷기꾼",
+     "count": 150,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "모으기꾼",
+     "count": 500,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "공물 애호가",
+     "count": 1000,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "세법의 저자",
+     "count": 5000,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "production",
+   "icon": "b:forester",
+   "text": "생산 건물 수입 %d번 걷기",
+   "tiers": [
+    {
+     "name": "조합 주인",
+     "count": 20,
+     "gold": 50,
+     "xp": 20
+    },
+    {
+     "name": "제조가",
+     "count": 100,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "사업가",
+     "count": 300,
+     "gold": 200,
+     "xp": 70
+    },
+    {
+     "name": "생산왕",
+     "count": 500,
+     "gold": 300,
+     "xp": 100
+    },
+    {
+     "name": "산업가",
+     "count": 2000,
+     "gold": 500,
+     "xp": 150
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "icon": "b:trading_post",
+   "text": "가게 수입 %d번 걷기",
+   "tiers": [
+    {
+     "name": "흥 돋우기꾼",
+     "count": 20,
+     "gold": 100,
+     "xp": 10
+    },
+    {
+     "name": "심심풀이",
+     "count": 100,
+     "gold": 200,
+     "xp": 20
+    },
+    {
+     "name": "걱정 풀기꾼",
+     "count": 300,
+     "gold": 300,
+     "xp": 30
+    },
+    {
+     "name": "즐거움의 주인",
+     "count": 500,
+     "gold": 400,
+     "xp": 40
+    },
+    {
+     "name": "놀이왕",
+     "count": 2000,
+     "gold": 500,
+     "xp": 50
+    }
+   ]
+  },
+  {
+   "id": "patch",
+   "icon": "items/crop_corn",
+   "text": "텃밭 %d번 거두기",
+   "tiers": [
+    {
+     "name": "농부",
+     "count": 30,
+     "gold": 100,
+     "xp": 20
+    },
+    {
+     "name": "밭갈이꾼",
+     "count": 100,
+     "gold": 200,
+     "xp": 40
+    },
+    {
+     "name": "재배가",
+     "count": 300,
+     "gold": 400,
+     "xp": 80
+    },
+    {
+     "name": "심기 장인",
+     "count": 600,
+     "gold": 500,
+     "xp": 100
+    },
+    {
+     "name": "땅 주인",
+     "count": 1000,
+     "gold": 1000,
+     "xp": 200
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "icon": "items/coconut",
+   "text": "주점 수입 %d번 걷기",
+   "tiers": [
+    {
+     "name": "최고의 칵테일",
+     "count": 10,
+     "gold": 50,
+     "xp": 10
+    },
+    {
+     "name": "소문난 주점",
+     "count": 50,
+     "gold": 100,
+     "xp": 20
+    },
+    {
+     "name": "모두의 선택",
+     "count": 100,
+     "gold": 200,
+     "xp": 50
+    },
+    {
+     "name": "올해의 잔치",
+     "count": 200,
+     "gold": 500,
+     "xp": 70
+    },
+    {
+     "name": "신나는 밤",
+     "count": 500,
+     "gold": 1000,
+     "xp": 100
+    }
+   ]
+  },
+  {
+   "id": "lair",
+   "icon": "b:chicken_lair",
+   "text": "닭 둥지 수입 %d번 걷기",
+   "tiers": [
+    {
+     "name": "경주 주최자",
+     "count": 20,
+     "gold": 100,
+     "xp": 10
+    },
+    {
+     "name": "닭 빌려주기",
+     "count": 50,
+     "gold": 200,
+     "xp": 20
+    },
+    {
+     "name": "닭 기수",
+     "count": 100,
+     "gold": 300,
+     "xp": 50
+    },
+    {
+     "name": "경주장 주인",
+     "count": 200,
+     "gold": 400,
+     "xp": 70
+    },
+    {
+     "name": "닭 경기장 주인",
+     "count": 500,
+     "gold": 500,
+     "xp": 100
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "icon": "ui/icon_wood",
+   "text": "나무 %s 만들기",
+   "tiers": [
+    {
+     "name": "벌채꾼",
+     "count": 5000,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "거두는 사람",
+     "count": 10000,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "목재상",
+     "count": 50000,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "숲의 달인",
+     "count": 100000,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "나무꾼의 왕",
+     "count": 500000,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "stone_res",
+   "icon": "ui/icon_stone",
+   "text": "돌 %s 만들기",
+   "tiers": [
+    {
+     "name": "광부",
+     "count": 5000,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "화강암 조각가",
+     "count": 10000,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "바위 깨기꾼",
+     "count": 50000,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "절벽 조각가",
+     "count": 100000,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "산을 옮긴 이",
+     "count": 500000,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "lumber",
+   "icon": "ui/icon_lumber",
+   "text": "목재 %s 만들기",
+   "tiers": [
+    {
+     "name": "톱질꾼",
+     "count": 2500,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "목수",
+     "count": 5000,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "소목장",
+     "count": 25000,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "마루 장인",
+     "count": 50000,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "위대한 목재 장인",
+     "count": 250000,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "airplane",
+   "icon": "o:airplane",
+   "text": "쇠 새 %d번 살펴보기",
+   "tiers": [
+    {
+     "name": "정찰병",
+     "count": 1,
+     "gold": 300,
+     "xp": 100
+    },
+    {
+     "name": "하늘 애호가",
+     "count": 5,
+     "gold": 1000,
+     "xp": 200
+    },
+    {
+     "name": "하늘 역사가",
+     "count": 10,
+     "gold": 1500,
+     "xp": 300
+    },
+    {
+     "name": "타고난 비행사",
+     "count": 15,
+     "gold": 2000,
+     "xp": 400
+    },
+    {
+     "name": "비행 박사",
+     "count": 25,
+     "gold": 5000,
+     "xp": 500
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "icon": "ui/icon_gem",
+   "text": "보석으로 %d번 서두르기",
+   "tiers": [
+    {
+     "name": "바람처럼",
+     "count": 10,
+     "gold": 50,
+     "xp": 50
+    },
+    {
+     "name": "부지런한 추장",
+     "count": 50,
+     "gold": 10,
+     "xp": 100
+    },
+    {
+     "name": "솜씨 좋은 지휘관",
+     "count": 100,
+     "gold": 150,
+     "xp": 200
+    },
+    {
+     "name": "번개 손",
+     "count": 500,
+     "gold": 200,
+     "xp": 400
+    },
+    {
+     "name": "재빠른 일꾼",
+     "count": 1000,
+     "gold": 500,
+     "xp": 1000
+    }
+   ]
+  }
+ ]
+}

@@ -44,10 +44,22 @@ jobs:
 
       - name: Export APK
         shell: bash
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PW: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$GITHUB_WORKSPACE/tribe-test.keystore"
+          # 서명 키: Secrets 가 있으면 그걸로, 아직 없으면 저장소의 키로 (같은 키)
           export GODOT_ANDROID_KEYSTORE_RELEASE_USER=tribe
-          export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=tribe1234
+          if [ -n "$KS_B64" ] && [ -n "$KS_PW" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/release.jks"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KS_PW"
+            echo "SIGN: secrets"
+          else
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$GITHUB_WORKSPACE/tribe-test.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=tribe1234
+            echo "SIGN: repo key"
+          fi
           cd godot
           code=$((1000 + ${{ github.run_number }}))
           sed -i "s/^version\/code=.*/version\/code=$code/; s/^version\/name=.*/version\/name=\"2.0.${{ github.run_number }}\"/" export_presets.cfg

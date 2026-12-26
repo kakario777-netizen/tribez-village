@@ -17,7 +17,9 @@ def soft(p):   # 바닥은 그대로 두고 위쪽만 손으로 지은 듯 휘�
     x2=x+k*(.035*math.sin(2.1*y+1.9*z+.4)+.02*math.sin(4.3*y-z));y2=y+k*(.035*math.sin(2.4*x+2.2*z+1.1)+.02*math.sin(3.9*x+z))
     r=min(1,max(0,z-SAG['z'])/.7);u=(y-SAG['c'])/SAG['h']
     return (x2,y2,z+SAG['amp']*r*(u*u-.45)+k*.015*math.sin(3*x+2.6*y))
+FL=[False]   # 바닥을 그리는 중이면 True: 재료 이름 뒤에 @ 를 붙여 바닥과 건물 몸통을 나눔 (FLOORMASK=1 이면 바닥만 흰색으로 뽑음)
 def poly(m,vs,fs):
+    if FL[0]: m+='@'
     a=A.setdefault(m,Acc());n=len(a.v);a.v+=[soft(XF[-1]@V(p)) for p in vs];a.f+=[[i+n for i in f] for f in fs]
 def obox(m,c,ex,ey,ez):  # 중심, 반축 벡터 3개
     c=V(c);ex,ey,ez=V(ex),V(ey),V(ez)
@@ -53,6 +55,8 @@ def tuft(x,y,s=1):
         a=i*.9;cyl('grass' if i%2 else 'grass2',(x,y,.0),(x+.1*s*math.cos(a),y+.1*s*math.sin(a),(.14+.05*(i%3))*s),.025*s,.004,5)
 def rock(x,y,s=1): ball('stone' if s>.8 else 'stone2',(x,y,.03*s),.12*s,.75,5)
 def floor(n):
+    FL[0]=True;_floor(n);FL[0]=False
+def _floor(n):
     random.seed(n);e=.03;N=24   # 땅과 같은 높이, 가장자리만 살짝 울퉁불퉁
     pts=[]
     for (ax,ay),(bx,by) in(((0,0),(n,0)),((n,0),(n,n)),((n,n),(0,n)),((0,n),(0,0))):
@@ -262,14 +266,14 @@ def flowerbig(c,s=1,m='red'):
     f=Face(c,(-1,-1,.6),s)
     for i in range(5): a=i*1.257;f.disc(m,.1*math.sin(a),.1*math.cos(a),.085,.085,0,.03)
     f.disc('yellow',0,0,.05,.05,.03,.06)
-def leafy(c,r,sz=.8,n=420,cols=('leaf','leaf2','mel2','leaf'),sd=1,fl=None):   # 잎사귀를 겹겹이 붙인 나무 갓 (공처럼 보이지 않게)
+def leafy(c,r,sz=.8,n=420,cols=('leaf','leaf2','mel2','leaf'),sd=1,fl=None,nf=16):   # 잎사귀를 겹겹이 붙인 나무 갓 (공처럼 보이지 않게)
     random.seed(sd);c=V(c);ell('leaf2',c,(r*.86,0,0),(0,r*.86,0),(0,0,r*sz*.86),7)
     for i in range(n):
         z=1-2*(i+.5)/n;a=i*2.39996;q=math.sqrt(1-z*z);d=V((q*math.cos(a),q*math.sin(a),z));P=c+V((d.x*r,d.y*r,d.z*r*sz))*random.uniform(.88,1.06)
         t=(V((d.x,d.y,-.55))).normalized();w=t.cross(d).normalized() if t.cross(d).length>.01 else V((1,0,0));L=r*random.uniform(.13,.2);m='mel2' if d.z>.45 and random.random()<.65 else random.choice(cols)
         poly(m,[P-t*L,P+w*L*.5+d*.02,P+t*L-d*.01,P-w*L*.5+d*.02],[(0,1,2,3)])
     if fl:
-        for i in range(16): a=i*2.4;z=random.uniform(-.2,.9);q=math.sqrt(1-z*z);ball(fl,tuple(c+V((q*math.cos(a)*r,q*math.sin(a)*r,z*r*sz))*1.02),.045,1,4)
+        for i in range(nf): a=i*2.4;z=random.uniform(-.2,.9);q=math.sqrt(1-z*z);ball(fl,tuple(c+V((q*math.cos(a)*r,q*math.sin(a)*r,z*r*sz))*1.02),.045,1,4)
 def boulder(x,y,s=1,z=0,sd=0):   # 각지고 울퉁불퉁한 바위 두세 덩이
     random.seed(sd+int(x*50));U=random.uniform
     for m,dx,dy,dz,k in(('stone',0,0,.13,1),('stone2',.15,-.11,.08,.62),('stone3',-.12,.06,.1,.55)):
@@ -277,17 +281,21 @@ def boulder(x,y,s=1,z=0,sd=0):   # 각지고 울퉁불퉁한 바위 두세 덩�
         for t,zz in((.75,-.55),(1,0),(.72,.6)):
             for i in range(n+1): a=ph+2*math.pi*i/(n+1)+U(-.2,.2);q=r*t*U(.82,1.15);vs.append(c+V((q*math.cos(a),q*math.sin(a),r*zz*U(.85,1.15))))
         k2=n+1;poly(m,vs,[tuple(range(2*k2,3*k2))]+[(l*k2+i,l*k2+(i+1)%k2,(l+1)*k2+(i+1)%k2,(l+1)*k2+i) for l in(0,1) for i in range(k2)])
+MASK=__import__('os').environ.get('FLOORMASK')
 def render(name,n,size=1024,tall=1.0):
+    if MASK: size=n*128
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
     for m,a in A.items():
         me=bpy.data.meshes.new(m);me.from_pydata(a.v,[],a.f);me.update();m[:2]=='rk' and me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));o=bpy.data.objects.new(m,me);sc.collection.objects.link(o)
         mt=bpy.data.materials.new(m);mt.use_nodes=True;b=next(x for x in mt.node_tree.nodes if x.type=='BSDF_PRINCIPLED')
-        c=[v**2.2 for v in PAL[m]];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=.9;me.materials.append(mt)
+        c=[v**2.2 for v in PAL[m.rstrip('@')]];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=.9;me.materials.append(mt)
+        if MASK: b.inputs['Base Color'].default_value=(0,0,0,1);b.inputs['Emission Color'].default_value=(1,1,1,1);b.inputs['Emission Strength'].default_value=1. if m[-1]=='@' or (m in('mud','mud2') and name[:5]=='patch') else 0.;b.inputs['Specular IOR Level'].default_value=0
     W=n*math.sqrt(2);cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.sensor_fit='HORIZONTAL';cam.ortho_scale=W*512/504;co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
     el=math.radians(30);d=V((math.cos(el)/math.sqrt(2),)*2+(-math.sin(el),));up=V((math.sin(el)/math.sqrt(2),)*2+(math.cos(el),))
     # 앞 꼭짓점(0,0)이 화면 아래에서 6/512 위에 오게
     co.location=V((0,0,0))-d*30+up*(cam.ortho_scale*(.5*tall-6/512));co.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     L=bpy.data.lights.new('s','SUN');L.energy=3.6;L.angle=.15;L.color=(1,.95,.84);lo=bpy.data.objects.new('s',L);lo.rotation_euler=V((.75,-.25,-1)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(lo)
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND');bg.inputs[0].default_value=(.72,.82,1,1);bg.inputs[1].default_value=.75
-    sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.cycles.max_bounces=3;sc.render.film_transparent=True;sc.view_settings.view_transform='Standard'
+    MASK and (setattr(L,'energy',0),bg.inputs[1].__setattr__('default_value',0));sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.cycles.max_bounces=3;sc.render.film_transparent=True;sc.view_settings.view_transform='Standard'
+    if MASK: sc.cycles.use_denoising=False;sc.cycles.samples=8;sc.cycles.max_bounces=0
     sc.render.resolution_x=size;sc.render.resolution_y=round(size*tall);sc.render.filepath=f'{__import__('os').getcwd()}/{name}.png';bpy.ops.render.render(write_still=True)

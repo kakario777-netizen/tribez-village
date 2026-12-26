@@ -51,6 +51,20 @@ func building(id: String, level: int, constructing: bool = false) -> Texture2D:
 
 
 ## 같은 종류 여러 장(<id>_1, <id>_2 …) 중 uid 로 골라 섞어 씀 (예전 안드로이드판과 같은 규칙)
+## 건물 그림을 [몸통, 바닥]으로 (tools/split_floor.py 가 나눠 둔 것). 나눈 그림이 없으면 [그림, null]
+var _split := {}
+
+
+func split(t: Texture2D) -> Array:
+	var k := t.resource_path
+	if not _split.has(k):
+		var n := k.get_file()
+		var b := "res://assets/sprites2d/body/" + n
+		var ok := (k.contains("/buildings/") or k.contains("/obstacles/")) and ResourceLoader.exists(b)
+		_split[k] = [load(b), load("res://assets/sprites2d/floor/" + n)] if ok else [t, null]
+	return _split[k]
+
+
 func obstacle(id: String, uid: int, regrow: bool = false) -> Texture2D:
 	if regrow:
 		var e := tex("obstacles/%s_empty" % id)

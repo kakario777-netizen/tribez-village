@@ -78,3 +78,8 @@ for n, d in (('chest', 'obstacles/chest'), ('chest_jamboa', 'obstacles/chest_jam
     im = clean(f'f1_{n}'); im.crop(im.getbbox()).save(f'{D}{d}.png')
 for n in (2, 3):   # 다리: 다리 한가운데(200, 295)가 그림 한가운데가 되게 자름
     im = clean(f'f1_bridge_{n}'); x0, y0, x1, y1 = im.getbbox(); w = max(200 - x0, x1 - 200); h = max(295 - y0, y1 - 295); im.crop((200 - w, 295 - h, 200 + w, 295 + h)).save(f'{D}deco/bridge_{n}.png')
+
+# 나무·덤불 한 벌 (밑그림 tools/iso_guide/trees.py): 건물과 같은 도트(그림 2px = 화면 1px)
+for n in ('tree_1', 'tree_2', 'tree_3', 'tree_4', 'tree_5', 'tree_6', 'apple_tree', 'big_tree', 'bush', 'berry_bush', 'stump'):
+    im = clean({'tree_1': 't3_tree_1_a', 'tree_4': 't3_tree_4_b'}.get(n, ('t2_' if n[:5] in ('tree_', 'apple') else 't1_') + n)); im.crop(im.getbbox()).save(f'{D}obstacles/{n}.png')
+for a, b in (('bush', 'berry_bush_empty'), ('tree_1', 'tree')): Image.open(f'{D}obstacles/{a}.png').save(f'{D}obstacles/{b}.png')

@@ -461,7 +461,7 @@ func _build_forest_decor() -> void:
 			forest_decor[k].queue_free()
 	forest_decor.clear()
 	var texs: Array = []
-	for n in ["deco/forest_clump_1", "deco/forest_clump_2", "deco/forest_clump_3"]:
+	for n in ["obstacles/tree_1", "obstacles/tree_2", "obstacles/tree_3", "obstacles/tree_4", "obstacles/tree_5", "obstacles/tree_6", "obstacles/bush"]:
 		var t: Texture2D = Spr.tex(n)
 		if t != null:
 			texs.append(t)
@@ -471,12 +471,10 @@ func _build_forest_decor() -> void:
 		for x in Data.n:
 			if Data.tile(x, y) != "f" or Game.is_unlocked(x, y) or not Game.obstacle_at(x, y).is_empty():
 				continue
-			if _h01(x, y, 51) > 0.7:
+			if _h01(x, y, 51) > 0.85:
 				continue
 			var t: Texture2D = texs[int(_h01(x, y, 53) * texs.size()) % texs.size()]
-			var w := Data.T * (1.6 + 0.5 * _h01(x, y, 55))
-			if t == texs[texs.size() - 1]:
-				w *= 0.6   # 덤불 뭉치는 작게
+			var w := t.get_width() * 0.5   # 누를 수 있는 나무와 같은 그림·같은 크기
 			var s := Sprite2D.new()
 			_place_sprite(s, t, Vector2(Data.bx(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3), Data.by(x + 0.5 + (_h01(x, y, 57) - 0.5) * 0.5, y + 0.85 + (_h01(x, y, 59) - 0.5) * 0.3)), w)
 			s.flip_h = _h01(x, y, 61) < 0.5
@@ -693,7 +691,38 @@ func _chunk_for(x: int, y: int) -> Node2D:
 ## 위에서 보는 2D: 그림 아래 가운데를 바닥 아래 변 가운데에 (앞뒤 순서 = 아래 변 y)
 func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h: float, width: float) -> void:
 	# 정마름모: 그림 아래 가운데 = 바닥 마름모 아래 꼭짓점
-	_place_sprite(s, t, Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h)), width)
+	# 바닥은 따로 떼어 모든 물체 아래에 깔고, 몸통만 바닥 한가운데 기준으로 앞뒤를 정함 (옆 나무·사람이 바닥에 잘리지 않게)
+	var parts := Spr.split(t)
+	var front := Vector2(Data.bx(x + w, y + h), Data.by(x + w, y + h))
+	var mid := Vector2(Data.bx(x + w / 2.0, y + h / 2.0), Data.by(x + w / 2.0, y + h / 2.0))
+	_place_sprite(s, parts[0], front, width)
+	s.position = mid
+	s.offset += (front - mid) / s.scale
+	s.set_meta("front", front - mid)
+	_set_floor(s, parts[1], front, width)
+
+
+## 건물 바닥 그림: 물체 층 맨 아래. 건물이 사라지거나 흐려지면 같이 따라감
+var floor_layer: Node2D
+
+
+func _set_floor(s: Sprite2D, t: Texture2D, front: Vector2, width: float) -> void:
+	var f: Sprite2D = s.get_meta("floor") if s.has_meta("floor") else null
+	if t == null:
+		if f != null and is_instance_valid(f): f.visible = false
+		return
+	if floor_layer == null or not is_instance_valid(floor_layer):
+		floor_layer = Node2D.new()
+		objects_layer.add_child(floor_layer)
+		floor_layer.position = Vector2(0, -90000)   # y 정렬에서 맨 먼저 그려지게
+	if f == null or not is_instance_valid(f):
+		f = Sprite2D.new()
+		floor_layer.add_child(f)
+		s.set_meta("floor", f)
+		s.tree_exiting.connect(func():
+			if is_instance_valid(f): f.queue_free())
+	f.visible = true
+	_place_sprite(f, t, front - floor_layer.position, width)
 
 
 ## 원작처럼 물체 아래 부드러운 그림자 (그림 한 장을 칸 폭에 맞춰 깔기, 비율 유지)
@@ -905,10 +934,6 @@ func _place_on_ground(s: Sprite2D, t: Texture2D, p: Vector2, width: float, by_us
 	s.position = p
 
 
-const OBST_VIS := {"tree": 2.0, "apple_tree": 1.9, "big_tree": 1.85, "bush": 1.2, "berry_bush": 1.2,
-	"grass": 0.6, "stone": 0.8, "stump": 0.75, "chest": 0.7, "chest_jamboa": 0.7, "big_stone": 1.05, "huge_stone": 1.0}
-
-
 func _make_obstacle(o: Dictionary) -> void:
 	var d := Game.odef(o)
 	var t := Spr.obstacle(o["type"], int(o["uid"]), o["state"] == "regrow")
@@ -927,8 +952,7 @@ func _make_obstacle(o: Dictionary) -> void:
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
-		var vis: float = OBST_VIS.get(otype, 1.0)
-		_place_on_ground(s, t, c, w * Data.T * vis, false)
+		_place_on_ground(s, t, c, t.get_width() * 0.5, false)
 		# 밑동 맞춤: 뿌리 끝이 아니라 줄기·뿌리 퍼진 가운데(아래 12% 띠의 가운데, 맨 아래보다 7% 위)를 칸 가운데에
 		var base := _trunk_base(t)
 		s.offset = -base
@@ -936,7 +960,9 @@ func _make_obstacle(o: Dictionary) -> void:
 		# 돌·덤불·그루터기·동굴 같은 바닥을 덮는 물체: 그림의 불투명한 폭을 마름모 폭에 맞추고, 밑면을 마름모 아래쪽에
 		var cover: float = OBST_COVER.get(otype, 0.95 if d["anchor"] == "bottom" else 0.8)
 		var lift := 0.10 if d["anchor"] == "bottom" else 0.15
-		_place_on_ground(s, t, c + Vector2(0, dh * (0.5 - lift)), dw * cover, true)
+		_place_on_ground(s, t, c + Vector2(0, dh * (0.5 - lift)), t.get_width() * 0.5 if "bush" in otype or otype == "stump" else dw * cover, true)
+		s.offset.y += dh * (0.5 - lift) / s.scale.y   # 앞뒤 순서는 바닥 한가운데 기준
+		s.position = c
 	s.set_meta("otype", o["type"])
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
@@ -968,9 +994,18 @@ func bounce(s: Node2D) -> void:
 	s.set_meta("base_scale", base)
 	var tw := s.create_tween()
 	s.set_meta("bt", tw)
-	tw.tween_property(s, "scale", Vector2(base.x * 1.1, base.y * 0.88), 0.08)
-	tw.tween_property(s, "scale", Vector2(base.x * 0.95, base.y * 1.07), 0.1)
-	tw.tween_property(s, "scale", base, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var a := Vector2(base.x * 1.1, base.y * 0.88); var b := Vector2(base.x * 0.95, base.y * 1.07)
+	var f := _scale_keep_front.bind(s)
+	tw.tween_method(f, base, a, 0.08)
+	tw.tween_method(f, a, b, 0.1)
+	tw.tween_method(f, b, base, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 크기를 바꿔도 바닥 앞 꼭짓점은 제자리
+func _scale_keep_front(k: Vector2, s: Node2D) -> void:
+	s.scale = k
+	if s is Sprite2D and s.has_meta("front"):
+		s.offset.y = float(s.get_meta("front").y) / k.y - s.texture.get_height()
 
 
 ## 튀는 중이면 멈추고 원래 크기로
@@ -978,7 +1013,7 @@ func _stop_bounce(s: Node2D) -> void:
 	var old: Variant = s.get_meta("bt", null)
 	if old is Tween and (old as Tween).is_valid() and (old as Tween).is_running():
 		(old as Tween).kill()
-		s.scale = s.get_meta("base_scale", s.scale)
+		_scale_keep_front(s.get_meta("base_scale", s.scale), s)
 
 
 var _glow_mat: ShaderMaterial
@@ -1100,7 +1135,7 @@ func _on_obstacle_changed(uid: int) -> void:
 	var o: Dictionary = Game.obstacles[uid]
 	if o_sprites.has(uid) and o_sprites[uid].get_meta("otype", "") == o["type"]:
 		var t := Spr.obstacle(o["type"], uid, o["state"] == "regrow")
-		if t == null or t == o_sprites[uid].texture:
+		if t == null or Spr.split(t)[0] == o_sprites[uid].texture:
 			_update_glow(o)
 			return
 		# 그림이 바뀌면(열매 다 땀 등) 불투명 상자 기준으로 다시 놓기
@@ -1330,6 +1365,27 @@ var pet: Dictionary = {}
 const CHICKEN_SCALE := 0.8   # 서 있는 키 122점 → 약 98 (주민의 두 배 반, 집보다는 조금 작게)
 
 
+func _pet_free(p: Vector2) -> bool:
+	for o in [Vector2.ZERO, Vector2(0.45, 0), Vector2(-0.45, 0), Vector2(0, 0.45), Vector2(0, -0.45)]:
+		var x := int(floor(p.x + o.x)); var y := int(floor(p.y + o.y))
+		if not Game.is_unlocked(x, y) or not Data.buildable(Data.tile(x, y)) or not Game.building_at(x, y).is_empty() or not Game.obstacle_at(x, y).is_empty():
+			return false
+	return true
+
+
+## 닭이 건물·동굴·나무 위로 지나가지 않게: 가는 길이 끝까지 비어 있을 때만. 이미 막힌 자리에 있으면 빠져나오는 건 허락
+func _pet_path(a: Vector2, b: Vector2) -> bool:
+	if not _pet_free(b):
+		return false
+	var out := _pet_free(a)
+	var n := int(ceil(a.distance_to(b) / 0.3))
+	for i in range(1, n):
+		var ok := _pet_free(a.lerp(b, float(i) / n))
+		if ok: out = true
+		elif out: return false
+	return true
+
+
 func _update_pet(dt: float) -> void:
 	var lair: Dictionary = {}
 	for b in Game.buildings:
@@ -1375,10 +1431,10 @@ func _update_pet(dt: float) -> void:
 			fr = "peck%d" % (int(Time.get_ticks_msec() / 110) % 8)
 		if float(pet["wait"]) <= 0.0:
 			# 둥지 둘레 아무 데나 (걸을 수 있는 땅만)
-			for k in 12:
+			for k in 24:
 				var nx := home.x + randf_range(-3.5, 3.5)
 				var ny := home.y + randf_range(-3.0, 3.5)
-				if Game.is_unlocked(int(nx), int(ny)) and Data.buildable(Data.tile(int(nx), int(ny))) and Game.building_at(int(nx), int(ny)).is_empty():
+				if _pet_path(Vector2(pet["x"], pet["y"]), Vector2(nx, ny)):
 					pet["tx"] = nx; pet["ty"] = ny
 					break
 			pet["wait"] = randf_range(2.0, 5.0)
@@ -2229,7 +2285,7 @@ func start_move_obstacle(o: Dictionary) -> void:
 	ghost_pos = Vector2i(int(o["x"]), int(o["y"]))
 	moving_obs = int(o["uid"])
 	if o_sprites.has(moving_obs):
-		o_sprites[moving_obs].modulate = Color(1, 1, 1, 0.25)
+		_tint(o_sprites[moving_obs], Color(1, 1, 1, 0.25))
 	Snd.play("pop")
 
 
@@ -2242,7 +2298,7 @@ func start_move(b: Dictionary) -> void:
 	ghost_pos = Vector2i(int(b["x"]), int(b["y"]))
 	moving_uid = int(b["uid"])
 	if b_sprites.has(moving_uid):
-		b_sprites[moving_uid].modulate = Color(1, 1, 1, 0.25)
+		_tint(b_sprites[moving_uid], Color(1, 1, 1, 0.25))
 	Snd.play("pop")
 
 
@@ -2279,6 +2335,12 @@ func confirm_ghost() -> bool:
 var hide_buildings := false
 
 
+func _tint(s: Sprite2D, c: Color) -> void:
+	s.modulate = c
+	if s.has_meta("floor") and is_instance_valid(s.get_meta("floor")):
+		s.get_meta("floor").modulate = c
+
+
 func set_hide_buildings(on: bool) -> void:
 	hide_buildings = on
 	if terrain_mat != null:
@@ -2288,17 +2350,17 @@ func set_hide_buildings(on: bool) -> void:
 			continue
 		var sp: Sprite2D = b_sprites[uid]
 		if is_instance_valid(sp):
-			sp.modulate = Color(1, 1, 1, 0.25) if on else Color.WHITE
+			_tint(sp, Color(1, 1, 1, 0.25) if on else Color.WHITE)
 
 
 func cancel_ghost() -> void:
 	if moving_obs >= 0 and o_sprites.has(moving_obs):
-		o_sprites[moving_obs].modulate = Color.WHITE
+		_tint(o_sprites[moving_obs], Color.WHITE)
 	moving_obs = -1
 	if hide_buildings:
 		set_hide_buildings(false)
 	if moving_uid >= 0 and b_sprites.has(moving_uid):
-		b_sprites[moving_uid].modulate = Color.WHITE
+		_tint(b_sprites[moving_uid], Color.WHITE)
 	moving_uid = -1
 	ghost = {}
 	dragging_ghost = false

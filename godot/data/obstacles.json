@@ -312,10 +312,7 @@
    "time": "0:30",
    "cost": {},
    "workers": 1,
-   "reward": {
-    "gold": 10,
-    "xp": 10
-   },
+   "reward": {"gold": 40, "food": 15, "wood": 10, "xp": 10},
    "est": true,
    "implemented": true
   },

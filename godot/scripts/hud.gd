@@ -251,6 +251,10 @@ func _ready() -> void:
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fx_layer)
 	fx_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var ga := GuideArrow.new()
+	ga.hud = self
+	fx_layer.add_child(ga)
+	ga.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	update_hud()
 
 
@@ -576,6 +580,7 @@ func _build_bottom_right() -> void:
 	small.add_child(K.square("ic:gear", 72, settings_dialog))
 	row.add_child(small)
 	var hammer := K.square("ic:hammer", 112, func(): open_store("house"))
+	_tag(hammer, ["store"], false)
 	row.add_child(hammer)
 	_corner(row, Control.PRESET_BOTTOM_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_BEGIN)
 
@@ -594,7 +599,7 @@ func _build_build_bar() -> void:
 		hide_t.text = "건물 숨기기")
 	hide_t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(hide_t)
-	h.add_child(K.tex_button("btn_ok", func(): island.confirm_ghost(), 58))
+	h.add_child(_tag(K.tex_button("btn_ok", func(): island.confirm_ghost(), 58), ["place"], true))
 	h.add_child(K.tex_button("btn_no", func(): island.cancel_ghost(), 58))
 	build_bar.add_child(h)
 	build_bar.visible = false
@@ -934,8 +939,9 @@ func on_obstacle_tap(o: Dictionary) -> void:
 	var pic := Spr.obstacle(str(o["type"]), int(o.get("uid", 0)))
 	var cost := _pairs(Game._first_cost(o, d))
 	cost.append(["workers", int(d["workers"])])
-	body.add_child(_card(CARD_W * 1.25, float(Game._first_time(o, d)), _pic(pic) if pic != null else null, cost, _pairs(rw),
-		_btn(str(d["action"]), Game.obstacle_block(o), "teal", _seq(func(): Game.work_obstacle(o), close_dialog), 22)))
+	var ob := _btn(str(d["action"]), Game.obstacle_block(o), "teal", _seq(func(): Game.work_obstacle(o), close_dialog), 22)
+	_tag(ob, ["clear:" + str(o["type"])], Game.obstacle_block(o) == "")
+	body.add_child(_card(CARD_W * 1.25, float(Game._first_time(o, d)), _pic(pic) if pic != null else null, cost, _pairs(rw), ob))
 
 
 # ---------------------------------------------------------------- 창 공통
@@ -1405,6 +1411,9 @@ func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
 	var cost := _pairs(deal["cost"])
 	cost.append(["workers", int(deal["workers"])])
 	var btn := _btn("시작", block, "teal", _seq(func(): Game.start_deal(b, deal), close_dialog), 22)
+	var tags := ["deal:%s:%s" % [b["type"], deal["id"]]]
+	if block == "": tags.append("deal:%s" % b["type"])
+	_tag(btn, tags, block == "")
 	v.add_child(_card(CARD_W, float(deal["time"]), _pic(tex) if tex != null else null, cost, _pairs(deal["reward"]), btn))
 	return v
 
@@ -1420,6 +1429,7 @@ func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 		gain = []
 	var pic := _pic(Spr.tex("ui/s_up"))
 	var btn := _btn("레벨 %d로" % (lv + 1), Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog), 22)
+	_tag(btn, ["upgrade:%s:%d" % [b["type"], lv + 1]], Game.upgrade_block(b) == "")
 	return _card(w, float(l2["time"]), pic, cost, gain, btn, extra)
 
 
@@ -1455,6 +1465,7 @@ func _upgrade_band(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	var bx := bw - bs.x - (bh - bs.y) / 2.0   # 오른쪽 여백 = 위아래 여백
 	_mid(band, mid, Rect2(14.0 + 170.0 * S, 0, bx - 14.0 - 170.0 * S, bh))
 	var btn := _btn("레벨 %d로" % (lv + 1), ub, "orange", _seq(func(): Game.upgrade(b), close_dialog), 24)
+	_tag(btn, ["upgrade:%s:%d" % [b["type"], lv + 1]], ub == "")
 	_place(band, btn, Vector2(bx, (bh - bs.y) / 2.0), bs)
 	v.add_child(band)
 	return v
@@ -1485,7 +1496,9 @@ func open_store(tab: String) -> void:
 	var tabs := K.hbox(2)
 	for t in STORE_TABS:
 		var id: String = t[0]
-		tabs.add_child(K.tab(t[1], id == tab, func(): open_store(id)))
+		var tb := K.tab(t[1], id == tab, func(): open_store(id))
+		if id != tab: _tag(tb, ["tab:" + id], false)
+		tabs.add_child(tb)
 	tsc.add_child(tabs)
 	top.add_child(tsc)
 	top.add_child(K.close_button(close_dialog, 50))
@@ -1535,6 +1548,7 @@ func _store_card(d: Dictionary) -> Control:
 	p.add_theme_stylebox_override("panel", K.box2("store_card", 18, 18, 18, 84, 0, 0, 0, 0))
 	p.custom_minimum_size = Vector2(CW, CH)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	_tag(p, ["build:" + str(d["id"])], false)
 	_mid(p, K.label(d["name"], 22, K.INK_DARK), Rect2(0, 8, CW, 32))
 	var mc := Game.max_count(d)
 	var full: bool = mc >= 0 and Game.count(d["id"]) >= mc
@@ -1702,6 +1716,7 @@ func _ring_portrait(size: int, giver: String) -> Control:
 func _find(s: Dictionary) -> void:
 	close_dialog()
 	var tgt := str(s["target"])
+	_guide_start(s)
 	var list: Array = []
 	match s["type"]:
 		"build":
@@ -1746,6 +1761,87 @@ func _find(s: Dictionary) -> void:
 		show_msg("근처에 대상이 없어요")
 	else:
 		island.show_targets(list)
+
+
+## 돋보기 길잡이: 건물을 누른 뒤에도 마지막으로 눌러야 하는 버튼까지 화살표가 따라감
+var guide: Array = []        # 지금 가리킬 버튼 이름표들 (앞의 것부터)
+var guide_until := 0.0
+
+
+func _guide_start(s: Dictionary) -> void:
+	var tgt := str(s["target"])
+	guide = []
+	match s["type"]:
+		"deal": guide = ["deal:" + tgt + (":" + str(s["deal"]) if str(s.get("deal", "")) != "" else "")]
+		"upgrade":
+			for l in range(2, int(s["level"]) + 1): guide.append("upgrade:%s:%d" % [tgt, l])
+		"clear", "gather":
+			for t in tgt.split("|"): guide.append("clear:" + t)
+		"expand": guide = ["expand:" + tgt]
+		"find":
+			for src in str(s["from"]).split("|"):
+				var p := src.split(":")
+				match p[0]:
+					"deal", "dealdone": guide.append("deal:" + ":".join(p.slice(1)))
+					"upgrade":
+						for l in range(2, 9): guide.append("upgrade:%s:%d" % [p[1], l])
+					"clear", "gather": guide.append("clear:" + p[1])
+	if Data.building_defs.has(tgt):      # 아직 없으면 짓는 데까지: 상점 → 탭 → 카드 → 놓기
+		guide.append_array(["build:" + tgt, "tab:" + str(Data.building_defs[tgt]["category"])])
+		if s["type"] == "build" or _find_b(tgt, func(_b): return true).is_empty():
+			guide.append_array(["store", "place"])
+	guide_until = Time.get_ticks_msec() / 1000.0 + 120.0
+
+
+func _tag(c: Control, tags: Array, last: bool) -> Control:
+	c.set_meta("guide", tags)
+	c.add_to_group("guide")
+	if last and c.has_signal("pressed"):
+		c.connect("pressed", func():
+			if tags.any(func(t): return t in guide): guide = [])
+	return c
+
+
+## 지금 화면에서 화살표가 가리킬 버튼
+func guide_target() -> Control:
+	if guide.is_empty() or Time.get_ticks_msec() / 1000.0 > guide_until or advisor.visible:
+		return null
+	var open := dialog_layer.get_child_count() > 0
+	var placing: bool = not island.ghost.is_empty()
+	var nodes := get_tree().get_nodes_in_group("guide")
+	for g in guide:
+		if (g == "place") != placing or (g == "store" and open):
+			continue
+		for c in nodes:
+			if g in c.get_meta("guide") and c.is_visible_in_tree() and not c.is_queued_for_deletion():
+				return c
+	return null
+
+
+class GuideArrow extends Control:
+	var hud: Node
+	var last: Control
+	var since := 0.0
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _process(d: float) -> void:
+		var c: Control = hud.guide_target()
+		if not is_same(c, last):
+			last = c; since = 0.0
+		var was := since
+		since += d
+		if c != null and was < 0.2 and since >= 0.2:      # 옆으로 밀려 안 보이는 카드면 보이는 데까지 밀어 줌
+			var p := c.get_parent()
+			while p != null and not (p is ScrollContainer): p = p.get_parent()
+			if p != null: (p as ScrollContainer).ensure_control_visible(c)
+		queue_redraw()
+	func _draw() -> void:
+		if last == null or not is_instance_valid(last) or since < 0.25:
+			return
+		var r := last.get_global_rect()
+		var sz := 62.0
+		var y := r.position.y + 10.0 - (0.5 - 0.5 * cos(Time.get_ticks_msec() / 1000.0 * 3.2)) * 14.0
+		draw_texture_rect(Spr.tex("ui/s_down"), Rect2(r.get_center().x - sz / 2.0 - global_position.x, maxf(y - sz, 2.0) - global_position.y, sz, sz), false)
 
 
 func _find_b(type: String, ok: Callable) -> Array:
@@ -1822,9 +1918,9 @@ func quest_done_dialog(q: Dictionary) -> void:
 			K.pulse(r, 1.25))
 
 
-## 꽃잎과 별이 쏟아지고 주민들이 폴짝폴짝
+## 꽃잎과 별이 쏟아지고 주민들이 앞을 보고 박수
 func _celebrate() -> void:
-	island.cheer(4.0)
+	island.cheer(6.0)
 	if dialog_layer.get_child_count() > 0:
 		var pe := Petals.new()
 		dialog_layer.add_child(pe)
@@ -1875,8 +1971,16 @@ func level_up_dialog(lv: int) -> void:
 
 # ---------------------------------------------------------------- 기타 창
 ## 가방: 지금까지 모은 수집품. 찾는 중인 것은 몇 개째인지, 아직인 것은 그림자로
-func bag_dialog() -> void:
+func bag_dialog(done_tab: bool = false) -> void:
 	var body := open_dialog("가방", 928.0 / root.get_viewport().get_visible_rect().size.x)
+	var tabs := K.hbox(12)
+	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	for t in [["모으는 중", false], ["완료된 퀘스트 아이템", true]]:
+		var on: bool = t[1] == done_tab
+		var tb := K.button(t[0], "teal" if on else "gray", 19, func(): if t[1] != done_tab: bag_dialog(t[1]))
+		tb.custom_minimum_size = Vector2(250, 48)
+		tabs.add_child(tb)
+	body.add_child(tabs)
 	var g := GridContainer.new()
 	g.columns = 7
 	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -1884,16 +1988,17 @@ func bag_dialog() -> void:
 	g.add_theme_constant_override("v_separation", 10)
 	for id in Data.items.keys():
 		var quest: Dictionary = {}
-		var have := 0; var need := 0
+		var have := 0; var need := 0; var finished := false
 		for q in Data.quests:
 			for i in q["steps"].size():
 				var s: Dictionary = q["steps"][i]
-				if s["type"] != "find" or s["target"] != id: continue
+				if s["type"] != "find" or s["target"] != id or not quest.is_empty(): continue
 				need = int(s["count"])
-				if q["id"] in Game.done_quests: have = need
-				elif Game.active_quests.has(q["id"]):
-					have = Game.step_progress(q, i); quest = q
-		var known := have > 0 or not quest.is_empty()
+				if Game.active_quests.has(q["id"]):
+					have = Game.step_progress(q, i); quest = q; finished = false
+				elif q["id"] in Game.done_quests: have = need; finished = true
+		if finished != done_tab: continue
+		var known := finished or not quest.is_empty()
 		var c := Panel.new()
 		c.custom_minimum_size = Vector2(112, 112)
 		c.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1905,6 +2010,11 @@ func bag_dialog() -> void:
 			_mid(c, K.label("%d/%d" % [have, need], 20, K.INK_DARK if have < need else Color8(66, 130, 40)), Rect2(0, 76, 112, 30))
 			c.gui_input.connect(func(e): _click(e, (func(): quest_dialog(quest)) if not quest.is_empty() else (func(): show_msg(str(Data.items[id]["name"])))))
 		g.add_child(c)
+	if g.get_child_count() == 0:
+		var el := K.label("아직 없어요", 21, K.INK)
+		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		el.custom_minimum_size = Vector2(0, 112)
+		body.add_child(el)
 	var cc := CenterContainer.new()
 	cc.add_child(g)
 	body.add_child(cc)
@@ -2016,6 +2126,7 @@ func expansion_dialog(t: Dictionary) -> void:
 	var btns := K.hbox(14)
 	var eb := _btn("탐험하기", Game.explore_block(t), "green", _seq(func(): Game.start_explore(t), close_dialog), 20)
 	eb.custom_minimum_size = Vector2(170, 52)
+	_tag(eb, ["expand:" + str(t["id"])], Game.explore_block(t) == "")
 	btns.add_child(eb)
 	body.add_child(_card(CARD_W * 1.25, float(t["time"]), _pic(Spr.tex("ui/sign_explore")), [["gold", int(t["gold"])], ["workers", int(t["workers"])]], [], btns))
 

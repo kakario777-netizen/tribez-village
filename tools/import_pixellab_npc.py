@@ -73,12 +73,16 @@ def villagers():
         for dn, suf in (('south-east', ''), ('north-east', '_b')):
             for n, im in enumerate(find(a, 'standing still', dn)):
                 save(fm.cut(im), f'people/villager_{idx}_idle{n}{suf}')
-            for n, im in enumerate(find(a, 'walking', dn)):
+            for n, im in enumerate(find(a, 'v3:walking', dn)):
                 save(fm.cut(im), f'people/villager_{idx}_walk{n}{suf}')
             for name, word in WORK.items():
                 fr = find(a, word, dn)[1:]   # 첫 장은 연장 없는 기본 자세라 뺌
                 for n, im in enumerate(fr):
                     save(fm.cut(clean(im.copy())), f'people/villager_{idx}_{name}{n}{suf}')
+            # 한 방향만 있는 동작 (haul 은 3~7번만 쓰고, 떠 있는 점은 손으로 지움. m2 는 바구니가 안 그려져 haul 없음): 박수(정면), 마시기·돌 바구니 나르기(앞쪽 대각선)
+        for name, word, dn in (('clap', 'clapping', 'south'), ('drink', 'drinking from', 'south-east'), ('haul', 'while carrying', 'south-east')):
+            for n, im in enumerate(find(a, word, dn)[1 if name != 'clap' else 0:][:8]):
+                save(fm.cut(clean(im.copy())), f'people/villager_{idx}_{name}{n}')
         print('villager', idx, who)
 
 def rooster():
@@ -117,6 +121,9 @@ def murlod():
     for n, im in enumerate(find(a, 'bouncing', 'south-east')):
         save(fm.cut(im), f'obstacles/murlod_{n}')
     save(fm.cut(find(a, 'bouncing', 'south-east')[0]), 'obstacles/murlod')
+    for dn, suf in (('south-east', ''), ('north-east', '_b')):
+        for n, im in enumerate(find(a, 'walking', dn)[:8]):
+            save(fm.cut(im), f'obstacles/murlod_walk{n}{suf}')
     print('murlod')
 
 if __name__ == '__main__':

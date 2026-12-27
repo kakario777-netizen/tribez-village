@@ -945,7 +945,12 @@ func _make_obstacle(o: Dictionary) -> void:
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
 		_add_glow(s, t)
-	_chunk_for(x, y).add_child(s)
+	if otype == "murlod":      # 돌아다니므로 땅 조각이 아니라 물체 층에
+		objects_layer.add_child(s)
+		if not murlods.has(int(o["uid"])):
+			murlods[int(o["uid"])] = {"x": x + 0.5, "y": y + 0.5, "wait": 1.5, "steps": 0, "dir": Vector2i.ZERO, "left": false, "back": false, "phase": 0.0}
+	else:
+		_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
 	_update_glow(o)
 
@@ -1297,6 +1302,53 @@ func _pet_path(a: Vector2, b: Vector2) -> bool:
 	return true
 
 
+## 머로드: 몇 칸 걷다가 멈춰 킬킬거리고 또 걸음. 쫓아내러 가면 그 자리에 섬
+var murlods: Dictionary = {}
+
+
+func _update_murlods(dt: float) -> void:
+	for uid in murlods.keys():
+		var o: Dictionary = Game.obstacles.get(uid, {})
+		var s: Sprite2D = o_sprites.get(uid)
+		if o.is_empty() or o["type"] != "murlod" or s == null:
+			murlods.erase(uid)
+			continue
+		var m: Dictionary = murlods[uid]
+		var to := Vector2(int(o["x"]) + 0.5, int(o["y"]) + 0.5)
+		var d := to - Vector2(m["x"], m["y"])
+		var fr := "obstacles/murlod_%d" % (int(Time.get_ticks_msec() / 140 + uid) % 9)
+		if d.length() > 0.02:
+			var st := d.normalized() * minf(d.length(), 0.8 * dt)
+			m["x"] += st.x; m["y"] += st.y
+			m["phase"] = float(m["phase"]) + st.length() * 9.0
+			m["left"] = (d.x - d.y) < 0; m["back"] = (d.x + d.y) < -0.01
+			fr = "obstacles/murlod_walk%d%s" % [int(m["phase"]) & 7, "_b" if m["back"] else ""]
+		elif o["state"] == "idle" and ghost.is_empty() and moving_obs != uid:
+			m["wait"] = float(m["wait"]) - dt
+			if m["wait"] <= 0.0:
+				if int(m["steps"]) <= 0:
+					m["steps"] = randi_range(3, 7)
+				var can := Game.murlod_steps(int(o["x"]), int(o["y"]))
+				if can.is_empty() or not Game.is_unlocked(int(o["x"]), int(o["y"])):
+					Game.murlod_relocate(o)
+					m["x"] = int(o["x"]) + 0.5; m["y"] = int(o["y"]) + 0.5; m["wait"] = 2.0
+				else:
+					var here := Vector2i(int(o["x"]), int(o["y"]))
+					var ahead: Vector2i = here + m["dir"]
+					var fwd: Array = can.filter(func(c): return c != here - m["dir"])      # 되돌아가는 건 막다른 곳에서만
+					var nx: Vector2i = ahead if ahead in can and randf() < 0.65 else (fwd if not fwd.is_empty() else can).pick_random()
+					m["dir"] = nx - here
+					Game.murlod_step(o, nx)
+					m["steps"] = int(m["steps"]) - 1
+					m["wait"] = randf_range(2.0, 4.5) if int(m["steps"]) <= 0 else 0.0
+		var t := Spr.tex(fr)
+		if t != null:
+			s.texture = t
+			s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
+		s.flip_h = m["left"]
+		s.position = Vector2(Data.bx(m["x"], m["y"]), Data.by(m["x"], m["y"]) + 5.0)
+
+
 func _update_pet(dt: float) -> void:
 	var lair: Dictionary = {}
 	for b in Game.buildings:
@@ -1602,7 +1654,11 @@ func _arrive_leisure(w: Dictionary) -> void:
 	var stay := 6.0 + randf() * 4.0
 	w["wait"] = stay
 	_face(w, w["look"])
-	if v == "chat":
+	if v == "treat":
+		w["wait"] = 5.6; w["back"] = false; w["visit"] = ""
+		w["drink_until"] = now + 5.0
+		w["emote"] = "smile"; w["emote_from"] = now + 4.6; w["emote_until"] = now + 6.6
+	elif v == "chat":
 		var o: Dictionary = w["friend"]
 		var ic: String = ["smile", "star", "smile", "smile"][randi() % 4]
 		w["emote"] = ic; w["emote_from"] = now + 0.3; w["emote_until"] = now + stay * 0.45
@@ -1696,7 +1752,7 @@ func _active_jobs() -> Array:
 	for o in Game.obstacles.values():
 		if o["state"] == "work" and int(o["jobWorkers"]) > 0:
 			var d := Game.odef(o)
-			out.append({"uid": int(o["uid"]), "need": int(o["jobWorkers"]), "x": int(o["x"]), "y": int(o["y"]), "w": int(d["w"]), "h": int(d["h"])})
+			out.append({"uid": int(o["uid"]), "need": int(o["jobWorkers"]), "x": int(o["x"]), "y": int(o["y"]), "w": int(d["w"]), "h": int(d["h"]), "haul": o["type"] == "cave"})
 	if not Game.explore.is_empty() and int(Game.explore["jobWorkers"]) > 0:
 		var t := Game.territory_by_id(Game.explore["tid"])
 		if not t.is_empty():
@@ -1730,7 +1786,7 @@ const STATIONS := {
 ## 일터로 보내기 (들어 옮긴 주민도 이걸로 다시 일하러 감)
 func _go_job(w: Dictionary, j: Dictionary) -> void:
 	w["at_job"] = false
-	w.erase("field"); w.erase("stand")
+	w.erase("field"); w.erase("stand"); w.erase("haul")
 	if j.get("explore", false):
 		w["spot"] = Vector2(-1, -1)
 		w["path"] = _find_path(int(w["x"]), int(w["y"]), func(gx, gy): return _near(j, gx, gy), int(j["uid"]))
@@ -1741,7 +1797,10 @@ func _go_job(w: Dictionary, j: Dictionary) -> void:
 	w["spot"] = sp
 	w["path"] = _path_to_spot(w, sp)
 	var inp := Vector2(-1, -1)
-	if j.get("field", false):      # 밭일은 밭 안에 들어가서
+	if j.get("haul", false):       # 동굴: 들락날락하며 돌을 퍼냄
+		w["field"] = j
+		w["haul"] = {"ph": "to", "t": 0.0, "n": 0}
+	elif j.get("field", false):      # 밭일은 밭 안에 들어가서
 		inp = _field_spot(j)
 	else:
 		for st in j.get("stands", []):      # 생산 건물은 마당 안 정해진 자리에서
@@ -1799,6 +1858,8 @@ func _update_walkers(dt: float) -> void:
 			for w in walkers:
 				if int(w["job"]) < 0:
 					var dd: float = abs(float(w["x"]) - j["x"]) + abs(float(w["y"]) - j["y"])
+					if j.get("haul", false) and int(w["seed"]) % 4 == 1:      # 바구니 든 그림이 없는 주민은 뒤로
+						dd += 500.0
 					if dd < bd:
 						bd = dd; best = w
 			if best.is_empty():
@@ -1808,8 +1869,11 @@ func _update_walkers(dt: float) -> void:
 			_go_job(best, j)
 			have += 1
 	# 걷기
+	var cheering := Time.get_ticks_msec() / 1000.0 < cheer_until
 	for w in walkers:
 		if w.get("carried", false):
+			continue
+		if cheering and int(w["job"]) < 0:      # 축하할 땐 멈춰 서서 박수
 			continue
 		var path: Array = w["path"]
 		if not path.is_empty():
@@ -1819,7 +1883,7 @@ func _update_walkers(dt: float) -> void:
 			var dy: float = ny - w["y"]
 			var dist := sqrt(dx * dx + dy * dy)
 			# 평소엔 아주 느긋하게, 일이 생기면 부랴부랴 달려감
-			var spd: float = w["speed"] * (3.2 if int(w["job"]) >= 0 else 0.55)
+			var spd: float = w["speed"] * (3.2 if int(w["job"]) >= 0 else (1.9 if w.get("visit", "") == "treat" else 0.55))
 			if dist < 0.04:
 				path.pop_front()
 				if path.is_empty() and int(w["job"]) >= 0:
@@ -1836,11 +1900,13 @@ func _update_walkers(dt: float) -> void:
 			continue
 		if w.has("field"):
 			if int(w["job"]) >= 0 and w["at_job"]:
-				if not w.has("stand"):
+				if w.has("haul"):
+					_step_haul(w, dt)
+				elif not w.has("stand"):
 					_step_field(w, dt)
 			else:   # 일이 끝나면 밭 밖으로 걸어 나감
 				var fj: Dictionary = w["field"]
-				w.erase("field"); w.erase("stand")
+				w.erase("field"); w.erase("stand"); w.erase("haul")
 				var outp := _spot_beside(int(fj["x"]), int(fj["y"]), int(fj["w"]), int(fj["h"]), w)
 				if outp.x >= 0.0:
 					w["path"] = [outp - Vector2(0.5, 0.5)]
@@ -1853,6 +1919,9 @@ func _update_walkers(dt: float) -> void:
 			if w["at_job"] and not w["arrived"]:
 				w["arrived"] = true
 				Game.arrive(int(w["job"]))
+			continue
+		if w.has("treat"):
+			_go_treat(w)
 			continue
 		if w["wait"] > 0:
 			w["wait"] = w["wait"] - dt
@@ -1884,12 +1953,25 @@ func _update_walkers(dt: float) -> void:
 		var fr := "idle%d" % (int(now * 6.0 + float(w["seed"]) * 2.1) % 9)
 		s.rotation = 0.0
 		s.z_index = 0
+		s.modulate.a = 1.0
+		if not w.has("haul") and w.has("pile"):
+			if is_instance_valid(w["pile"]): w["pile"].queue_free()
+			w.erase("pile")
 		if not (w["at_job"] and w.has("stand")):
 			_drop_tool(w)
 		if w.get("carried", false):
 			w["back"] = false
 			s.rotation = sin(now * 9.0) * 0.13
 			s.z_index = 60
+		elif now < cheer_until and not w.has("haul") and (int(w["job"]) < 0 or w["at_job"]):
+			w["back"] = false; w["left"] = false
+			_drop_tool(w)
+			fr = "clap%d" % [2, 3, 4, 3][int(now * 9.0 + float(w["seed"]) * 1.3) % 4]      # 벌렸다 마주치기
+		elif int(w["job"]) < 0 and now < float(w.get("drink_until", 0.0)) and w["path"].is_empty():
+			w["back"] = false
+			fr = "drink%d" % (int(now * 5.0) % 8)
+		elif w["at_job"] and w.has("haul"):
+			fr = _haul_frame(w, s, now)
 		elif w["at_job"] and w.has("stand"):
 			w["left"] = w["stand"][2]; w["back"] = false
 			var sf := int(now * 7.0 + float(w["seed"]) * 0.37) % 8
@@ -1931,8 +2013,99 @@ func _update_walkers(dt: float) -> void:
 		s.position = Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]) + 3.0)
 		if w.get("carried", false):
 			s.offset.y -= 12.0 / k
-		elif now < cheer_until:
-			s.offset.y -= absf(sin(now * 9.0 + float(w["seed"]))) * 9.0 / k
+
+
+## 동굴 일: 입구로 들어감 → 안에서 잠깐 → 돌 바구니를 안고 나옴 → 앞에 쏟음
+func _step_haul(w: Dictionary, dt: float) -> void:
+	var h: Dictionary = w["haul"]
+	var j: Dictionary = w["field"]
+	var door := Vector2(float(j["x"]) + 1.54, float(j["y"]) + 2.3)
+	var fx := int(j["x"]) + 1; var fy := int(j["y"]) + 3
+	var out := Vector2(door.x, float(j["y"]) + (3.5 if Data.walkable(Data.tile(fx, fy)) and not _blocked(fx, fy, -1) else 2.9))
+	h["t"] = float(h["t"]) - dt
+	match h["ph"]:
+		"to":
+			if _haul_move(w, out, 1.4 * dt): h["ph"] = "in"
+		"in":
+			if _haul_move(w, door, 0.9 * dt): h["ph"] = "hid"; h["t"] = 2.6
+		"hid":
+			if h["t"] <= 0.0: h["ph"] = "out"
+		"out":
+			if _haul_move(w, out, 0.7 * dt):
+				h["ph"] = "dump"; h["t"] = 1.2; h["n"] = mini(int(h["n"]) + 1, 4)
+				_haul_pile(w, out)
+		"dump":
+			if h["t"] <= 0.0: h["ph"] = "in"
+
+
+func _haul_move(w: Dictionary, to: Vector2, step: float) -> bool:
+	var d := to - Vector2(w["x"], w["y"])
+	if d.length() < 0.02:
+		return true
+	var st := d.normalized() * minf(d.length(), step)
+	w["x"] += st.x; w["y"] += st.y
+	w["left"] = (d.x - d.y) < 0
+	w["back"] = (d.x + d.y) < -0.01
+	return false
+
+
+func _haul_pile(w: Dictionary, at: Vector2) -> void:
+	if not w.has("pile") or not is_instance_valid(w["pile"]):
+		w["pile"] = Sprite2D.new()
+		objects_layer.add_child(w["pile"])
+	var t := Spr.tex("obstacles/stone")
+	if t != null:
+		_place_sprite(w["pile"], t, Vector2(Data.bx(at.x, at.y) - 19.0, Data.by(at.x, at.y) + 5.0), 14.0 + 4.0 * int(w["haul"]["n"]))
+	if cam.zoom.x >= 0.45 and _view_rect().has_point(w["pile"].position):
+		Snd.play("drop", -8.0, 0.1)
+
+
+func _haul_frame(w: Dictionary, s: Sprite2D, now: float) -> String:
+	var ph: String = w["haul"]["ph"]
+	var f := int(now * 8.0 + float(w["seed"])) % 8
+	if ph in ["in", "out", "hid"]:      # 입구 안쪽으로 갈수록 어두운 굴에 묻힘
+		s.modulate.a = 0.0 if ph == "hid" else clampf((float(w["y"]) - float(w["field"]["y"]) - 2.32) / 0.22, 0.0, 1.0)
+	if ph in ["out", "hid"]:
+		w["back"] = false
+		return ("haul%d" % (3 + f % 5)) if int(w["seed"]) % 4 != 1 else "walk%d" % f
+	if ph == "dump":
+		w["back"] = false; w["left"] = true
+		return "weed%d" % clampi(int((1.2 - float(w["haul"]["t"])) / 1.2 * 8.0), 0, 7)
+	return "walk%d" % f
+
+
+## 앞(화면 아래쪽)에 선 건물에 가리지 않는 칸인지
+func _in_sight(x: int, y: int) -> bool:
+	for k in range(1, 4):
+		for d in [Vector2i(k, k), Vector2i(k, k - 1), Vector2i(k - 1, k)]:
+			if not Game.building_at(x + d.x, y + d.y).is_empty():
+				return false
+	return true
+
+
+## 소원을 들어준 손님: 그 건물로 가서 5초쯤 마심
+func _go_treat(w: Dictionary) -> void:
+	var b := Game.building_by_uid(int(w["treat"]))
+	w.erase("treat")
+	w["wait"] = 0.0
+	if b.is_empty():
+		return
+	w["visit"] = "treat"
+	w["path"] = []
+	# 그 건물이 다른 건물에 꽉 둘러싸였으면 같은 종류의 다른 곳으로
+	for c_b in [b] + Game.buildings.filter(func(o): return o["type"] == b["type"] and int(o["level"]) >= 1 and not is_same(o, b)):
+		var d := Game.bdef(c_b)
+		var c := Vector2(int(c_b["x"]) + int(d["w"]) / 2.0, int(c_b["y"]) + int(d["h"]) / 2.0)
+		w["look"] = c
+		for r in [2.0, 2.6, 3.4]:      # 건물 가까이면서 앞 건물에 가리지 않는 칸
+			var p := _find_path(int(w["x"]), int(w["y"]), func(gx, gy): return Vector2(gx + 0.5, gy + 0.5).distance_to(c) <= r and not _blocked(gx, gy, -1) and _in_sight(gx, gy), -1)
+			if not p.is_empty():
+				w["path"] = p
+				break
+		if not w["path"].is_empty():
+			break
+	if w["path"].is_empty():
+		_arrive_leisure(w)
 
 
 ## 일터에 맞는 일하는 동작 (픽셀랩 주민 동작 10가지)
@@ -1956,7 +2129,7 @@ func _work_anim(uid: int) -> String:
 	var t: String = j.get("type", "")
 	if t in ["tree", "apple_tree", "big_tree", "stump"]:
 		return "chop"
-	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "cave", "jamboa_ruin", "airplane"]:
+	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "jamboa_ruin", "airplane"]:
 		return "pick"
 	if t in ["bush", "grass", "berry_bush"]:
 		return "weed"
@@ -2004,7 +2177,7 @@ func _sprite_top(s: Sprite2D, fallback: Vector2) -> Vector2:
 
 
 ## 퀘스트 찾기: 대상마다 위에 천천히 오르내리는 화살표
-const POINT_SEC := 14.0
+const POINT_SEC := 20.0
 var pointers: Array = []        # [{"kind": b|o|w|s, "uid", "until"}]
 
 
@@ -2956,7 +3129,9 @@ func _tap(p: Vector2) -> void:
 				if not Game.wish_ready(mb):
 					wishers.erase(int(mb["uid"]))
 					var tn := Time.get_ticks_msec() / 1000.0
-					wg["emote"] = "smile"; wg["emote_from"] = tn; wg["emote_until"] = tn + 2.5
+					wg["emote"] = "smile"; wg["emote_from"] = tn; wg["emote_until"] = tn + 2.0
+					wg["treat"] = int(mb["uid"])
+					if int(wg["job"]) < 0: wg["path"] = []
 				return
 			if not mb.is_empty():
 				hud.on_building_tap(mb)
@@ -3030,6 +3205,7 @@ func _process(delta: float) -> void:
 	if not far:
 		_update_walkers(min(delta, 0.2))
 		_update_pet(min(delta, 0.2))
+		_update_murlods(min(delta, 0.2))
 		_update_npc(min(delta, 0.2))
 		_update_anim()
 	else:

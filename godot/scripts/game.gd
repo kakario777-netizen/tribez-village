@@ -781,15 +781,61 @@ func grant_wish(b: Dictionary) -> void:
 
 
 # ---------------------------------------------------------------- 머로드 (큰 나무를 벤 뒤부터 마을에 나타남)
+## 지금 하는 퀘스트에 머로드가 필요한지
+func murlod_wanted() -> bool:
+	for qid in quest_order:
+		if not active_quests.has(qid):
+			continue
+		var q: Dictionary = Data.quest_by_id[qid]
+		for i in q["steps"].size():
+			var s: Dictionary = q["steps"][i]
+			if step_progress(q, i) < int(s["count"]) and (s["target"] == "murlod" or "clear:murlod" in str(s.get("from", "")).split("|")):
+				return true
+	return false
+
+
+## 머로드가 한 칸 옆으로 갈 수 있는 자리들
+func murlod_steps(x: int, y: int) -> Array:
+	var out: Array = []
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var c: Vector2i = Vector2i(x, y) + d
+		if is_unlocked(c.x, c.y) and Data.buildable(Data.tile(c.x, c.y)) and is_free(c.x, c.y, 1, 1):
+			out.append(c)
+	return out
+
+
+## 갇혔거나 잠긴 땅에 숨은 머로드는 열린 땅의 트인 자리로
+func murlod_relocate(o: Dictionary) -> void:
+	for tries in 200:
+		var ts: Array = Data.area_tiles(areas[randi() % areas.size()])
+		if ts.is_empty():
+			continue
+		var c: Vector2i = ts.pick_random()
+		if Data.buildable(Data.tile(c.x, c.y)) and is_free(c.x, c.y, 1, 1) and murlod_steps(c.x, c.y).size() >= 3:
+			murlod_step(o, c)
+			return
+
+
+func murlod_step(o: Dictionary, to: Vector2i) -> void:
+	_grid_o(o, 0)
+	o["x"] = to.x; o["y"] = to.y
+	_grid_o(o, int(o["uid"]))
+
+
 func _spawn_murlods() -> void:
-	if not quest_seen("q_murlods") or clock < murlod_at:
+	if not quest_seen("q_murlods"):
 		return
-	murlod_at = clock + randf_range(480.0, 900.0)
+	var need := murlod_wanted()
+	if need:                          # 퀘스트에 필요하면 조금 자주
+		murlod_at = minf(murlod_at, clock + 240.0)
+	if clock < murlod_at:
+		return
+	murlod_at = clock + (randf_range(180.0, 300.0) if need else randf_range(1500.0, 2100.0))   # 평소엔 25~35분에 한 번
 	var n := 0
 	for o in obstacles.values():
 		if o["type"] == "murlod":
 			n += 1
-	if n >= 2:
+	if n >= (2 if need else 1):
 		return
 	for tries in 200:
 		var ts: Array = Data.area_tiles(areas[randi() % areas.size()])
@@ -798,7 +844,7 @@ func _spawn_murlods() -> void:
 		var tv: Vector2i = ts[randi() % ts.size()]
 		var x := tv.x
 		var y := tv.y
-		if Data.buildable(Data.tile(x, y)) and is_free(x, y, 1, 1):
+		if Data.buildable(Data.tile(x, y)) and is_free(x, y, 1, 1) and (tries > 150 or murlod_steps(x, y).size() >= 2):
 			var o := _new_obstacle(next_uid, "murlod", x, y)
 			next_uid += 1
 			obstacles[int(o["uid"])] = o

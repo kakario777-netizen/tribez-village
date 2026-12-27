@@ -1789,5 +1789,132 @@
     "happiness": 10
    }
   ]
+ },
+ {
+  "id": "small_bed",
+  "name": "작은 화단",
+  "nameEn": "Small Flowerbed",
+  "emoji": "🌿",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 4,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#E07AA0",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 40
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 1
+    },
+    "happiness": 10
+   }
+  ]
+ },
+ {
+  "id": "torch",
+  "name": "횃불",
+  "nameEn": "Torch",
+  "emoji": "🌿",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 4,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#C0702A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 40,
+     "wood": 5
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 1
+    },
+    "happiness": 6
+   }
+  ]
+ },
+ {
+  "id": "tribe_banner",
+  "name": "부족 깃발",
+  "nameEn": "Tribe Banner",
+  "emoji": "🌿",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 5,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#C04A40",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 60,
+     "wood": 5
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 1
+    },
+    "happiness": 10
+   }
+  ]
+ },
+ {
+  "id": "log_seat",
+  "name": "통나무 의자",
+  "nameEn": "Log Seat",
+  "emoji": "🌿",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 5,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#8A4A30",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 60,
+     "wood": 10
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 1
+    },
+    "happiness": 10
+   }
+  ]
  }
 ]

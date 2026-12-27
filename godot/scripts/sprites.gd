@@ -44,6 +44,8 @@ func building(id: String, level: int, constructing: bool = false) -> Texture2D:
 	if constructing:
 		var c := tex("buildings/%s_build" % id)
 		return c if c != null else tex("buildings/construction")
+	if id == "patch":            # 밭은 레벨과 상관없이 빈 밭 그림 (상점·옮기기·업그레이드 칸)
+		return tex("buildings/patch_empty")
 	var t := tex("buildings/%s_%d" % [id, level])
 	if t == null:
 		t = tex("buildings/" + id)

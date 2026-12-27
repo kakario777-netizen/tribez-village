@@ -108,6 +108,10 @@ func _ready() -> void:
 	_rebuild_objects()
 	Game.building_added.connect(_on_building_added)
 	Game.building_moved.connect(_on_building_moved)
+	Game.building_removed.connect(func(uid):
+		if b_sprites.has(uid):
+			b_sprites[uid].queue_free()
+			b_sprites.erase(uid))
 	Game.reward_fx.connect(_on_reward_fx)
 	Game.obstacle_removed.connect(_on_obstacle_removed)
 	Game.obstacle_changed.connect(_on_obstacle_changed)
@@ -228,12 +232,13 @@ func view_is_open(x: int, y: int) -> bool:
 func _land_mask() -> ImageTexture:
 	var nn := Data.n
 	var bytes := PackedByteArray()
-	bytes.resize(nn * nn)
+	bytes.resize(nn * nn * 2)
 	for y in nn:
 		var row: String = Data.map_rows[y] if y < Data.map_rows.size() else ""
 		for x in nn:
-			bytes[y * nn + x] = 0 if (x >= row.length() or row[x] == "~") else 255
-	var img := Image.create_from_data(nn, nn, false, Image.FORMAT_L8, bytes)
+			bytes[(y * nn + x) * 2] = 0 if (x >= row.length() or row[x] == "~") else 255
+			bytes[(y * nn + x) * 2 + 1] = 255 if (x < row.length() and row[x] == "^") else 0      # 바위
+	var img := Image.create_from_data(nn, nn, false, Image.FORMAT_RG8, bytes)
 	img.resize(nn / 2, nn / 2, Image.INTERPOLATE_BILINEAR)
 	img.resize(nn, nn, Image.INTERPOLATE_CUBIC)
 	return ImageTexture.create_from_image(img)
@@ -276,48 +281,40 @@ func _build_decals() -> void:
 	_scatter_flora(quad)
 
 
-## 원작처럼 빈 땅을 채움: 풀밭엔 들꽃, 숲 바닥엔 버섯을 칸마다 흩뿌림 (그림은 그대로, 크기만 칸에 맞춤)
+## 빈 땅 꾸미기: 들꽃·버섯을 3칸(숲은 4칸)에 하나꼴로 띄엄띄엄 (뭉쳐 피면 어수선함)
 func _scatter_flora(quad: Mesh) -> void:
-	var specs := [["deco/flowers_1", ",", 0.16, 0.45], ["deco/flowers_2", ",", 0.16, 0.45], ["deco/flowers_3", ",", 0.14, 0.45],
-		["deco/mushrooms", "f", 0.22, 0.5], ["deco/flowers_2", "f", 0.08, 0.42]]
-	for si in specs.size():
-		var sp: Array = specs[si]
-		var t: Texture2D = Spr.tex(sp[0])
-		if t == null:
+	var kinds := [["deco/flowers_1", 0.44], ["deco/flowers_2", 0.44], ["deco/flowers_3", 0.44], ["deco/mushrooms", 0.46]]
+	var pts: Array = [[], [], [], []]
+	for by in Data.n / 3:
+		for bx in Data.n / 3:
+			var x := bx * 3 + int(_h01(bx, by, 41) * 2.0)      # 옆 묶음과 딱 붙지 않게 3칸 중 앞 2칸에서 고름
+			var y := by * 3 + int(_h01(bx, by, 42) * 2.0)
+			var c := Data.tile(x, y)
+			var r := _h01(bx, by, 43)
+			var k := -1
+			if c == "," and r < 0.42:
+				k = int(_h01(bx / 3, by / 3, 44) * 3.0) % 3 if _h01(bx, by, 45) < 0.6 else int(_h01(bx, by, 46) * 3.0) % 3
+			elif c == "f" and r < 0.3:
+				k = 3
+			if k >= 0:
+				pts[k].append(Vector3(Data.bx(x + 0.5, y + 0.5) + (_h01(x, y, 60) - 0.5) * 26.0, Data.by(x + 0.5, y + 0.5) + (_h01(x, y, 80) - 0.5) * 12.0, 0.85 + 0.25 * _h01(x, y, 90)))
+	for k in 4:
+		var t: Texture2D = Spr.tex(kinds[k][0])
+		if t == null or pts[k].is_empty():
 			continue
-		var w: float = Data.T * float(sp[3])
+		var w: float = Data.T * float(kinds[k][1])
 		var h: float = w * t.get_height() / t.get_width()
-		var pts: Array = []
-		for y in Data.n:
-			for x in Data.n:
-				if Data.tile(x, y) != sp[1] or _h01(x, y, 40 + si) > float(sp[2]) * _clump(x, y, si):
-					continue
-				var jx := (_h01(x, y, 60 + si) - 0.5) * Data.T * 0.7
-				var jy := (_h01(x, y, 80 + si) - 0.5) * Data.T * 0.7
-				var k := 0.8 + 0.4 * _h01(x, y, 90 + si)
-				pts.append(Vector3(Data.bx(x + 0.5, y + 0.5) + jx, Data.by(x + 0.5, y + 0.5) + jy, k))
-		if pts.is_empty():
-			continue
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_2D
 		mm.mesh = quad
-		mm.instance_count = pts.size()
-		for i in pts.size():
-			var v: Vector3 = pts[i]
+		mm.instance_count = pts[k].size()
+		for i in pts[k].size():
+			var v: Vector3 = pts[k][i]
 			mm.set_instance_transform_2d(i, Transform2D(Vector2(w * v.z, 0), Vector2(0, h * v.z), Vector2(v.x, v.y)))
 		var mmi := MultiMeshInstance2D.new()
 		mmi.multimesh = mm
 		mmi.texture = t
 		decal_layer.add_child(mmi)
-
-
-## 꽃이 모여 피게 하는 값 (0 = 거의 없음, 3 = 꽃밭)
-func _clump(x: int, y: int, k: int) -> float:
-	var fx := x / 5.0; var fy := y / 5.0
-	var ix := int(floor(fx)); var iy := int(floor(fy))
-	var u := smoothstep(0.0, 1.0, fx - ix); var v := smoothstep(0.0, 1.0, fy - iy)
-	var a := lerpf(lerpf(_h01(ix, iy, 140 + k % 3), _h01(ix + 1, iy, 140 + k % 3), u), lerpf(_h01(ix, iy + 1, 140 + k % 3), _h01(ix + 1, iy + 1, 140 + k % 3), u), v)
-	return 3.2 * smoothstep(0.52, 0.8, a) + 0.12
 
 
 ## 바위(^) 지형: 아래쪽 끝은 절벽 면, 옆은 바위 덩어리, 안쪽은 바위 바닥 + 가끔 바위 무더기
@@ -842,6 +839,8 @@ func _make_building(b: Dictionary) -> void:
 	_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
+	if b["type"] == "tribe_banner" and life != null:   # 깃발은 바람에 살랑살랑
+		s.material = life.flutter
 	b_sprites[int(b["uid"])] = s
 
 
@@ -1370,18 +1369,26 @@ var npc: Dictionary = {}
 
 
 func _update_npc(dt: float) -> void:
-	var zs: Array = Game.npc_zones()
-	if zs.is_empty():
-		return
-	var z: Rect2i = zs[0]
+	var z := Rect2i(int(Game.npc_home.x) - 1, int(Game.npc_home.y) - 1, 3, 3)      # 옮겨 둔 자리 둘레
+	if Game.npc_home.x < 0.0:
+		z = Game.npc_zones()[0]
 	if npc.is_empty():
 		var s := Sprite2D.new()
 		s.centered = false
 		objects_layer.add_child(s)
 		npc = {"x": z.position.x + 2.5, "y": z.position.y + 2.5, "tx": -1.0, "ty": -1.0, "wait": 1.0, "left": false,
 			"back": false, "phase": 0.0, "mode": "idle", "sprite": s}
+		if Game.npc_home.x >= 0.0:
+			npc["x"] = Game.npc_home.x; npc["y"] = Game.npc_home.y
+	var lifted: bool = npc.get("carried", false)
+	if not lifted and _blocked(int(npc["x"]), int(npc["y"]), -1):      # 서 있던 자리에 건물이 생기면 비켜섬
+		var fp := _free_near(int(npc["x"]), int(npc["y"]))
+		if fp.x >= 0.0:
+			npc["x"] = fp.x; npc["y"] = fp.y; npc["tx"] = -1.0
 	var now := Time.get_ticks_msec() / 1000.0
-	if npc["tx"] >= 0.0:
+	if lifted:
+		npc["tx"] = -1.0; npc["mode"] = "wave"
+	elif npc["tx"] >= 0.0:
 		var dx: float = npc["tx"] - npc["x"]
 		var dy: float = npc["ty"] - npc["y"]
 		var d := sqrt(dx * dx + dy * dy)
@@ -1401,7 +1408,7 @@ func _update_npc(dt: float) -> void:
 			for k in 10:
 				var tx := randf_range(z.position.x + 0.6, z.end.x - 0.6)
 				var ty := randf_range(z.position.y + 0.6, z.end.y - 0.6)
-				if Data.walkable(Data.tile(int(tx), int(ty))) and Game.obstacle_at(int(tx), int(ty)).is_empty():
+				if _can_stand(int(tx), int(ty)):
 					npc["tx"] = tx; npc["ty"] = ty
 					break
 			npc["wait"] = 2.0
@@ -1433,6 +1440,10 @@ func _update_npc(dt: float) -> void:
 	s.scale = Vector2(k, k)
 	s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 	s.position = Vector2(Data.bx(float(npc["x"]), float(npc["y"])), Data.by(float(npc["x"]), float(npc["y"])))
+	s.rotation = sin(now * 9.0) * 0.13 if lifted else 0.0
+	s.z_index = 60 if lifted else 0
+	if lifted:
+		s.offset.y -= 12.0 / k
 
 
 ## 밭 안의 일할 자리: 앞쪽 절반(작물 앞에 서 보이게)에서 이랑 하나
@@ -1443,6 +1454,27 @@ func _field_spot(j: Dictionary) -> Vector2:
 		if p.x + p.y >= (w + h) * 0.5 + 0.1:
 			return p + Vector2(j["x"], j["y"])
 	return Vector2(float(j["x"]) + w * 0.62, float(j["y"]) + h * 0.62)
+
+
+## 일할 때 앞에 놓는 물건 (장작 받침·돌)
+func _hold_tool(w: Dictionary) -> void:
+	var st: Array = w["stand"]
+	if st[3] == "" or (w.has("tool") and is_instance_valid(w["tool"])):
+		return
+	var t := Spr.tex(st[3])
+	if t == null:
+		return
+	var ts := Sprite2D.new()
+	_place_sprite(ts, t, Vector2(Data.bx(w["x"], w["y"]) + (-17.0 if st[2] else 17.0), Data.by(w["x"], w["y"]) + 5.0), st[4])
+	objects_layer.add_child(ts)
+	w["tool"] = ts
+
+
+func _drop_tool(w: Dictionary) -> void:
+	if w.has("tool"):
+		if is_instance_valid(w["tool"]):
+			w["tool"].queue_free()
+		w.erase("tool")
 
 
 ## 밭일: 한자리에서 몇 번 괭이질하고 옆 이랑으로 조금 옮겨 감
@@ -1519,7 +1551,7 @@ func _free_near(x: int, y: int) -> Vector2:
 	return Vector2(-1, -1)
 
 
-const LEISURE := {"bonfire": "smile", "bench": "smile", "flowerbed": "smile", "pretty_bush": "smile", "cauldron": "food", "cafeteria": "food", "ancient_bar": "food", "theater": "star", "trading_post": "coin"}
+const LEISURE := {"bonfire": "smile", "bench": "smile", "flowerbed": "smile", "pretty_bush": "smile", "cauldron": "smile", "cafeteria": "smile", "ancient_bar": "smile", "theater": "star", "trading_post": "coin"}
 
 
 ## 쉬는 주민: 모닥불·주점 같은 곳에 놀러 가거나, 다른 주민에게 가서 수다
@@ -1572,7 +1604,7 @@ func _arrive_leisure(w: Dictionary) -> void:
 	_face(w, w["look"])
 	if v == "chat":
 		var o: Dictionary = w["friend"]
-		var ic: String = ["smile", "food", "star", "smile"][randi() % 4]
+		var ic: String = ["smile", "star", "smile", "smile"][randi() % 4]
 		w["emote"] = ic; w["emote_from"] = now + 0.3; w["emote_until"] = now + stay * 0.45
 		if int(o["job"]) < 0 and o["path"].is_empty():
 			_face(o, Vector2(w["x"], w["y"]))
@@ -1604,8 +1636,6 @@ func _new_walker(x: float, y: float, seed: int) -> Dictionary:
 
 
 func _blocked(x: int, y: int, except: int) -> bool:
-	if life != null and life.solid(x, y):   # 꽃밭·통나무 의자는 밟지 않고 돌아감
-		return true
 	var b := Game.building_at(x, y)
 	if not b.is_empty() and int(b["uid"]) != except:
 		return true
@@ -1662,7 +1692,7 @@ func _active_jobs() -> Array:
 		if b["state"] in ["construct", "upgrade", "deal"] and int(b["jobWorkers"]) > 0:
 			var d := Game.bdef(b)
 			out.append({"uid": int(b["uid"]), "need": int(b["jobWorkers"]), "x": int(b["x"]), "y": int(b["y"]), "w": int(d["w"]), "h": int(d["h"]),
-				"field": b["type"] == "patch" and b["state"] == "deal"})
+				"field": b["type"] == "patch" and b["state"] == "deal", "stands": STATIONS.get(b["type"], []) if b["state"] == "deal" else []})
 	for o in Game.obstacles.values():
 		if o["state"] == "work" and int(o["jobWorkers"]) > 0:
 			var d := Game.odef(o)
@@ -1687,6 +1717,53 @@ func _near(j: Dictionary, x: int, y: int) -> bool:
 	return x >= j["x"] - 1 and x <= j["x"] + j["w"] and y >= j["y"] + j["h"] - 1 and y <= j["y"] + j["h"] and not inside
 
 
+## 생산 건물 안에서 일하는 자리: [칸 x, 칸 y, 왼쪽 보기, 앞에 놓는 물건, 물건 폭]. 두 번째 일꾼은 다음 자리
+const STATIONS := {
+	"forester": [[1.22, 1.72, false, "deco/chopblock", 23.0], [1.86, 1.12, true, "deco/chopblock", 23.0]],
+	"quarry": [[1.55, 2.4, false, "obstacles/stone", 26.0], [2.0, 2.7, true, "obstacles/stone", 26.0]],
+	"lumber_mill": [[1.75, 2.55, true, "", 0.0], [2.5, 2.3, true, "deco/chopblock", 23.0]],
+	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
+	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
+	"chicken_lair": [[1.0, 1.72, false, "", 0.0], [1.74, 1.06, true, "", 0.0]]}
+
+
+## 일터로 보내기 (들어 옮긴 주민도 이걸로 다시 일하러 감)
+func _go_job(w: Dictionary, j: Dictionary) -> void:
+	w["at_job"] = false
+	w.erase("field"); w.erase("stand")
+	if j.get("explore", false):
+		w["spot"] = Vector2(-1, -1)
+		w["path"] = _find_path(int(w["x"]), int(w["y"]), func(gx, gy): return _near(j, gx, gy), int(j["uid"]))
+		if w["path"].is_empty():
+			w["at_job"] = true
+		return
+	var sp := _spot_beside(int(j["x"]), int(j["y"]), int(j["w"]), int(j["h"]), w)
+	w["spot"] = sp
+	w["path"] = _path_to_spot(w, sp)
+	var inp := Vector2(-1, -1)
+	if j.get("field", false):      # 밭일은 밭 안에 들어가서
+		inp = _field_spot(j)
+	else:
+		for st in j.get("stands", []):      # 생산 건물은 마당 안 정해진 자리에서
+			var taken := false
+			for o in walkers:
+				taken = taken or (not is_same(o, w) and int(o["job"]) == int(j["uid"]) and o.get("stand", []) == st)
+			if not taken:
+				inp = Vector2(float(j["x"]) + st[0], float(j["y"]) + st[1])
+				w["stand"] = st
+				break
+	if inp.x >= 0.0:
+		w["field"] = j
+		if w["path"].is_empty():
+			w["x"] = inp.x; w["y"] = inp.y
+		else:
+			w["path"].append(inp - Vector2(0.5, 0.5))
+	elif w["path"].is_empty() and sp.x >= 0.0:   # 길이 막혔으면 일터 옆 빈자리로 옮겨 바로 시작
+		w["x"] = sp.x; w["y"] = sp.y
+	if w["path"].is_empty():
+		w["at_job"] = true
+
+
 func _update_walkers(dt: float) -> void:
 	if Game.areas.is_empty():
 		return
@@ -1702,6 +1779,7 @@ func _update_walkers(dt: float) -> void:
 	while walkers.size() > want:
 		var w: Dictionary = walkers.pop_back()
 		w["sprite"].queue_free()
+		_drop_tool(w)
 	# 일 배정
 	var jobs := _active_jobs()
 	var ids := {}
@@ -1727,30 +1805,12 @@ func _update_walkers(dt: float) -> void:
 				break
 			best["job"] = j["uid"]; best["at_job"] = false; best["arrived"] = false; best["visit"] = ""
 			best["emote_until"] = 0.0
-			var jj: Dictionary = j
-			if j.get("explore", false):
-				best["spot"] = Vector2(-1, -1)
-				best["path"] = _find_path(int(best["x"]), int(best["y"]), func(gx, gy): return _near(jj, gx, gy), int(j["uid"]))
-				if best["path"].is_empty():
-					best["at_job"] = true
-			else:
-				var sp := _spot_beside(int(j["x"]), int(j["y"]), int(j["w"]), int(j["h"]), best)
-				best["spot"] = sp
-				best["path"] = _path_to_spot(best, sp)
-				if j.get("field", false):      # 밭일은 밭 안에 들어가서
-					var inp := _field_spot(j)
-					best["field"] = j
-					if best["path"].is_empty():
-						best["x"] = inp.x; best["y"] = inp.y
-					else:
-						best["path"].append(inp - Vector2(0.5, 0.5))
-				if best["path"].is_empty():   # 길이 막혔으면 일터 옆 빈자리로 옮겨 바로 시작
-					if sp.x >= 0.0 and not j.get("field", false):
-						best["x"] = sp.x; best["y"] = sp.y
-					best["at_job"] = true
+			_go_job(best, j)
 			have += 1
 	# 걷기
 	for w in walkers:
+		if w.get("carried", false):
+			continue
 		var path: Array = w["path"]
 		if not path.is_empty():
 			var nx: float = path[0].x + 0.5
@@ -1776,10 +1836,11 @@ func _update_walkers(dt: float) -> void:
 			continue
 		if w.has("field"):
 			if int(w["job"]) >= 0 and w["at_job"]:
-				_step_field(w, dt)
+				if not w.has("stand"):
+					_step_field(w, dt)
 			else:   # 일이 끝나면 밭 밖으로 걸어 나감
 				var fj: Dictionary = w["field"]
-				w.erase("field")
+				w.erase("field"); w.erase("stand")
 				var outp := _spot_beside(int(fj["x"]), int(fj["y"]), int(fj["w"]), int(fj["h"]), w)
 				if outp.x >= 0.0:
 					w["path"] = [outp - Vector2(0.5, 0.5)]
@@ -1821,7 +1882,23 @@ func _update_walkers(dt: float) -> void:
 		var s: Sprite2D = w["sprite"]
 		var look: int = int(w["seed"]) % 4
 		var fr := "idle%d" % (int(now * 6.0 + float(w["seed"]) * 2.1) % 9)
-		if w["at_job"] and w.has("field"):
+		s.rotation = 0.0
+		s.z_index = 0
+		if not (w["at_job"] and w.has("stand")):
+			_drop_tool(w)
+		if w.get("carried", false):
+			w["back"] = false
+			s.rotation = sin(now * 9.0) * 0.13
+			s.z_index = 60
+		elif w["at_job"] and w.has("stand"):
+			w["left"] = w["stand"][2]; w["back"] = false
+			var sf := int(now * 7.0 + float(w["seed"]) * 0.37) % 8
+			fr = "%s%d" % [_work_anim(int(w["job"])), sf]
+			if sf == 0 and int(w.get("lastf", 0)) == 7:
+				_work_sfx(w)
+			w["lastf"] = sf
+			_hold_tool(w)
+		elif w["at_job"] and w.has("field"):
 			if w.get("fgo", false):
 				fr = "walk%d" % (int(now * 7.0) % 8)
 			else:
@@ -1852,7 +1929,9 @@ func _update_walkers(dt: float) -> void:
 		s.flip_h = w["left"]
 		s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 		s.position = Vector2(Data.bx(w["x"], w["y"]), Data.by(w["x"], w["y"]) + 3.0)
-		if now < cheer_until:
+		if w.get("carried", false):
+			s.offset.y -= 12.0 / k
+		elif now < cheer_until:
 			s.offset.y -= absf(sin(now * 9.0 + float(w["seed"]))) * 9.0 / k
 
 
@@ -1866,12 +1945,12 @@ func _work_anim(uid: int) -> String:
 			return "hammer"
 		match String(b["type"]):
 			"patch": return "hoe"
-			"forester": return "water"
+			"forester": return "chop"
 			"ancient_bar": return "pour"
 			"quarry": return "pick"
 			"chicken_lair": return "feed"
 			"lumber_mill": return "chop"
-			"trading_post": return "pour"
+			"trading_post": return "feed"
 		return "hammer"
 	var j := Game.job_by_uid(uid)
 	var t: String = j.get("type", "")
@@ -1900,7 +1979,7 @@ func _work_sfx(w: Dictionary) -> void:
 		return
 	var snd := "rustle"
 	if j.has("state") and Game.building_by_uid(int(w["job"])).size() > 0:
-		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else "rustle"
+		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else {"forester": "chop", "lumber_mill": "chop", "quarry": "mine"}.get(j["type"], "rustle")
 	elif int(w["job"]) == Game.EXPLORE_UID:
 		snd = "step"
 	elif j.has("type"):
@@ -1924,33 +2003,91 @@ func _sprite_top(s: Sprite2D, fallback: Vector2) -> Vector2:
 	return Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y * 0.12)
 
 
-## 퀘스트 찾기: 대상 위에 통통 튀는 화살표 (몇 초)
-var pointer := {}
+## 퀘스트 찾기: 대상마다 위에 천천히 오르내리는 화살표
+const POINT_SEC := 14.0
+var pointers: Array = []        # [{"kind": b|o|w|s, "uid", "until"}]
 
 
 func point_at(kind: String, uid: int) -> void:
-	pointer = {"kind": kind, "uid": uid, "until": Time.get_ticks_msec() / 1000.0 + 6.0}
+	show_targets([[kind, uid]])
+
+
+## 대상들에 화살표를 띄우고, 다 보이면 한가운데로·아니면 가장 가까운 것으로 화면을 옮김. list: [[종류, 번호], …]
+func show_targets(list: Array) -> void:
+	pointers.clear()
+	var until := Time.get_ticks_msec() / 1000.0 + POINT_SEC
+	var box := Rect2(); var near := Vector2.ZERO; var nd := 1e12
+	for it in list:
+		pointers.append({"kind": it[0], "uid": it[1], "until": until})
+		var p := _target_pos(it[0], it[1])
+		if p == Vector2.INF:
+			continue
+		box = Rect2(p, Vector2.ZERO) if nd > 1e11 else box.expand(p)
+		var d := p.distance_squared_to(cam.position)
+		if d < nd:
+			nd = d; near = p
+	if nd > 1e11:
+		return
+	var v := _view_rect().size
+	cam.position = box.get_center() if box.size.x < v.x * 0.6 and box.size.y < v.y * 0.5 else near
+	_clamp_camera()
+
+
+## 화살표가 가리킬 자리 (그림 위 가운데)
+func _target_pos(kind: String, uid: Variant) -> Vector2:
+	if kind == "w":
+		var b := Game.building_by_uid(int(uid))
+		var w := _wisher(b) if not b.is_empty() and Game.wish_ready(b) else {}
+		return w["sprite"].position + Vector2(0, -44) if not w.is_empty() else Vector2.INF
+	if kind == "s":
+		var sg: Sprite2D = sign_sprites.get(uid)
+		return sg.position + Vector2(0, -44) if sg != null and is_instance_valid(sg) else Vector2.INF
+	var s: Sprite2D = (b_sprites if kind == "b" else o_sprites).get(int(uid))
+	if s == null or not is_instance_valid(s):
+		return Vector2.INF
+	var r := _sprite_rect(s)
+	return Vector2(r.position.x + r.size.x * 0.5, r.position.y + 2.0)
 
 
 func _draw_pointer(c: CanvasItem, now: float) -> void:
-	if pointer.is_empty():
-		return
-	if now > float(pointer["until"]):
-		pointer = {}
-		return
-	var s: Sprite2D = (b_sprites if pointer["kind"] == "b" else o_sprites).get(int(pointer["uid"]))
-	if s == null or not is_instance_valid(s):
-		return
-	var r := _sprite_rect(s)
-	var at := Vector2(r.position.x + r.size.x * 0.5, r.position.y + 2.0)
 	var t := Spr.tex("ui/s_down")
-	if t == null:
-		return
-	_scl(c, at)
-	var bounce: float = abs(sin(now * 6.0)) * 14.0
-	var sz := 44.0
-	c.draw_texture_rect(t, Rect2(at.x - sz / 2, at.y - sz - 6 - bounce, sz, sz), false)
-	_unscl(c)
+	for i in range(pointers.size() - 1, -1, -1):
+		var p: Dictionary = pointers[i]
+		var left := float(p["until"]) - now
+		var at := _target_pos(p["kind"], p["uid"])
+		if left <= 0.0 or at == Vector2.INF:
+			pointers.remove_at(i)
+			continue
+		for mt in mark_taps:            # 말풍선이 떠 있으면 가리지 않게 그 위로
+			if p["kind"] in ["b", "w"] and int(mt[1]) == int(p["uid"]) and mt[2] == (p["kind"] == "w"):
+				at = Vector2((mt[0] as Rect2).get_center().x, (mt[0] as Rect2).position.y)
+		_scl(c, at)
+		var bounce := (0.5 - 0.5 * cos(now * 3.2)) * 13.0      # 2초에 한 번쯤 부드럽게
+		var sz := 44.0
+		c.draw_texture_rect(t, Rect2(at.x - sz / 2, at.y - sz - 4 - bounce, sz, sz), false, Color(1, 1, 1, minf(1.0, left)))
+		_unscl(c)
+
+
+## 소원 있는 손님: 그 건물에서 가까운 한가한 주민이 맡음 (소원을 들어줄 때까지 같은 사람)
+var wishers: Dictionary = {}
+
+
+func _wisher(b: Dictionary) -> Dictionary:
+	var uid := int(b["uid"])
+	if wishers.has(uid) and walkers.any(func(w): return is_same(w, wishers[uid])):
+		return wishers[uid]
+	wishers.erase(uid)
+	var best: Dictionary = {}
+	var bd := 1e9
+	for w in walkers:
+		if wishers.values().any(func(o): return is_same(o, w)):
+			continue
+		var d := absf(float(w["x"]) - float(b["x"])) + absf(float(w["y"]) - float(b["y"])) + (1000.0 if int(w["job"]) >= 0 else 0.0)
+		if d < bd:
+			bd = d; best = w
+	if not best.is_empty():
+		wishers[uid] = best
+	return best
 
 
 var debug_grid := false   # 화면 확인용(--ui=grid): 건물·장애물 자리 마름모 테두리
@@ -1975,11 +2112,14 @@ func draw_overlay(c: CanvasItem) -> void:
 			_draw_foot(c, int(o["x"]), int(o["y"]), int(od.get("w", 1)), int(od.get("h", 1)), Color(1, 0.9, 0, 0.9))
 	var view := _view_rect().grow(120)
 	var now := Time.get_ticks_msec() / 1000.0
-	_draw_pointer(c, now)
 	var marks: Array = []
 	for b in Game.buildings:
 		var d := Game.bdef(b)
 		var top := _sprite_top(b_sprites.get(int(b["uid"])), _top_of(int(b["x"]), int(b["y"]), int(d["w"]), int(d["h"])))
+		if Game.wish_ready(b):         # 소원은 건물이 아니라 그 손님 머리 위에
+			var ws := _wisher(b)
+			if not ws.is_empty() and view.has_point(ws["sprite"].position):
+				marks.append([ws["sprite"].position + Vector2(0, -42 - (12 if ws.get("carried", false) else 0)), "bubble", "ui/icon_food", b, "wish"])
 		if not view.has_point(top):
 			continue
 		match b["state"]:
@@ -1988,9 +2128,7 @@ func draw_overlay(c: CanvasItem) -> void:
 			"ready":
 				marks.append([top, "bubble", _deal_icon(Game.current_deal(b)), b])
 			_:
-				if Game.wish_ready(b):
-					marks.append([top, "bubble", "ui/icon_food", b])
-				elif Game.tax_ready(b):
+				if Game.tax_ready(b):
 					marks.append([top, "bubble", "ui/icon_coin", b])
 	for o in Game.obstacles.values():
 		if o["state"] != "work":
@@ -2024,11 +2162,13 @@ func draw_overlay(c: CanvasItem) -> void:
 			_draw_progress(c, at, float(mk[2]["jobStart"]), float(mk[2]["jobEnd"]))
 		else:
 			_draw_bubble(c, at, mk[2], now)
-			mark_taps.append([Rect2(at.x - sz.x / 2.0, at.y - sz.y, sz.x, sz.y).grow(5.0 * k), int(mk[3]["uid"])])
+			mark_taps.append([Rect2(at.x - sz.x / 2.0, at.y - sz.y, sz.x, sz.y).grow(5.0 * k), int(mk[3]["uid"]), mk.size() > 4])
 	_draw_territory_signs(c, view)
 	_draw_floaters(c, now)
 	if not ghost.is_empty():
 		_draw_ghost(c)
+	else:
+		_draw_pointer(c, now)
 	_draw_hold(c)
 
 
@@ -2380,8 +2520,35 @@ func confirm_ghost() -> bool:
 			return true
 		return false
 	if Game.build(ghost, ghost_pos.x, ghost_pos.y):
-		cancel_ghost()
+		if ghost.get("category", "") == "decor" and Game.build_block(ghost) == "" and _next_ghost():
+			_fade_others()          # 장식은 X 를 누를 때까지 이어서 지음
+		else:
+			cancel_ghost()
 		return true
+	return false
+
+
+## 방금 지은 자리 다음 칸: 놓던 방향으로 이어지게, 막혔으면 가장 가까운 빈칸
+var ghost_dir := Vector2i(1, 0)
+var ghost_last := Vector2i(-999, -999)
+
+
+func _next_ghost() -> bool:
+	var at := ghost_pos
+	var step := at - ghost_last
+	if absi(step.x) + absi(step.y) == 1:
+		ghost_dir = step
+	ghost_last = at
+	for d in [ghost_dir, Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
+		if Game.can_place(ghost, at.x + d.x, at.y + d.y):
+			ghost_pos = at + d
+			return true
+	for r in range(1, 9):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) == r and Game.can_place(ghost, at.x + dx, at.y + dy):
+					ghost_pos = at + Vector2i(dx, dy)
+					return true
 	return false
 
 
@@ -2581,7 +2748,8 @@ func _press(p: Vector2) -> void:
 	dragging_ghost = false
 	hold_uid = -1
 	hold_t = 0.0
-	if ghost.is_empty() and not hud.input_blocked():
+	hold_person = _person_under(p) if ghost.is_empty() and not hud.input_blocked() and not multi else {}
+	if hold_person.is_empty() and ghost.is_empty() and not hud.input_blocked():
 		var hb := _building_under(p)
 		if not hb.is_empty():
 			hold_uid = int(hb["uid"])
@@ -2596,7 +2764,77 @@ func _press(p: Vector2) -> void:
 			grab = t - ghost_pos
 
 
+# ---------------------------------------------------------------- 주민·오로라 들어 옮기기 (꾹 누르면 들림, 놓으면 그 자리에)
+const LIFT_SEC := 0.38
+var hold_person: Dictionary = {}
+var carry: Dictionary = {}
+var carry_from := Vector2.ZERO
+var carry_p := Vector2.ZERO
+
+
+func _person_under(p: Vector2) -> Dictionary:
+	if not objects_layer.visible or cam.zoom.x < 0.45:
+		return {}
+	var wp := screen_to_world(p)
+	var best: Dictionary = {}
+	var by := -1e9
+	for w in walkers + ([npc] if not npc.is_empty() else []):
+		var s: Sprite2D = w["sprite"]
+		if is_instance_valid(s) and Rect2(s.position.x - 14, s.position.y - 42, 28, 46).has_point(wp) and s.position.y > by:
+			by = s.position.y; best = w
+	return best
+
+
+func _lift(who: Dictionary) -> void:
+	carry = who
+	carry_from = Vector2(who["x"], who["y"])
+	who["carried"] = true
+	pointers.clear()
+	Snd.play("pop")
+
+
+func _carry_to(p: Vector2) -> void:
+	var t := Data.to_tile(screen_to_world(p) + Vector2(0, 22))      # 손가락이 몸통을 잡은 느낌으로 발은 조금 아래
+	carry["x"] = t.x; carry["y"] = t.y
+
+
+func _can_stand(x: int, y: int) -> bool:
+	return Game.is_unlocked(x, y) and Data.walkable(Data.tile(x, y)) and not _blocked(x, y, -1)
+
+
+func _put_down() -> void:
+	var w := carry
+	carry = {}
+	w["carried"] = false
+	var x := int(floor(w["x"])); var y := int(floor(w["y"]))
+	if not _can_stand(x, y):           # 물·건물 위나 잠긴 땅이면 가까운 빈칸, 그것도 없으면 원래 자리
+		var f := _free_near(x, y)
+		if f.x < 0.0 or not Game.is_unlocked(int(f.x), int(f.y)):
+			f = carry_from
+		w["x"] = f.x; w["y"] = f.y
+	Snd.play("drop")
+	var now := Time.get_ticks_msec() / 1000.0
+	if is_same(w, npc):
+		Game.npc_home = Vector2(w["x"], w["y"])
+		w["tx"] = -1.0; w["wait"] = 4.0; w["mode"] = "wave"
+		return
+	w["path"] = []
+	w.erase("fgo")
+	w["visit"] = ""
+	if int(w["job"]) >= 0:
+		for j in _active_jobs():
+			if int(j["uid"]) == int(w["job"]):
+				_go_job(w, j)
+				return
+	w["wait"] = 4.0
+	w["emote"] = "smile"; w["emote_from"] = now; w["emote_until"] = now + 2.0
+
+
 func _drag(p: Vector2, rel: Vector2) -> void:
+	if not carry.is_empty():
+		_carry_to(p)
+		carry_p = p
+		return
 	# 가만히 꾹 누르는 중(손가락 떨림)엔 화면이 움직이지 않게: 일정 거리 이상 끌어야 화면 이동 시작
 	var slop := TAP_SLOP * (2.0 if hold_uid >= 0 and hold_t >= HOLD_START else 1.0)
 	if not press_moved and p.distance_to(press_pos) > slop:
@@ -2626,6 +2864,30 @@ func _building_under(p: Vector2) -> Dictionary:
 
 ## 꾹 누르기 게이지 (원작처럼 동그라미가 차면 옮기기 시작)
 func _update_hold(delta: float) -> void:
+	if not carry.is_empty():
+		if not mouse_down or multi:
+			_put_down()
+			return
+		# 화면 가장자리로 끌면 그쪽으로 화면이 따라감
+		var vs := get_viewport().get_visible_rect().size
+		var mv := Vector2(float(carry_p.x > vs.x - 90.0) - float(carry_p.x < 90.0), float(carry_p.y > vs.y - 70.0) - float(carry_p.y < 70.0))
+		if mv != Vector2.ZERO:
+			cam.position += mv * delta * 420.0 / cam.zoom.x
+			_clamp_camera()
+			_carry_to(carry_p)
+		return
+	if not hold_person.is_empty():
+		if not mouse_down or press_moved or multi:
+			hold_person = {}
+			return
+		hold_t += delta
+		if hold_t >= LIFT_SEC:
+			_lift(hold_person)
+			hold_person = {}
+			press_moved = true          # 손을 떼도 탭으로 치지 않게
+			carry_p = press_pos
+			_carry_to(press_pos)
+		return
 	if hold_uid == -1:
 		return
 	if not mouse_down or press_moved or multi or not ghost.is_empty():
@@ -2662,6 +2924,10 @@ func _draw_hold(c: CanvasItem) -> void:
 
 
 func _release(p: Vector2) -> void:
+	hold_person = {}
+	if not carry.is_empty():
+		_put_down()
+		return
 	# 너무 오래 누른 건 탭이 아님, 창을 막 닫은 직후의 손가락은 무시 (다른 창이 바로 열리는 것 방지)
 	if not press_moved and not multi and Time.get_ticks_msec() - press_ms < 600 and not hud.input_blocked():
 		_tap(p)
@@ -2684,6 +2950,14 @@ func _tap(p: Vector2) -> void:
 	for mt in mark_taps:
 		if (mt[0] as Rect2).has_point(wp):
 			var mb := Game.building_by_uid(int(mt[1]))
+			if not mb.is_empty() and mt[2]:
+				var wg := _wisher(mb)
+				Game.grant_wish(mb)
+				if not Game.wish_ready(mb):
+					wishers.erase(int(mb["uid"]))
+					var tn := Time.get_ticks_msec() / 1000.0
+					wg["emote"] = "smile"; wg["emote_from"] = tn; wg["emote_until"] = tn + 2.5
+				return
 			if not mb.is_empty():
 				hud.on_building_tap(mb)
 				return

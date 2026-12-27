@@ -28,9 +28,11 @@ void fragment() {
 			vec2 q = max(max(r.xy - p, p - r.zw), vec2(0.0));
 			d = min(d, length(q));
 		}
-		float landm = smoothstep(0.25, 0.75, texture(land, suv).r);
+		vec2 lm = texture(land, suv).rg;
+		float landm = smoothstep(0.25, 0.75, lm.r);
 		// 경계선에서 바로 한 단계, 안쪽으로 갈수록 조금 더
 		float dark = smoothstep(0.0, 14.0, d) * 0.2 + smoothstep(14.0, 200.0, d) * 0.2 + smoothstep(260.0, 420.0, d) * 0.1;
+		dark = mix(dark, smoothstep(0.0, 420.0, d) * 0.46, smoothstep(0.2, 0.8, lm.g));   // 바위산은 말뚝이 없으니 선 없이 서서히
 		COLOR = vec4(0.04, 0.06, 0.03, dark * landm);
 	}
 }

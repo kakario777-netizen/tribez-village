@@ -1,5 +1,5 @@
 extends Node2D
-## 가만히 봐도 심심하지 않게: 굴뚝 연기, 불빛, 나비, 새, 길가 소품, 주민 말풍선 (보기만 하는 것, 규칙에는 영향 없음)
+## 가만히 봐도 심심하지 않게: 굴뚝 연기, 불빛, 나비, 새, 주민 말풍선 (보기만 하는 것, 규칙에는 영향 없음)
 
 const K := preload("res://scripts/ui_kit.gd")
 ## 연기 나는 자리: 그림 안 위치 (가로 0~1, 위에서부터 0~1), 색, 세기
@@ -7,7 +7,7 @@ const SMOKE := {
 	"hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "nice_hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "house": [0.5, 0.06, Color(1, 1, 1, 0.8), 0.6],
 	"cafeteria": [0.41, 0.05, Color(1, 1, 1, 0.95), 1.0], "cauldron": [0.5, 0.2, Color(1, 0.98, 0.93, 0.9), 0.9], "bonfire": [0.5, 0.12, Color(0.94, 0.92, 0.9, 0.85), 1.0],
 	"shaman_shop": [0.47, 0.76, Color(0.75, 1.0, 0.65, 0.9), 0.8]}
-const GLOW := {"bonfire": [0.5, 0.55, 1.5], "cauldron": [0.5, 0.75, 1.0], "shaman_shop": [0.47, 0.85, 0.7]}
+const GLOW := {"torch": [0.5, 0.28, 0.5], "bonfire": [0.5, 0.55, 1.5], "cauldron": [0.5, 0.75, 1.0], "shaman_shop": [0.47, 0.85, 0.7]}
 const EMOTE_ICON := {"food": "ui/icon_food", "smile": "ui/icon_smile", "star": "ui/icon_star", "coin": "ui/icon_coin"}
 
 var isl: Node2D
@@ -15,9 +15,6 @@ var puffs: Array = []
 var bugs: Array = []
 var flock := {"next": 6.0, "t": -1.0, "from": Vector2.ZERO, "dir": Vector2.RIGHT}
 var lights: Node2D
-var props: Dictionary = {}
-var prop_sig := ""
-var tick := 0
 var emit_t := 0.0
 var emote_box: StyleBoxFlat
 var flutter: ShaderMaterial
@@ -38,7 +35,7 @@ func _ready() -> void:
 	emote_box.set_corner_radius_all(8)
 	flutter = ShaderMaterial.new()
 	var sh := Shader.new()
-	sh.code = "shader_type canvas_item;\nvoid fragment(){ float k = smoothstep(0.12, 0.5, UV.y) * (1.0 - smoothstep(0.7, 0.85, UV.y)); vec2 u = UV + vec2(sin(TIME * 3.0 + UV.y * 9.0) * 0.022 * k, 0.0); COLOR = texture(TEXTURE, u); }"
+	sh.code = "shader_type canvas_item;\nvoid fragment(){ float k = smoothstep(0.12, 0.5, UV.y) * (1.0 - smoothstep(0.7, 0.85, UV.y)); vec2 u = UV + vec2(sin(TIME * 3.0 + UV.y * 9.0) * 0.006 * k, 0.0); COLOR = texture(TEXTURE, u); }"
 	flutter.shader = sh
 	for i in 9:
 		bugs.append({"p": Vector2.ZERO, "goal": Vector2.ZERO, "seed": i, "rest": 0.0, "ang": 0.0, "on": false})
@@ -46,12 +43,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var dt := minf(delta, 0.1)
-	tick += 1
 	visible = isl.objects_layer.visible
 	if not visible:
 		return
-	if tick % 20 == 1:
-		_sync_props()
 	_step_smoke(dt)
 	_step_bugs(dt)
 	_step_flock(dt)
@@ -202,10 +196,6 @@ func _draw_lights() -> void:
 			continue
 		var g: Array = GLOW[b["type"]]
 		_light(t, _at(s, g[0], g[1]), 60.0 * float(g[2]), tm + int(b["uid"]))
-	for k in props.keys():
-		var p: Sprite2D = props[k]
-		if p.has_meta("lamp") and p.visible and view.has_point(p.position):
-			_light(t, p.position + Vector2(0, -p.texture.get_height() * p.scale.y * 0.82), 30.0, tm + k.x)
 
 
 func _light(t: Texture2D, at: Vector2, r: float, tm: float) -> void:
@@ -214,73 +204,5 @@ func _light(t: Texture2D, at: Vector2, r: float, tm: float) -> void:
 	lights.draw_texture_rect(t, Rect2(at - sz / 2.0, sz), false, Color(1.0, 0.62, 0.2, 0.34 * f))
 
 
-# ---------------------------------------------------------------- 길가 소품: 건물·나무가 있는 칸에선 숨고, 비면 다시 보임
-func _sync_props() -> void:
-	var sig := str(Game.areas)
-	if sig != prop_sig:
-		prop_sig = sig
-		for a in Game.areas:
-			for key in Data.area_tiles(a):
-				if not props.has(key):
-					_try_prop(key)
-	for k in props.keys():
-		var p: Sprite2D = props[k]
-		var ok := Game.obstacle_at(k.x, k.y).is_empty()
-		for dy in range(-1, 2):   # 건물에 붙은 자리는 가려지거나 삐져나와 보이니 비움
-			for dx in range(-1, 2):
-				ok = ok and Game.building_at(k.x + dx, k.y + dy).is_empty()
-		p.visible = ok
-
-
-func _try_prop(k: Vector2i) -> void:
-	var c := Data.tile(k.x, k.y)
-	if c != "," and c != "f" and c != "*":
-		return
-	var by_path := false
-	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-		if Data.tile(k.x + d.x, k.y + d.y) == "=":
-			by_path = true
-	for dy in range(-1, 2):   # 다닥다닥 붙지 않게
-		for dx in range(-1, 2):
-			if props.has(k + Vector2i(dx, dy)):
-				return
-	var h: float = isl._h01(k.x, k.y, 171)
-	var pick := ""
-	if by_path:
-		if posmod(k.x * 2 + k.y, 7) == 0:
-			pick = "lamp" if posmod(k.x + k.y, 2) == 0 else "banner"
-		elif h < 0.24:
-			pick = ["garden_1", "garden_2", "garden_1", "garden_2", "seat"][int(isl._h01(k.x, k.y, 173) * 5.0) % 5]
-	elif h < 0.035:
-		pick = "garden_1" if isl._h01(k.x, k.y, 175) < 0.4 else "garden_2"
-	if pick == "":
-		return
-	var t := Spr.tex("deco/" + pick)
-	if t == null:
-		return
-	var s := Sprite2D.new()
-	var w: float = {"lamp": 13.0, "banner": 24.0, "garden_1": 34.0, "garden_2": 21.0, "seat": 34.0}[pick]
-	isl._place_sprite(s, t, Vector2(Data.bx(k.x + 0.5, k.y + 0.5), Data.by(k.x + 0.5, k.y + 0.5) + (6.0 if pick in ["lamp", "banner"] else 12.0)), w)
-	if pick == "banner":
-		s.material = flutter
-	if pick == "lamp":
-		s.set_meta("lamp", true)
-	elif pick != "banner":
-		s.set_meta("solid", true)
-		s.flip_h = isl._h01(k.x, k.y, 177) < 0.5
-	isl._chunk_for(k.x, k.y).add_child(s)
-	props[k] = s
-
-
-func solid(x: int, y: int) -> bool:
-	var p: Variant = props.get(Vector2i(x, y))   # 지도를 새로 그리면 이미 지워진 그림일 수 있음
-	return is_instance_valid(p) and p.visible and p.has_meta("solid")
-
-
 func reset() -> void:
-	for k in props.keys():
-		if is_instance_valid(props[k]):
-			props[k].queue_free()
-	props.clear()
-	prop_sig = ""
 	puffs.clear()

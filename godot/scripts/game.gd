@@ -7,6 +7,7 @@ signal quest_done(qid: String)
 signal level_up(lv: int)
 signal building_added(uid: int)
 signal building_moved(uid: int)
+signal building_removed(uid: int)
 signal reward_fx(x: float, y: float, r: Dictionary)   # 받은 자원이 그 자리에서 튀어오르는 효과
 signal obstacle_removed(uid: int)
 signal obstacle_changed(uid: int)
@@ -167,7 +168,9 @@ func new_game() -> void:
 		if str(o[0]) in REMOVED_OBSTACLES:
 			continue
 		obstacles[int(o[3])] = _new_obstacle(int(o[3]), str(o[0]), int(o[1]), int(o[2]))
+	npc_home = Vector2(-1, -1); _cleared_key = -1
 	_rebuild_grid()
+	_starter_decor()
 	refresh_quests()
 	world_reset.emit()
 
@@ -290,7 +293,12 @@ func building_by_uid(uid: int) -> Dictionary:
 
 
 ## NPC 집 구역 (건축 불가): 오로라 = 시작 땅 남서쪽 해안 끝 5×5
+var npc_home := Vector2(-1, -1)      # 오로라를 들어 옮긴 자리 (옮기기 전엔 -1)
+
+
 func npc_zones() -> Array:
+	if npc_home.x >= 0.0:            # 옮긴 뒤엔 원래 자리에도 지을 수 있음
+		return []
 	var sa: Rect2i = Data.start_area
 	return [Rect2i(sa.position.x, sa.position.y + 25, 5, 5)]
 
@@ -532,6 +540,52 @@ func build(def: Dictionary, x: int, y: int) -> bool:
 	building_added.emit(int(b["uid"]))
 	_event("build", def["id"])
 	return true
+
+
+## 장식 치우기: 금화 절반을 돌려받음
+func remove_decor(b: Dictionary) -> void:
+	if bdef(b)["category"] != "decor":
+		return
+	_grid_b(b, 0)
+	buildings.erase(b)
+	_b_by_uid.erase(int(b["uid"]))
+	building_removed.emit(int(b["uid"]))
+	var g := int(bdef(b)["levels"][0]["cost"].get("gold", 0)) / 2
+	if g > 0:
+		give({"gold": g})
+	Snd.play("pop")
+
+
+## 처음부터 길가에 놓여 있는 장식 몇 개 (진짜 물건이라 옮기거나 치울 수 있음)
+func _starter_decor() -> void:
+	var want := ["torch", "log_seat", "torch", "tribe_banner", "small_bed", "log_seat", "torch"]
+	var used: Array = []
+	var c0 := Vector2(Data.start_area.position) + Vector2(14, 17)
+	for b in buildings:
+		if b["type"] == "main":
+			c0 = Vector2(int(b["x"]) + 1, int(b["y"]) + 4)
+	var spots: Array = []
+	for c in Data.area_tiles(Data.start_frame):
+		if Data.tile(c.x, c.y) in [",", "f", "*"]:
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				if Data.tile(c.x + d.x, c.y + d.y) == "=":
+					spots.append(c)
+					break
+	spots.sort_custom(func(a, b): return Vector2(a).distance_squared_to(c0) < Vector2(b).distance_squared_to(c0))
+	for c in spots:
+		if want.is_empty():
+			break
+		var far := true
+		for u in used:
+			far = far and Vector2(u).distance_to(Vector2(c)) >= 4.5
+		if not far or not can_place(Data.building_defs[want[0]], c.x, c.y):
+			continue
+		var b := _new_building(want.pop_front(), c.x, c.y)
+		b["level"] = 1
+		buildings.append(b)
+		_b_by_uid[int(b["uid"])] = b
+		_grid_b(b, int(b["uid"]))
+		used.append(c)
 
 
 func upgrade_block(b: Dictionary) -> String:
@@ -916,6 +970,59 @@ func _event(type: String, target: String, deal: String = "") -> void:
 	check_quests()
 
 
+## 퀘스트가 나오기 전에 미리 해 둔 몫. 미리 지은 건물, 다시 안 생기는 나무·돌만 셈
+## (전에 끝낸 퀘스트가 이미 세어 간 만큼은 뺌. 흔하고 계속 자라는 나무·덤불은 해당 없음)
+const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut"]
+
+
+func _done_before(s: Dictionary) -> int:
+	var t := str(s["target"])
+	if s["type"] == "build" and Data.building_defs.has(t):
+		var have := count(t)
+		var mc := max_count(Data.building_defs[t])
+		if mc >= 0 and have >= mc:           # 더 지을 수 없는 건물이면 다 한 것
+			return int(s["count"])
+		for b in Data.objects.get("buildings", []):
+			if str(b[0]) == t:
+				have -= 1                    # 처음부터 있던 것
+		return have - _counted("build", t)
+	if s["type"] == "clear" and t in UNIQUE_OBSTACLES:
+		return _cleared(t) - _counted("clear", t)
+	if s["type"] == "gather" and t in ["cave", "airplane"]:
+		for o in obstacles.values():
+			if o["type"] == t and bool(o.get("done1", false)):
+				return 1
+	return 0
+
+
+## 끝낸 퀘스트들이 이미 세어 간 수
+func _counted(type: String, t: String) -> int:
+	var c := 0
+	for qid in done_quests:
+		if not Data.quest_by_id.has(qid):
+			continue
+		for s in Data.quest_by_id[qid]["steps"]:
+			if s["type"] == type and str(s["target"]) == t:
+				c += int(s["count"])
+	return c
+
+
+## 열린 땅에 처음 있던 것 가운데 지금 없는 수 = 치운 수 (예전 저장에도 그대로 통함)
+var _cleared_memo := {}
+var _cleared_key := -1
+
+
+func _cleared(t: String) -> int:
+	var key := obstacles.size() * 1000003 + areas.size()
+	if key != _cleared_key:
+		_cleared_key = key
+		_cleared_memo.clear()
+		for o in Data.objects.get("obstacles", []):
+			if str(o[0]) in UNIQUE_OBSTACLES and not obstacles.has(int(o[3])) and is_unlocked(int(o[1]), int(o[2])):
+				_cleared_memo[str(o[0])] = int(_cleared_memo.get(str(o[0]), 0)) + 1
+	return int(_cleared_memo.get(t, 0))
+
+
 func step_progress(q: Dictionary, i: int) -> int:
 	var s: Dictionary = q["steps"][i]
 	if s["type"] == "upgrade":
@@ -929,6 +1036,8 @@ func step_progress(q: Dictionary, i: int) -> int:
 		return 1 if (not t.is_empty() and territory_open(t)) else 0
 	var prog: Array = active_quests.get(q["id"], [])
 	var p: int = int(prog[i]) if i < prog.size() else 0
+	if p < int(s["count"]):
+		p = mini(int(s["count"]), maxi(p, _done_before(s)))
 	# 섬에 남은 장애물이 모자라 끝낼 수 없게 되면(퀘스트가 나오기 전에 미리 치운 경우) 그 걸음은 끝난 것으로 침
 	if s["type"] == "clear" and p + obstacles_left(str(s["target"]).split("|")) < int(s["count"]):
 		return int(s["count"])
@@ -1059,7 +1168,7 @@ func save_game() -> void:
 	var o := {"v": SAVE_VERSION, "gold": gold, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
 		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
 		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
-		"maxZoom": allow_max_zoom, "explore": explore}
+		"maxZoom": allow_max_zoom, "explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(o))
@@ -1109,6 +1218,8 @@ func load_game() -> bool:
 		obstacles[int(ob["uid"])] = ob
 	_add_scenery(old_boxes)
 	allow_max_zoom = bool(d.get("maxZoom", false))
+	var nh: Array = d.get("npcHome", [-1, -1])
+	npc_home = Vector2(float(nh[0]), float(nh[1]))
 	explore = d.get("explore", {}) if d.get("explore", {}) is Dictionary else {}
 	# 저장 당시 걸어가던 일은 다시 걸어가게
 	for j in buildings + obstacles.values() + ([explore] if not explore.is_empty() else []):
@@ -1132,9 +1243,12 @@ func load_game() -> bool:
 	for q in d.get("seen", []):
 		seen_quests.append(str(q))
 	_load_stats(d)
+	_cleared_key = -1
 	_rebuild_grid()
 	if not old_boxes.is_empty():
 		_move_inside()
+	if not d.has("decor2"):          # 예전 저장: 배경에 그려져 있던 횃불·의자를 진짜 장식으로 몇 개만
+		_starter_decor()
 	refresh_quests()
 	return true
 

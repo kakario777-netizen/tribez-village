@@ -911,8 +911,6 @@ func next_advisor() -> void:
 func on_building_tap(b: Dictionary) -> void:
 	if b["state"] == "ready":
 		Game.collect(b)
-	elif Game.wish_ready(b):
-		Game.grant_wish(b)
 	elif Game.tax_ready(b):
 		Game.collect_tax(b)
 	else:
@@ -1276,23 +1274,84 @@ func _pairs(r: Dictionary) -> Array:
 	return out
 
 
+## 일하는 중인 건물: 무엇을 얼마나 만드는지, 얼마나 남았는지만
+func _progress_dialog(b: Dictionary) -> void:
+	var d := Game.bdef(b)
+	var lv := int(b["level"])
+	var w := CARD_W * 1.35 + 40
+	var body := _window("%s%s" % [d["name"], ("  레벨 %d" % lv) if lv > 0 else ""], w, _seq(close_dialog, func(): island.start_move(b)))
+	var what := ""
+	var tex: Texture2D = null
+	var gain: Array = []
+	if b["state"] == "deal":
+		var dl := Game.current_deal(b)
+		gain = _pairs(dl.get("reward", {}))
+		tex = Spr.tex("items/crop_" + str(dl.get("id", "")))
+		if tex != null:
+			what = "%s 키우는 중" % dl["name"]
+		else:
+			for g in gain:
+				if str(g[0]) != "xp":
+					tex = Spr.tex("ui/icon_" + K.icon_for(str(g[0])))
+					what = "%s %s 중" % [{"gold": "금화"}.get(str(g[0]), str(Data.res_by_id[g[0]]["name"])), "버는" if g[0] == "gold" else "만드는"]
+					break
+	elif b["state"] == "construct":
+		what = "짓는 중"; tex = Spr.building(b["type"], 1); gain = _pairs(d["levels"][0]["reward"])
+	else:
+		what = "레벨 %d로 올리는 중" % (lv + 1); tex = Spr.building(b["type"], lv + 1); gain = _pairs(d["levels"][lv]["reward"])
+	var row := K.hbox(22)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var pc := Panel.new()
+	pc.add_theme_stylebox_override("panel", K.box(Color8(92, 60, 42), Color8(222, 196, 150), 14, 2, 0))
+	pc.custom_minimum_size = Vector2(132, 132)
+	if tex != null:
+		_place(pc, _pic(tex), Vector2(14, 14), Vector2(104, 104))
+	row.add_child(pc)
+	var v := K.vbox(10)
+	v.custom_minimum_size = Vector2(w - 230, 0)
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	v.add_child(_t(what, 26, K.INK))
+	var g := K.hbox(20)
+	for it in gain:
+		g.add_child(_item(str(it[0]), int(it[1]), 24, K.INK))
+	v.add_child(g)
+	row.add_child(v)
+	body.add_child(row)
+	var bar := Control.new()
+	bar.custom_minimum_size = Vector2(w - 40, 46)
+	bar.draw.connect(func():
+		var r := Rect2(Vector2(2, 2), bar.size - Vector2(4, 4))
+		K.draw_wood(bar, r, 12)
+		var wait: bool = Game.is_waiting(b)
+		var p := 0.0 if wait else clampf((Game.clock - float(b["jobStart"])) / maxf(0.001, float(b["jobEnd"]) - float(b["jobStart"])), 0.0, 1.0)
+		if p > 0.0:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color8(122, 186, 62); sb.border_color = Color8(180, 226, 110); sb.border_width_top = 3
+			sb.set_corner_radius_all(8)
+			bar.draw_style_box(sb, Rect2(r.position + Vector2(6, 6), Vector2(maxf(16.0, (r.size.x - 12) * p), r.size.y - 12)))
+		K.draw_num(bar, "일꾼이 가는 중" if wait else "%s 남음" % Data.fmt_time(float(b["jobEnd"]) - Game.clock), bar.size / 2.0, 22))
+	body.add_child(bar)
+	var tm := Timer.new()
+	tm.wait_time = 0.2
+	tm.autostart = true
+	tm.timeout.connect(func():
+		if b["state"] in ["construct", "upgrade", "deal"]:
+			bar.queue_redraw()
+		else:
+			close_dialog())
+	bar.add_child(tm)
+
+
 func building_dialog(b: Dictionary) -> void:
+	if b["state"] in ["construct", "upgrade", "deal"]:
+		_progress_dialog(b)
+		return
 	var d := Game.bdef(b)
 	var lv := int(b["level"])
 	var has_deals: bool = d["deals"].size() > 0 and lv >= 1
 	var w := (CARD_W * 2 + 24 * S + 40) if has_deals else (CARD_W * 1.25 + 40)
-	var title := "%s%s" % [d["name"], ("  레벨 %d" % lv) if lv > 0 else ""]
+	var title := "%s%s" % [d["name"], ("  레벨 %d" % lv) if lv > 0 and d["levels"].size() > 1 else ""]
 	var body := _window(title, w, _seq(close_dialog, func(): island.start_move(b)))
-	# 진행 중
-	if b["state"] in ["construct", "upgrade", "deal"]:
-		var what := "건설 중" if b["state"] == "construct" else ("업그레이드 중" if b["state"] == "upgrade" else "%s 진행 중" % Game.current_deal(b).get("name", "작업"))
-		var row := K.hbox(12)
-		row.alignment = BoxContainer.ALIGNMENT_CENTER
-		row.add_child(K.icon("hourglass", 34))
-		var l := _t("%s  %s" % [what, "일꾼이 가는 중" if Game.is_waiting(b) else Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 22, K.INK)
-		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(l)
-		body.add_child(row)
 	# 효과 줄 (주민·용량·행복·세금)
 	var info := K.hbox(26)
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1309,6 +1368,10 @@ func building_dialog(b: Dictionary) -> void:
 			info.add_child(K.chip("hourglass", Data.fmt_time(left_s if b["state"] == "idle" and left_s >= 1.0 else float(t["time"])), 20, K.INK))
 	if info.get_child_count() > 0:
 		body.add_child(info)
+	if d["category"] == "decor":
+		var rc := CenterContainer.new()
+		rc.add_child(_small("치우기", "orange", _seq(close_dialog, func(): Game.remove_decor(b))))
+		body.add_child(rc)
 	if has_deals:
 		var grid := GridContainer.new()
 		grid.columns = 2
@@ -1321,7 +1384,7 @@ func building_dialog(b: Dictionary) -> void:
 		body.add_child(gc)
 		if lv < d["levels"].size():
 			body.add_child(_upgrade_band(b, d, lv, w))
-	elif lv >= 1 and lv < d["levels"].size() and not b["state"] in ["construct", "upgrade"]:   # 올리는 중엔 같은 카드를 또 보이지 않음
+	elif lv >= 1 and lv < d["levels"].size():
 		var cc := CenterContainer.new()
 		cc.add_child(_upgrade_card(b, d, lv, CARD_W * 1.25))
 		body.add_child(cc)
@@ -1635,36 +1698,79 @@ func _ring_portrait(size: int, giver: String) -> Control:
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
+## 돋보기: 지금 손대야 하는 바로 그것들을 화살표로 (예: 2레벨로 올릴 퀘스트면 아직 2레벨이 아닌 건물 전부)
 func _find(s: Dictionary) -> void:
 	close_dialog()
-	var targets := str(s["target"]).split("|")
+	var tgt := str(s["target"])
+	var list: Array = []
 	match s["type"]:
 		"build":
-			if Data.building_defs.has(s["target"]):
-				open_store(Data.building_defs[s["target"]]["category"])
+			if Data.building_defs.has(tgt):
+				open_store(Data.building_defs[tgt]["category"])
+			return
 		"clear", "gather":
-			var best: Dictionary = {}
-			var bd := 1e9
-			var sa := Data.start_area
-			for o in Game.obstacles.values():
-				if o["type"] in targets and Game.is_unlocked(int(o["x"]), int(o["y"])):
-					var dd: float = abs(int(o["x"]) - (sa.position.x + 12)) + abs(int(o["y"]) - (sa.position.y + 12))
-					if dd < bd:
-						bd = dd; best = o
-			if not best.is_empty():
-				island.center_on(int(best["x"]) + 0.5, int(best["y"]) + 0.5)
-				island.point_at("o", int(best["uid"]))
-			else:
-				show_msg("근처에 대상이 없어요")
-		_:
-			for b in Game.buildings:
-				if b["type"] == s["target"]:
-					var d := Game.bdef(b)
-					island.center_on(int(b["x"]) + d["w"] / 2.0, int(b["y"]) + d["h"] / 2.0)
-					island.point_at("b", int(b["uid"]))
-					return
-			if Data.building_defs.has(s["target"]):
-				open_store(Data.building_defs[s["target"]]["category"])
+			list = _find_obs(tgt.split("|"))
+		"chicken":
+			list = _find_obs(["murlod"])
+		"expand":
+			list = [["s", tgt]]
+		"upgrade":
+			list = _find_b(tgt, func(b): return int(b["level"]) < int(s["level"]) and b["state"] != "upgrade")
+			if list.is_empty():
+				list = _find_b(tgt, func(b): return int(b["level"]) < int(s["level"]))
+			if list.is_empty() and Data.building_defs.has(tgt):      # 올릴 게 없으면 더 지어야 함
+				open_store(Data.building_defs[tgt]["category"])
+				return
+		"find":
+			for src in str(s["from"]).split("|"):
+				var p := src.split(":")
+				if p.size() < 2 or not list.is_empty():
+					continue
+				match p[0]:
+					"tax": list = _find_pref(p[1], func(b): return Game.tax_ready(b))
+					"dealdone", "deal": list = _find_pref(p[1], func(b): return b["state"] == "idle")
+					"upgrade": list = _find_b(p[1], func(b): return int(b["level"]) < Game.bdef(b)["levels"].size())
+					"clear", "gather": list = _find_obs([p[1]])
+		"wish":
+			for w in _find_b(tgt, func(b): return Game.wish_ready(b)):
+				list.append(["w", w[1]])
+			if list.is_empty():
+				list = _find_b(tgt, func(_b): return true)
+		"tax":
+			list = _find_pref(tgt, func(b): return Game.tax_ready(b))
+		"deal":
+			list = _find_pref(tgt, func(b): return b["state"] == "idle")
+	if list.is_empty() and Data.building_defs.has(tgt):
+		open_store(Data.building_defs[tgt]["category"])
+	elif list.is_empty():
+		show_msg("근처에 대상이 없어요")
+	else:
+		island.show_targets(list)
+
+
+func _find_b(type: String, ok: Callable) -> Array:
+	var out: Array = []
+	for b in Game.buildings:
+		if b["type"] == type and ok.call(b):
+			out.append(["b", int(b["uid"])])
+	return out
+
+
+## 바로 할 수 있는 건물이 있으면 그것만, 없으면 그 종류 전부
+func _find_pref(type: String, ok: Callable) -> Array:
+	var l := _find_b(type, ok)
+	return l if not l.is_empty() else _find_b(type, func(_b): return true)
+
+
+## 보고 있는 곳에서 가까운 것 3개까지
+func _find_obs(types: Array) -> Array:
+	var c := Data.to_tile(island.cam.position)
+	var l: Array = []
+	for o in Game.obstacles.values():
+		if o["type"] in types and o["state"] == "idle" and Game.is_unlocked(int(o["x"]), int(o["y"])):
+			l.append(o)
+	l.sort_custom(func(a, b): return Vector2(a["x"], a["y"]).distance_squared_to(c) < Vector2(b["x"], b["y"]).distance_squared_to(c))
+	return l.slice(0, 3).map(func(o): return ["o", int(o["uid"])])
 
 
 func quest_book() -> void:

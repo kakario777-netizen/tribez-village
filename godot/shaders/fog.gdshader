@@ -1,64 +1,36 @@
-// 아직 안 연 땅을 덮는 안개
-// 경계에서 약 2.5칸까지는 구름 없이 '반투명하게 흐리게'(뒤 그림을 번지게)만 하고,
-// 그 안쪽(약 3칸)부터 뿌연 구름이 서서히 짙어져 6~7칸이면 거의 덮임. 연 땅과 바다엔 안 덮임
+// 아직 안 연 땅은 살짝 어둡게. 연 영토는 화면에서 반듯한 네모라 네모까지의 거리로 계산. 바다엔 안 덮음
 shader_type canvas_item;
 
-uniform sampler2D unlocked : filter_linear;   // 열린 땅 1 / 잠긴 땅 0 (칸 단위)
-uniform sampler2D soft : filter_linear;       // 연 땅에서의 칸 거리 / DMAX
+uniform vec4 rects[24];          // 연 영토 네모 (왼, 위, 오른, 아래) 기본 px
+uniform int rect_n = 0;
 uniform sampler2D land : filter_linear;       // 육지 1 / 바다 0
-uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
-uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
 uniform float oy = 70.0;
-uniform float dmax = 16.0;
-uniform float blur_px = 5.0;      // 흐림 반경 (화면 픽셀)
 
 varying vec2 wpos;
-
-vec2 isot(vec2 q) {   // 화면 → 정마름모 칸 좌표
-	float u = (q.x - ox) / 32.0;
-	float v = (q.y - oy) / 16.0;
-	return vec2((u + v) * 0.5, (v - u) * 0.5);
-}
 
 void vertex() {
 	wpos = VERTEX;
 }
 
-vec3 blur(vec2 uv, vec2 px) {
-	vec3 c = texture(screen_tex, uv).rgb * 0.2;
-	float w = 0.2;
-	for (int i = 0; i < 8; i++) {
-		float a = float(i) * 0.785398;
-		vec2 o = vec2(cos(a), sin(a));
-		c += texture(screen_tex, uv + o * px * blur_px).rgb * 0.06;
-		c += texture(screen_tex, uv + o * px * blur_px * 2.2).rgb * 0.04;
-		w += 0.1;
-	}
-	return c / w;
-}
-
 void fragment() {
 	vec2 p = wpos;
-	vec2 t = isot(p);   // 네모 칸 좌표
-	vec2 suv = t / map_n;
+	float u = (p.x - ox) / 32.0;
+	float v = (p.y - oy) / 16.0;
+	vec2 suv = vec2((u + v) * 0.5, (v - u) * 0.5) / map_n;
 	if (suv.x < 0.0 || suv.y < 0.0 || suv.x > 1.0 || suv.y > 1.0) {
 		COLOR = vec4(0.0);
 	} else {
-		float d = texture(soft, suv).r * dmax;          // 연 땅에서 몇 칸
+		float d = 1e6;   // 연 땅 네모까지 거리 (px)
+		for (int i = 0; i < rect_n; i++) {
+			vec4 r = rects[i];
+			vec2 q = max(max(r.xy - p, p - r.zw), vec2(0.0));
+			d = min(d, length(q));
+		}
 		float landm = smoothstep(0.25, 0.75, texture(land, suv).r);
-		float n1 = texture(tex_noise, p / 1800.0 + vec2(TIME * 0.0035, TIME * 0.0015)).r;
-		float n2 = texture(tex_noise, p / 600.0 + vec2(-TIME * 0.005, TIME * 0.0025)).r;
-		float n3 = texture(tex_noise, p / 240.0 + vec2(TIME * 0.008, -TIME * 0.002)).r;
-		float wisp = n1 * 0.58 + n2 * 0.32 + n3 * 0.10;
-		// 1) 경계 바로 안쪽: 흐림만 (경계선에서 0 → 한 칸 안에서 다 흐려짐)
-		// 못 짓는(잠긴) 땅: 경계에서 안쪽으로 갈수록 살짝씩 어두워지는 그라데이션 (흐리게는 안 함)
-		float dark = smoothstep(0.3, 5.0, d) * landm;
-		// 아주 먼 미탐험 땅만 구름
-		float cloud = smoothstep(8.0, 12.0, d + (wisp - 0.5) * 2.4) * landm;
-		vec3 fogc = mix(vec3(0.82, 0.87, 0.93), vec3(0.98, 0.99, 1.0), smoothstep(0.2, 0.85, wisp));
-		// 흰 구름은 쓰지 않음 (사용자: 하얀 건 싫음) → 멀수록 조금 더 어둡게만
-		COLOR = vec4(vec3(0.04, 0.06, 0.03), dark * 0.38 + cloud * 0.12);
+		// 경계선에서 바로 한 단계, 안쪽으로 갈수록 조금 더
+		float dark = smoothstep(0.0, 14.0, d) * 0.2 + smoothstep(14.0, 200.0, d) * 0.2 + smoothstep(260.0, 420.0, d) * 0.1;
+		COLOR = vec4(0.04, 0.06, 0.03, dark * landm);
 	}
 }

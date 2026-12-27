@@ -786,9 +786,11 @@
     "speedUp": 12
    },
    {
-    "time": "15:00",
+    "time": "8:00:00",
     "cost": {
-     "gems": 15
+     "food": 250,
+     "lumber": 150,
+     "gold": 1000
     },
     "workers": 2,
     "reward": {
@@ -798,9 +800,11 @@
     "speedUp": 1
    },
    {
-    "time": "0:00",
+    "time": "10:00:00",
     "cost": {
-     "gems": 20
+     "food": 400,
+     "lumber": 300,
+     "gold": 2500
     },
     "workers": 2,
     "reward": {
@@ -810,9 +814,11 @@
     "speedUp": 1
    },
    {
-    "time": "0:00",
+    "time": "12:00:00",
     "cost": {
-     "gems": 25
+     "food": 600,
+     "lumber": 500,
+     "gold": 5000
     },
     "workers": 2,
     "reward": {
@@ -822,9 +828,11 @@
     "speedUp": 1
    },
    {
-    "time": "0:00",
+    "time": "16:00:00",
     "cost": {
-     "gems": 30
+     "food": 800,
+     "lumber": 800,
+     "gold": 10000
     },
     "workers": 2,
     "reward": {

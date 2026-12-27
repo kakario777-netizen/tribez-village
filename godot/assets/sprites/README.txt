@@ -36,3 +36,4 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 땅에 고정된 구조물(비행기·무너진 집·머로드 오두막·상자·팻말·다리)도 PixelLab. 밑그림 tools/iso_guide/fixed.py, 넣기 tools/import_style_pass.py
 게임에 넣기: python3 tools/import_style_pass.py (새 그림을 다듬지 않고 여백만 잘라 넣음. 나뭇잎 초록만 조금 눌러 풀밭과 맞춤)
 - sprites2d/faces (인물 얼굴 4명): PixelLab 생성, tools/import_faces.py 로 변환
+- sprites2d/terrain/stake_1~3 (경계 말뚝): PixelLab 생성

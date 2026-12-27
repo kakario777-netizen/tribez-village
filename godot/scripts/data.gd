@@ -26,12 +26,13 @@ var achievements: Array = []       # [{id,icon,text,tiers:[{name,count,gold,xp}]
 var xp_start: Array = []
 var start_res: Dictionary = {}
 var islands: Array = []
-var territories: Array = []        # [{id,name,size,gold,workers,time,gems,area:Rect2i,est}]
+var territories: Array = []        # [{id,name,size,gold,workers,time,area:Rect2i(x-y, x+y 좌표),old,est}]
 
 var objects: Dictionary = {}       # 미리 계산한 시작 건물·장애물·숲
 var decals: Dictionary = {}
 var clouds: Array = []
-var start_area: Rect2i = Rect2i()
+var start_area: Rect2i = Rect2i()      # 시작 땅 물건 배치 기준 (칸 좌표 네모)
+var start_frame: Rect2i = Rect2i()     # 시작 땅 영토 (화면에서 네모, 아래 '영토' 좌표)
 
 
 func _ready() -> void:
@@ -187,8 +188,11 @@ func load_all() -> void:
 			var a: Array = t.get("area", [0, 0, 0, 0])
 			territories.append({"id": str(t.get("id", t.get("name", ""))), "name": str(t.get("name", "")),
 				"size": str(t.get("size", "")), "gold": int(t.get("gold", 0)), "workers": int(t.get("workers", 0)),
-				"time": parse_time(t.get("time", "0:00")), "gems": int(t.get("gems", 0)),
-				"area": Rect2i(int(a[0]), int(a[1]), int(a[2]) - int(a[0]), int(a[3]) - int(a[1])), "est": bool(t.get("est", false))})
+				"time": parse_time(t.get("time", "0:00")),
+				"area": Rect2i(int(a[0]), int(a[1]), int(a[2]) - int(a[0]), int(a[3]) - int(a[1])),
+				"old": t.get("old", []), "est": bool(t.get("est", false))})
+		var f: Array = td.get("startFrame", [0, 0, 0, 0])
+		start_frame = Rect2i(int(f[0]), int(f[1]), int(f[2]) - int(f[0]), int(f[3]) - int(f[1]))
 
 	var ob: Variant = read_json("res://data/objects_ancients.json")
 	if ob is Dictionary:
@@ -219,6 +223,44 @@ func to_tile(p: Vector2) -> Vector2:
 	var u := (p.x - ox) / 32.0
 	var v := (p.y - oy) / 16.0
 	return Vector2((u + v) * 0.5, (v - u) * 0.5)
+
+
+# ---------------------------------------------------------------- 영토: 칸은 마름모지만 영토는 화면에서 반듯한 네모
+## 영토 네모는 (가로 = x-y, 세로 = x+y) 좌표. 칸 (x,y) 가 그 네모 안인지
+func in_area(r: Rect2i, x: int, y: int) -> bool:
+	return r.has_point(Vector2i(x - y, x + y))
+
+
+var _area_tiles: Dictionary = {}
+
+
+## 영토 안의 칸 전부 (지도 안쪽만, 한 번 구한 건 기억)
+func area_tiles(r: Rect2i) -> Array:
+	if _area_tiles.has(r):
+		return _area_tiles[r]
+	var out: Array = []
+	for v in range(r.position.y, r.end.y):
+		for u in range(r.position.x, r.end.x):
+			if posmod(u + v, 2) != 0:
+				continue
+			var x := (v + u) / 2
+			var y := (v - u) / 2
+			if x >= 0 and y >= 0 and x < n and y < n:
+				out.append(Vector2i(x, y))
+	_area_tiles[r] = out
+	return out
+
+
+## 영토 네모의 화면(기본 px) 범위
+func area_px(r: Rect2i) -> Rect2:
+	return Rect2((r.position.x - 0.5) * 32.0 + ox, (r.position.y + 0.5) * 16.0 + oy, r.size.x * 32.0, r.size.y * 16.0)
+
+
+## 두 영토가 변을 맞대고 있는지 (모서리만 닿은 건 아님)
+func areas_touch(a: Rect2i, b: Rect2i) -> bool:
+	var ox_ := mini(a.end.x, b.end.x) - maxi(a.position.x, b.position.x)
+	var oy_ := mini(a.end.y, b.end.y) - maxi(a.position.y, b.position.y)
+	return (ox_ > 1 and oy_ == 0) or (oy_ > 1 and ox_ == 0)
 
 
 func tile(x: int, y: int) -> String:

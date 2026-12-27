@@ -252,6 +252,13 @@ OB = [o for o in OB if G[o[2], o[1]] not in ('~', 'w')] if OB and isinstance(OB[
 json.dump({"_note": "make_island1.py — 시작 영토 손 배치 (지도 좌표)", "extra": EXTRA, "buildings": B and [[b[0], b[1] + O, b[2] + O, b[3]] for b in B],
            "obstacles": OB}, open(os.path.join(DATA, 'start_layout_ancients.json'), 'w'), ensure_ascii=False, indent=0)
 
+# 지도 가장자리에서 땅이 칼로 자른 듯 끊기지 않게: 끝 몇 칸은 바다, 그 안쪽은 모래
+for y in range(N):
+    for x in range(N):
+        e = min(x, N - 1 - x, N - 1 - y) + (_wv[(x * 3 + y) % N] - 0.5) * 3      # 위쪽(본토 바위)은 그대로
+        if G[y, x] != '~' and G[y, x] != '^' and e < 5:
+            G[y, x] = '~' if e < 3 else '.'
+
 with open(os.path.join(DATA, 'map_ancients.txt'), 'w') as fp:
     fp.write('\n'.join(''.join(r) for r in G) + '\n')
 
@@ -260,14 +267,43 @@ _LADDER = ["0:30:00", "1:00:00", "2:00:00", "3:00:00", "4:00:00", "6:00:00", "8:
            "14:00:00", "16:00:00", "18:00:00", "20:00:00", "22:00:00", "24:00:00"]
 _timed = sorted([t for t in TERR if t[6] not in ("0:00", "0")], key=lambda t: t[4])
 _RANK = {t[0]: i for i, t in enumerate(_timed)}
+# 화면에서 반듯한 네모가 되는 영토 자리: (x-y, x+y) 좌표 [왼, 위, 오른, 아래] (원작 좌표 기준, 바깥쪽 것은 바다 끝까지)
+FRAME = {"t1": [16, 6, 36, 54],
+         "t10": [36, 6, 113, 54],
+         "t3": [-113, 54, -22, 76],
+         "t5": [-22, 54, -10, 76],
+         "t6": [-10, 54, 1, 76],
+         "t2": [1, 54, 16, 76],
+         "t4": [16, 54, 27, 76],
+         "t11": [27, 54, 43, 76],
+         "t19": [43, 54, 113, 76],
+         "t8": [-113, 76, -24, 98],
+         "t9": [-24, 76, -11, 98],
+         "t7": [-11, 76, 12, 98],
+         "t12": [12, 76, 30, 98],
+         "t20": [30, 76, 46, 98],
+         "t21": [46, 76, 113, 98],
+         "t15": [-113, 98, -22, 124],
+         "t16": [-22, 98, 4, 124],
+         "t13": [4, 98, 18, 124],
+         "t14": [18, 98, 35, 124],
+         "t22": [35, 98, 113, 124],
+         "t18": [-113, 124, 113, 200]}
+START_FRAME = (-42, 6, 16, 54)
+
+
+def frame(r):
+    return [r[0], r[1] + 2 * O, r[2], r[3] + 2 * O]
+
+
 terr = []
 for (i, name, (x, y), (w, h), gold, workers, time, gems) in TERR:
     if i in _RANK:
         time = _LADDER[min(_RANK[i], len(_LADDER) - 1)]
     terr.append({"id": f"t{i}", "no": i, "name": name, "size": f"{w}x{h}", "gold": gold, "workers": workers,
-                 "time": time, "gems": gems, "area": [x + O, y + O, x + w + O, y + h + O], "est": False,
+                 "time": time, "area": frame(FRAME[f"t{i}"]), "old": [x + O, y + O, x + w + O, y + h + O], "est": False,
                  "orig": [x, y]})
 json.dump({"_note": "원작 위키 영토 표 (좌표 + %d 만큼 밀어서 지도에 놓음). 23번부터는 좌표가 없어 아직 안 넣음" % O,
-           "offset": O, "startArea": [START[0] + O, START[1] + O, START[2] + O, START[3] + O], "territories": terr},
+           "offset": O, "startArea": [START[0] + O, START[1] + O, START[2] + O, START[3] + O], "startFrame": frame(START_FRAME), "territories": terr},
           open(os.path.join(DATA, 'territories_ancients.json'), 'w'), ensure_ascii=False, indent=1)
 print('map', N, 'land', int(land.sum()), 'territories', len(terr), 'start objects', len(OB))

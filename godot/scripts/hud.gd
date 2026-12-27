@@ -140,9 +140,44 @@ class ResPill extends Control:
 	func _draw() -> void:
 		draw_texture_rect(Spr.tex("ui2/res_wood"), Rect2(0, 0, 202, 64), false)
 		var fs := 24
-		while fs > 15 and K.bold_raw().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 100.0:
+		while fs > 15 and K.bold_raw().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 122.0:
 			fs -= 1
-		K.draw_num(self, text, Vector2(114, 35), fs)
+		K.draw_num(self, text, Vector2(125, 35), fs)
+
+
+## 기타 자원 칸 아래에 달린 손잡이 (누르면 목록이 아래로 펼쳐짐)
+class DropTab extends Control:
+	var open := false:
+		set(v):
+			open = v
+			queue_redraw()
+	func _draw() -> void:
+		K.draw_wood(self, Rect2(Vector2.ZERO, size), 9)
+		var c := size / 2.0 + Vector2(0, 1)
+		var d := -1.0 if open else 1.0
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-9, -4 * d), c + Vector2(9, -4 * d), c + Vector2(0, 6 * d)]), Color8(255, 226, 150))
+
+
+## 펼친 기타 자원 목록의 한 줄
+class ResRow extends Control:
+	var key := ""
+	var text := "":
+		set(v):
+			if v != text:
+				text = v
+				queue_redraw()
+	var on := false:
+		set(v):
+			on = v
+			queue_redraw()
+	func _draw() -> void:
+		if on:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color8(150, 84, 40)
+			sb.set_corner_radius_all(9)
+			draw_style_box(sb, Rect2(Vector2(2, 2), size - Vector2(4, 4)))
+		draw_texture_rect(Spr.tex("ui/icon_" + K.icon_for(key)), Rect2(10, (size.y - 36) / 2.0, 36, 36), false)
+		K.draw_num(self, text, Vector2((size.x + 44.0) / 2.0, size.y / 2.0), 19)
 
 
 ## 받을 것이 있을 때 버튼 모서리에 붙는 빨간 동그라미
@@ -367,11 +402,6 @@ func _seq(a: Callable, b: Callable) -> Callable:
 		b.call()
 
 
-func _buy(q: Dictionary, i: int) -> void:
-	if Game.buy_step(q, i):
-		close_dialog()
-
-
 func _set_max_zoom(on: bool) -> void:
 	Game.allow_max_zoom = on
 	island.update_zoom_limits()
@@ -419,27 +449,93 @@ func _build_top_right() -> void:
 	pill_row = row
 	pill_col = K.vbox(0)
 	pill_col.add_child(row)
-	for spec in [["gems", "gem"], ["gold", "coin"], ["food", "food"], ["wood", "wood"], ["stone", "stone"], ["lumber", "lumber"]]:
-		var k: String = spec[0]
+	for spec in [["gold", "coin"], ["food", "food"]]:
 		var p := ResPill.new()
 		p.custom_minimum_size = Vector2(202, 64)
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ic := K.icon(spec[1], 40)
 		p.add_child(ic)
 		ic.position = Vector2(13.5, 15)
-		pill_icons[k] = ic
-		var plus := K.tex_button("btn_plus", func():
-			if k == "gems":
-				show_msg("레벨이 오를 때마다 보석 %d개를 받아요" % Game.LEVELUP_GEMS)
-			elif k == "gold":
-				show_msg("금화는 주점 거래와 집 세금으로 모아요")
-			else:
-				show_msg("창고 용량 %d · 창고를 짓거나 올리면 늘어나요" % Game.capacity()), 36)
-		p.add_child(plus)
-		plus.position = Vector2(166, 17)
+		pill_icons[spec[0]] = ic
+		pills[spec[0]] = p
 		row.add_child(p)
-		pills[k] = p
+	# 나머지 자원은 한 칸에: 손잡이를 누르면 아래로 펼쳐지고, 고른 자원이 접혔을 때 보임
+	for r in Data.resources:
+		if r["storable"] and r["implemented"] and r["id"] != "food":
+			other_keys.append(str(r["id"]))
+	other_sel = str(_cfg_get("display", "other_res", "wood"))
+	if not other_sel in other_keys:
+		other_sel = other_keys[0]
+	other_pill = ResPill.new()
+	other_pill.custom_minimum_size = Vector2(202, 64)
+	other_pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	other_pill.gui_input.connect(func(e): _click(e, _toggle_other))
+	other_icon = K.icon(K.icon_for(other_sel), 40)
+	other_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	other_pill.add_child(other_icon)
+	other_icon.position = Vector2(13.5, 15)
+	row.add_child(other_pill)
+	for k in other_keys:
+		pill_icons[k] = other_icon
 	_corner(pill_col, Control.PRESET_TOP_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
+	other_box = Control.new()
+	other_box.clip_contents = true
+	other_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	other_box.size = Vector2(158, 0)
+	other_pill.add_child(other_box)
+	other_box.position = Vector2(34, OTHER_Y)
+	var bg := Control.new()
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP
+	bg.size = Vector2(158, other_keys.size() * 48 + 14)
+	bg.draw.connect(func(): K.draw_wood(bg, Rect2(Vector2.ZERO, bg.size), 14))
+	other_box.add_child(bg)
+	for i in other_keys.size():
+		var key: String = other_keys[i]
+		var rw := ResRow.new()
+		rw.key = key
+		rw.on = key == other_sel
+		rw.size = Vector2(144, 48)
+		rw.position = Vector2(7, 7 + i * 48)
+		rw.gui_input.connect(func(e): _click(e, func(): _pick_other(key)))
+		bg.add_child(rw)
+		other_rows[key] = rw
+	other_tab = DropTab.new()
+	other_tab.size = Vector2(62, 24)
+	other_tab.position = Vector2(82, OTHER_Y - 6)
+	other_tab.mouse_filter = Control.MOUSE_FILTER_STOP
+	other_tab.gui_input.connect(func(e): _click(e, _toggle_other))
+	other_pill.add_child(other_tab)
+
+
+const OTHER_Y := 60.0
+var other_keys: Array = []
+var other_sel := "wood"
+var other_pill: ResPill
+var other_icon: TextureRect
+var other_box: Control
+var other_tab: DropTab
+var other_rows: Dictionary = {}
+
+
+## 기타 자원 목록 펼치기·접기
+func _toggle_other() -> void:
+	other_tab.open = not other_tab.open
+	var h := float(other_keys.size() * 48 + 14) if other_tab.open else 0.0
+	Snd.play("click", -8.0)
+	var tw := other_box.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(other_box, "size:y", h, 0.2)
+	tw.tween_property(other_tab, "position:y", OTHER_Y - 6.0 + maxf(0.0, h - 4.0), 0.2)
+
+
+func _pick_other(k: String) -> void:
+	other_sel = k
+	_cfg_set("display", "other_res", k)
+	other_icon.texture = K.icon(K.icon_for(k), 40).texture
+	for r in other_rows.keys():
+		other_rows[r].on = r == k
+	update_hud()
+	if other_tab.open:
+		_toggle_other()
 
 
 func _build_quest_column() -> void:
@@ -578,23 +674,21 @@ func update_hud() -> void:
 	var nx := Game.xp_for_next()
 	if nx > 0:
 		xp_bar.fraction = float(Game.xp - cur) / max(1, nx - cur)
-		xp_bar.text = "%d / %d" % [Game.xp, nx]
+		xp_bar.text = "%d / %d" % [Game.xp - cur, nx - cur]
 	else:
 		xp_bar.fraction = 1.0
 		xp_bar.text = str(Game.xp)
 	xp_bar.queue_redraw()
 	var need := Game.population() + 1
 	happy_bar.fraction = float(Game.happiness()) / max(1, need)
-	happy_bar.text = "%d / %d" % [Game.happiness(), need]
+	happy_bar.text = str(Game.happiness())
 	happy_bar.queue_redraw()
 	workers_lbl.text = "%d / %d" % [Game.free_workers(), Game.population()]
-	pills["gems"].text = "%d" % _shown("gems", Game.gems)
 	pills["gold"].text = "%s" % Data.fmt_num(_shown("gold", Game.gold))
 	pills["food"].text = "%d/%d" % [_shown("food", Game.food), Game.capacity()]
-	pills["wood"].text = "%d/%d" % [_shown("wood", Game.wood), Game.capacity()]
-	pills["stone"].text = "%d/%d" % [_shown("stone", Game.stone), Game.capacity()]
-	pills["lumber"].text = "%d/%d" % [_shown("lumber", Game.lumber), Game.capacity()]
-	_place_lumber()
+	for k in other_keys:
+		other_rows[k].text = "%d/%d" % [_shown(k, Game.amount(k)), Game.capacity()]
+	other_pill.text = other_rows[other_sel].text
 	trophy_badge.n = Game.ach_ready_count()
 	K.set_caption(speed_btn, "x%d" % Game.speed)
 	K.set_caption(zoom_btn, "%d%%" % int(round(island.cam.zoom.x * 100)))
@@ -608,20 +702,6 @@ func update_hud() -> void:
 				advisor_queue.append(Data.quest_by_id[qid])
 		if not advisor.visible and not advisor_queue.is_empty() and dialog_layer.get_child_count() == 0:
 			next_advisor()
-
-
-## 목재 칸: 제재소가 열린 뒤부터. 옆으로 넓으면 한 줄, 좁으면 오른쪽 아래 줄에
-func _place_lumber() -> void:
-	var p: Control = pills["lumber"]
-	p.visible = Game.lumber > 0 or Game.count("lumber_mill") > 0 or "q_saws" in Game.done_quests
-	var wide := root.size.x >= 1590.0
-	var want: Node = pill_row if wide else pill_col
-	if p.get_parent() != want:
-		p.get_parent().remove_child(p)
-		want.add_child(p)
-		p.size_flags_horizontal = Control.SIZE_SHRINK_END
-		pill_row.size_flags_horizontal = Control.SIZE_SHRINK_END
-		(func(): pill_col.reset_size(); pill_col.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)).call_deferred()
 
 
 ## 보이는 숫자를 실제 값 쪽으로 몇 번에 나눠 올림 (줄어들 땐 바로)
@@ -1209,12 +1289,9 @@ func building_dialog(b: Dictionary) -> void:
 		var row := K.hbox(12)
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(K.icon("hourglass", 34))
-		var l := _t("%s  %s" % [what, Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 22, K.INK)
+		var l := _t("%s  %s" % [what, "일꾼이 가는 중" if Game.is_waiting(b) else Data.fmt_time(float(b["jobEnd"]) - Game.clock)], 22, K.INK)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
-		var sb := _gem_button("바로 끝내기", Game.speed_up_cost(b), "", _seq(func(): Game.speed_up(b), close_dialog))
-		sb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(sb)
 		body.add_child(row)
 	# 효과 줄 (주민·용량·행복·세금)
 	var info := K.hbox(26)
@@ -1523,16 +1600,6 @@ func quest_dialog(q: Dictionary) -> void:
 		tm.add_child(tl)
 		h.add_child(tm)
 		if not ok and q["implemented"]:
-			if s["type"] != "upgrade":
-				var gb := K.button("", "orange", 18, func(): _buy(q, i))
-				var gc := K.chip("gem", str(Game.step_gem_cost(q, i)), 22, Color.WHITE, true)
-				gb.add_child(gc)
-				gc.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-				gc.grow_horizontal = Control.GROW_DIRECTION_BOTH; gc.grow_vertical = Control.GROW_DIRECTION_BOTH
-				gc.offset_top = -2; gc.offset_bottom = -2
-				gb.custom_minimum_size = Vector2(110, 52)
-				gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				h.add_child(gb)
 			var fb := K.tex_button2("btn_find", func(): _find(s), 84, 64)
 			fb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(fb)
@@ -1828,51 +1895,22 @@ func island_dialog() -> void:
 	body.add_child(g)
 
 
-## 보석 값이 그림으로 붙은 버튼
-func _gem_button(t: String, n: int, block: String, cb: Callable, size: int = 20) -> Button:
-	var b := K.button("", "orange" if block == "" else "gray", size, cb if block == "" else func(): show_msg(block))
-	var h := K.hbox(8)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := K.shadow_label(t, size, Color8(255, 248, 228))
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(l)
-	h.add_child(K.chip("gem", str(n), size, Color.WHITE, true))
-	var cc := CenterContainer.new()
-	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cc.add_child(h)
-	b.add_child(cc)
-	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	cc.offset_bottom = -2.0
-	var f := K.fs(size)
-	b.custom_minimum_size = Vector2(K.face(t).get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x + _item_w("gems", n, f) + 8.0 + 44.0, 52.0)
-	return b
-
-
-
 func expansion_dialog(t: Dictionary) -> void:
 	if t.is_empty():
 		show_msg("아직 잠긴 땅이에요")
 		return
 	var body := _window(str(t["name"]), CARD_W * 1.25 + 40)
-	var gem_block := ""
-	if not Game.territory_adjacent(t):
-		gem_block = "맞닿은 땅부터 열 수 있어요"
-	elif Game.gems < int(t["gems"]):
-		gem_block = "보석이 모자라요"
-	var gb := _gem_button("바로 열기", int(t["gems"]), gem_block, _seq(func(): Game.explore_now(t), close_dialog))
 	if not Game.explore.is_empty() and Game.explore["tid"] == t["id"]:
 		var left := "일꾼이 가는 중" if Game.is_waiting(Game.explore) else Data.fmt_time(float(Game.explore["jobEnd"]) - Game.clock)
 		var row := K.hbox(28)
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(K.chip("hourglass", left, 26, K.INK))
-		row.add_child(gb)
 		body.add_child(row)
 		return
 	var btns := K.hbox(14)
 	var eb := _btn("탐험하기", Game.explore_block(t), "green", _seq(func(): Game.start_explore(t), close_dialog), 20)
-	eb.custom_minimum_size = gb.custom_minimum_size
+	eb.custom_minimum_size = Vector2(170, 52)
 	btns.add_child(eb)
-	btns.add_child(gb)
 	body.add_child(_card(CARD_W * 1.25, float(t["time"]), _pic(Spr.tex("ui/sign_explore")), [["gold", int(t["gold"])], ["workers", int(t["workers"])]], [], btns))
 
 
@@ -1914,7 +1952,6 @@ func settings_dialog() -> void:
 		Updater.check())))
 	rc.add_child(_set_row("금화·음식·나무", _small("받기", "teal", _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog))))
 	var two := K.hbox(6)
-	two.add_child(_small("보석", "teal", _seq(func(): Game.give({"gems": 20}), close_dialog)))
 	two.add_child(_small("레벨", "teal", func():
 		var nx := Game.xp_for_next()
 		if nx > 0:

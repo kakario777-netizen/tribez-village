@@ -220,12 +220,9 @@ func _sync_props() -> void:
 	if sig != prop_sig:
 		prop_sig = sig
 		for a in Game.areas:
-			var r: Rect2i = a
-			for y in range(r.position.y, r.end.y):
-				for x in range(r.position.x, r.end.x):
-					var key := Vector2i(x, y)
-					if not props.has(key):
-						_try_prop(key)
+			for key in Data.area_tiles(a):
+				if not props.has(key):
+					_try_prop(key)
 	for k in props.keys():
 		var p: Sprite2D = props[k]
 		var ok := Game.obstacle_at(k.x, k.y).is_empty()

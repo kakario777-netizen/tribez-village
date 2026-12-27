@@ -7,13 +7,6 @@
   "implemented": true
  },
  {
-  "id": "gems",
-  "name": "보석",
-  "emoji": "💎",
-  "storable": false,
-  "implemented": true
- },
- {
   "id": "xp",
   "name": "경험치",
   "emoji": "⭐",

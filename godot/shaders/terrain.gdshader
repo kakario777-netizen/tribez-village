@@ -5,16 +5,9 @@ shader_type canvas_item;
 uniform sampler2D splat_a : filter_linear;   // R 모래, G 바다, B 민물
 uniform sampler2D splat_b : filter_linear;   // R 숲바닥, G 꽃풀, B 돌길
 uniform sampler2D splat_c : filter_linear;   // R 바위, G 바다 깊이
-uniform sampler2D unlocked : filter_linear;  // 열린 땅 1, 잠긴 땅 0
-uniform float grid_mode = 0.0;   // 1: 건물 숨기기 모드 주황 격자
-uniform sampler2D tex_grass : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_flower : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_forest : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_sand : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_water : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_sea : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_path : repeat_enable, filter_linear_mipmap;
-uniform sampler2D tex_rock : repeat_enable, filter_linear_mipmap;
+// 폰은 한 번에 쓸 수 있는 그림 수가 적음 → 바닥 그림은 묶음 두 장으로 (따로 넣으면 물이 하얗게 나옴). 여기 sampler 는 7장을 넘기지 말 것
+uniform sampler2DArray ground_a : repeat_enable, filter_linear_mipmap;   // 0 풀 1 꽃풀 2 숲 3 흙길
+uniform sampler2DArray ground_b : repeat_enable, filter_linear_mipmap;   // 0 모래 1 물 2 바위
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
@@ -56,53 +49,39 @@ void fragment() {
 
 	// 픽셀 바닥 그림 4장 (400점짜리). 색은 그림 그대로
 	vec2 guv = p / 400.0;
-	vec3 col = texture(tex_grass, guv).rgb;
-	col = mix(col, texture(tex_flower, guv).rgb, edge(b.r, nz, 0.3));
-	col = mix(col, texture(tex_forest, guv).rgb, 0.2 * edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
-	col = mix(col, texture(tex_path, guv).rgb, edge(b.g, nz, 0.07));
-	col = mix(col, texture(tex_rock, tuv * 0.8).rgb, edge(b.b, nz, 0.12));   // 바위 땅 바닥 (자갈·이끼)
+	vec3 col = texture(ground_a, vec3(guv, 0.0)).rgb;
+	col = mix(col, texture(ground_a, vec3(guv, 1.0)).rgb, edge(b.r, nz, 0.3));
+	col = mix(col, texture(ground_a, vec3(guv, 2.0)).rgb, 0.2 * edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
+	col = mix(col, texture(ground_a, vec3(guv, 3.0)).rgb, edge(b.g, nz, 0.07));
+	col = mix(col, texture(ground_b, vec3(tuv * 0.8, 2.0)).rgb, edge(b.b, nz, 0.12));   // 바위 땅 바닥 (자갈·이끼)
 
 	// 모래 (해변)
-	float ws = edge(a.r, nz, 0.05);   // 번지지 않고 또렷한 모래밭 가장자리
-	col = mix(col, texture(tex_sand, tuv).rgb, ws);
+	// 바다와 맞닿는 곳은 늘 모래 (풀이 바다 끝에 묻어 나오지 않게 바다 쪽으로 모래를 넓혀 깖)
+	float ws = edge(clamp(a.r + a.g * 2.2, 0.0, 1.0), nz, 0.05);   // 번지지 않고 또렷한 모래밭 가장자리
+	col = mix(col, texture(ground_b, vec3(tuv, 0.0)).rgb, ws);
 
 	// 민물 (천천히 흐름)
-	float wl = edge(a.b, nz, 0.1);
-	vec3 lake = texture(tex_water, tuv + vec2(TIME * 0.004, TIME * 0.002)).rgb;
+	float lk = clamp(a.b + a.g * smoothstep(0.02, 0.2, a.b), 0.0, 1.0);   // 강어귀: 민물이 바다까지 이어지게
+	float wl = edge(lk, nz, 0.1);
+	vec3 lake = texture(ground_b, vec3(tuv + vec2(TIME * 0.004, TIME * 0.002), 1.0)).rgb;
 	col = mix(col, lake, wl);
 
 	// 바다: 해안은 밝은 청록, 멀수록 짙은 파랑
 	float wsea = edge(a.g, nz, 0.08);
-	vec3 seatex = texture(tex_sea, tuv + vec2(TIME * 0.003, TIME * 0.0015)).rgb;
-	vec3 seacol = mix(seatex, seatex * vec3(0.55, 0.7, 0.85), smoothstep(0.0, 1.0, b.a));
+	vec3 seatex = texture(ground_b, vec3(tuv + vec2(TIME * 0.003, TIME * 0.0015), 1.0)).rgb;
+	// 지도 끝에서 바다 색이 뚝 끊기지 않게 가장자리로 갈수록 깊은 색
+	vec2 em = min(suv, 1.0 - suv);
+	float deep = max(b.a, 1.0 - smoothstep(0.0, 0.07, min(em.x, em.y)));
+	vec3 seacol = mix(seatex, seatex * vec3(0.55, 0.7, 0.85), smoothstep(0.0, 1.0, deep));
 	col = mix(col, seacol, wsea);
 
 	// 물가 거품 (바다·민물 경계에서 출렁임)
 	float shore = a.g + (nz - 0.5) * 0.42;
 	float foam = 1.0 - smoothstep(0.0, 0.07, abs(shore - 0.5 + 0.06 * sin(TIME * 1.3 + nz * 9.0)));
-	col = mix(col, vec3(1.0), foam * 0.55);
-	float lshore = a.b + (nz - 0.5) * 0.42;
+	col = mix(col, vec3(1.0), foam * 0.55 * (1.0 - smoothstep(0.05, 0.3, a.b)));   // 강어귀엔 물결선 없음
+	float lshore = lk + (nz - 0.5) * 0.42;
 	float lfoam = 1.0 - smoothstep(0.0, 0.05, abs(lshore - 0.5));
-	col = mix(col, vec3(0.92, 0.98, 1.0), lfoam * 0.35);
+	col = mix(col, vec3(0.92, 0.98, 1.0), lfoam * 0.35 * (1.0 - smoothstep(0.1, 0.4, a.g)));
 
-	// 잠긴 땅: 살짝 어둡고 탁하게 + 경계선
-	float land = 1.0 - wsea;
-	float ul = texture(unlocked, suv).r;
-	float open_ = smoothstep(0.42, 0.58, ul);
-	vec3 dull = mix(vec3(dot(col, vec3(0.3, 0.59, 0.11))), col, 0.65) * 0.74;
-	float fw = max(fwidth(ul), 1e-4);
-	float line = 1.0 - clamp(abs(ul - 0.5) / fw - 0.6, 0.0, 1.0);
-	float dash = step(0.0, sin((p.x + p.y * 2.0) * 0.18));
-	// 건물 숨기기(배치 보기) 모드: 원작처럼 열린 땅에 주황 격자 (칸마다 밝기 번갈아, 칸 사이 진한 줄)
-	if (grid_mode > 0.5) {
-		float op = open_ * land * (1.0 - wl);
-		vec2 tc = isot(p);
-		vec2 fr = fract(tc);
-		float chk = mod(floor(tc.x) + floor(tc.y), 2.0);
-		float gap = 1.0 - step(0.05, fr.x) * step(0.05, fr.y) * step(fr.x, 0.95) * step(fr.y, 0.95);
-		vec3 org = mix(vec3(0.84, 0.47, 0.20), vec3(0.92, 0.58, 0.28), chk);
-		org = mix(org, vec3(0.66, 0.33, 0.12), gap * 0.75);
-		col = mix(col, mix(col * vec3(1.05, 0.72, 0.45), org, 0.7), op);
-	}
 	COLOR = vec4(col, 1.0);
 }

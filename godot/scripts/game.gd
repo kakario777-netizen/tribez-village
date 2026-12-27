@@ -20,7 +20,6 @@ const SAVE_PATH := "user://save.json"
 const SCENERY_UID := 1000000
 
 var gold := 0
-var gems := 0
 var food := 0
 var wood := 0
 var stone := 0
@@ -117,7 +116,6 @@ func capacity() -> int:
 func amount(id: String) -> int:
 	match id:
 		"gold": return gold
-		"gems": return gems
 		"food": return food
 		"wood": return wood
 		"stone": return stone
@@ -158,10 +156,9 @@ func new_game() -> void:
 	food = int(Data.start_res.get("food", 80))
 	wood = int(Data.start_res.get("wood", 0))
 	stone = 0; lumber = 0; murlod_at = 0.0; stats = {}; claimed = {}
-	gems = int(Data.start_res.get("gems", 10))
 	xp = 0; level = 1
 	next_uid = 1000
-	areas.append(Data.start_area)
+	areas.append(Data.start_frame)
 	for b in Data.objects.get("buildings", []):
 		var nb := _new_building(str(b[0]), int(b[1]), int(b[2]))
 		nb["level"] = int(b[3])
@@ -191,20 +188,27 @@ func _new_obstacle(uid: int, type: String, x: int, y: int) -> Dictionary:
 
 
 ## 잠긴 땅의 숲 (미리 계산한 배치에서, 열린 땅에 있는 건 빼고)
-func _add_scenery() -> void:
+func _add_scenery(old_boxes: Array = []) -> void:
 	for o in Data.objects.get("obstacles", []):
 		var uid := int(o[3])
-		if uid < SCENERY_UID or obstacles.has(uid) or str(o[0]) in REMOVED_OBSTACLES:
+		if obstacles.has(uid) or str(o[0]) in REMOVED_OBSTACLES:
 			continue
 		if is_unlocked(int(o[1]), int(o[2])):
-			continue
+			# 예전 저장에서 새로 내 땅에 들어온 칸이면 그 자리 나무·돌도 가져옴
+			var was_locked := not old_boxes.is_empty()
+			for r in old_boxes:
+				if (r as Rect2i).has_point(Vector2i(int(o[1]), int(o[2]))):
+					was_locked = false
+			if not was_locked:
+				continue
 		obstacles[uid] = _new_obstacle(uid, str(o[0]), int(o[1]), int(o[2]))
 
 
 # ================================================================ 칸·배치
 func is_unlocked(x: int, y: int) -> bool:
+	var p := Vector2i(x - y, x + y)
 	for a in areas:
-		if a.has_point(Vector2i(x, y)):
+		if a.has_point(p):
 			return true
 	return false
 
@@ -215,6 +219,28 @@ func is_unlocked_rect(x: int, y: int, w: int, h: int) -> bool:
 			if not is_unlocked(i, j):
 				return false
 	return true
+
+
+## 영토 모양이 바뀌면서 내 땅 밖에 남은 건물은 가장 가까운 빈자리로 옮김 (예전 저장 한 번만)
+func _move_inside() -> void:
+	for b in buildings:
+		var d := bdef(b)
+		var w := int(d["w"]); var h := int(d["h"])
+		var x := int(b["x"]); var y := int(b["y"])
+		if is_unlocked_rect(x, y, w, h):
+			continue
+		for r in range(1, 40):
+			var done := false
+			for dy in range(-r, r + 1):
+				for dx in range(-r, r + 1):
+					if maxi(absi(dx), absi(dy)) == r and can_move(b, x + dx, y + dy):
+						_grid_b(b, 0)
+						b["x"] = x + dx; b["y"] = y + dy
+						_grid_b(b, int(b["uid"]))
+						done = true
+						break
+				if done: break
+			if done: break
 
 
 func _rebuild_grid() -> void:
@@ -307,7 +333,7 @@ func can_place(def: Dictionary, x: int, y: int) -> bool:
 
 func territory_at(x: int, y: int) -> Dictionary:
 	for t in Data.territories:
-		if t["area"].has_point(Vector2i(x, y)):
+		if Data.in_area(t["area"], x, y):
 			return t
 	return {}
 
@@ -333,7 +359,6 @@ func pay(cost: Dictionary) -> void:
 		var v := int(cost[k])
 		match k:
 			"gold": gold -= v
-			"gems": gems -= v
 			"food": food -= v
 			"wood": wood -= v
 			"stone": stone -= v
@@ -348,7 +373,6 @@ func give(r: Dictionary) -> void:
 		var v := int(r[k])
 		match k:
 			"gold": gold += v; _stat("gold", v)
-			"gems": gems += v
 			"xp": _add_xp(v)
 			"food":
 				var nv: int = min(cap, food + v)
@@ -370,16 +394,12 @@ func give(r: Dictionary) -> void:
 		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
 
-const LEVELUP_GEMS := 2
-
-
 func _add_xp(v: int) -> void:
 	xp += v
 	while true:
 		var nx := xp_for_next()
 		if nx >= 0 and xp >= nx:
 			level += 1
-			gems += LEVELUP_GEMS   # 결제가 없으니 보석은 레벨업으로 모음 (창고 확장 등에 필요)
 			Snd.play("levelup")
 			level_up.emit(level)
 			call_deferred("refresh_quests")
@@ -630,31 +650,6 @@ func collect_tax(b: Dictionary) -> void:
 	_event("tax", b["type"])
 
 
-# ================================================================ 즉시 완료(보석)
-func speed_up_cost(b: Dictionary) -> int:
-	var c := 0
-	match b["state"]:
-		"construct": c = int(bdef(b)["levels"][0]["speedUp"])
-		"upgrade":
-			var lv := int(b["level"])
-			c = int(bdef(b)["levels"][lv]["speedUp"]) if lv < bdef(b)["levels"].size() else 1
-		"deal":
-			var d := current_deal(b)
-			c = int(d.get("speedUp", 1))
-	return max(1, c)
-
-
-func speed_up(b: Dictionary) -> void:
-	var c := speed_up_cost(b)
-	if gems < c:
-		message.emit("보석이 부족해요"); return
-	gems -= c
-	_stat("speed")
-	b["jobStart"] = clock
-	b["jobEnd"] = clock
-	tick(0.0)
-
-
 # ================================================================ 장애물
 func obstacle_block(o: Dictionary) -> String:
 	var d := odef(o)
@@ -743,9 +738,12 @@ func _spawn_murlods() -> void:
 	if n >= 2:
 		return
 	for tries in 200:
-		var a: Rect2i = areas[randi() % areas.size()]
-		var x := a.position.x + randi() % a.size.x
-		var y := a.position.y + randi() % a.size.y
+		var ts: Array = Data.area_tiles(areas[randi() % areas.size()])
+		if ts.is_empty():
+			continue
+		var tv: Vector2i = ts[randi() % ts.size()]
+		var x := tv.x
+		var y := tv.y
 		if Data.buildable(Data.tile(x, y)) and is_free(x, y, 1, 1):
 			var o := _new_obstacle(next_uid, "murlod", x, y)
 			next_uid += 1
@@ -766,18 +764,13 @@ func territory_by_id(tid: String) -> Dictionary:
 
 
 func territory_open(t: Dictionary) -> bool:
-	var a: Rect2i = t["area"]
-	return is_unlocked(a.position.x, a.position.y)
+	return areas.has(t["area"])
 
 
 ## 이미 연 땅에 맞닿은 영토만 탐험 가능 (원작처럼)
 func territory_adjacent(t: Dictionary) -> bool:
-	var a: Rect2i = t["area"]
-	for x in range(a.position.x - 1, a.end.x + 1):
-		if is_unlocked(x, a.position.y - 1) or is_unlocked(x, a.end.y):
-			return true
-	for y in range(a.position.y, a.end.y):
-		if is_unlocked(a.position.x - 1, y) or is_unlocked(a.end.x, y):
+	for a in areas:
+		if Data.areas_touch(a, t["area"]):
 			return true
 	return false
 
@@ -801,20 +794,6 @@ func start_explore(t: Dictionary) -> bool:
 	_begin_job(explore, float(t["time"]), int(t["workers"]))
 	Snd.play("whoosh")
 	message.emit("%s 탐험을 시작해요" % t["name"])
-	return true
-
-
-## 보석으로 바로 열기
-func explore_now(t: Dictionary) -> bool:
-	if t.is_empty() or territory_open(t): return false
-	if not territory_adjacent(t):
-		message.emit("맞닿은 땅부터 열 수 있어요"); return false
-	if gems < int(t["gems"]):
-		message.emit("보석이 부족해요"); return false
-	gems -= int(t["gems"])
-	if not explore.is_empty() and explore["tid"] == t["id"]:
-		explore = {}
-	_unlock(t)
 	return true
 
 
@@ -1016,24 +995,6 @@ func quest_complete(q: Dictionary) -> bool:
 	return true
 
 
-func step_gem_cost(q: Dictionary, i: int) -> int:
-	return max(0, int(q["steps"][i]["count"]) - step_progress(q, i)) * 3
-
-
-func buy_step(q: Dictionary, i: int) -> bool:
-	var s: Dictionary = q["steps"][i]
-	if s["type"] == "upgrade" or s["type"] == "expand":
-		message.emit("이 걸음은 보석으로 끝낼 수 없어요"); return false
-	var c := step_gem_cost(q, i)
-	if gems < c:
-		message.emit("보석이 부족해요"); return false
-	gems -= c
-	if active_quests.has(q["id"]):
-		active_quests[q["id"]][i] = int(s["count"])
-	check_quests()
-	return true
-
-
 func check_quests() -> void:
 	var done: Array = []
 	for qid in quest_order:
@@ -1088,13 +1049,14 @@ func save_game() -> void:
 		if is_unlocked(int(o["x"]), int(o["y"])):
 			ol.append(o)
 	var ar: Array = []
-	for a in areas:
-		ar.append([a.position.x, a.position.y, a.end.x, a.end.y])
+	for t in Data.territories:      # 연 영토 이름으로 저장 (시작 땅은 늘 열려 있음)
+		if territory_open(t):
+			ar.append(t["id"])
 	var aq := {}
 	for qid in quest_order:
 		if active_quests.has(qid):
 			aq[qid] = active_quests[qid]
-	var o := {"v": SAVE_VERSION, "gold": gold, "gems": gems, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
+	var o := {"v": SAVE_VERSION, "gold": gold, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
 		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
 		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
 		"maxZoom": allow_max_zoom, "explore": explore}
@@ -1109,13 +1071,24 @@ func load_game() -> bool:
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if not (d is Dictionary) or int(d.get("v", 0)) != SAVE_VERSION:
 		return false
-	gold = int(d["gold"]); gems = int(d["gems"]); food = int(d["food"]); wood = int(d["wood"])
+	gold = int(d["gold"]); food = int(d["food"]); wood = int(d["wood"])
 	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
 	next_uid = int(d["nextUid"])
 	areas.clear()
+	areas.append(Data.start_frame)
+	var old_boxes: Array = []        # 예전 저장: 영토가 화면에서 마름모이던 때의 칸 네모
 	for a in d["areas"]:
-		areas.append(Rect2i(int(a[0]), int(a[1]), int(a[2]) - int(a[0]), int(a[3]) - int(a[1])))
+		if a is String:
+			var tt := territory_by_id(a)
+			if not tt.is_empty():
+				areas.append(tt["area"])
+			continue
+		old_boxes.append(Rect2i(int(a[0]), int(a[1]), int(a[2]) - int(a[0]), int(a[3]) - int(a[1])))
+		for tt in Data.territories:
+			var o: Array = tt["old"]
+			if o.size() == 4 and int(o[0]) == int(a[0]) and int(o[1]) == int(a[1]):
+				areas.append(tt["area"])
 	buildings.clear()
 	for b in d["buildings"]:
 		if not Data.building_defs.has(str(b["type"])):
@@ -1134,7 +1107,7 @@ func load_game() -> bool:
 		if bool(o.get("done1", false)): ob["done1"] = true
 		if bool(o.get("chicken", false)): ob["chicken"] = true
 		obstacles[int(ob["uid"])] = ob
-	_add_scenery()
+	_add_scenery(old_boxes)
 	allow_max_zoom = bool(d.get("maxZoom", false))
 	explore = d.get("explore", {}) if d.get("explore", {}) is Dictionary else {}
 	# 저장 당시 걸어가던 일은 다시 걸어가게
@@ -1160,6 +1133,8 @@ func load_game() -> bool:
 		seen_quests.append(str(q))
 	_load_stats(d)
 	_rebuild_grid()
+	if not old_boxes.is_empty():
+		_move_inside()
 	refresh_quests()
 	return true
 

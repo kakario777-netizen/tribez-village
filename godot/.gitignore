@@ -1,2 +1,4 @@
 .godot/
 *.import
+!/assets/bake/ground_a.png.import
+!/assets/bake/ground_b.png.import

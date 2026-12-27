@@ -287,11 +287,9 @@ func _build(id: String) -> String:
 
 func _find_spot(def: Dictionary) -> Vector2i:
 	for a in Game.areas:
-		var r: Rect2i = a
-		for y in range(r.position.y, r.end.y):
-			for x in range(r.position.x, r.end.x):
-				if Game.can_place(def, x, y):
-					return Vector2i(x, y)
+		for c in Data.area_tiles(a):
+			if Game.can_place(def, c.x, c.y):
+				return c
 	return Vector2i(-1, -1)
 
 
@@ -345,7 +343,7 @@ func _economy() -> void:
 	for k in last_block.keys():
 		for rr in ["lumber"]:   # 만드는 데 오래 걸리는 목재만 따로 챙김
 			if str(last_block[k]).find("부족") >= 0 and str(last_block[k]).find(str(Data.res_by_id[rr]["name"])) >= 0: short[rr] = true
-	# 0) 창고가 작아 퀘스트 비용을 못 담으면 창고부터 (보석으로 올리는 단계 포함)
+	# 0) 창고가 작아 퀘스트 비용을 못 담으면 창고부터
 	for k in last_block.keys():
 		if str(last_block[k]).find("부족") >= 0:
 			for b in Game.buildings:
@@ -443,7 +441,7 @@ func _score(r: Dictionary, want: Dictionary) -> float:
 
 # ---------------------------------------------------------------- 규칙 점검
 func _check_rules() -> void:
-	for k in ["gold", "gems", "food", "wood", "stone", "lumber"]:
+	for k in ["gold", "food", "wood", "stone", "lumber"]:
 		if int(Game.get(k)) < 0:
 			_problem("%s 음수: %d" % [k, int(Game.get(k))])
 	if Game.busy_workers() > Game.population():
@@ -478,7 +476,7 @@ func _report() -> void:
 			never.append(q["id"])
 	var rep := {
 		"hours": snappedf(Game.clock / 3600.0, 0.1), "level": Game.level, "done": Game.done_quests.size(), "total": Data.quests.size(),
-		"actions": actions, "gold": Game.gold, "gems": Game.gems, "food": Game.food, "wood": Game.wood, "stone": Game.stone, "lumber": Game.lumber,
+		"actions": actions, "gold": Game.gold, "food": Game.food, "wood": Game.wood, "stone": Game.stone, "lumber": Game.lumber,
 		"population": Game.population(), "happiness": Game.happiness(), "buildings": Game.buildings.size(), "areas": Game.areas.size(),
 		"quest_hours": quest_time, "level_hours": level_time, "active": stuck, "not_started": never, "problems": problems,
 	}

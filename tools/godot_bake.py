@@ -92,7 +92,7 @@ def try_place(t, x, y, inside):
     if x < 0 or y < 0 or x + w > N or y + h > N: return False
     for j in range(y, y + h):
         for i in range(x, x + w):
-            if used[j, i] or not buildable(T[j, i]) or in_start(i, j) != inside: return False
+            if used[j, i] or not (buildable(T[j, i]) or t == 'raft') or in_start(i, j) != inside: return False
     used[y:y + h, x:x + w] = True
     return True
 
@@ -261,7 +261,7 @@ cache = {}
 vars_ = {}
 def obstacle_sprite(t, u):
     if t not in vars_:
-        vars_[t] = [f'{t}_{i}' for i in range(1, 21) if os.path.exists(os.path.join(SPR, 'obstacles', f'{t}_{i}.png'))]
+        vars_[t] = [f'{t}_{i}' for i in range(1, 21) if os.path.exists(_op(f'{t}_{i}'))]
     vs = vars_[t]
     return vs[(u * 7 + 3) % len(vs)] if vs else t
 for t, x, y, u in sorted(obstacles, key=lambda o: o[1] + o[2]):

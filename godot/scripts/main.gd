@@ -203,7 +203,7 @@ func _fog_rects() -> void:
 	var rs := PackedVector4Array()
 	for a in Game.areas:
 		var r := Data.area_px(a)
-		var top := r.position.y - (3000.0 if (a as Rect2i).position.y <= Data.start_frame.position.y else 0.0)
+		var top := r.position.y - (3000.0 if Data.island == Data.HOME and (a as Rect2i).position.y <= Data.start_frame.position.y else 0.0)
 		rs.append(Vector4(r.position.x, top, r.end.x, r.end.y))
 	fog_mat.set_shader_parameter("rect_n", mini(rs.size(), 24))
 	while rs.size() < 24:
@@ -838,9 +838,42 @@ void fragment(){
 }"""
 	var m := ShaderMaterial.new()
 	m.shader = sh
+	if Data.snowy:                   # 눈밭이 누렇게 뜨지 않게 차가운 빛
+		m.set_shader_parameter("warm", Vector3(-0.022, -0.008, 0.012))
 	r.material = m
 	cl.add_child(r)
 	add_child(cl)
+	if Data.snowy:
+		_add_snowfall()
+
+
+## 눈 섬: 화면 위로 천천히 내리는 눈 (큰 눈송이 조금 + 작은 눈송이)
+func _add_snowfall() -> void:
+	var cl := CanvasLayer.new()
+	cl.layer = 1
+	add_child(cl)
+	var im := Image.create(5, 5, false, Image.FORMAT_RGBA8)
+	for y in 5:
+		for x in 5:
+			if absi(x - 2) + absi(y - 2) <= 2:
+				im.set_pixel(x, y, Color(1, 1, 1, 1) if absi(x - 2) + absi(y - 2) <= 1 else Color(0.8, 0.89, 0.97, 0.9))
+	var t := ImageTexture.create_from_image(im)
+	for spec in [[46, 0.8, 46.0, 14.0], [22, 1.5, 70.0, 10.0]]:      # 수, 크기, 빠르기, 사는 시간
+		var p := CPUParticles2D.new()
+		var vis := get_viewport().get_visible_rect().size
+		p.texture = t
+		p.amount = spec[0]
+		p.lifetime = spec[3] * vis.y / 720.0 * 1.15
+		p.preprocess = p.lifetime
+		p.position = Vector2(vis.x * 0.5 + 60.0, -12.0)
+		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		p.emission_rect_extents = Vector2(vis.x * 0.62, 4.0)
+		p.direction = Vector2(-0.22, 1.0)
+		p.spread = 9.0
+		p.gravity = Vector2.ZERO
+		p.initial_velocity_min = spec[2]; p.initial_velocity_max = spec[2] * 1.5
+		p.scale_amount_min = spec[1] * 0.7; p.scale_amount_max = spec[1]
+		cl.add_child(p)
 
 
 const SHADOW_TINT := Color(0.06, 0.22, 0.2, 0.55)

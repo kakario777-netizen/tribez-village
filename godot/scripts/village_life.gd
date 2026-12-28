@@ -142,7 +142,7 @@ func _draw() -> void:
 			var h := w * pt.get_height() / pt.get_width()
 			draw_texture_rect(pt, Rect2(p["p"] - Vector2(w, h) / 2.0, Vector2(w, h)), false, c)
 	for b in bugs:
-		if not b["on"]:
+		if not b["on"] or Data.snowy:      # 눈 섬엔 나비 없음
 			continue
 		var t := Spr.tex("deco/butterfly" if int(b["seed"]) % 2 == 0 else "deco/butterfly_blue")
 		if t == null:

@@ -73,18 +73,21 @@ def block(X, Y, w, hh): used.update((X + i, Y + j) for i in range(w) for j in ra
 B = [['main', mx, my, 1], ['warehouse', mx - 6, my + 1, 1], ['hut', mx + 6, my + 1, 1]]
 for (_, X, Y, _l), s in zip(B, (4, 3, 2)): block(X - 1, Y - 1, s + 2, s + 2)
 SZ = {o['id']: o.get('size', [1, 1]) for o in json.load(open(f'{D}/obstacles.json'))['list']}
-rnd = random.Random(8); cand = [(int(a), int(b)) for b, a in np.argwhere(st)]; uid = 5_000_001
+block(sx, sy + 25, 5, 5)                  # 오로라 자리
+rnd = random.Random(8); uid = 5_000_001
+infr = (u >= START[0]) & (u < START[2]) & (v >= START[1]) & (v < START[3])
+cand = [(int(a), int(b)) for b, a in np.argwhere(infr)]
 def put(t, cnt, ok=lambda X, Y: True, gap=0):
     global uid
     w, hh = SZ[t]; c = 0; rnd.shuffle(cand)
     for X, Y in cand:
         if c >= cnt: break
         cells = [(X + i, Y + j) for i in range(-gap, w + gap) for j in range(-gap, hh + gap)]
-        if any(q in used or not (0 <= q[0] < N and 0 <= q[1] < N) for q in cells) or any(G[Y + j, X + i] not in ',*f' or not st[Y + j, X + i] for i in range(w) for j in range(hh)) or not ok(X, Y): continue
+        if any(q in used or not (0 <= q[0] < N and 0 <= q[1] < N) for q in cells) or any(G[Y + j, X + i] not in ('~' if t == 'raft' else ',*f') or not infr[Y + j, X + i] for i in range(w) for j in range(hh)) or not ok(X, Y): continue
         OB.append([t, X, Y, uid]); uid += 1; c += 1; used.update((X + i, Y + j) for i in range(w) for j in range(hh))
     if c < cnt: print('덜 놓임', t, c, cnt)
 far = lambda X, Y: max(abs(X - mx - 1), abs(Y - my - 3)) > 8
-hu, hv = 16, 134      # 뗏목: 물굽이 옆 물가
+hu, hv = 12, 130      # 뗏목: 물굽이 안쪽 물 위
 cand.sort(key=lambda q: abs(q[0] - q[1] - hu) + abs(q[0] + q[1] - hv)); _sh = rnd.shuffle; rnd.shuffle = lambda q: None; put('raft', 1); rnd.shuffle = _sh
 put('huge_stone', 1, far, 1); put('big_tree', 1, far, 1); put('big_snowdrift', 6, lambda X, Y: True, 1); put('snowdrift', 16, lambda X, Y: True, 1)
 put('big_stone', 3, far); put('stone', 7); put('tree', 26, far); put('apple_tree', 3, far); put('berry_bush', 4); put('bush', 6); put('stump', 4); put('chest', 1, far)

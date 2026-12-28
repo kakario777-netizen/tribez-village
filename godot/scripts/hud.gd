@@ -228,7 +228,9 @@ func _ready() -> void:
 	get_tree().create_timer(5.0).timeout.connect(func():
 		Updater.mark_ok()
 		if not "--shot" in " ".join(OS.get_cmdline_user_args()):   # 화면 찍기 확인 중엔 업데이트 창 안 띄움
-			Updater.check())
+			if not Updater.has_meta("auto"):      # 앱을 켠 뒤 한 번만 (섬을 옮겨도 다시 묻지 않음)
+				Updater.set_meta("auto", true)
+				Updater.check())
 	_build_top_left()
 	_build_top_right()
 	_build_quest_column()
@@ -920,9 +922,12 @@ func _chapter_card(t: String) -> void:
 	fx_layer.add_child(cc)
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	chapter_card = cc
+	cc.modulate.a = 0.0
+	for i in 4:                      # 섬을 막 불러온 긴 첫 프레임에 연출이 지나가 버리지 않게 잠깐 기다림
+		await get_tree().process_frame
+	if not is_instance_valid(cc): return
 	Snd.play("levelup", -6.0)
 	var tw := cc.create_tween()
-	cc.modulate.a = 0.0
 	tw.tween_property(cc, "modulate:a", 1.0, 0.35)
 	tw.tween_interval(1.9)
 	tw.tween_property(cc, "modulate:a", 0.0, 0.4)

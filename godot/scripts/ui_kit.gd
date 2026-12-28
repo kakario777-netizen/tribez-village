@@ -431,7 +431,7 @@ static func pulse(c: CanvasItem, amount: float = 1.25) -> void:
 		return
 	if c is Control:
 		(c as Control).pivot_offset = (c as Control).size / 2.0
-	var old: Variant = c.get_meta("pt", null)
+	var old: Variant = c.get_meta("pt") if c.has_meta("pt") else null
 	if old is Tween and (old as Tween).is_valid() and (old as Tween).is_running():
 		(old as Tween).kill()
 		c.scale = c.get_meta("base_scale", c.scale)

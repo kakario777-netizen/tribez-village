@@ -42,3 +42,4 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 인물 얼굴(sprites2d/faces) 5명: PixelLab 글 설명만으로 생성(바탕 그림 없음), tools/import_faces.py 로 둥글게 자름
 
 [눈꽃 섬] sprites2d/snow: 1섬 그림에 눈을 얹은 밑그림(tools/snow_job.py)으로 PixelLab 에서 다시 뽑음. 넣기 tools/import_snow.py (고른 것 tools/snow_pick.py), 바닥 묶음 tools/pack_ground.py, 지도 tools/make_island2.py → tools/godot_bake.py snow
+[6장] 가락 얼굴(faces/singer), 가락의 집(obstacles/music_house·music_ruin), 물건(items/find_mitten·music_sheet·bone_flute): PixelLab. 집 밑그림 tools/iso_guide/story.py, 넣기 tools/import_ch6.py → import_snow.py

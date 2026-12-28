@@ -5,7 +5,7 @@ S='godot/assets/sprites2d/'
 def src(n): return Image.open(glob.glob(f'pixellab/out/v1_{n}/*.png')[0]).convert('RGBA')
 def crop(a): return a.crop(a.getchannel('A').point(lambda v:255*(v>30)).getbbox())
 import json   # 배는 5x5칸 자리에 맞춘 넓은 판에 얹음 (그림은 늘리지 않음). 밑그림 768px 의 바닥 가운데 = (384,570)
-P=json.load(open('tools/ice_ship_place.json'));a=Image.open(glob.glob('pixellab/out/v2_ice_ship_290/*.png')[0]).convert('RGBA');W,H=512,560
+P=json.load(open('tools/ice_ship_place.json'));a=Image.open(glob.glob('pixellab/out/v2_ice_ship_230/*.png')[0]).convert('RGBA');W,H=512,560
 o=Image.new('RGBA',(W,H));o.alpha_composite(a,(round(W/2+(P['b'][0]-384)*P['s']-P['ox']),round(H-W/4+(P['b'][1]-570)*P['s']-P['oy'])));t=o.getbbox()[1];o.crop((0,t,W,H)).save(S+'obstacles/ice_ship.png')
 for n,v in dict(receiver=22,newspaper=22,cabin_key=22,warm_stone=22,logbook=22,note=22).items(): crop(src(f'i_{n}_{v}')).save(S+f'items/find_{n}.png')
 if glob.glob('pixellab/out/a_yeti_*'):

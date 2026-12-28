@@ -686,6 +686,74 @@
     "xp": 20
    },
    "implemented": true
+  },
+  {
+   "id": "marble_rock",
+   "name": "하얀 돌더미",
+   "emoji": "",
+   "size": [
+    2,
+    2
+   ],
+   "action": "깨기",
+   "time": "20:00",
+   "cost": {
+    "gold": 500
+   },
+   "workers": 3,
+   "reward": {
+    "marble": 5,
+    "xp": 80
+   },
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "stonehenge_up",
+   "name": "스톤헨지",
+   "emoji": "🗿",
+   "size": [
+    3,
+    3
+   ],
+   "action": "대리석으로 다시 세우기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 800,
+    "marble": 200,
+    "gold": 5000
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 200,
+    "gold": 200
+   },
+   "anchor": "bottom",
+   "becomes": "stonehenge2",
+   "implemented": true
+  },
+  {
+   "id": "stonehenge2",
+   "name": "하얀 스톤헨지",
+   "emoji": "🗿",
+   "size": [
+    3,
+    3
+   ],
+   "action": "정령의 의식",
+   "time": "4:00:00",
+   "cost": {
+    "gold": 4500
+   },
+   "workers": 2,
+   "reward": {
+    "gold": 9000,
+    "xp": 800
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "implemented": true
   }
  ]
 }

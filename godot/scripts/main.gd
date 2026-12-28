@@ -944,7 +944,7 @@ func _make_building(b: Dictionary) -> void:
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
 ## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
 const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "snowdrift": 0.75, "big_snowdrift": 0.8, "igloo": 0.95, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
-	"berry_bush": 0.84, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8}
+	"berry_bush": 0.84, "big_stone": 0.95, "marble_rock": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8}
 
 var _used_cache := {}
 
@@ -1023,7 +1023,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
@@ -1146,7 +1146,7 @@ func _rebuild_objects() -> void:
 
 ## 원작처럼 받은 자원 아이콘이 그 자리에서 떠오르며 사라짐
 var floaters: Array = []
-const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber", "cut_stone": "ui/icon_cut_stone"}
+const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber", "cut_stone": "ui/icon_cut_stone", "marble": "ui/icon_marble"}
 
 
 func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
@@ -1879,6 +1879,7 @@ const STATIONS := {
 	"pig_farm": [[1.6, 2.68, false, "", 0.0], [2.35, 2.5, true, "", 0.0]],
 	"shaman_shop": [[1.12, 1.72, false, "", 0.0], [1.82, 1.12, true, "", 0.0]],
 	"bathhouse": [[1.15, 2.62, false, "", 0.0], [2.72, 1.6, true, "", 0.0]],
+	"marble_pit": [[0.62, 1.9, false, "obstacles/stone", 22.0], [1.95, 0.62, true, "obstacles/stone", 22.0]],
 	"theater": [[1.35, 2.2, false, "", 0.0], [2.0, 1.75, true, "", 0.0]],
 	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
 	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
@@ -2574,7 +2575,7 @@ func _deal_icon(dl: Dictionary) -> String:
 	if Spr.tex("items/crop_" + str(dl.get("id", ""))) != null:
 		return "items/crop_" + str(dl["id"])
 	for key in dl.get("reward", {}).keys():
-		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone"}.get(str(key), "")
+		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone", "marble": "marble"}.get(str(key), "")
 		if n != "":
 			return "ui/icon_" + n
 	return "ui/icon_star"

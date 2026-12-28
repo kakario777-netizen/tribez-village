@@ -1838,7 +1838,7 @@ func _ring_portrait(size: int, giver: String) -> Control:
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
-const MAKES := {"lumber": "lumber_mill", "stone": "quarry", "cut_stone": "stone_mill", "food": "patch", "wood": "forester"}
+const MAKES := {"lumber": "lumber_mill", "stone": "quarry", "cut_stone": "stone_mill", "marble": "marble_pit", "food": "patch", "wood": "forester"}
 
 
 ## 돋보기: 지금 손대야 하는 바로 그것들을 화살표로 (예: 2레벨로 올릴 퀘스트면 아직 2레벨이 아닌 건물 전부)
@@ -1858,7 +1858,7 @@ func _find(s: Dictionary) -> void:
 				if str(sh["to"]) == Data.island:
 					show_msg("비행선이 오는 중이에요 (%s)" % Data.fmt_time(maxf(1.0, float(sh["at"]) - Game.clock)))
 					return
-			show_msg("옛사람의 섬 선착장에서 보내야 해요")
+			show_msg("%s 선착장에서 보내야 해요" % str(Data.island_info("marble_fjord" if Data.island == Data.HOME else Data.HOME)["name"]))
 			return
 		"send":
 			tgt = "zeppelin_harbor"

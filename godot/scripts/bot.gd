@@ -245,7 +245,7 @@ func _do_step(s: Dictionary) -> String:
 		"send":
 			for b in Game.buildings:
 				if b["type"] == "zeppelin_harbor" and int(b["level"]) >= 1:
-					return "" if Game.send_ship(b, "marble_fjord", tgt, 100) else "비행선: " + Game.ship_block(b, "marble_fjord", tgt, 100)
+					return "" if Game.send_ship(b, _other(), tgt, 100) else "비행선: " + Game.ship_block(b, _other(), tgt, 100)
 			return _build("zeppelin_harbor")
 		"receive":
 			return "비행선 기다리는 중"
@@ -373,7 +373,7 @@ func _economy() -> void:
 		return   # 일꾼을 모으는 중
 	var short := {}   # 퀘스트가 모자라다고 한 자원
 	for k in last_block.keys():
-		for rr in ["lumber", "cut_stone"]:   # 만드는 데 오래 걸리는 것은 따로 챙김
+		for rr in ["lumber", "cut_stone", "marble"]:   # 만드는 데 오래 걸리는 것은 따로 챙김
 			if str(last_block[k]).find("부족") >= 0 and _lacks(str(last_block[k]), rr): short[rr] = true
 	var low := short.duplicate()   # 창고를 올릴 때는 퀘스트가 모자라다는 음식·돌도 아낌
 	for k in last_block.keys():
@@ -389,7 +389,7 @@ func _economy() -> void:
 			# 창고가 가득 찼는데도 모자라면 (올릴 수 없으면) 창고를 하나 더 짓기
 			# 모자란 그 자원이 창고에 꽉 찼을 때만 (다른 자원이 찼다고 짓지 않음)
 			var full := false
-			for r in ["food", "wood", "stone", "lumber", "cut_stone"]:
+			for r in ["food", "wood", "stone", "lumber", "cut_stone", "marble"]:
 				if _lacks(str(last_block[k]), r) and int(Game.get(r)) >= Game.capacity(): full = true
 			if full and _count_type("warehouse") < 20 and Game.build_block(Data.building_defs["warehouse"]) == "":
 				_build("warehouse")
@@ -419,7 +419,7 @@ func _economy() -> void:
 	var reserve: int = max(need_workers, 0 if Game.population() < 10 else 2)
 	var cap := Game.capacity()
 	var want := {}
-	for k in ["food", "wood", "stone", "lumber", "cut_stone"]:
+	for k in ["food", "wood", "stone", "lumber", "cut_stone", "marble"]:
 		want[k] = 1.0 - float(Game.get(k)) / max(1.0, cap)   # 비어 있을수록 큼
 	want["gold"] = 0.3 if Game.gold < 100000 else 0.01   # 넉넉하면 금화 벌이는 뒤로
 	want["xp"] = 0.1
@@ -449,7 +449,7 @@ func _economy() -> void:
 			if Game.deal_block(b, d) == "":
 				jobs.append([_score(d["reward"], want) / max(60.0, float(d["time"])) * 600.0, "deal", b, d])
 	for o in Game.obstacles.values():
-		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "music_ruin", "music_house", "ice_ship"]: continue
+		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "stonehenge_up", "music_ruin", "music_house", "ice_ship"]: continue
 		var od := Game.odef(o)
 		if od["persistent"] or o["type"] in ["airplane", "cave", "jamboa_ruin", "murlod_hut", "huge_stone", "gold_vein"]:
 			if not od["persistent"]:
@@ -497,12 +497,12 @@ func _score(r: Dictionary, want: Dictionary) -> float:
 
 # ---------------------------------------------------------------- 규칙 점검
 func _check_rules() -> void:
-	for k in ["gold", "food", "wood", "stone", "lumber", "cut_stone"]:
+	for k in ["gold", "food", "wood", "stone", "lumber", "cut_stone", "marble"]:
 		if int(Game.get(k)) < 0:
 			_problem("%s 음수: %d" % [k, int(Game.get(k))])
 	if Game.busy_workers() > Game.population():
 		_problem("일하는 일꾼(%d)이 주민 수(%d)보다 많음" % [Game.busy_workers(), Game.population()])
-	for k in ["food", "wood", "stone", "lumber", "cut_stone"]:
+	for k in ["food", "wood", "stone", "lumber", "cut_stone", "marble"]:
 		if not Data.snowy and int(Game.get(k)) > Game.capacity() + 1:   # 눈꽃 섬은 배에 실어 온 짐이 창고보다 많음
 			_problem("%s가 창고 용량 초과: %d/%d" % [k, int(Game.get(k)), Game.capacity()])
 
@@ -570,3 +570,7 @@ func _report() -> void:
 		why[hid] = Game.build_block(Data.building_defs[hid])
 	rep["why"] = why
 	print("BOTREPORT ", JSON.stringify(rep))
+
+
+func _other() -> String:
+	return "marble_fjord" if Data.island == Data.HOME else Data.HOME

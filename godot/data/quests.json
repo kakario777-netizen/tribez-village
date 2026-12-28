@@ -4804,6 +4804,436 @@
      "하얀 돌산으로 가는 길부터 열어야 해요."
     ]
    ]
+  },
+  {
+   "id": "s_peak",
+   "title": "산이 통째로 하얘요",
+   "after": [
+    "s_lantern"
+   ],
+   "island": "marble_fjord",
+   "chapter": "9장 · 하얀 돌",
+   "giver": "child",
+   "desc": "파란 빛이 난 데가 저기예요. 눈이 녹아도 하얀 산이요!",
+   "talk": [
+    [
+     "aurora",
+     "빛이 꺼지기 전에 가 봐요."
+    ],
+    [
+     "professor",
+     "서두르지 마. 가파른 산이야."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "expand",
+     "target": "s8",
+     "count": 1,
+     "text": "하얀 돌산 열기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 2000
+   },
+   "talkDone": [
+    [
+     "child",
+     "우와, 눈이 아니라 돌이 하얘요!"
+    ],
+    [
+     "professor",
+     "대리석이야! 다듬으면 거울처럼 반짝이는 귀한 돌이지."
+    ],
+    [
+     "aurora",
+     "빛은… 산 너머 더 북쪽이었나 봐요. 길이 돌로 막혀 있어요."
+    ]
+   ]
+  },
+  {
+   "id": "s_white",
+   "title": "막힌 고갯길",
+   "after": [
+    "s_peak"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "돌더미부터 깨자. 그런데 이상하네. 누가 먼저 파던 자국이 있어.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "marble_rock",
+     "count": 3,
+     "text": "하얀 돌더미 3개 깨기"
+    },
+    {
+     "type": "find",
+     "target": "pickaxe",
+     "count": 3,
+     "text": "돌더미와 머로드에게서 곡괭이 3개 찾기",
+     "from": "clear:marble_rock|clear:murlod",
+     "chance": 0.8
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 800
+   },
+   "talkDone": [
+    [
+     "professor",
+     "곡괭이가 셋이나 나왔어. 하나는 자루에 잎이 새겨져 있네."
+    ],
+    [
+     "aurora",
+     "엄마 아빠도 여기서 길을 뚫고 있었던 거예요!"
+    ],
+    [
+     "professor",
+     "그럼 우리가 마저 뚫자. 채굴장을 제대로 지어서."
+    ]
+   ]
+  },
+  {
+   "id": "s_need",
+   "title": "돌을 캐려면 돌이 있어야",
+   "after": [
+    "s_white"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "채굴장 기둥을 받칠 다듬은 돌이 한참 모자라. 잠보아한테 부탁하자.",
+   "steps": [
+    {
+     "type": "visit",
+     "target": "ancients",
+     "count": 1,
+     "text": "옛사람의 섬에 다녀오기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   }
+  },
+  {
+   "id": "h_supply",
+   "title": "든든한 뒷배",
+   "after": [
+    "s_need"
+   ],
+   "island": "ancients",
+   "giver": "jamboa",
+   "desc": "다듬은 돌? 그건 우리 석공소가 최고지! 일꾼들 먹을 것도 실어 가.",
+   "talk": [
+    [
+     "jamboa",
+     "또 왔네! 이번엔 뭐가 모자라?"
+    ],
+    [
+     "aurora",
+     "하얀 산을 찾았어요. 그걸 캐면 이 섬에도 나눠 드릴게요!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "send",
+     "target": "cut_stone",
+     "count": 400,
+     "text": "눈꽃 섬에 다듬은 돌 400개 보내기"
+    },
+    {
+     "type": "send",
+     "target": "food",
+     "count": 800,
+     "text": "눈꽃 섬에 음식 800개 보내기"
+    }
+   ],
+   "reward": {
+    "gold": 2500,
+    "xp": 600
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "하얀 돌이라… 극장 기둥을 그걸로 세우면 근사하겠는걸."
+    ]
+   ]
+  },
+  {
+   "id": "s_pit",
+   "title": "하얀 산의 문",
+   "after": [
+    "h_supply"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "돌이 도착하면 바로 기둥을 세우자. 갱도는 내가 봐 둔 자리로 뚫을게.",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "cut_stone",
+     "count": 400,
+     "text": "눈꽃 섬에서 다듬은 돌 400개 받기"
+    },
+    {
+     "type": "build",
+     "target": "marble_pit",
+     "count": 1,
+     "text": "대리석 채굴장 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "child",
+     "수레다! 저 한 번만 태워 주세요!"
+    ],
+    [
+     "professor",
+     "…딱 한 번만이다."
+    ]
+   ]
+  },
+  {
+   "id": "s_marble",
+   "title": "첫 번째 대리석",
+   "after": [
+    "s_pit"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "돌 캐는 소리에 박자가 있어요. 제가 노래를 맞춰 줄 테니 다들 힘내요!",
+   "steps": [
+    {
+     "type": "deal",
+     "target": "marble_pit",
+     "count": 3,
+     "text": "채굴장에서 대리석 캐기 3번",
+     "deal": ""
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 800
+   },
+   "talkDone": [
+    [
+     "singer",
+     "영차, 영차! 다들 제 노래에 맞춰 두드려요!"
+    ],
+    [
+     "child",
+     "반짝반짝해요. 얼음 같은데 안 녹아요."
+    ]
+   ]
+  },
+  {
+   "id": "s_deep",
+   "title": "벽에 그려진 거인",
+   "after": [
+    "s_marble"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "안쪽 벽을 두드리니 텅 빈 소리가 나. 채굴장을 넓혀서 들어가 보자.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "marble_pit",
+     "count": 1,
+     "text": "대리석 채굴장 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "gold": 2500,
+    "xp": 900
+   },
+   "talkDone": [
+    [
+     "professor",
+     "벽화야! 엄청나게 큰 거인이 눈을 감고 누워 있어."
+    ],
+    [
+     "aurora",
+     "그 앞에 둥근 돌기둥들이 있어요. 이거… 옛사람의 섬에 있는 스톤헨지랑 똑같아요!"
+    ],
+    [
+     "professor",
+     "기둥이 하얗게 칠해져 있군. 거인의 꿈을 보려면 하얀 돌로 세워야 한다는 뜻 같아."
+    ]
+   ]
+  },
+  {
+   "id": "s_port",
+   "title": "눈꽃 섬에도 선착장을",
+   "after": [
+    "s_marble"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "받기만 했으니 이제 우리도 보내요. 여기에도 선착장이 있어야겠어요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "zeppelin_harbor",
+     "count": 1,
+     "text": "눈꽃 섬에 비행선 선착장 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 600
+   },
+   "talkDone": [
+    [
+     "child",
+     "이제 우리 하늘 물고기도 생겼다!"
+    ]
+   ]
+  },
+  {
+   "id": "s_ship_marble",
+   "title": "하얀 선물",
+   "after": [
+    "s_deep",
+    "s_port"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "극장 기둥이랑 스톤헨지까지 세우려면 대리석 300개는 있어야 해요.",
+   "steps": [
+    {
+     "type": "send",
+     "target": "marble",
+     "count": 300,
+     "text": "옛사람의 섬에 대리석 300개 보내기"
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "우리가 처음으로 보내는 배예요. 저도 같이 갈래요!"
+    ]
+   ]
+  },
+  {
+   "id": "h_theater",
+   "title": "반짝이는 기둥",
+   "after": [
+    "s_ship_marble"
+   ],
+   "island": "ancients",
+   "giver": "jamboa",
+   "desc": "기둥 두 개만 바꿔도 극장이 확 살아날 거야. 돌은 언제 와?",
+   "talk": [
+    [
+     "jamboa",
+     "어서 와! 눈 섬 물이 좋은가, 키가 컸네?"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "receive",
+     "target": "marble",
+     "count": 300,
+     "text": "옛사람의 섬에서 대리석 300개 받기"
+    },
+    {
+     "type": "upgrade",
+     "target": "theater",
+     "count": 1,
+     "text": "극장 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "gold": 4000,
+    "xp": 1200
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "봐라, 달빛에 기둥이 반짝여!"
+    ],
+    [
+     "shaman",
+     "고운 돌이구먼. 남은 돌은 스톤헨지에 쓰게. 요즘 돌들이 자꾸 웅웅거려."
+    ]
+   ]
+  },
+  {
+   "id": "h_henge",
+   "title": "거인의 꿈",
+   "after": [
+    "h_theater"
+   ],
+   "island": "ancients",
+   "giver": "shaman",
+   "desc": "하얀 돌로 기둥을 다시 세우고 의식을 올리세. 돌이 할 말이 있는 모양이야.",
+   "talk": [
+    [
+     "aurora",
+     "벽화에서 봤어요. 하얀 기둥이면 거인의 꿈이 보일 거래요."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "stonehenge_up|stonehenge",
+     "count": 1,
+     "text": "스톤헨지를 대리석으로 다시 세우기"
+    },
+    {
+     "type": "gather",
+     "target": "stonehenge2",
+     "count": 1,
+     "text": "하얀 스톤헨지에서 의식 올리기"
+    },
+    {
+     "type": "find",
+     "target": "little_idol",
+     "count": 1,
+     "text": "빛 속에 남은 물건 찾기",
+     "from": "gather:stonehenge2",
+     "chance": 1.0
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 2000
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "보이는구먼. 북쪽 끝에 거인이 누워 있어. 숨을 쉴 때마다 눈보라가 이는구나."
+    ],
+    [
+     "aurora",
+     "거인 옆에 두 사람이 있어요! 천막에 불이 켜져 있어요!"
+    ],
+    [
+     "hermit",
+     "그 작은 우상, 내 스승이 깎던 것이오. 우상은 눈을 맞춰 줘야 깨어난다 했소."
+    ],
+    [
+     "professor",
+     "눈을 맞춘다… 큰 우상의 눈이 빠져 있다는 뜻일지도 몰라."
+    ],
+    [
+     "aurora",
+     "가요. 이번엔 꼭 만날 거예요."
+    ]
+   ]
   }
  ],
  "givers": {
@@ -5052,6 +5482,14 @@
   "note": {
    "name": "젖은 쪽지",
    "emoji": "📝"
+  },
+  "pickaxe": {
+   "name": "녹슨 곡괭이",
+   "emoji": "⛏"
+  },
+  "little_idol": {
+   "name": "졸고 있는 작은 우상",
+   "emoji": "🗿"
   }
  }
 }

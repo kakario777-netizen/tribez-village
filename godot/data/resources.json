@@ -67,7 +67,7 @@
   "name": "대리석",
   "emoji": "⬜",
   "storable": true,
-  "implemented": false
+  "implemented": true
  },
  {
   "id": "sand",

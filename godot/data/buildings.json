@@ -1059,6 +1059,135 @@
   ]
  },
  {
+  "id": "marble_pit",
+  "name": "대리석 채굴장",
+  "nameEn": "Marble Pit",
+  "emoji": "⛏",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 25,
+  "reqMain": 8,
+  "reqQuest": "s_white",
+  "onlyOn": "marble_fjord",
+  "implemented": true,
+  "buildable": true,
+  "color": "#DDE3EE",
+  "note": "대리석 생산 (원작 수치). 눈꽃 섬에만 지음",
+  "levels": [
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 800,
+     "cut_stone": 200,
+     "gold": 2000
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 300
+    }
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 250,
+     "cut_stone": 140,
+     "gold": 500
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 20
+    }
+   },
+   {
+    "time": "30:00",
+    "cost": {
+     "food": 500,
+     "cut_stone": 180,
+     "gold": 1500
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 50
+    }
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 600,
+     "cut_stone": 220,
+     "gold": 2500
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 80
+    },
+    "reqLevel": 27
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "minLevel": 1,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 600
+    },
+    "workers": 3,
+    "reward": {
+     "marble": 40,
+     "xp": 240
+    }
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "minLevel": 2,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 1200
+    },
+    "workers": 3,
+    "reward": {
+     "marble": 80,
+     "xp": 400
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "minLevel": 3,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 2400
+    },
+    "workers": 3,
+    "reward": {
+     "marble": 140,
+     "xp": 500
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "minLevel": 4,
+    "time": "8:00:00",
+    "cost": {
+     "gold": 4000
+    },
+    "workers": 3,
+    "reward": {
+     "marble": 250,
+     "xp": 600
+    }
+   }
+  ]
+ },
+ {
   "id": "house",
   "name": "집",
   "nameEn": "House",
@@ -1749,7 +1878,7 @@
   "implemented": true,
   "buildable": true,
   "color": "#C98B4A",
-  "note": "다른 섬으로 자원을 보냄. 레벨마다 비행선 1대 (시간·비용은 원작 수치, 3레벨부터는 대리석이 나온 뒤)",
+  "note": "다른 섬으로 자원을 보냄. 레벨마다 비행선 1대 (시간·비용은 원작 수치)",
   "levels": [
    {
     "time": "8:00:00",
@@ -1777,6 +1906,19 @@
      "xp": 100
     },
     "speedUp": 2
+   },
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 1000,
+     "marble": 300,
+     "gold": 3000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 300,
+     "xp": 100
+    }
    }
   ]
  },
@@ -2287,6 +2429,48 @@
     },
     "happiness": 100,
     "speedUp": 18
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 500,
+     "marble": 100,
+     "gold": 1000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "happiness": 0
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 800,
+     "marble": 175,
+     "gold": 2000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 50,
+     "xp": 50
+    },
+    "happiness": 0
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 1300,
+     "marble": 300,
+     "gold": 3000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 100,
+     "xp": 100
+    },
+    "happiness": 0
    }
   ],
   "reqQuest": "q_instruments",
@@ -2306,6 +2490,48 @@
      "xp": 500
     },
     "speedUp": 56
+   },
+   {
+    "id": "standard",
+    "name": "저녁 공연",
+    "minLevel": 2,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 3000
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 7000,
+     "xp": 700
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 공연",
+    "minLevel": 3,
+    "time": "6:00:00",
+    "cost": {
+     "gold": 4700
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 9500,
+     "xp": 900
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "밤샘 공연",
+    "minLevel": 4,
+    "time": "12:00:00",
+    "cost": {
+     "gold": 6000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 12000,
+     "xp": 1300
+    }
    }
   ]
  },

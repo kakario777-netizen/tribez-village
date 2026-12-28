@@ -615,6 +615,8 @@ def marble_pit(lv):   # 대리석 채굴장: 하얀 바위산에 뚫은 갱도 +
 def marble_rock():   # 하얀 돌더미 (2x2)
     for x,y,z,r,h,m,sd in((1.25,1.3,.12,.55,1.0,'rkw',4),(.72,1.35,.05,.4,.8,'rkw2',8),(1.35,.72,.05,.42,.72,'rkw3',11),(.78,.72,.0,.34,.55,'rkw',14),(.35,.95,.0,.2,.6,'rkw2',17)): fac(x,y,0,r,h*.85,sd)
     for a,b in(((.75,.95,.3),(1.05,.8,.62)),((1.05,.3,.25),(1.2,.42,.5)),((.45,1.05,.3),(.6,1.0,.6))): cyl('vein',a,b,.018,n=5)
+def marble_rock_b():   # 하얀 돌더미 다른 모양: 넓적하고 낮은 것 + 쪼개진 덩이
+    for x,y,r,h,m,sd in((.75,1.4,.5,.72,'rkw',23),(1.4,1.1,.52,.95,'rkw',29),(1.1,.55,.38,.5,'rkw',31),(.45,.75,.26,.36,'rkw',37),(1.72,.6,.18,.3,'rkw',41)): fac(x,y,0,r,h,sd)
 def henge2():   # 스톤헨지 2단계: 하얀 대리석 문과 금띠, 큰 수정, 둥근 돌바닥
     C=V((1.5,1.5,0));cyl('mar2',C,C+V((0,0,.07)),1.28,n=36);cyl('mar',C+V((0,0,.07)),C+V((0,0,.1)),1.12,n=36);lathe('rune',(1.5,1.5,.105),[(.8,0),(.86,0)],36)
     for k,a in enumerate((.785,2.05,-.47,3.1,-1.53)):
@@ -655,7 +657,7 @@ G['music_house']=(lambda:drumhouse(1),3,1,1.0);G['music_ruin']=(lambda:drumhouse
 for l in(1,2): G[f'zeppelin_harbor_{l}']=(lambda l=l:harbor(l),3,1,1.0)
 for l in(1,2,3,4): G[f'marble_pit_{l}']=(lambda l=l:marble_pit(l),3,1,1.0)
 for l in(2,3,4): G[f'theater_{l}']=(lambda l=l:theaterx(l),3,1,1.0)
-G['marble_rock']=(marble_rock,2,0,1.0);G['stonehenge2']=(henge2,3,1,1.0);G['zeppelin_harbor_3']=(harbor3,3,1,1.0)
+G['marble_rock']=(marble_rock,2,0,1.0);G['marble_rock_b']=(marble_rock_b,2,0,1.0);G['stonehenge2']=(henge2,3,1,1.0);G['zeppelin_harbor_3']=(harbor3,3,1,1.0)
 G['ice_ship']=(iceship,4,0,1.0);G['airship']=(airship,3,0,1.0);G['igloo']=(igloo,2,0,1.0)
 G['theater']=(theater,3,1,1.0)
 for l in(1,2,3,4): G[f'shaman_shop_{l}']=(lambda l=l:shaman_shop(l),2,1,1.1875)

@@ -85,6 +85,7 @@ func split(t: Texture2D) -> Array:
 
 
 func obstacle(id: String, uid: int, regrow: bool = false) -> Texture2D:
+	if id == "stonehenge_up": id = "stonehenge"      # 올리기 전 모습은 그대로
 	if regrow:
 		var e := tex("obstacles/%s_empty" % id)
 		if e != null:

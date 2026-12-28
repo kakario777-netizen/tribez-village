@@ -104,7 +104,7 @@ func _norm_building(b: Dictionary) -> Dictionary:
 		"max": (int(mx) if mx != null else -1), "maxByMain": (mbm if mbm is Array else []),
 		"reqLevel": int(b.get("reqLevel", 1)), "reqMain": int(b.get("reqMain", 1)), "reqQuest": str(b.get("reqQuest", "")),
 		"implemented": bool(b.get("implemented", true)), "buildable": bool(b.get("buildable", true)),
-		"happinessExempt": bool(b.get("happinessExempt", false)), "note": str(b.get("note", "")),
+		"happinessExempt": bool(b.get("happinessExempt", false)), "note": str(b.get("note", "")), "onlyOn": str(b.get("onlyOn", "")),
 		"levels": levels, "tax": tax, "deals": deals,
 	}
 

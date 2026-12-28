@@ -56,7 +56,7 @@ def guide(n):
     sand=g&(r>b+18)&(n1*.8+n2*.3>-.75)                        # 바닥은 흙이 군데군데 비침
     q=np.clip(.9+n2*.06,.7,1)[...,None];A[sand,:3]=(np.array([188,210,236.])+(np.array([250,252,255.])-np.array([188,210,236.]))*((q-.7)/.3))[sand]
     if '/' in n:      # 잎은 차가운 청록, 바위는 차가운 회색
-        lf=al&~m&(A[...,1]>A[...,0]+12);A[lf,:3]=A[lf,:3]*np.array([.62,.86,1.0])+np.array([18,14,34])
+        lf=al&~m&~sand&(A[...,1]>A[...,0]+12);A[lf,:3]=A[lf,:3]*np.array([.62,.86,1.0])+np.array([18,14,34])
         if any(v in n for v in ('stone','boulder','crag','cave')): rk=al&~m&~lf&(sat<95);L=A[rk,:3].mean(-1,keepdims=True);A[rk,:3]=(A[rk,:3]*.35+L*np.array([.93,.99,1.1])*.65).clip(0,255)
     return Image.fromarray(A.clip(0,255).astype('uint8')),m|sand,c,off,sz
 D={'main':'tribal chief main hall, big longhouse with golden thatched gable roofs and feathers','hut':'small round tribal hut with conical straw roof','nice_hut':'round tribal hut with conical straw roof','ancient_bar':'round tribal bar counter with conical thatched roof','trading_post':'tribal trading post stall with striped awning and gold coin sign',

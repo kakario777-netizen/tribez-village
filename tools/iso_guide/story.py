@@ -318,6 +318,20 @@ def theater():   # 극장: 조개처럼 펼쳐진 둥근 무대 지붕
     for x in(.24,.62):
         for a,b in((.35,1.05),(1.95,2.65)): cyl('log',(x,a,.17),(x,b,.17),.09,cap='end');[cyl('log2',(x,y,0),(x,y,.1),.07) for y in(a+.12,b-.12)]
     totem(.98,.14,1.15,.12);totem(.98,2.86,1.15,.12);bush(2.5,.12,.6);tuft(2.0,.08);rock(1.5,.1,.6);bush(.12,1.5,.5)
+def gem(x,y,z,s=.1,m='purp'): lathe(m,(x,y,z),[(0,0),(s*.6,s*.5),(s,s*1.4),(s*.75,s*2.4),(0,s*3.4)],6)
+def shaman_shop(lv):   # 주술사 상점: 1레벨 천막(build.py) 그대로 두고 덧붙임
+    B.shaman()
+    if lv>=2:   # 보라 수정 무더기
+        for x,y,q in((1.42,.14,.11),(1.56,.2,.08),(1.3,.1,.07),(.16,1.2,.09)): gem(x,y,0,q,('purp','aqua3','purp2')[int(x*10)%3])
+        cyl('log',(.62,1.72,0),(.62,1.72,.9),.04,cap='end');cyl('log',(.62,1.5,.86),(.62,1.94,.86),.035,cap='end')
+        for y,m in((1.56,'teal'),(1.72,'yellow'),(1.88,'pink')): cyl('rope',(.62,y,.86),(.62,y,.72),.012);lathe(m,(.62,y,.56),[(0,0),(.05,.03),(.055,.1),(.02,.15)])
+    if lv>=3:   # 작은 천막 하나 더
+        tent((1.62,.66),.36,0,.95,['plum','plum2','plum','plum2'],10,.05,.07);cyl('yellow',(1.62,.66,.86),(1.62,.66,.93),.07)
+        for x,y in((.12,.75),(1.12,.12)): cyl('bone',(x,y,0),(x,y,.55),.035);skull((x,y,.62),(-1,-1,.2),.5)
+    if lv>=4:   # 천막 꼭대기에 떠 있는 큰 수정과 뿔
+        c=(1.05,1.05);gem(c[0],c[1],2.0,.15,'aqua3')
+        for q in(-1,1): cyl('bone',(c[0]+q*.08,c[1]-q*.08,1.72),(c[0]+q*.34,c[1]-q*.34,1.95),.06,.045,8);cyl('bone',(c[0]+q*.34,c[1]-q*.34,1.95),(c[0]+q*.32,c[1]-q*.32,2.28),.045,.012,8)
+        plume(.5,1.0,1.18,5,.24);lamp(.1,1.62,.6)
 def altar():   # 사랑의 제단: 둥근 돌단 + 꽃 아치
     c=(1.0,1.0)
     for r,z in((.86,0),(.68,.12),(.5,.24)): cyl('stone' if z!=.12 else 'stone3',(*c,z),(*c,z+.12),r,n=22)
@@ -406,6 +420,7 @@ for l in range(1,8): G[f'warehouse_{l}']=(lambda l=l:warehouse(l),3,1,1.0)
 for l in(1,2,3,4): G[f'quarry_{l}']=(lambda l=l:quarry(l),3,1,1.0);G[f'lumber_mill_{l}']=(lambda l=l:lumber_mill(l),3,1,1.0)
 for l in(1,2,3,4,5): G[f'house_{l}']=(lambda l=l:house(l),2,1,1.1875)
 G['theater']=(theater,3,1,1.0)
+for l in(1,2,3,4): G[f'shaman_shop_{l}']=(lambda l=l:shaman_shop(l),2,1,1.1875)
 if __name__=='__main__':
     for n in ARG:
         A.clear();f,N,fl,tall=G[n];SAG.update(c=1.5,h=1.5,z=9.,amp=0.);BAND[0]='red';ROOF[:]=['straw','straw','straw3','straw2'];fl and floor(N);f();render(n,N,768,tall)

@@ -944,7 +944,7 @@ func _make_building(b: Dictionary) -> void:
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
 ## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
 const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "snowdrift": 0.75, "big_snowdrift": 0.8, "igloo": 0.95, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
-	"berry_bush": 0.84, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6}
+	"berry_bush": 0.84, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8}
 
 var _used_cache := {}
 
@@ -1023,7 +1023,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "raft_ruin", "raft", "music_ruin", "music_house"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
@@ -1042,7 +1042,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
 		_add_glow(s, t)
-	if otype == "murlod":      # 돌아다니므로 땅 조각이 아니라 물체 층에
+	if otype in Game.WALKERS:      # 돌아다니므로 땅 조각이 아니라 물체 층에
 		objects_layer.add_child(s)
 		if not murlods.has(int(o["uid"])):
 			murlods[int(o["uid"])] = {"x": x + 0.5, "y": y + 0.5, "wait": 1.5, "steps": 0, "dir": Vector2i.ZERO, "left": false, "back": false, "phase": 0.0}
@@ -1407,19 +1407,19 @@ func _update_murlods(dt: float) -> void:
 	for uid in murlods.keys():
 		var o: Dictionary = Game.obstacles.get(uid, {})
 		var s: Sprite2D = o_sprites.get(uid)
-		if o.is_empty() or o["type"] != "murlod" or s == null:
+		if o.is_empty() or not (o["type"] in Game.WALKERS) or s == null:
 			murlods.erase(uid)
 			continue
 		var m: Dictionary = murlods[uid]
 		var to := Vector2(int(o["x"]) + 0.5, int(o["y"]) + 0.5)
 		var d := to - Vector2(m["x"], m["y"])
-		var fr := "obstacles/murlod_%d" % (int(Time.get_ticks_msec() / 140 + uid) % 9)
+		var fr := "obstacles/%s_%d" % [o["type"], int(Time.get_ticks_msec() / 140 + uid) % 9]
 		if d.length() > 0.02:
 			var st := d.normalized() * minf(d.length(), 0.8 * dt)
 			m["x"] += st.x; m["y"] += st.y
 			m["phase"] = float(m["phase"]) + st.length() * 9.0
 			m["left"] = (d.x - d.y) < 0; m["back"] = (d.x + d.y) < -0.01
-			fr = "obstacles/murlod_walk%d%s" % [int(m["phase"]) & 7, "_b" if m["back"] else ""]
+			fr = "obstacles/%s_walk%d%s" % [o["type"], int(m["phase"]) & 7, "_b" if m["back"] else ""]
 		elif o["state"] == "idle" and ghost.is_empty() and moving_obs != uid:
 			m["wait"] = float(m["wait"]) - dt
 			if m["wait"] <= 0.0:
@@ -2240,7 +2240,7 @@ func _work_anim(uid: int) -> String:
 		return "weed"
 	if t in ["chest", "chest_jamboa"]:
 		return "dig"
-	if t == "murlod":
+	if t in Game.WALKERS:
 		return "shoo"
 	return "hammer"
 

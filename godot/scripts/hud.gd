@@ -1902,7 +1902,7 @@ func _find(s: Dictionary) -> void:
 	if list.is_empty() and Data.building_defs.has(tgt):
 		open_store(Data.building_defs[tgt]["category"])
 	elif list.is_empty():
-		show_msg("근처에 대상이 없어요")
+		show_msg("곧 나타날 거예요. 조금만 기다려요" if tgt in Game.WALKERS or "clear:" + Game.walker_kind() in str(s["from"]) else "근처에 대상이 없어요")
 	else:
 		island.show_targets(list)
 

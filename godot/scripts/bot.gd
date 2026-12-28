@@ -39,7 +39,7 @@ func _ready() -> void:
 			nb["level"] = 4
 			Game.buildings.append(nb); Game._rebuild_grid()
 		Game.active_quests.clear(); Game.quest_order.clear()
-		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 40000
+		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 250000
 	Game.quest_done.connect(func(q): quest_time[q] = Game.clock / 3600.0; _log("퀘스트 완료 %s (%s)" % [q, Data.quest_by_id[q]["title"]]))
 	Game.level_up.connect(func(lv): level_time[lv] = Game.clock / 3600.0; _log("레벨 %d" % lv))
 	_run.call_deferred()
@@ -449,7 +449,7 @@ func _economy() -> void:
 			if Game.deal_block(b, d) == "":
 				jobs.append([_score(d["reward"], want) / max(60.0, float(d["time"])) * 600.0, "deal", b, d])
 	for o in Game.obstacles.values():
-		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "music_ruin", "music_house"]: continue
+		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "music_ruin", "music_house", "ice_ship"]: continue
 		var od := Game.odef(o)
 		if od["persistent"] or o["type"] in ["airplane", "cave", "jamboa_ruin", "murlod_hut", "huge_stone", "gold_vein"]:
 			if not od["persistent"]:

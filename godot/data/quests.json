@@ -4413,6 +4413,397 @@
      "…내일 아침 일찍 출발하자."
     ]
    ]
+  },
+  {
+   "id": "s_shipland",
+   "title": "잎이 그려진 배",
+   "after": [
+    "s_concert"
+   ],
+   "island": "marble_fjord",
+   "chapter": "8장 · 얼음에 갇힌 배",
+   "giver": "child",
+   "desc": "언덕 너머 언 호수에 있어요. 길은 제가 알아요!",
+   "talk": [
+    [
+     "professor",
+     "해가 뜨자마자 다 모였네. 송이야, 앞장서."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "expand",
+     "target": "s7",
+     "count": 1,
+     "text": "얼음에 갇힌 배가 있는 땅 열기"
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 2000
+   },
+   "talkDone": [
+    [
+     "child",
+     "저기요! 엄청 크죠?"
+    ],
+    [
+     "aurora",
+     "뱃머리에 정말로… 제 머리띠와 똑같은 잎이에요."
+    ],
+    [
+     "professor",
+     "배가 통째로 얼어 있어. 적어도 몇 해는 됐겠는걸."
+    ]
+   ]
+  },
+  {
+   "id": "s_ship",
+   "title": "얼음 위의 갑판",
+   "after": [
+    "s_shipland"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "사다리를 놓고 올라가 보자. 발밑 조심하고!",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "ice_ship",
+     "count": 1,
+     "text": "얼어붙은 배 살펴보기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 500
+   },
+   "talkDone": [
+    [
+     "professor",
+     "배 이름이 새겨져 있어. '잎새호'."
+    ],
+    [
+     "aurora",
+     "잎새호… 어쩐지 그리운 이름이에요."
+    ],
+    [
+     "professor",
+     "선장실은 잠겼고 문까지 얼었어. 우선 갑판부터 뒤져 보자."
+    ]
+   ]
+  },
+  {
+   "id": "s_old",
+   "title": "갑판에 남은 물건",
+   "after": [
+    "s_ship"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "오래된 물건에는 이야기가 남아 있는 법이야. 하나도 놓치지 마.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "receiver",
+     "count": 1,
+     "text": "배에서 무전 수신기 찾기",
+     "from": "gather:ice_ship",
+     "chance": 0.6
+    },
+    {
+     "type": "find",
+     "target": "newspaper",
+     "count": 1,
+     "text": "배에서 낡은 신문 찾기",
+     "from": "gather:ice_ship",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 800,
+    "xp": 500
+   },
+   "talkDone": [
+    [
+     "professor",
+     "신문에 배 그림이 있어. '잎새호, 겨울을 멈출 방법을 찾아 떠나다.'"
+    ],
+    [
+     "singer",
+     "기억나요. 제가 어릴 때 섬에 왔던 배예요. 선장님 부부가 참 다정했는데."
+    ],
+    [
+     "professor",
+     "무전기에서 들린 \"눈꽃 섬, 바람 좋음\"도 이 수신기에 남아 있던 옛 녹음이었어."
+    ]
+   ]
+  },
+  {
+   "id": "s_yeti",
+   "title": "쿵쿵, 눈밭의 털북숭이",
+   "after": [
+    "s_ship"
+   ],
+   "island": "marble_fjord",
+   "giver": "child",
+   "desc": "밤에 쿵쿵 소리 들었죠? 하얗고 커다란 게 배 주변을 돌아다녀요!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "yeti",
+     "count": 2,
+     "text": "털북숭이 2번 쫓아내기"
+    },
+    {
+     "type": "find",
+     "target": "cabin_key",
+     "count": 1,
+     "text": "털북숭이가 흘린 열쇠 찾기",
+     "from": "clear:yeti",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 400
+   },
+   "talkDone": [
+    [
+     "child",
+     "도망가면서 이걸 떨어뜨렸어요. 잎 모양 열쇠예요!"
+    ],
+    [
+     "professor",
+     "선장실 열쇠잖아? 저 녀석, 배를 지키고 있었던 건지도 몰라."
+    ]
+   ]
+  },
+  {
+   "id": "s_warm",
+   "title": "김이 나는 동굴",
+   "after": [
+    "s_old"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "호수 옆 동굴에서 늘 김이 올라와요. 따뜻한 돌이 있으면 언 문도 녹일 수 있을 거예요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "warm_stone",
+     "count": 3,
+     "text": "동굴에서 따뜻한 돌 3개 찾기",
+     "from": "gather:cave",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "stone": 100,
+    "xp": 400
+   },
+   "talkDone": [
+    [
+     "singer",
+     "손에 쥐니까 온몸이 따뜻해져요. 이걸 문고리에 대 봐요."
+    ]
+   ]
+  },
+  {
+   "id": "s_dinner",
+   "title": "털북숭이의 저녁밥",
+   "after": [
+    "s_yeti"
+   ],
+   "island": "marble_fjord",
+   "giver": "child",
+   "desc": "걔 배에서 꼬르륵 소리가 났어요. 무서운 게 아니라 배고픈 거예요!",
+   "steps": [
+    {
+     "type": "have",
+     "target": "food",
+     "count": 180,
+     "text": "나눠 줄 음식 180개 모아 두기"
+    },
+    {
+     "type": "build",
+     "target": "bonfire",
+     "count": 1,
+     "text": "불가에 자리 하나 더 만들기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 400
+   },
+   "talkDone": [
+    [
+     "child",
+     "이리 와. 천천히 먹어. 옳지!"
+    ],
+    [
+     "aurora",
+     "목에 두른 목도리 좀 봐요. 누가 손으로 떠 준 거예요."
+    ],
+    [
+     "professor",
+     "이제 눈길 치우는 걸 도와주네. 머로드보다 백배 낫다!"
+    ]
+   ]
+  },
+  {
+   "id": "s_door",
+   "title": "선장실 문",
+   "after": [
+    "s_yeti",
+    "s_warm"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "열쇠도 있고, 따뜻한 돌도 있어요. …제가 열어 볼게요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "logbook",
+     "count": 1,
+     "text": "선장실에서 항해 일지 찾기",
+     "from": "gather:ice_ship",
+     "chance": 0.7
+    }
+   ],
+   "reward": {
+    "gold": 1500,
+    "xp": 800
+   },
+   "talkDone": [
+    [
+     "professor",
+     "일지 마지막 장이야. 읽어 줄까?"
+    ],
+    [
+     "professor",
+     "\"얼음이 배를 삼키기 시작했다. 아기만이라도 따뜻한 바다로 보내기로 했다.\""
+    ],
+    [
+     "professor",
+     "\"바구니에 태우고, 잎새 머리띠를 씌워 주었다. 이름은 오로라.\""
+    ],
+    [
+     "aurora",
+     "……저였어요. 저를 버린 게 아니었어요."
+    ],
+    [
+     "singer",
+     "그 자장가, 선장님 부인이 매일 밤 부르던 노래예요."
+    ]
+   ]
+  },
+  {
+   "id": "s_notes",
+   "title": "젖은 쪽지들",
+   "after": [
+    "s_door"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "일지에서 찢긴 쪽지가 있어. 두 분이 어디로 갔는지 적혀 있을 거야.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "note",
+     "count": 5,
+     "text": "배와 동굴, 눈더미에서 쪽지 5장 찾기",
+     "from": "gather:ice_ship|gather:cave|clear:snowdrift|clear:big_snowdrift",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 600
+   },
+   "talkDone": [
+    [
+     "professor",
+     "맞췄다! \"하얀 돌산을 넘어, 잠든 우상에게 겨울을 멈춰 달라 빌겠다.\""
+    ],
+    [
+     "singer",
+     "잠든 우상… 섬 북쪽 끝에 있다는 옛이야기 속 거인이에요."
+    ]
+   ]
+  },
+  {
+   "id": "s_hall3",
+   "title": "떠날 채비",
+   "after": [
+    "s_door"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "북쪽 산은 험해요. 떠나기 전에 마을부터 든든하게 해 둬요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "warehouse",
+     "count": 1,
+     "text": "창고 하나 더 짓기"
+    },
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관 3레벨",
+     "level": 3
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "lumber": 150,
+    "xp": 800
+   }
+  },
+  {
+   "id": "s_lantern",
+   "title": "뱃머리의 등불",
+   "after": [
+    "s_notes",
+    "s_hall3",
+    "s_dinner"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "부모님이 돌아오실 때 길을 잃지 않게, 뱃머리에 등불을 걸고 싶어요.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "ice_ship",
+     "count": 1,
+     "text": "잎새호에 등불 걸기"
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "엄마, 아빠. 저 여기까지 왔어요. 이제 제가 찾으러 갈게요."
+    ],
+    [
+     "child",
+     "어, 저기 봐요! 산 너머에서 파란 빛이 깜빡였어요!"
+    ],
+    [
+     "professor",
+     "등불에 대답한 거야. 누군가… 아니면 무언가가."
+    ],
+    [
+     "singer",
+     "하얀 돌산으로 가는 길부터 열어야 해요."
+    ]
+   ]
   }
  ],
  "givers": {
@@ -4637,6 +5028,30 @@
   "pot": {
    "name": "식당 냄비",
    "emoji": "🍲"
+  },
+  "receiver": {
+   "name": "무전 수신기",
+   "emoji": "📻"
+  },
+  "newspaper": {
+   "name": "낡은 신문",
+   "emoji": "📰"
+  },
+  "cabin_key": {
+   "name": "선장실 열쇠",
+   "emoji": "🗝"
+  },
+  "warm_stone": {
+   "name": "따뜻한 돌",
+   "emoji": "🪨"
+  },
+  "logbook": {
+   "name": "항해 일지",
+   "emoji": "📔"
+  },
+  "note": {
+   "name": "젖은 쪽지",
+   "emoji": "📝"
   }
  }
 }

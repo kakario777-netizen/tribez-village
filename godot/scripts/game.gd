@@ -99,7 +99,7 @@ func quests_on(id: String) -> int:
 
 
 # ---------------------------------------------------------------- 비행선 (섬끼리 자원 보내기)
-const SHIP_TIME := {"food": 30.0, "wood": 30.0, "stone": 30.0, "lumber": 60.0, "cut_stone": 60.0}   # 1개에 걸리는 시간 (원작)
+const SHIP_TIME := {"food": 6.0, "wood": 6.0, "stone": 6.0, "lumber": 12.0, "cut_stone": 12.0}   # 1개에 걸리는 시간. 원작(30초·1분)은 결제 유도용으로 느려서 1/5로 줄임
 const SHIP_AMOUNTS := [50, 100, 200, 300]
 var shipments: Array = []      # {from, to, res, n, start, at, b}
 
@@ -948,14 +948,23 @@ func grant_wish(b: Dictionary) -> void:
 
 # ---------------------------------------------------------------- 머로드 (큰 나무를 벤 뒤부터 마을에 나타남)
 ## 지금 하는 퀘스트에 머로드가 필요한지
+const WALKERS := ["murlod", "yeti"]      # 마을을 돌아다니는 장난꾸러기들
+
+
+## 지금 이 섬에 나타날 녀석: 눈꽃 섬에서는 '털북숭이' 퀘스트부터 친해질 때까지 털북숭이
+func walker_kind() -> String:
+	return "yeti" if quest_seen("s_yeti") and Data.snowy and not "s_dinner" in done_quests else "murlod"
+
+
 func murlod_wanted() -> bool:
+	var wk := walker_kind()
 	for qid in quest_order:
 		if not active_quests.has(qid):
 			continue
 		var q: Dictionary = Data.quest_by_id[qid]
 		for i in q["steps"].size():
 			var s: Dictionary = q["steps"][i]
-			if step_progress(q, i) < int(s["count"]) and (s["target"] == "murlod" or "clear:murlod" in str(s.get("from", "")).split("|")):
+			if step_progress(q, i) < int(s["count"]) and (s["target"] == wk or "clear:" + wk in str(s.get("from", "")).split("|")):
 				return true
 	return false
 
@@ -999,7 +1008,7 @@ func _spawn_murlods() -> void:
 	murlod_at = clock + (randf_range(180.0, 300.0) if need else randf_range(1500.0, 2100.0))   # 평소엔 25~35분에 한 번
 	var n := 0
 	for o in obstacles.values():
-		if o["type"] == "murlod":
+		if o["type"] in WALKERS:
 			n += 1
 	if n >= (2 if need else 1):
 		return
@@ -1011,12 +1020,12 @@ func _spawn_murlods() -> void:
 		var x := tv.x
 		var y := tv.y
 		if Data.buildable(Data.tile(x, y)) and is_free(x, y, 1, 1) and (tries > 150 or murlod_steps(x, y).size() >= 2):
-			var o := _new_obstacle(next_uid, "murlod", x, y)
+			var o := _new_obstacle(next_uid, walker_kind(), x, y)
 			next_uid += 1
 			obstacles[int(o["uid"])] = o
 			_grid_o(o, int(o["uid"]))
 			obstacle_added.emit(int(o["uid"]))
-			message.emit("머로드가 나타났어요! 눌러서 쫓아내세요")
+			message.emit("%s 나타났어요! 눌러서 쫓아내세요" % ("털북숭이가" if o["type"] == "yeti" else "머로드가"))
 			Snd.play("whoosh", -4.0)
 			return
 
@@ -1279,6 +1288,8 @@ func step_progress(q: Dictionary, i: int) -> int:
 var _ocount := {}
 var _ocount_key := -1
 func obstacles_left(types: Array) -> int:
+	for t in types:                  # 돌아다니는 녀석은 언제든 또 나타남
+		if str(t) in WALKERS: return 999
 	var key := obstacles.size() * 1000003 + next_uid + areas.size() * 7919
 	if key != _ocount_key:   # 장애물이 늘거나 줄었을 때만 다시 셈
 		_ocount_key = key

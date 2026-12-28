@@ -635,6 +635,57 @@
    "needQuest": "s_igloo",
    "note": "안에서 부스럭거리는 소리가 나요",
    "implemented": true
+  },
+  {
+   "id": "ice_ship",
+   "name": "얼음에 갇힌 배",
+   "emoji": "",
+   "size": [
+    4,
+    4
+   ],
+   "action": "살펴보기",
+   "firstTime": "4:00:00",
+   "firstCost": {
+    "food": 100,
+    "gold": 2000
+   },
+   "firstReward": {
+    "xp": 200
+   },
+   "time": "1:00:00",
+   "cost": {
+    "food": 50,
+    "gold": 300
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 50
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "needQuest": "s_ship",
+   "note": "꽁꽁 얼어서 올라갈 수가 없어요",
+   "implemented": true
+  },
+  {
+   "id": "yeti",
+   "name": "털북숭이",
+   "emoji": "",
+   "size": [
+    1,
+    1
+   ],
+   "action": "쫓아내기",
+   "time": "0:40",
+   "cost": {},
+   "workers": 2,
+   "reward": {
+    "gold": 80,
+    "xp": 20
+   },
+   "implemented": true
   }
  ]
 }

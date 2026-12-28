@@ -66,7 +66,7 @@ def road(pts):
 HX, HY = 29, 45                             # 불탄 집 (3x3), 둘레를 비움
 for b in range(HY - 3, HY + 6):
     for a in range(HX - 3, HX + 6): G[b, a] = ','
-IG = [(67, 31), (83, 41)]                    # 머로드 얼음집 (눈사람 언덕)
+IG = [(75, 26), (83, 41)]                    # 머로드 얼음집 (눈사람 언덕)
 for X, Y in IG:
     for b in range(Y - 1, Y + 3):
         for a in range(X - 1, X + 3): G[b, a] = ','

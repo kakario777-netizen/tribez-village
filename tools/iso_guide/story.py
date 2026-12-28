@@ -518,6 +518,56 @@ def igloo():   # 머로드 얼음집: 얼음 벽돌 돔 + 굴 입구 + 초록 �
     cyl('log',(1.5,1.35,.5),(1.5,1.35,1.42),.035);poly('leaf',[(1.5,1.35,1.4),(1.8,1.05,1.28),(1.5,1.35,1.06)],[(0,1,2)]);ball('white',(1.56,1.25,1.25),.055,1,6)
     for x,y in((.18,1.2),(1.25,.14)): cyl('cream',(x,y,0),(x+.03,y,.42),.03);ball('cream',(x+.03,y,.44),.07,.8,6)
     for x,y,q in((.12,.7,.13),(1.75,.2,.16),(.75,.1,.1)): ball('ice3',(x,y,.03),q,.7,6)
+def iceship():   # 얼음에 갇힌 배 (4x4칸): 기운 나무 배, 뱃머리 초록 잎 문장, 부러진 앞 돛대, 얼음 조각
+    SAG['amp']=0;PAL.update(ice=(.72,.88,.97),ice2=(.58,.79,.93),ice3=(.90,.97,1.0),snow=(.95,.97,1.0));import mathutils
+    C=V((2.05,2.0,.1));RO=mathutils.Matrix.Rotation(math.radians(7),3,'X')@mathutils.Matrix.Rotation(math.radians(-4),3,'Y')
+    T=lambda x,y,z:tuple(C+RO@V((x,y,z)))
+    n=18;m=7;L=1.72     # x: -L(뱃머리) ~ L(고물)
+    hw=lambda t:.66*(math.sin(min(1,(t+.02)/.42)*1.5708)**.8 if t<.42 else 1-.28*((t-.42)/.58)**2)
+    top=lambda t:.98+.34*(1-t)**3+.30*t**3
+    ST=[]
+    for i in range(n+1):
+        t=i/n;x=-L+2*L*t-.0;w=hw(t);z1=top(t);ST.append([(x-(.22*(k/m) if t<.15 else 0)*(1-t/.15 if t<.15 else 0),w*(.30+.70*math.sin(k/m*1.5708)),-.12+(z1+.12)*k/m) for k in range(m+1)])
+    for s_ in(-1,1):
+        for i in range(n):
+            for k in range(m):
+                a,b,c,d=ST[i][k],ST[i+1][k],ST[i+1][k+1],ST[i][k+1];q=lambda p,o=0:T(p[0],s_*(p[1]-o),p[2]-(.012 if o else 0))
+                mt='red' if k==m-2 else ('teal' if k==m-1 else ('plank','plank2','log2')[(k+i//5)%3]);poly(mt,[q(a),q(b),q(c),q(d),q(a,.05),q(b,.05),q(c,.05),q(d,.05)],[(0,1,2,3),(0,4,5,1),(3,2,6,7)])
+            a,b=ST[i][m],ST[i+1][m];cyl('log',T(a[0],s_*a[1],a[2]+.02),T(b[0],s_*b[1],b[2]+.02),.045)
+    for i in range(1,n):     # 갑판
+        t=i/n;a,b=ST[i],ST[i+1] if i<n else ST[i];z=.72
+        poly(('plank','plank2')[i%2],[T(a[0][0],-hw(t)*.93,z),T(b[0][0],-hw((i+1)/n)*.93,z),T(b[0][0],hw((i+1)/n)*.93,z),T(a[0][0],hw(t)*.93,z)],[(0,1,2,3)])
+    def bx(mt,x0,y0,z0,x1,y1,z1): poly(mt,[T(x,y,z) for z in(z0,z1) for x,y in((x0,y0),(x1,y0),(x1,y1),(x0,y1))],[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
+    bx('plank2',.78,-.47,.7,1.62,.47,1.42);bx('log2',.74,-.51,1.40,1.68,.51,1.48);bx('snow',.80,-.46,1.48,1.62,.46,1.54)     # 고물 선실
+    for y in(-.26,.26): bx('log',.74,y-.13,.95,.785,y+.13,1.26);bx('glow',.725,y-.09,.99,.77,y+.09,1.22)
+    for x in(1.0,1.36): bx('log',x-.12,-.5,.98,x+.12,-.465,1.28);bx('glow',x-.08,-.515,1.02,x+.08,-.48,1.24)
+    for y in(-.48,0,.48): cyl('log',T(1.64,y,1.48),T(1.64,y,1.72),.03)
+    cyl('log',T(1.64,-.48,1.72),T(1.64,.48,1.72),.03);ball('glow',T(1.68,0,1.86),.09,1.2,6)
+    cyl('log',T(.32,0,.6),T(.32,0,2.75),.085,.06,cap='end');cyl('log2',T(.32,-.86,2.22),T(.32,.86,2.22),.05,cap='end')     # 큰 돛대와 찢어진 돛
+    lathe('plank',T(.32,0,2.42),[(.06,0),(.2,.02),(.24,.2),(.2,.2),(.17,.05)],12)
+    for j in range(6):
+        y0,y1=-.78+.26*j,-.78+.26*(j+1);zb=(1.25,1.05,1.5,1.12,1.62,1.35)[j];ze=(1.05,1.5,1.12,1.62,1.35,1.5)[j]
+        poly(('cream','hide')[j%2],[T(.26,y0,2.2),T(.26,y1,2.2),T(.10,y1,(ze+2.2)/2),T(.22,y1,ze),T(.22,y0,zb),T(.10,y0,(zb+2.2)/2)],[(0,1,2,5),(5,2,3,4)])
+    cyl('log',T(-.75,0,.6),T(-.75,0,1.5),.075,cap='end');cyl('log',T(-.72,.02,1.5),T(-1.2,.75,.95),.06,.045,cap='end')     # 부러진 앞 돛대
+    cyl('log',T(-1.75,0,1.22),T(-2.3,0,1.62),.055,.035,cap='end')
+    for a,b in((T(.32,0,2.7),T(-2.28,0,1.6)),(T(.32,0,2.7),T(1.62,.0,1.74))): cyl('rope',a,b,.014)
+    for s_ in(-1,1): cyl('rope',T(.32,0,2.4),T(.05,s_*.66,1.0),.012);cyl('rope',T(.32,0,2.4),T(.6,s_*.66,1.0),.012)
+    # 뱃머리 잎 문장 (왼쪽 앞 뱃전과 코 양쪽)
+    def leaf(o,u,w_,nrm,s):
+        o,u,w_,nrm=[V(q) for q in(o,u,w_,nrm)];P=[(0,-.5),(.2,-.28),(.3,0),(.2,.3),(0,.58),(-.2,.3),(-.3,0),(-.2,-.28)]
+        poly('yellow',[tuple(o+u*(1.28*s*p[0])+w_*(1.2*s*p[1])+nrm*.03) for p in P],[tuple(range(8))]);poly('leaf',[tuple(o+u*(s*p[0])+w_*(s*p[1])+nrm*.05) for p in P],[tuple(range(8))]);cyl('cream',tuple(o-w_*s*.62+nrm*.06),tuple(o+w_*s*.42+nrm*.06),.018)
+    leaf(T(-1.18,-.60,.78),RO@V((.93,-.36,0)),RO@V((0,0,1)),RO@V((-.36,-.93,0)),.66)
+    # 눈과 고드름
+    for x,y,z,r in((-1.3,0,.76,.26),(-.35,.28,.74,.24),(.0,-.3,.74,.2),(1.2,.0,1.52,.3)): ell('snow',T(x,y,z),(r*1.3,0,0),(0,r,0),(0,0,.1),7)
+    for i in range(9): x=-1.1+.28*i;t=(x+L)/(2*L);y=-hw(t)-.04;z=top(t);cyl('ice3',T(x,y,z),T(x,y-.01,z-.16-.09*(i%3)),.035,.004,5)
+    # 솟은 얼음 조각과 얼음판
+    rng=random.Random(5)
+    for k in range(m): a,b=ST[0][k],ST[0][k+1];poly('plank2',[T(a[0],-a[1],a[2]),T(a[0],a[1],a[2]),T(b[0],b[1],b[2]),T(b[0],-b[1],b[2])],[(0,1,2,3)])
+    SL=[(2.0+1.98*math.cos(a)*(1+.05*math.sin(5*a+1)),1.95+1.16*math.sin(a)*(1+.09*math.sin(7*a)),.03) for a in[6.283*i/36 for i in range(36)]];poly('ice3',SL+[(x,y,-.06) for x,y,_ in SL],[tuple(range(36))]+[(i,(i+1)%36,36+(i+1)%36,36+i) for i in range(36)])
+    for a,b in(((.3,1.6),(.9,1.1)),((.9,1.1),(1.6,1.05)),((2.6,1.0),(3.3,1.25)),((1.9,.95),(2.2,.85))): cyl('ice2',(*a,.035),(*b,.035),.018,n=4)
+    for x,y,h,r in((.42,1.45,.75,.24),(.62,1.12,.4,.22),(1.02,1.02,.62,.2),(1.9,1.08,.34,.2),(2.5,1.14,.6,.22),(2.75,1.05,.35,.2),(3.45,1.3,.7,.24),(3.75,1.75,.45,.22),(.3,2.2,.5,.22),(.7,2.75,.4,.24),(3.7,2.4,.5,.24)):
+        a0=rng.random()*6;P=[(x+r*math.cos(a0+k*1.2566)*(1+.25*rng.random()),y+r*math.sin(a0+k*1.2566)*(1+.25*rng.random()),0) for k in range(5)];tp=(x+.1*(rng.random()-.5),y+.12*(rng.random()-.3),h);tq=(x+.12,y+.08,h*.72)
+        poly('ice2',P+[tp,tq],[(0,1,5),(1,2,5)]);poly('ice3',P+[tp,tq],[(2,3,6,5)]);poly('ice',P+[tp,tq],[(3,4,6),(4,0,5,6)])
 G={'altar':(altar,2,1,1.0),'school':(school,3,1,1.0),'hermit_hut':(hermit,2,1,1.1875),'stonehenge_ruin':(lambda:henge(0),3,1,1.0),'stonehenge':(lambda:henge(1),3,1,1.0),'raft_ruin':(lambda:raft(0),3,0,1.0),'raft':(lambda:raft(1),3,0,1.0),
  'column':(column,1,0,1.5),'idol':(idol,1,0,1.5),'brazier':(brazier,1,0,1.5),'bloom_tree':(bloom,1.25,0,1.25)}
 for l in(1,2,3,4): G[f'stone_mill_{l}']=(lambda l=l:stone_mill(l),3,1,1.0);G[f'pig_farm_{l}']=(lambda l=l:pig_farm(l),3,1,1.0);G[f'bathhouse_{l}']=(lambda l=l:bathhouse(l),3,1,1.0);G[f'cozy_house_{l}']=(lambda l=l:cozy_house(l),2,1,1.1875)
@@ -526,7 +576,7 @@ for l in(1,2,3,4): G[f'quarry_{l}']=(lambda l=l:quarry(l),3,1,1.0);G[f'lumber_mi
 for l in(1,2,3,4,5): G[f'house_{l}']=(lambda l=l:house(l),2,1,1.1875)
 G['music_house']=(lambda:drumhouse(1),3,1,1.0);G['music_ruin']=(lambda:drumhouse(0),3,1,1.0)
 for l in(1,2): G[f'zeppelin_harbor_{l}']=(lambda l=l:harbor(l),3,1,1.0)
-G['airship']=(airship,3,0,1.0);G['igloo']=(igloo,2,0,1.0)
+G['ice_ship']=(iceship,4,0,1.0);G['airship']=(airship,3,0,1.0);G['igloo']=(igloo,2,0,1.0)
 G['theater']=(theater,3,1,1.0)
 for l in(1,2,3,4): G[f'shaman_shop_{l}']=(lambda l=l:shaman_shop(l),2,1,1.1875)
 if __name__=='__main__':

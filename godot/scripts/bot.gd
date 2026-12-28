@@ -33,6 +33,11 @@ func _ready() -> void:
 			if b["type"] == "main": b["level"] = 5
 			if b["type"] == "warehouse": b["level"] = 7
 		Game.food = 1200; Game.wood = 900; Game.stone = 900; Game.lumber = 600; Game.cut_stone = 600
+		for i in 3:      # 시험용 1섬 주민
+			var at := _find_spot(Data.building_defs["hut"])
+			var nb: Dictionary = Game._new_building("hut", at.x, at.y)
+			nb["level"] = 4
+			Game.buildings.append(nb); Game._rebuild_grid()
 		Game.active_quests.clear(); Game.quest_order.clear()
 		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 40000
 	Game.quest_done.connect(func(q): quest_time[q] = Game.clock / 3600.0; _log("퀘스트 완료 %s (%s)" % [q, Data.quest_by_id[q]["title"]]))

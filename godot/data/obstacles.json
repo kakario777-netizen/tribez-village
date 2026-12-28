@@ -580,7 +580,6 @@
    "cost": {
     "food": 100,
     "wood": 200,
-    "stone": 100,
     "gold": 3000
    },
    "workers": 2,

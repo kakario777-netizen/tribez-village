@@ -911,29 +911,28 @@ func _queue_talk(lines: Array, first: bool = false) -> void:
 var chapter_card: Control
 
 
-func _chapter_card(t: String) -> void:
+func _chapter_card(title: String) -> void:
 	if chapter_card != null and is_instance_valid(chapter_card): chapter_card.queue_free()
 	var cc := CenterContainer.new()
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 56, 18, 56, 22))
-	p.add_child(K.label(t, 46, Color.WHITE))
+	p.add_child(K.label(title, 46, Color.WHITE))
 	cc.add_child(p)
 	fx_layer.add_child(cc)
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	chapter_card = cc
 	cc.modulate.a = 0.0
-	for i in 4:                      # 섬을 막 불러온 긴 첫 프레임에 연출이 지나가 버리지 않게 잠깐 기다림
-		await get_tree().process_frame
-	if not is_instance_valid(cc): return
 	Snd.play("levelup", -6.0)
-	var tw := cc.create_tween()
-	tw.tween_property(cc, "modulate:a", 1.0, 0.35)
-	tw.tween_interval(1.9)
-	tw.tween_property(cc, "modulate:a", 0.0, 0.4)
-	tw.tween_callback(func():
-		cc.queue_free()
-		if dialog_layer.get_child_count() == 0: next_advisor())
+	# 한 프레임에 많아야 0.05초씩만 흐르게: 섬을 불러오느라 화면이 멈춰도 카드가 그냥 지나가지 않음
+	var t := 0.0
+	while t < 2.65:
+		await get_tree().process_frame
+		if not is_instance_valid(cc) or not cc.is_inside_tree(): return
+		t += minf(get_process_delta_time(), 0.05)
+		cc.modulate.a = clampf(t / 0.35, 0.0, 1.0) if t < 2.25 else clampf((2.65 - t) / 0.4, 0.0, 1.0)
+	cc.queue_free()
+	if dialog_layer.get_child_count() == 0: next_advisor()
 
 
 func next_advisor() -> void:

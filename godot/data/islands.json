@@ -30,7 +30,9 @@
     "lumber": 250
    },
    "reqMain": {
-    "pig_farm": 1
+    "pig_farm": 1,
+    "cozy_house": 2,
+    "bathhouse": 2
    }
   },
   {

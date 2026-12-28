@@ -612,6 +612,30 @@
    "regrow": "0:30",
    "anchor": "bottom",
    "implemented": true
+  },
+  {
+   "id": "igloo",
+   "name": "머로드의 얼음집",
+   "emoji": "",
+   "size": [
+    2,
+    2
+   ],
+   "action": "허물기",
+   "time": "1:00:00",
+   "cost": {
+    "food": 50,
+    "gold": 500
+   },
+   "workers": 3,
+   "reward": {
+    "gold": 50,
+    "xp": 50
+   },
+   "anchor": "bottom",
+   "needQuest": "s_igloo",
+   "note": "안에서 부스럭거리는 소리가 나요",
+   "implemented": true
   }
  ]
 }

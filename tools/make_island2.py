@@ -66,6 +66,10 @@ def road(pts):
 HX, HY = 29, 45                             # 불탄 집 (3x3), 둘레를 비움
 for b in range(HY - 3, HY + 6):
     for a in range(HX - 3, HX + 6): G[b, a] = ','
+IG = [(67, 31), (83, 41)]                    # 머로드 얼음집 (눈사람 언덕)
+for X, Y in IG:
+    for b in range(Y - 1, Y + 3):
+        for a in range(X - 1, X + 3): G[b, a] = ','
 mx, my = at(2, 114)                       # 본관 왼쪽 위 칸
 road([(mx - 7, my + 5), (mx + 9, my + 5)]); road([(mx + 1, my + 5), (mx + 1, my + 13)])
 open(f'{D}/map_snow.txt', 'w').write('\n'.join(''.join(q) for q in G) + '\n')
@@ -94,7 +98,7 @@ hu, hv = 12, 130      # 뗏목: 물굽이 안쪽 물 위
 cand.sort(key=lambda q: abs(q[0] - q[1] - hu) + abs(q[0] + q[1] - hv)); _sh = rnd.shuffle; rnd.shuffle = lambda q: None; put('raft', 1); rnd.shuffle = _sh
 put('huge_stone', 1, far, 1); put('big_tree', 1, far, 1); put('big_snowdrift', 6, lambda X, Y: True, 1); put('snowdrift', 16, lambda X, Y: True, 1)
 put('big_stone', 3, far); put('stone', 7); put('tree', 26, far); put('apple_tree', 3, far); put('berry_bush', 4); put('bush', 6); put('stump', 4); put('chest', 1, far)
-json.dump({'_note': 'make_island2.py', 'extra': [['music_ruin', HX, HY, 5100001], ['big_snowdrift', HX + 4, HY + 1, 5100002], ['snowdrift', HX - 2, HY + 4, 5100003], ['snowdrift', HX + 1, HY + 5, 5100004], ['snowdrift', HX - 2, HY - 1, 5100005], ['stump', HX + 4, HY - 2, 5100006]], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_snow.json', 'w'), ensure_ascii=False, indent=0)
+json.dump({'_note': 'make_island2.py', 'extra': [['igloo', *IG[0], 5100011], ['igloo', *IG[1], 5100012], ['music_ruin', HX, HY, 5100001], ['big_snowdrift', HX + 4, HY + 1, 5100002], ['snowdrift', HX - 2, HY + 4, 5100003], ['snowdrift', HX + 1, HY + 5, 5100004], ['snowdrift', HX - 2, HY - 1, 5100005], ['stump', HX + 4, HY - 2, 5100006]], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_snow.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'_note': '눈꽃 섬 영토 (새로 설계)', 'startArea': [sx, sy, sx + 28, sy + 31], 'startFrame': START, 'territories': [
     {'id': f's{i}', 'no': i, 'name': n, 'size': f'{(a[2]-a[0])//2}x{(a[3]-a[1])//2}', 'gold': g, 'workers': w, 'time': t, 'area': a, 'est': i not in (3, 6, 7)} for i, n, a, g, w, t in TERR]},
     open(f'{D}/territories_snow.json', 'w'), ensure_ascii=False, indent=1)

@@ -29,6 +29,8 @@ func _ready() -> void:
 	lights.material = m
 	lights.draw.connect(_draw_lights)
 	add_child(lights)
+	Game.ship_sent.connect(_on_ship_sent)
+	Game.ship_landed.connect(_on_ship_landed)
 	emote_box = StyleBoxFlat.new()
 	emote_box.bg_color = Color8(255, 246, 222)
 	emote_box.border_color = Color8(122, 78, 38)
@@ -50,6 +52,9 @@ func _process(delta: float) -> void:
 	_step_smoke(dt)
 	_step_bugs(dt)
 	_step_flock(dt)
+	for f in flights.duplicate():
+		f["t"] += dt
+		if f["t"] > 9.0: flights.erase(f)
 	queue_redraw()
 	lights.queue_redraw()
 
@@ -113,6 +118,48 @@ func _step_bugs(dt: float) -> void:
 		b["p"] += dir * dt * 24.0
 
 
+# ---------------------------------------------------------------- 비행선
+var flights: Array = []      # 떠나거나 도착하는 비행선 {t, p, out}
+
+
+## 선착장 승강장 위 비행선이 떠 있는 자리 (둘째는 더 높이)
+func _dock(b: Dictionary, i: int) -> Vector2:
+	var x := float(b["x"]) + 1.02; var y := float(b["y"]) + 1.02
+	return Vector2(Data.bx(x, y), Data.by(x, y) - 74.0) + Vector2(-46.0, -44.0) * i
+
+
+func _on_ship_sent(uid: int) -> void:
+	var b: Dictionary = Game._b_by_uid.get(uid, {})
+	if not b.is_empty():
+		flights.append({"t": 0.0, "p": _dock(b, Game.free_ships(b)), "out": true})
+
+
+func _on_ship_landed(_r: String, _n: int) -> void:
+	for b in Game.buildings:
+		if b["type"] == "main":
+			flights.append({"t": 0.0, "p": Vector2(Data.bx(b["x"] + 3.0, b["y"] + 5.5), Data.by(b["x"] + 3.0, b["y"] + 5.5) - 60.0), "out": false})
+			return
+
+
+func _draw_ships(tm: float) -> void:
+	var t := Spr.tex("deco/airship")
+	if t == null: return
+	var sz := t.get_size() * 0.5
+	for b in Game.buildings:
+		if b["type"] == "zeppelin_harbor" and int(b["level"]) >= 1:
+			for i in range(Game.free_ships(b) - 1, -1, -1):
+				draw_texture_rect(t, Rect2(_dock(b, i) - sz / 2.0 + Vector2(0, sin(tm * 1.3 + i * 2.0) * 2.5), sz), false)
+	for f in flights:      # 늘 왼쪽 아래를 보고 날아감
+		var k: float = f["t"]
+		var o := Vector2.ZERO
+		if f["out"]:
+			o = Vector2(-pow(maxf(0.0, k - 0.8), 2.0) * 22.0, -46.0 * smoothstep(0.0, 2.2, k) + pow(maxf(0.0, k - 0.8), 2.0) * 5.0)
+		else:      # 오른쪽 위에서 내려와 짐을 내리고 왼쪽으로 떠남
+			var a := 1.0 - minf(1.0, k / 3.5)
+			o = Vector2(a * a * 620.0, -a * a * 150.0) if k < 5.0 else Vector2(-pow(k - 5.0, 2.0) * 45.0, -pow(k - 5.0, 2.0) * 4.0)
+		draw_texture_rect(t, Rect2(f["p"] + o - sz / 2.0 + Vector2(0, sin(tm * 1.3) * 2.0), sz), false)
+
+
 func _step_flock(dt: float) -> void:
 	if flock["t"] < 0.0:
 		flock["next"] -= dt
@@ -132,6 +179,7 @@ func _step_flock(dt: float) -> void:
 
 func _draw() -> void:
 	var tm := Time.get_ticks_msec() / 1000.0
+	_draw_ships(tm)
 	var pt := Spr.tex("fog/puff_1")
 	if pt != null:
 		for p in puffs:

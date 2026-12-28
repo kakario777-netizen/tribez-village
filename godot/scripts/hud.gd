@@ -16,6 +16,7 @@ var pills: Dictionary = {}
 var pill_row: HBoxContainer
 var pill_col: VBoxContainer
 var trophy_badge: Control
+var map_badge: Control      # 다른 섬에 할 일이 있을 때
 var pill_icons: Dictionary = {}     # 자원 → 위쪽 칸 아이콘 (날아가는 아이콘의 도착점)
 var shown: Dictionary = {}          # 화면에 보이는 숫자 (실제 값으로 차르르 올라감)
 var hold_until: Dictionary = {}     # 아이콘이 도착할 때까지 숫자를 붙잡아 둠
@@ -559,7 +560,12 @@ func _build_quest_column() -> void:
 func _build_bottom_left() -> void:
 	var row := K.hbox(6)
 	row.add_child(K.square("ic:scroll", 84, quest_book))
-	row.add_child(K.square("ic:map", 84, island_dialog))
+	var mr := K.square("ic:map", 84, island_dialog)
+	map_badge = CountBadge.new()
+	map_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mr.add_child(map_badge)
+	map_badge.position = Vector2(56, -4); map_badge.size = Vector2(32, 32)
+	row.add_child(mr)
 	row.add_child(K.square("ic:bag", 84, bag_dialog))
 	var tr := K.square("ic:trophy", 84, achievements_dialog)
 	trophy_badge = CountBadge.new()
@@ -702,6 +708,10 @@ func update_hud() -> void:
 	var sig := ",".join(PackedStringArray(Game.quest_order))
 	if sig != quest_sig:
 		quest_sig = sig
+		var away := 0
+		for e in Data.islands:
+			if str(e["id"]) != Data.island: away += Game.quests_on(str(e["id"]))
+		map_badge.n = away
 		_rebuild_quest_column()
 		for qid in Game.quest_order:
 			if not (qid in Game.seen_quests):
@@ -814,7 +824,7 @@ func _star_burst(center: Vector2) -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer"}
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child"}
 var adv_portrait: TextureRect
 
 
@@ -847,7 +857,9 @@ func _step_tex(s: Dictionary) -> Texture2D:
 			return it
 	if kind == "expand":
 		return Spr.tex("ui/sign_explore")
-	if kind == "have":
+	if kind == "visit":
+		return load("res://assets/sprites/ui/ic_map.png")
+	if kind in ["have", "send", "receive"]:
 		return load("res://assets/sprites/ui/icon_%s.png" % str(s["target"]))
 	if str(s["target"]) == "murlod":
 		for mn in ["npc/murlod_s0", "npc/murlod_idle0", "people/murlod", "obstacles/murlod"]:
@@ -1409,7 +1421,8 @@ func building_dialog(b: Dictionary) -> void:
 	var d := Game.bdef(b)
 	var lv := int(b["level"])
 	var has_deals: bool = d["deals"].size() > 0 and lv >= 1
-	var w := (CARD_W * 2 + 24 * S + 40) if has_deals else (CARD_W * 1.25 + 40)
+	var port: bool = d["id"] == "zeppelin_harbor" and lv >= 1
+	var w := (CARD_W * 2 + 24 * S + 40) if has_deals or port else (CARD_W * 1.25 + 40)
 	var title := "%s%s" % [d["name"], ("  레벨 %d" % lv) if lv > 0 and d["levels"].size() > 1 else ""]
 	var body := _window(title, w, _seq(close_dialog, func(): island.start_move(b)))
 	# 효과 줄 (주민·용량·행복·세금)
@@ -1432,7 +1445,11 @@ func building_dialog(b: Dictionary) -> void:
 		var rc := CenterContainer.new()
 		rc.add_child(_small("치우기", "orange", _seq(close_dialog, func(): Game.remove_decor(b))))
 		body.add_child(rc)
-	if has_deals:
+	if port:
+		_harbor_panel(body, b)
+		if lv < d["levels"].size():
+			body.add_child(_upgrade_band(b, d, lv, w))
+	elif has_deals:
 		var grid := GridContainer.new()
 		grid.columns = 2
 		grid.add_theme_constant_override("h_separation", int(24 * S))
@@ -1448,6 +1465,61 @@ func building_dialog(b: Dictionary) -> void:
 		var cc := CenterContainer.new()
 		cc.add_child(_upgrade_card(b, d, lv, CARD_W * 1.25))
 		body.add_child(cc)
+
+
+## 비행선 선착장: 자원과 양을 고르고 보냄. 떠 있는 비행선은 남은 시간 표시
+var _ship_res := "food"
+var _ship_n := 200
+
+
+func _harbor_panel(body: VBoxContainer, b: Dictionary) -> void:
+	var dest: Array = Data.islands.filter(func(e): return str(e["id"]) != Data.island and Game.island_open(str(e["id"])))
+	if dest.is_empty():
+		var nl := _t("아직 보낼 수 있는 섬이 없어요", 22, K.INK)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(nl)
+		return
+	var to: Dictionary = dest[0]
+	var ships := K.hbox(30)
+	ships.alignment = BoxContainer.ALIGNMENT_CENTER
+	for i in Game.free_ships(b):
+		ships.add_child(_t("비행선 쉬는 중", 21, K.INK))
+	for s in Game.shipments:
+		if int(s["b"]) == int(b["uid"]) and Game.clock < float(s["at"]):
+			var h := K.hbox(10)
+			h.add_child(_item(str(s["res"]), int(s["n"]), 21, K.INK))
+			h.add_child(K.chip("hourglass", Data.fmt_time(float(s["at"]) - Game.clock), 21, K.INK))
+			ships.add_child(h)
+	body.add_child(ships)
+	var again := func(): building_dialog(b)
+	var rr := K.hbox(14)
+	rr.alignment = BoxContainer.ALIGNMENT_CENTER
+	for r in Game.SHIP_TIME.keys():
+		var rb := K.square(Spr.tex("ui/icon_" + K.icon_for(r)), 78, func(): _ship_res = r; again.call())
+		var v := K.vbox(2)
+		var cc := CenterContainer.new()
+		cc.add_child(rb)
+		v.add_child(cc)
+		var al := _t(Data.fmt_num(Game.amount(r)), 20, K.INK)
+		al.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(al)
+		if r != _ship_res: v.modulate = Color(1, 1, 1, 0.55)
+		rr.add_child(v)
+	body.add_child(rr)
+	var nr := K.hbox(12)
+	nr.alignment = BoxContainer.ALIGNMENT_CENTER
+	for n in Game.SHIP_AMOUNTS:
+		var nb := K.button(str(n), "orange" if n == _ship_n else "gray", 22, func(): _ship_n = n; again.call())
+		nb.custom_minimum_size = Vector2(104, 52)
+		nr.add_child(nb)
+	body.add_child(nr)
+	var gr := K.hbox(22)
+	gr.alignment = BoxContainer.ALIGNMENT_CENTER
+	gr.add_child(K.chip("hourglass", Data.fmt_time(_ship_n * float(Game.SHIP_TIME[_ship_res])), 24, K.INK))
+	var sb := _btn("%s으로 보내기" % to["name"], Game.ship_block(b, str(to["id"]), _ship_res, _ship_n), "green", _seq(func(): Game.send_ship(b, str(to["id"]), _ship_res, _ship_n), close_dialog), 22)
+	sb.custom_minimum_size = Vector2(270, 56)
+	gr.add_child(sb)
+	body.add_child(gr)
 
 
 func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
@@ -1778,6 +1850,19 @@ func _find(s: Dictionary) -> void:
 	_guide_start(s)
 	var list: Array = []
 	match s["type"]:
+		"visit":
+			island_dialog()
+			return
+		"receive":
+			for sh in Game.shipments:
+				if str(sh["to"]) == Data.island:
+					show_msg("비행선이 오는 중이에요 (%s)" % Data.fmt_time(maxf(1.0, float(sh["at"]) - Game.clock)))
+					return
+			show_msg("옛사람의 섬 선착장에서 보내야 해요")
+			return
+		"send":
+			tgt = "zeppelin_harbor"
+			list = _find_b(tgt, func(_b): return true)
 		"build":
 			if Data.building_defs.has(tgt):
 				open_store(Data.building_defs[tgt]["category"])
@@ -2248,7 +2333,8 @@ func island_dialog() -> void:
 		var id := str(isl.get("id", ""))
 		var here: bool = id == Data.island
 		var why := "" if here or Game.island_open(id) else ("뗏목을 띄우면 갈 수 있어요" if isl.get("implemented", false) else "준비 중")
-		var b := _action(str(isl.get("name", "")), why, "teal" if here else "green", close_dialog if here else _seq(close_dialog, func(): island.sail(id)))
+		var todo := 0 if here else Game.quests_on(id)
+		var b := _action(str(isl.get("name", "")) + (" · 할 일 %d" % todo if todo > 0 else ""), why, "teal" if here else "green", close_dialog if here else _seq(close_dialog, func(): island.sail(id)))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 54)
 		g.add_child(b)

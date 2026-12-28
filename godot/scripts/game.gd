@@ -14,6 +14,8 @@ signal obstacle_changed(uid: int)
 signal obstacle_added(uid: int)
 signal world_reset()
 signal areas_changed()
+signal ship_sent(harbor: int)              # 비행선이 떠남
+signal ship_landed(res: String, n: int)     # 다른 섬에서 온 비행선이 내림
 
 const SPEEDS := [1, 10, 60, 600]
 const SAVE_VERSION := 103
@@ -81,6 +83,71 @@ func island_has(def: Dictionary) -> bool:
 	return not Data.snowy or def["category"] == "decor" or Spr.snow_ready(def["id"], 1)
 
 
+## 그 섬에서 지금 할 수 있는 퀘스트 수 (다른 섬에 할 일이 있는지 알려 줄 때)
+func quests_on(id: String) -> int:
+	if id == Data.island:
+		return active_quests.size()
+	if not island_open(id):
+		return 0
+	var c := 0
+	for q in Data.quests:
+		if str(q.get("island", Data.HOME)) != id or q["id"] in done_quests or level < int(q["minLevel"]):
+			continue
+		if q["after"].all(func(a): return str(a) in done_quests):
+			c += 1
+	return c
+
+
+# ---------------------------------------------------------------- 비행선 (섬끼리 자원 보내기)
+const SHIP_TIME := {"food": 30.0, "wood": 30.0, "stone": 30.0, "lumber": 60.0, "cut_stone": 60.0}   # 1개에 걸리는 시간 (원작)
+const SHIP_AMOUNTS := [50, 100, 200, 300]
+var shipments: Array = []      # {from, to, res, n, start, at, b}
+
+
+func free_ships(b: Dictionary) -> int:
+	var c := int(b["level"])
+	for s in shipments:
+		if int(s["b"]) == int(b["uid"]) and clock < float(s["at"]):
+			c -= 1
+	return maxi(0, c)
+
+
+func ship_block(b: Dictionary, to: String, res: String, n: int) -> String:
+	if int(b["level"]) < 1 or b["state"] != "idle": return "작업 중"
+	if to == Data.island or not island_open(to): return "갈 수 없는 섬이에요"
+	if free_ships(b) < 1: return "비행선이 모두 나가 있어요"
+	if amount(res) < n: return "부족: " + Data.fmt_res({res: n - amount(res)})
+	return ""
+
+
+func send_ship(b: Dictionary, to: String, res: String, n: int) -> bool:
+	var why := ship_block(b, to, res, n)
+	if why != "":
+		Snd.play("error", -4.0); message.emit(why); return false
+	pay({res: n})
+	shipments.append({"from": Data.island, "to": to, "res": res, "n": n, "start": clock, "at": clock + n * float(SHIP_TIME[res]), "b": int(b["uid"])})
+	_stat("send_" + res, n)
+	Snd.play("reward")
+	ship_sent.emit(int(b["uid"]))
+	check_quests()
+	save_game()
+	return true
+
+
+## 이 섬으로 온 비행선 내리기. 실어 온 짐은 창고보다 많아도 그대로 둠
+func _land_ships() -> void:
+	for s in shipments.duplicate():
+		if str(s["to"]) != Data.island or clock < float(s["at"]):
+			continue
+		shipments.erase(s)
+		var r := str(s["res"]); var n := int(s["n"])
+		set(r, amount(r) + n)
+		_stat("recv_%s_%s" % [Data.island, r], n)
+		message.emit("비행선이 도착했어요! %s" % Data.fmt_res({r: n}))
+		ship_landed.emit(r, n)
+		check_quests()
+
+
 func quest_here(q: Dictionary) -> bool:
 	return str(q.get("island", Data.HOME)) == Data.island
 
@@ -88,6 +155,7 @@ func quest_here(q: Dictionary) -> bool:
 func go_island(id: String) -> bool:
 	if id == Data.island or not island_open(id):
 		return false
+	_event("visit", id)
 	other_islands[Data.island] = _island_state().duplicate(true)
 	Data.load_island(id)
 	if other_islands.has(id):
@@ -218,7 +286,7 @@ func max_count(def: Dictionary) -> int:
 
 # ================================================================ 새 게임 / 숲
 func new_game() -> void:
-	other_islands = {}
+	other_islands = {}; shipments = []
 	if Data.island != Data.HOME:
 		Data.load_island(Data.HOME)
 	done_quests.clear(); seen_quests.clear()
@@ -1037,6 +1105,7 @@ func tick(game_seconds: float) -> void:
 					b["state"] = "ready"; b["jobWorkers"] = 0
 	if not explore.is_empty() and not is_waiting(explore) and clock >= float(explore["jobEnd"]):
 		_finish_explore()
+	_land_ships()
 	_spawn_murlods()
 	for qid in quest_order:          # 모아 두기 퀘스트는 자원이 찬 순간 끝남
 		if active_quests.has(qid) and Data.quest_by_id[qid]["steps"][0]["type"] == "have":
@@ -1120,7 +1189,7 @@ func _event(type: String, target: String, deal: String = "") -> void:
 
 ## 퀘스트가 나오기 전에 미리 해 둔 몫. 미리 지은 건물, 다시 안 생기는 나무·돌만 셈
 ## (전에 끝낸 퀘스트가 이미 세어 간 만큼은 뺌. 흔하고 계속 자라는 나무·덤불은 해당 없음)
-const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin"]
+const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo"]
 
 
 func _done_before(s: Dictionary) -> int:
@@ -1181,6 +1250,10 @@ func step_progress(q: Dictionary, i: int) -> int:
 		return min(c, int(s["count"]))
 	if s["type"] == "have":          # 창고에 모아 두기
 		return mini(amount(s["target"]), int(s["count"]))
+	if s["type"] == "send":
+		return mini(int(stats.get("send_" + str(s["target"]), 0)), int(s["count"]))
+	if s["type"] == "receive":
+		return mini(int(stats.get("recv_%s_%s" % [Data.island, s["target"]], 0)), int(s["count"]))
 	if s["type"] == "expand":
 		var t := territory_by_id(s["target"])
 		return 1 if (not t.is_empty() and territory_open(t)) else 0
@@ -1319,7 +1392,7 @@ func _island_state() -> Dictionary:
 
 func save_game() -> void:
 	var o := _island_state()
-	o.merge({"v": SAVE_VERSION, "island": Data.island, "others": other_islands, "gold": gold, "bag": bag, "stats": stats, "claimed": claimed,
+	o.merge({"v": SAVE_VERSION, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "stats": stats, "claimed": claimed,
 		"murlodAt": murlod_at, "xp": xp, "level": level, "clock": clock, "speed": speed, "nextUid": next_uid,
 		"done": done_quests, "seen": seen_quests, "maxZoom": allow_max_zoom})
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -1338,6 +1411,7 @@ func load_game() -> bool:
 		return false
 	if isl != Data.island:
 		Data.load_island(isl)
+	shipments = d.get("ships", []) if d.get("ships", []) is Array else []
 	other_islands = d.get("others", {}) if d.get("others", {}) is Dictionary else {}
 	gold = int(d["gold"]); bag = d.get("bag", {}); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))

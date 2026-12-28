@@ -27,6 +27,13 @@ func _ready() -> void:
 	if "--bot-island2" in OS.get_cmdline_user_args():      # 1섬을 다 깬 상태에서 눈꽃 섬만 확인
 		for q in Data.quests:
 			if Game.quest_here(q): Game.done_quests.append(q["id"])
+		for q in Data.quests:
+			if str(q["id"]).begins_with("h_"): Game.done_quests.erase(q["id"])
+		for b in Game.buildings:
+			if b["type"] == "main": b["level"] = 5
+			if b["type"] == "warehouse": b["level"] = 7
+		Game.food = 1200; Game.wood = 900; Game.stone = 900; Game.lumber = 600; Game.cut_stone = 600
+		Game.active_quests.clear(); Game.quest_order.clear()
 		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 40000
 	Game.quest_done.connect(func(q): quest_time[q] = Game.clock / 3600.0; _log("퀘스트 완료 %s (%s)" % [q, Data.quest_by_id[q]["title"]]))
 	Game.level_up.connect(func(lv): level_time[lv] = Game.clock / 3600.0; _log("레벨 %d" % lv))
@@ -61,8 +68,10 @@ func _run() -> void:
 		if Game.done_quests.size() >= Data.quests.size():
 			_log("모든 퀘스트 완료!")
 			break
-		if Data.island == Data.HOME and Data.quests.all(func(q): return not Game.quest_here(q) or q["id"] in Game.done_quests):
-			_log("눈꽃 섬으로 출발"); Game.go_island("marble_fjord")
+		if Game.quest_order.is_empty():      # 이 섬 할 일이 끝났으면 할 일이 있는 섬으로
+			for e in Data.islands:
+				if str(e["id"]) != Data.island and Game.quests_on(str(e["id"])) > 0:
+					_log("섬 이동 → %s" % e["name"]); Game.go_island(str(e["id"])); break
 		if Game.clock - last_done_at > stuck_hours * 3600.0:
 			_log("막힘: %.0f시간 동안 퀘스트 진전 없음" % stuck_hours)
 			break
@@ -226,6 +235,15 @@ func _do_step(s: Dictionary) -> String:
 			if why == "":
 				Game.start_explore(t); actions += 1
 			return why
+		"visit":
+			return "" if Game.go_island(tgt) else "섬 이동 막힘"
+		"send":
+			for b in Game.buildings:
+				if b["type"] == "zeppelin_harbor" and int(b["level"]) >= 1:
+					return "" if Game.send_ship(b, "marble_fjord", tgt, 100) else "비행선: " + Game.ship_block(b, "marble_fjord", tgt, 100)
+			return _build("zeppelin_harbor")
+		"receive":
+			return "비행선 기다리는 중"
 		"chicken":
 			if not Game.has_chicken():
 				return _build("chicken_lair")

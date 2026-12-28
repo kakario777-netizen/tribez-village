@@ -1733,6 +1733,54 @@
   ]
  },
  {
+  "id": "zeppelin_harbor",
+  "name": "비행선 선착장",
+  "nameEn": "Zeppelin Harbor",
+  "emoji": "🎈",
+  "category": "trade",
+  "size": [
+   3,
+   3
+  ],
+  "max": 1,
+  "reqLevel": 19,
+  "reqMain": 5,
+  "reqQuest": "s_visit",
+  "implemented": true,
+  "buildable": true,
+  "color": "#C98B4A",
+  "note": "다른 섬으로 자원을 보냄. 레벨마다 비행선 1대 (시간·비용은 원작 수치, 3레벨부터는 대리석이 나온 뒤)",
+  "levels": [
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 500,
+     "cut_stone": 200,
+     "gold": 1500
+    },
+    "workers": 3,
+    "reward": {
+     "xp": 100
+    },
+    "speedUp": 8
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 700,
+     "cut_stone": 400,
+     "gold": 1000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 200,
+     "xp": 100
+    },
+    "speedUp": 2
+   }
+  ]
+ },
+ {
   "id": "shaman_shop",
   "name": "주술사 상점",
   "nameEn": "Shaman Shop",

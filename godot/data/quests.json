@@ -3981,6 +3981,438 @@
      "다들 며칠을 굶었을 거예요. 밥 냄새가 나면 더 많이 나올 텐데…"
     ]
    ]
+  },
+  {
+   "id": "s_diner",
+   "title": "밥 냄새 작전",
+   "after": [
+    "s_song"
+   ],
+   "island": "marble_fjord",
+   "chapter": "7장 · 노래를 녹이는 법",
+   "giver": "singer",
+   "desc": "배고픈 사람은 냄새를 따라오게 돼 있어요. 식당을 열어요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "cafeteria",
+     "count": 1,
+     "text": "식당 짓기"
+    },
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 2,
+     "text": "식당 손님 소원 2번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "xp": 200
+   },
+   "talkDone": [
+    [
+     "child",
+     "킁킁… 이거 먹어도 돼요?"
+    ],
+    [
+     "aurora",
+     "그럼요! 어, 장갑이 한 짝뿐이네. 혹시 이거 네 거니?"
+    ],
+    [
+     "child",
+     "내 장갑! 저는 송이예요. 그때 나무 뒤에 있던 거, 저 맞아요."
+    ],
+    [
+     "professor",
+     "발자국 주인을 드디어 만났구나."
+    ]
+   ]
+  },
+  {
+   "id": "s_hill",
+   "title": "송이네 언덕",
+   "after": [
+    "s_diner"
+   ],
+   "island": "marble_fjord",
+   "giver": "child",
+   "desc": "우리 집은 동쪽 언덕에 있어요. 근데 머로드가 와서 못 가요.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "s1",
+     "count": 1,
+     "text": "눈사람 언덕 열기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 150
+   },
+   "talkDone": [
+    [
+     "child",
+     "저기 봐요. 저 둥근 얼음집, 원래 없었어요."
+    ]
+   ]
+  },
+  {
+   "id": "s_tea",
+   "title": "언 목을 녹이는 차",
+   "after": [
+    "s_diner"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "노래를 하려면 목부터 녹여야 해요. 따뜻한 차를 파는 주점이 있으면 좋겠어요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "ancient_bar",
+     "count": 1,
+     "text": "고대 주점 짓기"
+    },
+    {
+     "type": "wish",
+     "target": "ancient_bar",
+     "count": 2,
+     "text": "주점 손님 소원 2번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "xp": 150
+   }
+  },
+  {
+   "id": "s_igloo",
+   "title": "얼음집에 숨은 도둑",
+   "after": [
+    "s_hill"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "머로드가 훔친 걸 저 안에 쌓아 뒀을 거야. 얼음집을 허물자.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "igloo",
+     "count": 2,
+     "text": "머로드의 얼음집 2채 허물기"
+    },
+    {
+     "type": "find",
+     "target": "sled",
+     "count": 1,
+     "text": "송이의 썰매 찾기",
+     "from": "clear:igloo",
+     "chance": 1.0
+    },
+    {
+     "type": "find",
+     "target": "pot",
+     "count": 1,
+     "text": "식당에서 없어진 냄비 찾기",
+     "from": "clear:igloo",
+     "chance": 1.0
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "lumber": 120,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "child",
+     "내 썰매다! 이제 언덕에서 다시 탈 수 있어요!"
+    ],
+    [
+     "professor",
+     "냄비는… 머로드가 모자로 쓰고 있었네. 잘 씻어서 쓰자."
+    ]
+   ]
+  },
+  {
+   "id": "s_cozy",
+   "title": "버섯 지붕 아래",
+   "after": [
+    "s_igloo"
+   ],
+   "island": "marble_fjord",
+   "giver": "child",
+   "desc": "엄마랑 둘이 살 집이 필요해요. 동그랗고 따뜻한 집이요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "cozy_house",
+     "count": 1,
+     "text": "아늑한 집 짓기"
+    }
+   ],
+   "reward": {
+    "food": 150,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "child",
+     "지붕이 버섯이에요! 엄마가 웃었어요. 겨울 들어 처음이에요."
+    ]
+   ]
+  },
+  {
+   "id": "s_quarry",
+   "title": "눈 밑의 돌",
+   "after": [
+    "s_tea"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "집을 더 지으려면 돌이 있어야지. 이 섬 바위는 유난히 하얗고 단단해.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 짓기"
+    }
+   ],
+   "reward": {
+    "stone": 100,
+    "xp": 100
+   }
+  },
+  {
+   "id": "s_bath",
+   "title": "꽁꽁 언 발",
+   "after": [
+    "s_quarry"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "다들 발이 얼어서 춤을 못 춰요. 뜨거운 물에 담그면 금방 풀릴 텐데.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "bathhouse",
+     "count": 1,
+     "text": "목욕탕 짓기"
+    },
+    {
+     "type": "wish",
+     "target": "bathhouse",
+     "count": 1,
+     "text": "목욕탕 손님 소원 들어주기"
+    }
+   ],
+   "reward": {
+    "wood": 150,
+    "xp": 200
+   },
+   "talkDone": [
+    [
+     "singer",
+     "김이 모락모락… 저 방금 콧노래 불렀어요! 들었어요?"
+    ]
+   ]
+  },
+  {
+   "id": "s_visit",
+   "title": "바닥난 솥",
+   "after": [
+    "s_cozy",
+    "s_bath"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "사람이 늘어서 음식이 모자라요. 옛사람의 섬에 가서 도움을 구해 봐요.",
+   "talk": [
+    [
+     "child",
+     "오늘은 국이 물 같아요…"
+    ],
+    [
+     "professor",
+     "여긴 밭을 못 일궈. 음식을 실어 올 방법이 있어야 해."
+    ],
+    [
+     "aurora",
+     "잠보아 아저씨라면 도와줄 거예요!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "visit",
+     "target": "ancients",
+     "count": 1,
+     "text": "옛사람의 섬에 다녀오기"
+    }
+   ],
+   "reward": {
+    "xp": 50
+   }
+  },
+  {
+   "id": "h_harbor",
+   "title": "하늘을 나는 배",
+   "after": [
+    "s_visit"
+   ],
+   "island": "ancients",
+   "giver": "jamboa",
+   "desc": "뗏목으로 사흘씩 오갈 순 없지. 하늘로 보내자고! 선착장부터 지어.",
+   "talk": [
+    [
+     "jamboa",
+     "어이! 살아 있었구나! 밥은 먹고 다녔어?"
+    ],
+    [
+     "aurora",
+     "보고 싶었어요! 근데 저쪽 섬 사람들이 굶고 있어요."
+    ],
+    [
+     "professor",
+     "쇠 새에 남은 부품으로 하늘 나는 배를 만들 수 있을 것 같아."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "zeppelin_harbor",
+     "count": 1,
+     "text": "비행선 선착장 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 800,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "떴다! 이번엔 진짜 연습 아니다!"
+    ]
+   ]
+  },
+  {
+   "id": "h_send",
+   "title": "첫 번째 하늘 배달",
+   "after": [
+    "h_harbor"
+   ],
+   "island": "ancients",
+   "giver": "jamboa",
+   "desc": "선착장을 누르고 음식을 실어. 넉넉하게 200은 보내야 배부르게 먹지.",
+   "steps": [
+    {
+     "type": "send",
+     "target": "food",
+     "count": 200,
+     "text": "비행선으로 눈꽃 섬에 음식 200개 보내기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 200
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "바람이 순하구나. 배는 제 길을 찾을 게다. 너희도 뒤따라가거라."
+    ],
+    [
+     "aurora",
+     "도착하는 걸 우리가 먼저 봐야죠! 눈꽃 섬으로 돌아가요."
+    ]
+   ]
+  },
+  {
+   "id": "s_feast",
+   "title": "하늘에서 온 밥상",
+   "after": [
+    "h_send"
+   ],
+   "island": "marble_fjord",
+   "giver": "child",
+   "desc": "하늘에 물고기가 떠 있어요! 엄청 큰 거요! 이리로 와요!",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "food",
+     "count": 200,
+     "text": "눈꽃 섬에서 음식 200개 받기"
+    },
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 1,
+     "text": "식당 손님 소원 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "child",
+     "배불러서 못 움직이겠어요. 이런 거 처음이에요."
+    ],
+    [
+     "singer",
+     "다들 얼굴에 핏기가 돌아요. 오늘 밤이라면… 부를 수 있을 것 같아요."
+    ]
+   ]
+  },
+  {
+   "id": "s_concert",
+   "title": "노래를 녹이는 밤",
+   "after": [
+    "s_feast"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "온 마을이 모였어요. 이번엔 끝까지 불러 볼게요. 같이 불러 줄래요?",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "music_house",
+     "count": 1,
+     "text": "가락의 집에서 노래 듣기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 600
+   },
+   "talkDone": [
+    [
+     "singer",
+     "…나뭇잎 한 장 쥐고서, 봄을 찾아 떠났네."
+    ],
+    [
+     "aurora",
+     "눈물이 나요. 처음 듣는 노래가 아닌 것 같아요."
+    ],
+    [
+     "child",
+     "오로라 누나 머리띠에 있는 잎이요. 저 그거 본 적 있어요."
+    ],
+    [
+     "aurora",
+     "어디서?"
+    ],
+    [
+     "child",
+     "얼음에 갇힌 큰 배요. 뱃머리에 똑같은 잎이 그려져 있어요."
+    ],
+    [
+     "professor",
+     "…내일 아침 일찍 출발하자."
+    ]
+   ]
   }
  ],
  "givers": {
@@ -4007,6 +4439,10 @@
   "singer": {
    "name": "가락",
    "emoji": "🎵"
+  },
+  "child": {
+   "name": "송이",
+   "emoji": "🧒"
   }
  },
  "items": {
@@ -4193,6 +4629,14 @@
   "bone_flute": {
    "name": "할머니의 피리",
    "emoji": "🪈"
+  },
+  "sled": {
+   "name": "송이의 썰매",
+   "emoji": "🛷"
+  },
+  "pot": {
+   "name": "식당 냄비",
+   "emoji": "🍲"
   }
  }
 }

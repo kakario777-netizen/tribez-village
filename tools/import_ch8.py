@@ -11,7 +11,7 @@ if glob.glob('pixellab/out/a_yeti_*'):
     an={}
     for f in sorted(glob.glob('pixellab/out/a_yeti_*')): an.update(N.load_anims(os.path.basename(f)))
     print([ (k,len(v)) for k,v in an.items()])
-    fm=N.Framer(N.find(an,'standing','south-east')[0],.9);idle=N.find(an,'standing','south-east')
+    fm=N.Framer(N.find(an,'standing','south-east')[0],.9);fm.feet+=4;fm.h+=4;idle=N.find(an,'standing','south-east')
     for n in range(9): N.save(fm.cut(idle[n%len(idle)]),f'obstacles/yeti_{n}')
     N.save(fm.cut(idle[0]),'obstacles/yeti')
     for d,s in(('south-east',''),('north-east','_b')):

@@ -1443,7 +1443,7 @@ func _update_murlods(dt: float) -> void:
 			s.texture = t
 			s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 		s.flip_h = m["left"]
-		s.position = Vector2(Data.bx(m["x"], m["y"]), Data.by(m["x"], m["y"]) + 5.0)
+		s.position = Vector2(Data.bx(m["x"], m["y"]), Data.by(m["x"], m["y"]) + (5.0 if o["type"] == "murlod" else 5.0 + 16.0 * s.scale.y))      # 털북숭이는 걸을 때 발이 내려와 그림 아래 여백 있음
 
 
 func _update_pet(dt: float) -> void:

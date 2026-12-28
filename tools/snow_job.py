@@ -4,20 +4,21 @@ import numpy as np
 from PIL import Image,ImageFilter
 from scipy import ndimage as nd
 S='godot/assets/sprites2d/';H=4;ROOF=.62
+def src(n): return S+(n if '/' in n else 'buildings/'+n)+'.png'
 def load(n):
-    a=Image.open(S+f'buildings/{n}.png').convert('RGBA');w=(a.width+3)//4*4;h=(a.height+H+3)//4*4
+    a=Image.open(src(n)).convert('RGBA');w=(a.width+3)//4*4;h=(a.height+H+3)//4*4
     c=Image.new('RGBA',(w,h));c.alpha_composite(a,((w-a.width)//2,h-a.height));return c,((w-a.width)//2,h-a.height),a.size
 def guide(n):
     c,off,sz=load(n);A=np.array(c).astype(float);al=A[...,3]>60;h,w=al.shape;rng=np.random.default_rng(3)
     # 바닥(모래)과 몸통 구분
-    fp=S+f'floor/{n}.png';fl=np.zeros((h,w),bool)
+    fp=S+f'floor/{os.path.basename(n)}.png';fl=np.zeros((h,w),bool)
     if os.path.exists(fp):
         f=Image.open(fp).convert('RGBA');t=Image.new('RGBA',(w,h));t.alpha_composite(f.resize(sz,0) if f.size!=sz else f,off);fl=np.array(t)[...,3]>60
-    bp=S+f'body/{n}.png';body=al&~fl
+    bp=S+f'body/{os.path.basename(n)}.png';body=al&~fl
     if os.path.exists(bp):
         f=Image.open(bp).convert('RGBA')
         if f.size==sz: t=Image.new('RGBA',(w,h));t.alpha_composite(f,off);body=np.array(t)[...,3]>60
-    if not fl.any():
+    if not fl.any() and '/' not in n:
         yy=np.arange(h)[:,None]/h;fl=al&(yy>.5)&(A[...,0]>A[...,2]+40)&(A[...,:3].mean(-1)>165);fl=nd.binary_opening(fl,iterations=2);body=al&~fl
     ys=np.where(body.any(1))[0];bh=ys.max()-ys.min()
     # 원작 방식: 지붕 색은 그대로 보이고, 짚·기와 줄마다 윗면에만 눈이 얹힘 + 용마루에 얇은 눈 줄 + 물건마다 작은 눈 모자
@@ -33,6 +34,8 @@ def guide(n):
     hp=lum-nd.gaussian_filter(lum,4);hp/=hp[body].std()      # 줄마다 밝은 윗면
     roof=body&(ny<ROOF)&(ycol>=0)
     dens=1.15-ny/ROOF*1.0                                  # 위로 갈수록 많이
+    nat='/' in n;leafy='tree' in n or 'bush' in n
+    if nat: roof=body&(ny<(.6 if 'tree' in n else .85));dens=(1.62-ny*1.5) if leafy else (1.6-ny*1.1)
     dust=roof&(hp*.75+n1*.55+n2*.35>.92-dens*.85)&(nd.gaussian_filter(lum,1.5)>112)
     dust&=nd.uniform_filter(dust.astype(float),3)>.42        # 점 하나짜리는 지움
     cap=body&(ycol<2+np.clip(n1*.8+2.2,1,5))&(ny<.8)          # 윗변 얇은 눈
@@ -50,14 +53,20 @@ def guide(n):
     g=fl&~body;r,b=A[...,0],A[...,2]
     sand=g&(r>b+18)&(n1*.8+n2*.3>-.75)                        # 바닥은 흙이 군데군데 비침
     q=np.clip(.9+n2*.06,.7,1)[...,None];A[sand,:3]=(np.array([188,210,236.])+(np.array([250,252,255.])-np.array([188,210,236.]))*((q-.7)/.3))[sand]
+    if '/' in n:      # 잎은 차가운 청록, 바위는 차가운 회색
+        lf=al&~m&(A[...,1]>A[...,0]+12);A[lf,:3]=A[lf,:3]*np.array([.62,.86,1.0])+np.array([18,14,34])
+        if any(v in n for v in ('stone','boulder','crag','cave')): rk=al&~m&~lf&(sat<95);L=A[rk,:3].mean(-1,keepdims=True);A[rk,:3]=(A[rk,:3]*.35+L*np.array([.93,.99,1.1])*.65).clip(0,255)
     return Image.fromarray(A.clip(0,255).astype('uint8')),m|sand,c,off,sz
 D={'main':'tribal chief main hall, big longhouse with golden thatched gable roofs and feathers','hut':'small round tribal hut with conical straw roof','nice_hut':'round tribal hut with conical straw roof','ancient_bar':'round tribal bar counter with conical thatched roof','trading_post':'tribal trading post stall with striped awning and gold coin sign',
  'forester':'forester tree house in a big tree trunk','warehouse':'storehouse shaped like one gigantic round orange clay jar','cafeteria':'tribal canteen house','quarry':'open stone quarry with stepped rock cliff','house':'L-shaped log house with red-brown shingle roofs','lumber_mill':'open lumber mill with slanted plank roof and huge round saw blade','stone_mill':'stonecutter workshop, square stone house with stone slab roof','pig_farm':'pig farm with barrel shaped shingle shelter and pink pigs in a pen','shaman_shop':'purple teepee shaman shop with skull and green cauldron','bathhouse':'bathhouse with turquoise dome roof and steaming hot spring pool','cozy_house':'purple mushroom house','school':'A-frame school with steep blue shingle roof','altar':'round stone wedding altar with flower arch and red heart','theater':'seashell shaped stage theater with totem poles','chicken_lair':'giant chicken nest with a big egg','cauldron':'stone age cooking cauldron'}
+D.update({'tree':'round leafy tree with a brown trunk','big_tree':'huge old leafy tree','bush':'round leafy bush','berry_bush':'leafy bush with red berries','berry_bush_empty':'leafy bush','stone':'pile of beige rocks','big_stone':'pile of big beige boulders','huge_stone':'huge pile of beige boulders','stump':'tree stump','cave':'rocky mountain cave entrance','boulder':'pile of beige rocks','crag':'big beige rocky crag','bench':'wooden bench'})
+def key(n):
+    b=os.path.basename(n);return b.rsplit('_',1)[0] if b[-1].isdigit() else b
 if __name__=='__main__':
-    T=[]
+    V=os.environ.get('VER','w5_');ST=[int(v) for v in os.environ.get('ST','330,380').split(',')];T=[]
     for n in sys.argv[1:]:
-        g,_,_,_,_=guide(n);b=io.BytesIO();g.save(b,'PNG');k=n.rsplit('_',1)[0] if n[-1].isdigit() else n
-        g.save(f'/tmp/sn_{n}.png')
-        for st in (330,380):
-            T.append({'name':f'w4_{n}_{st}','path':'/map-objects','body':{'description':'cute cartoon pixel art, '+D.get(k,k)+' lightly dusted with snow, thin patches of white snow lying on each row of straw and shingles while the original roof colors stay clearly visible, thin line of snow along the roof ridge, small snow caps on posts jars and bushes, ground tile with patchy snow and some sandy soil showing, warm glowing light, true isometric 2:1 view, detailed pixel shading, light from the top-left, thin dark brown outline, pale blue snow shadows, transparent background, no cast shadow, no text','image_size':{'width':g.width,'height':g.height},'view':'high top-down','outline':'selective outline','shading':'detailed shading','detail':'high detail','init_image':{'type':'base64','base64':base64.b64encode(b.getvalue()).decode()},'init_image_strength':st}})
+        g=guide(n)[0];b=io.BytesIO();g.save(b,'PNG');o=n.replace('/','-');g.save(f'/tmp/sn_{o}.png');iso='/' not in n or key(n)=='cave'
+        for st in ST:
+            T.append({'name':f'{V}{o}_{st}','path':'/map-objects','body':{'description':'cute cartoon pixel art, '+D.get(key(n),key(n))+' lightly dusted with snow, '+('thin patches of white snow lying on each row of straw and shingles while the original roof colors stay clearly visible, thin line of snow along the roof ridge, small snow caps on posts jars and bushes, ground tile with patchy snow and some sandy soil showing, warm glowing light, true isometric 2:1 view, ' if iso else 'patches of soft white snow resting on the upper sides, cool teal green leaves and original colors still visible below, no ground, ')+'detailed pixel shading, light from the top-left, thin dark brown outline, pale blue snow shadows, transparent background, no cast shadow, no text','image_size':{'width':g.width,'height':g.height},'view':'high top-down','outline':'selective outline','shading':'detailed shading','detail':'high detail','init_image':{'type':'base64','base64':base64.b64encode(b.getvalue()).decode()},'init_image_strength':st}})
+    if os.environ.get('EXTRA'): T+=json.load(open(os.environ['EXTRA']))
     json.dump({'tasks':T},open('pixellab/job.json','w'));print(len(T))

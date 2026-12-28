@@ -566,6 +566,52 @@
     "stone": 2
    },
    "est": true
+  },
+  {
+   "id": "music_ruin",
+   "name": "불탄 집",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "다시 짓기",
+   "time": "4:00:00",
+   "cost": {
+    "food": 100,
+    "wood": 200,
+    "stone": 100,
+    "gold": 3000
+   },
+   "workers": 2,
+   "reward": {
+    "xp": 100
+   },
+   "anchor": "bottom",
+   "needQuest": "s_house",
+   "becomes": "music_house",
+   "note": "누가 살던 집일까요?",
+   "implemented": true
+  },
+  {
+   "id": "music_house",
+   "name": "가락의 집",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "노래 듣기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "xp": 10
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "implemented": true
   }
  ]
 }

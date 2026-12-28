@@ -71,6 +71,11 @@ func island_open(id: String) -> bool:
 	return a == "" or a in done_quests
 
 
+## 이 건물에 필요한 본관 레벨 (섬마다 다를 수 있음)
+func req_main(def: Dictionary) -> int:
+	return int(Data.island_info(Data.island).get("reqMain", {}).get(def["id"], def["reqMain"]))
+
+
 ## 이 섬에서 지을 수 있는 건물인지 (눈 섬: 텃밭 없음, 눈 덮인 그림이 있는 건물과 장식만)
 func island_has(def: Dictionary) -> bool:
 	return not Data.snowy or def["category"] == "decor" or Spr.snow_ready(def["id"], 1)
@@ -102,7 +107,7 @@ func _fresh_island() -> void:
 	active_quests.clear(); quest_order.clear()
 	var r: Dictionary = Data.start_res if Data.island == Data.HOME else Data.res(Data.island_info(Data.island).get("startRes", {}))
 	food = int(r.get("food", 80)); wood = int(r.get("wood", 0))
-	stone = 0; lumber = 0; cut_stone = 0
+	stone = int(r.get("stone", 0)); lumber = int(r.get("lumber", 0)); cut_stone = 0
 	areas.append(Data.start_frame)
 	for b in Data.objects.get("buildings", []):
 		var nb := _new_building(str(b[0]), int(b[1]), int(b[2]))
@@ -550,7 +555,7 @@ func build_block(def: Dictionary) -> String:
 	if not def["buildable"]: return "건설 불가"
 	if not island_has(def): return "이 섬에는 지을 수 없어요"
 	if level < int(def["reqLevel"]): return "레벨 %d 필요" % int(def["reqLevel"])
-	if main_level() < int(def["reqMain"]): return "본관 %d레벨 필요" % int(def["reqMain"])
+	if main_level() < req_main(def): return "본관 %d레벨 필요" % req_main(def)
 	if def["reqQuest"] != "" and not (def["reqQuest"] in done_quests):
 		var rq: Dictionary = Data.quest_by_id.get(def["reqQuest"], {})
 		return "퀘스트 '%s' 완료 필요" % rq.get("title", def["reqQuest"])
@@ -1115,7 +1120,7 @@ func _event(type: String, target: String, deal: String = "") -> void:
 
 ## 퀘스트가 나오기 전에 미리 해 둔 몫. 미리 지은 건물, 다시 안 생기는 나무·돌만 셈
 ## (전에 끝낸 퀘스트가 이미 세어 간 만큼은 뺌. 흔하고 계속 자라는 나무·덤불은 해당 없음)
-const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut"]
+const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin"]
 
 
 func _done_before(s: Dictionary) -> int:

@@ -7,7 +7,7 @@ from scipy import ndimage as nd
 MD=sys.argv[1];D='godot/assets/sprites2d/'
 ALIAS={'cave':'cave2','lumber_mill_1':'lumber_mill','trading_post_1':'trading_post','patch':'patch_empty'}
 rep=[]
-for p in sorted(glob.glob(D+'buildings/*.png'))*1+[D+f'obstacles/{n}.png' for n in('cave','jamboa_house','jamboa_ruin','airplane','murlod_hut','hermit_hut','stonehenge_ruin','stonehenge')]:
+for p in sorted(glob.glob(D+'buildings/*.png'))*1+[D+f'obstacles/{n}.png' for n in('cave','jamboa_house','jamboa_ruin','airplane','murlod_hut','hermit_hut','stonehenge_ruin','stonehenge','music_ruin','music_house')]:
     n=os.path.basename(p)[:-4];m=next((f'{MD}/{q}.png' for q in(ALIAS.get(n,n),n+'_1',n+'_2') if os.path.exists(f'{MD}/{q}.png')),None)
     if m is None: rep.append(('없음',n));continue
     a=np.array(Image.open(p).convert('RGBA'));H,W=a.shape[:2];mi=Image.open(m).convert('RGBA')

@@ -24,8 +24,13 @@
    "snow": true,
    "after": "q_depart",
    "startRes": {
-    "food": 80,
-    "wood": 60
+    "food": 800,
+    "wood": 150,
+    "stone": 300,
+    "lumber": 250
+   },
+   "reqMain": {
+    "pig_farm": 1
    }
   },
   {

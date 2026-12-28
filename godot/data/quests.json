@@ -3579,6 +3579,408 @@
      "다녀올게요, 여러분! 꼭 돌아올게요!"
     ]
    ]
+  },
+  {
+   "id": "s_arrive",
+   "title": "하얀 땅",
+   "after": [
+    "q_depart"
+   ],
+   "island": "marble_fjord",
+   "chapter": "6장 · 눈 덮인 바닷가",
+   "giver": "professor",
+   "desc": "발 디딜 자리부터 만들자. 눈더미를 치우면 짐을 내릴 수 있겠어.",
+   "talk": [
+    [
+     "aurora",
+     "와… 땅이 전부 하얘요. 차갑고, 손에 닿으면 사라져요!"
+    ],
+    [
+     "professor",
+     "눈이야! 책에서만 봤는데 진짜 폭신폭신하네."
+    ],
+    [
+     "professor",
+     "무전기에서 들리던 목소리도 이 섬 어딘가에 있을 거야."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "snowdrift",
+     "count": 5,
+     "text": "눈더미 5개 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "wood": 50,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "저기, 누가 나무 뒤에서 우릴 보고 있었어요. 눈이 마주치니까 숨어 버렸어요."
+    ]
+   ]
+  },
+  {
+   "id": "s_fire",
+   "title": "불부터 피우자",
+   "after": [
+    "s_arrive"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "손이 꽁꽁 얼었어요. 잘 곳이랑 따뜻한 불이 있으면 좋겠어요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "hut",
+     "count": 1,
+     "text": "오두막 짓기"
+    },
+    {
+     "type": "build",
+     "target": "cauldron",
+     "count": 1,
+     "text": "가마솥 놓기"
+    },
+    {
+     "type": "build",
+     "target": "bonfire",
+     "count": 2,
+     "text": "모닥불 2개 피우기"
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "wood": 100,
+    "xp": 100
+   }
+  },
+  {
+   "id": "s_tracks",
+   "title": "눈 위의 발자국",
+   "after": [
+    "s_arrive"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "조그만 발자국이 눈더미 사이로 이어져 있어. 따라가 보자.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "big_snowdrift",
+     "count": 3,
+     "text": "큰 눈더미 3개 치우기"
+    },
+    {
+     "type": "find",
+     "target": "mitten",
+     "count": 1,
+     "text": "눈더미에서 떨어진 물건 찾기",
+     "from": "clear:snowdrift|clear:big_snowdrift",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "stone": 50,
+    "xp": 150
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "털장갑이에요. 요만한 걸 보면 아이 거겠죠?"
+    ],
+    [
+     "professor",
+     "발자국 주인은 겁이 많은 모양이야. 우리가 무서운가 봐."
+    ],
+    [
+     "aurora",
+     "그럼 무서운 사람이 아니라고 알려 줘요. 맛있는 냄새로요!"
+    ]
+   ]
+  },
+  {
+   "id": "s_pig",
+   "title": "잠보아의 선물",
+   "after": [
+    "s_fire"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "잠보아 아저씨가 안겨 준 돼지가 추워서 떨어요. 따뜻한 집을 지어 줘요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "pig_farm",
+     "count": 1,
+     "text": "돼지 농장 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "food": 100,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "professor",
+     "벌써 새끼를 뱄네? 이 녀석, 혼자 온 게 아니었어."
+    ]
+   ]
+  },
+  {
+   "id": "s_wood",
+   "title": "겨울 땔감",
+   "after": [
+    "s_fire"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "여기선 불이 꺼지면 큰일이야. 나무를 대 줄 사람이 필요해.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼의 오두막 짓기"
+    },
+    {
+     "type": "clear",
+     "target": "tree",
+     "count": 3,
+     "text": "나무 3그루 베기"
+    }
+   ],
+   "reward": {
+    "wood": 100,
+    "xp": 100
+   }
+  },
+  {
+   "id": "s_store",
+   "title": "눈에 묻히지 않게",
+   "after": [
+    "s_wood"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "짐이 밖에 쌓여 있으면 아침마다 눈에서 파내야 해. 창고를 키우자.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "warehouse",
+     "count": 1,
+     "text": "창고 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "stone": 50,
+    "xp": 100
+   }
+  },
+  {
+   "id": "s_hall",
+   "title": "모두가 들어올 집",
+   "after": [
+    "s_pig",
+    "s_store"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "숨어 있는 사람들도 들어와 몸을 녹일 수 있게, 본관을 더 크게 지어요.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "wood": 100,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "밤사이 문 앞에 땔감이 놓여 있었어요. 우리가 둔 게 아니에요."
+    ],
+    [
+     "professor",
+     "고맙다는 뜻이겠지. 조금씩 가까워지고 있어."
+    ]
+   ]
+  },
+  {
+   "id": "s_smoke",
+   "title": "연기가 남은 자리",
+   "after": [
+    "s_tracks",
+    "s_hall"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "북쪽 숲 너머에 까만 지붕이 보여. 불이 났던 집 같아. 가 보자.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "s3",
+     "count": 1,
+     "text": "불탄 집터 열기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 150
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "집이 다 탔어요… 저기, 누가 앉아 있어요."
+    ],
+    [
+     "singer",
+     "…괜찮아요. 사람은 아무도 안 다쳤어요."
+    ],
+    [
+     "singer",
+     "저는 가락이에요. 노래하는 사람이었는데, 불이 난 뒤로 목소리가 안 나와요."
+    ],
+    [
+     "aurora",
+     "말은 하고 있잖아요?"
+    ],
+    [
+     "singer",
+     "말은 돼요. 노래만 안 돼요. 악보도 악기도 다 날아갔거든요."
+    ]
+   ]
+  },
+  {
+   "id": "s_singer",
+   "title": "흩어진 노래",
+   "after": [
+    "s_smoke"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "악보가 바람에 날려 숲이랑 눈더미에 흩어졌어요. 피리도 그 근처일 거예요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "music_sheet",
+     "count": 4,
+     "text": "나무나 눈더미를 치우며 악보 조각 4장 찾기",
+     "from": "clear:tree|clear:bush|clear:stone|clear:snowdrift|clear:big_snowdrift",
+     "chance": 0.4
+    },
+    {
+     "type": "find",
+     "target": "bone_flute",
+     "count": 1,
+     "text": "덤불이나 돌 사이에서 피리 찾기",
+     "from": "clear:bush|clear:stone|gather:berry_bush",
+     "chance": 0.35
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "xp": 200
+   },
+   "talkDone": [
+    [
+     "singer",
+     "이 피리, 할머니가 깎아 주신 거예요. 다시는 못 볼 줄 알았어요."
+    ],
+    [
+     "professor",
+     "악보 끝이 타 버렸네. 마지막 줄이 없어."
+    ]
+   ]
+  },
+  {
+   "id": "s_house",
+   "title": "북처럼 둥근 집",
+   "after": [
+    "s_smoke"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "우리 집은 북처럼 생겼었어요. 비가 오면 지붕이 둥둥 울렸죠. 다시… 지을 수 있을까요?",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "music_ruin",
+     "count": 1,
+     "text": "가락의 집 다시 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "singer",
+     "똑같아요. 아니, 전보다 더 따뜻해요."
+    ]
+   ]
+  },
+  {
+   "id": "s_song",
+   "title": "마지막 한 줄",
+   "after": [
+    "s_singer",
+    "s_house"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "한번 불러 볼게요. 마지막 줄은 모르지만… 들어 주실래요?",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "music_house",
+     "count": 1,
+     "text": "가락의 집에서 노래 듣기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 500
+   },
+   "talkDone": [
+    [
+     "singer",
+     "눈 덮인 바닷가에, 작은 배 하나… 아, 여기서 끊겼어요."
+    ],
+    [
+     "aurora",
+     "…나뭇잎 한 장 쥐고서, 봄을 찾아 떠났네."
+    ],
+    [
+     "singer",
+     "어떻게 알아요? 이 섬 사람만 아는 자장가인데!"
+    ],
+    [
+     "aurora",
+     "모르겠어요. 그냥, 입에서 나왔어요."
+    ],
+    [
+     "professor",
+     "쉿, 저기 봐. 노래를 듣고 사람들이 하나둘 나오고 있어."
+    ],
+    [
+     "singer",
+     "다들 며칠을 굶었을 거예요. 밥 냄새가 나면 더 많이 나올 텐데…"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -3601,6 +4003,10 @@
   "hermit": {
    "name": "은둔자",
    "emoji": "🦉"
+  },
+  "singer": {
+   "name": "가락",
+   "emoji": "🎵"
   }
  },
  "items": {
@@ -3775,6 +4181,18 @@
   "map": {
    "name": "지도 조각",
    "emoji": "🗺"
+  },
+  "mitten": {
+   "name": "작은 털장갑",
+   "emoji": "🧤"
+  },
+  "music_sheet": {
+   "name": "악보 조각",
+   "emoji": "🎼"
+  },
+  "bone_flute": {
+   "name": "할머니의 피리",
+   "emoji": "🪈"
   }
  }
 }

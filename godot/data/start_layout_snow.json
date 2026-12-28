@@ -1,6 +1,43 @@
 {
 "_note": "make_island2.py",
-"extra": [],
+"extra": [
+[
+"music_ruin",
+29,
+45,
+5100001
+],
+[
+"big_snowdrift",
+33,
+46,
+5100002
+],
+[
+"snowdrift",
+27,
+49,
+5100003
+],
+[
+"snowdrift",
+30,
+50,
+5100004
+],
+[
+"snowdrift",
+27,
+44,
+5100005
+],
+[
+"stump",
+33,
+43,
+5100006
+]
+],
 "buildings": [
 [
 "main",

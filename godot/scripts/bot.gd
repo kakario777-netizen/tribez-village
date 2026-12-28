@@ -24,6 +24,10 @@ func _ready() -> void:
 			sd = int(a.split("=")[1])
 	seed(sd)
 	Game.new_game()
+	if "--bot-island2" in OS.get_cmdline_user_args():      # 1섬을 다 깬 상태에서 눈꽃 섬만 확인
+		for q in Data.quests:
+			if Game.quest_here(q): Game.done_quests.append(q["id"])
+		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 40000
 	Game.quest_done.connect(func(q): quest_time[q] = Game.clock / 3600.0; _log("퀘스트 완료 %s (%s)" % [q, Data.quest_by_id[q]["title"]]))
 	Game.level_up.connect(func(lv): level_time[lv] = Game.clock / 3600.0; _log("레벨 %d" % lv))
 	_run.call_deferred()
@@ -57,6 +61,8 @@ func _run() -> void:
 		if Game.done_quests.size() >= Data.quests.size():
 			_log("모든 퀘스트 완료!")
 			break
+		if Data.island == Data.HOME and Data.quests.all(func(q): return not Game.quest_here(q) or q["id"] in Game.done_quests):
+			_log("눈꽃 섬으로 출발"); Game.go_island("marble_fjord")
 		if Game.clock - last_done_at > stuck_hours * 3600.0:
 			_log("막힘: %.0f시간 동안 퀘스트 진전 없음" % stuck_hours)
 			break
@@ -417,7 +423,7 @@ func _economy() -> void:
 			if Game.deal_block(b, d) == "":
 				jobs.append([_score(d["reward"], want) / max(60.0, float(d["time"])) * 600.0, "deal", b, d])
 	for o in Game.obstacles.values():
-		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin"]: continue
+		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "music_ruin", "music_house"]: continue
 		var od := Game.odef(o)
 		if od["persistent"] or o["type"] in ["airplane", "cave", "jamboa_ruin", "murlod_hut", "huge_stone", "gold_vein"]:
 			if not od["persistent"]:
@@ -471,7 +477,7 @@ func _check_rules() -> void:
 	if Game.busy_workers() > Game.population():
 		_problem("일하는 일꾼(%d)이 주민 수(%d)보다 많음" % [Game.busy_workers(), Game.population()])
 	for k in ["food", "wood", "stone", "lumber", "cut_stone"]:
-		if int(Game.get(k)) > Game.capacity() + 1:
+		if not Data.snowy and int(Game.get(k)) > Game.capacity() + 1:   # 눈꽃 섬은 배에 실어 온 짐이 창고보다 많음
 			_problem("%s가 창고 용량 초과: %d/%d" % [k, int(Game.get(k)), Game.capacity()])
 
 

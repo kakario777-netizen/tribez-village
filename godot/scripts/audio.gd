@@ -8,9 +8,13 @@ const MUSIC := ["bgm_village"]
 const MUSIC_DB := -9.0
 const AMB_DB := -26.0   # 새소리·휘파람 거슬려서 크게 줄임(고음도 깎아 둠)
 const POOL := 10
+const VOICE_DB := 1.0
+const DUCK_DB := -9.0   # 말하는 동안 배경음악을 이만큼 줄임
 
 var music_on := true
 var sfx_on := true
+var voice_on := true
+var _voice: AudioStreamPlayer      # 인물 목소리: 한 번에 한 사람만
 var _music: AudioStreamPlayer
 var _amb: AudioStreamPlayer
 var _pool: Array[AudioStreamPlayer] = []
@@ -30,6 +34,10 @@ func _ready() -> void:
 	_amb = AudioStreamPlayer.new()
 	_amb.volume_db = AMB_DB
 	add_child(_amb)
+	_voice = AudioStreamPlayer.new()
+	_voice.volume_db = VOICE_DB
+	_voice.finished.connect(_duck.bind(false))
+	add_child(_voice)
 	for i in POOL:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
@@ -117,6 +125,36 @@ func play(id: String, vol_db: float = 0.0, pitch_jitter: float = 0.06) -> void:
 	p.play()
 
 
+## 인물 목소리: key = 퀘스트_자리 (t0 시작 대화, d 설명, e0 끝 대화). 파일이 없으면 조용히 지나감
+func say(key: String) -> void:
+	hush()
+	if not voice_on or key == "":
+		return
+	var path := "res://assets/audio/voice/%s.ogg" % key
+	if not ResourceLoader.exists(path):
+		return
+	_voice.stream = load(path)
+	_voice.play()
+	_duck(true)
+
+
+func hush() -> void:
+	if _voice != null and _voice.playing:
+		_voice.stop()
+		_duck(false)
+
+
+func _duck(on: bool) -> void:
+	if _music != null and _music.playing:
+		create_tween().tween_property(_music, "volume_db", MUSIC_DB + (DUCK_DB if on else 0.0), 0.25 if on else 0.8)
+
+
+func set_voice(on: bool) -> void:
+	voice_on = on
+	if not on: hush()
+	_save_cfg()
+
+
 func set_music(on: bool) -> void:
 	music_on = on
 	_apply()
@@ -133,6 +171,7 @@ func _load_cfg() -> void:
 	if c.load("user://settings.cfg") == OK:
 		music_on = bool(c.get_value("audio", "music", true))
 		sfx_on = bool(c.get_value("audio", "sfx", true))
+		voice_on = bool(c.get_value("audio", "voice", true))
 
 
 func _save_cfg() -> void:
@@ -140,4 +179,5 @@ func _save_cfg() -> void:
 	c.load("user://settings.cfg")
 	c.set_value("audio", "music", music_on)
 	c.set_value("audio", "sfx", sfx_on)
+	c.set_value("audio", "voice", voice_on)
 	c.save("user://settings.cfg")

@@ -1,0 +1,167 @@
+# 퀘스트: 줄마다 감정 태그 (순서 = 시작 대화 / 설명 / 끝 대화). 태그는 v4 가 알아듣는 영어. 대사를 고치면 그 줄만 다시 뽑힘
+q_berries: friendly, bright
+q_trees2: cheerful, asking
+q_stumps2: cheerful
+q_hut1: encouraging
+q_patch1: curious, bright
+q_huts2: cheerful
+q_trees4: playful
+q_pumpkin: excited
+q_apple: cheerful
+q_bar1: excited, confident
+q_weed5: playful, sighs
+q_gather: excited
+q_forester: confident, upbeat
+q_cauldron2: warmly
+q_nicehut2: happily
+q_bar_up: enthusiastic
+q_flowerbed3: bright, playful
+q_chest: whispering excitedly
+q_forester_up: casual, upbeat
+q_bigtree: determined, cheerful
+q_huts_up3: concerned, gentle
+q_bars_lengthy: confident, playful
+q_nicehut_up: cheerful
+q_bushes3: happily
+q_murlods: alarmed
+q_jamboa: sighs, weary
+q_stones6: worried
+q_bigstones3: determined
+q_patch2: cheerful
+q_bar2: excited
+q_findchest: surprised, delighted
+q_cave: excited, hushed
+q_pumpkin3: cheerful
+q_wish_bar: playful, curious
+q_tablets: mysterious, slow
+q_goodpumpkins: calm, warm
+q_forester3: energetic
+q_fruits: excited
+q_house: warmly
+q_cafeteria: delighted
+q_carnival: excited
+q_wish_cafe: jolly
+q_corn: cheerful
+q_main2: enthusiastic
+q_safe_mining: serious but friendly
+q_quarry: excited
+q_plan: thoughtful, gentle
+q_spirits: hushed, ominous
+q_lair: amazed, laughing
+q_airplane: startled | confused, curious | amazed | thrilled
+q_warehouse2: flustered, cheerful
+q_benches: softly, wishful
+q_bars4: surprised, happy
+q_nicehut3: excited
+q_samples: enthusiastic
+q_cocktail: excited
+q_research: hopeful, excited
+q_fears: concerned
+q_clearland: friendly, a little embarrassed
+q_resources: energetic
+q_elite_forester: curious, thoughtful
+q_main3: excited
+q_breakfast: jolly
+q_gem: awed, eager
+q_lair_chase: proud, laughing
+q_party: excited
+q_cafe_wish2: jolly, busy
+q_goldveins: whispering, then excited
+q_murlodhut: indignant
+q_house2: cheerful
+q_territory2: panicked, shouting
+q_main4: proud, bright
+q_saws: puzzled, friendly
+q_lumber: energetic
+q_lumber_more: encouraging
+q_main5: encouraging, excited
+q_conditions: thoughtful, confident
+q_tradepost: excited | proud | touched, softly
+q_trade_more: enthusiastic
+q_refine: impressed
+q_hammers: intrigued | nostalgic, sighs | hopeful | eager
+q_stone_mill: joyful | moved, proud
+q_columns: solemn
+q_fruit: whispering excitedly
+q_pig_farm: delighted
+q_pig_thief: panicked | serious, suspicious | firm, concerned | relieved, giggling | chuckles
+q_cut_more: excited
+q_idols: proud
+q_pig_more: cheerful
+q_masks: hushed, uneasy | mysterious, slow | surprised, curious | grave
+q_shaman_shop: calm, wise
+q_prophecy: concentrating, slow | awed, mystical | bright, excited | ominous, quiet | thoughtful, intrigued
+q_bamboo: excited | impressed | dreamy, longing | cheerful
+q_bathhouse: jolly | laughing heartily, relieved | giggling, teasing
+q_starfish: giggling, alarmed
+q_cozy: happily
+q_clay: whispering, sly | amazed | wistful, sighs | determined, bright
+q_school: playful, proud | amused
+q_cozy_up: gently
+q_altar: shy, whispering | squeals with joy | booming, happy | sniffles, holding back tears
+q_instruments: cheerful, searching memory
+q_theater: excited
+q_festival: moved, softly | teasing, cheerful | thrilled | laughing, touched | uneasy, quiet | shocked, worried
+q_sickness: grave, heavy | puzzled, serious | urgent, steady
+q_nurse: encouraging, gentle | relieved, joyful | uneasy, puzzled | grave, hushed | low, wary
+q_murlod_forest: intrigued | bright, brave | nervous laugh
+q_murlod_camp: gentle, determined | confused | realizing, amused | chuckles, sympathetic
+q_sacred: reverent, hushed | awed whisper | sorrowful
+q_sacred_rocks: determined
+q_hermit: curious, quiet | wary, talking to an owl | friendly, bright | weary, dry chuckle
+q_hermit_things: slow, unsure | suddenly remembering | astonished | regretful, quiet | earnest, slow
+q_restore: serious, steady | awed | sighs with relief
+q_guardians: solemn, warm
+q_ritual: solemn | mesmerized, breathless | tender, slow | trembling, softly | bright, decisive | dry, thoughtful
+q_raft_land: curious | quiet, at peace | gentle
+q_tools: amused, thinking | thrilled whisper | amazed
+q_raft: confident, jolly | cheering, laughing
+q_canisters: inventive, excited
+q_stock: busy, cheerful
+q_navigation: trying to remember, sheepish | satisfied, warm
+q_farewell: sad, reluctant | tearful smile | loud, forcing cheer | tender, solemn | gruff, hiding sadness
+q_depart: calm, ready | wistful, softly | warmly | shouting from afar, emotional | warm, choked up | shouting, tearful and happy
+s_arrive: amazed, breathless | delighted | curious | practical, cheerful | whispering
+s_fire: shivering
+s_tracks: curious, quiet | tender | thoughtful | bright, warm
+s_pig: worried, gentle | surprised, laughing
+s_wood: serious
+s_store: wry, cheerful
+s_hall: warmly | moved, surprised | softly, pleased
+s_smoke: concerned | shocked, sad | faint, calm | sad, quiet | puzzled | wistful, resigned
+s_singer: hesitant, soft | tearful, grateful | regretful
+s_house: wistful, trembling | overwhelmed, happy
+s_song: nervous, soft | singing softly like a lullaby | singing softly, dazed | astonished | confused, quiet | whispering | concerned
+s_diner: cheerful | shy, sniffing | delighted, gentle | excited, then shy | warm, amused
+s_hill: pouting, worried | whispering, wary
+s_tea: hopeful, soft
+s_igloo: determined | overjoyed | amused, laughing
+s_cozy: hopeful, shy | joyful, touched
+s_quarry: thoughtful
+s_bath: giggling | amazed, joyful
+s_visit: sad, small voice | serious | bright, hopeful | worried, determined
+h_harbor: booming, overjoyed | happy, then worried | inspired | energetic | cheering, laughing
+h_send: hearty | calm, mystical | excited
+s_feast: shouting, amazed | happy, sleepy | hopeful, moved
+s_concert: nervous, happy | singing softly like a lullaby | tearful, softly | curious | breathless | serious, innocent | quiet, resolute
+s_shipland: cheerful, sleepy | proud, excited | excited | awed, trembling | hushed, thoughtful
+s_ship: adventurous | amazed, reading slowly | wistful, softly | practical
+s_old: thoughtful | reading aloud, serious | remembering, wistful | realizing, quiet
+s_yeti: whispering, scared and excited | excited | surprised, thoughtful
+s_warm: soft, helpful | warmly, comforted
+s_dinner: sympathetic, whispering | gentle, coaxing | tender, curious | laughing, impressed
+s_door: nervous, resolute | hushed, gentle | reading aloud, sorrowful | reading aloud, choked up | crying softly, overwhelmed | tearful, gentle
+s_notes: determined | excited, then solemn | hushed, mysterious
+s_hall3: gentle, caring
+s_lantern: softly, hopeful | tearful but strong | startled, excited | awed whisper | quiet, determined
+s_peak: impatient, worried | calm | excited | amazed | thrilled | thoughtful, sighs
+s_white: puzzled, serious | intrigued | overjoyed, tearful | determined, warm
+s_need: a little embarrassed
+h_supply: laughing, teasing | excited | proud, booming | impressed, dreaming
+s_pit: energetic | excited, begging | reluctant, amused
+s_marble: bright, playful | singing out, energetic | delighted
+s_deep: whispering, intrigued | astonished | breathless, realizing | fascinated, slow
+s_port: warm, determined | cheering
+s_ship_marble: earnest, hopeful | excited
+h_theater: laughing, delighted | eager | proud, awed | calm, slightly uneasy
+h_henge: grave, mysterious | earnest | trance-like, slow | overwhelmed, crying out | grave, remembering | thinking, serious | determined, tearful

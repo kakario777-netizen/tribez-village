@@ -718,7 +718,7 @@ func update_hud() -> void:
 				Game.seen_quests.append(qid)
 				var nq: Dictionary = Data.quest_by_id[qid]
 				if nq.has("chapter"): advisor_queue.append({"chapter": nq["chapter"]})
-				_queue_talk(nq.get("talk", []))
+				_queue_talk(nq.get("talk", []), false, str(nq["id"]) + "_t")
 				advisor_queue.append(nq)
 		if not advisor.visible and not advisor_queue.is_empty() and dialog_layer.get_child_count() == 0:
 			next_advisor()
@@ -913,9 +913,9 @@ func advisor_open() -> bool:
 
 
 ## 이야기 장면: 인물들이 한 줄씩 주고받는 말을 조언 말풍선 줄에 세움
-func _queue_talk(lines: Array, first: bool = false) -> void:
+func _queue_talk(lines: Array, first: bool = false, voice: String = "") -> void:
 	var out: Array = []
-	for l in lines: out.append({"giver": l[0], "desc": l[1]})
+	for i in lines.size(): out.append({"giver": lines[i][0], "desc": lines[i][1], "voice": voice + str(i) if voice != "" else ""})
 	advisor_queue = out + advisor_queue if first else advisor_queue + out
 
 
@@ -948,6 +948,7 @@ func _chapter_card(title: String) -> void:
 
 
 func next_advisor() -> void:
+	Snd.hush()
 	if advisor_queue.is_empty():
 		advisor.visible = false
 		return
@@ -969,6 +970,7 @@ func next_advisor() -> void:
 	adv_title.text = q.get("title", "")
 	adv_title.visible = adv_title.text != ""
 	adv_text.text = K.kr(q["desc"])
+	Snd.say(str(q["voice"]) if q.has("voice") else (str(q["id"]) + "_d" if q.has("id") else ""))
 	var was := advisor.visible
 	advisor.visible = true
 	if not was:
@@ -2040,7 +2042,7 @@ func quest_book() -> void:
 
 func quest_done_dialog(q: Dictionary) -> void:
 	if q["id"] == "q_depart": advisor_queue.push_front({"ending": true})
-	_queue_talk(q.get("talkDone", []), true)
+	_queue_talk(q.get("talkDone", []), true, str(q["id"]) + "_e")
 	var body := open_dialog("퀘스트 완료!", 0.46, true)
 	var pr := CenterContainer.new()
 	pr.add_child(_ring_portrait(132, str(q.get("giver", "aurora"))))
@@ -2370,6 +2372,7 @@ func settings_dialog() -> void:
 	body.add_child(cols)
 	lc.add_child(K.switch_row("배경음악", Snd.music_on, Snd.set_music))
 	lc.add_child(K.switch_row("효과음", Snd.sfx_on, Snd.set_sfx))
+	lc.add_child(K.switch_row("인물 목소리", Snd.voice_on, Snd.set_voice))
 	lc.add_child(K.switch_row("전체 화면", _cfg_get("display", "fullscreen", true), _set_fullscreen))
 	lc.add_child(K.switch_row("더 멀리 보기", Game.allow_max_zoom, _set_max_zoom))
 	var st := K.hbox(6)

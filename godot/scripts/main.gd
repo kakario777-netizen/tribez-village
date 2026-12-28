@@ -828,6 +828,11 @@ func building_tex(b: Dictionary) -> Texture2D:
 	return Spr.building(id, max(1, int(b["level"])))
 
 
+## 그림이 놓일 폭. 보통은 바닥 칸 폭, 칸보다 넓게 뽑은 나무는 제 크기(그림 2px = 화면 1px)
+func _art_w(type: String, w: int, h: int) -> float:
+	return 80.0 if type == "bloom_tree" else (w + h) * 32.0
+
+
 func _make_building(b: Dictionary) -> void:
 	var t := building_tex(b)
 	if t == null:
@@ -836,7 +841,7 @@ func _make_building(b: Dictionary) -> void:
 	var x := int(b["x"]); var y := int(b["y"])
 	var w := int(d["w"]); var h := int(d["h"])
 	var s := Sprite2D.new()
-	_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
+	_place_footprint(s, t, x, y, w, h, _art_w(b["type"], w, h))
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
 	if b["type"] == "tribe_banner" and life != null:   # 깃발은 바람에 살랑살랑
@@ -1224,7 +1229,7 @@ func _sync_buildings() -> void:
 			var x := int(b["x"]); var y := int(b["y"])
 			var w := int(d["w"]); var h := int(d["h"])
 			_stop_bounce(s)
-			_place_footprint(s, t, x, y, w, h, (w + h) * 32.0)
+			_place_footprint(s, t, x, y, w, h, _art_w(b["type"], w, h))
 			s.set_meta("tex", t)
 			bounce(s)
 
@@ -2566,7 +2571,7 @@ func _draw_ghost(c: CanvasItem) -> void:
 			t = building_tex(mb)
 	var top := pts[0]
 	if t != null:
-		var fw := (w + h) * 32.0
+		var fw := _art_w(str(ghost["id"]), w, h)
 		var fh := fw * t.get_height() / float(t.get_width())
 		var at := Rect2(pts[2].x - fw / 2.0, pts[2].y - fh, fw, fh)
 		c.draw_texture_rect(t, at, false, Color(1, 1, 1, 0.82) if ok else Color(1.0, 0.5, 0.45, 0.72))

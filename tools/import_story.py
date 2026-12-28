@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""스토리 2~5장 그림 넣기: python3 tools/import_story.py  (고른 결과는 PICK, 나머지는 s1_)
+건물: 폭의 504/512 로 자르고 아래 맞춤, 늘리지 않음. 이어서 split_floor.py 로 바닥을 나눔"""
+import glob, os
+from PIL import Image
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = R + '/pixellab/out/'; S = R + '/godot/assets/sprites2d/'
+PICK = {n: 's2a_' for n in ('raft', 'raft_ruin', 'stonehenge', 'column', 'bloom_tree', 'bathhouse_3', 'i_juicy_fruit', 'i_propeller', 'i_shaman_mask', 'i_flashlight')}
+PICK.update({n: 's2b_' for n in ('stonehenge_ruin', 'pig_farm_2', 'cozy_house_3', 'cozy_house_4', 'stone_mill_1', 'i_clay_tablet')})
+def src(n): return Image.open(sorted(glob.glob(OUT + PICK.get(n, 's1_') + n + '/*.png'))[0]).convert('RGBA')
+B = [f'{k}_{l}' for k in ('stone_mill', 'bathhouse', 'cozy_house') for l in (1, 2, 3, 4)] + ['pig_farm_2', 'pig_farm_3', 'pig_farm_4', 'school', 'altar']
+O = ['hermit_hut', 'stonehenge_ruin', 'stonehenge']; F = ['raft_ruin', 'raft']; D = ['column', 'idol', 'brazier', 'bloom_tree']
+I = 'hammer juicy_fruit bamboo_pipe clay_tablet guitar maraca drum starfish herb medicine coal shaman_mask glass_ball blueprint transmitter compass backpack propeller canister flashlight spanner'.split()
+def floor(n, dst):
+    im = src(n); w = im.width; m = round(w * 4 / 512); b = im.getbbox(); im.crop((m, b[1], w - m, b[3])).save(dst)
+for n in B: floor(n, S + f'buildings/{n}.png')
+for a, b in (('stone_mill', 'stone_mill_1'), ('bathhouse', 'bathhouse_1'), ('cozy_house', 'cozy_house_1')): Image.open(S + f'buildings/{b}.png').save(S + f'buildings/{a}.png')
+Image.open(S + 'buildings/pig_farm.png').save(S + 'buildings/pig_farm_1.png')
+for n in O + F: floor(n, S + f'obstacles/{n}.png')
+for n in D:   # 장식: 좌우 폭은 그대로(칸 가운데 맞춤), 위아래 빈 곳만 자름
+    im = src(n); b = im.getbbox(); im.crop((0, b[1], im.width, b[3])).save(S + f'buildings/{n}.png')
+for n in I: im = src('i_' + n); im.crop(im.getbbox()).save(S + f'items/find_{n}.png')
+im = src('i_cut_stone'); im.crop(im.getbbox()).save(S + 'items/cut_stone.png')
+print('넣음', len(B) + len(O) + len(F) + len(D) + len(I) + 1)

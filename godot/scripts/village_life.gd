@@ -6,8 +6,9 @@ const K := preload("res://scripts/ui_kit.gd")
 const SMOKE := {
 	"hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "nice_hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "house": [0.675, 0.12, Color(1, 1, 1, 0.8), 0.6],
 	"cafeteria": [0.41, 0.05, Color(1, 1, 1, 0.95), 1.0], "cauldron": [0.5, 0.2, Color(1, 0.98, 0.93, 0.9), 0.9], "bonfire": [0.5, 0.12, Color(0.94, 0.92, 0.9, 0.85), 1.0],
+	"cozy_house": [0.655, 0.02, Color(1, 1, 1, 0.8), 0.6], "bathhouse": [0.45, 0.72, Color(0.93, 0.98, 1.0, 0.8), 0.9],
 	"shaman_shop": [0.47, 0.76, Color(0.75, 1.0, 0.65, 0.9), 0.8]}
-const GLOW := {"torch": [0.5, 0.28, 0.5], "bonfire": [0.5, 0.55, 1.5], "cauldron": [0.5, 0.75, 1.0], "shaman_shop": [0.47, 0.85, 0.7]}
+const GLOW := {"torch": [0.5, 0.28, 0.5], "bonfire": [0.5, 0.55, 1.5], "cauldron": [0.5, 0.75, 1.0], "brazier": [0.5, 0.3, 0.9], "shaman_shop": [0.47, 0.85, 0.7]}
 const EMOTE_ICON := {"food": "ui/icon_food", "smile": "ui/icon_smile", "star": "ui/icon_star", "coin": "ui/icon_coin"}
 
 var isl: Node2D

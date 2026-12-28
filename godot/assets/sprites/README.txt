@@ -38,3 +38,5 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 - sprites2d/faces (인물 얼굴 4명): PixelLab 생성, tools/import_faces.py 로 변환
 - sprites2d/terrain/stake_1~3 (경계 말뚝): PixelLab 생성
 - sprites2d/buildings/flowerbed·small_bed (화단), deco/chopblock (장작 받침): PixelLab 생성
+
+인물 얼굴(sprites2d/faces) 5명: PixelLab 글 설명만으로 생성(바탕 그림 없음), tools/import_faces.py 로 둥글게 자름

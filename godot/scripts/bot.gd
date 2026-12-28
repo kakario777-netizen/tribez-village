@@ -207,6 +207,9 @@ func _do_step(s: Dictionary) -> String:
 			return _deal(tgt, str(s["deal"]))
 		"clear", "gather":
 			return _work_obstacle(tgt.split("|"))
+		"have":
+			if Game.capacity() < int(s["count"]): return "부족: 창고"
+			return _deal({"lumber": "lumber_mill", "stone": "quarry", "food": "patch"}.get(tgt, "patch"), "")
 		"tax", "wish":
 			if _count_type(tgt) == 0:
 				return _build(tgt)
@@ -341,27 +344,31 @@ func _economy() -> void:
 		return   # 일꾼을 모으는 중
 	var short := {}   # 퀘스트가 모자라다고 한 자원
 	for k in last_block.keys():
-		for rr in ["lumber", "cut_stone"]:   # 만드는 데 오래 걸리는 목재만 따로 챙김
-			if str(last_block[k]).find("부족") >= 0 and str(last_block[k]).find(str(Data.res_by_id[rr]["name"])) >= 0: short[rr] = true
+		for rr in ["lumber", "cut_stone"]:   # 만드는 데 오래 걸리는 것은 따로 챙김
+			if str(last_block[k]).find("부족") >= 0 and _lacks(str(last_block[k]), rr): short[rr] = true
+	var low := short.duplicate()   # 창고를 올릴 때는 퀘스트가 모자라다는 음식·돌도 아낌
+	for k in last_block.keys():
+		for rr in ["food", "stone"]:
+			if str(last_block[k]).find("부족") >= 0 and _lacks(str(last_block[k]), rr) and int(Game.get(rr)) < Game.capacity() * 0.6: low[rr] = true
 	# 0) 창고가 작아 퀘스트 비용을 못 담으면 창고부터
 	for k in last_block.keys():
 		if str(last_block[k]).find("부족") >= 0:
 			for b in Game.buildings:
-				if b["type"] == "warehouse" and Game.upgrade_block(b) == "" and not _uses_short(b, short):
+				if b["type"] == "warehouse" and Game.upgrade_block(b) == "" and not _uses_short(b, low):
 					Game.upgrade(b); actions += 1
 					_log("창고 업그레이드 → %d" % (int(b["level"]) + 1))
 			# 창고가 가득 찼는데도 모자라면 (올릴 수 없으면) 창고를 하나 더 짓기
 			# 모자란 그 자원이 창고에 꽉 찼을 때만 (다른 자원이 찼다고 짓지 않음)
 			var full := false
 			for r in ["food", "wood", "stone", "lumber", "cut_stone"]:
-				if str(last_block[k]).find(str(Data.res_by_id[r]["name"])) >= 0 and int(Game.get(r)) >= Game.capacity(): full = true
-			if full and Game.build_block(Data.building_defs["warehouse"]) == "":
+				if _lacks(str(last_block[k]), r) and int(Game.get(r)) >= Game.capacity(): full = true
+			if full and _count_type("warehouse") < 20 and Game.build_block(Data.building_defs["warehouse"]) == "":
 				_build("warehouse")
 			break
 	# 1) 본관·집은 올릴 수 있으면 올림 (사람이 하듯)
 	for b in Game.buildings:
 		var cat: String = Data.building_defs[b["type"]]["category"]
-		if (b["type"] == "main" or cat == "house" or b["type"] in ["warehouse"]) and Game.upgrade_block(b) == "" and not _uses_short(b, short):
+		if (b["type"] == "main" or cat == "house" or b["type"] in ["warehouse"]) and Game.upgrade_block(b) == "" and not _uses_short(b, low if b["type"] == "warehouse" else short):
 			Game.upgrade(b); actions += 1
 			_log("업그레이드 %s → %d" % [b["type"], int(b["level"]) + 1])
 	# 2) 일꾼이 모자라면 집 늘리기
@@ -385,13 +392,17 @@ func _economy() -> void:
 	var want := {}
 	for k in ["food", "wood", "stone", "lumber", "cut_stone"]:
 		want[k] = 1.0 - float(Game.get(k)) / max(1.0, cap)   # 비어 있을수록 큼
-	want["gold"] = 0.3
+	want["gold"] = 0.3 if Game.gold < 100000 else 0.01   # 넉넉하면 금화 벌이는 뒤로
 	want["xp"] = 0.1
-	for k in short.keys(): want[k] = float(want.get(k, 0.0)) + 3.0
+	for k in short.keys():
+		want[k] = float(want.get(k, 0.0)) + 3.0
+		var raw: String = {"lumber": "wood", "cut_stone": "stone"}.get(k, "")   # 재료도 함께
+		if raw != "": want[raw] = float(want[raw]) + 3.0
 	for k in last_block.keys():   # 건물을 올리려는데 돌·나무가 모자라면 그것부터
 		if str(last_block[k]).find(" / 부족") >= 0:
 			for rr in ["wood", "stone"]:
-				if str(last_block[k]).find(str(Data.res_by_id[rr]["name"])) >= 0: want[rr] = float(want[rr]) + 3.0
+				if _lacks(str(last_block[k]), rr): want[rr] = float(want[rr]) + 3.0
+	if low.has("food"): want["food"] = float(want["food"]) + 3.0
 	var keep := {}   # 퀘스트가 특정 거래를 원하는 건물은 다른 거래로 채우지 않음
 	for qid in Game.quest_order:
 		if not Game.active_quests.has(qid): continue
@@ -406,6 +417,7 @@ func _economy() -> void:
 			if Game.deal_block(b, d) == "":
 				jobs.append([_score(d["reward"], want) / max(60.0, float(d["time"])) * 600.0, "deal", b, d])
 	for o in Game.obstacles.values():
+		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin"]: continue
 		var od := Game.odef(o)
 		if od["persistent"] or o["type"] in ["airplane", "cave", "jamboa_ruin", "murlod_hut", "huge_stone", "gold_vein"]:
 			if not od["persistent"]:
@@ -430,6 +442,12 @@ func _economy() -> void:
 				Game.start_deal(j[2], j[3]); actions += 1
 		elif Game.obstacle_block(j[2]) == "":
 			Game.work_obstacle(j[2]); actions += 1
+
+
+## 그 자원이 모자라다는 말인지 ("다듬은 돌"과 "돌"을 구분)
+func _lacks(why: String, res: String) -> bool:
+	if res == "stone": why = why.replace(str(Data.res_by_id["cut_stone"]["name"]), "")
+	return why.find(str(Data.res_by_id[res]["name"])) >= 0
 
 
 func _uses_short(b: Dictionary, short: Dictionary) -> bool:

@@ -931,7 +931,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "raft_ruin", "raft"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
@@ -1786,6 +1786,8 @@ const STATIONS := {
 	"stone_mill": [[1.45, 2.42, false, "", 0.0], [2.72, 1.85, true, "obstacles/stone", 22.0]],
 	"pig_farm": [[1.6, 2.68, false, "", 0.0], [2.35, 2.5, true, "", 0.0]],
 	"shaman_shop": [[1.12, 1.72, false, "", 0.0], [1.82, 1.12, true, "", 0.0]],
+	"bathhouse": [[1.15, 2.62, false, "", 0.0], [2.72, 1.6, true, "", 0.0]],
+	"theater": [[1.35, 2.2, false, "", 0.0], [2.0, 1.75, true, "", 0.0]],
 	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
 	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
 	"chicken_lair": [[1.0, 1.72, false, "", 0.0], [1.74, 1.06, true, "", 0.0]]}
@@ -2133,13 +2135,14 @@ func _work_anim(uid: int) -> String:
 			"lumber_mill": return "chop"
 			"trading_post": return "feed"
 			"pig_farm": return "feed"
-			"shaman_shop": return "pour"
+			"shaman_shop", "bathhouse": return "pour"
+			"theater": return "clap"
 		return "hammer"
 	var j := Game.job_by_uid(uid)
 	var t: String = j.get("type", "")
 	if t in ["tree", "apple_tree", "big_tree", "stump"]:
 		return "chop"
-	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "jamboa_ruin", "airplane"]:
+	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "airplane"]:
 		return "pick"
 	if t in ["bush", "grass", "berry_bush"]:
 		return "weed"

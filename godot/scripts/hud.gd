@@ -812,7 +812,7 @@ func _star_burst(center: Vector2) -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa"}
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit"}
 var adv_portrait: TextureRect
 
 
@@ -845,6 +845,8 @@ func _step_tex(s: Dictionary) -> Texture2D:
 			return it
 	if kind == "expand":
 		return Spr.tex("ui/sign_explore")
+	if kind == "have":
+		return load("res://assets/sprites/ui/icon_%s.png" % str(s["target"]))
 	if str(s["target"]) == "murlod":
 		for mn in ["npc/murlod_s0", "npc/murlod_idle0", "people/murlod", "obstacles/murlod"]:
 			if ResourceLoader.exists("res://assets/sprites2d/%s.png" % mn):
@@ -934,6 +936,10 @@ func next_advisor() -> void:
 		advisor.visible = false
 		return
 	var q: Dictionary = advisor_queue.pop_front()
+	if q.has("ending"):
+		advisor.visible = false
+		ending_dialog()
+		return
 	if q.has("chapter") and not q.has("id"):
 		advisor.visible = false
 		_chapter_card(str(q["chapter"]))
@@ -1753,9 +1759,14 @@ func _ring_portrait(size: int, giver: String) -> Control:
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
+const MAKES := {"lumber": "lumber_mill", "stone": "quarry", "cut_stone": "stone_mill", "food": "patch", "wood": "forester"}
+
+
 ## 돋보기: 지금 손대야 하는 바로 그것들을 화살표로 (예: 2레벨로 올릴 퀘스트면 아직 2레벨이 아닌 건물 전부)
 func _find(s: Dictionary) -> void:
 	close_dialog()
+	if s["type"] == "have":          # 모아 두기: 그 자원을 만드는 건물의 거래로 안내
+		s = {"type": "deal", "target": MAKES.get(str(s["target"]), "patch"), "deal": "", "count": 1, "level": 1, "from": "", "text": ""}
 	var tgt := str(s["target"])
 	_guide_start(s)
 	var list: Array = []
@@ -1936,6 +1947,7 @@ func quest_book() -> void:
 
 
 func quest_done_dialog(q: Dictionary) -> void:
+	if q["id"] == "q_depart": advisor_queue.push_front({"ending": true})
 	_queue_talk(q.get("talkDone", []), true)
 	var body := open_dialog("퀘스트 완료!", 0.46, true)
 	var pr := CenterContainer.new()
@@ -1958,6 +1970,27 @@ func quest_done_dialog(q: Dictionary) -> void:
 	get_tree().create_timer(0.35).timeout.connect(func():
 		if is_instance_valid(r):
 			K.pulse(r, 1.25))
+
+
+## 첫 섬 이야기의 끝
+func ending_dialog() -> void:
+	var body := open_dialog("첫 번째 섬 이야기, 끝", 0.5, true)
+	var pc := CenterContainer.new()
+	pc.add_child(K.tex_rect(Spr.obstacle("raft", 1), 260, 184))
+	body.add_child(pc)
+	var homes := 0
+	for b in Game.buildings:
+		if Game.bdef(b)["category"] != "decor" and int(b["level"]) >= 1: homes += 1
+	for t in [["함께한 주민 %d명 · 세운 건물 %d채 · 이룬 이야기 %d개" % [Game.population(), homes, Game.done_quests.size()], 22, K.INK_DARK],
+			["다음 섬이 열릴 때까지 마을에서 계속 놀 수 있어요", 20, K.INK]]:
+		var l := K.label(t[0], t[1], t[2], true)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(l)
+	var cr := CenterContainer.new()
+	cr.add_child(K.button("마을로", "green", 24, close_dialog))
+	body.add_child(cr)
+	Snd.play("quest")
+	_celebrate()
 
 
 ## 꽃잎과 별이 쏟아지고 주민들이 앞을 보고 박수

@@ -210,6 +210,38 @@ func _add_scenery(old_boxes: Array = []) -> void:
 		obstacles[uid] = _new_obstacle(uid, str(o[0]), int(o[1]), int(o[2]))
 
 
+## 이야기에 꼭 필요한 구조물 (uid 3100000번대): 예전 저장에서 이미 연 땅이라 빠졌으면 놓음. 자리에 건물이 있으면 가까운 빈자리로
+func _place_story() -> void:
+	for o in Data.objects.get("obstacles", []):
+		var uid := int(o[3])
+		if uid < 3100000 or obstacles.has(uid) or not is_unlocked(int(o[1]), int(o[2])):
+			continue
+		var t := str(o[0])
+		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin"]):
+			continue
+		_rebuild_grid()
+		var d: Dictionary = Data.obstacle_defs[t]
+		var w := int(d["w"]); var h := int(d["h"])
+		var at := Vector2i(int(o[1]), int(o[2]))
+		var hit := false
+		for i in w:
+			for j in h:
+				if not building_at(at.x + i, at.y + j).is_empty(): hit = true
+		if hit:
+			for r in range(1, 30):
+				for dy in range(-r, r + 1):
+					for dx in range(-r, r + 1):
+						if hit and maxi(absi(dx), absi(dy)) == r and is_unlocked_rect(at.x + dx, at.y + dy, w, h) and terrain_ok(at.x + dx, at.y + dy, w, h) and is_free(at.x + dx, at.y + dy, w, h):
+							at += Vector2i(dx, dy); hit = false
+				if not hit: break
+		else:
+			for i in w:
+				for j in h:
+					var ob := obstacle_at(at.x + i, at.y + j)
+					if not ob.is_empty(): obstacles.erase(int(ob["uid"]))
+		obstacles[uid] = _new_obstacle(uid, t, at.x, at.y)
+
+
 # ================================================================ 칸·배치
 func is_unlocked(x: int, y: int) -> bool:
 	var p := Vector2i(x - y, x + y)
@@ -721,6 +753,7 @@ func obstacle_block(o: Dictionary) -> String:
 	if o["state"] == "regrow": return "%s 다시 할 수 있어요 (%s)" % [d["name"], Data.fmt_time(float(o["jobEnd"]) - clock)]
 	if d["needQuest"] != "" and not quest_seen(d["needQuest"]):
 		return d["note"] if d["note"] != "" else "아직 할 수 없어요"
+	if o["type"] == "raft" and "q_depart" in done_quests: return "다음 섬은 아직 준비 중이에요"
 	if o["type"] == "murlod" and has_chicken():
 		return ""
 	if free_workers() < int(d["workers"]): return "쉬는 일꾼 %d명 필요" % int(d["workers"])
@@ -766,7 +799,8 @@ func quest_seen(qid: String) -> bool:
 
 
 # ---------------------------------------------------------------- 소원 (주점·식당 손님이 가끔 원하는 것)
-const WISHES := {"ancient_bar": [{"food": 2}, {"gold": 6, "xp": 1}, "🍹"], "cafeteria": [{"food": 10}, {"gold": 12, "xp": 2}, "🍲"], "shaman_shop": [{"food": 15}, {"gold": 40, "xp": 5}, "🔮"]}
+const WISHES := {"ancient_bar": [{"food": 2}, {"gold": 6, "xp": 1}, "🍹"], "cafeteria": [{"food": 10}, {"gold": 12, "xp": 2}, "🍲"], "shaman_shop": [{"food": 15}, {"gold": 40, "xp": 5}, "🔮"],
+	"bathhouse": [{"food": 5}, {"gold": 25, "xp": 7}, "🛁"], "theater": [{"food": 30}, {"gold": 200, "xp": 30}, "🎭"]}
 
 
 func wish_ready(b: Dictionary) -> bool:
@@ -948,6 +982,10 @@ func tick(game_seconds: float) -> void:
 	if not explore.is_empty() and not is_waiting(explore) and clock >= float(explore["jobEnd"]):
 		_finish_explore()
 	_spawn_murlods()
+	for qid in quest_order:          # 모아 두기 퀘스트는 자원이 찬 순간 끝남
+		if active_quests.has(qid) and Data.quest_by_id[qid]["steps"][0]["type"] == "have":
+			check_quests()
+			break
 	var done: Array = []
 	for o in obstacles.values():
 		if o["state"] == "work" and clock >= float(o["jobEnd"]):
@@ -1085,6 +1123,8 @@ func step_progress(q: Dictionary, i: int) -> int:
 			if b["type"] == s["target"] and int(b["level"]) >= int(s["level"]):
 				c += 1
 		return min(c, int(s["count"]))
+	if s["type"] == "have":          # 창고에 모아 두기
+		return mini(amount(s["target"]), int(s["count"]))
 	if s["type"] == "expand":
 		var t := territory_by_id(s["target"])
 		return 1 if (not t.is_empty() and territory_open(t)) else 0
@@ -1271,6 +1311,7 @@ func load_game() -> bool:
 		if bool(o.get("chicken", false)): ob["chicken"] = true
 		obstacles[int(ob["uid"])] = ob
 	_add_scenery(old_boxes)
+	_place_story()
 	allow_max_zoom = bool(d.get("maxZoom", false))
 	var nh: Array = d.get("npcHome", [-1, -1])
 	npc_home = Vector2(float(nh[0]), float(nh[1]))

@@ -312,7 +312,12 @@
    "time": "0:30",
    "cost": {},
    "workers": 1,
-   "reward": {"gold": 40, "food": 15, "wood": 10, "xp": 10},
+   "reward": {
+    "gold": 40,
+    "food": 15,
+    "wood": 10,
+    "xp": 10
+   },
    "est": true,
    "implemented": true
   },
@@ -407,6 +412,122 @@
     "xp": 50
    },
    "est": true,
+   "implemented": true
+  },
+  {
+   "id": "hermit_hut",
+   "name": "은둔자의 집",
+   "emoji": "🦉",
+   "size": [
+    2,
+    2
+   ],
+   "action": "이야기하기",
+   "time": "0:10",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "xp": 5
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "stonehenge_ruin",
+   "name": "무너진 돌 제단",
+   "emoji": "🗿",
+   "size": [
+    3,
+    3
+   ],
+   "action": "되살리기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 500,
+    "cut_stone": 200,
+    "gold": 5000
+   },
+   "workers": 5,
+   "reward": {
+    "gold": 200,
+    "xp": 200
+   },
+   "anchor": "bottom",
+   "needQuest": "q_restore",
+   "becomes": "stonehenge",
+   "note": "아직 되살리는 방법을 몰라요",
+   "implemented": true
+  },
+  {
+   "id": "stonehenge",
+   "name": "스톤헨지",
+   "emoji": "🗿",
+   "size": [
+    3,
+    3
+   ],
+   "action": "정령의 의식",
+   "time": "2:00:00",
+   "cost": {
+    "gold": 2000
+   },
+   "workers": 2,
+   "reward": {
+    "gold": 4500,
+    "xp": 500
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "raft_ruin",
+   "name": "부서진 뗏목",
+   "emoji": "🛶",
+   "size": [
+    3,
+    3
+   ],
+   "action": "고치기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 800,
+    "lumber": 250,
+    "gold": 5000
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 500
+   },
+   "anchor": "bottom",
+   "needQuest": "q_raft",
+   "becomes": "raft",
+   "note": "지금은 고칠 재료를 몰라요",
+   "implemented": true
+  },
+  {
+   "id": "raft",
+   "name": "뗏목",
+   "emoji": "⛵",
+   "size": [
+    3,
+    3
+   ],
+   "action": "출항하기",
+   "time": "0:10",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "xp": 100
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "anchor": "bottom",
+   "needQuest": "q_depart",
+   "note": "아직 떠날 준비가 안 됐어요",
    "implemented": true
   }
  ]

@@ -1876,6 +1876,340 @@
   ]
  },
  {
+  "id": "bathhouse",
+  "name": "목욕탕",
+  "nameEn": "Bathhouse",
+  "emoji": "🛁",
+  "category": "trade",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 11,
+  "reqMain": 3,
+  "reqQuest": "q_bamboo",
+  "implemented": true,
+  "buildable": true,
+  "color": "#3AA0B0",
+  "note": "따뜻한 물로 금화를 (원작 수치. 크기만 3x3, 원작은 2x2)",
+  "levels": [
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 200,
+     "stone": 200,
+     "gold": 300
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 30
+    },
+    "happiness": 20,
+    "speedUp": 4
+   },
+   {
+    "time": "1:00",
+    "cost": {
+     "food": 120,
+     "stone": 100,
+     "gold": 150
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 15,
+     "xp": 15
+    },
+    "happiness": 20
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 150,
+     "stone": 150,
+     "gold": 300
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 15,
+     "xp": 15
+    },
+    "happiness": 20
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 200,
+     "stone": 200,
+     "gold": 500
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 15,
+     "xp": 15
+    },
+    "happiness": 20,
+    "speedUp": 2
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 목욕",
+    "minLevel": 1,
+    "time": "15:00",
+    "cost": {
+     "gold": 50
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 200,
+     "xp": 10
+    },
+    "speedUp": 3
+   },
+   {
+    "id": "standard",
+    "name": "보통 목욕",
+    "minLevel": 2,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 200
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 600,
+     "xp": 50
+    },
+    "speedUp": 9
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 목욕",
+    "minLevel": 3,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 400
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 1100,
+     "xp": 70
+    },
+    "speedUp": 15
+   },
+   {
+    "id": "longterm",
+    "name": "장기 목욕",
+    "minLevel": 4,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 700
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 1800,
+     "xp": 90
+    },
+    "speedUp": 25
+   }
+  ]
+ },
+ {
+  "id": "cozy_house",
+  "name": "아늑한 집",
+  "nameEn": "Cozy House",
+  "emoji": "🍄",
+  "category": "house",
+  "size": [
+   2,
+   2
+  ],
+  "max": 3,
+  "reqLevel": 12,
+  "reqMain": 3,
+  "reqQuest": "q_bathhouse",
+  "implemented": true,
+  "buildable": true,
+  "color": "#B0688A",
+  "note": "주민 2명 (원작 수치)",
+  "levels": [
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 200,
+     "lumber": 80,
+     "gold": 400
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 80,
+     "xp": 60
+    },
+    "villagers": 2,
+    "speedUp": 8
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 150,
+     "lumber": 20,
+     "gold": 200
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 40,
+     "xp": 60
+    },
+    "speedUp": 4
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 200,
+     "lumber": 30,
+     "gold": 400
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 40,
+     "xp": 60
+    },
+    "speedUp": 4
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 250,
+     "lumber": 30,
+     "gold": 600
+    },
+    "workers": 1,
+    "reward": {
+     "gold": 40,
+     "xp": 60
+    },
+    "speedUp": 4
+   }
+  ],
+  "tax": [
+   {
+    "time": "1:00:00",
+    "reward": {
+     "gold": 50,
+     "xp": 20
+    }
+   },
+   {
+    "time": "1:00:00",
+    "reward": {
+     "gold": 100,
+     "xp": 30
+    }
+   },
+   {
+    "time": "1:00:00",
+    "reward": {
+     "gold": 150,
+     "xp": 40
+    }
+   },
+   {
+    "time": "1:00:00",
+    "reward": {
+     "gold": 200,
+     "xp": 50
+    }
+   }
+  ]
+ },
+ {
+  "id": "school",
+  "name": "학교",
+  "nameEn": "School",
+  "emoji": "🏫",
+  "category": "social",
+  "size": [
+   3,
+   3
+  ],
+  "max": 3,
+  "reqLevel": 12,
+  "reqMain": 2,
+  "reqQuest": "q_clay",
+  "implemented": true,
+  "buildable": true,
+  "color": "#4A62B0",
+  "note": "행복도 +400 (원작 수치)",
+  "levels": [
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 200,
+     "stone": 200,
+     "gold": 1000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 50
+    },
+    "happiness": 400,
+    "speedUp": 4
+   }
+  ]
+ },
+ {
+  "id": "altar",
+  "name": "사랑의 제단",
+  "nameEn": "Altar of Feelings",
+  "emoji": "💒",
+  "category": "social",
+  "size": [
+   2,
+   2
+  ],
+  "max": 1,
+  "reqLevel": 13,
+  "reqMain": 1,
+  "reqQuest": "q_school",
+  "implemented": true,
+  "buildable": true,
+  "color": "#D06A8A",
+  "note": "행복도 +250, 혼례를 올리는 곳 (원작 수치)",
+  "levels": [
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 100,
+     "wood": 200,
+     "gold": 500
+    },
+    "workers": 1,
+    "reward": {
+     "xp": 20
+    },
+    "happiness": 250,
+    "speedUp": 8
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "혼례 올리기",
+    "minLevel": 1,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 30
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 10
+    },
+    "speedUp": 2
+   }
+  ]
+ },
+ {
   "id": "theater",
   "name": "극장",
   "nameEn": "Theater",
@@ -1886,17 +2220,44 @@
    3
   ],
   "max": null,
-  "reqLevel": 14,
-  "reqMain": 3,
-  "implemented": false,
+  "reqLevel": 26,
+  "reqMain": 5,
+  "implemented": true,
   "buildable": true,
   "color": "#A03A5A",
   "levels": [
    {
-    "time": "0:00",
-    "cost": {},
-    "workers": 1,
-    "reward": {}
+    "time": "9:00:00",
+    "cost": {
+     "food": 1300,
+     "cut_stone": 200,
+     "gold": 2500
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 200
+    },
+    "happiness": 100,
+    "speedUp": 18
+   }
+  ],
+  "reqQuest": "q_instruments",
+  "note": "공연으로 큰 금화를 (원작 수치. 대리석은 아직 없어 다듬은 돌로, 본관 8레벨은 5레벨로)",
+  "deals": [
+   {
+    "id": "quick",
+    "name": "짧은 공연",
+    "minLevel": 1,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 2000
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 4500,
+     "xp": 500
+    },
+    "speedUp": 56
    }
   ]
  },
@@ -2357,5 +2718,70 @@
    }
   ],
   "reqQuest": "q_stone_mill"
+ },
+ {
+  "id": "bloom_tree",
+  "name": "꽃나무",
+  "nameEn": "Blooming Tree",
+  "emoji": "🌸",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 12,
+  "reqMain": 1,
+  "reqQuest": "q_bathhouse",
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#E07AA8",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 120
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 3
+    },
+    "happiness": 20
+   }
+  ]
+ },
+ {
+  "id": "brazier",
+  "name": "화로",
+  "nameEn": "Brazier",
+  "emoji": "🔥",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 17,
+  "reqMain": 1,
+  "reqQuest": "q_restore",
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#C0502A",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 150,
+     "cut_stone": 10
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 3
+    },
+    "happiness": 20
+   }
+  ]
  }
 ]

@@ -1,5 +1,5 @@
 {
- "_source": "tribez.fandom.com Island of the Ancients Quests (튜토리얼 ~ 영토 2 구매). 유료 결제·리뷰·기간 한정 퀘스트는 뺌. 공룡 → 자이언트 닭 / 2장 돌 다듬기: 원작 199·200·219~222·245·269·270·276·278 바탕, 돼지 도둑·석상·대화는 새로 씀",
+ "_source": "tribez.fandom.com Island of the Ancients Quests (튜토리얼 ~ 영토 2 구매). 유료 결제·리뷰·기간 한정 퀘스트는 뺌. 공룡 → 자이언트 닭 / 2장 돌 다듬기: 원작 199·200·219~222·245·269·270·276·278 바탕, 돼지 도둑·석상·대화는 새로 씀 / 3~5장: 원작 1부 92·93·100·111·131·136~138·149·157·176~180·190·193·194·204·248·260 바탕, 이야기와 대화는 새로 씀",
  "list": [
   {
    "id": "q_berries",
@@ -2476,6 +2476,1109 @@
      "둥글게 선 돌에, 그림자까지… 이 섬, 아직 숨기는 게 많아."
     ]
    ]
+  },
+  {
+   "id": "q_bamboo",
+   "title": "땅속에서 들리는 물소리",
+   "after": [
+    "q_prophecy"
+   ],
+   "chapter": "3장 · 살기 좋은 마을",
+   "giver": "aurora",
+   "desc": "물을 끌어올릴 대나무 관이 필요해요! 나무 사이나 머로드 보따리에 있을 거예요.",
+   "talk": [
+    [
+     "aurora",
+     "할머니 말이 맞았어요! 땅에 귀를 대면 보글보글 소리가 나요."
+    ],
+    [
+     "professor",
+     "온천이네. 관만 있으면 마을까지 끌어올 수 있겠어."
+    ],
+    [
+     "jamboa",
+     "따뜻한 물에 푹 담그는 게 내 평생 소원이었어!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "bamboo_pipe",
+     "count": 5,
+     "text": "나무나 머로드에게서 대나무 관 5개 찾기",
+     "from": "clear:tree|clear:bush|clear:murlod",
+     "chance": 0.35
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   }
+  },
+  {
+   "id": "q_bathhouse",
+   "title": "온 마을 목욕하는 날",
+   "after": [
+    "q_bamboo"
+   ],
+   "giver": "jamboa",
+   "desc": "목욕탕을 세우자! 청록 지붕으로 해 줘. 멀리서도 보이게.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "bathhouse",
+     "count": 1,
+     "text": "목욕탕 짓기"
+    },
+    {
+     "type": "upgrade",
+     "target": "bathhouse",
+     "count": 1,
+     "text": "목욕탕 2레벨",
+     "level": 2
+    },
+    {
+     "type": "deal",
+     "target": "bathhouse",
+     "count": 1,
+     "text": "목욕탕에서 보통 목욕",
+     "deal": "standard"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "어허, 시원하다! 십 년은 젊어진 것 같아."
+    ],
+    [
+     "aurora",
+     "잠보아 아저씨, 이제 좀 나오세요. 뒤에 줄 섰어요!"
+    ]
+   ]
+  },
+  {
+   "id": "q_starfish",
+   "title": "탕 속의 불가사리",
+   "after": [
+    "q_bathhouse"
+   ],
+   "giver": "aurora",
+   "desc": "목욕탕에 불가사리가 자꾸 들어와요. 손님들 발가락을 물기 전에 잡아 줘요!",
+   "steps": [
+    {
+     "type": "find",
+     "target": "starfish",
+     "count": 3,
+     "text": "목욕탕에서 불가사리 3마리 잡기",
+     "from": "dealdone:bathhouse",
+     "chance": 0.6
+    },
+    {
+     "type": "wish",
+     "target": "bathhouse",
+     "count": 2,
+     "text": "목욕탕 손님 소원 2번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   }
+  },
+  {
+   "id": "q_cozy",
+   "title": "버섯처럼 동그란 집",
+   "after": [
+    "q_bathhouse"
+   ],
+   "giver": "aurora",
+   "desc": "목욕하러 온 이웃 섬 사람들이 여기 살고 싶대요. 포근한 집을 지어 줘요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "cozy_house",
+     "count": 1,
+     "text": "아늑한 집 짓기"
+    },
+    {
+     "type": "build",
+     "target": "bloom_tree",
+     "count": 2,
+     "text": "꽃나무 2그루 심기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_clay",
+   "title": "집집마다 숨은 글씨",
+   "after": [
+    "q_cozy"
+   ],
+   "giver": "professor",
+   "desc": "새 이웃이 옛 글씨가 새겨진 점토판을 갖고 있대. 집세 걷을 때 슬쩍 물어봐 줘.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "clay_tablet",
+     "count": 4,
+     "text": "아늑한 집에서 점토판 4개 모으기",
+     "from": "tax:cozy_house",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   },
+   "talkDone": [
+    [
+     "professor",
+     "이거 봐, 글자야! 이 섬 사람들은 아주 옛날에 글을 쓸 줄 알았어."
+    ],
+    [
+     "jamboa",
+     "그런데 우린 다 잊어버렸지… 읽을 줄 아는 사람이 없어."
+    ],
+    [
+     "professor",
+     "그럼 다시 배우면 되지. 학교를 세우자!"
+    ]
+   ]
+  },
+  {
+   "id": "q_school",
+   "title": "첫 번째 수업",
+   "after": [
+    "q_clay"
+   ],
+   "giver": "professor",
+   "desc": "선생님은 내가 할게. 분필 대신 숯이면 충분하고, 지각은 봐 줄게.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "school",
+     "count": 1,
+     "text": "학교 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "professor",
+     "첫 수업에 스무 명이 왔어. 그중 셋은 머로드 같던데… 뭐, 모른 척했지."
+    ]
+   ]
+  },
+  {
+   "id": "q_cozy_up",
+   "title": "이웃이 늘어나요",
+   "after": [
+    "q_school"
+   ],
+   "giver": "aurora",
+   "desc": "아이들이 학교 가까이 살고 싶대요. 아늑한 집을 하나 더 짓고 넓혀 줘요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "cozy_house",
+     "count": 1,
+     "text": "아늑한 집 하나 더 짓기"
+    },
+    {
+     "type": "upgrade",
+     "target": "cozy_house",
+     "count": 2,
+     "text": "아늑한 집 2채 2레벨",
+     "level": 2
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_altar",
+   "title": "잠보아의 부탁",
+   "after": [
+    "q_school"
+   ],
+   "giver": "jamboa",
+   "desc": "조카가 장가를 간다네! 꽃으로 꾸민 제단이 있어야 혼례를 올리지.",
+   "talk": [
+    [
+     "jamboa",
+     "저기… 부탁이 하나 있는데. 우리 조카가 목욕탕에서 짝을 만났어!"
+    ],
+    [
+     "aurora",
+     "어머나! 그럼 잔치를 열어야죠!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "altar",
+     "count": 1,
+     "text": "사랑의 제단 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "altar",
+     "count": 1,
+     "text": "제단에서 혼례 올리기",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "gold": 50,
+    "xp": 20
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "나 안 울었어. 눈에 꽃가루가 들어간 거야."
+    ]
+   ]
+  },
+  {
+   "id": "q_instruments",
+   "title": "잔치에는 음악이지",
+   "after": [
+    "q_altar"
+   ],
+   "giver": "jamboa",
+   "desc": "우리 부족 악기가 여기저기 흩어졌어. 기타는 주점, 마라카스는 나무꾼, 북은 멋진 오두막에 있을 거야.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "guitar",
+     "count": 2,
+     "text": "고대 주점에서 기타 2개 찾기",
+     "from": "dealdone:ancient_bar",
+     "chance": 0.45
+    },
+    {
+     "type": "find",
+     "target": "maraca",
+     "count": 3,
+     "text": "나무꾼에게서 마라카스 3개 찾기",
+     "from": "dealdone:forester",
+     "chance": 0.45
+    },
+    {
+     "type": "find",
+     "target": "drum",
+     "count": 2,
+     "text": "멋진 오두막에서 북 2개 찾기",
+     "from": "tax:nice_hut",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 120,
+    "xp": 40
+   }
+  },
+  {
+   "id": "q_theater",
+   "title": "조개 무대",
+   "after": [
+    "q_instruments"
+   ],
+   "minLevel": 26,
+   "giver": "aurora",
+   "desc": "다 같이 볼 수 있는 큰 무대를 지어요! 조개처럼 생기면 소리가 멀리 퍼진대요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "theater",
+     "count": 1,
+     "text": "극장 짓기"
+    }
+   ],
+   "reward": {
+    "xp": 200
+   }
+  },
+  {
+   "id": "q_festival",
+   "title": "온 마을이 춤추는 밤",
+   "after": [
+    "q_theater"
+   ],
+   "giver": "aurora",
+   "desc": "모닥불을 피우고 무대에 올라가요. 오늘은 아무도 일찍 못 자요!",
+   "talk": [
+    [
+     "shaman",
+     "북소리에 춤추는 마을… 꿈에서 본 그대로구먼."
+    ],
+    [
+     "aurora",
+     "그럼 할머니도 같이 춤춰요!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "build",
+     "target": "bonfire",
+     "count": 2,
+     "text": "모닥불 2개 피우기"
+    },
+    {
+     "type": "deal",
+     "target": "theater",
+     "count": 1,
+     "text": "극장에서 짧은 공연",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 200
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "이렇게 웃은 게 얼마 만인지 몰라."
+    ],
+    [
+     "shaman",
+     "…그런데 저 끝에 앉은 이들, 얼굴빛이 좋지 않네."
+    ],
+    [
+     "aurora",
+     "정말이에요! 이마가 불덩이 같아요!"
+    ]
+   ]
+  },
+  {
+   "id": "q_sickness",
+   "title": "원인 모를 열병",
+   "after": [
+    "q_festival"
+   ],
+   "giver": "shaman",
+   "desc": "약초를 솥에 달여야 하네. 쇠 새 안에 있는 하얀 상자에도 약이 들었다더군.",
+   "talk": [
+    [
+     "shaman",
+     "예언의 그림자가 이것이었나. 하룻밤 새 여섯이 쓰러졌네."
+    ],
+    [
+     "professor",
+     "열은 나는데 기침은 없어. 음식 탓도 아니고… 처음 보는 병이야."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "herb",
+     "count": 6,
+     "text": "덤불이나 텃밭에서 약초 6개 뜯기",
+     "from": "clear:bush|clear:berry_bush|gather:berry_bush|dealdone:patch",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "medicine",
+     "count": 2,
+     "text": "쇠 새에서 구급상자 2개 찾기",
+     "from": "gather:airplane",
+     "chance": 0.6
+    },
+    {
+     "type": "build",
+     "target": "cauldron",
+     "count": 1,
+     "text": "약 달일 가마솥 하나 더 놓기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_nurse",
+   "title": "약 한 그릇, 물 한 바가지",
+   "after": [
+    "q_sickness"
+   ],
+   "giver": "aurora",
+   "desc": "달인 약을 먹이고 따뜻한 물로 씻겨 줘요. 조금만 더 힘내요!",
+   "steps": [
+    {
+     "type": "wish",
+     "target": "ancient_bar",
+     "count": 3,
+     "text": "고대 주점 손님 소원 3번 들어주기"
+    },
+    {
+     "type": "wish",
+     "target": "bathhouse",
+     "count": 3,
+     "text": "목욕탕 손님 소원 3번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "열이 내렸어요! 다들 일어나 앉았어요."
+    ],
+    [
+     "professor",
+     "그런데 이상해. 아픈 사람들이 모두 같은 말을 해. 숲에서 푸른 빛을 봤다고."
+    ],
+    [
+     "shaman",
+     "둥근 돌의 빛이야. 누군가 그 자리를 깨운 게지."
+    ],
+    [
+     "jamboa",
+     "그쪽은 머로드 숲인데… 아무도 안 들어간 지 오래됐어."
+    ]
+   ]
+  },
+  {
+   "id": "q_murlod_forest",
+   "title": "아무도 안 가는 숲",
+   "after": [
+    "q_nurse"
+   ],
+   "chapter": "4장 · 섬의 비밀",
+   "giver": "professor",
+   "desc": "푸른 빛을 따라가 보자. 무서우면 내 뒤에 서. 사실 나도 좀 무섭지만.",
+   "talk": [
+    [
+     "professor",
+     "지도에도 머로드 숲 쪽은 그냥 하얗게 비어 있어."
+    ],
+    [
+     "aurora",
+     "그럼 우리가 그려 넣어요!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "expand",
+     "target": "t4",
+     "count": 1,
+     "text": "머로드 숲 탐험하기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_murlod_camp",
+   "title": "머로드도 무서웠대",
+   "after": [
+    "q_murlod_forest"
+   ],
+   "giver": "aurora",
+   "desc": "빈 오두막을 치우고, 놀란 머로드들을 숲 밖으로 데려와요.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "murlod_hut",
+     "count": 2,
+     "text": "머로드 오두막 2채 치우기"
+    },
+    {
+     "type": "find",
+     "target": "flashlight",
+     "count": 3,
+     "text": "머로드에게서 손전등 3개 되찾기",
+     "from": "clear:murlod",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 150
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "손전등이 왜 이렇게 많아요?"
+    ],
+    [
+     "professor",
+     "비행기에서 가져갔네. 밤마다 푸른 빛이 번쩍이니까 무서워서 켜고 잔 거야."
+    ],
+    [
+     "jamboa",
+     "그래서 자꾸 우리 마을로 내려온 거였군. 녀석들도 참."
+    ]
+   ]
+  },
+  {
+   "id": "q_sacred",
+   "title": "신성한 숲",
+   "after": [
+    "q_murlod_camp"
+   ],
+   "giver": "shaman",
+   "desc": "빛은 신성한 숲에서 나오네. 조상들이 발소리도 죽이던 곳이지.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "t5",
+     "count": 1,
+     "text": "신성한 숲 탐험하기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "professor",
+     "저기 봐. 둥글게 선 돌이야… 진짜로 있었어."
+    ],
+    [
+     "shaman",
+     "꿈에서는 멀쩡했네만, 다 무너졌구먼."
+    ]
+   ]
+  },
+  {
+   "id": "q_sacred_rocks",
+   "title": "길을 막은 바위",
+   "after": [
+    "q_sacred"
+   ],
+   "giver": "professor",
+   "desc": "둥근 돌 옆까지 바위가 굴러와 있어. 치워야 제대로 볼 수 있겠어.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "huge_stone|big_stone",
+     "count": 5,
+     "text": "신성한 숲의 큰 바위 5개 치우기"
+    }
+   ],
+   "reward": {
+    "xp": 300
+   }
+  },
+  {
+   "id": "q_hermit",
+   "title": "숲에 사는 노인",
+   "after": [
+    "q_sacred_rocks"
+   ],
+   "giver": "professor",
+   "desc": "돌마다 최근에 닦은 흔적이 있어. 누가 돌보고 있다는 거지. 이 근처에 사는 사람을 찾아보자.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "t6",
+     "count": 1,
+     "text": "은둔자의 오두막 찾아가기"
+    },
+    {
+     "type": "gather",
+     "target": "hermit_hut",
+     "count": 1,
+     "text": "은둔자와 이야기하기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "…손님이라니. 부엉아, 우리가 손님을 받은 게 언제였더라?"
+    ],
+    [
+     "aurora",
+     "안녕하세요! 저희는 아랫마을에서 왔어요."
+    ],
+    [
+     "hermit",
+     "둥근 돌 때문이겠지. 비밀이야 많소만, 나이가 드니 도통 기억이 안 나서 말이오."
+    ]
+   ]
+  },
+  {
+   "id": "q_hermit_things",
+   "title": "기억을 여는 물건",
+   "after": [
+    "q_hermit"
+   ],
+   "giver": "hermit",
+   "desc": "쇠 새에서 떨어진 물건이 있으면 기억이 날 것도 같소. 도면과 까만 돌을 찾아 주시오.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "blueprint",
+     "count": 1,
+     "text": "쇠 새에서 도면 찾기",
+     "from": "gather:airplane",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "coal",
+     "count": 3,
+     "text": "동굴에서 까만 돌 3개 찾기",
+     "from": "gather:cave",
+     "chance": 0.6
+    },
+    {
+     "type": "gather",
+     "target": "hermit_hut",
+     "count": 1,
+     "text": "은둔자에게 다시 가기"
+    }
+   ],
+   "reward": {
+    "xp": 500
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "아, 이 도면! 이제 생각났소. 나는 저 쇠 새를 타고 온 사람이오."
+    ],
+    [
+     "professor",
+     "네? 그럼 조종사였다고요?"
+    ],
+    [
+     "hermit",
+     "마흔 해 전이지. 떨어지면서 둥근 돌을 부쉈고, 미안해서 여태 곁을 지켰소."
+    ],
+    [
+     "hermit",
+     "돌이 제자리를 잃으니 빛이 새어 나와 사람을 아프게 한 거요. 같이 되돌려 놓읍시다."
+    ]
+   ]
+  },
+  {
+   "id": "q_restore",
+   "title": "돌을 제자리로",
+   "after": [
+    "q_hermit_things"
+   ],
+   "giver": "hermit",
+   "desc": "다듬은 돌로 받치고 도면대로 세우면 되오. 힘쓸 사람이 다섯은 있어야 할 거요.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "stonehenge_ruin",
+     "count": 1,
+     "text": "무너진 돌 제단 되살리기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "빛이… 새어 나오지 않고 하늘로 곧게 서는구먼."
+    ],
+    [
+     "hermit",
+     "마흔 해 묵은 짐을 이제야 내려놓는구려."
+    ]
+   ]
+  },
+  {
+   "id": "q_guardians",
+   "title": "꽃과 불의 길",
+   "after": [
+    "q_restore"
+   ],
+   "giver": "shaman",
+   "desc": "정령들이 길을 잃지 않게 꽃나무를 심고 화로를 밝히게.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "bloom_tree",
+     "count": 3,
+     "text": "꽃나무 3그루 심기"
+    },
+    {
+     "type": "build",
+     "target": "brazier",
+     "count": 4,
+     "text": "화로 4개 세우기"
+    }
+   ],
+   "reward": {
+    "xp": 500
+   }
+  },
+  {
+   "id": "q_ritual",
+   "title": "정령이 보여 준 것",
+   "after": [
+    "q_guardians"
+   ],
+   "giver": "shaman",
+   "desc": "이제 준비가 끝났네. 둥근 돌에서 의식을 올리세.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "stonehenge",
+     "count": 1,
+     "text": "스톤헨지에서 정령의 의식 올리기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "빛 속에 바다가 보여요. 그 너머에 하얀 섬이… 저기 있는 사람들, 저를 아는 것 같아요."
+    ],
+    [
+     "shaman",
+     "아가, 너는 파도에 실려 이 섬에 왔단다. 저곳이 네가 떠나온 곳인지도 모르지."
+    ],
+    [
+     "aurora",
+     "제 고향이요…? 가 보고 싶어요."
+    ],
+    [
+     "professor",
+     "그럼 가야지. 배만 있으면!"
+    ],
+    [
+     "hermit",
+     "배라… 뗏목이라면 내가 만들다 만 게 하나 있소만."
+    ]
+   ]
+  },
+  {
+   "id": "q_raft_land",
+   "title": "만들다 만 뗏목",
+   "after": [
+    "q_ritual"
+   ],
+   "chapter": "5장 · 바다 너머로",
+   "giver": "hermit",
+   "desc": "우리 집 아래 호숫가에 두었소. 바다로 이어지는 물길이라오.",
+   "talk": [
+    [
+     "professor",
+     "조종사가 만들던 뗏목이라. 왜 그만두셨어요?"
+    ],
+    [
+     "hermit",
+     "돌을 두고 떠날 수가 있어야지. 이제는 괜찮소."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "expand",
+     "target": "t7",
+     "count": 1,
+     "text": "뗏목 지역 열기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_tools",
+   "title": "연장 챙기기",
+   "after": [
+    "q_raft_land"
+   ],
+   "giver": "professor",
+   "desc": "스패너는 또 머로드가 가져갔을 거야. 무전기는 비행기 조종석에 있을 테고.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "spanner",
+     "count": 4,
+     "text": "머로드에게서 스패너 4개 찾기",
+     "from": "clear:murlod",
+     "chance": 0.65
+    },
+    {
+     "type": "find",
+     "target": "transmitter",
+     "count": 1,
+     "text": "쇠 새에서 무전기 찾기",
+     "from": "gather:airplane",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "professor",
+     "지직… 들려? 누가 대답했어!"
+    ],
+    [
+     "professor",
+     "\"하얀 피오르, 바람 좋음.\" 이거 진짜 저쪽 섬이야!"
+    ]
+   ]
+  },
+  {
+   "id": "q_raft",
+   "title": "다시 뜨는 뗏목",
+   "after": [
+    "q_tools"
+   ],
+   "giver": "jamboa",
+   "desc": "목재는 넉넉히 준비해 둬. 뱃사람 솜씨를 보여 주지!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "raft_ruin",
+     "count": 1,
+     "text": "부서진 뗏목 고치기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 500
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "떴다! 떴어! 아까 가라앉은 건 연습이었어."
+    ]
+   ]
+  },
+  {
+   "id": "q_canisters",
+   "title": "바람이 없을 때를 대비해",
+   "after": [
+    "q_raft"
+   ],
+   "giver": "professor",
+   "desc": "돛만 믿을 순 없지. 비행기 프로펠러랑 기름통을 떼다 달자.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "propeller",
+     "count": 1,
+     "text": "쇠 새에서 프로펠러 찾기",
+     "from": "gather:airplane",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "canister",
+     "count": 2,
+     "text": "쇠 새에서 기름통 2개 찾기",
+     "from": "gather:airplane",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 200
+   }
+  },
+  {
+   "id": "q_stock",
+   "title": "여행 짐 싸기",
+   "after": [
+    "q_raft"
+   ],
+   "giver": "aurora",
+   "desc": "며칠이 걸릴지 몰라요. 목재랑 돌을 모아 두고, 먹을 것도 창고 가득 채워요!",
+   "steps": [
+    {
+     "type": "have",
+     "target": "lumber",
+     "count": 300,
+     "text": "목재 300개 모아 두기"
+    },
+    {
+     "type": "have",
+     "target": "stone",
+     "count": 500,
+     "text": "돌 500개 모아 두기"
+    },
+    {
+     "type": "have",
+     "target": "food",
+     "count": 1000,
+     "text": "음식 1,000개 모아 두기"
+    }
+   ],
+   "reward": {
+    "xp": 500
+   }
+  },
+  {
+   "id": "q_navigation",
+   "title": "길을 찾는 물건",
+   "after": [
+    "q_canisters"
+   ],
+   "giver": "hermit",
+   "desc": "나침반과 배낭은 쇠 새에 두고 내렸소. 바다 지도는… 찢어서 여기저기 숨겼는데, 어디였더라.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "compass",
+     "count": 1,
+     "text": "쇠 새에서 나침반 찾기",
+     "from": "gather:airplane",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "backpack",
+     "count": 1,
+     "text": "쇠 새에서 배낭 찾기",
+     "from": "gather:airplane",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "map",
+     "count": 4,
+     "text": "덤불이나 동굴, 잠보아의 집에서 지도 조각 4개 찾기",
+     "from": "clear:bush|gather:cave|gather:jamboa_house",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "다 맞췄구려. 해 뜨는 쪽으로 사흘, 그다음은 갈매기를 따라가시오."
+    ]
+   ]
+  },
+  {
+   "id": "q_farewell",
+   "title": "마지막 잔치",
+   "after": [
+    "q_navigation",
+    "q_stock"
+   ],
+   "giver": "jamboa",
+   "desc": "그냥 보낼 순 없지. 오늘 밤은 온 마을이 노래할 거야!",
+   "talk": [
+    [
+     "jamboa",
+     "정말 가는 거야? 이제 겨우 정들었는데."
+    ],
+    [
+     "aurora",
+     "꼭 돌아올 거예요. 여기가 제 집인걸요."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "deal",
+     "target": "theater",
+     "count": 1,
+     "text": "극장에서 이별 공연",
+     "deal": "quick"
+    },
+    {
+     "type": "deal",
+     "target": "altar",
+     "count": 1,
+     "text": "제단에서 뱃길 축복 받기",
+     "deal": "quick"
+    },
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 2,
+     "text": "식당 손님 소원 2번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "이 가면을 가져가게. 바람이 거칠면 꺼내 보게나."
+    ],
+    [
+     "jamboa",
+     "돼지 한 마리도 데려가. 외로울까 봐 그래."
+    ]
+   ]
+  },
+  {
+   "id": "q_depart",
+   "title": "출항",
+   "after": [
+    "q_farewell"
+   ],
+   "giver": "professor",
+   "desc": "물때가 됐어. 뗏목으로 가자. 준비됐지?",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "raft",
+     "count": 1,
+     "text": "뗏목에서 출항하기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "마을이 저렇게 작아졌어요. 처음엔 오두막 하나뿐이었는데."
+    ],
+    [
+     "professor",
+     "네가 다 만든 거야. 봐, 아직도 손 흔들고 있어."
+    ],
+    [
+     "jamboa",
+     "어이! 밥은 꼭 챙겨 먹어!"
+    ],
+    [
+     "hermit",
+     "부엉아, 이번엔 제대로 된 배웅을 하는구나."
+    ],
+    [
+     "aurora",
+     "다녀올게요, 여러분! 꼭 돌아올게요!"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -2494,6 +3597,10 @@
   "jamboa": {
    "name": "잠보아",
    "emoji": "🧔"
+  },
+  "hermit": {
+   "name": "은둔자",
+   "emoji": "🦉"
   }
  },
  "items": {
@@ -2596,6 +3703,78 @@
   "glass_ball": {
    "name": "유리구슬",
    "emoji": "🔮"
+  },
+  "bamboo_pipe": {
+   "name": "대나무 관",
+   "emoji": "🎋"
+  },
+  "starfish": {
+   "name": "불가사리",
+   "emoji": "⭐"
+  },
+  "clay_tablet": {
+   "name": "점토판",
+   "emoji": "🧱"
+  },
+  "guitar": {
+   "name": "기타",
+   "emoji": "🎸"
+  },
+  "maraca": {
+   "name": "마라카스",
+   "emoji": "🪇"
+  },
+  "drum": {
+   "name": "북",
+   "emoji": "🥁"
+  },
+  "herb": {
+   "name": "약초",
+   "emoji": "🌿"
+  },
+  "medicine": {
+   "name": "구급상자",
+   "emoji": "🩹"
+  },
+  "flashlight": {
+   "name": "손전등",
+   "emoji": "🔦"
+  },
+  "blueprint": {
+   "name": "도면",
+   "emoji": "📐"
+  },
+  "coal": {
+   "name": "까만 돌",
+   "emoji": "⚫"
+  },
+  "spanner": {
+   "name": "스패너",
+   "emoji": "🔧"
+  },
+  "transmitter": {
+   "name": "무전기",
+   "emoji": "📻"
+  },
+  "propeller": {
+   "name": "프로펠러",
+   "emoji": "🌀"
+  },
+  "canister": {
+   "name": "기름통",
+   "emoji": "🛢"
+  },
+  "compass": {
+   "name": "나침반",
+   "emoji": "🧭"
+  },
+  "backpack": {
+   "name": "배낭",
+   "emoji": "🎒"
+  },
+  "map": {
+   "name": "지도 조각",
+   "emoji": "🗺"
   }
  }
 }

@@ -10,7 +10,7 @@ if os.path.exists('tools/snow_pick.py'): exec(open('tools/snow_pick.py').read())
 A='godot/assets/sprites2d/';D=A+'snow/'
 for q in ('','body/','floor/'): os.makedirs(D+q,exist_ok=True)
 def one(p): return Image.open(sorted(glob.glob(f'pixellab/out/{p}/*.png'))[0]).convert('RGBA')
-for p in sorted(glob.glob('pixellab/out/w4_*_380')+glob.glob('pixellab/out/w5_*_380')):
+for p in sorted(glob.glob('pixellab/out/w4_*_380')+glob.glob('pixellab/out/w5_*_380')+glob.glob('pixellab/out/w8_*_380')):
     ver,n=os.path.basename(p)[:3],os.path.basename(p)[3:-4]
     if ver=='w4_' and n=='cauldron': continue
     key=n.replace('-','/');b=n.split('-')[-1];st=PICK.get(b,380)

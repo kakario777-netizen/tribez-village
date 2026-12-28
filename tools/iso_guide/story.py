@@ -413,12 +413,51 @@ def bloom():
     C=.625;cyl('log2',(C,C,0),(C+.02,C,.5),.1,.07,9)
     for a in(.5,2.6,4.6): cyl('log2',(C,C,.4),(C+.22*math.cos(a),C+.22*math.sin(a),.72),.05,.03,7)
     for x,y,z,r in((0,0,1.0,.36),(-.2,.05,.82,.27),(.12,-.2,.84,.27)): leafy((C+x,C+y,z),r,.85,150,('pink','pink','white','plum3'),int(z*20),None,0)
+def drumhouse(done):   # 음악가의 집: 커다란 북 모양 몸통 + 둥글게 부푼 가죽 지붕 + 소라 나팔 굴뚝. done=0 은 불탄 모습
+    SAG['amp']=0;c=(1.75,1.75);R=.98;H=1.12;z0=.14;D=math.pi*1.13;PAL_=('clay','red','cream') if done else ('bark2','black','bark')
+    for i in range(12): a=6.283*i/12;ell('stone' if i%2 else 'stone3',(c[0]+(R+.04)*math.cos(a),c[1]+(R+.04)*math.sin(a),.07),(.2,0,0),(0,.2,0),(0,0,.11),5)
+    def P(a,z,e=0):
+        t=(z-z0)/H;r=R*(1-.13*math.sin(math.pi*t))+e;return (c[0]+r*math.cos(a),c[1]+r*math.sin(a),z)
+    n=48;rng=random.Random(4)
+    top=[z0+H if done else z0+H*(.42+.5*abs(math.sin(i*6.283/n*1.5+.9))+.12*rng.random()) for i in range(n)]
+    for i in range(n):
+        a,b=i*6.283/n,(i+1)*6.283/n
+        for k in range(6):
+            t0,t1=k/6,(k+1)/6;za=z0+(top[i]-z0)*t0;zb=z0+(top[i]-z0)*t1;m=PAL_[0] if (i//2)%2 else ('clay2' if done else 'black')
+            poly(m,[P(a,za),P(b,za),P(b,zb),P(a,zb),P(a,za,-.08),P(a,zb,-.08)],[(0,1,2,3),(0,3,5,4)])
+    if done:
+        for q0,q1,m in((.0,.15,'red'),(.85,1,'red')):
+            for i in range(n): a,b=i*6.283/n,(i+1)*6.283/n;poly(m,[P(a,z0+H*q0,.05),P(b,z0+H*q0,.05),P(b,z0+H*q1,.05),P(a,z0+H*q1,.05)],[(0,1,2,3)])
+        for i in range(14):   # 북 줄: V 자로 당긴 밧줄
+            a=i*6.283/14;cyl('cream',P(a,z0+H*.15,.06),P(a+.224,z0+H*.86,.06),.026);cyl('cream',P(a+.224,z0+H*.86,.06),P(a+.449,z0+H*.15,.06),.026)
+        lathe('hide2',(*c,z0+H),[(R+.03,-.06),(R+.13,0),(R+.13,.09),(R+.02,.13)],40)
+        lathe('cream',(*c,z0+H+.1),[((R+.04)*math.cos(t),.44*math.sin(t)) for t in[k*1.5708/8 for k in range(9)]],36)
+        lathe('red',(*c,z0+H+.1),[((R+.05)*math.cos(t),.45*math.sin(t)+.01) for t in(.55,.66)],36);lathe('teal',(*c,z0+H+.1),[((R+.05)*math.cos(t),.45*math.sin(t)+.01) for t in(.78,.85)],36)
+        pts=[(2.0,1.75,1.55),(2.03,1.72,2.0),(1.96,1.8,2.26),(1.78,1.98,2.4)];rs=(.09,.1,.13,.19,.33)   # 나팔 굴뚝
+        for i in range(3): cyl('yellow',pts[i],pts[i+1],rs[i],rs[i+1],12);ball('yellow',pts[i+1],rs[i+1],1,8)
+        cyl('yellow',pts[3],(1.38,2.2,2.5),rs[3],rs[4],14);cyl('dark',(1.40,2.19,2.495),(1.36,2.21,2.505),.27,.27,14)
+    else:
+        for a,l in((.4,1.0),(1.5,.8),(2.6,.9),(5.5,.7)): q=P(a,z0+.3,-.2);cyl('black',q,(c[0]+.1*math.cos(a+1),c[1]+.1*math.sin(a+1),z0+H*l+.35),.06,cap='dark')
+        poly('hide2',[(1.3,1.5,.75),(2.2,1.2,.95),(2.55,1.9,.7),(1.9,2.4,.9),(1.75,1.8,.5)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)])
+        for x,y,a in((.45,.75,.5),(.7,.42,2.2),(2.55,.35,.2)): cyl('black',(x,y,.07),(x+.55*math.cos(a),y+.55*math.sin(a),.09),.065,cap='dark')
+    f=Face((c[0]+(R-.02)*math.cos(D),c[1]+(R-.02)*math.sin(D),.5),(math.cos(D),math.sin(D),0),1)
+    f.plate('log' if done else 'black',[(-.33,-.42),(.33,-.42),(.33,.12),(.19,.36),(-.19,.36),(-.33,.12)],-.08,.09);f.plate('dark',[(-.24,-.42),(.24,-.42),(.24,.08),(.13,.26),(-.13,.26),(-.24,.08)],.09,.11)
+    if done:
+        f=Face((c[0]+(R-.05)*math.cos(4.55),c[1]+(R-.05)*math.sin(4.55),.74),(math.cos(4.55),math.sin(4.55),0),1);f.disc('log',0,0,.2,.2,-.04,.07);f.disc('glow',0,0,.14,.14,.07,.09)
+        # 마당의 하프와 작은 북
+        cyl('log2',(.28,1.05,.05),(.28,1.62,.05),.05,cap='end');cyl('log2',(.28,1.05,.05),(.28,1.0,.95),.05);cyl('log2',(.28,1.0,.95),(.28,1.42,.8),.045);cyl('log2',(.28,1.42,.8),(.28,1.68,.95),.045);cyl('log2',(.28,1.62,.05),(.28,1.68,.95),.035)
+        for k in range(5): cyl('cream',(.28,1.14+.1*k,.09),(.28,1.12+.1*k,.88-.02*k),.013)
+        cyl('red',(.72,.45,0),(.72,.45,.3),.2,.2,14);cyl('cream',(.72,.45,.3),(.72,.45,.34),.21,.21,14)
+        for i in range(3): cyl('log',(1.5+.02*i,.22+.14*(i%2),.07+.12*(i//2)),(2.2,.22+.14*(i%2),.07+.12*(i//2)),.07,cap='end')
+        lamp(1.1,.18);jar(2.62,.42,.8,'teal');bush(.2,2.5,.7)
+    else: jar(.35,1.5,.7);rock(2.7,.7,.9);rock(.3,2.3,1.0);tuft(1.2,.15)
 G={'altar':(altar,2,1,1.0),'school':(school,3,1,1.0),'hermit_hut':(hermit,2,1,1.1875),'stonehenge_ruin':(lambda:henge(0),3,1,1.0),'stonehenge':(lambda:henge(1),3,1,1.0),'raft_ruin':(lambda:raft(0),3,0,1.0),'raft':(lambda:raft(1),3,0,1.0),
  'column':(column,1,0,1.5),'idol':(idol,1,0,1.5),'brazier':(brazier,1,0,1.5),'bloom_tree':(bloom,1.25,0,1.25)}
 for l in(1,2,3,4): G[f'stone_mill_{l}']=(lambda l=l:stone_mill(l),3,1,1.0);G[f'pig_farm_{l}']=(lambda l=l:pig_farm(l),3,1,1.0);G[f'bathhouse_{l}']=(lambda l=l:bathhouse(l),3,1,1.0);G[f'cozy_house_{l}']=(lambda l=l:cozy_house(l),2,1,1.1875)
 for l in range(1,8): G[f'warehouse_{l}']=(lambda l=l:warehouse(l),3,1,1.0)
 for l in(1,2,3,4): G[f'quarry_{l}']=(lambda l=l:quarry(l),3,1,1.0);G[f'lumber_mill_{l}']=(lambda l=l:lumber_mill(l),3,1,1.0)
 for l in(1,2,3,4,5): G[f'house_{l}']=(lambda l=l:house(l),2,1,1.1875)
+G['music_house']=(lambda:drumhouse(1),3,1,1.0);G['music_ruin']=(lambda:drumhouse(0),3,1,1.0)
 G['theater']=(theater,3,1,1.0)
 for l in(1,2,3,4): G[f'shaman_shop_{l}']=(lambda l=l:shaman_shop(l),2,1,1.1875)
 if __name__=='__main__':

@@ -9,7 +9,7 @@ PICK.update({n: 's2b_' for n in ('stonehenge_ruin', 'pig_farm_2', 'cozy_house_3'
 PICK.update({n: 's3a_' for n in ('stone_mill_1', 'stone_mill_2', 'stone_mill_3', 'pig_farm_1', 'bathhouse_1', 'bathhouse_2', 'bathhouse_3', 'bathhouse_4', 'school', 'cozy_house_1', 'cozy_house_2', 'cozy_house_3')})   # 윤곽을 저마다 다르게 다시 뽑은 것
 PICK.update({n: 's3b_' for n in ('stone_mill_4', 'pig_farm_2', 'pig_farm_3', 'pig_farm_4', 'cozy_house_4')})
 C1 = [f'warehouse_{i}' for i in range(1, 8)] + [f'quarry_{i}' for i in range(1, 5)] + [f'lumber_mill_{i}' for i in range(1, 5)] + [f'house_{i}' for i in range(1, 6)] + ['theater']   # 1장 건물도 저마다 다른 모양
-PICK.update({n: 's4a_' for n in C1}); PICK['warehouse_7'] = 's4b_'; PICK.update({f'quarry_{i}': 's4c_' for i in (2, 3, 4)})
+PICK.update({n: 's4a_' for n in C1}); PICK.update({f'warehouse_{i}': 's5b_' if i in (1, 3, 4) else 's5a_' for i in range(1, 8)}); PICK.update({f'quarry_{i}': 's4c_' for i in (2, 3, 4)})
 def src(n): return Image.open(sorted(glob.glob(OUT + PICK.get(n, 's1_') + n + '/*.png'))[0]).convert('RGBA')
 B = [f'{k}_{l}' for k in ('stone_mill', 'bathhouse', 'cozy_house') for l in (1, 2, 3, 4)] + ['pig_farm_1', 'pig_farm_2', 'pig_farm_3', 'pig_farm_4', 'school', 'altar'] + C1
 O = ['hermit_hut', 'stonehenge_ruin', 'stonehenge']; F = ['raft_ruin', 'raft']; D = ['column', 'idol', 'brazier', 'bloom_tree']

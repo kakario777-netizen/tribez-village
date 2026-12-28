@@ -1781,8 +1781,8 @@ func _near(j: Dictionary, x: int, y: int) -> bool:
 ## 생산 건물 안에서 일하는 자리: [칸 x, 칸 y, 왼쪽 보기, 앞에 놓는 물건, 물건 폭]. 두 번째 일꾼은 다음 자리
 const STATIONS := {
 	"forester": [[1.22, 1.72, false, "deco/chopblock", 23.0], [1.86, 1.12, true, "deco/chopblock", 23.0]],
-	"quarry": [[1.55, 2.4, false, "obstacles/stone", 26.0], [2.0, 2.7, true, "obstacles/stone", 26.0]],
-	"lumber_mill": [[1.75, 2.55, true, "", 0.0], [2.5, 2.3, true, "deco/chopblock", 23.0]],
+	"quarry": [[1.72, 1.95, false, "obstacles/stone", 24.0], [1.3, 2.5, true, "obstacles/stone", 24.0]],
+	"lumber_mill": [[1.3, 2.62, false, "", 0.0], [2.72, 1.8, true, "deco/chopblock", 23.0]],
 	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
 	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
 	"chicken_lair": [[1.0, 1.72, false, "", 0.0], [1.74, 1.06, true, "", 0.0]]}

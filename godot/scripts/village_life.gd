@@ -4,7 +4,7 @@ extends Node2D
 const K := preload("res://scripts/ui_kit.gd")
 ## 연기 나는 자리: 그림 안 위치 (가로 0~1, 위에서부터 0~1), 색, 세기
 const SMOKE := {
-	"hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "nice_hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "house": [0.5, 0.06, Color(1, 1, 1, 0.8), 0.6],
+	"hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "nice_hut": [0.5, 0.04, Color(1, 1, 1, 0.8), 0.6], "house": [0.675, 0.12, Color(1, 1, 1, 0.8), 0.6],
 	"cafeteria": [0.41, 0.05, Color(1, 1, 1, 0.95), 1.0], "cauldron": [0.5, 0.2, Color(1, 0.98, 0.93, 0.9), 0.9], "bonfire": [0.5, 0.12, Color(0.94, 0.92, 0.9, 0.85), 1.0],
 	"shaman_shop": [0.47, 0.76, Color(0.75, 1.0, 0.65, 0.9), 0.8]}
 const GLOW := {"torch": [0.5, 0.28, 0.5], "bonfire": [0.5, 0.55, 1.5], "cauldron": [0.5, 0.75, 1.0], "shaman_shop": [0.47, 0.85, 0.7]}

@@ -443,6 +443,9 @@ func _economy() -> void:
 		if b["state"] != "idle" or int(b["level"]) < 1 or (keep.has(b["type"]) and not (b["type"] == "lumber_mill" and short.has("lumber")) and not (b["type"] == "stone_mill" and short.has("cut_stone"))):
 			continue
 		for d in Data.building_defs[b["type"]]["deals"]:
+			# 퀘스트에 모자란 음식·돌을 먹는 거래는 안 함 (그 거래로 만드는 것도 모자랄 때는 빼고)
+			if d["cost"].keys().any(func(k): return low.has(k) and k != "gold") and not d["reward"].keys().any(func(k): return short.has(k)):
+				continue
 			if Game.deal_block(b, d) == "":
 				jobs.append([_score(d["reward"], want) / max(60.0, float(d["time"])) * 600.0, "deal", b, d])
 	for o in Game.obstacles.values():

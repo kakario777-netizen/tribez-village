@@ -1,0 +1,26 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://bri62uip6no78"
+path="res://.godot/imported/ground_a.png-5175514c0570c51ae455b6cf9fab5ac8.ctexarray"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://assets/bake/snow/ground_a.png"
+dest_files=["res://.godot/imported/ground_a.png-5175514c0570c51ae455b6cf9fab5ac8.ctexarray"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=4
+slices/vertical=1

@@ -8,7 +8,7 @@
  "islands": [
   {
    "id": "ancients",
-   "name": "고대인의 섬",
+   "name": "옛사람의 섬",
    "nameEn": "Island of the Ancients",
    "implemented": true,
    "map": "map_ancients.txt",
@@ -16,49 +16,49 @@
   },
   {
    "id": "marble_fjord",
-   "name": "대리석 피오르",
+   "name": "하얀 피오르",
    "nameEn": "Marble Fjord",
    "implemented": false
   },
   {
    "id": "mystery_shore",
-   "name": "신비의 해안",
+   "name": "안개 해안",
    "nameEn": "Mystery Shore",
    "implemented": false
   },
   {
    "id": "ancestors_atoll",
-   "name": "조상의 환초",
+   "name": "산호고리 섬",
    "nameEn": "Ancestors' Atoll",
    "implemented": false
   },
   {
    "id": "murlod_island",
-   "name": "머로드 섬",
+   "name": "머로드 나라",
    "nameEn": "Murlod Island",
    "implemented": false
   },
   {
    "id": "alien_shore",
-   "name": "외계인 해안",
+   "name": "별똥별 해안",
    "nameEn": "Alien Shore",
    "implemented": false
   },
   {
    "id": "piedmont_lands",
-   "name": "산기슭 땅",
+   "name": "구름산 기슭",
    "nameEn": "Piedmont Lands",
    "implemented": false
   },
   {
    "id": "farmers_bay",
-   "name": "농부의 만",
+   "name": "황금들 만",
    "nameEn": "Farmer's Bay",
    "implemented": false
   },
   {
    "id": "fishermans_cove",
-   "name": "어부의 만",
+   "name": "갈매기 만",
    "nameEn": "Fisherman's Cove",
    "implemented": false
   }

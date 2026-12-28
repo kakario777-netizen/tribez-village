@@ -76,7 +76,7 @@ CX, CY = 93, 34                             # 김이 나는 동굴
 for b in range(CY - 2, CY + 5):
     for a in range(CX - 2, CX + 5):
         if land[b, a]: G[b, a] = ','
-MR = [at(-10, 58), at(-16, 62), at(2, 58), at(6, 50)]     # 하얀 돌산: 대리석 돌더미 (2x2)
+MR = [at(-10, 58), at(-16, 62), at(2, 60), at(6, 50)]     # 하얀 돌산: 대리석 돌더미 (2x2)
 for X, Y in MR:
     for b in range(Y - 1, Y + 3):
         for a in range(X - 1, X + 3):

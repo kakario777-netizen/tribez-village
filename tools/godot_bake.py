@@ -7,19 +7,21 @@
 - godot/assets/bake/overview_trees.png  멀리 볼 때 쓰는 숲 전체 미니 그림 (1/8)
 python3 tools/godot_bake.py
 """
-import json, math, os, random
+import json, math, os, random, sys
 from collections import deque
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+SUF = sys.argv[1] if len(sys.argv) > 1 else 'ancients'      # 섬 (ancients | snow)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 G = os.path.join(ROOT, 'godot')
 SPR = os.path.join(G, 'assets/sprites')
-BAKE = os.path.join(G, 'assets/bake'); os.makedirs(BAKE, exist_ok=True)
+SPR2 = os.path.join(G, 'assets/sprites2d/snow')
+BAKE = os.path.join(G, 'assets/bake' + ('' if SUF == 'ancients' else '/' + SUF)); os.makedirs(BAKE, exist_ok=True)
 DATA = os.path.join(G, 'data')
 
-MAP = [l.rstrip('\n') for l in open(os.path.join(DATA, 'map_ancients.txt'), encoding='utf-8') if l.strip()]
+MAP = [l.rstrip('\n') for l in open(os.path.join(DATA, f'map_{SUF}.txt'), encoding='utf-8') if l.strip()]
 N = len(MAP)
 TW, TH, OX, OY = 64, 32, N * 32, 70
 T = np.array([list(r.ljust(N, '~')[:N]) for r in MAP])
@@ -62,7 +64,7 @@ Image.fromarray((nz * 255).astype(np.uint8), 'L').save(os.path.join(BAKE, 'noise
 
 # ---------------- 시작 건물·장애물·숲 ----------------
 islands = json.load(open(os.path.join(DATA, 'islands.json'), encoding='utf-8'))
-TERR = json.load(open(os.path.join(DATA, 'territories_ancients.json'), encoding='utf-8'))
+TERR = json.load(open(os.path.join(DATA, f'territories_{SUF}.json'), encoding='utf-8'))
 sa = TERR['startArea']
 if isinstance(sa, dict):
     X0, Y0, X1, Y1 = sa['x0'], sa['y0'], sa['x1'], sa['y1']
@@ -74,13 +76,14 @@ OSIZE = {o['id']: tuple(o.get('size', [1, 1])) for o in OBS}
 
 
 def buildable(c): return c in ',*f'
-def in_start(x, y): return X0 <= x < X1 and Y0 <= y < Y1
+SF = TERR['startFrame']
+def in_start(x, y): return X0 <= x < X1 and Y0 <= y < Y1 if SUF == 'ancients' else SF[0] <= x - y < SF[2] and SF[1] <= x + y < SF[3]
 
 
 used = np.zeros((N, N), bool)
 obstacles = []
 uid = 1
-LAYOUT = os.path.join(DATA, 'start_layout_ancients.json')
+LAYOUT = os.path.join(DATA, f'start_layout_{SUF}.json')
 BSIZE = {b['id']: b.get('size', [2, 2])[0] for b in json.load(open(os.path.join(DATA, 'buildings.json'), encoding='utf-8'))}
 
 
@@ -102,7 +105,7 @@ if os.path.exists(LAYOUT):
         used[by_:by_ + s, bx_:bx_ + s] = True
     for t, x, y, u in L['obstacles']:
         if try_place(t, x, y, True):
-            obstacles.append([t, x, y, u]); uid = max(uid, u + 1)
+            obstacles.append([t, x, y, u]); uid = max(uid, u + 1) if SUF == 'ancients' else uid
         else:
             print('WARN 시작 물건 자리 겹침/못 지음:', t, x, y)
     for t, x, y, u in L.get('extra', []):
@@ -136,6 +139,7 @@ for y in range(N):
         u = 1_000_000 + k; k += 1
         if roll >= p: continue
         t = 'big_tree' if rr < 0.03 else 'stone' if rr < 0.06 else 'bush' if rr < 0.12 else 'berry_bush' if rr < 0.14 else 'apple_tree' if rr < 0.17 else 'tree'
+        if SUF == 'snow' and rr > 0.17: t = 'big_snowdrift' if rr < 0.2 else 'snowdrift' if rr < 0.27 else t
         if try_place(t, x, y, False):
             obstacles.append([t, x, y, u])
 
@@ -159,7 +163,7 @@ gk = 0
 for y in range(N):
     for x in range(N):
         c = T[y, x]
-        if c not in ',*' or used[y, x]:
+        if SUF != 'ancients' or c not in ',*' or used[y, x]:
             continue
         lz = vnoise(x * 0.17 + 3.3, y * 0.17, 21) * 0.7 + vnoise(x * 0.5, y * 0.5, 22) * 0.3
         inside = in_start(x, y)
@@ -175,7 +179,7 @@ for y in range(N):
             else:
                 obstacles.append(['grass', x, y, 2_000_000 + gk]); gk += 1
 json.dump({'buildings': [b[:4] for b in buildings], 'obstacles': obstacles, 'start': [X0, Y0, X1, Y1]},
-          open(os.path.join(DATA, 'objects_ancients.json'), 'w'), separators=(',', ':'))
+          open(os.path.join(DATA, f'objects_{SUF}.json'), 'w'), separators=(',', ':'))
 print('objects', len(obstacles), 'grass', gk)
 
 SIZES = {}
@@ -233,7 +237,8 @@ for y in range(N):
             add(name, bx(x + ox, y + oy), by(x + ox, y + oy) + 3.5, w)
 for v in decals.values():
     v.sort(key=lambda e: e[1])
-json.dump(decals, open(os.path.join(DATA, 'decals_ancients.json'), 'w'), separators=(',', ':'))
+if SUF != 'ancients': decals = {}      # 옛 바닥 장식은 안 씀
+json.dump(decals, open(os.path.join(DATA, f'decals_{SUF}.json'), 'w'), separators=(',', ':'))
 print('decals', sum(len(v) for v in decals.values()))
 
 # ---------------- 구름 ----------------
@@ -243,12 +248,15 @@ clouds = []
 for _ in range(min(70, len(cand))):
     yy, xx = cand[cr.randrange(len(cand))]
     clouds.append([float(xx) + 0.5, float(yy) + 0.5, round(1.2 + cr.random() * 1.6, 2)])
-json.dump(clouds, open(os.path.join(DATA, 'clouds_ancients.json'), 'w'))
+json.dump(clouds, open(os.path.join(DATA, f'clouds_{SUF}.json'), 'w'))
 
 # ---------------- 멀리보기 숲 그림 (1/8) ----------------
 OVS = 0.125
 W, H = int(N * TW * OVS), int((N * TH + OY + 30) * OVS)
 ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+def _op(n):
+    p = os.path.join(SPR2, n + '.png')
+    return p if SUF == 'snow' and os.path.exists(p) else os.path.join(SPR, 'obstacles', n + '.png')
 cache = {}
 vars_ = {}
 def obstacle_sprite(t, u):
@@ -261,7 +269,7 @@ for t, x, y, u in sorted(obstacles, key=lambda o: o[1] + o[2]):
     name = obstacle_sprite(t, u)
     fw = (w_ + h_) * 32 * 1.1
     if name not in cache:
-        im = Image.open(os.path.join(SPR, 'obstacles', name + '.png')).convert('RGBA')
+        im = Image.open(_op(name)).convert('RGBA')
         tw = max(1, int(round(fw * OVS))); th = max(1, int(round(fw * OVS * im.height / im.width)))
         cache[name] = im.resize((tw, th), Image.LANCZOS)
     sp = cache[name]

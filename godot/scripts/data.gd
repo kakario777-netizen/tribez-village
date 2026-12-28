@@ -110,11 +110,6 @@ func _norm_building(b: Dictionary) -> Dictionary:
 
 
 func load_all() -> void:
-	var txt := FileAccess.get_file_as_string("res://data/map_ancients.txt")
-	map_rows = txt.strip_edges().split("\n")
-	n = map_rows.size()
-	ox = n * 32.0
-
 	var rs: Variant = read_json("res://data/resources.json")
 	if rs is Array:
 		for r in rs:
@@ -165,6 +160,7 @@ func load_all() -> void:
 				"giver": str(q.get("giver", "aurora")), "desc": str(q.get("desc", "")),
 				"minLevel": int(q.get("minLevel", 0)),
 				"talk": q.get("talk", []), "talkDone": q.get("talkDone", [])}      # 이야기 장면
+			if q.has("island"): e["island"] = str(q["island"])
 			if q.has("chapter"): e["chapter"] = str(q["chapter"])
 			quests.append(e)
 			quest_by_id[e["id"]] = e
@@ -184,7 +180,32 @@ func load_all() -> void:
 	if isl is Dictionary:
 		start_res = res(isl.get("start", {}))
 		islands = isl.get("islands", [])
-	var td: Variant = read_json("res://data/territories_ancients.json")
+	load_island(HOME)
+
+
+const HOME := "ancients"
+var island := HOME                 # 지금 보고 있는 섬
+var snowy := false                 # 눈 덮인 섬 (그림을 sprites2d/snow 에서 먼저 찾음)
+
+
+func island_info(id: String) -> Dictionary:
+	for e in islands:
+		if str(e.get("id", "")) == id:
+			return e
+	return {}
+
+
+## 섬 하나의 지도·영토·배치를 읽음 (다른 섬으로 건너갈 때마다 다시)
+func load_island(id: String) -> void:
+	var info := island_info(id)
+	island = id
+	snowy = bool(info.get("snow", false))
+	var f0 := str(info.get("file", HOME))
+	map_rows = FileAccess.get_file_as_string("res://data/map_%s.txt" % f0).strip_edges().split("\n")
+	n = map_rows.size()
+	ox = n * 32.0
+	territories = []; objects = {}; decals = {}; clouds = []; _area_tiles = {}
+	var td: Variant = read_json("res://data/territories_%s.json" % f0)
 	if td is Dictionary:
 		for t in td.get("territories", []):
 			var a: Array = t.get("area", [0, 0, 0, 0])
@@ -196,13 +217,13 @@ func load_all() -> void:
 		var f: Array = td.get("startFrame", [0, 0, 0, 0])
 		start_frame = Rect2i(int(f[0]), int(f[1]), int(f[2]) - int(f[0]), int(f[3]) - int(f[1]))
 
-	var ob: Variant = read_json("res://data/objects_ancients.json")
+	var ob: Variant = read_json("res://data/objects_%s.json" % f0)
 	if ob is Dictionary:
 		objects = ob
-	var dc: Variant = read_json("res://data/decals_ancients.json")
+	var dc: Variant = read_json("res://data/decals_%s.json" % f0)
 	if dc is Dictionary:
 		decals = dc
-	var cl: Variant = read_json("res://data/clouds_ancients.json")
+	var cl: Variant = read_json("res://data/clouds_%s.json" % f0)
 	if cl is Array:
 		clouds = cl
 	if objects.has("start"):

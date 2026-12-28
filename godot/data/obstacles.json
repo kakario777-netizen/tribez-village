@@ -529,6 +529,43 @@
    "needQuest": "q_depart",
    "note": "아직 떠날 준비가 안 됐어요",
    "implemented": true
+  },
+  {
+   "id": "snowdrift",
+   "name": "눈더미",
+   "emoji": "",
+   "size": [
+    1,
+    1
+   ],
+   "action": "치우기",
+   "time": "0:20",
+   "cost": {},
+   "workers": 1,
+   "reward": {
+    "xp": 5
+   },
+   "est": true
+  },
+  {
+   "id": "big_snowdrift",
+   "name": "큰 눈더미",
+   "emoji": "",
+   "size": [
+    2,
+    2
+   ],
+   "action": "치우기",
+   "time": "2:00",
+   "cost": {
+    "food": 5
+   },
+   "workers": 2,
+   "reward": {
+    "xp": 25,
+    "stone": 2
+   },
+   "est": true
   }
  ]
 }

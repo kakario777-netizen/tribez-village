@@ -12,13 +12,21 @@
    "nameEn": "Island of the Ancients",
    "implemented": true,
    "map": "map_ancients.txt",
-   "territoriesFile": "territories_ancients.json"
+   "territoriesFile": "territories_ancients.json",
+   "file": "ancients"
   },
   {
    "id": "marble_fjord",
    "name": "눈꽃 섬",
    "nameEn": "Marble Fjord",
-   "implemented": false
+   "implemented": true,
+   "file": "snow",
+   "snow": true,
+   "after": "q_depart",
+   "startRes": {
+    "food": 80,
+    "wood": 60
+   }
   },
   {
    "id": "mystery_shore",

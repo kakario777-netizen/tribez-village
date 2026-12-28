@@ -22,7 +22,18 @@ func _ready() -> void:
 					_warm.append(full)
 
 
+## 눈 섬에서는 같은 이름의 눈 덮인 그림을 먼저 씀
+const SNOW_DIRS := ["buildings", "obstacles", "deco", "terrain"]
+
+
 func tex(path: String) -> Texture2D:
+	if Data.snowy and path.get_slice("/", 0) in SNOW_DIRS:
+		var sp := "snow/" + path.get_file()
+		if not _cache.has(sp):
+			var sf := "res://assets/sprites2d/%s.png" % sp
+			_cache[sp] = load(sf) if ResourceLoader.exists(sf) else null
+		if _cache[sp] != null:
+			return _cache[sp]
 	if _cache.has(path):
 		return _cache[path]
 	var full := "res://assets/sprites2d/%s.png" % path          # 2D 개편 그림 먼저
@@ -38,6 +49,11 @@ func tex(path: String) -> Texture2D:
 		t = load(full) as Texture2D
 	_cache[path] = t
 	return t
+
+
+## 눈 덮인 건물 그림이 있는지
+func snow_ready(id: String, level: int) -> bool:
+	return ResourceLoader.exists("res://assets/sprites2d/snow/%s_%d.png" % [id, level]) or (level == 1 and ResourceLoader.exists("res://assets/sprites2d/snow/%s.png" % id))
 
 
 func building(id: String, level: int, constructing: bool = false) -> Texture2D:
@@ -61,9 +77,10 @@ func split(t: Texture2D) -> Array:
 	var k := t.resource_path
 	if not _split.has(k):
 		var n := k.get_file()
-		var b := "res://assets/sprites2d/body/" + n
-		var ok := (k.contains("/buildings/") or k.contains("/obstacles/")) and ResourceLoader.exists(b)
-		_split[k] = [load(b), load("res://assets/sprites2d/floor/" + n)] if ok else [t, null]
+		var root := "res://assets/sprites2d/" + ("snow/" if k.contains("/snow/") else "")
+		var b := root + "body/" + n
+		var ok := (k.contains("/buildings/") or k.contains("/obstacles/") or k.contains("/snow/")) and ResourceLoader.exists(b)
+		_split[k] = [load(b), load(root + "floor/" + n)] if ok else [t, null]
 	return _split[k]
 
 

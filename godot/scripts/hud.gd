@@ -971,6 +971,9 @@ func on_building_tap(b: Dictionary) -> void:
 
 func on_obstacle_tap(o: Dictionary) -> void:
 	var d := Game.odef(o)
+	if o["type"] == "raft" and Game.island_open("marble_fjord"):
+		island_dialog()
+		return
 	if not Game.is_unlocked(int(o["x"]), int(o["y"])):
 		expansion_dialog(Game.territory_at(int(o["x"]), int(o["y"])))
 		return
@@ -1560,7 +1563,7 @@ func open_store(tab: String) -> void:
 	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var list: Array = []
 	for d in Data.buildings:
-		if d["category"] == tab and d["buildable"]:
+		if d["category"] == tab and d["buildable"] and Game.island_has(d):
 			list.append(d)
 	if list.size() > 1:   # 몇 픽셀 차이로 끝 카드가 잘리면 사이를 좁혀 다 보이게
 		var room := (root.get_viewport().get_visible_rect().size.x - 52.0 - 238.0 * list.size()) / (list.size() - 1)
@@ -1982,7 +1985,7 @@ func ending_dialog() -> void:
 	for b in Game.buildings:
 		if Game.bdef(b)["category"] != "decor" and int(b["level"]) >= 1: homes += 1
 	for t in [["함께한 주민 %d명 · 세운 건물 %d채 · 이룬 이야기 %d개" % [Game.population(), homes, Game.done_quests.size()], 22, K.INK_DARK],
-			["다음 섬이 열릴 때까지 마을에서 계속 놀 수 있어요", 20, K.INK]]:
+			["뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
 		var l := K.label(t[0], t[1], t[2], true)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(l)
@@ -2019,7 +2022,7 @@ func level_up_dialog(lv: int) -> void:
 	var opened := K.hbox(18)
 	opened.alignment = BoxContainer.ALIGNMENT_CENTER
 	for d in Data.buildings:
-		if int(d["reqLevel"]) == lv and d["buildable"] and d["implemented"]:
+		if int(d["reqLevel"]) == lv and d["buildable"] and d["implemented"] and Game.island_has(d):
 			var bx := K.vbox(0)
 			var bt := Spr.building(d["id"], 1)
 			if bt != null:
@@ -2238,8 +2241,10 @@ func island_dialog() -> void:
 	g.add_theme_constant_override("h_separation", 14)
 	g.add_theme_constant_override("v_separation", 12)
 	for isl in Data.islands:
-		var here: bool = isl.get("id", "") == "ancients"
-		var b := _action(str(isl.get("name", "")), "" if isl.get("implemented", false) else "준비 중", "teal" if here else "gray", close_dialog)
+		var id := str(isl.get("id", ""))
+		var here: bool = id == Data.island
+		var why := "" if here or Game.island_open(id) else ("뗏목을 띄우면 갈 수 있어요" if isl.get("implemented", false) else "준비 중")
+		var b := _action(str(isl.get("name", "")), why, "teal" if here else "green", close_dialog if here else _seq(close_dialog, func(): island.sail(id)))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 54)
 		g.add_child(b)

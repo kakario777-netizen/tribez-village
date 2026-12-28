@@ -57,6 +57,66 @@ func _ready() -> void:
 		new_game()
 
 
+# ================================================================ 섬 오가기
+## 금화·레벨·가방·업적·끝낸 퀘스트·시계는 모든 섬이 같이 쓰고, 자원·건물·주민·땅은 섬마다 따로.
+## 시계가 하나라서 떠나 있는 섬의 일도 계속 흘러가고, 돌아오면 다 돼 있음
+var other_islands := {}            # 섬 id → 떠날 때 모습
+
+
+func island_open(id: String) -> bool:
+	var info := Data.island_info(id)
+	if not bool(info.get("implemented", false)):
+		return false
+	var a := str(info.get("after", ""))
+	return a == "" or a in done_quests
+
+
+## 이 섬에서 지을 수 있는 건물인지 (눈 섬: 텃밭 없음, 눈 덮인 그림이 있는 건물과 장식만)
+func island_has(def: Dictionary) -> bool:
+	return not Data.snowy or def["category"] == "decor" or Spr.snow_ready(def["id"], 1)
+
+
+func quest_here(q: Dictionary) -> bool:
+	return str(q.get("island", Data.HOME)) == Data.island
+
+
+func go_island(id: String) -> bool:
+	if id == Data.island or not island_open(id):
+		return false
+	other_islands[Data.island] = _island_state().duplicate(true)
+	Data.load_island(id)
+	if other_islands.has(id):
+		var d: Dictionary = other_islands[id]
+		other_islands.erase(id)
+		_apply_island(d)
+	else:
+		_fresh_island()
+	refresh_quests()
+	save_game()
+	return true
+
+
+## 처음 밟는 섬: 처음 놓인 건물·나무와 배에 실어 온 자원으로 시작
+func _fresh_island() -> void:
+	buildings.clear(); obstacles.clear(); areas.clear(); _b_by_uid.clear(); explore = {}
+	active_quests.clear(); quest_order.clear()
+	var r: Dictionary = Data.start_res if Data.island == Data.HOME else Data.res(Data.island_info(Data.island).get("startRes", {}))
+	food = int(r.get("food", 80)); wood = int(r.get("wood", 0))
+	stone = 0; lumber = 0; cut_stone = 0
+	areas.append(Data.start_frame)
+	for b in Data.objects.get("buildings", []):
+		var nb := _new_building(str(b[0]), int(b[1]), int(b[2]))
+		nb["level"] = int(b[3])
+		buildings.append(nb)
+	for o in Data.objects.get("obstacles", []):
+		if str(o[0]) in REMOVED_OBSTACLES:
+			continue
+		obstacles[int(o[3])] = _new_obstacle(int(o[3]), str(o[0]), int(o[1]), int(o[2]))
+	npc_home = Vector2(-1, -1); _cleared_key = -1
+	_rebuild_grid()
+	_starter_decor()
+
+
 # ================================================================ 계산 값
 func bdef(b: Dictionary) -> Dictionary:
 	return Data.building_defs[b["type"]]
@@ -153,27 +213,16 @@ func max_count(def: Dictionary) -> int:
 
 # ================================================================ 새 게임 / 숲
 func new_game() -> void:
-	buildings.clear(); obstacles.clear(); areas.clear(); _b_by_uid.clear(); explore = {}
-	active_quests.clear(); quest_order.clear(); done_quests.clear(); seen_quests.clear()
+	other_islands = {}
+	if Data.island != Data.HOME:
+		Data.load_island(Data.HOME)
+	done_quests.clear(); seen_quests.clear()
 	clock = 0.0
 	gold = int(Data.start_res.get("gold", 800))
-	food = int(Data.start_res.get("food", 80))
-	wood = int(Data.start_res.get("wood", 0))
-	stone = 0; lumber = 0; cut_stone = 0; murlod_at = 0.0; stats = {}; claimed = {}; bag = {}
+	murlod_at = 0.0; stats = {}; claimed = {}; bag = {}
 	xp = 0; level = 1
 	next_uid = 1000
-	areas.append(Data.start_frame)
-	for b in Data.objects.get("buildings", []):
-		var nb := _new_building(str(b[0]), int(b[1]), int(b[2]))
-		nb["level"] = int(b[3])
-		buildings.append(nb)
-	for o in Data.objects.get("obstacles", []):
-		if str(o[0]) in REMOVED_OBSTACLES:
-			continue
-		obstacles[int(o[3])] = _new_obstacle(int(o[3]), str(o[0]), int(o[1]), int(o[2]))
-	npc_home = Vector2(-1, -1); _cleared_key = -1
-	_rebuild_grid()
-	_starter_decor()
+	_fresh_island()
 	refresh_quests()
 	world_reset.emit()
 
@@ -499,6 +548,7 @@ func job_by_uid(uid: int) -> Dictionary:
 func build_block(def: Dictionary) -> String:
 	if not def["implemented"]: return "아직 준비 중이에요"
 	if not def["buildable"]: return "건설 불가"
+	if not island_has(def): return "이 섬에는 지을 수 없어요"
 	if level < int(def["reqLevel"]): return "레벨 %d 필요" % int(def["reqLevel"])
 	if main_level() < int(def["reqMain"]): return "본관 %d레벨 필요" % int(def["reqMain"])
 	if def["reqQuest"] != "" and not (def["reqQuest"] in done_quests):
@@ -615,6 +665,7 @@ func _starter_decor() -> void:
 	for c in spots:
 		if want.is_empty():
 			break
+		if Data.snowy and want[0] == "small_bed": want.pop_front()      # 눈밭엔 꽃밭 없음
 		var far := true
 		for u in used:
 			far = far and Vector2(u).distance_to(Vector2(c)) >= 4.5
@@ -633,6 +684,7 @@ func upgrade_block(b: Dictionary) -> String:
 	if b["state"] != "idle": return "작업 중"
 	var lv := int(b["level"])
 	if lv >= def["levels"].size(): return "최대 레벨"
+	if Data.snowy and lv >= 1 and def["category"] != "decor" and not Spr.snow_ready(def["id"], lv + 1): return "이 섬에서는 아직 올릴 수 없어요"
 	var l: Dictionary = def["levels"][lv]
 	if int(l["reqLevel"]) > 0 and level < int(l["reqLevel"]): return "레벨 %d 필요" % int(l["reqLevel"])
 	var hr = l["reqHouse"]
@@ -753,7 +805,6 @@ func obstacle_block(o: Dictionary) -> String:
 	if o["state"] == "regrow": return "%s 다시 할 수 있어요 (%s)" % [d["name"], Data.fmt_time(float(o["jobEnd"]) - clock)]
 	if d["needQuest"] != "" and not quest_seen(d["needQuest"]):
 		return d["note"] if d["note"] != "" else "아직 할 수 없어요"
-	if o["type"] == "raft" and "q_depart" in done_quests: return "다음 섬은 아직 준비 중이에요"
 	if o["type"] == "murlod" and has_chicken():
 		return ""
 	if free_workers() < int(d["workers"]): return "쉬는 일꾼 %d명 필요" % int(d["workers"])
@@ -1229,7 +1280,7 @@ func refresh_quests() -> void:
 		for a in q["after"]:
 			if not (str(a) in done_quests):
 				ok = false
-		if ok:
+		if ok and quest_here(q):
 			var arr: Array = []
 			arr.resize(q["steps"].size()); arr.fill(0)
 			active_quests[id] = arr
@@ -1243,10 +1294,7 @@ func refresh_quests() -> void:
 
 
 # ================================================================ 저장 / 불러오기
-func save_game() -> void:
-	var bl: Array = []
-	for b in buildings:
-		bl.append(b)
+func _island_state() -> Dictionary:
 	var ol: Array = []
 	for o in obstacles.values():
 		if is_unlocked(int(o["x"]), int(o["y"])):
@@ -1259,10 +1307,16 @@ func save_game() -> void:
 	for qid in quest_order:
 		if active_quests.has(qid):
 			aq[qid] = active_quests[qid]
-	var o := {"v": SAVE_VERSION, "gold": gold, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone, "bag": bag, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
-		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
-		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
-		"maxZoom": allow_max_zoom, "explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true}
+	return {"food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone,
+		"areas": ar, "buildings": buildings.duplicate(), "obstacles": ol, "active": aq, "order": quest_order,
+		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true}
+
+
+func save_game() -> void:
+	var o := _island_state()
+	o.merge({"v": SAVE_VERSION, "island": Data.island, "others": other_islands, "gold": gold, "bag": bag, "stats": stats, "claimed": claimed,
+		"murlodAt": murlod_at, "xp": xp, "level": level, "clock": clock, "speed": speed, "nextUid": next_uid,
+		"done": done_quests, "seen": seen_quests, "maxZoom": allow_max_zoom})
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(o))
@@ -1274,10 +1328,31 @@ func load_game() -> bool:
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if not (d is Dictionary) or int(d.get("v", 0)) != SAVE_VERSION:
 		return false
-	gold = int(d["gold"]); food = int(d["food"]); wood = int(d["wood"])
-	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); cut_stone = int(d.get("cutStone", 0)); bag = d.get("bag", {}); murlod_at = float(d.get("murlodAt", 0.0))
+	var isl := str(d.get("island", Data.HOME))
+	if Data.island_info(isl).is_empty():
+		return false
+	if isl != Data.island:
+		Data.load_island(isl)
+	other_islands = d.get("others", {}) if d.get("others", {}) is Dictionary else {}
+	gold = int(d["gold"]); bag = d.get("bag", {}); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
-	next_uid = int(d["nextUid"])
+	next_uid = int(d["nextUid"]); allow_max_zoom = bool(d.get("maxZoom", false))
+	done_quests = []
+	for q in d.get("done", []):
+		done_quests.append(str(q))
+	seen_quests = []
+	for q in d.get("seen", []):
+		seen_quests.append(str(q))
+	_apply_island(d)
+	_load_stats(d)
+	refresh_quests()
+	return true
+
+
+## 저장된 섬 하나를 지금 섬으로 펼침
+func _apply_island(d: Dictionary) -> void:
+	food = int(d["food"]); wood = int(d["wood"])
+	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); cut_stone = int(d.get("cutStone", 0))
 	areas.clear()
 	areas.append(Data.start_frame)
 	var old_boxes: Array = []        # 예전 저장: 영토가 화면에서 마름모이던 때의 칸 네모
@@ -1312,7 +1387,6 @@ func load_game() -> bool:
 		obstacles[int(ob["uid"])] = ob
 	_add_scenery(old_boxes)
 	_place_story()
-	allow_max_zoom = bool(d.get("maxZoom", false))
 	var nh: Array = d.get("npcHome", [-1, -1])
 	npc_home = Vector2(float(nh[0]), float(nh[1]))
 	explore = d.get("explore", {}) if d.get("explore", {}) is Dictionary else {}
@@ -1331,21 +1405,12 @@ func load_game() -> bool:
 				arr.append(int(src[i]) if i < src.size() else 0)
 			active_quests[k] = arr
 			quest_order.append(k)
-	done_quests = []
-	for q in d.get("done", []):
-		done_quests.append(str(q))
-	seen_quests = []
-	for q in d.get("seen", []):
-		seen_quests.append(str(q))
-	_load_stats(d)
 	_cleared_key = -1
 	_rebuild_grid()
 	if not old_boxes.is_empty():
 		_move_inside()
 	if not d.has("decor2"):          # 예전 저장: 배경에 그려져 있던 횃불·의자를 진짜 장식으로 몇 개만
 		_starter_decor()
-	refresh_quests()
-	return true
 
 
 # ================================================================ 업적 (원작 숫자·보상)

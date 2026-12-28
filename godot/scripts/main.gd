@@ -144,6 +144,24 @@ func _notification(what: int) -> void:
 
 
 # ================================================================ 바닥
+func _bake(k: String) -> String:       # 섬마다 미리 구운 바닥 자료
+	return "res://assets/bake/%s%s.png" % ["snow/" if Data.snowy else "", k]
+
+
+## 배를 타고 다른 섬으로: 화면을 덮고 섬을 바꾼 뒤 화면 전체를 새로 만듦
+func sail(id: String) -> void:
+	var cl := CanvasLayer.new(); cl.layer = 100
+	var c := ColorRect.new(); c.color = Color(0.09, 0.3, 0.42, 0.0); c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.add_child(c); add_child(cl)
+	var tw := create_tween()
+	tw.tween_property(c, "color:a", 1.0, 0.45)
+	await tw.finished
+	if Game.go_island(id):
+		get_tree().reload_current_scene()
+	else:
+		cl.queue_free()
+
+
 func _build_terrain() -> void:
 	terrain = Polygon2D.new()
 	var w := Data.n * Data.TW
@@ -154,9 +172,9 @@ func _build_terrain() -> void:
 	terrain_mat.shader = load("res://shaders/terrain.gdshader")
 	for k in ["splat_a", "splat_b", "splat_c", "noise"]:
 		var pname: String = "tex_noise" if k == "noise" else k
-		terrain_mat.set_shader_parameter(pname, load("res://assets/bake/%s.png" % k))
+		terrain_mat.set_shader_parameter(pname, load(_bake(k)))
 	for k in ["ground_a", "ground_b"]:
-		terrain_mat.set_shader_parameter(k, load("res://assets/bake/%s.png" % k))
+		terrain_mat.set_shader_parameter(k, load(_bake(k)))
 	terrain_mat.set_shader_parameter("map_n", float(Data.n))
 	terrain_mat.set_shader_parameter("ox", Data.ox)
 	terrain_mat.set_shader_parameter("oy", Data.oy)
@@ -283,6 +301,8 @@ func _build_decals() -> void:
 
 ## 빈 땅 꾸미기: 들꽃·버섯을 3칸(숲은 4칸)에 하나꼴로 띄엄띄엄 (뭉쳐 피면 어수선함)
 func _scatter_flora(quad: Mesh) -> void:
+	if Data.snowy:
+		return
 	var kinds := [["deco/flowers_1", 0.44], ["deco/flowers_2", 0.44], ["deco/flowers_3", 0.44], ["deco/mushrooms", 0.46]]
 	var pts: Array = [[], [], [], []]
 	for by in Data.n / 3:
@@ -607,6 +627,8 @@ func _hide_plants_behind() -> void:
 
 func _build_lake_plants() -> void:
 	lake_plants.clear()
+	if Data.island != Data.HOME:     # 자리가 1섬 연못에 맞춰져 있음
+		return
 	for q in LAKE_PLANTS:
 		var t := Spr.tex("deco/" + str(q[0]))
 		var fx: float = q[1]; var fy: float = q[2]
@@ -851,7 +873,7 @@ func _make_building(b: Dictionary) -> void:
 
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
 ## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
-const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
+const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "snowdrift": 0.75, "big_snowdrift": 0.8, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
 	"berry_bush": 0.84, "big_stone": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6}
 
 var _used_cache := {}
@@ -1236,7 +1258,7 @@ func _sync_buildings() -> void:
 
 func _build_overview() -> void:
 	overview = Sprite2D.new()
-	overview.texture = load("res://assets/bake/overview_trees.png")
+	overview.texture = load(_bake("overview_trees"))
 	overview.centered = false
 	overview.scale = Vector2(8, 8)
 	overview.visible = false

@@ -5,7 +5,7 @@ from PIL import Image,ImageFilter
 from scipy import ndimage as nd
 S='godot/assets/sprites2d/';H=16
 def load(n):
-    a=Image.open(S+f'buildings/{n}.png').convert('RGBA');w=(a.width+5)//2*2;h=(a.height+H+5)//2*2
+    a=Image.open(S+f'buildings/{n}.png').convert('RGBA');w=(a.width+3)//4*4;h=(a.height+H+3)//4*4
     c=Image.new('RGBA',(w,h));c.alpha_composite(a,((w-a.width)//2,h-a.height));return c,((w-a.width)//2,h-a.height),a.size
 def guide(n):
     c,off,sz=load(n);A=np.array(c).astype(float);al=A[...,3]>60;h,w=al.shape;rng=np.random.default_rng(3)

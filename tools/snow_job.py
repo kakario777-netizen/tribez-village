@@ -47,6 +47,7 @@ def guide(n):
     step=nd.binary_opening(step,np.ones((1,3)))
     if 'music_house' in n:                                   # 나팔은 금빛 그대로 (윗변에만 눈), 북 가죽은 덜 덮음
         horn=nd.binary_dilation((A[...,0]>150)&(A[...,2]<A[...,0]*.55)&(ny<.42),iterations=2);dust&=~horn&(n1>-.2);step&=~horn;ledge&=~horn;small&=~horn
+    if 'zeppelin' in n: up_=ny<.38;dust&=~up_;step&=~up_;ledge&=~up_;small&=~up_;cap&=~up_|(ycol<2)      # 바람 자루·날개 간판은 색 그대로
     m=step|dust|cap&(nd.gaussian_filter(lum,1.5)>60)|small|ledge
     v=np.clip(.90+hp*.05+n2*.03,.72,1)[...,None]
     lo,hi=np.array([158,190,226.]),np.array([255,255,255.])
@@ -61,7 +62,7 @@ def guide(n):
     return Image.fromarray(A.clip(0,255).astype('uint8')),m|sand,c,off,sz
 D={'main':'tribal chief main hall, big longhouse with golden thatched gable roofs and feathers','hut':'small round tribal hut with conical straw roof','nice_hut':'round tribal hut with conical straw roof','ancient_bar':'round tribal bar counter with conical thatched roof','trading_post':'tribal trading post stall with striped awning and gold coin sign',
  'forester':'forester tree house in a big tree trunk','warehouse':'storehouse shaped like one gigantic round orange clay jar','cafeteria':'tribal canteen house','quarry':'open stone quarry with stepped rock cliff','house':'L-shaped log house with red-brown shingle roofs','lumber_mill':'open lumber mill with slanted plank roof and huge round saw blade','stone_mill':'stonecutter workshop, square stone house with stone slab roof','pig_farm':'pig farm with barrel shaped shingle shelter and pink pigs in a pen','shaman_shop':'purple teepee shaman shop with skull and green cauldron','bathhouse':'bathhouse with turquoise dome roof and steaming hot spring pool','cozy_house':'purple mushroom house','school':'A-frame school with steep blue shingle roof','altar':'round stone wedding altar with flower arch and red heart','theater':'seashell shaped stage theater with totem poles','chicken_lair':'giant chicken nest with a big egg','cauldron':'stone age cooking cauldron'}
-D['zeppelin_harbor']='airship harbor, tall wooden plank platform with a round red and cream landing ring, wooden stairs, tall mast with striped windsock, big rope winch drum, wooden crates'
+D['zeppelin_harbor']='airship harbor, tall wooden plank platform with a round red and cream landing ring, wooden stairs, tall mast with a red and white striped cloth windsock, big rope winch drum, wooden crates'
 D2=('musician house shaped like one gigantic tribal hand drum with orange body and cream lacing ropes, puffed cream leather drum skin roof with red and teal rings, shiny golden brass horn chimney, wooden harp, small red drum','burnt down ruined round wooden house with charred black broken jagged plank walls and fallen beams, ash')
 D.update({'tree':'round leafy tree with a brown trunk','big_tree':'huge old leafy tree','bush':'round leafy bush','berry_bush':'leafy bush with red berries','berry_bush_empty':'leafy bush','stone':'pile of beige rocks','big_stone':'pile of big beige boulders','huge_stone':'huge pile of beige boulders','stump':'tree stump','cave':'rocky mountain cave entrance','boulder':'pile of beige rocks','crag':'big beige rocky crag','bench':'wooden bench','music_house':D2[0],'music_ruin':D2[1]})
 def key(n):

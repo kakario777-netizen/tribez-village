@@ -12,7 +12,7 @@ for q in ('','body/','floor/'): os.makedirs(D+q,exist_ok=True)
 def one(p): return Image.open(sorted(glob.glob(f'pixellab/out/{p}/*.png'))[0]).convert('RGBA')
 def clean(a):      # 떨어져 나온 점 지움
     q=np.array(a);L,k=nd.label(q[...,3]>0,np.ones((3,3)));z=nd.sum(q[...,3]>0,L,range(k+1));q[np.isin(L,np.where(z<60)[0])&(L>0)]=0;return Image.fromarray(q)
-for p in sorted(glob.glob('pixellab/out/w4_*_380')+glob.glob('pixellab/out/w5_*_380')+glob.glob('pixellab/out/w8_*_380')+glob.glob('pixellab/out/wb_*_300')):
+for p in sorted(glob.glob('pixellab/out/w4_*_380')+glob.glob('pixellab/out/w5_*_380')+glob.glob('pixellab/out/w8_*_380')+glob.glob('pixellab/out/wb_*_300')+glob.glob('pixellab/out/wd_*_380')):
     ver,n=os.path.basename(p)[:3],os.path.basename(p)[3:-4]
     if ver=='w4_' and n=='cauldron': continue
     key=n.replace('-','/');b=n.split('-')[-1];st=300 if ver=='wb_' else PICK.get(b,380)

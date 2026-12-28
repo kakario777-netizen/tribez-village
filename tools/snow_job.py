@@ -3,7 +3,7 @@ import sys,json,base64,io,os
 import numpy as np
 from PIL import Image,ImageFilter
 from scipy import ndimage as nd
-S='godot/assets/sprites2d/';H=16
+S='godot/assets/sprites2d/';H=4;ROOF=.62
 def load(n):
     a=Image.open(S+f'buildings/{n}.png').convert('RGBA');w=(a.width+3)//4*4;h=(a.height+H+3)//4*4
     c=Image.new('RGBA',(w,h));c.alpha_composite(a,((w-a.width)//2,h-a.height));return c,((w-a.width)//2,h-a.height),a.size
@@ -18,28 +18,34 @@ def guide(n):
         f=Image.open(bp).convert('RGBA')
         if f.size==sz: t=Image.new('RGBA',(w,h));t.alpha_composite(f,off);body=np.array(t)[...,3]>60
     ys=np.where(body.any(1))[0];bh=ys.max()-ys.min()
-    # 위에서 내려온 눈: 두껍게 덮고 아래로 둥글둥글 흘러내림
-    top=ys.min();x=np.arange(w);k=2*np.pi/w
-    wave=np.abs(np.sin(x*np.pi/17+rng.uniform(0,3)))*.6+np.abs(np.sin(x*np.pi/29+1))*.4   # 둥근 고드름 모양 자락
-    m=np.zeros((h,w),bool);Y0=np.full(w,h)
+    # 원작 방식: 지붕 색은 그대로 보이고, 짚·기와 줄마다 윗면에만 눈이 얹힘 + 용마루에 얇은 눈 줄 + 물건마다 작은 눈 모자
+    top=ys.min();lum=A[...,:3].mean(-1);sat=A[...,:3].max(-1)-A[...,:3].min(-1)
+    Y0=np.full(w,h)
     for c0 in range(w):
         col=np.where(body[:,c0])[0]
         if len(col): Y0[c0]=col.min()
-    Y=nd.median_filter(Y0,7)
-    for c0 in range(w):
-        if Y0[c0]<top+bh*.62:
-            t=(1-(Y0[c0]-top)/(bh*.62))
-            m[Y0[c0]:int(Y[c0]+bh*(.13+.12*t)+wave[c0]*bh*.13)+2,c0]=True
-    m&=body;m=nd.binary_opening(m,iterations=2)
-    d=nd.distance_transform_edt(m);yy,xx=np.mgrid[:h,:w]
-    gy,gx=np.gradient(nd.gaussian_filter(np.minimum(d,9),2.2));shade=(gx*.7+gy*.9)      # 왼쪽 위에서 빛
-    v=np.clip(.80+shade*.42,0,1)
-    lo,hi=np.array([150,186,228.]),np.array([255,255,255.])
-    A[m,:3]=(lo+(hi-lo)*v[...,None])[m]
-    rim=m&~nd.binary_erosion(m,iterations=1)&np.roll(~m&body,-1,0);A[rim,:3]=[92,120,170]
-    lum=A[...,:3].mean(-1);g=fl&~body
-    r,gg,b=A[...,0],A[...,1],A[...,2];sand=g&(r>b+18)
-    A[sand,:3]=np.stack([226+.1*lum[sand],236+.08*lum[sand],248+0*lum[sand]],-1).clip(0,255)
+    ycol=np.arange(h)[:,None]-Y0[None,:]                      # 그 줄 윗변에서 얼마나 내려왔나
+    ny=(np.arange(h)[:,None]-top)/bh
+    n1=nd.gaussian_filter(rng.normal(0,1,(h,w)),(5,9));n1/=n1.std()
+    n2=nd.gaussian_filter(rng.normal(0,1,(h,w)),(1.2,2.2));n2/=n2.std()
+    hp=lum-nd.gaussian_filter(lum,4);hp/=hp[body].std()      # 줄마다 밝은 윗면
+    roof=body&(ny<ROOF)&(ycol>=0)
+    dens=1.15-ny/ROOF*1.0                                  # 위로 갈수록 많이
+    dust=roof&(hp*.75+n1*.55+n2*.35>.92-dens*.85)&(nd.gaussian_filter(lum,1.5)>112)
+    dust&=nd.uniform_filter(dust.astype(float),3)>.42        # 점 하나짜리는 지움
+    cap=body&(ycol<2+np.clip(n1*.8+2.2,1,5))&(ny<.8)          # 윗변 얇은 눈
+    # 마당 물건 윗면: 바로 위가 바닥이거나 비어 있는 자리
+    up=~np.roll(body,3,0)&body
+    small=up&(ny>ROOF*.8)&(n1>-.3)
+    ledge=body&(ny>.55)&(sat<34)&(lum>128)&(n1*.8+n2*.3>.15)   # 돌바닥 위
+    m=dust|cap&(nd.gaussian_filter(lum,1.5)>60)|small|ledge
+    v=np.clip(.90+hp*.05+n2*.03,.72,1)[...,None]
+    lo,hi=np.array([158,190,226.]),np.array([255,255,255.])
+    A[m,:3]=(lo+(hi-lo)*((v-.72)/.28))[m]
+    und=np.roll(m,1,0)&~m&body;A[und,:3]=A[und,:3]*.72+np.array([20,30,60])*.28    # 눈 밑 얇은 그늘
+    g=fl&~body;r,b=A[...,0],A[...,2]
+    sand=g&(r>b+18)&(n1*.8+n2*.3>-.75)                        # 바닥은 흙이 군데군데 비침
+    q=np.clip(.9+n2*.06,.7,1)[...,None];A[sand,:3]=(np.array([188,210,236.])+(np.array([250,252,255.])-np.array([188,210,236.]))*((q-.7)/.3))[sand]
     return Image.fromarray(A.clip(0,255).astype('uint8')),m|sand,c,off,sz
 D={'main':'tribal chief main hall, big longhouse with golden thatched gable roofs and feathers','hut':'small round tribal hut with conical straw roof','ancient_bar':'round tribal bar counter with conical thatched roof','trading_post':'tribal trading post stall'}
 if __name__=='__main__':
@@ -47,6 +53,6 @@ if __name__=='__main__':
     for n in sys.argv[1:]:
         g,_,_,_,_=guide(n);b=io.BytesIO();g.save(b,'PNG');k=n.rsplit('_',1)[0]
         g.save(f'/tmp/sn_{n}.png')
-        for st in (170,240,320):
-            T.append({'name':f'w2_{n}_{st}','path':'/map-objects','body':{'description':'cute cartoon pixel art, '+D.get(k,k)+' in snowy winter, very thick puffy rounded soft white snow blanket piled on the roof with rounded drips and pale blue shading, small snow caps on barrels crates jars and bushes, tiny icicles, snowy ground tile, warm glowing light, true isometric 2:1 view, detailed pixel shading, light from the top-left, thin dark brown outline, pale blue snow shadows, transparent background, no cast shadow, no text','image_size':{'width':g.width,'height':g.height},'view':'high top-down','outline':'selective outline','shading':'detailed shading','detail':'high detail','init_image':{'type':'base64','base64':base64.b64encode(b.getvalue()).decode()},'init_image_strength':st}})
+        for st in (250,350,450):
+            T.append({'name':f'w3_{n}_{st}','path':'/map-objects','body':{'description':'cute cartoon pixel art, '+D.get(k,k)+' lightly dusted with snow, thin patches of white snow lying on each row of straw and shingles while the original roof colors stay clearly visible, thin line of snow along the roof ridge, small snow caps on posts jars and bushes, ground tile with patchy snow and some sandy soil showing, warm glowing light, true isometric 2:1 view, detailed pixel shading, light from the top-left, thin dark brown outline, pale blue snow shadows, transparent background, no cast shadow, no text','image_size':{'width':g.width,'height':g.height},'view':'high top-down','outline':'selective outline','shading':'detailed shading','detail':'high detail','init_image':{'type':'base64','base64':base64.b64encode(b.getvalue()).decode()},'init_image_strength':st}})
     json.dump({'tasks':T},open('pixellab/job.json','w'));print(len(T))

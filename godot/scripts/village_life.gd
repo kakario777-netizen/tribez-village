@@ -137,7 +137,7 @@ func _on_ship_sent(uid: int) -> void:
 func _on_ship_landed(_r: String, _n: int) -> void:
 	for b in Game.buildings:
 		if b["type"] == "main":
-			flights.append({"t": 0.0, "p": Vector2(Data.bx(b["x"] + 3.0, b["y"] + 5.5), Data.by(b["x"] + 3.0, b["y"] + 5.5) - 60.0), "out": false})
+			flights.append({"t": 0.0, "p": Vector2(Data.bx(b["x"] + 3.0, b["y"] + 5.5), Data.by(b["x"] + 3.0, b["y"] + 5.5) - 38.0) + Vector2(-62.0, 0.0), "out": false})
 			return
 
 

@@ -1,5 +1,5 @@
 {
- "_source": "tribez.fandom.com Island of the Ancients Quests (튜토리얼 ~ 영토 2 구매). 유료 결제·리뷰·기간 한정 퀘스트는 뺌. 공룡 → 자이언트 닭",
+ "_source": "tribez.fandom.com Island of the Ancients Quests (튜토리얼 ~ 영토 2 구매). 유료 결제·리뷰·기간 한정 퀘스트는 뺌. 공룡 → 자이언트 닭 / 2장 돌 다듬기: 원작 199·200·219~222·245·269·270·276·278 바탕, 돼지 도둑·석상·대화는 새로 씀",
  "list": [
   {
    "id": "q_berries",
@@ -18,7 +18,8 @@
     "xp": 10
    },
    "giver": "aurora",
-   "desc": "배고프지 않아요? 덤불에 산딸기가 잔뜩 열렸어요. 먼저 열매부터 따 봐요!"
+   "desc": "배고프지 않아요? 덤불에 산딸기가 잔뜩 열렸어요. 먼저 열매부터 따 봐요!",
+   "chapter": "1장 · 정착"
   },
   {
    "id": "q_trees2",
@@ -1231,7 +1232,21 @@
     "xp": 100
    },
    "giver": "professor",
-   "desc": "들었어? 동쪽 숲에 쇠로 된 큰 새가 떨어졌대! 당장 가 보자!"
+   "desc": "들었어? 동쪽 숲에 쇠로 된 큰 새가 떨어졌대! 당장 가 보자!",
+   "talk": [
+    [
+     "jamboa",
+     "동쪽 숲에서 쿵 소리가 나더니, 커다란 쇠 새가 나무에 걸려 있어!"
+    ],
+    [
+     "aurora",
+     "새라고요? 날개는 있는데… 깃털이 하나도 없어요."
+    ],
+    [
+     "professor",
+     "저건 비행기야! 나 말고도 이 섬에 온 사람이 있었던 거야."
+    ]
+   ]
   },
   {
    "id": "q_warehouse2",
@@ -1973,7 +1988,17 @@
     "xp": 200
    },
    "giver": "professor",
-   "desc": "준비 끝! 이제 진짜 큰 장사를 시작해 보자!"
+   "desc": "준비 끝! 이제 진짜 큰 장사를 시작해 보자!",
+   "talkDone": [
+    [
+     "professor",
+     "교역소까지 열었어. 이제 여긴 어엿한 마을이야!"
+    ],
+    [
+     "aurora",
+     "처음엔 오두막 하나뿐이었는데… 다 덕분이에요."
+    ]
+   ]
   },
   {
    "id": "q_trade_more",
@@ -2038,6 +2063,419 @@
    },
    "giver": "jamboa",
    "desc": "솜씨가 늘었는걸! 더 고운 목재를 만들어 보자."
+  },
+  {
+   "id": "q_hammers",
+   "title": "사라진 돌망치",
+   "after": [
+    "q_tradepost"
+   ],
+   "minLevel": 17,
+   "chapter": "2장 · 돌 다듬기",
+   "giver": "professor",
+   "desc": "채석장 둘레를 뒤져 보자. 머로드가 슬쩍했을지도 모르니 녀석들도 쫓아 보고!",
+   "talk": [
+    [
+     "professor",
+     "교역하러 온 상인이 그러더라. 이 섬 돌은 단단하기로 바다 건너까지 소문났대."
+    ],
+    [
+     "jamboa",
+     "옛날엔 우리 부족도 돌을 네모나게 다듬었어. 그런데 망치가 몽땅 사라졌지 뭐야."
+    ],
+    [
+     "aurora",
+     "망치만 찾으면 다시 할 수 있다는 거죠?"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "hammer",
+     "count": 5,
+     "text": "채석장이나 머로드에게서 돌망치 5개 찾기",
+     "from": "dealdone:quarry|clear:murlod",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   }
+  },
+  {
+   "id": "q_stone_mill",
+   "title": "돌을 다듬는 집",
+   "after": [
+    "q_hammers"
+   ],
+   "giver": "jamboa",
+   "desc": "망치를 되찾았으니 작업장을 세우자! 네모난 돌이 있으면 못 지을 게 없어.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "stone_mill",
+     "count": 1,
+     "text": "석재 작업장 짓기"
+    },
+    {
+     "type": "build",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "stone_mill",
+     "count": 1,
+     "text": "석재 작업장에서 빠른 작업",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 200
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "이 반듯한 모서리 좀 봐! 할아버지가 보셨으면 우셨을 거야."
+    ]
+   ]
+  },
+  {
+   "id": "q_columns",
+   "title": "마을을 지키는 돌기둥",
+   "after": [
+    "q_stone_mill"
+   ],
+   "giver": "shaman",
+   "desc": "마을 둘레에 돌기둥을 세우게. 옛사람들도 그렇게 나쁜 기운을 막았다네.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "column",
+     "count": 3,
+     "text": "돌기둥 3개 세우기"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 20
+   }
+  },
+  {
+   "id": "q_fruit",
+   "title": "돼지가 좋아하는 것",
+   "after": [
+    "q_stone_mill"
+   ],
+   "minLevel": 18,
+   "giver": "aurora",
+   "desc": "숲에서 돼지를 봤어요! 달콤한 과일을 모으면 따라올지도 몰라요. 텃밭이랑 덤불에 있을 거예요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "juicy_fruit",
+     "count": 5,
+     "text": "텃밭이나 덤불에서 달콤한 과일 5개 찾기",
+     "from": "dealdone:patch|clear:bush",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   }
+  },
+  {
+   "id": "q_pig_farm",
+   "title": "돼지 농장",
+   "after": [
+    "q_fruit"
+   ],
+   "giver": "aurora",
+   "desc": "돼지들이 정말 따라왔어요! 지낼 곳을 만들어 줘요.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "pig_farm",
+     "count": 1,
+     "text": "돼지 농장 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "pig_farm",
+     "count": 1,
+     "text": "돼지 농장에서 빠른 돌보기",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "xp": 200
+   }
+  },
+  {
+   "id": "q_pig_thief",
+   "title": "돼지 도둑",
+   "after": [
+    "q_pig_farm"
+   ],
+   "giver": "jamboa",
+   "desc": "머로드를 쫓아내고 남은 돼지들을 잘 먹여 줘. 놀라서 통 못 먹고 있어.",
+   "talk": [
+    [
+     "aurora",
+     "큰일이에요! 자고 일어나니 돼지 한 마리가 안 보여요."
+    ],
+    [
+     "jamboa",
+     "진흙에 찍힌 발자국 좀 봐. 이건 머로드야!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "murlod",
+     "count": 2,
+     "text": "머로드 2마리 쫓아내기"
+    },
+    {
+     "type": "upgrade",
+     "target": "pig_farm",
+     "count": 1,
+     "text": "돼지 농장 2레벨",
+     "level": 2
+    },
+    {
+     "type": "deal",
+     "target": "pig_farm",
+     "count": 2,
+     "text": "돼지 농장에서 보통 돌보기 2번",
+     "deal": "standard"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "food": 100,
+    "xp": 100
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "돼지가 돌아왔어요! 머로드가 꽃목걸이까지 걸어 줬네요?"
+    ],
+    [
+     "jamboa",
+     "친구가 갖고 싶었나 봐. 그래도 말은 하고 데려가야지!"
+    ]
+   ]
+  },
+  {
+   "id": "q_cut_more",
+   "title": "더 많은 돌",
+   "after": [
+    "q_columns"
+   ],
+   "giver": "professor",
+   "desc": "상인이 다듬은 돌을 더 달래! 작업장을 키워서 크게 한번 만들어 보자.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "stone_mill",
+     "count": 1,
+     "text": "석재 작업장 4레벨",
+     "level": 4
+    },
+    {
+     "type": "deal",
+     "target": "stone_mill",
+     "count": 1,
+     "text": "석재 작업장에서 장기 작업",
+     "deal": "longterm"
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_idols",
+   "title": "돌에 새긴 얼굴",
+   "after": [
+    "q_cut_more"
+   ],
+   "giver": "jamboa",
+   "desc": "조상님 얼굴을 돌에 새겨 세우자. 길 잃은 정령도 보고 찾아온대!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "idol",
+     "count": 2,
+     "text": "석상 2개 세우기"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 50
+   }
+  },
+  {
+   "id": "q_pig_more",
+   "title": "살찐 돼지, 든든한 마을",
+   "after": [
+    "q_pig_thief"
+   ],
+   "giver": "aurora",
+   "desc": "식구가 늘어서 음식이 많이 필요해요. 농장을 더 키워 봐요!",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "pig_farm",
+     "count": 1,
+     "text": "돼지 농장 4레벨",
+     "level": 4
+    },
+    {
+     "type": "deal",
+     "target": "pig_farm",
+     "count": 2,
+     "text": "돼지 농장에서 장기 돌보기 2번",
+     "deal": "longterm"
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "xp": 100
+   }
+  },
+  {
+   "id": "q_masks",
+   "title": "주술의 재료",
+   "after": [
+    "q_idols"
+   ],
+   "minLevel": 22,
+   "giver": "shaman",
+   "desc": "동굴 깊은 곳에 옛 주술사의 가면이 잠들어 있네. 쇠 새 안에서 유리구슬도 찾아 주게.",
+   "talk": [
+    [
+     "shaman",
+     "석상을 세우던 날부터 밤마다 같은 꿈을 꾼다네."
+    ],
+    [
+     "shaman",
+     "둥글게 선 돌들 사이로 푸른 빛이 솟는 꿈이지. 제대로 점을 쳐 봐야겠어."
+    ],
+    [
+     "professor",
+     "둥글게 선 돌? 그런 게 이 섬에 있다고?"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "shaman_mask",
+     "count": 3,
+     "text": "동굴에서 주술사 가면 3개 찾기",
+     "from": "gather:cave",
+     "chance": 0.5
+    },
+    {
+     "type": "find",
+     "target": "glass_ball",
+     "count": 1,
+     "text": "쇠 새에서 유리구슬 찾기",
+     "from": "gather:airplane",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 100,
+    "xp": 50
+   }
+  },
+  {
+   "id": "q_shaman_shop",
+   "title": "앞날을 보는 천막",
+   "after": [
+    "q_masks"
+   ],
+   "giver": "shaman",
+   "desc": "이제 천막을 세워 주게. 다듬은 돌로 바닥을 깔아야 기운이 새지 않는다네.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "shaman_shop",
+     "count": 1,
+     "text": "주술사 상점 짓기"
+    },
+    {
+     "type": "deal",
+     "target": "shaman_shop",
+     "count": 1,
+     "text": "주술사 상점에서 빠른 점괘",
+     "deal": "quick"
+    }
+   ],
+   "reward": {
+    "xp": 200
+   }
+  },
+  {
+   "id": "q_prophecy",
+   "title": "맞아떨어진 예언",
+   "after": [
+    "q_shaman_shop"
+   ],
+   "giver": "shaman",
+   "desc": "구슬이 아직 흐릿하구먼. 천막을 키우고 마을 사람들 소원도 들어주면 또렷해질 걸세.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "shaman_shop",
+     "count": 1,
+     "text": "주술사 상점 2레벨",
+     "level": 2
+    },
+    {
+     "type": "deal",
+     "target": "shaman_shop",
+     "count": 1,
+     "text": "주술사 상점에서 보통 점괘",
+     "deal": "standard"
+    },
+    {
+     "type": "wish",
+     "target": "shaman_shop",
+     "count": 2,
+     "text": "주술사 손님 소원 2번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "보이네… 땅속에서 따뜻한 물이 솟고, 온 마을이 북을 치며 춤추는군."
+    ],
+    [
+     "aurora",
+     "따뜻한 물이요? 그럼 다 같이 목욕할 수 있겠네요!"
+    ],
+    [
+     "shaman",
+     "허나 그 뒤로 그림자가 따라온다네. 마을 사람들을 잘 살피게."
+    ],
+    [
+     "professor",
+     "둥글게 선 돌에, 그림자까지… 이 섬, 아직 숨기는 게 많아."
+    ]
+   ]
   }
  ],
  "givers": {
@@ -2142,6 +2580,22 @@
   "statuette": {
    "name": "재물 조각상",
    "emoji": "🗿"
+  },
+  "hammer": {
+   "name": "돌망치",
+   "emoji": "🔨"
+  },
+  "juicy_fruit": {
+   "name": "달콤한 과일",
+   "emoji": "🍑"
+  },
+  "shaman_mask": {
+   "name": "주술사 가면",
+   "emoji": "👺"
+  },
+  "glass_ball": {
+   "name": "유리구슬",
+   "emoji": "🔮"
   }
  }
 }

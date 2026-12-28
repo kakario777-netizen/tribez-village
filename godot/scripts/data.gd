@@ -163,7 +163,9 @@ func load_all() -> void:
 			var e := {"id": str(q["id"]), "title": str(q.get("title", "")), "after": q.get("after", []),
 				"steps": steps, "reward": res(q.get("reward", {})), "implemented": bool(q.get("implemented", true)),
 				"giver": str(q.get("giver", "aurora")), "desc": str(q.get("desc", "")),
-				"minLevel": int(q.get("minLevel", 0))}
+				"minLevel": int(q.get("minLevel", 0)),
+				"talk": q.get("talk", []), "talkDone": q.get("talkDone", [])}      # 이야기 장면
+			if q.has("chapter"): e["chapter"] = str(q["chapter"])
 			quests.append(e)
 			quest_by_id[e["id"]] = e
 		givers = qd.get("givers", {})

@@ -704,7 +704,10 @@ func update_hud() -> void:
 		for qid in Game.quest_order:
 			if not (qid in Game.seen_quests):
 				Game.seen_quests.append(qid)
-				advisor_queue.append(Data.quest_by_id[qid])
+				var nq: Dictionary = Data.quest_by_id[qid]
+				if nq.has("chapter"): advisor_queue.append({"chapter": nq["chapter"]})
+				_queue_talk(nq.get("talk", []))
+				advisor_queue.append(nq)
 		if not advisor.visible and not advisor_queue.is_empty() and dialog_layer.get_child_count() == 0:
 			next_advisor()
 
@@ -893,18 +896,56 @@ func advisor_open() -> bool:
 	return advisor.visible
 
 
+## 이야기 장면: 인물들이 한 줄씩 주고받는 말을 조언 말풍선 줄에 세움
+func _queue_talk(lines: Array, first: bool = false) -> void:
+	var out: Array = []
+	for l in lines: out.append({"giver": l[0], "desc": l[1]})
+	advisor_queue = out + advisor_queue if first else advisor_queue + out
+
+
+## 새 장이 열릴 때 화면 가운데 잠깐 뜨는 나무 판
+var chapter_card: Control
+
+
+func _chapter_card(t: String) -> void:
+	if chapter_card != null and is_instance_valid(chapter_card): chapter_card.queue_free()
+	var cc := CenterContainer.new()
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 56, 18, 56, 22))
+	p.add_child(K.label(t, 46, Color.WHITE))
+	cc.add_child(p)
+	fx_layer.add_child(cc)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	chapter_card = cc
+	Snd.play("levelup", -6.0)
+	var tw := cc.create_tween()
+	cc.modulate.a = 0.0
+	tw.tween_property(cc, "modulate:a", 1.0, 0.35)
+	tw.tween_interval(1.9)
+	tw.tween_property(cc, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(func():
+		cc.queue_free()
+		if dialog_layer.get_child_count() == 0: next_advisor())
+
+
 func next_advisor() -> void:
 	if advisor_queue.is_empty():
 		advisor.visible = false
 		return
 	var q: Dictionary = advisor_queue.pop_front()
+	if q.has("chapter") and not q.has("id"):
+		advisor.visible = false
+		_chapter_card(str(q["chapter"]))
+		return
 	var g: Dictionary = Data.givers.get(q["giver"], {})
 	adv_name.text = g.get("name", "오로라")
 	if adv_portrait != null and adv_portrait.has_meta("portrait"):
 		var fp := "res://assets/sprites2d/faces/%s.png" % str(PORTRAITS.get(str(q["giver"]), "girl"))
 		if ResourceLoader.exists(fp):
 			adv_portrait.texture = load(fp)
-	adv_title.text = q["title"]
+	adv_title.text = q.get("title", "")
+	adv_title.visible = adv_title.text != ""
 	adv_text.text = K.kr(q["desc"])
 	var was := advisor.visible
 	advisor.visible = true
@@ -946,7 +987,7 @@ func on_obstacle_tap(o: Dictionary) -> void:
 
 # ---------------------------------------------------------------- 창 공통
 ## 가운데 창을 열고 내용 상자(VBox)를 돌려줌
-func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) -> VBoxContainer:
+func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false, max_h: float = 0.66) -> VBoxContainer:
 	_clear_dialog()
 	Snd.play("open", -5.0)
 	var vs := root.get_viewport().get_visible_rect().size
@@ -1002,7 +1043,7 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false) ->
 	bar.tree_exiting.connect(func(): get_tree().process_frame.disconnect(place_bar))
 	panel.add_child(v)
 	cc.add_child(panel)
-	_fit(sc, body, vs.y * 0.66)
+	_fit(sc, body, vs.y * max_h)
 	K.pop_in(panel)
 	return body
 
@@ -1895,6 +1936,7 @@ func quest_book() -> void:
 
 
 func quest_done_dialog(q: Dictionary) -> void:
+	_queue_talk(q.get("talkDone", []), true)
 	var body := open_dialog("퀘스트 완료!", 0.46, true)
 	var pr := CenterContainer.new()
 	pr.add_child(_ring_portrait(132, str(q.get("giver", "aurora"))))
@@ -1970,23 +2012,36 @@ func level_up_dialog(lv: int) -> void:
 
 
 # ---------------------------------------------------------------- 기타 창
-## 가방: 지금까지 모은 수집품. 찾는 중인 것은 몇 개째인지, 아직인 것은 그림자로
-func bag_dialog(done_tab: bool = false) -> void:
-	var body := open_dialog("가방", 928.0 / root.get_viewport().get_visible_rect().size.x)
+## 가방: 소비 / 퀘스트 / 완료 탭. 탭과 페이지 버튼은 제자리에 있고 가운데 칸만 스크롤
+const BAG_COLS := 7
+const BAG_PAGE := 42   # 한 페이지 칸 수 (6줄). 넘으면 다음 페이지로
+var bag_tab := "quest"
+
+func bag_dialog(tab: String = "") -> void:
+	if tab != "": bag_tab = tab
+	var vs := root.get_viewport().get_visible_rect().size
+	var body := open_dialog("가방", 928.0 / vs.x, false, 0.5)
+	var sc: ScrollContainer = body.get_parent()
+	var v: Control = sc.get_parent()
+	body.custom_minimum_size.y = vs.y * 0.5 - 2.0   # 탭을 바꿔도 창 크기가 그대로
 	var tabs := K.hbox(12)
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	for t in [["모으는 중", false], ["완료된 퀘스트 아이템", true]]:
-		var on: bool = t[1] == done_tab
-		var tb := K.button(t[0], "teal" if on else "gray", 19, func(): if t[1] != done_tab: bag_dialog(t[1]))
-		tb.custom_minimum_size = Vector2(250, 48)
-		tabs.add_child(tb)
-	body.add_child(tabs)
-	var g := GridContainer.new()
-	g.columns = 7
-	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	g.add_theme_constant_override("h_separation", 10)
-	g.add_theme_constant_override("v_separation", 10)
+	v.add_child(tabs)
+	v.move_child(tabs, sc.get_index())
+	var pager := K.hbox(18)
+	pager.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(pager)
+	_bag_fill(body, tabs, pager, 0)
+
+
+## 가방 칸에 들어갈 것들 [아이템, 가진 수, 필요한 수(0 = 세기만), 퀘스트]
+func _bag_list(tab: String) -> Array:
+	var out: Array = []
+	var later: Array = []   # 아직 못 찾은 것은 뒤로
 	for id in Data.items.keys():
+		if Data.items[id].get("use", false):
+			if tab == "use" and int(Game.bag.get(id, 0)) > 0: out.append([id, int(Game.bag[id]), 0, {}])
+			continue
 		var quest: Dictionary = {}
 		var have := 0; var need := 0; var finished := false
 		for q in Data.quests:
@@ -1997,27 +2052,74 @@ func bag_dialog(done_tab: bool = false) -> void:
 				if Game.active_quests.has(q["id"]):
 					have = Game.step_progress(q, i); quest = q; finished = false
 				elif q["id"] in Game.done_quests: have = need; finished = true
-		if finished != done_tab: continue
-		var known := finished or not quest.is_empty()
-		var c := Panel.new()
-		c.custom_minimum_size = Vector2(112, 112)
-		c.mouse_filter = Control.MOUSE_FILTER_STOP
-		c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220) if known else Color8(219, 204, 172), Color8(201, 162, 74), 14, 3, 0))
-		var pic := K.tex_rect(_step_tex({"type": "find", "target": id, "text": ""}), 72, 66)
-		if not known: pic.modulate = Color(0.25, 0.17, 0.12, 0.35)
-		_mid(c, pic, Rect2(0, 8, 112, 66 if known else 96))
-		if known:
-			_mid(c, K.label("%d/%d" % [have, need], 20, K.INK_DARK if have < need else Color8(66, 130, 40)), Rect2(0, 76, 112, 30))
-			c.gui_input.connect(func(e): _click(e, (func(): quest_dialog(quest)) if not quest.is_empty() else (func(): show_msg(str(Data.items[id]["name"])))))
-		g.add_child(c)
-	if g.get_child_count() == 0:
+		if finished:
+			if tab == "done": out.append([id, have, need, {}])
+		elif tab == "quest":
+			(later if quest.is_empty() else out).append([id, have, need, quest])
+	return out + later
+
+
+func _bag_fill(body: VBoxContainer, tabs: HBoxContainer, pager: HBoxContainer, page: int) -> void:
+	for box in [body, tabs, pager]:
+		for c in box.get_children():
+			box.remove_child(c); c.queue_free()
+	var sc: ScrollContainer = body.get_parent()
+	sc.scroll_vertical = 0
+	for t in [["소비", "use"], ["퀘스트", "quest"], ["완료", "done"]]:
+		var tb := K.button(t[0], "teal" if t[1] == bag_tab else "gray", 21, func():
+			if t[1] == bag_tab: return
+			bag_tab = t[1]
+			_bag_fill.call_deferred(body, tabs, pager, 0))
+		tb.custom_minimum_size = Vector2(180, 48)
+		tabs.add_child(tb)
+	var list := _bag_list(bag_tab)
+	var pages := maxi(1, ceili(float(list.size()) / BAG_PAGE))
+	page = clampi(page, 0, pages - 1)
+	if list.is_empty():
 		var el := K.label("아직 없어요", 21, K.INK)
 		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		el.custom_minimum_size = Vector2(0, 112)
+		el.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		el.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		body.add_child(el)
-	var cc := CenterContainer.new()
-	cc.add_child(g)
-	body.add_child(cc)
+	else:
+		var g := GridContainer.new()
+		g.columns = BAG_COLS
+		g.custom_minimum_size.x = BAG_COLS * 122 - 10   # 몇 개 없어도 왼쪽부터
+		g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		g.add_theme_constant_override("h_separation", 10)
+		g.add_theme_constant_override("v_separation", 10)
+		for e in list.slice(page * BAG_PAGE, (page + 1) * BAG_PAGE):
+			g.add_child(_bag_cell(e[0], e[1], e[2], e[3]))
+		body.add_child(g)
+	pager.visible = pages > 1
+	if pages > 1:
+		for step in [-1, 1]:
+			var to: int = page + step
+			var ok := to >= 0 and to < pages
+			var pb := K.button("이전" if step < 0 else "다음", "teal" if ok else "gray", 20, func(): if ok: _bag_fill.call_deferred(body, tabs, pager, to))
+			pb.custom_minimum_size = Vector2(110, 44)
+			pager.add_child(pb)
+			if step < 0:
+				var pl := K.label("%d / %d" % [page + 1, pages], 22, K.INK_DARK)
+				pl.custom_minimum_size = Vector2(90, 44)
+				pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				pl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				pager.add_child(pl)
+
+
+func _bag_cell(id: String, have: int, need: int, quest: Dictionary) -> Control:
+	var known := need == 0 or have >= need or not quest.is_empty()
+	var c := Panel.new()
+	c.custom_minimum_size = Vector2(112, 112)
+	c.mouse_filter = Control.MOUSE_FILTER_PASS   # 칸 위에서도 스크롤이 밀리게
+	c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220) if known else Color8(219, 204, 172), Color8(201, 162, 74), 14, 3, 0))
+	var pic := K.tex_rect(_step_tex({"type": "find", "target": id, "text": ""}), 72, 66)
+	if not known: pic.modulate = Color(0.25, 0.17, 0.12, 0.35)
+	_mid(c, pic, Rect2(0, 8, 112, 66 if known else 96))
+	if known:
+		_mid(c, K.label("×%d" % have if need == 0 else "%d/%d" % [have, need], 20, K.INK_DARK if have < need or need == 0 else Color8(66, 130, 40)), Rect2(0, 76, 112, 30))
+		c.gui_input.connect(func(e): _click(e, (func(): quest_dialog(quest)) if not quest.is_empty() else (func(): show_msg(str(Data.items[id]["name"])))))
+	return c
 
 
 ## 업적: 받을 것 → 진행 중 → 다 한 것 순서

@@ -1054,7 +1054,7 @@ func _rebuild_objects() -> void:
 
 ## 원작처럼 받은 자원 아이콘이 그 자리에서 떠오르며 사라짐
 var floaters: Array = []
-const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber"}
+const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber", "cut_stone": "ui/icon_cut_stone"}
 
 
 func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
@@ -1783,6 +1783,9 @@ const STATIONS := {
 	"forester": [[1.22, 1.72, false, "deco/chopblock", 23.0], [1.86, 1.12, true, "deco/chopblock", 23.0]],
 	"quarry": [[1.72, 1.95, false, "obstacles/stone", 24.0], [1.3, 2.5, true, "obstacles/stone", 24.0]],
 	"lumber_mill": [[1.3, 2.62, false, "", 0.0], [2.72, 1.8, true, "deco/chopblock", 23.0]],
+	"stone_mill": [[1.45, 2.42, false, "", 0.0], [2.72, 1.85, true, "obstacles/stone", 22.0]],
+	"pig_farm": [[1.6, 2.68, false, "", 0.0], [2.35, 2.5, true, "", 0.0]],
+	"shaman_shop": [[1.12, 1.72, false, "", 0.0], [1.82, 1.12, true, "", 0.0]],
 	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
 	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
 	"chicken_lair": [[1.0, 1.72, false, "", 0.0], [1.74, 1.06, true, "", 0.0]]}
@@ -2129,6 +2132,8 @@ func _work_anim(uid: int) -> String:
 			"chicken_lair": return "feed"
 			"lumber_mill": return "chop"
 			"trading_post": return "feed"
+			"pig_farm": return "feed"
+			"shaman_shop": return "pour"
 		return "hammer"
 	var j := Game.job_by_uid(uid)
 	var t: String = j.get("type", "")
@@ -2157,7 +2162,7 @@ func _work_sfx(w: Dictionary) -> void:
 		return
 	var snd := "rustle"
 	if j.has("state") and Game.building_by_uid(int(w["job"])).size() > 0:
-		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else {"forester": "chop", "lumber_mill": "chop", "quarry": "mine"}.get(j["type"], "rustle")
+		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else {"forester": "chop", "lumber_mill": "chop", "quarry": "mine", "stone_mill": "mine"}.get(j["type"], "rustle")
 	elif int(w["job"]) == Game.EXPLORE_UID:
 		snd = "step"
 	elif j.has("type"):
@@ -2474,7 +2479,7 @@ func _deal_icon(dl: Dictionary) -> String:
 	if Spr.tex("items/crop_" + str(dl.get("id", ""))) != null:
 		return "items/crop_" + str(dl["id"])
 	for key in dl.get("reward", {}).keys():
-		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber"}.get(str(key), "")
+		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone"}.get(str(key), "")
 		if n != "":
 			return "ui/icon_" + n
 	return "ui/icon_star"

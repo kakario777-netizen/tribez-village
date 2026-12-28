@@ -890,6 +890,43 @@
    ]
   },
   {
+   "id": "cut_stone",
+   "icon": "ui/icon_cut_stone",
+   "text": "다듬은 돌 %s 만들기",
+   "tiers": [
+    {
+     "name": "돌 다듬기 새내기",
+     "count": 2500,
+     "gold": 100,
+     "xp": 50
+    },
+    {
+     "name": "석공",
+     "count": 5000,
+     "gold": 100,
+     "xp": 100
+    },
+    {
+     "name": "돌 조각가",
+     "count": 25000,
+     "gold": 200,
+     "xp": 200
+    },
+    {
+     "name": "기둥 장인",
+     "count": 50000,
+     "gold": 300,
+     "xp": 300
+    },
+    {
+     "name": "위대한 석공",
+     "count": 250000,
+     "gold": 500,
+     "xp": 500
+    }
+   ]
+  },
+  {
    "id": "airplane",
    "icon": "o:airplane",
    "text": "쇠 새 %d번 살펴보기",

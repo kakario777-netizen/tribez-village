@@ -46,7 +46,7 @@
   "name": "다듬은 돌",
   "emoji": "🧱",
   "storable": true,
-  "implemented": false
+  "implemented": true
  },
  {
   "id": "sun_tile",

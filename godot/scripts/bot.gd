@@ -341,7 +341,7 @@ func _economy() -> void:
 		return   # 일꾼을 모으는 중
 	var short := {}   # 퀘스트가 모자라다고 한 자원
 	for k in last_block.keys():
-		for rr in ["lumber"]:   # 만드는 데 오래 걸리는 목재만 따로 챙김
+		for rr in ["lumber", "cut_stone"]:   # 만드는 데 오래 걸리는 목재만 따로 챙김
 			if str(last_block[k]).find("부족") >= 0 and str(last_block[k]).find(str(Data.res_by_id[rr]["name"])) >= 0: short[rr] = true
 	# 0) 창고가 작아 퀘스트 비용을 못 담으면 창고부터
 	for k in last_block.keys():
@@ -353,7 +353,7 @@ func _economy() -> void:
 			# 창고가 가득 찼는데도 모자라면 (올릴 수 없으면) 창고를 하나 더 짓기
 			# 모자란 그 자원이 창고에 꽉 찼을 때만 (다른 자원이 찼다고 짓지 않음)
 			var full := false
-			for r in ["food", "wood", "stone", "lumber"]:
+			for r in ["food", "wood", "stone", "lumber", "cut_stone"]:
 				if str(last_block[k]).find(str(Data.res_by_id[r]["name"])) >= 0 and int(Game.get(r)) >= Game.capacity(): full = true
 			if full and Game.build_block(Data.building_defs["warehouse"]) == "":
 				_build("warehouse")
@@ -383,7 +383,7 @@ func _economy() -> void:
 	var reserve: int = max(need_workers, 0 if Game.population() < 10 else 2)
 	var cap := Game.capacity()
 	var want := {}
-	for k in ["food", "wood", "stone", "lumber"]:
+	for k in ["food", "wood", "stone", "lumber", "cut_stone"]:
 		want[k] = 1.0 - float(Game.get(k)) / max(1.0, cap)   # 비어 있을수록 큼
 	want["gold"] = 0.3
 	want["xp"] = 0.1
@@ -400,7 +400,7 @@ func _economy() -> void:
 			if q["steps"][i]["type"] == "deal" and q["steps"][i]["deal"] != "" and Game.step_progress(q, i) < int(q["steps"][i]["count"]): keep[q["steps"][i]["target"]] = true
 	var jobs: Array = []   # [점수, 종류, 대상, 거래]
 	for b in Game.buildings:
-		if b["state"] != "idle" or int(b["level"]) < 1 or (keep.has(b["type"]) and not (b["type"] == "lumber_mill" and short.has("lumber"))):
+		if b["state"] != "idle" or int(b["level"]) < 1 or (keep.has(b["type"]) and not (b["type"] == "lumber_mill" and short.has("lumber")) and not (b["type"] == "stone_mill" and short.has("cut_stone"))):
 			continue
 		for d in Data.building_defs[b["type"]]["deals"]:
 			if Game.deal_block(b, d) == "":
@@ -413,6 +413,12 @@ func _economy() -> void:
 		if not Game.is_unlocked(int(o["x"]), int(o["y"])) or Game.obstacle_block(o) != "":
 			continue
 		jobs.append([_score(od["reward"], want) / max(60.0, float(od["time"])) * 600.0, "obs", o, null])
+	# 퀘스트에 모자란 자원(목재·다듬은 돌)을 만드는 일은 금화 벌이보다 먼저
+	for j in jobs:
+		if j[1] != "deal": continue
+		for k in short.keys():
+			if j[3]["reward"].has(k):
+				j[0] = float(j[0]) + 100000.0
 	jobs.sort_custom(func(a, b): return a[0] > b[0])
 	for j in jobs:
 		if Game.free_workers() <= reserve:
@@ -441,12 +447,12 @@ func _score(r: Dictionary, want: Dictionary) -> float:
 
 # ---------------------------------------------------------------- 규칙 점검
 func _check_rules() -> void:
-	for k in ["gold", "food", "wood", "stone", "lumber"]:
+	for k in ["gold", "food", "wood", "stone", "lumber", "cut_stone"]:
 		if int(Game.get(k)) < 0:
 			_problem("%s 음수: %d" % [k, int(Game.get(k))])
 	if Game.busy_workers() > Game.population():
 		_problem("일하는 일꾼(%d)이 주민 수(%d)보다 많음" % [Game.busy_workers(), Game.population()])
-	for k in ["food", "wood", "stone", "lumber"]:
+	for k in ["food", "wood", "stone", "lumber", "cut_stone"]:
 		if int(Game.get(k)) > Game.capacity() + 1:
 			_problem("%s가 창고 용량 초과: %d/%d" % [k, int(Game.get(k)), Game.capacity()])
 

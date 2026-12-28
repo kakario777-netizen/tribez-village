@@ -25,6 +25,8 @@ var food := 0
 var wood := 0
 var stone := 0
 var lumber := 0
+var cut_stone := 0
+var bag := {}   # 소비 아이템 {id: 개수}
 var stats: Dictionary = {}          # 업적용 누적 횟수 {키: 수}
 var claimed: Dictionary = {}        # 업적 id → 받은 단계 수
 var murlod_at := 0.0
@@ -121,6 +123,7 @@ func amount(id: String) -> int:
 		"wood": return wood
 		"stone": return stone
 		"lumber": return lumber
+		"cut_stone": return cut_stone
 		"xp": return xp
 	return 0
 
@@ -156,7 +159,7 @@ func new_game() -> void:
 	gold = int(Data.start_res.get("gold", 800))
 	food = int(Data.start_res.get("food", 80))
 	wood = int(Data.start_res.get("wood", 0))
-	stone = 0; lumber = 0; murlod_at = 0.0; stats = {}; claimed = {}
+	stone = 0; lumber = 0; cut_stone = 0; murlod_at = 0.0; stats = {}; claimed = {}; bag = {}
 	xp = 0; level = 1
 	next_uid = 1000
 	areas.append(Data.start_frame)
@@ -371,6 +374,7 @@ func pay(cost: Dictionary) -> void:
 			"wood": wood -= v
 			"stone": stone -= v
 			"lumber": lumber -= v
+			"cut_stone": cut_stone -= v
 
 
 ## 보상 지급. 창고를 넘치는 음식·나무는 버려지고 알림
@@ -398,6 +402,10 @@ func give(r: Dictionary) -> void:
 				var nv4: int = min(cap, lumber + v)
 				if nv4 < lumber + v: lost = true
 				lumber = max(lumber, nv4)
+			"cut_stone":
+				var nv5: int = min(cap, cut_stone + v)
+				if nv5 < cut_stone + v: lost = true
+				cut_stone = max(cut_stone, nv5)
 	if lost:
 		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
@@ -675,7 +683,7 @@ func collect(b: Dictionary) -> void:
 		var d := current_deal(b)
 		if not d.is_empty():
 			give(d["reward"])
-			for rk in ["wood", "stone", "lumber"]:
+			for rk in ["wood", "stone", "lumber", "cut_stone"]:
 				if d["reward"].has(rk): _stat("res_" + rk, int(d["reward"][rk]))
 			var bd := bdef(b)
 			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, d["reward"])
@@ -758,7 +766,7 @@ func quest_seen(qid: String) -> bool:
 
 
 # ---------------------------------------------------------------- 소원 (주점·식당 손님이 가끔 원하는 것)
-const WISHES := {"ancient_bar": [{"food": 2}, {"gold": 6, "xp": 1}, "🍹"], "cafeteria": [{"food": 10}, {"gold": 12, "xp": 2}, "🍲"]}
+const WISHES := {"ancient_bar": [{"food": 2}, {"gold": 6, "xp": 1}, "🍹"], "cafeteria": [{"food": 10}, {"gold": 12, "xp": 2}, "🍲"], "shaman_shop": [{"food": 15}, {"gold": 40, "xp": 5}, "🔮"]}
 
 
 func wish_ready(b: Dictionary) -> bool:
@@ -1211,7 +1219,7 @@ func save_game() -> void:
 	for qid in quest_order:
 		if active_quests.has(qid):
 			aq[qid] = active_quests[qid]
-	var o := {"v": SAVE_VERSION, "gold": gold, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
+	var o := {"v": SAVE_VERSION, "gold": gold, "food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone, "bag": bag, "stats": stats, "claimed": claimed, "murlodAt": murlod_at, "xp": xp, "level": level,
 		"clock": clock, "speed": speed, "nextUid": next_uid, "areas": ar, "buildings": bl, "obstacles": ol,
 		"active": aq, "order": quest_order, "done": done_quests, "seen": seen_quests,
 		"maxZoom": allow_max_zoom, "explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true}
@@ -1227,7 +1235,7 @@ func load_game() -> bool:
 	if not (d is Dictionary) or int(d.get("v", 0)) != SAVE_VERSION:
 		return false
 	gold = int(d["gold"]); food = int(d["food"]); wood = int(d["wood"])
-	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); murlod_at = float(d.get("murlodAt", 0.0))
+	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); cut_stone = int(d.get("cutStone", 0)); bag = d.get("bag", {}); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
 	next_uid = int(d["nextUid"])
 	areas.clear()
@@ -1361,6 +1369,7 @@ func ach_value(id: String) -> int:
 		"wood": return int(stats.get("res_wood", 0))
 		"stone_res": return int(stats.get("res_stone", 0))
 		"lumber": return int(stats.get("res_lumber", 0))
+		"cut_stone": return int(stats.get("res_cut_stone", 0))
 	return int(stats.get(id, 0))
 
 

@@ -1309,6 +1309,149 @@
   ]
  },
  {
+  "id": "stone_mill",
+  "name": "석재 작업장",
+  "nameEn": "Stone Processing Mill",
+  "emoji": "🧱",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqLevel": 17,
+  "reqMain": 5,
+  "implemented": true,
+  "buildable": true,
+  "color": "#8090A0",
+  "reqQuest": "q_hammers",
+  "note": "돌을 다듬은 돌로 (원작 수치)",
+  "levels": [
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 500,
+     "lumber": 200,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 200
+    },
+    "speedUp": 12,
+    "reqLevel": 17
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 150,
+     "lumber": 140,
+     "gold": 250
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 30
+    },
+    "speedUp": 1,
+    "reqLevel": 17
+   },
+   {
+    "time": "15:00",
+    "cost": {
+     "food": 300,
+     "lumber": 180,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 30
+    },
+    "speedUp": 1,
+    "reqLevel": 18
+   },
+   {
+    "time": "30:00",
+    "cost": {
+     "food": 500,
+     "lumber": 220,
+     "gold": 1000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 30
+    },
+    "speedUp": 2,
+    "reqLevel": 21
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "minLevel": 1,
+    "time": "30:00",
+    "cost": {
+     "stone": 50,
+     "food": 50
+    },
+    "workers": 2,
+    "reward": {
+     "cut_stone": 25,
+     "xp": 40
+    },
+    "speedUp": 6
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "minLevel": 2,
+    "time": "1:00:00",
+    "cost": {
+     "stone": 120,
+     "food": 100
+    },
+    "workers": 2,
+    "reward": {
+     "cut_stone": 50,
+     "xp": 120
+    },
+    "speedUp": 12
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "minLevel": 3,
+    "time": "2:00:00",
+    "cost": {
+     "stone": 250,
+     "food": 150
+    },
+    "workers": 2,
+    "reward": {
+     "cut_stone": 90,
+     "xp": 200
+    },
+    "speedUp": 24
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "minLevel": 4,
+    "time": "4:00:00",
+    "cost": {
+     "stone": 450,
+     "food": 250
+    },
+    "workers": 4,
+    "reward": {
+     "cut_stone": 160,
+     "xp": 300
+    },
+    "speedUp": 41
+   }
+  ]
+ },
+ {
   "id": "pig_farm",
   "name": "돼지 농장",
   "nameEn": "Pig Farm",
@@ -1319,17 +1462,131 @@
    3
   ],
   "max": null,
-  "reqLevel": 15,
-  "reqMain": 3,
-  "implemented": false,
+  "reqLevel": 18,
+  "reqMain": 5,
+  "implemented": true,
   "buildable": true,
   "color": "#C98A8A",
   "levels": [
    {
-    "time": "0:00",
-    "cost": {},
+    "time": "2:00:00",
+    "cost": {
+     "food": 400,
+     "lumber": 200,
+     "gold": 1000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 50
+    },
+    "speedUp": 4,
+    "reqLevel": 18
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 250,
+     "lumber": 150,
+     "gold": 350
+    },
+    "workers": 2,
+    "reward": {
+     "food": 10,
+     "xp": 20
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "30:00",
+    "cost": {
+     "food": 300,
+     "lumber": 200,
+     "gold": 700
+    },
+    "workers": 2,
+    "reward": {
+     "food": 10,
+     "xp": 20
+    },
+    "speedUp": 1
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 450,
+     "lumber": 250,
+     "gold": 1200
+    },
+    "workers": 2,
+    "reward": {
+     "food": 10,
+     "xp": 20
+    },
+    "speedUp": 2
+   }
+  ],
+  "reqQuest": "q_fruit",
+  "note": "금화로 음식을 (원작 수치. 3·4레벨 경험치만 2레벨과 같게)",
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 돌보기",
+    "minLevel": 1,
+    "time": "30:00",
+    "cost": {
+     "gold": 100
+    },
     "workers": 1,
-    "reward": {}
+    "reward": {
+     "food": 60,
+     "xp": 30
+    },
+    "speedUp": 5
+   },
+   {
+    "id": "standard",
+    "name": "보통 돌보기",
+    "minLevel": 2,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 500
+    },
+    "workers": 1,
+    "reward": {
+     "food": 250,
+     "xp": 80
+    },
+    "speedUp": 15
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 돌보기",
+    "minLevel": 3,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 700
+    },
+    "workers": 1,
+    "reward": {
+     "food": 375,
+     "xp": 140
+    },
+    "speedUp": 24
+   },
+   {
+    "id": "longterm",
+    "name": "장기 돌보기",
+    "minLevel": 4,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 800
+    },
+    "workers": 2,
+    "reward": {
+     "food": 500,
+     "xp": 200
+    },
+    "speedUp": 22
    }
   ]
  },
@@ -1486,17 +1743,135 @@
    2
   ],
   "max": null,
-  "reqLevel": 12,
-  "reqMain": 2,
-  "implemented": false,
+  "reqLevel": 22,
+  "reqMain": 5,
+  "implemented": true,
   "buildable": true,
   "color": "#7A4AA0",
   "levels": [
    {
-    "time": "0:00",
-    "cost": {},
-    "workers": 1,
-    "reward": {}
+    "time": "8:00:00",
+    "cost": {
+     "food": 850,
+     "cut_stone": 200,
+     "gold": 1200
+    },
+    "workers": 3,
+    "reward": {
+     "xp": 140
+    },
+    "speedUp": 16,
+    "reqLevel": 22,
+    "happiness": 50
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 350,
+     "cut_stone": 150,
+     "gold": 500
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 1,
+    "happiness": 50
+   },
+   {
+    "time": "20:00",
+    "cost": {
+     "food": 500,
+     "cut_stone": 200,
+     "gold": 1000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 1,
+    "happiness": 50
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 850,
+     "cut_stone": 350,
+     "gold": 2000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    },
+    "speedUp": 2,
+    "happiness": 50
+   }
+  ],
+  "reqQuest": "q_masks",
+  "note": "앞날을 점쳐 큰 금화를 (원작 수치. 원작 본관 7레벨은 아직 없어 5레벨로)",
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 점괘",
+    "minLevel": 1,
+    "time": "1:00:00",
+    "cost": {
+     "gold": 800
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 2000,
+     "xp": 200
+    },
+    "speedUp": 8
+   },
+   {
+    "id": "standard",
+    "name": "보통 점괘",
+    "minLevel": 2,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 1500
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 3300,
+     "xp": 300
+    },
+    "speedUp": 12
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 점괘",
+    "minLevel": 3,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 2400
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 5000,
+     "xp": 400
+    },
+    "speedUp": 17
+   },
+   {
+    "id": "longterm",
+    "name": "장기 점괘",
+    "minLevel": 4,
+    "time": "8:00:00",
+    "cost": {
+     "gold": 4000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 8000,
+     "xp": 500
+    },
+    "speedUp": 90
    }
   ]
  },
@@ -1916,5 +2291,71 @@
     "happiness": 10
    }
   ]
+ },
+ {
+  "id": "column",
+  "name": "돌기둥",
+  "nameEn": "Column",
+  "emoji": "🗿",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 17,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#D8D0B8",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 100,
+     "cut_stone": 10
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 3
+    },
+    "happiness": 16
+   }
+  ],
+  "reqQuest": "q_stone_mill"
+ },
+ {
+  "id": "idol",
+  "name": "석상",
+  "nameEn": "Idol",
+  "emoji": "🗿",
+  "category": "decor",
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 18,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "est": true,
+  "color": "#9098A0",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 150,
+     "cut_stone": 20
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 3
+    },
+    "happiness": 24
+   }
+  ],
+  "reqQuest": "q_stone_mill"
  }
 ]

@@ -92,7 +92,7 @@ func obstacle(id: String, uid: int, regrow: bool = false) -> Texture2D:
 	if not _variants.has(id):
 		var vs: Array = []
 		for i in range(1, 21):
-			if ResourceLoader.exists("res://assets/sprites2d/obstacles/%s_%d.png" % [id, i]):
+			if ResourceLoader.exists("res://assets/sprites2d/obstacles/%s_%d.png" % [id, i]) or ResourceLoader.exists("res://assets/sprites2d/snow/%s_%d.png" % [id, i]):
 				vs.append(i)
 		_variants[id] = vs
 	var v: Array = _variants[id]

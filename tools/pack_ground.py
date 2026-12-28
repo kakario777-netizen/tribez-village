@@ -15,4 +15,4 @@ import os
 if os.path.exists('godot/assets/sprites2d/snow/grass.png'):
     os.makedirs('godot/assets/bake/snow',exist_ok=True);S='godot/assets/sprites2d/snow/'
     pack('godot/assets/bake/snow/ground_a',['grass','flower','forest','path'],400,S)
-    pack('godot/assets/bake/snow/ground_b',['sand','water','rock'],512,S)
+    pack('godot/assets/bake/snow/ground_b',['sand','water','rock','ice'],400,S)

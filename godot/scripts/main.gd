@@ -175,6 +175,9 @@ func _build_terrain() -> void:
 		terrain_mat.set_shader_parameter(pname, load(_bake(k)))
 	for k in ["ground_a", "ground_b"]:
 		terrain_mat.set_shader_parameter(k, load(_bake(k)))
+	if Data.snowy:
+		terrain_mat.set_shader_parameter("b_px", 400.0)
+		terrain_mat.set_shader_parameter("lake_layer", 3.0)
 	terrain_mat.set_shader_parameter("map_n", float(Data.n))
 	terrain_mat.set_shader_parameter("ox", Data.ox)
 	terrain_mat.set_shader_parameter("oy", Data.oy)
@@ -653,6 +656,9 @@ func _build_water_deco() -> void:
 		if is_instance_valid(d):
 			d.queue_free()
 	water_deco.clear()
+	if Data.snowy:
+		_build_floes()
+		return
 	var sa := Data.start_area
 	for spec in [["deco/pond", 1, 12, 6, false], ["deco/waterfall", 2, 7, 4, true]]:
 		var t := Spr.tex(spec[0])
@@ -666,6 +672,38 @@ func _build_water_deco() -> void:
 			_chunk_for(x + n - 1, y + n - 1).add_child(s)
 		else:
 			decal_layer.add_child(s)
+
+
+## 눈 섬 앞바다: 떠다니는 얼음판 (물가에서 두 칸 넘게 떨어진 곳에 띄엄띄엄, 천천히 흔들림)
+func _build_floes() -> void:
+	var ts: Array = []
+	for i in range(1, 4):
+		var t := Spr.tex("deco/floe_%d" % i)
+		if t != null: ts.append(t)
+	if ts.is_empty():
+		return
+	for by in Data.n / 6:
+		for bx in Data.n / 6:
+			if _h01(bx, by, 71) > 0.55:
+				continue
+			var x := bx * 6 + int(_h01(bx, by, 72) * 5.0)
+			var y := by * 6 + int(_h01(bx, by, 73) * 5.0)
+			var sea := true
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					sea = sea and x + dx >= 0 and y + dy >= 0 and x + dx < Data.n and y + dy < Data.n and Data.tile(x + dx, y + dy) == "~"
+			if not sea:
+				continue
+			var t: Texture2D = ts[int(_h01(bx, by, 74) * 2.999)]
+			var s := Sprite2D.new()
+			_place_sprite(s, t, Vector2(Data.bx(x + 0.5, y + 0.5), Data.by(x + 0.5, y + 0.5)), t.get_width() / SPR_PX)
+			s.flip_h = _h01(bx, by, 75) < 0.5
+			water_deco.append(s)
+			decal_layer.add_child(s)
+			var tw := s.create_tween().set_loops()
+			var d := 2.2 + _h01(bx, by, 76) * 1.5
+			tw.tween_property(s, "position", s.position + Vector2(5.0, 2.0), d).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(s, "position", s.position, d).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 # ================================================================ 나무·돌·건물 (앞뒤 순서는 y 정렬)

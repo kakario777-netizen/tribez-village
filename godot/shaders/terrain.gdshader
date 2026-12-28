@@ -9,6 +9,8 @@ uniform sampler2D splat_c : filter_linear;   // R 바위, G 바다 깊이
 uniform sampler2DArray ground_a : repeat_enable, filter_linear_mipmap;   // 0 풀 1 꽃풀 2 숲 3 흙길
 uniform sampler2DArray ground_b : repeat_enable, filter_linear_mipmap;   // 0 모래 1 물 2 바위
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
+uniform float b_px = 512.0;      // ground_b 한 장의 크기 (눈 섬은 400)
+uniform float lake_layer = 1.0;  // 호수 그림 (눈 섬은 3 = 얼음)
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
 uniform float oy = 70.0;
@@ -42,7 +44,7 @@ void fragment() {
 	// 예전 이름으로 맞춤: a = (모래, 바다, 민물, 숲), b = (꽃, 길, 바위, 깊이)
 	vec4 a = vec4(sa3, sb3.r);
 	vec4 b = vec4(sb3.g, sb3.b, sc3.r, sc3.g);
-	vec2 tuv = p / 512.0;                          // 질감 1px = 기본 0.5px
+	vec2 tuv = p / b_px;                          // 질감 1px = 기본 0.5px
 	float n1 = texture(tex_noise, p / 900.0).r;
 	float n2 = texture(tex_noise, p / 260.0 + vec2(0.37, 0.71)).r;
 	float nz = n1 * 0.7 + n2 * 0.3;
@@ -63,7 +65,7 @@ void fragment() {
 	// 민물 (천천히 흐름)
 	float lk = clamp(a.b + a.g * smoothstep(0.02, 0.2, a.b), 0.0, 1.0);   // 강어귀: 민물이 바다까지 이어지게
 	float wl = edge(lk, nz, 0.1);
-	vec3 lake = texture(ground_b, vec3(tuv + vec2(TIME * 0.004, TIME * 0.002), 1.0)).rgb;
+	vec3 lake = texture(ground_b, vec3(tuv + (lake_layer < 1.5 ? vec2(TIME * 0.004, TIME * 0.002) : vec2(0.0)), lake_layer)).rgb;
 	col = mix(col, lake, wl);
 
 	// 바다: 해안은 밝은 청록, 멀수록 짙은 파랑

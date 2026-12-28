@@ -40,3 +40,5 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 - sprites2d/buildings/flowerbed·small_bed (화단), deco/chopblock (장작 받침): PixelLab 생성
 
 인물 얼굴(sprites2d/faces) 5명: PixelLab 글 설명만으로 생성(바탕 그림 없음), tools/import_faces.py 로 둥글게 자름
+
+[눈꽃 섬] sprites2d/snow: 1섬 그림에 눈을 얹은 밑그림(tools/snow_job.py)으로 PixelLab 에서 다시 뽑음. 넣기 tools/import_snow.py (고른 것 tools/snow_pick.py), 바닥 묶음 tools/pack_ground.py, 지도 tools/make_island2.py → tools/godot_bake.py snow

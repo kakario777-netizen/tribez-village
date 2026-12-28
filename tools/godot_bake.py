@@ -256,7 +256,11 @@ W, H = int(N * TW * OVS), int((N * TH + OY + 30) * OVS)
 ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 def _op(n):
     p = os.path.join(SPR2, n + '.png')
-    return p if SUF == 'snow' and os.path.exists(p) else os.path.join(SPR, 'obstacles', n + '.png')
+    if SUF == 'snow':
+        if os.path.exists(p): return p
+        p = os.path.join(G, 'assets/sprites2d/obstacles', n + '.png')
+        if os.path.exists(p): return p
+    return os.path.join(SPR, 'obstacles', n + '.png')
 cache = {}
 vars_ = {}
 def obstacle_sprite(t, u):

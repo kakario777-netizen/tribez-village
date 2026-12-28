@@ -93,6 +93,8 @@ func _ready() -> void:
 	font = load("res://assets/fonts/Jua-Regular.ttf")
 	_build_terrain()
 	_build_decals()
+	if Data.snowy:
+		_build_floes()
 	objects_layer = Node2D.new()
 	objects_layer.y_sort_enabled = true
 	add_child(objects_layer)
@@ -656,9 +658,6 @@ func _build_water_deco() -> void:
 		if is_instance_valid(d):
 			d.queue_free()
 	water_deco.clear()
-	if Data.snowy:
-		_build_floes()
-		return
 	var sa := Data.start_area
 	for spec in [["deco/pond", 1, 12, 6, false], ["deco/waterfall", 2, 7, 4, true]]:
 		var t := Spr.tex(spec[0])
@@ -694,7 +693,7 @@ func _build_floes() -> void:
 					sea = sea and x + dx >= 0 and y + dy >= 0 and x + dx < Data.n and y + dy < Data.n and Data.tile(x + dx, y + dy) == "~"
 			if not sea:
 				continue
-			var t: Texture2D = ts[int(_h01(bx, by, 74) * 2.999)]
+			var t: Texture2D = ts[int(_h01(bx, by, 74) * ts.size()) % ts.size()]
 			var s := Sprite2D.new()
 			_place_sprite(s, t, Vector2(Data.bx(x + 0.5, y + 0.5), Data.by(x + 0.5, y + 0.5)), t.get_width() / SPR_PX)
 			s.flip_h = _h01(bx, by, 75) < 0.5

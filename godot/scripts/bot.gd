@@ -348,7 +348,7 @@ func _deal(btype: String, did: String) -> String:
 			if did != "":
 				return "거래 막힘(%s:%s): %s" % [btype, did, why]
 	if not any:
-		return _build(btype)
+		return _build(btype) if _count_type(btype) == 0 else "짓는 중(%s)" % btype
 	return "거래할 빈 건물 없음(%s)" % btype
 
 
@@ -394,6 +394,11 @@ func _economy() -> void:
 			if full and _count_type("warehouse") < 20 and Game.build_block(Data.building_defs["warehouse"]) == "":
 				_build("warehouse")
 			break
+	if short.has("cut_stone") and _count_type("stone_mill") < 1:
+		var sw := _build("stone_mill")
+		if _lacks(sw, "lumber"):
+			short["lumber"] = true; low["lumber"] = true
+			if _count_type("lumber_mill") < 1: _build("lumber_mill")
 	# 1) 본관·집은 올릴 수 있으면 올림 (사람이 하듯)
 	for b in Game.buildings:
 		var cat: String = Data.building_defs[b["type"]]["category"]
@@ -438,6 +443,7 @@ func _economy() -> void:
 		var q: Dictionary = Data.quest_by_id[qid]
 		for i in q["steps"].size():
 			if q["steps"][i]["type"] == "deal" and q["steps"][i]["deal"] != "" and Game.step_progress(q, i) < int(q["steps"][i]["count"]): keep[q["steps"][i]["target"]] = true
+			if q["steps"][i]["type"] == "upgrade" and Game.step_progress(q, i) < int(q["steps"][i]["count"]): keep[q["steps"][i]["target"]] = true   # 올릴 건물은 비워 둠
 	var jobs: Array = []   # [점수, 종류, 대상, 거래]
 	for b in Game.buildings:
 		if b["state"] != "idle" or int(b["level"]) < 1 or (keep.has(b["type"]) and not (b["type"] == "lumber_mill" and short.has("lumber")) and not (b["type"] == "stone_mill" and short.has("cut_stone"))):
@@ -467,6 +473,9 @@ func _economy() -> void:
 	for j in jobs:
 		if Game.free_workers() <= reserve:
 			break
+		var jw := int(j[3]["workers"]) if j[1] == "deal" else int(Game.odef(j[2])["workers"])
+		if need_workers > 0 and Game.free_workers() - jw < need_workers:
+			continue
 		if j[0] <= 0.0:
 			continue
 		if j[1] == "deal":

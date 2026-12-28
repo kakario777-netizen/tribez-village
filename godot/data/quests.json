@@ -4904,7 +4904,7 @@
    ],
    "island": "marble_fjord",
    "giver": "professor",
-   "desc": "채굴장 기둥을 받칠 다듬은 돌이 한참 모자라. 잠보아한테 부탁하자.",
+   "desc": "채굴장 기둥에 선착장까지, 다듬은 돌이 한참 모자라. 잠보아한테 부탁하자.",
    "steps": [
     {
      "type": "visit",
@@ -4940,8 +4940,8 @@
     {
      "type": "send",
      "target": "cut_stone",
-     "count": 400,
-     "text": "눈꽃 섬에 다듬은 돌 400개 보내기"
+     "count": 600,
+     "text": "눈꽃 섬에 다듬은 돌 600개 보내기"
     },
     {
      "type": "send",
@@ -4974,8 +4974,8 @@
     {
      "type": "receive",
      "target": "cut_stone",
-     "count": 400,
-     "text": "눈꽃 섬에서 다듬은 돌 400개 받기"
+     "count": 600,
+     "text": "눈꽃 섬에서 다듬은 돌 600개 받기"
     },
     {
      "type": "build",

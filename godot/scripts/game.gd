@@ -137,13 +137,13 @@ func send_ship(b: Dictionary, to: String, res: String, n: int) -> bool:
 	return true
 
 
-## 대리석이 온 뒤: 되살린 스톤헨지를 한 단계 더 올릴 수 있게 (쉬고 있을 때만 바꿈)
+## 대리석이 온 뒤: 되살린 스톤헨지를 한 단계 더 올릴 수 있게 (의식 중만 아니면 바로 바꿈)
 func _ready_henge() -> void:
 	if not active_quests.has("h_henge"):
 		return
 	for o in obstacles.values():
-		if o["type"] == "stonehenge" and o["state"] == "idle":
-			o["type"] = "stonehenge_up"
+		if o["type"] == "stonehenge" and o["state"] != "work":
+			o["type"] = "stonehenge_up"; o["state"] = "idle"; o.erase("done1")
 			obstacle_changed.emit(int(o["uid"]))
 
 

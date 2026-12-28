@@ -12,7 +12,7 @@ for p in sorted(glob.glob(D+'buildings/*.png'))*1+[D+f'obstacles/{n}.png' for n 
     if m is None: rep.append(('없음',n));continue
     a=np.array(Image.open(p).convert('RGBA'));H,W=a.shape[:2];mi=Image.open(m).convert('RGBA')
     if n=='construction': continue
-    k=400/512 if mi.width==512 else 320/384 if n in('warehouse_4','warehouse_5','warehouse_6','warehouse_7') else 1.   # 최대 400px 라 줄여 뽑은 그림
+    k=400/512 if mi.width==512 else 1.   # 최대 400px 라 줄여 뽑은 그림
     if k!=1: mi=mi.resize((round(mi.width*k),round(mi.height*k)),Image.BOX)
     ma=np.array(mi);al=ma[...,3]>100;fl=(ma[...,0]>110)&al
     pad=200;MA=np.pad(al,pad);MF=np.pad(fl,pad);sa=a[...,3]>100;best=None

@@ -8,14 +8,14 @@ def trunk(c,h,r=.13,lean=(0,0),roots=6):
     for i in range(5): a=i*1.26+.3;d=V((math.cos(a),math.sin(a),0));cyl('log2',c+d*r*1.08+V((0,0,.05)),c.lerp(t,.8)+d*r*.78,.014,n=5)
     return t
 def branch(a,b,r=.05): cyl('log',a,b,r,r*.7,8)
-LV=lambda c,r,sd,fl=None,sz=.8,n=None:leafy(c,r,sz,n or int(150+r*330),sd=sd,fl=fl,nf=8)
+LV=lambda c,r,sd,fl=None,sz=.8,n=None:leafy(c,r,sz,n or int(150+r*330),sd=sd,fl=fl,nf=8 if fl!='pink' else 34)
 def tree(N,h,blobs,r=.13,lean=(0,0),fl=None,sz=.8):
     C=(N/2,N/2,0);h-=.17;t=trunk(C,h,r,lean);blobs=[(x,y,z-.2,q) for x,y,z,q in blobs]
     for i,(x,y,z,q) in enumerate(blobs): branch(V(C).lerp(t,.75),(N/2+x*.6,N/2+y*.6,z-q*.3),r*.4);LV((N/2+x,N/2+y,z),q,i+3,fl,sz)
     tuft(N/2-.2,N/2+.12,.8);tuft(N/2+.1,N/2-.22,.8)
 def t1(fl=None): tree(1.0,.72,[(.2,.2,.98,.32),(-.2,.2,.92,.31),(.2,-.2,.92,.31),(0,0,1.22,.34),(-.17,-.17,.95,.29)],fl=fl)
 def t2(): tree(1.0,.8,[(.1,-.14,.95,.32),(-.12,.14,1.02,.31),(-.1,-.1,1.2,.31),(.05,.05,1.38,.3),(.0,.0,1.0,.33)],.12)
-def t3(): tree(1.0,.62,[(.24,-.24,.88,.31),(-.24,.24,.84,.3),(-.06,-.06,1.02,.36),(.16,.16,1.14,.3)],.14)
+def t3(fl=None): tree(1.0,.62,[(.24,-.24,.88,.31),(-.24,.24,.84,.3),(-.06,-.06,1.02,.36),(.16,.16,1.14,.3)],.14,fl=fl)
 def t4(): tree(1.0,.78,[(-.2,.24,1.02,.3),(.06,-.1,1.2,.34),(.22,-.3,.9,.25),(-.14,-.06,.93,.26)],.12,(-.06,.1))
 def t5(): tree(1.0,.7,[(.1,.1,.96,.32),(-.1,-.06,.9,.31),(0,0,1.22,.3)],.11)
 def pine():   # 잎을 층층이 붙인 침엽수. 잎 색은 넓은잎나무와 같은 계열
@@ -44,6 +44,6 @@ def stump():
     for i in range(10): a=i*.628;d=V((math.cos(a),math.sin(a),0));cyl('log2',c+d*.262+V((0,0,.03)),c+d*.236+V((0,0,.29)),.014,n=5)
     tuft(.2,.62,1.1);tuft(.62,.2,1.1);LV((.74,.3,.06),.1,3,n=40)
 G={'tree_1':(t1,1.0,1.4),'tree_2':(t2,1.0,1.5),'tree_3':(t3,1.0,1.4),'tree_4':(t4,1.0,1.4),'tree_5':(t5,1.0,1.4),'tree_6':(pine,1.0,1.5),
- 'apple_tree':(lambda:t1('red'),1.0,1.4),'big_tree':(big,2,1.25),'bush':(lambda:low(1),1,.875),'berry_bush':(lambda:low(1,'red'),1,.875),'berry_bush_empty':(lambda:low(1,None,1),1,.875),'stump':(stump,1,.875)}
+ 'apple_tree':(lambda:t1('red'),1.0,1.4),'bloom_tree':(lambda:t3('pink'),1.0,1.4),'big_tree':(big,2,1.25),'bush':(lambda:low(1),1,.875),'berry_bush':(lambda:low(1,'red'),1,.875),'berry_bush_empty':(lambda:low(1,None,1),1,.875),'stump':(stump,1,.875)}
 if __name__=='__main__':
     n=sys.argv[1];f,N,tall=G[n];f();render(n,N,768,tall)   # 1.25칸 모형을 1칸 폭 그림(160px)에 담아 나무를 1.25배로

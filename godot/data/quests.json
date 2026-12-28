@@ -3879,7 +3879,7 @@
      "count": 4,
      "text": "나무나 눈더미를 치우며 악보 조각 4장 찾기",
      "from": "clear:tree|clear:bush|clear:stone|clear:snowdrift|clear:big_snowdrift",
-     "chance": 0.4
+     "chance": 0.25
     },
     {
      "type": "find",
@@ -3887,7 +3887,7 @@
      "count": 1,
      "text": "덤불이나 돌 사이에서 피리 찾기",
      "from": "clear:bush|clear:stone|gather:berry_bush",
-     "chance": 0.35
+     "chance": 0.25
     }
    ],
    "reward": {

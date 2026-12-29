@@ -283,12 +283,22 @@ func amount(id: String) -> int:
 	return 0
 
 
+## 그 레벨이 되는 데 필요한 누적 경험치. 표가 끝난 뒤에도 같은 규칙(필요량이 레벨마다 200만씩 늘어남)으로 끝없이 이어짐
+func xp_at(lv: int) -> int:
+	var n: int = Data.xp_start.size()
+	if lv <= n: return int(Data.xp_start[maxi(lv, 1) - 1])
+	var last := int(Data.xp_start[n - 1])
+	var gap := last - int(Data.xp_start[n - 2])
+	var k := lv - n
+	return last + gap * k + 1000000 * k * (k + 1)
+
+
 func xp_for_next() -> int:
-	return int(Data.xp_start[level]) if level < Data.xp_start.size() else -1
+	return xp_at(level + 1)
 
 
 func xp_for_cur() -> int:
-	return int(Data.xp_start[level - 1]) if level - 1 < Data.xp_start.size() else 0
+	return xp_at(level)
 
 
 func count(type: String) -> int:
@@ -1134,14 +1144,13 @@ func _unlock(t: Dictionary) -> void:
 
 
 # ================================================================ 시간 진행
-## 앱을 꺼 두거나 내려 둔 동안에도 마을 시간은 흐름 (실제 8시간까지, 빨라도 x10으로 셈)
-const AWAY_MAX := 8.0 * 3600.0
+## 앱을 꺼 두거나 내려 둔 동안에도 마을 시간은 흐름. 껐을 때와 켰을 때의 시각 차이로 한 번에 계산하므로 길이 제한 없음 (시험용 빠른 속도만 x10으로 셈)
 var saved_at := 0.0      # 마지막으로 저장한 실제 시각
 
 func catch_up() -> void:
-	var real := clampf(Time.get_unix_time_from_system() - saved_at, 0.0, AWAY_MAX) if saved_at > 0.0 else 0.0
+	var real := maxf(0.0, Time.get_unix_time_from_system() - saved_at) if saved_at > 0.0 else 0.0
 	saved_at = Time.get_unix_time_from_system()
-	if real < 60.0: return
+	if real < 1.0: return
 	for j in buildings + obstacles.values() + ([explore] if not explore.is_empty() else []):      # 걸어가던 주민은 벌써 도착
 		if (j == explore or j["state"] in ["construct", "upgrade", "deal", "work"]) and is_waiting(j): _start_timer(j)
 	var n := _running_jobs().size()
@@ -1150,7 +1159,7 @@ func catch_up() -> void:
 	tick(real * mini(speed, 10))
 	Snd.sfx_on = snd
 	n -= _running_jobs().size()
-	message.emit("자리를 비운 동안 %s 지났어요%s" % [("%d시간" % int(real / 3600.0)) if real >= 3600.0 else ("%d분" % int(real / 60.0)), ". 일 %d가지가 끝났어요!" % n if n > 0 else ""])
+	if real >= 60.0: message.emit("자리를 비운 동안 %s 지났어요%s" % [("%d일 %d시간" % [int(real / 86400.0), int(fmod(real, 86400.0) / 3600.0)]) if real >= 86400.0 else ("%d시간" % int(real / 3600.0)) if real >= 3600.0 else ("%d분" % int(real / 60.0)), ". 일 %d가지가 끝났어요!" % n if n > 0 else ""])
 	save_game()
 
 
@@ -1750,7 +1759,7 @@ func daily_ready_count() -> int:
 
 
 func daily_reward(bonus: bool = false) -> Dictionary:
-	return {"gold": int(Data.daily["bonusGold"]) * level} if bonus else {"gold": int(Data.daily["gold"]) * level, "xp": int(Data.daily["xp"]) * level}
+	return {"gold": int(Data.daily["bonusGold"]) * level} if bonus else {"gold": int(Data.daily["gold"]) * level, "xp": maxi(int(Data.daily["xp"]) * level, int((xp_for_next() - xp_for_cur()) * 0.03))}
 
 
 func claim_daily(i: int) -> bool:

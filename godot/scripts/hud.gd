@@ -70,6 +70,7 @@ class StarBadge extends Control:
 	func _draw() -> void:
 		if _lbl != null:
 			_lbl.text = str(level)
+			_lbl.add_theme_font_size_override("font_size", int(custom_minimum_size.y * (0.36 if level < 100 else 0.28 if level < 1000 else 0.22)))      # 세 자리부터는 별 안에 들어가게
 
 
 class Petals extends Control:
@@ -698,7 +699,7 @@ func update_hud() -> void:
 	var nx := Game.xp_for_next()
 	if nx > 0:
 		xp_bar.fraction = float(Game.xp - cur) / max(1, nx - cur)
-		xp_bar.text = "%d / %d" % [Game.xp - cur, nx - cur]
+		xp_bar.text = "%d / %d" % [Game.xp - cur, nx - cur] if nx - cur < 100000 else "%s / %s" % [Data.fmt_num(Game.xp - cur), Data.fmt_num(nx - cur)]
 	else:
 		xp_bar.fraction = 1.0
 		xp_bar.text = str(Game.xp)
@@ -2208,10 +2209,10 @@ func quest_done_dialog(q: Dictionary) -> void:
 			K.pulse(r, 1.25))
 
 
-## 첫 섬 이야기의 끝
+## 한 섬 이야기를 마치고 다음 섬으로 넘어가는 창 (끝이 아님)
 func ending_dialog(which: String = "q_depart") -> void:
 	var last := which == "s_home"
-	var body := open_dialog("오로라 이야기, 끝" if last else "첫 번째 섬 이야기, 끝", 0.5, true)
+	var body := open_dialog("다음 바다로" if last else "눈꽃 섬으로", 0.5, true)
 	var pc := CenterContainer.new()
 	pc.add_child(K.tex_rect(Spr.obstacle("leaf_ship" if last else "raft", 1), 260, 184))
 	body.add_child(pc)
@@ -2219,7 +2220,7 @@ func ending_dialog(which: String = "q_depart") -> void:
 	for b in Game.buildings:
 		if Game.bdef(b)["category"] != "decor" and int(b["level"]) >= 1: homes += 1
 	for t in [["함께한 주민 %d명 · 세운 건물 %d채 · 이룬 이야기 %d개" % [Game.population(), homes, Game.done_quests.size()], 22, K.INK_DARK],
-			["마을은 계속돼요. 오늘의 부탁과 아직 안 가 본 땅이 기다려요" if last else "뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
+			["우상의 눈빛이 안개 해안을 가리켜요. 다음 이야기로 이어져요" if last else "뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
 		var l := K.label(t[0], t[1], t[2], true)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(l)

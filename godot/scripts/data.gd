@@ -322,6 +322,8 @@ func fmt_time(sec: float) -> String:
 
 
 func fmt_num(v: int) -> String:
+	if v >= 1000000000:
+		return "%.1fB" % (v / 1000000000.0)
 	if v >= 1000000:
 		return "%.1fM" % (v / 1000000.0)
 	if v >= 10000:

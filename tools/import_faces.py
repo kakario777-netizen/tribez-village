@@ -4,7 +4,7 @@ import glob,sys,numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 BG=np.array([110,176,204])
-L={'girl':('z2_girl_31',64,64,128),'explorer':('z2_explorer_7',64,64,128),'jamboa':('z2_jamboa_500',64,64,128),'shaman':('z3_shaman_7',64,64,128),
+L={'girl':('z2_girl_31',64,64,128),'explorer':('z2_explorer_7',64,64,128),'jamboa':('z2_jamboa_500',64,64,128),'shaman':('z4_shaman_100_77',64,64,128),
 'hermit':('z3_hermit_77',64,64,128),'singer':('z2_singer_7',64,64,128),'child':('z3_child_500',64,64,128),'father':('z2_father_7',64,64,128),'mother':('z2_mother_77',64,64,128),
 'merchant':('z3_merchant_77',64,64,128),'danbi':('z2_danbi_77',64,64,128),'robot':('z2_robot_500',64,56,96),'guardian':('z2_guardian_77',64,64,128)}
 for n,(v,cx,cy,C) in L.items():

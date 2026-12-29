@@ -65,6 +65,8 @@ WORK = {  # 게임 동작 이름: 픽셀랩 동작 설명에 들어 있는 낱�
     'weed': 'pulling up weeds', 'hoe': 'hoeing', 'water': 'watering', 'pour': 'bartender',
     'feed': 'feeding chickens', 'dig': 'digging', 'shoo': 'shooing',
 }
+# 다시 뽑은 동작(설명이 '이름, ' 으로 시작)이 있으면 그것을 씀
+REDO = {'pick': 'breaking a rock, ', 'water': 'watering, ', 'dig': 'digging, ', 'shoo': 'shooing away, ', 'haul': 'while carrying walking'}
 
 # 동작마다 쓸 장면 순서 8칸 (게임에서 5번째 칸 = 내려치는 순간에 소리). 연장이 안 보이거나 흰 줄이 생긴 장면은 빼고 다시 엮음.
 # 없는 동작은 뽑힌 그대로 0~7. 뒤에 _b = 뒷모습
@@ -75,13 +77,13 @@ SEQ = {
            'drink': '12345676', 'haul': '34567654'},
     'm2': {'chop': '46667714', 'chop_b': '12347761', 'pick': '23347771', 'pick_b': '11114676', 'hammer': '46465756', 'hammer_b': '36367713',
            'hoe': '23324567', 'hoe_b': '33334774', 'water_b': '12345673', 'pour': '12345675', 'pour_b': '12345676', 'feed': '34567654',
-           'feed_b': '12345672', 'dig_b': '11234561', 'shoo': '12671672'},
+           'feed_b': '12345672', 'dig_b': '11234561', 'shoo': '12671672', 'haul': '23456765', 'water': '12345676', 'dig': '22334432', 'shoo_b': '12345654'},
     'f1': {'chop': '45657712', 'chop_b': '12346775', 'pick_b': '22224574', 'hammer': '44443737', 'hammer_b': '77763456', 'hoe': '12314567',
            'hoe_b': '32337743', 'water': '23456754', 'water_b': '12345672', 'pour': '23456765', 'pour_b': '23456763', 'feed_b': '12345671',
-           'dig': '12345672', 'dig_b': '01234560'},
+           'dig': '12345672', 'dig_b': '01234560', 'haul': '45674567', 'pick': '11114567', 'feed': '12345671', 'shoo': '24532453', 'shoo_b': '12367126'},
     'f2': {'chop': '44441122', 'chop_b': '12347771', 'pick': '01237760', 'pick_b': '00003567', 'hammer': '04542321', 'hammer_b': '46462334',
            'hoe': '33334567', 'hoe_b': '22324567', 'water': '12345672', 'water_b': '12345677', 'pour': '12345675', 'pour_b': '12345675',
-           'feed': '12345671', 'feed_b': '22345673', 'dig': '11234431', 'dig_b': '11234542', 'shoo_b': '01234560'},
+           'feed': '12345671', 'feed_b': '22345673', 'dig': '11234431', 'dig_b': '11234542', 'shoo_b': '01234560', 'haul': '56765676'},
 }
 
 def tidy(im):
@@ -113,10 +115,10 @@ def villagers():
             for n, im in enumerate(find(a, 'v3:walking', dn)):
                 save(fm.cut(im), f'people/villager_{idx}_walk{n}{suf}')
             for name, word in WORK.items():
-                put(name, find(a, word, dn)[1:], suf)   # 첫 장은 연장 없는 기본 자세라 뺌
+                put(name, find(a, (REDO[name] + '|' if name in REDO else '') + word, dn)[1:], suf)   # 첫 장은 연장 없는 기본 자세라 뺌
         put('clap', find(a, 'clapping', 'south'), '')
         put('drink', find(a, 'drinking from', 'south-east')[1:], '')
-        put('haul', find(a, 'while carrying', 'south-east')[1:], '')
+        put('haul', find(a, REDO['haul'] + '|while carrying', 'south-east')[1:], '')
         print('villager', idx, who)
 
 def rooster():
@@ -146,8 +148,9 @@ def people2():
             save(fm.cut(im), f'npc/{who}_walk_back_{n}')
         for n, im in enumerate(se('waving hello|talking')[1:]):
             save(fm.cut(im), f'npc/{who}_wave_{n}')
-        for n, im in enumerate(se('talking')[1:]):
-            save(fm.cut(im), f'npc/{who}_work_{n}')
+        tk = se('talking')[1:]      # 교수는 하얗게 번쩍인 장면 셋을 빼고 엮음
+        for n, c in enumerate('01233217' if who == 'professor' else '01234567'):
+            save(fm.cut(tk[int(c)]), f'npc/{who}_work_{n}')
         save(fm.cut(se('standing still')[0]), f'npc/{who}_front_0')
         print(who)
 

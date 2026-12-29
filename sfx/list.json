@@ -135,48 +135,56 @@
   "take": "1T1b9Vkfkrt5Ah7uGXA1"
  },
  "pour": {
-  "prompt": "Pouring water from a jug into a cup, clear liquid pouring and gurgling sound",
+  "prompt": "Pouring water from a jug into a cup, clear liquid pouring and gurgling",
   "db": -15,
-  "sec": 1.5
+  "sec": 1.5,
+  "take": "EjP3Sr9AbBoUdHXcSzOw"
  },
  "shovel": {
-  "prompt": "Shovel stabbing into gravel and dirt, one loud crunchy scoop",
+  "prompt": "Spade scooping sand and gravel, loud and close",
   "db": -15,
-  "sec": 1
+  "sec": 1,
+  "take": "YtjQpDzqL7eDJWllFLvn"
  },
  "hoe2": {
   "prompt": "Digging in dirt with a garden tool, single dull soil thud",
-  "db": -15,
-  "sec": 1
+  "db": -13,
+  "sec": 1,
+  "take": "4jwAKeqhgjDY1oFAEdug"
  },
  "got_wood": {
-  "prompt": "Two wooden blocks knocking together, hollow wood knock",
+  "prompt": "Firewood logs dropped on a wood pile, clattering",
   "db": -15,
-  "sec": 1
+  "sec": 1,
+  "take": "FC7pS6q178PvFBxyQCGN"
  },
  "trade": {
-  "prompt": "Handful of gold coins jingling and dropped into a leather pouch",
+  "prompt": "Coins clinking on a wooden table, a few coins",
   "db": -15,
-  "sec": 2
+  "sec": 2,
+  "take": "h4hA7qMyAxqc8ahXJCLV"
  },
  "sail": {
-  "prompt": "Ocean waves splashing against a wooden boat, sail flapping in wind",
-  "db": -15,
-  "sec": 4
+  "prompt": "Ocean waves splashing against a small wooden boat, sail flapping in wind",
+  "db": -14,
+  "sec": 4,
+  "take": "EByp5QnQfPDCaALsmKKa"
  },
  "lift": {
-  "prompt": "Cute slide whistle going up quickly, cartoon",
+  "prompt": "Cartoon pop and boing, light rubber bounce, playful",
   "db": -15,
-  "sec": 0.6
+  "sec": 0.6,
+  "take": "8ys0oyRwMQ1ECq3dWFFI"
  },
  "amb_waves": {
-  "prompt": "Calm tropical island shore, small gentle waves lapping on sand, soft and distant, no birds, no music, seamless loop",
-  "db": -28,
-  "sec": 22
+  "prompt": "sfx/waves.py 로 만듦 (뽑은 것은 동물 소리가 섞여서 안 씀)",
+  "db": -30,
+  "take": "waves_made"
  },
  "amb_wind": {
   "prompt": "Soft cold winter wind blowing over a quiet snowy field, gentle, low, no whistling, no music, seamless loop",
-  "db": -28,
-  "sec": 22
+  "db": -30,
+  "sec": 22,
+  "take": "Q5cs5r9od1NqgM03qOBi"
  }
 }

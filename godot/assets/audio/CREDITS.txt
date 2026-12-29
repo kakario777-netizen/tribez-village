@@ -4,4 +4,5 @@
 - Kenney (kenney.nl) — RPG Audio, Impact Sounds, Music Jingles(Steel), Interface Sounds (CC0)
 모음 출처: github.com/SoundSafari/CC0-1.0-Music, github.com/lavenderdotpet/CC0-Public-Domain-Sounds, github.com/Calinou/kenney-interface-sounds
 - 인물 목소리(voice/) — ElevenLabs(eleven_v4)로 만든 AI 목소리: 오로라 Aria, 교수 Jinho, 잠보아 Bongpal, 주술사 Sense, 은둔자 Baek San, 가락 Rozy, 송이 Sol (유료 요금제로 만듦, CC0 아님)
-- 일하는 소리·동물·머로드·완성 소리 등(sfx/list.json 에 적힌 것) — ElevenLabs(eleven_text_to_sound_v3)로 만든 효과음 (유료 요금제로 만듦, CC0 아님)
+- 일하는 소리·동물·머로드·완성·항해·눈 섬 바람 등(sfx/list.json 에 적힌 것) — ElevenLabs(eleven_text_to_sound_v3)로 만든 효과음 (유료 요금제로 만듦, CC0 아님)
+- 파도(amb_waves) — 직접 만듦(sfx/waves.py)

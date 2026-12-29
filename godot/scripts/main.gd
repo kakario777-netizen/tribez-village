@@ -125,6 +125,7 @@ func _ready() -> void:
 	hud = load("res://scripts/hud.gd").new()
 	hud.island = self
 	add_child(hud)
+	Game.catch_up.call_deferred()
 	_update_zoom_limits()
 	get_viewport().size_changed.connect(_update_zoom_limits)
 	_set_zoom(DEFAULT_ZOOM)
@@ -144,6 +145,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		Game.save_game()
+	elif what == NOTIFICATION_APPLICATION_RESUMED and is_inside_tree():
+		Game.catch_up()
 
 
 # ================================================================ 바닥

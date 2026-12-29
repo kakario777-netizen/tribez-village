@@ -1134,6 +1134,26 @@ func _unlock(t: Dictionary) -> void:
 
 
 # ================================================================ 시간 진행
+## 앱을 꺼 두거나 내려 둔 동안에도 마을 시간은 흐름 (실제 8시간까지, 빨라도 x10으로 셈)
+const AWAY_MAX := 8.0 * 3600.0
+var saved_at := 0.0      # 마지막으로 저장한 실제 시각
+
+func catch_up() -> void:
+	var real := clampf(Time.get_unix_time_from_system() - saved_at, 0.0, AWAY_MAX) if saved_at > 0.0 else 0.0
+	saved_at = Time.get_unix_time_from_system()
+	if real < 60.0: return
+	for j in buildings + obstacles.values() + ([explore] if not explore.is_empty() else []):      # 걸어가던 주민은 벌써 도착
+		if (j == explore or j["state"] in ["construct", "upgrade", "deal", "work"]) and is_waiting(j): _start_timer(j)
+	var n := _running_jobs().size()
+	var snd := Snd.sfx_on
+	Snd.sfx_on = false
+	tick(real * mini(speed, 10))
+	Snd.sfx_on = snd
+	n -= _running_jobs().size()
+	message.emit("자리를 비운 동안 %s 지났어요%s" % [("%d시간" % int(real / 3600.0)) if real >= 3600.0 else ("%d분" % int(real / 60.0)), ". 일 %d가지가 끝났어요!" % n if n > 0 else ""])
+	save_game()
+
+
 func advance(real_seconds: float) -> void:
 	daily_check()
 	tick(real_seconds * speed)
@@ -1455,7 +1475,8 @@ func _island_state() -> Dictionary:
 
 func save_game() -> void:
 	var o := _island_state()
-	o.merge({"v": SAVE_VERSION, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "daily": daily, "drum": drum_until, "stats": stats, "claimed": claimed,
+	saved_at = Time.get_unix_time_from_system()
+	o.merge({"v": SAVE_VERSION, "at": saved_at, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "daily": daily, "drum": drum_until, "stats": stats, "claimed": claimed,
 		"murlodAt": murlod_at, "xp": xp, "level": level, "clock": clock, "speed": speed, "nextUid": next_uid,
 		"done": done_quests, "seen": seen_quests, "maxZoom": allow_max_zoom})
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -1476,7 +1497,7 @@ func load_game() -> bool:
 		Data.load_island(isl)
 	shipments = d.get("ships", []) if d.get("ships", []) is Array else []
 	other_islands = d.get("others", {}) if d.get("others", {}) is Dictionary else {}
-	gold = int(d["gold"]); bag = d.get("bag", {}); daily = d.get("daily", {}); drum_until = float(d.get("drum", 0.0)); murlod_at = float(d.get("murlodAt", 0.0))
+	saved_at = float(d.get("at", 0.0)); gold = int(d["gold"]); bag = d.get("bag", {}); daily = d.get("daily", {}); drum_until = float(d.get("drum", 0.0)); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
 	next_uid = int(d["nextUid"]); allow_max_zoom = bool(d.get("maxZoom", false))
 	done_quests = []

@@ -3416,8 +3416,8 @@
     {
      "type": "have",
      "target": "lumber",
-     "count": 300,
-     "text": "목재 300개 모아 두기"
+     "count": 150,
+     "text": "목재 150개 모아 두기"
     },
     {
      "type": "have",

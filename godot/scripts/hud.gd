@@ -295,9 +295,14 @@ func _on_update_checked(v: int) -> void:
 		if manual:
 			show_msg("이미 최신 버전이에요 (%s)" % Updater.version_text())
 		return
+	while not manual and (advisor.visible or not advisor_queue.is_empty() or dialog_layer.get_child_count() > 0 or (chapter_card != null and is_instance_valid(chapter_card))):
+		await get_tree().create_timer(1.0).timeout      # 이야기가 끝난 뒤에 알림
 	var body := open_dialog("새 버전 있음", 0.5)
-	body.add_child(K.label("2.0.%d" % v, 21, K.INK, true))
+	var vl := K.label("2.0.%d" % v, 21, K.INK, true)
+	vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(vl)
 	_update_lbl = K.label("", 20, K.GOLD)
+	_update_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(_update_lbl)
 	var row := K.hbox(14)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -962,10 +967,13 @@ func next_advisor() -> void:
 	var q: Dictionary = advisor_queue.pop_front()
 	if q.has("ending"):
 		advisor.visible = false
-		ending_dialog()
+		ending_dialog(str(q["ending"]))
 		return
 	if q.has("chapter") and not q.has("id"):
 		advisor.visible = false
+		if dialog_layer.get_child_count() > 0:      # 창이 떠 있으면 닫힌 뒤에 보여 줌
+			advisor_queue.push_front(q)
+			return
 		_chapter_card(str(q["chapter"]))
 		return
 	var g: Dictionary = Data.givers.get(q["giver"], {})
@@ -1562,6 +1570,14 @@ func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	if int(l2["capacity"]) > 0:
 		extra = _t("용량 %d" % int(l2["capacity"]), int(round(w / 18.0)), CREAM_TXT)
 		gain = []
+	if d["id"] == "main":      # 본관을 올리면 새로 지을 수 있는 건물
+		var nw: Array = Data.buildings.filter(func(e): return Game.req_main(e) == lv + 1 and e["buildable"] and Game.island_has(e)).map(func(e): return str(e["name"]))
+		if not nw.is_empty():
+			extra = _t(K.kr(", ".join(nw)), 21 if nw.size() < 3 else 17, CREAM_TXT)
+			extra.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			extra.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			extra.custom_minimum_size.x = w * 0.6
+			gain = []
 	var pic := _pic(Spr.tex("ui/s_up"))
 	var btn := _btn("레벨 %d로" % (lv + 1), Game.upgrade_block(b), "teal", _seq(func(): Game.upgrade(b), close_dialog), 22)
 	_tag(btn, ["upgrade:%s:%d" % [b["type"], lv + 1]], Game.upgrade_block(b) == "")
@@ -1910,10 +1926,32 @@ func _find(s: Dictionary) -> void:
 			list = _find_pref(tgt, func(b): return b["state"] == "idle")
 	if list.is_empty() and Data.building_defs.has(tgt):
 		open_store(Data.building_defs[tgt]["category"])
+	elif list.is_empty() and _find_locked(s):
+		pass
 	elif list.is_empty():
 		show_msg("곧 나타날 거예요. 조금만 기다려요" if tgt in Game.WALKERS or "clear:" + Game.walker_kind() in str(s["from"]) else "근처에 대상이 없어요")
 	else:
 		island.show_targets(list)
+
+
+## 찾을 것이 이 섬에 없을 때: 아직 안 연 땅에 있으면 그 땅의 팻말을, 거기서만 나오는 건물이 없으면 상점을 보여 줌
+func _find_locked(s: Dictionary) -> bool:
+	var types: Array = str(s["target"]).split("|")
+	for src in str(s["from"]).split("|"):
+		var p := src.split(":")
+		if p.size() < 2: continue
+		types.append(p[1])
+		if p[0] in ["tax", "deal", "dealdone", "upgrade"] and Data.building_defs.has(p[1]) and Game.count(p[1]) == 0:
+			open_store(Data.building_defs[p[1]]["category"])
+			return true
+	for o in Game.obstacles.values():
+		if not (o["type"] in types) or Game.is_unlocked(int(o["x"]), int(o["y"])): continue
+		var t := Game.territory_at(int(o["x"]), int(o["y"]))
+		if t.is_empty(): continue
+		if Game.territory_adjacent(t): island.show_targets([["s", t["id"]]])
+		show_msg("%s 땅을 열면 있어요" % str(t["name"]))
+		return true
+	return false
 
 
 ## 돋보기 길잡이: 건물을 누른 뒤에도 마지막으로 눌러야 하는 버튼까지 화살표가 따라감
@@ -2145,7 +2183,7 @@ func item_dialog(id: String) -> void:
 
 
 func quest_done_dialog(q: Dictionary) -> void:
-	if q["id"] == "q_depart": advisor_queue.push_front({"ending": true})
+	if q["id"] in ["q_depart", "s_home"]: advisor_queue.push_front({"ending": str(q["id"])})
 	_queue_talk(q.get("talkDone", []), true, str(q["id"]) + "_e")
 	var body := open_dialog("퀘스트 완료!", 0.46, true)
 	var pr := CenterContainer.new()
@@ -2171,16 +2209,17 @@ func quest_done_dialog(q: Dictionary) -> void:
 
 
 ## 첫 섬 이야기의 끝
-func ending_dialog() -> void:
-	var body := open_dialog("첫 번째 섬 이야기, 끝", 0.5, true)
+func ending_dialog(which: String = "q_depart") -> void:
+	var last := which == "s_home"
+	var body := open_dialog("오로라 이야기, 끝" if last else "첫 번째 섬 이야기, 끝", 0.5, true)
 	var pc := CenterContainer.new()
-	pc.add_child(K.tex_rect(Spr.obstacle("raft", 1), 260, 184))
+	pc.add_child(K.tex_rect(Spr.obstacle("leaf_ship" if last else "raft", 1), 260, 184))
 	body.add_child(pc)
 	var homes := 0
 	for b in Game.buildings:
 		if Game.bdef(b)["category"] != "decor" and int(b["level"]) >= 1: homes += 1
 	for t in [["함께한 주민 %d명 · 세운 건물 %d채 · 이룬 이야기 %d개" % [Game.population(), homes, Game.done_quests.size()], 22, K.INK_DARK],
-			["뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
+			["마을은 계속돼요. 오늘의 부탁과 아직 안 가 본 땅이 기다려요" if last else "뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
 		var l := K.label(t[0], t[1], t[2], true)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(l)

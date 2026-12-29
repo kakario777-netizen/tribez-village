@@ -1134,6 +1134,146 @@
    },
    "est": true,
    "implemented": true
+  },
+  {
+   "id": "star_ship",
+   "name": "떨어진 별배",
+   "size": [
+    5,
+    5
+   ],
+   "action": "살펴보기",
+   "firstTime": "4:00:00",
+   "firstCost": {
+    "food": 200,
+    "gold": 5000
+   },
+   "firstReward": {
+    "xp": 3000
+   },
+   "time": "1:00:00",
+   "cost": {
+    "food": 80,
+    "gold": 600
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 900
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "needQuest": "m_saucer",
+   "note": "문틈으로 불빛이 깜박여요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "mist_vent",
+   "name": "안개 구멍",
+   "size": [
+    2,
+    2
+   ],
+   "action": "막기",
+   "time": "4:00:00",
+   "cost": {
+    "food": 500,
+    "cut_marble": 75,
+    "gold": 10000
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 4000
+   },
+   "needQuest": "m_seal",
+   "note": "차가운 안개가 쉬지 않고 새어 나와요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "merchant_tent",
+   "name": "고비의 천막",
+   "size": [
+    3,
+    3
+   ],
+   "action": "흥정하기",
+   "firstTime": "1:00",
+   "firstCost": {
+    "gold": 50000
+   },
+   "firstReward": {
+    "xp": 3000
+   },
+   "time": "1:00:00",
+   "cost": {
+    "gold": 3000
+   },
+   "workers": 1,
+   "reward": {
+    "gold": 5500,
+    "xp": 500
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "needQuest": "m_price",
+   "note": "구경은 공짜예요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "merchant_ruin",
+   "name": "무너진 상인의 집",
+   "size": [
+    3,
+    3
+   ],
+   "action": "다시 세우기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 600,
+    "marble": 300,
+    "gold": 15000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 3000
+   },
+   "becomes": "merchant_house",
+   "needQuest": "m_home",
+   "note": "보라색 지붕이 무너져 있어요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "merchant_house",
+   "name": "보라 지붕 집",
+   "size": [
+    3,
+    3
+   ],
+   "action": "인사하기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "gold": 600,
+    "xp": 120
+   },
+   "persistent": true,
+   "regrow": "1:00:00",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
   }
  ]
 }

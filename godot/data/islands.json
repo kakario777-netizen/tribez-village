@@ -59,7 +59,10 @@
     "bathhouse": 2,
     "lumber_mill": 2,
     "zeppelin_harbor": 3,
-    "stone_mill": 3
+    "stone_mill": 3,
+    "sand_pit": 5,
+    "marble_shop": 5,
+    "cafeteria": 1
    }
   },
   {

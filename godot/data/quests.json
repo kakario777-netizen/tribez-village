@@ -6702,6 +6702,762 @@
      "알다마다. 하지만 그건… 공짜가 아니지!"
     ]
    ]
+  },
+  {
+   "id": "m_meal",
+   "title": "빈속의 장사꾼",
+   "after": [
+    "m_guest"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "빈속으로 흥정하는 장사꾼은 없소. 밥부터 먹읍시다!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "cafeteria",
+     "count": 1,
+     "text": "식당 짓기"
+    },
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 2,
+     "text": "식당 손님 소원 2번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 9000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "사흘 만에 먹는 밥이오. 좋소, 하나는 그냥 알려 주리다."
+    ],
+    [
+     "merchant",
+     "어느 밤 별이 떨어졌지. 안개는 그날부터였소."
+    ],
+    [
+     "child",
+     "별이요? 진짜 별이요?"
+    ]
+   ],
+   "chapter": "14장 · 떨어진 별"
+  },
+  {
+   "id": "m_star",
+   "title": "별이 떨어진 곳",
+   "after": [
+    "m_meal"
+   ],
+   "island": "mystery_shore",
+   "giver": "child",
+   "desc": "별 보러 가요! 다 식기 전에요!",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "m4",
+     "count": 1,
+     "text": "별이 떨어진 땅 열기"
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "바위 너머가 번쩍번쩍해요. 어… 저거, 별이 아니에요."
+    ],
+    [
+     "professor",
+     "배야. 하늘에서 온 배!"
+    ]
+   ]
+  },
+  {
+   "id": "m_saucer",
+   "title": "열려 있는 문",
+   "after": [
+    "m_star"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "문이 열려 있어. 조심해서 들어가 보자.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "star_ship",
+     "count": 1,
+     "text": "떨어진 별배 살펴보기"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 9000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "의자가 아주 작아. 송이한테 딱 맞겠는데?"
+    ],
+    [
+     "child",
+     "제가 앉으니까 불이 켜졌어요!"
+    ]
+   ]
+  },
+  {
+   "id": "m_buttons",
+   "title": "굴러다니는 단추",
+   "after": [
+    "m_saucer"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "바닥에 단추가 굴러다녀. 떨어진 걸 모아 볼래?",
+   "steps": [
+    {
+     "type": "find",
+     "target": "star_button",
+     "count": 4,
+     "text": "별배에서 단추 4개 찾기",
+     "from": "gather:star_ship",
+     "chance": 0.85
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 9000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "단추마다 그림이 있어. 물방울, 구름, 그리고… 안개."
+    ],
+    [
+     "aurora",
+     "그럼 안개가 여기서 나오는 거예요?"
+    ]
+   ]
+  },
+  {
+   "id": "m_vent",
+   "title": "새는 안개",
+   "after": [
+    "m_buttons"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "저 관에서 안개가 쉬지 않고 새는구나. 돌로 막아 보자.",
+   "steps": [
+    {
+     "type": "dealdone",
+     "target": "stone_mill",
+     "count": 2,
+     "text": "석재 작업장 작업 2번 끝내기"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 9000
+   },
+   "talkDone": [
+    [
+     "father",
+     "자, 꽉 막았다. 이제 괜찮을 게다."
+    ],
+    [
+     "aurora",
+     "아빠, 옆에서 또 새요!"
+    ],
+    [
+     "father",
+     "허허, 이거 만만치 않구나."
+    ]
+   ]
+  },
+  {
+   "id": "m_cell",
+   "title": "의자 밑의 친구",
+   "after": [
+    "m_buttons"
+   ],
+   "island": "mystery_shore",
+   "giver": "child",
+   "desc": "의자 밑에 동그란 친구가 자고 있어요. 깨워 주고 싶어요!",
+   "steps": [
+    {
+     "type": "find",
+     "target": "star_cell",
+     "count": 1,
+     "text": "별배에서 동그란 전지 찾기",
+     "from": "gather:star_ship",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "robot",
+     "삐… 삐리릭. 안녕."
+    ],
+    [
+     "child",
+     "말했어요! 깡통이 말했어요!"
+    ],
+    [
+     "robot",
+     "깡통 아님. 또또."
+    ]
+   ]
+  },
+  {
+   "id": "m_thirst",
+   "title": "물을 마시는 배",
+   "after": [
+    "m_cell",
+    "m_vent"
+   ],
+   "island": "mystery_shore",
+   "giver": "robot",
+   "desc": "또또 배, 뜨거움. 보여 줄게. 삐.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "star_ship",
+     "count": 1,
+     "text": "또또와 함께 별배 안쪽 살펴보기"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "robot",
+     "바닷물 마심. 식힘. 안개 나옴. 멈추기, 고장."
+    ],
+    [
+     "professor",
+     "그래서 안개가 물을 마셨구나. 칠판 그림이 이거였어."
+    ],
+    [
+     "robot",
+     "고칠 그림 필요. 그림, 잃어버림."
+    ],
+    [
+     "merchant",
+     "배 그림이라… 내가 하나 갖고 있소만?"
+    ]
+   ]
+  },
+  {
+   "id": "m_tent",
+   "title": "구경은 공짜",
+   "after": [
+    "m_thirst"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "내 천막으로 오시오. 값은 거기서 정합시다.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "m5",
+     "count": 1,
+     "text": "상인의 천막이 있는 땅 열기"
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 12000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "어서 오시오! 구경은 공짜, 나머지는 아니오."
+    ],
+    [
+     "professor",
+     "저 벽에 걸린 거… 정말 그 배 그림이잖아!"
+    ]
+   ]
+  },
+  {
+   "id": "m_price",
+   "title": "금화 오만 닢",
+   "after": [
+    "m_tent"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "하늘 배 그림 한 장, 금화 오만! 깎아 주면 장사꾼이 아니지.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "merchant_tent",
+     "count": 1,
+     "text": "고비의 천막에서 도면 값 치르기"
+    },
+    {
+     "type": "find",
+     "target": "half_plan",
+     "count": 1,
+     "text": "도면 받기",
+     "from": "gather:merchant_tent",
+     "chance": 1.0
+    }
+   ],
+   "reward": {
+    "gold": 10000,
+    "xp": 15000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "받았소. 자, 여기 있소."
+    ],
+    [
+     "professor",
+     "잠깐만요. 이거 반쪽뿐인데요?"
+    ],
+    [
+     "merchant",
+     "…나머지 반쪽은, 아내가 들고 떠났소."
+    ]
+   ]
+  },
+  {
+   "id": "m_lot",
+   "title": "보라색 지붕의 약속",
+   "after": [
+    "m_price"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "멋진 집에 살게 해 주겠다고 약속했는데, 집은 무너지고 아내는 떠났지.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "m3",
+     "count": 1,
+     "text": "상인의 집터 열기"
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 14000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "저 깨진 지붕을 제일 좋아했소. 보라색이라고."
+    ],
+    [
+     "mother",
+     "그럼 다시 올려야죠. 그래야 돌아오시죠."
+    ]
+   ],
+   "chapter": "15장 · 상인의 약속"
+  },
+  {
+   "id": "n_white",
+   "title": "눈보다 흔한 돌",
+   "after": [
+    "m_lot"
+   ],
+   "island": "marble_fjord",
+   "giver": "hermit",
+   "desc": "하얀 돌? 여긴 눈보다 흔하네. 실컷 가져가게.",
+   "steps": [
+    {
+     "type": "send",
+     "target": "marble",
+     "count": 300,
+     "text": "안개 해안에 대리석 300개 보내기",
+     "to": "mystery_shore"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "상인의 아내라… 혹시 목소리 큰 길잡이 말인가?"
+    ],
+    [
+     "hermit",
+     "지난겨울 여길 지나갔지. 우리 부엉이가 사흘을 못 잤어."
+    ]
+   ]
+  },
+  {
+   "id": "m_marble",
+   "title": "사막에 온 하얀 돌",
+   "after": [
+    "n_white"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "하얀 돌이 오면 벽부터 세우자.",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "marble",
+     "count": 300,
+     "text": "눈꽃 섬에서 온 대리석 300개 받기",
+     "fromIsland": "marble_fjord"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "father",
+     "이 정도면 모래바람에도 끄떡없겠어."
+    ]
+   ]
+  },
+  {
+   "id": "m_home",
+   "title": "꼭 보라색으로",
+   "after": [
+    "m_marble"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "지붕은 보라색이어야 하오. 꼭 보라색!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "merchant_ruin",
+     "count": 1,
+     "text": "상인의 집 다시 세우기"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 14000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "…흠흠. 모래가 눈에 들어갔소."
+    ],
+    [
+     "child",
+     "바람 안 부는데요?"
+    ]
+   ]
+  },
+  {
+   "id": "m_beads",
+   "title": "구슬 다섯 알",
+   "after": [
+    "m_home"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "빈손으로 기다릴 순 없지. 구슬 목걸이를 만들 거요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "bead",
+     "count": 5,
+     "text": "별배와 모래마을에서 유리구슬 5개 찾기",
+     "from": "gather:star_ship|gather:sand_house_1|gather:sand_house_4",
+     "chance": 0.8
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "손이 떨려서 실이 안 들어가는군."
+    ],
+    [
+     "singer",
+     "제가 꿰어 드릴게요. 노래 한 곡이면 금방이에요."
+    ]
+   ]
+  },
+  {
+   "id": "m_doll",
+   "title": "낡은 헝겊 인형",
+   "after": [
+    "m_home"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "아내분이 아끼던 인형이 마을 어딘가에 있대. 우리가 찾아 줄까?",
+   "steps": [
+    {
+     "type": "find",
+     "target": "rag_doll",
+     "count": 1,
+     "text": "모래마을 집에서 헝겊 인형 찾기",
+     "from": "gather:sand_house_2|gather:sand_house_1",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "mother",
+     "해진 데를 꿰맸어. 어릴 때부터 안고 자던 거래."
+    ],
+    [
+     "child",
+     "어른도 인형 안고 자요?"
+    ]
+   ]
+  },
+  {
+   "id": "m_fire",
+   "title": "안개를 넘는 노래",
+   "after": [
+    "m_beads",
+    "m_doll"
+   ],
+   "island": "mystery_shore",
+   "giver": "singer",
+   "desc": "안개 때문에 집을 못 찾을지도 몰라요. 불을 높이 피워요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "brazier",
+     "count": 3,
+     "text": "화로 3개 놓기"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "밤새 노래도 불렀어요. 목소리가 안개를 넘어가게요."
+    ],
+    [
+     "aurora",
+     "쉿… 저쪽에서 누가 따라 불러요!"
+    ]
+   ]
+  },
+  {
+   "id": "m_wife",
+   "title": "목소리 큰 길잡이",
+   "after": [
+    "m_fire"
+   ],
+   "island": "mystery_shore",
+   "giver": "aurora",
+   "desc": "손님이 오세요! 잔칫상부터 차려요!",
+   "steps": [
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 3,
+     "text": "식당 손님 소원 3번 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 14000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "고비! 이 짠돌이, 아직도 굶고 다녀?"
+    ],
+    [
+     "merchant",
+     "다, 단비… 집을 고쳤소. 보라색 지붕으로."
+    ],
+    [
+     "danbi",
+     "봤어. 안개 속에서도 보이더라."
+    ],
+    [
+     "professor",
+     "저기, 죄송한데… 도면 반쪽 좀 볼 수 있을까요?"
+    ]
+   ]
+  },
+  {
+   "id": "m_sand",
+   "title": "모래를 캐는 법",
+   "after": [
+    "m_wife"
+   ],
+   "island": "mystery_shore",
+   "giver": "danbi",
+   "desc": "도면? 여기 있지. 근데 이대로는 못 고쳐. 고운 모래부터 캐자!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "sand_pit",
+     "count": 1,
+     "text": "모래 채취장 짓기"
+    },
+    {
+     "type": "dealdone",
+     "target": "sand_pit",
+     "count": 2,
+     "text": "모래 채취장 작업 2번 끝내기"
+    }
+   ],
+   "reward": {
+    "gold": 25000,
+    "xp": 14000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "이 모래로 대리석을 문지르면 거울처럼 빛나."
+    ],
+    [
+     "robot",
+     "삐! 뜨거움 튕기는 판! 그거 필요!"
+    ]
+   ]
+  },
+  {
+   "id": "n_white2",
+   "title": "낮아진 돌산",
+   "after": [
+    "m_sand"
+   ],
+   "island": "marble_fjord",
+   "giver": "hermit",
+   "desc": "또 하얀 돌? 이러다 산이 낮아지겠구먼.",
+   "steps": [
+    {
+     "type": "send",
+     "target": "marble",
+     "count": 500,
+     "text": "안개 해안에 대리석 500개 보내기",
+     "to": "mystery_shore"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 12000
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "그 시끄러운 길잡이한테 전하게. 부엉이가 보고 싶어 한다고."
+    ]
+   ]
+  },
+  {
+   "id": "m_polish",
+   "title": "거울 같은 돌",
+   "after": [
+    "n_white2"
+   ],
+   "island": "mystery_shore",
+   "giver": "danbi",
+   "desc": "돌을 갈아 광을 내는 집을 짓자. 방법은 내가 알아!",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "marble",
+     "count": 500,
+     "text": "눈꽃 섬에서 온 대리석 500개 받기",
+     "fromIsland": "marble_fjord"
+    },
+    {
+     "type": "build",
+     "target": "marble_shop",
+     "count": 1,
+     "text": "대리석 다듬는 집 짓기"
+    },
+    {
+     "type": "dealdone",
+     "target": "marble_shop",
+     "count": 3,
+     "text": "대리석 다듬는 집 작업 3번 끝내기"
+    }
+   ],
+   "reward": {
+    "gold": 25000,
+    "xp": 16000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "얼굴이 비치지? 이게 진짜 다듬은 돌이야."
+    ],
+    [
+     "merchant",
+     "허허, 이거 하나에 얼마를 받아야…"
+    ],
+    [
+     "danbi",
+     "안 팔아."
+    ]
+   ]
+  },
+  {
+   "id": "m_seal",
+   "title": "안개 구멍 막기",
+   "after": [
+    "m_polish"
+   ],
+   "island": "mystery_shore",
+   "giver": "robot",
+   "desc": "판 준비됨. 구멍, 여기. 삐.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "mist_vent",
+     "count": 1,
+     "text": "빛나는 대리석으로 안개 구멍 막기"
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 25000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "안개가… 멈췄어요!"
+    ],
+    [
+     "father",
+     "바다가 조금 보이는구나. 그런데 절반은 아직 그대로야."
+    ],
+    [
+     "robot",
+     "마신 물, 돌려줘야 함. 그건 친구가 함. 오아시스에서 잠."
+    ],
+    [
+     "professor",
+     "친구? 오아시스에 누가 있는데?"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -6744,6 +7500,14 @@
   "merchant": {
    "name": "고비",
    "emoji": "🐪"
+  },
+  "robot": {
+   "name": "또또",
+   "emoji": ""
+  },
+  "danbi": {
+   "name": "단비",
+   "emoji": ""
   }
  },
  "items": {
@@ -7015,6 +7779,21 @@
   },
   "slate": {
    "name": "깨진 칠판"
+  },
+  "star_button": {
+   "name": "별배 단추"
+  },
+  "star_cell": {
+   "name": "동그란 전지"
+  },
+  "bead": {
+   "name": "유리구슬"
+  },
+  "rag_doll": {
+   "name": "헝겊 인형"
+  },
+  "half_plan": {
+   "name": "찢어진 도면"
   }
  }
 }

@@ -29,6 +29,8 @@ var stone := 0
 var lumber := 0
 var cut_stone := 0
 var marble := 0
+var sand := 0
+var cut_marble := 0
 var bag := {}   # 소비 아이템 {id: 개수}
 var drum_until := 0.0   # 잔치 북 효과가 끝나는 시각
 var daily := {}   # 오늘의 부탁 {day, list: [{id, have, item, got}], bonus}
@@ -104,7 +106,7 @@ func quests_on(id: String) -> int:
 
 
 # ---------------------------------------------------------------- 비행선 (섬끼리 자원 보내기)
-const SHIP_TIME := {"food": 6.0, "wood": 6.0, "stone": 6.0, "lumber": 12.0, "cut_stone": 12.0, "marble": 12.0}   # 1개에 걸리는 시간. 원작(30초·1분)은 결제 유도용으로 느려서 1/5로 줄임
+const SHIP_TIME := {"food": 6.0, "wood": 6.0, "stone": 6.0, "lumber": 12.0, "cut_stone": 12.0, "marble": 12.0, "sand": 12.0, "cut_marble": 12.0}   # 1개에 걸리는 시간. 원작(30초·1분)은 결제 유도용으로 느려서 1/5로 줄임
 const SHIP_AMOUNTS := [50, 100, 200, 300]
 var shipments: Array = []      # {from, to, res, n, start, at, b}
 
@@ -197,7 +199,7 @@ func _fresh_island() -> void:
 	active_quests.clear(); quest_order.clear()
 	var r: Dictionary = Data.start_res if Data.island == Data.HOME else Data.res(Data.island_info(Data.island).get("startRes", {}))
 	food = int(r.get("food", 80)); wood = int(r.get("wood", 0))
-	stone = int(r.get("stone", 0)); lumber = int(r.get("lumber", 0)); cut_stone = 0; marble = 0
+	stone = int(r.get("stone", 0)); lumber = int(r.get("lumber", 0)); cut_stone = 0; marble = 0; sand = 0; cut_marble = 0
 	areas.append(Data.start_frame)
 	for b in Data.objects.get("buildings", []):
 		var nb := _new_building(str(b[0]), int(b[1]), int(b[2]))
@@ -305,6 +307,8 @@ func amount(id: String) -> int:
 		"lumber": return lumber
 		"cut_stone": return cut_stone
 		"marble": return marble
+		"sand": return sand
+		"cut_marble": return cut_marble
 		"xp": return xp
 	return 0
 
@@ -397,7 +401,7 @@ func _place_story() -> void:
 		if uid < 3100000 or obstacles.has(uid) or not is_unlocked(int(o[1]), int(o[2])):
 			continue
 		var t := str(o[0])
-		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4"]):
+		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4", "star_ship", "mist_vent", "merchant_tent", "merchant_ruin"]):
 			continue
 		_rebuild_grid()
 		var d: Dictionary = Data.obstacle_defs[t]
@@ -569,6 +573,11 @@ func can_afford(cost: Dictionary) -> bool:
 	return true
 
 
+## 이야기에서 아직 안 나온 자원은 화면에 안 보임
+func res_open(id: String) -> bool:
+	return not (id in ["sand", "cut_marble"]) or "m_wife" in done_quests or amount(id) > 0
+
+
 func missing(cost: Dictionary) -> Dictionary:
 	var out := {}
 	for k in cost.keys():
@@ -588,6 +597,8 @@ func pay(cost: Dictionary) -> void:
 			"lumber": lumber -= v
 			"cut_stone": cut_stone -= v
 			"marble": marble -= v
+			"sand": sand -= v
+			"cut_marble": cut_marble -= v
 
 
 ## 보상 지급. 창고를 넘치는 음식·나무는 버려지고 알림
@@ -623,6 +634,10 @@ func give(r: Dictionary) -> void:
 				var nv6: int = min(cap, marble + v)
 				if nv6 < marble + v: lost = true
 				marble = max(marble, nv6)
+			"sand", "cut_marble":
+				var had := amount(k)
+				if had + v > cap: lost = true
+				set(k, maxi(had, mini(cap, had + v)))
 	if lost:
 		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
@@ -917,7 +932,7 @@ const DONE_SND := {"tree": "tree_fall", "apple_tree": "tree_fall", "big_tree": "
 
 ## 거둘 때: 받은 것에 맞는 소리 (금화가 섞이면 금화 소리)
 func _got_snd(r: Dictionary) -> String:
-	for k in [["gold", "coins"], ["food", "got_food"], ["wood", "got_wood"], ["lumber", "got_wood"], ["stone", "got_stone"], ["cut_stone", "got_stone"], ["marble", "got_stone"]]:
+	for k in [["gold", "coins"], ["food", "got_food"], ["wood", "got_wood"], ["lumber", "got_wood"], ["stone", "got_stone"], ["cut_stone", "got_stone"], ["marble", "got_stone"], ["sand", "got_stone"], ["cut_marble", "got_stone"]]:
 		if int(r.get(k[0], 0)) > 0: return k[1]
 	return "reward"
 
@@ -928,7 +943,7 @@ func collect(b: Dictionary) -> void:
 		if not d.is_empty():
 			var got := drum_bonus(d["reward"])
 			give(got)
-			for rk in ["wood", "stone", "lumber", "cut_stone", "marble"]:
+			for rk in ["wood", "stone", "lumber", "cut_stone", "marble", "sand", "cut_marble"]:
 				if d["reward"].has(rk): _stat("res_" + rk, int(d["reward"][rk]))
 			var bd := bdef(b)
 			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, got)
@@ -1313,7 +1328,7 @@ func _event(type: String, target: String, deal: String = "") -> void:
 
 ## 퀘스트가 나오기 전에 미리 해 둔 몫. 미리 지은 건물, 다시 안 생기는 나무·돌만 셈
 ## (전에 끝낸 퀘스트가 이미 세어 간 만큼은 뺌. 흔하고 계속 자라는 나무·덤불은 해당 없음)
-const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo", "marble_rock", "rockslide", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4"]
+const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo", "marble_rock", "rockslide", "merchant_ruin", "mist_vent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4"]
 
 
 func _done_before(s: Dictionary) -> int:
@@ -1519,7 +1534,7 @@ func _island_state() -> Dictionary:
 	for qid in quest_order:
 		if active_quests.has(qid):
 			aq[qid] = active_quests[qid]
-	return {"food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone, "marble": marble,
+	return {"food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone, "marble": marble, "sand": sand, "cutMarble": cut_marble,
 		"areas": ar, "buildings": buildings.duplicate(), "obstacles": ol, "active": aq, "order": quest_order,
 		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true}
 
@@ -1566,7 +1581,7 @@ func load_game() -> bool:
 ## 저장된 섬 하나를 지금 섬으로 펼침
 func _apply_island(d: Dictionary) -> void:
 	food = int(d["food"]); wood = int(d["wood"])
-	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); cut_stone = int(d.get("cutStone", 0)); marble = int(d.get("marble", 0))
+	stone = int(d.get("stone", 0)); lumber = int(d.get("lumber", 0)); cut_stone = int(d.get("cutStone", 0)); marble = int(d.get("marble", 0)); sand = int(d.get("sand", 0)); cut_marble = int(d.get("cutMarble", 0))
 	areas.clear()
 	areas.append(Data.start_frame)
 	var old_boxes: Array = []        # 예전 저장: 영토가 화면에서 마름모이던 때의 칸 네모

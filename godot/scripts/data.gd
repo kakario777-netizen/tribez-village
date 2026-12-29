@@ -158,6 +158,7 @@ func load_all() -> void:
 					"deal": (str(s["deal"]) if s.has("deal") else ""), "count": int(s.get("count", 1)),
 					"level": int(s.get("level", 1)), "text": str(s.get("text", "")),
 					"from": str(s.get("from", "")), "chance": float(s.get("chance", 0.35))})
+				if s.has("fromIsland"): steps[-1]["fromIsland"] = str(s["fromIsland"])
 				if s.has("to"): steps[-1]["to"] = str(s["to"])      # 비행선이 가야 할 섬
 			var e := {"id": str(q["id"]), "title": str(q.get("title", "")), "after": q.get("after", []),
 				"steps": steps, "reward": res(q.get("reward", {})), "implemented": bool(q.get("implemented", true)),

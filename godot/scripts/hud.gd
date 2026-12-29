@@ -513,6 +513,7 @@ func _build_top_right() -> void:
 		rw.gui_input.connect(func(e): _click(e, func(): _pick_other(key)))
 		bg.add_child(rw)
 		other_rows[key] = rw
+	other_bg = bg
 	other_tab = DropTab.new()
 	other_tab.size = Vector2(62, 24)
 	other_tab.position = Vector2(82, OTHER_Y - 6)
@@ -534,7 +535,7 @@ var other_rows: Dictionary = {}
 ## 기타 자원 목록 펼치기·접기
 func _toggle_other() -> void:
 	other_tab.open = not other_tab.open
-	var h := float(other_keys.size() * 48 + 14) if other_tab.open else 0.0
+	var h := other_bg.size.y if other_tab.open else 0.0
 	Snd.play("click", -8.0)
 	var tw := other_box.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(other_box, "size:y", h, 0.2)
@@ -692,6 +693,24 @@ func _process(delta: float) -> void:
 	build_bar.visible = not island.ghost.is_empty()
 
 
+var other_bg: Control
+var _other_n := -1
+
+
+## 아직 안 나온 자원(모래·빛나는 대리석)은 펼친 목록에서 빼고 줄을 다시 맞춤
+func _layout_other() -> void:
+	var n := 0
+	for k in other_keys:
+		var on: bool = Game.res_open(k)
+		other_rows[k].visible = on
+		if on:
+			other_rows[k].position = Vector2(7, 7 + n * 48); n += 1
+	if n == _other_n: return
+	_other_n = n
+	other_bg.size = Vector2(158, n * 48 + 14); other_bg.queue_redraw()
+	if other_tab.open: other_box.size.y = other_bg.size.y
+
+
 var _happy_lv := 0
 var _happy_isl := ""
 
@@ -725,6 +744,7 @@ func update_hud() -> void:
 	workers_lbl.text = "%d / %d" % [Game.free_workers(), Game.population()]
 	pills["gold"].text = "%s" % Data.fmt_num(_shown("gold", Game.gold))
 	pills["food"].text = "%d/%d" % [_shown("food", Game.food), Game.capacity()]
+	_layout_other()
 	for k in other_keys:
 		other_rows[k].text = "%d/%d" % [_shown(k, Game.amount(k)), Game.capacity()]
 	other_pill.text = other_rows[other_sel].text
@@ -851,7 +871,7 @@ func _star_burst(center: Vector2) -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant"}
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant", "robot": "robot", "danbi": "danbi"}
 var adv_portrait: TextureRect
 
 
@@ -1551,6 +1571,7 @@ func _harbor_panel(body: VBoxContainer, b: Dictionary) -> void:
 	var rr := K.hbox(14)
 	rr.alignment = BoxContainer.ALIGNMENT_CENTER
 	for r in Game.SHIP_TIME.keys():
+		if not Game.res_open(r): continue
 		var rb := K.square(Spr.tex("ui/icon_" + K.icon_for(r)), 78, func(): _ship_res = r; again.call())
 		var v := K.vbox(2)
 		var cc := CenterContainer.new()
@@ -1905,7 +1926,7 @@ func _ring_portrait(size: int, giver: String) -> Control:
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
-const MAKES := {"lumber": "lumber_mill", "stone": "quarry", "cut_stone": "stone_mill", "marble": "marble_pit", "food": "patch", "wood": "forester"}
+const MAKES := {"lumber": "lumber_mill", "stone": "quarry", "cut_stone": "stone_mill", "marble": "marble_pit", "sand": "sand_pit", "cut_marble": "marble_shop", "food": "patch", "wood": "forester"}
 
 
 ## 돋보기: 지금 손대야 하는 바로 그것들을 화살표로 (예: 2레벨로 올릴 퀘스트면 아직 2레벨이 아닌 건물 전부)

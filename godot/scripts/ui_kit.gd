@@ -508,7 +508,7 @@ static func kr(t: String) -> String:
 
 
 ## 자원 이름 → 아이콘 그림
-const RES_ICON := {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone", "marble": "marble",
+const RES_ICON := {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone", "marble": "marble", "sand": "sand", "cut_marble": "cut_marble",
 	"xp": "star", "happiness": "smile", "workers": "worker", "villagers": "worker"}
 
 

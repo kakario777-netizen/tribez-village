@@ -206,3 +206,26 @@ m_barn: hopeful, begging | surprised, delighted | tender, sad
 m_cat: gentle, tender | soft, gentle calling | giggling, thrilled | happy, moved
 m_hall: warm, proud | proud, satisfied | playful, intrigued
 m_guest: curious, hushed | laughing, amazed | surprised, polite | proud, sly | eager, curious | sly, drawn out
+# 14장 떨어진 별
+m_meal: hungry, cheerful bargaining | satisfied, relaxed | mysterious, lowering voice | thrilled, wide-eyed
+m_star: excited, impatient | amazed, then puzzled | thrilled, breathless
+m_saucer: hushed, careful | curious, amused | delighted, surprised
+m_buttons: curious, friendly | intrigued, thoughtful | worried, realizing
+m_vent: serious, determined | satisfied, confident | alarmed, laughing a little | embarrassed chuckle
+m_cell: excited, tender | sleepy, waking up slowly | astonished, shouting happily | flat, slightly offended
+m_thirst: flat, polite | flat, matter-of-fact | realizing, serious | flat, a little sad | sly, casual
+m_tent: inviting, sly | showman, cheerful | stunned, excited
+m_price: proud showman, loud | pleased, brisk | confused, flustered | awkward, quiet
+# 15장 상인의 약속
+m_lot: wistful, regretful | tender, sad | warm, encouraging
+n_white: gruff, amused | thinking, curious | deadpan, grumbling
+m_marble: steady, practical | proud, firm
+m_home: insistent, emotional | choked up, clearing throat | innocent, puzzled
+m_beads: nervous, hopeful | nervous, embarrassed | kind, playful
+m_doll: gentle, kind | tender, soft | innocent, curious
+m_fire: determined, bright | hopeful, soft | hushed, excited
+m_wife: excited, happy | booming, teasing | stammering, shy | warm, soft smile | awkward, polite
+m_sand: hearty, energetic | confident, proud | excited, flat
+n_white2: grumbling, amused | deadpan, a little fond
+m_polish: hearty, confident | proud, showing off | greedy, sly | flat, instant
+m_seal: flat, brave | hushed, then joyful | calm, puzzled | flat, gentle | astonished, curious

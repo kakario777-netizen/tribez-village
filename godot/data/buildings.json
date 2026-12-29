@@ -1572,6 +1572,278 @@
   ]
  },
  {
+  "id": "sand_pit",
+  "name": "모래 채취장",
+  "nameEn": "Sand Pit",
+  "reqLevel": 33,
+  "reqQuest": "m_wife",
+  "color": "#E8C060",
+  "note": "고운 모래 생산 (원작 수치). 안개 해안에만 지음",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqMain": 5,
+  "onlyOn": "mystery_shore",
+  "implemented": true,
+  "buildable": true,
+  "emoji": "",
+  "levels": [
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 1200,
+     "cut_stone": 700,
+     "gold": 4000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 400
+    },
+    "reqLevel": 33
+   },
+   {
+    "time": "3:00",
+    "cost": {
+     "food": 600,
+     "cut_stone": 350,
+     "gold": 2000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 5
+    },
+    "reqLevel": 33
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 800,
+     "cut_stone": 650,
+     "gold": 4000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 5
+    },
+    "reqLevel": 33
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 1200,
+     "cut_stone": 1000,
+     "gold": 6000
+    },
+    "workers": 2,
+    "reward": {
+     "xp": 5
+    },
+    "reqLevel": 34
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "minLevel": 1,
+    "time": "30:00",
+    "cost": {
+     "gold": 600
+    },
+    "workers": 2,
+    "reward": {
+     "sand": 20,
+     "xp": 200
+    }
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "minLevel": 2,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 1200
+    },
+    "workers": 2,
+    "reward": {
+     "sand": 45,
+     "xp": 400
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "minLevel": 3,
+    "time": "3:00:00",
+    "cost": {
+     "gold": 2400
+    },
+    "workers": 2,
+    "reward": {
+     "sand": 90,
+     "xp": 500
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "minLevel": 4,
+    "time": "6:00:00",
+    "cost": {
+     "gold": 4000
+    },
+    "workers": 3,
+    "reward": {
+     "sand": 150,
+     "xp": 600
+    }
+   }
+  ]
+ },
+ {
+  "id": "marble_shop",
+  "name": "대리석 다듬는 집",
+  "nameEn": "Marble Processing Mill",
+  "reqLevel": 33,
+  "reqQuest": "m_sand",
+  "color": "#9FD8DC",
+  "note": "대리석과 모래로 빛나는 대리석을 만듦 (원작 수치. 요구 레벨만 34→33)",
+  "category": "production",
+  "size": [
+   3,
+   3
+  ],
+  "max": null,
+  "reqMain": 5,
+  "onlyOn": "mystery_shore",
+  "implemented": true,
+  "buildable": true,
+  "emoji": "",
+  "levels": [
+   {
+    "time": "12:00:00",
+    "cost": {
+     "food": 1500,
+     "marble": 300,
+     "gold": 6000
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 500
+    },
+    "reqLevel": 33
+   },
+   {
+    "time": "2:00",
+    "cost": {
+     "food": 700,
+     "marble": 250,
+     "gold": 3000
+    },
+    "workers": 3,
+    "reward": {
+     "xp": 0
+    },
+    "reqLevel": 33
+   },
+   {
+    "time": "40:00",
+    "cost": {
+     "food": 1000,
+     "marble": 350,
+     "gold": 5000
+    },
+    "workers": 3,
+    "reward": {
+     "xp": 0
+    },
+    "reqLevel": 34
+   },
+   {
+    "time": "1:20:00",
+    "cost": {
+     "food": 1500,
+     "marble": 700,
+     "gold": 8000
+    },
+    "workers": 3,
+    "reward": {
+     "xp": 0
+    },
+    "reqLevel": 35
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "빠른 작업",
+    "minLevel": 1,
+    "time": "1:00:00",
+    "cost": {
+     "marble": 50,
+     "sand": 30,
+     "food": 100
+    },
+    "workers": 3,
+    "reward": {
+     "cut_marble": 25,
+     "xp": 400
+    }
+   },
+   {
+    "id": "standard",
+    "name": "보통 작업",
+    "minLevel": 2,
+    "time": "2:00:00",
+    "cost": {
+     "marble": 120,
+     "sand": 60,
+     "food": 200
+    },
+    "workers": 3,
+    "reward": {
+     "cut_marble": 50,
+     "xp": 550
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "긴 작업",
+    "minLevel": 3,
+    "time": "4:00:00",
+    "cost": {
+     "marble": 200,
+     "sand": 120,
+     "food": 350
+    },
+    "workers": 3,
+    "reward": {
+     "cut_marble": 90,
+     "xp": 700
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "장기 작업",
+    "minLevel": 4,
+    "time": "8:00:00",
+    "cost": {
+     "marble": 350,
+     "sand": 200,
+     "food": 500
+    },
+    "workers": 4,
+    "reward": {
+     "cut_marble": 160,
+     "xp": 1000
+    }
+   }
+  ]
+ },
+ {
   "id": "pig_farm",
   "name": "돼지 농장",
   "nameEn": "Pig Farm",

@@ -71,17 +71,17 @@
  },
  {
   "id": "sand",
-  "name": "모래",
-  "emoji": "⏳",
+  "name": "고운 모래",
+  "emoji": "",
   "storable": true,
-  "implemented": false
+  "implemented": true
  },
  {
   "id": "cut_marble",
-  "name": "다듬은 대리석",
+  "name": "빛나는 대리석",
   "emoji": "🔲",
   "storable": true,
-  "implemented": false
+  "implemented": true
  },
  {
   "id": "runestone",

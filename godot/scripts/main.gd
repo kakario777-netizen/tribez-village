@@ -1034,7 +1034,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake", "star_ship"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
@@ -1157,7 +1157,7 @@ func _rebuild_objects() -> void:
 
 ## 원작처럼 받은 자원 아이콘이 그 자리에서 떠오르며 사라짐
 var floaters: Array = []
-const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber", "cut_stone": "ui/icon_cut_stone", "marble": "ui/icon_marble"}
+const FX_ICON := {"gold": "ui/icon_coin", "xp": "ui/icon_star", "food": "ui/icon_food", "wood": "ui/icon_wood", "stone": "ui/icon_stone", "lumber": "ui/icon_lumber", "cut_stone": "ui/icon_cut_stone", "marble": "ui/icon_marble", "sand": "ui/icon_sand", "cut_marble": "ui/icon_cut_marble"}
 
 
 func _on_reward_fx(x: float, y: float, r: Dictionary) -> void:
@@ -1894,6 +1894,8 @@ const STATIONS := {
 	"shaman_shop": [[1.12, 1.72, false, "", 0.0], [1.82, 1.12, true, "", 0.0]],
 	"bathhouse": [[1.15, 2.62, false, "", 0.0], [2.72, 1.6, true, "", 0.0]],
 	"marble_pit": [[0.62, 1.9, false, "obstacles/stone", 22.0], [1.95, 0.62, true, "obstacles/stone", 22.0]],
+	"sand_pit": [[0.75, 1.95, false, "", 0.0], [2.0, 0.62, true, "", 0.0]],
+	"marble_shop": [[0.62, 1.7, false, "", 0.0], [1.7, 0.5, true, "", 0.0]],
 	"theater": [[1.35, 2.2, false, "", 0.0], [2.0, 1.75, true, "", 0.0]],
 	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
 	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
@@ -2264,7 +2266,7 @@ func _work_anim(uid: int) -> String:
 	return "hammer"
 
 
-const WORK_SND := {"forester": "chop", "lumber_mill": "saw", "quarry": "mine", "marble_pit": "mine", "stone_mill": "mine", "patch": "hoe", "pig_farm": "feed", "chicken_lair": "feed",
+const WORK_SND := {"forester": "chop", "lumber_mill": "saw", "quarry": "mine", "marble_pit": "mine", "stone_mill": "mine", "sand_pit": "shovel", "marble_shop": "mine", "patch": "hoe", "pig_farm": "feed", "chicken_lair": "feed",
 	"ancient_bar": "pour", "bathhouse": "bath", "shaman_shop": "potion", "trading_post": "trade", "theater": "show", "altar": "show"}
 const WORK_ALT := {"pour": "rustle", "trade": "rustle", "shovel": "rustle"}      # 아직 없는 소리 대신
 
@@ -2608,7 +2610,7 @@ func _deal_icon(dl: Dictionary) -> String:
 	if Spr.tex("items/crop_" + str(dl.get("id", ""))) != null:
 		return "items/crop_" + str(dl["id"])
 	for key in dl.get("reward", {}).keys():
-		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone", "marble": "marble"}.get(str(key), "")
+		var n: String = {"gold": "coin", "food": "food", "wood": "wood", "stone": "stone", "lumber": "lumber", "cut_stone": "cut_stone", "marble": "marble", "sand": "sand", "cut_marble": "cut_marble"}.get(str(key), "")
 		if n != "":
 			return "ui/icon_" + n
 	return "ui/icon_star"

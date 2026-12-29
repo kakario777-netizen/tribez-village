@@ -41,5 +41,14 @@
  "merchant": {
   "voice": "wMrz30qBeYiSkAtnZGtn",
   "name": "Harry"
+ },
+ "danbi": {
+  "voice": "tKOwOfeYZTLVHTOGQyhR",
+  "name": "Bora"
+ },
+ "robot": {
+  "voice": "ZZ4xhVcc83kZBfNIlIIz",
+  "name": "Man Bo",
+  "base": "cute tiny robot voice"
  }
 }

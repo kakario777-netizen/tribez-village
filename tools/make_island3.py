@@ -73,6 +73,7 @@ def clear(X, Y, w, hh, m=1):      # 이야기 자리: 나무·바위가 안 서�
 # 이야기 자리 (이름, 칸, 크기) — 물건은 그 장을 만들 때 놓음
 SPOT = {'ruin_house1': (*at(-46, 104), 3), 'ruin_house2': (*at(-40, 116), 3), 'ruin_school': (*at(-50, 126), 3), 'ruin_pig': (*at(-36, 128), 3), 'star_ship': (*at(16, 78), 5),
         'merchant_tent': (*at(52, 80), 3), 'merchant_house': (*at(-16, 78), 3), 'guardian': (*at(-46, 62 + 28), 5), 'cave': (*at(76, 118), 3)}
+SPOT['mist_vent'] = (SPOT['star_ship'][0] - 1, SPOT['star_ship'][1] + 6, 2)
 for X, Y, w in SPOT.values(): clear(X, Y, w, w)
 mx, my = at(2, 114)
 road([(mx - 8, my + 5), (mx + 9, my + 5)]); road([(mx + 1, my + 5), (mx + 1, my + 12)])
@@ -101,7 +102,7 @@ far = lambda X, Y: max(abs(X - mx - 1), abs(Y - my - 3)) > 8
 cand.sort(key=lambda q: abs(q[0] - q[1] - 17) + abs(q[0] + q[1] - 129)); put('leaf_ship', 1, on='~')
 for t, c, f, g in (('huge_stone', 1, far, 1), ('big_tree', 1, far, 1), ('big_stone', 3, far, 0), ('stone', 8, None, 0), ('tree', 20, far, 0), ('apple_tree', 4, far, 0), ('berry_bush', 4, None, 0), ('bush', 9, None, 0), ('stump', 3, None, 0), ('chest', 1, far, 0)):
     rnd.shuffle(cand); put(t, c, f or (lambda X, Y: True), g)
-json.dump({'_note': 'make_island3.py', 'spots': SPOT, 'extra': [[f'sand_ruin_{i}', *SPOT[k][:2], 6100000 + i] for i, k in ((1, 'ruin_house1'), (2, 'ruin_house2'), (3, 'ruin_school'), (4, 'ruin_pig'))], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_shore.json', 'w'), ensure_ascii=False, indent=0)
+json.dump({'_note': 'make_island3.py', 'spots': SPOT, 'extra': [[f'sand_ruin_{i}', *SPOT[k][:2], 6100000 + i] for i, k in ((1, 'ruin_house1'), (2, 'ruin_house2'), (3, 'ruin_school'), (4, 'ruin_pig'))] + [['star_ship', *SPOT['star_ship'][:2], 6100005], ['mist_vent', *SPOT['mist_vent'][:2], 6100006], ['merchant_tent', *SPOT['merchant_tent'][:2], 6100007], ['merchant_ruin', *SPOT['merchant_house'][:2], 6100008]], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_shore.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'_note': '안개 해안 영토 (새로 설계)', 'startArea': [sx, sy, sx + 28, sy + 31], 'startFrame': START, 'territories': [
     {'id': f'm{i}', 'no': i, 'name': n, 'size': f'{(a[2]-a[0])//2}x{(a[3]-a[1])//2}', 'gold': g, 'workers': w, 'time': t, 'area': a, 'est': True} for i, n, a, g, w, t in TERR]},
     open(f'{D}/territories_shore.json', 'w'), ensure_ascii=False, indent=1)

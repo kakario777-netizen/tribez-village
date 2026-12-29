@@ -165,3 +165,19 @@ s_port: warm, determined | cheering
 s_ship_marble: earnest, hopeful | excited
 h_theater: laughing, delighted | eager | proud, awed | calm, slightly uneasy
 h_henge: grave, mysterious | earnest | trance-like, slow | overwhelmed, crying out | grave, remembering | thinking, serious | determined, tearful
+# 10·11장
+s_giant: brave, determined | calm, serious | excited, whispering | astonished | overwhelmed, hopeful | puzzled, listening
+s_slide: energetic, determined | excited, hushed | gasping, excited
+s_tent: trembling, nervous | gasps softly, stunned | trembling, barely a whisper | deeply moved, warm | crying with joy | choked up, gentle
+s_supper: warm, happy | surprised, delighted | tender, proud | surprised, curious | gentle, smiling
+s_mend: sighs, wistful | cheerful, confident | calm, grave | joyful, relieved | thoughtful, concerned
+s_eye: gentle, amused | excited, proud | tender, laughing softly | quiet, regretful
+s_master: realizing, excited
+h_shard: overjoyed, tearful | deeply moved, quiet | solemn, quiet | relieved, moved | calm, wise | hearty, laughing
+s_wake: tender, solemn | amazed, shouting | awed whisper | soft, peaceful | puzzled, hushed | tearful, happy
+s_bloom: excited | amazed, soft | excited, joyful
+s_refit: warm, eager | delighted, moved | tender, nostalgic | excited, begging
+s_call: warm, a little shy
+h_invite: cheerful, bright | booming, laughing | calm, amused | quiet, resolute | laughing loudly
+s_feast: laughing, surprised | bright, confident | tearful, grateful | gentle, wise | proud, then holding back tears | soft, amazed
+s_home: gentle, smiling | hopeful, sincere | loving, warm | startled | intrigued, hushed | excited, brave

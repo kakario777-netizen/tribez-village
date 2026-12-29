@@ -844,7 +844,7 @@ void fragment(){
 	r.material = m
 	cl.add_child(r)
 	add_child(cl)
-	if Data.snowy:
+	if Data.snowy and not "s_wake" in Game.done_quests:      # 우상이 깨어나면 눈이 그침
 		_add_snowfall()
 
 
@@ -853,6 +853,9 @@ func _add_snowfall() -> void:
 	var cl := CanvasLayer.new()
 	cl.layer = 1
 	add_child(cl)
+	Game.quest_done.connect(func(qid):
+		if qid == "s_wake" and is_instance_valid(cl):
+			for p in cl.get_children(): p.emitting = false)
 	var im := Image.create(5, 5, false, Image.FORMAT_RGBA8)
 	for y in 5:
 		for x in 5:
@@ -946,7 +949,7 @@ func _make_building(b: Dictionary) -> void:
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
 ## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
 const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "snowdrift": 0.75, "big_snowdrift": 0.8, "igloo": 0.95, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
-	"berry_bush": 0.84, "big_stone": 0.95, "marble_rock": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8}
+	"berry_bush": 0.84, "big_stone": 0.95, "marble_rock": 0.95, "rockslide": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8}
 
 var _used_cache := {}
 
@@ -1025,7 +1028,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
@@ -2285,7 +2288,7 @@ func _work_sfx(w: Dictionary) -> void:
 		var t: String = j["type"]
 		if t in ["tree", "apple_tree", "big_tree", "stump"]:
 			snd = "chop"
-		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "marble_rock", "airplane"]:
+		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "marble_rock", "airplane", "rockslide", "idol_broken", "idol_mended"]:
 			snd = "mine"
 		elif t in ["chest", "chest_jamboa"]:
 			snd = "shovel"

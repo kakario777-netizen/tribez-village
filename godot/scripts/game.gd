@@ -139,6 +139,11 @@ func send_ship(b: Dictionary, to: String, res: String, n: int) -> bool:
 
 ## 대리석이 온 뒤: 되살린 스톤헨지를 한 단계 더 올릴 수 있게 (의식 중만 아니면 바로 바꿈)
 func _ready_henge() -> void:
+	if active_quests.has("s_refit"):      # 얼음이 녹은 뒤: 갇힌 배를 고칠 수 있게
+		for o in obstacles.values():
+			if o["type"] == "ice_ship" and o["state"] != "work":
+				o["type"] = "ice_ship_up"; o["state"] = "idle"; o.erase("done1")
+				obstacle_changed.emit(int(o["uid"]))
 	if not active_quests.has("h_henge"):
 		return
 	for o in obstacles.values():
@@ -354,7 +359,7 @@ func _place_story() -> void:
 		if uid < 3100000 or obstacles.has(uid) or not is_unlocked(int(o[1]), int(o[2])):
 			continue
 		var t := str(o[0])
-		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin"]):
+		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent"]):
 			continue
 		_rebuild_grid()
 		var d: Dictionary = Data.obstacle_defs[t]
@@ -860,7 +865,7 @@ func current_deal(b: Dictionary) -> Dictionary:
 
 ## 다 치웠을 때 나는 소리
 const DONE_SND := {"tree": "tree_fall", "apple_tree": "tree_fall", "big_tree": "tree_fall", "stone": "rock_break", "big_stone": "rock_break", "huge_stone": "rock_break",
-	"gold_vein": "rock_break", "marble_rock": "rock_break", "murlod_hut": "rock_break", "chest": "chest_open", "chest_jamboa": "chest_open", "murlod": "murlod_run", "yeti": "yeti_run"}
+	"gold_vein": "rock_break", "marble_rock": "rock_break", "rockslide": "rock_break", "murlod_hut": "rock_break", "chest": "chest_open", "chest_jamboa": "chest_open", "murlod": "murlod_run", "yeti": "yeti_run"}
 
 
 ## 거둘 때: 받은 것에 맞는 소리 (금화가 섞이면 금화 소리)
@@ -1237,7 +1242,7 @@ func _event(type: String, target: String, deal: String = "") -> void:
 
 ## 퀘스트가 나오기 전에 미리 해 둔 몫. 미리 지은 건물, 다시 안 생기는 나무·돌만 셈
 ## (전에 끝낸 퀘스트가 이미 세어 간 만큼은 뺌. 흔하고 계속 자라는 나무·덤불은 해당 없음)
-const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo", "marble_rock"]
+const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo", "marble_rock", "rockslide"]
 
 
 func _done_before(s: Dictionary) -> int:

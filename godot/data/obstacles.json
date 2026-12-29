@@ -754,6 +754,177 @@
    "regrow": "0:30",
    "anchor": "bottom",
    "implemented": true
+  },
+  {
+   "id": "rockslide",
+   "name": "길을 막은 바위",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "치우기",
+   "time": "1:00:00",
+   "cost": {
+    "food": 100,
+    "gold": 2000
+   },
+   "workers": 4,
+   "reward": {
+    "stone": 100,
+    "xp": 150
+   },
+   "anchor": "bottom",
+   "needQuest": "s_slide",
+   "note": "바위 너머에서 망치 소리가 들려요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "captain_tent",
+   "name": "선장의 천막",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "찾아가기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "xp": 10
+   },
+   "anchor": "bottom",
+   "persistent": true,
+   "regrow": "0:30",
+   "needQuest": "s_tent",
+   "note": "천막 안에 불이 켜져 있어요",
+   "implemented": true
+  },
+  {
+   "id": "idol_broken",
+   "name": "부서진 우상",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "다시 맞추기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 800,
+    "marble": 200,
+    "gold": 10000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 200
+   },
+   "anchor": "bottom",
+   "becomes": "idol_mended",
+   "needQuest": "s_mend",
+   "note": "누워서 자는 것 같아요",
+   "implemented": true
+  },
+  {
+   "id": "idol_mended",
+   "name": "눈이 빈 우상",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "눈 끼우기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 800,
+    "marble": 200,
+    "gold": 10000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 200
+   },
+   "anchor": "bottom",
+   "becomes": "idol_awake",
+   "needQuest": "s_wake",
+   "note": "두 눈이 모두 있어야 깨어나요",
+   "implemented": true
+  },
+  {
+   "id": "idol_awake",
+   "name": "깨어난 우상",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "소원 빌기",
+   "time": "4:00:00",
+   "cost": {
+    "gold": 5000
+   },
+   "workers": 2,
+   "reward": {
+    "gold": 10500,
+    "xp": 1000
+   },
+   "anchor": "bottom",
+   "persistent": true,
+   "regrow": "0:30",
+   "firstTime": "1:00",
+   "firstCost": {},
+   "firstReward": {
+    "xp": 200
+   },
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "ice_ship_up",
+   "name": "얼음에 갇힌 배",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "고치기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 500,
+    "lumber": 400,
+    "cut_stone": 50,
+    "gold": 8000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 300
+   },
+   "anchor": "bottom",
+   "becomes": "leaf_ship",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "leaf_ship",
+   "name": "잎새호",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "갑판에 오르기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "xp": 15
+   },
+   "anchor": "bottom",
+   "persistent": true,
+   "regrow": "0:30",
+   "implemented": true
   }
  ]
 }

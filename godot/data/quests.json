@@ -4329,44 +4329,6 @@
    ]
   },
   {
-   "id": "s_feast",
-   "title": "하늘에서 온 밥상",
-   "after": [
-    "h_send"
-   ],
-   "island": "marble_fjord",
-   "giver": "child",
-   "desc": "하늘에 물고기가 떠 있어요! 엄청 큰 거요! 이리로 와요!",
-   "steps": [
-    {
-     "type": "receive",
-     "target": "food",
-     "count": 200,
-     "text": "눈꽃 섬에서 음식 200개 받기"
-    },
-    {
-     "type": "wish",
-     "target": "cafeteria",
-     "count": 1,
-     "text": "식당 손님 소원 들어주기"
-    }
-   ],
-   "reward": {
-    "gold": 1000,
-    "xp": 300
-   },
-   "talkDone": [
-    [
-     "child",
-     "배불러서 못 움직이겠어요. 이런 거 처음이에요."
-    ],
-    [
-     "singer",
-     "다들 얼굴에 핏기가 돌아요. 오늘 밤이라면… 부를 수 있을 것 같아요."
-    ]
-   ]
-  },
-  {
    "id": "s_concert",
    "title": "노래를 녹이는 밤",
    "after": [
@@ -5234,6 +5196,623 @@
      "가요. 이번엔 꼭 만날 거예요."
     ]
    ]
+  },
+  {
+   "id": "s_giant",
+   "title": "코를 고는 산",
+   "after": [
+    "h_henge"
+   ],
+   "island": "marble_fjord",
+   "chapter": "10장 · 부서진 우상",
+   "giver": "child",
+   "desc": "거인이 코를 골 때마다 눈이 날려요. 저기예요, 북쪽 끝!",
+   "talk": [
+    [
+     "aurora",
+     "눈보라가 세도 갈 거예요."
+    ],
+    [
+     "professor",
+     "밧줄로 서로를 묶자. 아무도 놓치지 않게."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "expand",
+     "target": "s10",
+     "count": 1,
+     "text": "잠든 우상의 땅 열기"
+    }
+   ],
+   "reward": {
+    "gold": 10000,
+    "xp": 2500
+   },
+   "talkDone": [
+    [
+     "professor",
+     "저게 다 거인이라고? 얼굴만 집채만 해."
+    ],
+    [
+     "aurora",
+     "천막이 보여요. 정말 불이 켜져 있어요!"
+    ],
+    [
+     "singer",
+     "그런데 바위가 길을 막았어요. 저 너머에서 누가 돌을 두드려요."
+    ]
+   ]
+  },
+  {
+   "id": "s_slide",
+   "title": "바위 너머 망치 소리",
+   "after": [
+    "s_giant"
+   ],
+   "island": "marble_fjord",
+   "giver": "professor",
+   "desc": "저쪽에서도 같은 바위를 깨고 있어. 우리도 이쪽에서 뚫자!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "rockslide",
+     "count": 3,
+     "text": "길을 막은 바위 3개 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "child",
+     "콩콩 소리가 멈췄어요. 저쪽에서도 우리 소리를 들었나 봐요!"
+    ],
+    [
+     "singer",
+     "거기 누구 있냐고… 사람 목소리예요!"
+    ]
+   ]
+  },
+  {
+   "id": "s_tent",
+   "title": "불 켜진 천막",
+   "after": [
+    "s_slide"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "손이 떨려요. 같이 가 줄래요?",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "captain_tent",
+     "count": 1,
+     "text": "불 켜진 천막에 찾아가기"
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "mother",
+     "그 머리띠… 내가 엮은 잎이야."
+    ],
+    [
+     "aurora",
+     "엄마…?"
+    ],
+    [
+     "father",
+     "오로라. 우리 딸이 이렇게 컸구나."
+    ],
+    [
+     "aurora",
+     "찾았어요. 드디어 찾았어요!"
+    ],
+    [
+     "father",
+     "늦어서 미안하다. 겨울을 멈추고 데리러 가려고 했단다."
+    ]
+   ]
+  },
+  {
+   "id": "s_supper",
+   "title": "세 식구의 저녁밥",
+   "after": [
+    "s_tent"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "선장님 부인이 좋아하시던 국이 있어요. 온 마을이 같이 먹어요!",
+   "steps": [
+    {
+     "type": "deal",
+     "target": "cafeteria",
+     "count": 4,
+     "text": "식당에서 요리 4번 하기",
+     "deal": ""
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 1200
+   },
+   "talkDone": [
+    [
+     "mother",
+     "가락이구나! 그 작던 아이가 이렇게 멋진 노래를 부르네."
+    ],
+    [
+     "singer",
+     "자장가, 하나도 안 잊었어요."
+    ],
+    [
+     "child",
+     "어? 아줌마가 뜨는 빨간 실, 털북숭이 목도리랑 똑같아요!"
+    ],
+    [
+     "mother",
+     "배를 지켜 준 고마운 친구란다. 추워 보여서 하나 떠 줬지."
+    ]
+   ]
+  },
+  {
+   "id": "s_mend",
+   "title": "금이 간 거인",
+   "after": [
+    "s_tent"
+   ],
+   "island": "marble_fjord",
+   "giver": "father",
+   "desc": "저 우상은 겨울을 재우던 거인이란다. 몸이 부서진 뒤로 겨울이 멈추지 않아.",
+   "talk": [
+    [
+     "father",
+     "둘이서는 손가락 하나 맞추는 데 한 해가 걸렸지."
+    ],
+    [
+     "professor",
+     "대리석이라면 저희가 산더미처럼 캐 뒀어요!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "idol_broken",
+     "count": 1,
+     "text": "대리석으로 우상의 몸 다시 맞추기"
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "father",
+     "맞았어! 금이 갔던 자리가 딱 붙었구나."
+    ],
+    [
+     "professor",
+     "그런데 눈이 비어 있네요. 이대로는 못 깨어나겠어요."
+    ]
+   ]
+  },
+  {
+   "id": "s_eye",
+   "title": "반짝이는 걸 좋아하는 친구",
+   "after": [
+    "s_mend"
+   ],
+   "island": "marble_fjord",
+   "giver": "mother",
+   "desc": "눈 하나는 털북숭이가 주워 갔어요. 반짝이는 걸 좋아하거든요. 동굴에 가 봐요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "idol_eye",
+     "count": 1,
+     "text": "김이 나는 동굴에서 우상의 눈 찾기",
+     "from": "gather:cave",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 1500
+   },
+   "talkDone": [
+    [
+     "child",
+     "털북숭이가 돌려줬어요! 그래서 제 장갑 한 짝을 선물했어요."
+    ],
+    [
+     "mother",
+     "착하기도 하지. 장갑은 내가 새로 떠 줄게."
+    ],
+    [
+     "father",
+     "다른 쪽 눈은 처음부터 없었단다. 깎던 이가 다 만들지 못하고 떠났거든."
+    ]
+   ]
+  },
+  {
+   "id": "s_master",
+   "title": "깎다 만 눈",
+   "after": [
+    "s_eye",
+    "s_supper"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "은둔자 할아버지의 스승님이에요! 작은 우상을 깎던 분이요. 물어보러 가요.",
+   "steps": [
+    {
+     "type": "visit",
+     "target": "ancients",
+     "count": 1,
+     "text": "옛사람의 섬에 다녀오기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   }
+  },
+  {
+   "id": "h_shard",
+   "title": "스승의 마지막 조각",
+   "after": [
+    "s_master"
+   ],
+   "island": "ancients",
+   "giver": "hermit",
+   "desc": "스승은 눈 하나를 남기고 떠났소. 푸른 결정만 있으면 내가 마저 깎아 보겠소.",
+   "talk": [
+    [
+     "aurora",
+     "할아버지, 저 엄마 아빠를 만났어요!"
+    ],
+    [
+     "hermit",
+     "…잘됐소. 참으로 잘됐소."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "find",
+     "target": "blue_shard",
+     "count": 3,
+     "text": "신비한 동굴에서 푸른 결정 3개 찾기",
+     "from": "gather:cave",
+     "chance": 0.75
+    },
+    {
+     "type": "gather",
+     "target": "hermit_hut",
+     "count": 1,
+     "text": "은둔자의 집에 들르기"
+    }
+   ],
+   "reward": {
+    "gold": 4000,
+    "xp": 2000
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "미뤄 둔 일을 이제야 끝냈소. 스승도 웃고 계실 거요."
+    ],
+    [
+     "shaman",
+     "눈이 둘이 되었으니, 서로 마주 보게 해 주게나."
+    ],
+    [
+     "jamboa",
+     "그 친구, 깨어나거든 밥부터 먹여! 얼마나 배고프겠어."
+    ]
+   ]
+  },
+  {
+   "id": "s_wake",
+   "title": "눈을 맞추다",
+   "after": [
+    "h_shard"
+   ],
+   "island": "marble_fjord",
+   "giver": "father",
+   "desc": "오로라, 네 손으로 끼워 주렴. 이 긴 겨울을 끝내자.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "idol_mended",
+     "count": 1,
+     "text": "우상의 두 눈 끼우기"
+    },
+    {
+     "type": "gather",
+     "target": "idol_awake",
+     "count": 1,
+     "text": "깨어난 우상과 눈 맞추기"
+    }
+   ],
+   "reward": {
+    "gold": 15000,
+    "xp": 5000
+   },
+   "talkDone": [
+    [
+     "child",
+     "눈을 떴어요! 파란 눈이에요!"
+    ],
+    [
+     "singer",
+     "바람이… 멈췄어요. 이렇게 조용한 건 처음이에요."
+    ],
+    [
+     "mother",
+     "겨울이 잠드는 소리란다."
+    ],
+    [
+     "father",
+     "그런데 우상이 바다 쪽을 보고 있구나. 무언가를 기다리는 눈이야."
+    ],
+    [
+     "aurora",
+     "그건 나중에요. 지금은… 다 같이 집에 가요."
+    ]
+   ]
+  },
+  {
+   "id": "s_bloom",
+   "title": "고드름이 우는 소리",
+   "after": [
+    "s_wake"
+   ],
+   "island": "marble_fjord",
+   "chapter": "11장 · 오로라의 집",
+   "giver": "child",
+   "desc": "지붕마다 물이 똑똑 떨어져요. 눈 밑에서 풀이 나왔어요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "flowerbed",
+     "count": 3,
+     "text": "눈 녹은 땅에 꽃밭 3개 만들기"
+    },
+    {
+     "type": "gather",
+     "target": "berry_bush",
+     "count": 3,
+     "text": "산딸기 3번 따기"
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 1000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "눈 밑에 이런 흙이 숨어 있었네요. 꽃 냄새가 나요."
+    ],
+    [
+     "father",
+     "얼음도 녹고 있어. 잎새호를 다시 띄울 수 있겠다!"
+    ]
+   ]
+  },
+  {
+   "id": "s_refit",
+   "title": "다시 뜨는 잎새호",
+   "after": [
+    "s_bloom"
+   ],
+   "island": "marble_fjord",
+   "giver": "father",
+   "desc": "드디어 얼음에서 풀려났구나. 판자를 갈고 새 돛을 달면 다시 달릴 수 있어.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "ice_ship_up|ice_ship",
+     "count": 1,
+     "text": "잎새호 고치기"
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "돛에 잎이 그려져 있어요. 제 머리띠랑 같은 잎이요!"
+    ],
+    [
+     "father",
+     "네가 태어난 곳이 바로 이 배란다."
+    ],
+    [
+     "child",
+     "저도 타 봐도 돼요? 제일 높은 데까지요!"
+    ]
+   ]
+  },
+  {
+   "id": "s_call",
+   "title": "모두를 부르러",
+   "after": [
+    "s_refit"
+   ],
+   "island": "marble_fjord",
+   "giver": "aurora",
+   "desc": "저를 키워 준 사람들이 있어요. 엄마 아빠한테 꼭 보여 주고 싶어요.",
+   "steps": [
+    {
+     "type": "visit",
+     "target": "ancients",
+     "count": 1,
+     "text": "옛사람의 섬에 다녀오기"
+    }
+   ],
+   "reward": {
+    "xp": 100
+   }
+  },
+  {
+   "id": "h_invite",
+   "title": "두 섬에 보내는 초대장",
+   "after": [
+    "s_call"
+   ],
+   "island": "ancients",
+   "giver": "jamboa",
+   "desc": "잔치라고? 이 잠보아가 빠질 수 없지! 먹을 것부터 배 가득 실어 보내자고.",
+   "talk": [
+    [
+     "aurora",
+     "눈꽃 섬에서 잔치를 열어요. 다들 꼭 오세요!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "send",
+     "target": "food",
+     "count": 300,
+     "text": "눈꽃 섬에 잔치 음식 300개 보내기"
+    },
+    {
+     "type": "send",
+     "target": "lumber",
+     "count": 100,
+     "text": "눈꽃 섬에 무대 만들 목재 100개 보내기"
+    }
+   ],
+   "reward": {
+    "gold": 4000,
+    "xp": 1500
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "꿈에서 본 춤추는 마을이 하나 더 있었구먼. 나도 가야겠네."
+    ],
+    [
+     "hermit",
+     "나도 가겠소. 스승의 우상을 직접 보고 싶구려."
+    ],
+    [
+     "jamboa",
+     "좋아, 다 타! 배가 좀 기우뚱해도 괜찮아!"
+    ]
+   ]
+  },
+  {
+   "id": "s_feast",
+   "title": "두 섬의 잔치",
+   "after": [
+    "h_invite"
+   ],
+   "island": "marble_fjord",
+   "giver": "singer",
+   "desc": "노래는 제가 맡을게요. 이번엔 두 섬이 다 같이 불러요!",
+   "talk": [
+    [
+     "jamboa",
+     "어이쿠, 춥다더니 꽃이 피었네!"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "receive",
+     "target": "food",
+     "count": 300,
+     "text": "눈꽃 섬에서 잔치 음식 300개 받기"
+    },
+    {
+     "type": "deal",
+     "target": "ancient_bar",
+     "count": 4,
+     "text": "주점에서 잔치 손님 4번 맞이하기",
+     "deal": ""
+    },
+    {
+     "type": "gather",
+     "target": "music_house",
+     "count": 1,
+     "text": "가락의 집에서 노래 듣기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "mother",
+     "우리 딸을 이렇게 잘 키워 주셔서… 정말 고마워요."
+    ],
+    [
+     "shaman",
+     "파도가 데려온 아이를 온 마을이 같이 키웠다네."
+    ],
+    [
+     "jamboa",
+     "밥은 내가 제일 많이 먹였지! …눈에 또 꽃가루가 들어갔나."
+    ],
+    [
+     "hermit",
+     "저것 보시오. 우상이 웃는 것 같구려."
+    ]
+   ]
+  },
+  {
+   "id": "s_home",
+   "title": "오로라의 집",
+   "after": [
+    "s_feast"
+   ],
+   "island": "marble_fjord",
+   "giver": "mother",
+   "desc": "오로라, 이제 어디서 살고 싶니? 네가 고르렴.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "leaf_ship",
+     "count": 1,
+     "text": "잎새호 갑판에 오르기"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 6000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "집이 두 개면 안 돼요? 둘 다 제 집이에요."
+    ],
+    [
+     "mother",
+     "그럼. 배가 있으니 언제든 오갈 수 있지."
+    ],
+    [
+     "father",
+     "잠깐, 우상의 눈빛이 바다 너머로 뻗고 있어!"
+    ],
+    [
+     "professor",
+     "저긴 지도에도 없어. 안개뿐인 바다야."
+    ],
+    [
+     "aurora",
+     "가 봐요. 이번엔 다 같이요!"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -5264,6 +5843,14 @@
   "child": {
    "name": "송이",
    "emoji": "🧒"
+  },
+  "father": {
+   "name": "아빠",
+   "emoji": "⚓"
+  },
+  "mother": {
+   "name": "엄마",
+   "emoji": "🍃"
   }
  },
  "items": {
@@ -5490,6 +6077,14 @@
   "little_idol": {
    "name": "졸고 있는 작은 우상",
    "emoji": "🗿"
+  },
+  "idol_eye": {
+   "name": "우상의 눈",
+   "emoji": "👁"
+  },
+  "blue_shard": {
+   "name": "푸른 결정",
+   "emoji": "💎"
   }
  }
 }

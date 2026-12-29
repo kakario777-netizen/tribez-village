@@ -1033,12 +1033,15 @@ def roadtile(k,v):   # 길 한 칸: 가장자리까지 꽉 찬 납작한 바닥�
             else: obox(('block','stone3','block')[r.randrange(3)],(x,y,.012),(q*.90,.006*(r.random()-.5),0),(0,q*.90,0),(0,0,.014))
 def road3(k):   # 3x3칸 길바닥: 한 번에 뽑아 아홉 칸으로 잘라 쓰면 어디를 이어도 무늬가 맞음
     import random;r=random.Random(k);poly('mud' if k==0 else 'stone2',[(0,0,0),(3,0,0),(3,3,0),(0,3,0)],[(0,1,2,3)])
-    n=15 if k==0 else 6;q=1.5/n
+    if k==0:      # 다져진 흙길: 옅은 흙 얼룩 + 드문드문 박힌 잔돌
+        PAL.update(so=(.70,.50,.33),so2=(.76,.56,.38),so3=(.64,.45,.30),peb=(.74,.66,.56),peb2=(.62,.55,.48));poly('so',[(0,0,.001),(3,0,.001),(3,3,.001),(0,3,.001)],[(0,1,2,3)])
+        for i in range(46): x,y=r.random()*3,r.random()*3;a=.12+.2*r.random();ell(('so2','so3')[i%2],(x,y,.0),(a,0,0),(0,a*.7,0),(0,0,.006),8)
+        for i in range(60): x,y=.06+r.random()*2.88,.06+r.random()*2.88;a=.028+.045*r.random();ell(('peb','peb2','so2')[i%3],(x,y,.0),(a,.01,0),(0,a*.8,0),(0,0,a*.45),7)
+        return
+    n=6;q=1.5/n
     for i in range(n):
         for j_ in range(n):
-            x=(i+.5)*3/n;y=(j_+.5)*3/n
-            if k==0: ell(('sand2','stone3','sand','end')[r.randrange(4)],(x+(r.random()-.5)*.05,y+(r.random()-.5)*.05,.0),(q*(.75+.2*r.random()),0,0),(0,q*(.7+.22*r.random()),0),(0,0,.02),7)
-            else: obox(('block','stone3','block2')[r.randrange(3)],(x,y,.012),(q*.93,.008*(r.random()-.5),0),(0,q*.93,0),(0,0,.014))
+            x=(i+.5)*3/n;y=(j_+.5)*3/n;obox(('block','stone3','block2')[r.randrange(3)],(x,y,.012),(q*.93,.008*(r.random()-.5),0),(0,q*.93,0),(0,0,.014))
 G['road3']=(lambda:road3(0),3,0,1.0);G['wide_road3']=(lambda:road3(1),3,0,1.0)
 if __name__=='__main__':
     for n in ARG:

@@ -233,6 +233,7 @@ m_seal: flat, brave | hushed, then joyful | calm, puzzled | flat, gentle | aston
 m_roof: determined, warm | proud, satisfied | excited, then deflated
 m_letters: energetic, amused | reading, cheerful | surprised, then embarrassed | teasing, laughing
 m_parcels: gentle, curious | hushed, excited | flat, deadpan
+n_owl: puzzled, gruff | reading aloud, softening | quiet, tender
 m_post: hearty, determined | proud, excited | shy, flustered | puzzled, amused
 h_firstguest: booming, delighted | cheerful, confident | sheepish, chuckling
 m_feast: delighted, scheming | teasing, scolding | sly, smooth
@@ -240,6 +241,7 @@ m_tower: steady, practical | proud, thoughtful | excited, shouting
 m_kettle: warm, cheerful | playful, cozy | amazed, giggling
 m_pearl: grumbling, hoarse | dry, amused | thrilled, eager
 m_fivestar: bright, eager | playful, happy | laughing, impressed
+n_mirror: resigned, amused | grumbling, fond | quiet, wistful
 m_hotel: proud showman | teasing, suspicious | reluctant, shy | surprised, delighted
 m_snore: booming, cheerful | puzzled, grumbling | playful, teasing | insistent, loud | flat, quietly happy
 # 17장 오아시스의 돌지기

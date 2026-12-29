@@ -933,7 +933,7 @@ func building_tex(b: Dictionary) -> Texture2D:
 		var pt := Spr.tex("buildings/patch_%s_%d" % [crop, stage])
 		return pt if pt != null else Spr.tex("buildings/patch_empty")
 	if Game.bdef(b)["road"]:
-		return Spr.tex("buildings/%s_%d" % [id, 1 + int(_hash01(int(b["x"]), int(b["y"]), 77) * 2.0) % 2])
+		return Spr.tex("buildings/%s_%d" % [id, 1 + int(b["x"]) % 3 + 3 * (int(b["y"]) % 3)])
 	return Spr.building(id, max(1, int(b["level"])))
 
 

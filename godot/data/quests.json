@@ -7572,15 +7572,55 @@
    ]
   },
   {
+   "id": "n_owl",
+   "title": "부엉이에게 온 편지",
+   "after": [
+    "m_parcels"
+   ],
+   "island": "marble_fjord",
+   "giver": "hermit",
+   "desc": "부엉이한테 편지가 왔다고? 글도 못 읽는 녀석인데.",
+   "steps": [
+    {
+     "type": "send",
+     "target": "marble",
+     "count": 300,
+     "text": "우체국 지을 대리석 300개 안개 해안에 보내기",
+     "to": "mystery_shore"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 14000
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "내가 대신 읽어 줬네. \"보고 싶어. 단비가.\""
+    ],
+    [
+     "hermit",
+     "녀석, 그날부터 창밖만 보더군."
+    ]
+   ]
+  },
+  {
    "id": "m_post",
    "title": "늦어도 배달",
    "after": [
-    "m_parcels"
+    "n_owl"
    ],
    "island": "mystery_shore",
    "giver": "danbi",
    "desc": "늦은 편지도 편지야. 우체국을 짓고 전부 배달하자!",
    "steps": [
+    {
+     "type": "receive",
+     "target": "marble",
+     "count": 300,
+     "text": "눈꽃 섬에서 온 대리석 300개 받기",
+     "fromIsland": "marble_fjord"
+    },
     {
      "type": "build",
      "target": "post_office",
@@ -7818,16 +7858,56 @@
    ]
   },
   {
-   "id": "m_hotel",
-   "title": "첫날은 공짜",
+   "id": "n_mirror",
+   "title": "산 하나를 다 쓰겠네",
    "after": [
     "m_tower",
     "m_fivestar"
+   ],
+   "island": "marble_fjord",
+   "giver": "hermit",
+   "desc": "이번엔 호텔이라고? 그럼 또 하얀 돌이겠군. 말 안 해도 아네.",
+   "steps": [
+    {
+     "type": "send",
+     "target": "marble",
+     "count": 800,
+     "text": "안개 해안에 대리석 800개 보내기",
+     "to": "mystery_shore"
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 18000
+   },
+   "talkDone": [
+    [
+     "hermit",
+     "부엉이가 짐칸에 숨어 있던 걸 겨우 꺼냈네."
+    ],
+    [
+     "hermit",
+     "…다음엔 그냥 보내 줄까 싶기도 하고."
+    ]
+   ]
+  },
+  {
+   "id": "m_hotel",
+   "title": "첫날은 공짜",
+   "after": [
+    "n_mirror"
    ],
    "island": "mystery_shore",
    "giver": "merchant",
    "desc": "진주 손잡이에 불가사리 간판! 자, 이제 호텔을 올립시다.",
    "steps": [
+    {
+     "type": "receive",
+     "target": "marble",
+     "count": 800,
+     "text": "눈꽃 섬에서 온 대리석 800개 받기",
+     "fromIsland": "marble_fjord"
+    },
     {
      "type": "build",
      "target": "hotel",

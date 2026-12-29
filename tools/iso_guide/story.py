@@ -518,9 +518,9 @@ def igloo():   # 머로드 얼음집: 얼음 벽돌 돔 + 굴 입구 + 초록 �
     cyl('log',(1.5,1.35,.5),(1.5,1.35,1.42),.035);poly('leaf',[(1.5,1.35,1.4),(1.8,1.05,1.28),(1.5,1.35,1.06)],[(0,1,2)]);ball('white',(1.56,1.25,1.25),.055,1,6)
     for x,y in((.18,1.2),(1.25,.14)): cyl('cream',(x,y,0),(x+.03,y,.42),.03);ball('cream',(x+.03,y,.44),.07,.8,6)
     for x,y,q in((.12,.7,.13),(1.75,.2,.16),(.75,.1,.1)): ball('ice3',(x,y,.03),q,.7,6)
-def iceship():   # 얼음에 갇힌 배 (4x4칸): 기운 나무 배, 뱃머리 초록 잎 문장, 부러진 앞 돛대, 얼음 조각
+def iceship(done=0):   # 얼음에 갇힌 배 (4x4칸): 기운 나무 배, 뱃머리 초록 잎 문장, 부러진 앞 돛대, 얼음 조각
     SAG['amp']=0;PAL.update(ice=(.72,.88,.97),ice2=(.58,.79,.93),ice3=(.90,.97,1.0),snow=(.95,.97,1.0));import mathutils
-    C=V((2.05,2.0,.1));RO=mathutils.Matrix.Rotation(math.radians(7),3,'X')@mathutils.Matrix.Rotation(math.radians(-4),3,'Y')
+    C=V((2.05,2.0,.1));RO=mathutils.Matrix.Rotation(math.radians(0 if done else 7),3,'X')@mathutils.Matrix.Rotation(math.radians(0 if done else -4),3,'Y')
     T=lambda x,y,z:tuple(C+RO@V((x,y,z)))
     n=18;m=7;L=1.72     # x: -L(뱃머리) ~ L(고물)
     hw=lambda t:.66*(math.sin(min(1,(t+.02)/.42)*1.5708)**.8 if t<.42 else 1-.28*((t-.42)/.58)**2)
@@ -538,17 +538,29 @@ def iceship():   # 얼음에 갇힌 배 (4x4칸): 기운 나무 배, 뱃머리 �
         t=i/n;a,b=ST[i],ST[i+1] if i<n else ST[i];z=.72
         poly(('plank','plank2')[i%2],[T(a[0][0],-hw(t)*.93,z),T(b[0][0],-hw((i+1)/n)*.93,z),T(b[0][0],hw((i+1)/n)*.93,z),T(a[0][0],hw(t)*.93,z)],[(0,1,2,3)])
     def bx(mt,x0,y0,z0,x1,y1,z1): poly(mt,[T(x,y,z) for z in(z0,z1) for x,y in((x0,y0),(x1,y0),(x1,y1),(x0,y1))],[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
-    bx('plank2',.78,-.47,.7,1.62,.47,1.42);bx('log2',.74,-.51,1.40,1.68,.51,1.48);bx('snow',.80,-.46,1.48,1.62,.46,1.54)     # 고물 선실
+    bx('plank2',.78,-.47,.7,1.62,.47,1.42);bx('log2',.74,-.51,1.40,1.68,.51,1.48);bx('teal' if done else 'snow',.80,-.46,1.48,1.62,.46,1.54)     # 고물 선실
     for y in(-.26,.26): bx('log',.74,y-.13,.95,.785,y+.13,1.26);bx('glow',.725,y-.09,.99,.77,y+.09,1.22)
     for x in(1.0,1.36): bx('log',x-.12,-.5,.98,x+.12,-.465,1.28);bx('glow',x-.08,-.515,1.02,x+.08,-.48,1.24)
     for y in(-.48,0,.48): cyl('log',T(1.64,y,1.48),T(1.64,y,1.72),.03)
     cyl('log',T(1.64,-.48,1.72),T(1.64,.48,1.72),.03);ball('glow',T(1.68,0,1.86),.09,1.2,6)
     cyl('log',T(.32,0,.6),T(.32,0,2.75),.085,.06,cap='end');cyl('log2',T(.32,-.86,2.22),T(.32,.86,2.22),.05,cap='end')     # 큰 돛대와 찢어진 돛
     lathe('plank',T(.32,0,2.42),[(.06,0),(.2,.02),(.24,.2),(.2,.2),(.17,.05)],12)
-    for j in range(6):
-        y0,y1=-.78+.26*j,-.78+.26*(j+1);zb=(1.25,1.05,1.5,1.12,1.62,1.35)[j];ze=(1.05,1.5,1.12,1.62,1.35,1.5)[j]
-        poly(('cream','hide')[j%2],[T(.26,y0,2.2),T(.26,y1,2.2),T(.10,y1,(ze+2.2)/2),T(.22,y1,ze),T(.22,y0,zb),T(.10,y0,(zb+2.2)/2)],[(0,1,2,5),(5,2,3,4)])
-    cyl('log',T(-.75,0,.6),T(-.75,0,1.5),.075,cap='end');cyl('log',T(-.72,.02,1.5),T(-1.2,.75,.95),.06,.045,cap='end')     # 부러진 앞 돛대
+    if done:     # 새 돛 두 장: 빨간 띠, 큰 돛에 초록 잎
+        def sail(x,w,zt,zb,bow):
+            cyl('log2',T(x-.02,-w-.08,zb),T(x-.02,w+.08,zb),.04,cap='end');k=10
+            for j in range(k):
+                u0,u1=j/k,(j+1)/k;f=lambda u:x-.06-bow*math.sin(math.pi*u);z=lambda u:zt+(zb-zt)*u
+                poly('red' if j in(1,8) else 'cream',[T(f(u0),-w,z(u0)),T(f(u0),w,z(u0)),T(f(u1),w,z(u1)),T(f(u1),-w,z(u1))],[(0,1,2,3)])
+            zc=(zt+zb)/2;P=[(0,-.34),(.15,-.18),(.2,.02),(.13,.22),(0,.4),(-.13,.22),(-.2,.02),(-.15,-.18)];q=w/.8
+            poly('leaf',[T(x-.12-bow,q*a,zc+q*c) for a,c in P],[tuple(range(8))]);poly('cream',[T(x-.14-bow,a,zc+c) for a,c in((-.015,-.4*q),(.015,-.4*q),(.015,.3*q),(-.015,.3*q))],[(0,1,2,3)])
+        sail(.32,.80,2.2,1.22,.2)
+        cyl('log',T(-.75,0,.6),T(-.75,0,2.15),.07,.05,cap='end');cyl('log2',T(-.75,-.6,1.85),T(-.75,.6,1.85),.045,cap='end');sail(-.75,.54,1.83,1.12,.15)
+        ball('teal',T(.32,0,2.82),.06);poly('red',[T(.32,0,3.05),T(.32,0,2.82),T(.75,.0,2.94)],[(0,1,2)])
+    else:
+        for j in range(6):
+            y0,y1=-.78+.26*j,-.78+.26*(j+1);zb=(1.25,1.05,1.5,1.12,1.62,1.35)[j];ze=(1.05,1.5,1.12,1.62,1.35,1.5)[j]
+            poly(('cream','hide')[j%2],[T(.26,y0,2.2),T(.26,y1,2.2),T(.10,y1,(ze+2.2)/2),T(.22,y1,ze),T(.22,y0,zb),T(.10,y0,(zb+2.2)/2)],[(0,1,2,5),(5,2,3,4)])
+        cyl('log',T(-.75,0,.6),T(-.75,0,1.5),.075,cap='end');cyl('log',T(-.72,.02,1.5),T(-1.2,.75,.95),.06,.045,cap='end')     # 부러진 앞 돛대
     cyl('log',T(-1.75,0,1.22),T(-2.3,0,1.62),.055,.035,cap='end')
     for a,b in((T(.32,0,2.7),T(-2.28,0,1.6)),(T(.32,0,2.7),T(1.62,.0,1.74))): cyl('rope',a,b,.014)
     for s_ in(-1,1): cyl('rope',T(.32,0,2.4),T(.05,s_*.66,1.0),.012);cyl('rope',T(.32,0,2.4),T(.6,s_*.66,1.0),.012)
@@ -557,12 +569,20 @@ def iceship():   # 얼음에 갇힌 배 (4x4칸): 기운 나무 배, 뱃머리 �
         o,u,w_,nrm=[V(q) for q in(o,u,w_,nrm)];P=[(0,-.5),(.2,-.28),(.3,0),(.2,.3),(0,.58),(-.2,.3),(-.3,0),(-.2,-.28)]
         poly('yellow',[tuple(o+u*(1.28*s*p[0])+w_*(1.2*s*p[1])+nrm*.03) for p in P],[tuple(range(8))]);poly('leaf',[tuple(o+u*(s*p[0])+w_*(s*p[1])+nrm*.05) for p in P],[tuple(range(8))]);cyl('cream',tuple(o-w_*s*.62+nrm*.06),tuple(o+w_*s*.42+nrm*.06),.018)
     leaf(T(-1.18,-.60,.78),RO@V((.93,-.36,0)),RO@V((0,0,1)),RO@V((-.36,-.93,0)),.66)
+    if done:
+        for x in(-1.2,-.4,1.1): ball('glow',T(x,-hw((x+L)/(2*L))-.08,top((x+L)/(2*L))-.02),.08,1.2,6)
+        for x,c in((-1.0,'red'),(-.2,'yellow'),(.7,'pink')): ell(c,T(x,-hw((x+L)/(2*L))-.03,top((x+L)/(2*L))-.2),(.12,0,0),(0,.05,0),(0,0,.07),6)
     # 눈과 고드름
-    for x,y,z,r in((-1.3,0,.76,.26),(-.35,.28,.74,.24),(.0,-.3,.74,.2),(1.2,.0,1.52,.3)): ell('snow',T(x,y,z),(r*1.3,0,0),(0,r,0),(0,0,.1),7)
-    for i in range(9): x=-1.1+.28*i;t=(x+L)/(2*L);y=-hw(t)-.04;z=top(t);cyl('ice3',T(x,y,z),T(x,y-.01,z-.16-.09*(i%3)),.035,.004,5)
+    for x,y,z,r in() if done else ((-1.3,0,.76,.26),(-.35,.28,.74,.24),(.0,-.3,.74,.2),(1.2,.0,1.52,.3)): ell('snow',T(x,y,z),(r*1.3,0,0),(0,r,0),(0,0,.1),7)
+    for i in range(0 if done else 9): x=-1.1+.28*i;t=(x+L)/(2*L);y=-hw(t)-.04;z=top(t);cyl('ice3',T(x,y,z),T(x,y-.01,z-.16-.09*(i%3)),.035,.004,5)
     # 솟은 얼음 조각과 얼음판
     rng=random.Random(5)
     for k in range(m): a,b=ST[0][k],ST[0][k+1];poly('plank2',[T(a[0],-a[1],a[2]),T(a[0],a[1],a[2]),T(b[0],b[1],b[2]),T(b[0],-b[1],b[2])],[(0,1,2,3)])
+    if done:     # 녹은 물 웅덩이와 떠다니는 얼음
+        for m_,q,z in(('ice3',1.0,.0),('water',.9,.02)):
+            SL=[(2.0+1.95*q*math.cos(a)*(1+.05*math.sin(5*a+1)),1.98+1.2*q*math.sin(a)*(1+.08*math.sin(7*a)),z) for a in[6.283*i/36 for i in range(36)]];poly(m_,SL,[tuple(range(36))])
+        for x,y,q in((.5,1.5,.2),(1.3,1.0,.16),(2.7,1.05,.2),(3.4,1.5,.15)): ell('ice3',(x,y,.05),(q*1.3,0,0),(0,q,0),(0,0,.05),6)
+        return
     SL=[(2.0+1.98*math.cos(a)*(1+.05*math.sin(5*a+1)),1.95+1.16*math.sin(a)*(1+.09*math.sin(7*a)),.03) for a in[6.283*i/36 for i in range(36)]];poly('ice3',SL+[(x,y,-.06) for x,y,_ in SL],[tuple(range(36))]+[(i,(i+1)%36,36+(i+1)%36,36+i) for i in range(36)])
     for a,b in(((.3,1.6),(.9,1.1)),((.9,1.1),(1.6,1.05)),((2.6,1.0),(3.3,1.25)),((1.9,.95),(2.2,.85))): cyl('ice2',(*a,.035),(*b,.035),.018,n=4)
     for x,y,h,r in((.42,1.45,.75,.24),(.62,1.12,.4,.22),(1.02,1.02,.62,.2),(1.9,1.08,.34,.2),(2.5,1.14,.6,.22),(2.75,1.05,.35,.2),(3.45,1.3,.7,.24),(3.75,1.75,.45,.22),(.3,2.2,.5,.22),(.7,2.75,.4,.24),(3.7,2.4,.5,.24)):
@@ -571,15 +591,15 @@ def iceship():   # 얼음에 갇힌 배 (4x4칸): 기운 나무 배, 뱃머리 �
 PAL.update(rkw=(.80,.84,.91),rkw2=(.66,.72,.83),rkw3=(.93,.94,.96),rkw4=(.52,.59,.72),vein=(.55,.60,.70),mar=(.90,.91,.95),mar2=(.76,.80,.88))
 def mblk(x,y,z,s=.17,h=.14,a=0):   # 네모나게 다듬은 대리석 덩이 (회색 결 한 줄)
     c,q=math.cos(a),math.sin(a);obox('mar' if int(x*37+y*51)%2 else 'mar2',(x,y,z+h),(s*c,s*q,0),(-s*q,s*c,0),(0,0,h));obox('vein',(x,y,z+h*1.1),(s*1.01*c+.03*q,s*1.01*q,.0),(-s*1.012*q,s*1.012*c,0),(0,0,.012))
-def fac(x,y,z,r,h,sd):   # 각진 하얀 바위: 면마다 밝기가 다른 큰 조각
+def fac(x,y,z,r,h,sd,pre='rkw'):   # 각진 하얀 바위: 면마다 밝기가 다른 큰 조각
     R_=random.Random(sd);L=[(0,1.0),(.38,1.02),(.74,.80),(1.0,.42)];k=7;P=[]
     for j,(u,w) in enumerate(L):
         for i in range(k): a=6.283*(i+.5*(j%2))/k+R_.uniform(-.16,.16);q=r*w*R_.uniform(.86,1.1);P.append((x+q*math.cos(a),y+q*math.sin(a),z+h*(u+(R_.uniform(-.07,.07) if j else 0))))
     for j in range(3):
         for i in range(k):
             a,b,c,d=j*k+i,j*k+(i+1)%k,(j+1)*k+(i+1)%k,(j+1)*k+i;T_=((a,b,d),(b,c,d)) if j%2 else ((a,b,c),(a,c,d));ang=6.283*(i+.5)/k
-            for q,t_ in enumerate(T_): li=math.cos(ang-2.6)+R_.uniform(-.45,.45);poly('rkw3' if li>.45 else 'rkw' if li>-.35 else 'rkw2' if li>-.85 else 'rkw4',[P[v] for v in t_],[(0,1,2)])
-    c=(x,y,z+h*1.03);[poly(('rkw3','rkw')[i%2],[P[3*k+i],P[3*k+(i+1)%k],c],[(0,1,2)]) for i in range(k)]
+            for q,t_ in enumerate(T_): li=math.cos(ang-2.6)+R_.uniform(-.45,.45);poly(pre+('3' if li>.45 else '' if li>-.35 else '2' if li>-.85 else '4'),[P[v] for v in t_],[(0,1,2)])
+    c=(x,y,z+h*1.03);[poly(pre+('3','')[i%2],[P[3*k+i],P[3*k+(i+1)%k],c],[(0,1,2)]) for i in range(k)]
 def marble_pit(lv):   # 대리석 채굴장: 하얀 바위산에 뚫은 갱도 + 레일과 수레 + 세모 도르래 (채석장의 돌벼랑과 다른 윤곽)
     SAG['amp']=0
     for x,y,z,r,h,m,sd in((2.2,2.15,.2,.9,1.55,'rkw',3),(1.45,2.5,.1,.62,1.25,'rkw2',7),(2.62,1.4,.1,.6,1.2,'rkw3',9),(2.55,2.6,.3,.6,2.0,'rkw3',12),(1.7,1.75,.05,.55,1.35,'rkw3',15),(.95,2.7,.0,.36,.8,'rkw',18),(2.75,.85,.0,.33,.75,'rkw2',21)): fac(x,y,0,r,h*.98+z,sd)
@@ -647,6 +667,78 @@ def harbor3():   # 선착장 3: 2레벨 + 대리석 계류대와 황금 풍향�
     for i in range(7):
         a,b=math.pi*i/7,math.pi*(i+1)/7;P=lambda t,y:(2.42+.46*math.cos(t),y,.7+.62*math.sin(t));poly(('teal','cream')[i%2],[P(a,y0),P(b,y0),P(b,y1),P(a,y1)],[(0,1,2,3)])
     for y in(y0,): [cyl('log',(2.42+.46*math.cos(math.pi*i/8),y,.7+.62*math.sin(math.pi*i/8)),(2.42+.46*math.cos(math.pi*(i+1)/8),y,.7+.62*math.sin(math.pi*(i+1)/8)),.045) for i in range(8)]
+PAL.update(rkg=(.58,.61,.67),rkg2=(.46,.49,.57),rkg3=(.70,.73,.78),rkg4=(.36,.39,.48));PAL.update(ido=(.62,.64,.68),ido2=(.50,.53,.59),ido3=(.74,.76,.79),snw=(.95,.97,1.0),eye=(.30,.92,1.0),hole=(.13,.14,.20),mossy=(.47,.60,.32))
+def _blob(m,c,s,n=9,sq=.62,ry=0,rx=0):   # 모서리가 둥근 돌덩이 (네모와 공 사이)
+    import mathutils;R_=mathutils.Matrix.Rotation(rx,3,'X')@mathutils.Matrix.Rotation(ry,3,'Y');P=[];f=lambda v:math.copysign(abs(v)**sq,v)
+    for j in range(n+1):
+        t=-math.pi/2+math.pi*j/n
+        for i in range(2*n): a=math.pi*i/n;v=R_@V((s[0]*f(math.cos(t))*f(math.cos(a)),s[1]*f(math.cos(t))*f(math.sin(a)),s[2]*f(math.sin(t))));P.append((c[0]+v.x,c[1]+v.y,c[2]+v.z))
+    k=2*n;poly(m,P,[(j*k+i,j*k+(i+1)%k,(j+1)*k+(i+1)%k,(j+1)*k+i) for j in range(n) for i in range(k)])
+def giant(st):   # 잠든 우상 (4x4칸): 0=무너져 누운 몸, 1=대리석으로 이어 맞춘 몸(눈 빈 채), 2=눈을 뜬 몸. 얼굴은 왼쪽 앞
+    SAG['amp']=0;rng=random.Random(4)
+    def head(cx,cy,cz,k,eye,ry=0):
+        _blob('ido',(cx,cy,cz),(.62*k,.74*k,.80*k),10,.6,ry);F=lambda y,z,e=0:(cx-(.63+e)*k*math.cos(ry)+z*k*math.sin(ry)*-1,cy+y*k,cz+z*k*math.cos(ry)-.63*k*math.sin(ry)*-1)
+        _blob('ido3',F(0,.42,.0),(.11*k,.66*k,.08*k),6,.6)                                  # 눈썹 뼈
+        _blob('ido3',F(0,-.02,.10),(.17*k,.13*k,.27*k),6,.7)                                # 코
+        _blob('ido2',F(0,-.44,.02),(.09*k,.34*k,.06*k),6,.6);_blob('hole',F(0,-.44,.08),(.06*k,.26*k,.025*k),5,.6)     # 입
+        for q in(-1,1):
+            ball('hole',F(q*.36,.12,-.02),.21*k,1.0,8)
+            if eye: ball('eye',F(q*.36,.12,.05),.19*k,1.0,8);ball('snw',F(q*.36+.05,.20,.22),.05*k,1.0,5)
+            _blob('ido2',(cx+.02,cy+q*.78*k,cz-.02),(.16*k,.10*k,.36*k),6,.6)                    # 귀
+        _blob('yellow' if eye else 'ido2',(cx,cy,cz+.62*k),(.63*k,.75*k,.07*k),7,.5)             # 머리띠
+        if eye: ell('leaf',(cx-.55*k,cy-.2*k,cz+.86*k),(.06,0,.05),(0,.13*k,0),(0,-.04,.24*k),6);ell('leaf2' if 'leaf2' in PAL else 'leaf',(cx-.55*k,cy+.2*k,cz+.86*k),(.06,0,.05),(0,.13*k,0),(0,.04,.24*k),6)
+        else: _blob('snw',(cx+.04,cy,cz+.82*k),(.52*k,.62*k,.12*k),7,.8)
+    if st==0:
+        for x,y,r,h,sd in((3.1,2.9,.62,.7,1),(3.35,1.6,.5,.5,2),(2.2,3.3,.5,.45,3)): fac_g(x,y,0,r,h,sd)
+        _blob('ido2',(2.65,2.35,.42),(.95,1.0,.52),9,.6,.12)                 # 반쯤 묻힌 가슴
+        head(1.45,1.75,.80,1.0,0,.42)                                        # 뒤로 기운 머리
+        _blob('ido',(2.75,.85,.26),(.62,.24,.24),7,.6,0,.1)                  # 떨어진 팔과 손
+        for i in range(4): _blob('ido3',(1.92,.62+.15*i,.22),(.2,.065,.10),5,.6)
+        for x,y,r in((.55,3.0,.28),(.95,3.35,.2),(3.5,.75,.24),(2.0,.35,.18)): fac_g(x,y,0,r,r*1.1,int(x*9))
+        for x,y,z,a,b in((2.7,2.4,.9,.75,.75),(2.75,.85,.48,.5,.2),(3.2,2.9,.66,.4,.4)): ell('snw',(x,y,z),(a,0,0),(0,b,0),(0,0,.12),8)
+    else:
+        for x,y,r,h,sd in((3.35,3.0,.42,.4,1),(3.45,.9,.3,.3,2)): fac_g(x,y,0,r,h,sd)
+        _blob('ido',(2.35,2.0,.95),(.78,.98,.95),10,.6)                      # 앉은 몸
+        for q in(-1,1):
+            _blob('ido2',(1.35,2.0+q*.62,.32),(.78,.34,.32),8,.6)             # 다리
+            _blob('ido3',(.68,2.0+q*.62,.34),(.18,.34,.34),6,.6)              # 발
+            _blob('ido',(1.95,2.0+q*1.08,.98),(.32,.24,.62),7,.6,-.35)         # 팔
+            _blob('ido3',(1.42,2.0+q*.80,.66),(.30,.24,.14),6,.6)             # 무릎에 얹은 손
+        head(1.98,2.0,2.35,.98,st==2)
+        for x,y,z,a,b,c in((1.56,1.62,1.25,.05,.26,.16),(1.56,2.38,.98,.05,.22,.20),(1.70,1.06,1.42,.20,.05,.16),(2.4,1.0,1.1,.26,.05,.22)): _blob('mar',(x,y,z),(a+.02,b,c),5,.5)     # 대리석으로 때운 곳
+        if st==2:
+            for z,y in((1.35,2.0),(1.05,2.0)): ell('eye',(1.54,y,z),(.03,0,0),(0,.11,0),(0,0,.09),6)
+            for q in(-1,1): ell('eye',(1.62,2.0+q*1.33,1.0),(.12,0,0),(0,.03,0),(0,0,.12),6)
+            for x,y,c in((.5,1.0,'pink'),(.4,2.9,'yellow'),(1.2,.6,'red'),(1.0,3.3,'pink'),(2.4,.5,'yellow')): tuft(x,y);ball(c,(x,y,.2),.08,1,6)
+        else:
+            for x,y,z,a,b in((2.5,2.0,1.86,.6,.85),(1.4,1.38,.62,.6,.22),(1.4,2.62,.62,.6,.22)): ell('snw',(x,y,z),(a,0,0),(0,b,0),(0,0,.09),8)
+def fac_g(x,y,z,r,h,sd):   # 각진 회색 바위
+    fac(x,y,z,r,h,sd,'rkg')
+def captent():   # 선장의 천막 (3x3칸): 배의 돛으로 만든 뾰족 천막. 초록 잎 문장, 등불, 모닥불, 장비
+    SAG['amp']=0;x0,x1,y0,y1=.95,2.75,.45,2.55;zt=1.75;ym=(y0+y1)/2;k=9
+    for q in(0,1):
+        for i in range(k):
+            a,b=i/k,(i+1)/k;Y=lambda t:(y0 if q==0 else y1)+(ym-(y0 if q==0 else y1))*t;Z=lambda t:.02+zt*t-.16*math.sin(math.pi*t)
+            poly('red' if i in(1,6) else ('cream','hide')[i%2 and i>2],[(x0,Y(a),Z(a)),(x1,Y(a),Z(a)),(x1,Y(b),Z(b)),(x0,Y(b),Z(b))],[(0,1,2,3)])
+    poly('dark',[(x0+.12,y0+.1,0),(x0+.12,y1-.1,0),(x0+.12,ym,zt-.12)],[(0,1,2)]);poly('glow',[(x0+.10,ym-.42,.02),(x0+.10,ym+.42,.02),(x0+.10,ym+.2,.78),(x0+.10,ym-.2,.78)],[(0,1,2,3)])
+    for q in(-1,1): poly('cream',[(x0,ym+q*.98,.02),(x0,ym+q*.40,.02),(x0,ym+q*.10,1.05),(x0,ym,zt-.05)],[(0,1,2,3)])
+    for x in(x0,x1): cyl('log',(x,y0-.1,0),(x,ym+.12,zt+.16),.05,cap='end');cyl('log',(x,y1+.1,0),(x,ym-.12,zt+.16),.05,cap='end')
+    cyl('log',(x0-.1,ym,zt),(x1+.1,ym,zt),.05,cap='end')
+    P=[(0,-.34),(.17,-.18),(.24,.02),(.16,.22),(0,.42),(-.16,.22),(-.24,.02),(-.17,-.18)];n_=V((0,-zt,ym-y0)).normalized();U=V((1,0,0));W=V((0,ym-y0,zt)).normalized();o=V((1.9,y0+.44,.68))+n_*.10
+    poly('yellow',[tuple(o+U*(1.2*a)+W*(1.15*b)) for a,b in P],[tuple(range(8))]);poly('leaf',[tuple(o+n_*.03+U*a+W*b) for a,b in P],[tuple(range(8))])
+    ell('snw',(1.85,ym,zt+.03),(.85,0,0),(0,.16,0),(0,0,.09),8)
+    lamp(.55,2.75,.9)
+    for i in range(3): a=i*1.047;cyl('log2',(.42-.24*math.cos(a),1.15-.24*math.sin(a),.05),(.42+.24*math.cos(a),1.15+.24*math.sin(a),.10),.05,cap='end')
+    lathe('orange' if 'orange' in PAL else 'red',(.42,1.15,.08),[(.15,0),(.17,.1),(.08,.28),(0,.42)],8);lathe('glow',(.40,1.13,.1),[(.09,0),(.1,.08),(.04,.2),(0,.28)],8)
+    box('plank',2.0,.02,0,2.42,.32,.32);box('plank2',2.08,.06,.32,2.36,.28,.54);cyl('cream',(1.35,.08,.09),(1.75,.08,.09),.085,cap='red')
+    cyl('log',(2.62,.12,0),(2.74,.3,.85),.03);obox('stone',(2.73,.29,.85),(.2,.08,0),(-.02,.04,0),(0,0,.04))
+    for x,y,r in((.2,2.2,.2),(2.85,.6,.2),(1.0,.12,.16)): ell('snw',(x,y,0),(r*1.3,0,0),(0,r,0),(0,0,.14),7)
+def slide(v=0):   # 바람에 쌓인 바윗길 (3x3칸): 큰 바위와 쓰러진 나무, 눈
+    L=((1.0,2.0,.62,.85,3),(2.0,1.55,.72,1.15,5),(1.7,2.5,.45,.6,8),(1.0,1.05,.42,.5,2),(2.35,.8,.4,.42,9)) if not v else ((1.9,1.9,.80,1.0,12),(.95,1.45,.52,.7,14),(1.35,2.5,.42,.5,6),(2.2,.85,.5,.62,7),(1.3,.7,.3,.34,4))
+    for x,y,r,h,sd in L: fac_g(x,y,0,r,h,sd)
+    a,b=((.35,1.5,.25),(2.6,.55,.72)) if not v else ((.5,.55,.2),(1.1,2.7,.75));cyl('log2',a,b,.13,.09,cap='end')
+    for x,y,r,h,_ in L: ell('snw',(x+.05,y+.05,h*.98),(r*.55,0,0),(0,r*.5,0),(0,0,.12),7)
+    for x,y,r in((.6,2.5,.3),(2.7,1.6,.3),(1.6,.45,.28)): ell('snw',(x,y,0),(r*1.4,0,0),(0,r,0),(0,0,.16),7)
 G={'altar':(altar,2,1,1.0),'school':(school,3,1,1.0),'hermit_hut':(hermit,2,1,1.1875),'stonehenge_ruin':(lambda:henge(0),3,1,1.0),'stonehenge':(lambda:henge(1),3,1,1.0),'raft_ruin':(lambda:raft(0),3,0,1.0),'raft':(lambda:raft(1),3,0,1.0),
  'column':(column,1,0,1.5),'idol':(idol,1,0,1.5),'brazier':(brazier,1,0,1.5),'bloom_tree':(bloom,1.25,0,1.25)}
 for l in(1,2,3,4): G[f'stone_mill_{l}']=(lambda l=l:stone_mill(l),3,1,1.0);G[f'pig_farm_{l}']=(lambda l=l:pig_farm(l),3,1,1.0);G[f'bathhouse_{l}']=(lambda l=l:bathhouse(l),3,1,1.0);G[f'cozy_house_{l}']=(lambda l=l:cozy_house(l),2,1,1.1875)
@@ -659,6 +751,8 @@ for l in(1,2,3,4): G[f'marble_pit_{l}']=(lambda l=l:marble_pit(l),3,1,1.0)
 for l in(2,3,4): G[f'theater_{l}']=(lambda l=l:theaterx(l),3,1,1.0)
 G['marble_rock']=(marble_rock,2,0,1.0);G['marble_rock_b']=(marble_rock_b,2,0,1.0);G['stonehenge2']=(henge2,3,1,1.0);G['zeppelin_harbor_3']=(harbor3,3,1,1.0)
 G['ice_ship']=(iceship,4,0,1.0);G['airship']=(airship,3,0,1.0);G['igloo']=(igloo,2,0,1.0)
+for i,n in enumerate(('idol_broken','idol_mended','idol_awake')): G[n]=(lambda i=i:giant(i),4,0,1.0)
+G['captain_tent']=(captent,3,0,1.0);G['rockslide']=(slide,3,0,1.0);G['rockslide_b']=(lambda:slide(1),3,0,1.0);G['leaf_ship']=(lambda:iceship(1),4,0,1.0)
 G['theater']=(theater,3,1,1.0)
 for l in(1,2,3,4): G[f'shaman_shop_{l}']=(lambda l=l:shaman_shop(l),2,1,1.1875)
 if __name__=='__main__':

@@ -880,7 +880,7 @@ def elephant(st):   # 오아시스의 돌지기 (4x4칸): 0=모래에 묻혀 머
         _blob('ele',(cx,cy,cz),(.62*k,.70*k,.68*k),10,.8);_blob('ele3',(cx-.18*k,cy,cz+.42*k),(.46*k,.52*k,.26*k),8,.8)
         for q in(-1,1):
             ell('ele2',(cx+.22*k,cy+q*.98*k,cz-.02*k),(.10*k,q*.06,0),(0,.58*k,.10*k),(0,0,.66*k),9);ell('aqua3',(cx+.14*k,cy+q*.99*k,cz-.05*k),(.10*k,q*.06,0),(0,.40*k,.08*k),(0,0,.46*k),8)
-            if eye: ball('hole',(cx-.515*k,cy+q*.38*k,cz+.04*k),.105*k,1.15,10);ball('eye',(cx-.55*k,cy+q*.38*k,cz+.045*k),.085*k,1.15,10);ball('snw',(cx-.625*k,cy+q*.38*k+.03,cz+.08*k),.028*k,1,6);_blob('ele2',(cx-.53*k,cy+q*.38*k,cz+.17*k),(.05*k,.14*k,.03*k),5,.8)
+            if eye: ball('hole',(cx-.515*k,cy+q*.38*k,cz+.04*k),.105*k,1.15,10);ball('eye',(cx-.55*k,cy+q*.38*k,cz+.045*k),.085*k,1.15,10);ball('snw',(cx-.625*k,cy+q*.38*k+.03,cz+.08*k),.028*k,1,6)
             else: _blob('hole',(cx-.56*k,cy+q*.36*k,cz+.06*k),(.05*k,.15*k,.03*k),5,.8)
             cyl('tusk',(cx-.42*k,cy+q*.34*k,cz-.34*k),(cx-.92*k,cy+q*.40*k,cz-.26*k),.085*k,.03*k,9)
         z0=cz-.10*k;P=[(cx-.52*k,cz-.14*k),(cx-.80*k,cz-.42*k),(cx-1.02*k,cz-.58*k),(cx-1.26*k,cz-.42*k),(cx-1.34*k,cz-.05*k),(cx-1.26*k,cz+.36*k),(cx-1.36*k,cz+.62*k)] if up else [(cx-.52*k,cz-.14*k),(cx-.74*k,cz-.42*k),(cx-.86*k,cz-.62*k),(cx-1.10*k,cz-.70*k),(cx-1.36*k,cz-.68*k),(cx-1.52*k,cz-.50*k)]
@@ -1031,8 +1031,15 @@ def roadtile(k,v):   # 길 한 칸: 가장자리까지 꽉 찬 납작한 바닥�
             q=.5/n;x=(i+.5)/n;y=(j_+.5)/n
             if k==0: a=r.random()*3;ell(('sand','sand2','stone3')[r.randrange(3)],(x+(r.random()-.5)*.04,y+(r.random()-.5)*.04,.0),(q*(.78+.12*r.random()),0,0),(0,q*(.7+.16*r.random()),0),(0,0,.022),7)
             else: obox(('block','stone3','block')[r.randrange(3)],(x,y,.012),(q*.90,.006*(r.random()-.5),0),(0,q*.90,0),(0,0,.014))
-for k,n in((0,'road'),(1,'wide_road')):
-    for v in(1,2): G[f'{n}_{v}']=(lambda k=k,v=v:roadtile(k,v),1,0,1.0)
+def road3(k):   # 3x3칸 길바닥: 한 번에 뽑아 아홉 칸으로 잘라 쓰면 어디를 이어도 무늬가 맞음
+    import random;r=random.Random(k);poly('mud' if k==0 else 'stone2',[(0,0,0),(3,0,0),(3,3,0),(0,3,0)],[(0,1,2,3)])
+    n=15 if k==0 else 6;q=1.5/n
+    for i in range(n):
+        for j_ in range(n):
+            x=(i+.5)*3/n;y=(j_+.5)*3/n
+            if k==0: ell(('sand2','stone3','sand','end')[r.randrange(4)],(x+(r.random()-.5)*.05,y+(r.random()-.5)*.05,.0),(q*(.75+.2*r.random()),0,0),(0,q*(.7+.22*r.random()),0),(0,0,.02),7)
+            else: obox(('block','stone3','block2')[r.randrange(3)],(x,y,.012),(q*.93,.008*(r.random()-.5),0),(0,q*.93,0),(0,0,.014))
+G['road3']=(lambda:road3(0),3,0,1.0);G['wide_road3']=(lambda:road3(1),3,0,1.0)
 if __name__=='__main__':
     for n in ARG:
         A.clear();f,N,fl,tall=G[n];SAG.update(c=1.5,h=1.5,z=9.,amp=0.);BAND[0]='red';ROOF[:]=['straw','straw','straw3','straw2'];fl and floor(N);f();render(n,N,768,tall)

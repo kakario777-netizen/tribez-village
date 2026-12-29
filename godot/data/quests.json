@@ -5369,11 +5369,10 @@
    "desc": "선장님 부인이 좋아하시던 국이 있어요. 온 마을이 같이 먹어요!",
    "steps": [
     {
-     "type": "deal",
+     "type": "wish",
      "target": "cafeteria",
-     "count": 4,
-     "text": "식당에서 요리 4번 하기",
-     "deal": ""
+     "count": 3,
+     "text": "식당 손님 소원 3번 들어주기"
     }
    ],
    "reward": {

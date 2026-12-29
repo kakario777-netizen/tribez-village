@@ -18,4 +18,10 @@ for q in Q:
                 if not ds or (s.get('deal') and s['deal'] not in ds): bad.append(f"{q['id']} {g} 에 거래 없음 {s.get('deal','')}")
             elif y in('clear','gather') and g not in O and g not in('murlod','yeti'): bad.append(f"{q['id']} 물체 없음 {g}")
             elif y=='find' and g not in D['items']: bad.append(f"{q['id']} 물건 없음 {g}")
+# 다 치우면 더는 못 구하는 물건: 돌아다니는 녀석이나 다시 자라는 것, 건물 일이 하나는 있어야 함
+for q in Q:
+    for s in q['steps']:
+        if s['type']!='find': continue
+        F=[x.split(':')[:2] for x in s['from'].split('|')]
+        if all(k=='clear' and t not in('murlod','yeti','tiger') for k,t in F) and s['chance']<1: bad.append(f"{q['id']} {s['target']} 다 치우면 못 구함")
 print(len(Q),'개','문제',len(bad),*bad,sep='\n');sys.exit(bool(bad))

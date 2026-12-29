@@ -3679,8 +3679,8 @@
      "type": "find",
      "target": "mitten",
      "count": 1,
-     "text": "눈더미에서 떨어진 물건 찾기",
-     "from": "clear:snowdrift|clear:big_snowdrift",
+     "text": "눈더미나 머로드에게서 떨어진 물건 찾기",
+     "from": "clear:snowdrift|clear:big_snowdrift|clear:murlod",
      "chance": 0.4
     }
    ],
@@ -3877,8 +3877,8 @@
      "type": "find",
      "target": "music_sheet",
      "count": 4,
-     "text": "나무나 눈더미를 치우며 악보 조각 4장 찾기",
-     "from": "clear:tree|clear:bush|clear:stone|clear:snowdrift|clear:big_snowdrift",
+     "text": "나무·눈더미·열매 덤불에서 악보 조각 4장 찾기",
+     "from": "clear:tree|clear:bush|clear:stone|clear:snowdrift|clear:big_snowdrift|gather:berry_bush",
      "chance": 0.25
     },
     {
@@ -5938,19 +5938,25 @@
   },
   {
    "id": "m_wood",
-   "title": "야자나무 장작",
+   "title": "야자나무 목재",
    "after": [
     "m_fog"
    ],
    "island": "mystery_shore",
    "giver": "jamboa",
-   "desc": "낮엔 찜통인데 밤엔 덜덜 떨린다며? 장작이나 넉넉히 해 두게!",
+   "desc": "낮엔 찜통인데 밤엔 덜덜 떨린다며? 나무부터 넉넉히 베어 두게!",
    "steps": [
     {
      "type": "clear",
      "target": "tree",
      "count": 5,
      "text": "나무 5그루 베기"
+    },
+    {
+     "type": "build",
+     "target": "lumber_mill",
+     "count": 1,
+     "text": "제재소 짓기"
     }
    ],
    "reward": {
@@ -5965,6 +5971,44 @@
     [
      "aurora",
      "잠보아 아저씨는 멀리 있어도 배가 고픈가 봐요."
+    ]
+   ]
+  },
+  {
+   "id": "m_quarry",
+   "title": "모래 위에 집 짓기",
+   "after": [
+    "m_wood"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "모래 위에는 집이 못 서는 법이다. 바닥에 깔 돌부터 캐자.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 짓기"
+    },
+    {
+     "type": "dealdone",
+     "target": "quarry",
+     "count": 2,
+     "text": "채석장 작업 2번 끝내기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "father",
+     "돌이 단단하구나. 이걸 깔면 집이 가라앉지 않아."
+    ],
+    [
+     "child",
+     "제가 만든 모래성은 벌써 가라앉았어요…"
     ]
    ]
   },
@@ -6021,7 +6065,7 @@
      "target": "paw_print",
      "count": 3,
      "text": "발자국 3개 찾기",
-     "from": "clear:bush|clear:stone|clear:tree",
+     "from": "clear:bush|clear:stone|clear:tree|gather:berry_bush",
      "chance": 0.5
     }
    ],
@@ -6185,7 +6229,8 @@
    "id": "m_name",
    "title": "방울에 새긴 글자",
    "after": [
-    "m_tiger"
+    "m_tiger",
+    "m_quarry"
    ],
    "island": "mystery_shore",
    "giver": "professor",
@@ -6252,21 +6297,27 @@
   },
   {
    "id": "m_shovel",
-   "title": "모래에는 삽",
+   "title": "삽과 받침 나무",
    "after": [
     "m_buried"
    ],
    "island": "mystery_shore",
    "giver": "father",
-   "desc": "맨손으로는 어림없다. 마을 사람들이 쓰던 삽이 있을 거야.",
+   "desc": "맨손으로는 어림없다. 삽을 찾고, 지붕을 받칠 나무도 넉넉히 마련하자.",
    "steps": [
     {
      "type": "find",
      "target": "shovel",
      "count": 3,
-     "text": "돌 밑에서 모래 삽 3개 찾기",
-     "from": "clear:stone|clear:big_stone|clear:stump",
+     "text": "돌 밑이나 채석장에서 모래 삽 3개 찾기",
+     "from": "clear:stone|clear:big_stone|clear:stump|dealdone:quarry",
      "chance": 0.7
+    },
+    {
+     "type": "build",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼의 오두막 짓기"
     }
    ],
    "reward": {
@@ -6469,7 +6520,7 @@
      "type": "receive",
      "target": "lumber",
      "count": 200,
-     "text": "1섬에서 온 목재 200개 받기"
+     "text": "옛사람의 섬에서 온 목재 200개 받기"
     },
     {
      "type": "gather",

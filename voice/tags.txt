@@ -181,3 +181,28 @@ s_call: warm, a little shy
 h_invite: cheerful, bright | booming, laughing | calm, amused | quiet, resolute | laughing loudly
 s_banquet: laughing, surprised | bright, confident | tearful, grateful | gentle, wise | proud, then holding back tears | soft, amazed
 s_home: gentle, smiling | hopeful, sincere | loving, warm | startled | intrigued, hushed | excited, brave
+# 12장 안개 속으로
+m_fog: urgent, shouting | excited, pointing | thrilled, breathless | playful, energetic | amazed, giggling | uneasy, low
+m_shade: gentle, tired from heat | relieved, warm | happy, content
+m_wood: laughing, booming | cheerful, hungry | amused, giggling
+m_quarry: calm, steady | satisfied, firm | sulky, disappointed
+m_field: calm, hopeful | delighted, amazed | curious, thoughtful
+m_tracks: excited, scared | intrigued, serious | curious, wide-eyed | teasing, playful
+m_torch: brave, cheerful | puzzled, hushed | curious, suspicious
+m_pig: gentle, practical | panicked, breathless | amused, puzzled
+m_grove: excited, quiet | startled, whispering | whispering, tense
+m_tiger: shouting, upset | surprised, excited | soft, thoughtful
+m_name: focused, quiet | excited, then hushed | worried, soft | excited, pointing
+# 13장 모래에 묻힌 마을
+m_buried: excited, certain | astonished, grave | serious, low
+m_shovel: firm, encouraging | hearty, energetic | eager, proud
+m_dome: excited, cheerful | sad, hushed | thoughtful, relieved
+m_steps: cheerful, excited | delighted, curious | wondering, tender
+m_class: thrilled, certain | excited, begging | awed, soft | intrigued, curious
+m_chalk: careful, curious | fascinated, serious | slow, reading aloud | sad, understanding
+h_desk: laughing, proud | laughing, a little guilty | amused, teasing
+m_desk: excited, eager | warm, teacherly | giggling, whispering
+m_barn: hopeful, begging | surprised, delighted | tender, sad
+m_cat: gentle, tender | soft, gentle calling | giggling, thrilled | happy, moved
+m_hall: warm, proud | proud, satisfied | playful, intrigued
+m_guest: curious, hushed | laughing, amazed | surprised, polite | proud, sly | eager, curious | sly, drawn out

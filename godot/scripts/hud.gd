@@ -837,7 +837,7 @@ func _star_burst(center: Vector2) -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother"}
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant"}
 var adv_portrait: TextureRect
 
 
@@ -994,7 +994,20 @@ func next_advisor() -> void:
 
 
 # ---------------------------------------------------------------- 섬에서 탭
+## 선착장을 열 때: 하고 있는 퀘스트가 보내라는 섬과 자원을 미리 골라 둠
+func _ship_quest() -> void:
+	for qid in Game.active_quests:
+		var q: Dictionary = Data.quest_by_id.get(qid, {})
+		if q.is_empty() or not Game.quest_here(q): continue
+		for i in q["steps"].size():
+			var s: Dictionary = q["steps"][i]
+			if s["type"] == "send" and Game.step_progress(q, i) < int(s["count"]):
+				if s.has("to"): _ship_to = str(s["to"])
+				_ship_res = str(s["target"]); return
+
+
 func on_building_tap(b: Dictionary) -> void:
+	if b["type"] == "zeppelin_harbor": _ship_quest()
 	if b["state"] == "ready":
 		Game.collect(b)
 	elif Game.tax_ready(b):

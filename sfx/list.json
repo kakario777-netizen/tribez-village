@@ -186,5 +186,15 @@
   "db": -30,
   "sec": 22,
   "take": "Q5cs5r9od1NqgM03qOBi"
+ },
+ "tiger": {
+  "prompt": "Cute cartoon tiger cub short playful growl, small and friendly, with a tiny jingling collar bell, clean game sound effect, no music",
+  "db": -15,
+  "take": "tg_tiger"
+ },
+ "tiger_run": {
+  "prompt": "Cute cartoon tiger cub startled yelp then quick scampering paws on sand running away with a jingling bell, game sound effect, no music",
+  "db": -13,
+  "take": "tg_tiger_run"
  }
 }

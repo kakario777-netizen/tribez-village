@@ -656,13 +656,23 @@ func job_by_uid(uid: int) -> Dictionary:
 
 
 # ================================================================ 건설
+## 지금 하는 퀘스트가 지으라고 한 건물이면 잠금 없이 (앞 섬의 곁가지 퀘스트를 미뤄도 막히지 않게)
+func _quest_asks(id: String) -> bool:
+	for qid in active_quests:
+		var q: Dictionary = Data.quest_by_id.get(qid, {})
+		if q.is_empty() or not quest_here(q): continue
+		for s in q["steps"]:
+			if s["type"] in ["build", "upgrade"] and s["target"] == id: return true
+	return false
+
+
 func build_block(def: Dictionary) -> String:
 	if not def["implemented"]: return "아직 준비 중이에요"
 	if not def["buildable"]: return "건설 불가"
 	if not island_has(def): return "이 섬에는 지을 수 없어요"
 	if level < int(def["reqLevel"]): return "레벨 %d 필요" % int(def["reqLevel"])
 	if main_level() < req_main(def): return "본관 %d레벨 필요" % req_main(def)
-	if def["reqQuest"] != "" and not (def["reqQuest"] in done_quests):
+	if def["reqQuest"] != "" and not (def["reqQuest"] in done_quests) and not _quest_asks(str(def["id"])):
 		var rq: Dictionary = Data.quest_by_id.get(def["reqQuest"], {})
 		return "퀘스트 '%s' 완료 필요" % rq.get("title", def["reqQuest"])
 	var mc := max_count(def)
@@ -878,7 +888,7 @@ func current_deal(b: Dictionary) -> Dictionary:
 
 ## 다 치웠을 때 나는 소리
 const DONE_SND := {"tree": "tree_fall", "apple_tree": "tree_fall", "big_tree": "tree_fall", "stone": "rock_break", "big_stone": "rock_break", "huge_stone": "rock_break",
-	"gold_vein": "rock_break", "marble_rock": "rock_break", "rockslide": "rock_break", "murlod_hut": "rock_break", "chest": "chest_open", "chest_jamboa": "chest_open", "murlod": "murlod_run", "yeti": "yeti_run"}
+	"gold_vein": "rock_break", "marble_rock": "rock_break", "rockslide": "rock_break", "murlod_hut": "rock_break", "chest": "chest_open", "chest_jamboa": "chest_open", "murlod": "murlod_run", "yeti": "yeti_run", "tiger": "tiger_run"}
 
 
 ## 거둘 때: 받은 것에 맞는 소리 (금화가 섞이면 금화 소리)
@@ -1343,7 +1353,11 @@ func step_progress(q: Dictionary, i: int) -> int:
 	if s["type"] == "have":          # 창고에 모아 두기
 		return mini(amount(s["target"]), int(s["count"]))
 	if s["type"] == "send" and s.has("to"):
-		return clampi(int(stats.get("send_%s>%s" % [s["target"], s["to"]], 0)), 0, int(s["count"]))
+		var before := 0      # 같은 섬으로 보낸 앞 퀘스트 몫은 뺌
+		for qid in done_quests:
+			for t in Data.quest_by_id.get(qid, {}).get("steps", []):
+				if t["type"] == "send" and t.get("to", "") == s["to"] and t["target"] == s["target"]: before += int(t["count"])
+		return clampi(int(stats.get("send_%s>%s" % [s["target"], s["to"]], 0)) - before, 0, int(s["count"]))
 	if s["type"] == "send":
 		return clampi(int(stats.get("send_" + str(s["target"]), 0)) - _counted("send", str(s["target"])), 0, int(s["count"]))
 	if s["type"] == "receive":

@@ -45,7 +45,12 @@ func _ready() -> void:
 				for q in Data.quests:
 					if not (q["id"] in Game.done_quests): Game.done_quests.append(q["id"])
 					if q["id"] == a.split("=")[1]: break
-				Game.go_island(_other())
+				var nxt: Array = Data.quests.filter(func(q): return not (q["id"] in Game.done_quests))
+				Game.go_island(str(nxt[0].get("island", _other())) if not nxt.is_empty() else _other())
+				if Data.island == "mystery_shore":      # 3섬은 처음부터 직접
+					Game.level = 33; Game.xp = Game.xp_at(33); Game.gold = 200000
+					Game.active_quests.clear(); Game.quest_order.clear(); Game.refresh_quests()
+					break
 				for t in Data.territories:
 					if not Game.territory_open(t): Game.areas.append(t["area"])
 				for o in Game.obstacles.values():      # 건너뛴 퀘스트에서 다 지은 것

@@ -2326,7 +2326,7 @@
   "max": 3,
   "reqLevel": 18,
   "reqMain": 5,
-  "reqQuest": "m_guest",
+  "reqQuest": "m_hall",
   "implemented": true,
   "buildable": true,
   "color": "#E8C040",

@@ -4329,6 +4329,44 @@
    ]
   },
   {
+   "id": "s_feast",
+   "title": "하늘에서 온 밥상",
+   "after": [
+    "h_send"
+   ],
+   "island": "marble_fjord",
+   "giver": "child",
+   "desc": "하늘에 물고기가 떠 있어요! 엄청 큰 거요! 이리로 와요!",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "food",
+     "count": 200,
+     "text": "눈꽃 섬에서 음식 200개 받기"
+    },
+    {
+     "type": "wish",
+     "target": "cafeteria",
+     "count": 1,
+     "text": "식당 손님 소원 들어주기"
+    }
+   ],
+   "reward": {
+    "gold": 1000,
+    "xp": 300
+   },
+   "talkDone": [
+    [
+     "child",
+     "배불러서 못 움직이겠어요. 이런 거 처음이에요."
+    ],
+    [
+     "singer",
+     "다들 얼굴에 핏기가 돌아요. 오늘 밤이라면… 부를 수 있을 것 같아요."
+    ]
+   ]
+  },
+  {
    "id": "s_concert",
    "title": "노래를 녹이는 밤",
    "after": [
@@ -5712,7 +5750,7 @@
    ]
   },
   {
-   "id": "s_feast",
+   "id": "s_banquet",
    "title": "두 섬의 잔치",
    "after": [
     "h_invite"
@@ -5774,7 +5812,7 @@
    "id": "s_home",
    "title": "오로라의 집",
    "after": [
-    "s_feast"
+    "s_banquet"
    ],
    "island": "marble_fjord",
    "giver": "mother",

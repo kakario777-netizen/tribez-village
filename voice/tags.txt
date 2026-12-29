@@ -179,5 +179,5 @@ s_bloom: excited | amazed, soft | excited, joyful
 s_refit: warm, eager | delighted, moved | tender, nostalgic | excited, begging
 s_call: warm, a little shy
 h_invite: cheerful, bright | booming, laughing | calm, amused | quiet, resolute | laughing loudly
-s_feast: laughing, surprised | bright, confident | tearful, grateful | gentle, wise | proud, then holding back tears | soft, amazed
+s_banquet: laughing, surprised | bright, confident | tearful, grateful | gentle, wise | proud, then holding back tears | soft, amazed
 s_home: gentle, smiling | hopeful, sincere | loving, warm | startled | intrigued, hushed | excited, brave

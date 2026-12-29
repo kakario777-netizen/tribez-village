@@ -5,7 +5,11 @@ J=lambda p:json.load(open(f'{R}/{p}',encoding='utf-8'))
 def lines():
     Q=J('godot/data/quests.json');C=J('voice/cast.json');M=J('voice/mid.json');S=J('voice/say.json');T={};O=[];bad=[]
     for l in open(f'{R}/voice/tags.txt',encoding='utf-8'):
-        if l.strip() and l[0]!='#': k,v=l.strip().split(':',1);T[k]=[x.strip() for x in v.split('|')]
+        if l.strip() and l[0]!='#':
+            k,v=l.strip().split(':',1)
+            if k in T: bad.append(f'태그 이름 겹침: {k}')
+            T[k]=[x.strip() for x in v.split('|')]
+    I=[q['id'] for q in Q['list']];bad+=[f'퀘스트 이름 겹침: {i}' for i in set(I) if I.count(i)>1]
     for q in Q['list']:
         L=[(f't{i}',*x) for i,x in enumerate(q.get('talk') or [])]+([('d',q['giver'],q['desc'])] if q.get('desc') else [])+[(f'e{i}',*x) for i,x in enumerate(q.get('talkDone') or [])]
         g=T.get(q['id'],[])

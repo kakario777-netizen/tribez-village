@@ -738,6 +738,57 @@ def slide(v=0):   # 바람에 쌓인 바윗길 (3x3칸): 큰 바위와 쓰러진
     a,b=((.35,1.5,.25),(2.6,.55,.72)) if not v else ((.5,.55,.2),(1.1,2.7,.75));cyl('log2',a,b,.13,.09,cap='end')
     for x,y,r,h,_ in L: ell('snw',(x+.05,y+.05,h*.98),(r*.55,0,0),(0,r*.5,0),(0,0,.12),7)
     for x,y,r in((.6,2.5,.3),(2.7,1.6,.3),(1.6,.45,.28)): ell('snw',(x,y,0),(r*1.4,0,0),(0,r,0),(0,0,.16),7)
+def gourd(c,s,z=0,H=1.0,mat=('yellow','straw3')):   # 조롱박 몸통: 아래 큰 배, 잘록한 허리, 위 작은 배, 꼭지
+    q=lambda L:[(r*s,h*s*H) for r,h in L];x,y=c
+    lathe('yellow',(x,y,z),q([(.7,0),(.95,.18),(1.04,.5),(.98,.85),(.74,1.12),(.5,1.27)]),28);lathe('straw3',(x,y,z),q([(.5,1.27),(.46,1.36),(.56,1.52),(.64,1.75),(.58,1.98),(.38,2.14),(.14,2.22)]),24)
+    lathe('leaf',(x,y,z),q([(.34,2.14),(.16,2.26),(.09,2.4)]),10);cyl('log2',(x,y,z+2.36*s*H),(x+.16*s,y+.1*s,z+2.74*s*H),.075*s,.05*s)
+    for k in range(9):      # 세로 골무늬
+        a=k*.698+.2
+        for h,r in((.14,.93),(.32,1.02),(.5,1.05),(.68,1.03),(.86,.98),(1.0,.87)): ell('orange',(x+r*s*math.cos(a),y+r*s*math.sin(a),z+h*s*H),(.045*s,0,0),(0,.045*s,0),(0,0,.11*s),4)
+def cottage(lv):   # 시골집 (3x3칸): 사람이 들어가 사는 커다란 조롱박. 버섯집·항아리 창고와 다른 잘록한 윤곽
+    c=(1.62,1.62);D=math.pi*1.12;S=1.0;gourd(c,S)
+    for i in range(18): a=i*.349;srock(c[0]+.86*math.cos(a),c[1]+.86*math.sin(a),.05,.11,.8,('rk3','rk')[i%2],i)
+    f=arch(c,.98,D,.21,.66,'log','plank',.05);f.disc('yellow',.11,.3,.028,.028,.02,.05)
+    g=Face((c[0]+1.03*math.cos(4.5),c[1]+1.03*math.sin(4.5),.56),(math.cos(4.5),math.sin(4.5),0),1);g.disc('log',0,0,.2,.2,-.03,.04);g.disc('glow',0,0,.145,.145,.04,.055);g.plate('log',[(-.014,-.14),(.014,-.14),(.014,.14),(-.014,.14)],.055,.07);g.plate('log',[(-.14,-.014),(.14,-.014),(.14,.014),(-.14,.014)],.055,.07)
+    h=Face((c[0]-.52,c[1]-.36,1.74),(-.82,-.57,0),1);h.disc('log',0,0,.15,.15,-.05,.05);h.disc('glow',0,0,.1,.1,.05,.065)
+    for i in range(3): cyl('stone',(.52-.2*i,1.24-.07*i,0),(.52-.2*i,1.24-.07*i,.045),.13,n=9)
+    jar(.5,.55,.8);bush(2.65,.4,.7,'yellow');bush(.3,2.3,.7);tuft(1.3,.2);tuft(2.8,1.4)
+    if lv>=2: fence([(.2,.2),(1.35,.2)],.28);[ball(('orange','mel2')[i%2],(.75+.2*(i%3),.42+.17*(i//3),.07),.08,n=6) for i in range(5)]
+    if lv>=3: gourd((.62,2.5),.36,0);[cyl('log2',(1.05,1.0+.0*k,1.05),(1.05,1.0,1.05),.02) for k in range(1)];cyl('log',(2.5,.7,.1),(2.95,.7,.1),.09,cap='end');lamp(.24,1.75,.6)
+    if lv>=4: gourd((2.62,.55),.3,0);totem(.32,.32,1.0,.09);plume(c[0]-.42,c[1]-.3,2.05,7,.34);[ball(('pink','yellow','red')[i%3],g.p(-.18+.09*i,-.26,.12),.055,n=5) for i in range(5)]
+def adobe(v,ruin=0):   # 모래 마을 흙벽 집 (3x3칸): 1 둥근 지붕 집, 2 계단 지붕 집, 3 종탑 학교, 4 가축우리. ruin=1 은 모래에 절반 넘게 묻힌 모습
+    from mathutils import Matrix
+    if ruin: XF.append(Matrix.Translation((0,0,-(.62 if v!=4 else .4))))
+    def cube(x0,y0,x1,y1,z0,z1,m='cream'):
+        box(m,x0,y0,z0,x1,y1,z1);k=.05
+        for a,b in(((x0,y0),(x1,y0)),((x0,y0),(x0,y1)),((x1,y0),(x1,y1)),((x0,y1),(x1,y1))): cyl('straw3',(*a,z1+.03),(*b,z1+.03),.075)
+        [cyl('log',(x0-.14,y0+(y1-y0)*(i+.5)/4,z1-.17),(x0+.05,y0+(y1-y0)*(i+.5)/4,z1-.17),.045,cap='end') for i in range(4)];[cyl('log',(x0+(x1-x0)*(i+.5)/4,y0-.14,z1-.17),(x0+(x1-x0)*(i+.5)/4,y0+.05,z1-.17),.045,cap='end') for i in range(4)]
+    def door(x,y,w=.2,h=.62):      # 왼쪽 앞을 봄
+        f=Face((x-.02,y,0),(-1,0,0),1);P=[(-w,0),(w,0),(w,h*.7)]+[(w*math.cos(a),h*.7+w*math.sin(a)) for a in(.5,1.05,1.57,2.09,2.64)]+[(-w,h*.7)];f.plate('terra',[(a*1.3,b*1.12) for a,b in P],0,.03);f.plate('plank',P,.03,.05)
+    def win(x,y,z,left=0):
+        f=Face((x,y,z),(-1,0,0) if left else (0,-1,0),1);f.plate('terra',[(-.17,-.17),(.17,-.17),(.17,.17),(-.17,.17)],0,.04);f.plate('glow',[(-.11,-.11),(.11,-.11),(.11,.11),(-.11,.11)],.04,.055);f.plate('log',[(-.012,-.11),(.012,-.11),(.012,.11),(-.012,.11)],.055,.065)
+    if v==1:
+        cube(.75,.75,2.45,2.4,0,1.15);dome((1.6,1.6),.72,1.15,.75,['teal','teal'],7,24,zig=False);ball('yellow',(1.6,1.6,1.98),.1);door(.75,1.6);win(1.6,.75,.65);win(2.15,.75,.65)
+        for y in(1.0,2.2): cyl('log',(.35,y,0),(.35,y,.95),.045)
+        slope((.25,2.3,.92),(.25,.9,.92),(.75,2.3,1.08),(.75,.9,1.08),2,band=None,seed=4)
+    elif v==2:
+        cube(.6,.9,2.6,2.6,0,.95);cube(1.35,1.45,2.55,2.55,.95,1.75);door(.6,1.4);win(1.2,.9,.55);win(2.1,.9,.55);win(1.35,2.0,1.4,1);win(1.95,1.45,1.4)
+        for i in range(6): box('straw3',2.05-.24*i+.2,.55,0,2.3-.24*i+.2,.9,.92-.15*i)
+        [ball(('red','orange')[i%2],(.8+.16*i,1.2,1.05),.07) for i in range(3)];jar(.95,2.2,.8)
+    elif v==3:
+        cube(.95,.9,2.65,2.5,0,1.05);cube(.5,1.55,1.25,2.3,0,1.95);dome((.87,1.92),.36,2.2,.4,['teal','teal'],5,16,zig=False)
+        for a,b in((.55,1.6),(1.2,1.6),(.55,2.25),(1.2,2.25)): cyl('cream',(a,b,1.95),(a,b,2.25),.06)
+        ball('yellow',(.87,1.92,2.1),.13);door(.95,1.2);win(1.5,.9,.6);win(2.15,.9,.6);f=Face((.45,.55,.35),(-.6,-1,0),1);f.plate('log',[(-.3,-.2),(.3,-.2),(.3,.22),(-.3,.22)],0,.04);f.plate('dark',[(-.25,-.15),(.25,-.15),(.25,.17),(-.25,.17)],.04,.05)
+        for i in range(2): cyl('log',(1.3,.25+.3*i,.1),(2.3,.25+.3*i,.1),.09,cap='end')
+    else:
+        c=(1.95,1.95);lathe('cream',(*c,0),[(.82,0),(.82,.5),(.74,.75),(.5,1.0),(.2,1.12),(0,1.15)],26);arch(c,.8,math.pi*1.12,.24,.62,'terra','dark',.05);lathe('terra',(*c,1.1),[(.16,0),(.16,.12),(0,.2)],10)
+        fence([(.3,.3),(2.7,.3)],.32);fence([(.3,.3),(.3,2.6)],.32);box('log',.55,.7,0,1.2,.95,.14);[ball('yellow',(.65+.12*i,.82,.16),.07,n=5) for i in range(5)]
+    if ruin:
+        XF.pop();random.seed(v);ell('straw3',(1.55,1.55,0),(1.5,0,0),(0,1.5,0),(0,0,.03),20)
+        for x,y,r,h in((1.6,1.0,.95,.42),(.8,1.7,.8,.45),(2.3,1.7,.8,.5),(1.6,2.4,.95,.4),(.5,.8,.42,.22),(2.55,.6,.42,.2)): ell('straw3',(x,y,0),(r,0,0),(0,r*.8,0),(0,0,h),12)
+        for x,y,a in((.5,.5,.4),(2.4,.35,2.2)): cyl('log',(x,y,.12),(x+.55*math.cos(a),y+.55*math.sin(a),.3),.06,cap='end')
+        for i in range(5): srock(.5+.5*i,.45+.15*(i%2),.06,.1,.8,'rk3',i)
+    else: jar(.35,.6,.7) if v!=4 else None;tuft(2.8,.5);tuft(.3,2.7)
 G={'altar':(altar,2,1,1.0),'school':(school,3,1,1.0),'hermit_hut':(hermit,2,1,1.1875),'stonehenge_ruin':(lambda:henge(0),3,1,1.0),'stonehenge':(lambda:henge(1),3,1,1.0),'raft_ruin':(lambda:raft(0),3,0,1.0),'raft':(lambda:raft(1),3,0,1.0),
  'column':(column,1,0,1.5),'idol':(idol,1,0,1.5),'brazier':(brazier,1,0,1.5),'bloom_tree':(bloom,1.25,0,1.25)}
 for l in(1,2,3,4): G[f'stone_mill_{l}']=(lambda l=l:stone_mill(l),3,1,1.0);G[f'pig_farm_{l}']=(lambda l=l:pig_farm(l),3,1,1.0);G[f'bathhouse_{l}']=(lambda l=l:bathhouse(l),3,1,1.0);G[f'cozy_house_{l}']=(lambda l=l:cozy_house(l),2,1,1.1875)
@@ -753,6 +804,8 @@ G['ice_ship']=(iceship,4,0,1.0);G['airship']=(airship,3,0,1.0);G['igloo']=(igloo
 for i,n in enumerate(('idol_broken','idol_mended','idol_awake')): G[n]=(lambda i=i:giant(i),4,0,1.0)
 G['captain_tent']=(captent,3,0,1.0);G['rockslide']=(slide,3,0,1.0);G['rockslide_b']=(lambda:slide(1),3,0,1.0);G['leaf_ship']=(lambda:iceship(1),4,0,1.0)
 G['theater']=(theater,3,1,1.0)
+for v in(1,2,3,4): G[f'sand_house_{v}']=(lambda v=v:adobe(v),3,1,1.0);G[f'sand_ruin_{v}']=(lambda v=v:adobe(v,1),3,0,1.0)
+for l in(1,2,3,4): G[f'cottage_{l}']=(lambda l=l:cottage(l),3,1,1.0)
 for l in(1,2,3,4): G[f'shaman_shop_{l}']=(lambda l=l:shaman_shop(l),2,1,1.1875)
 if __name__=='__main__':
     for n in ARG:

@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 S='godot/assets/sprites2d/';C=(384,570);G=768
 def src(n):      # 새로 다시 뽑은 것(y6_)이 있으면 그것
-    PICK={'road3':'y9_','hotel_4':'y8b_','guardian_4':'y8_'}
+    PICK={'road3':'y10_','hotel_4':'y8b_','guardian_4':'y8_'}
     for v in([PICK[n]] if n in PICK else['y7_','y6_','y5_']):
         f=sorted(glob.glob(f'pixellab/out/{v}{n}/*.png'))
         if f: return Image.open(f[-1]).convert('RGBA')
@@ -22,7 +22,7 @@ tile(src('post_office')).save(S+'buildings/post_office.png')
 for l in(6,7,8): tile(src(f'main_{l}')).save(S+f'buildings/main_{l}.png')
 for n in('envelope','parcel','pearl','water_orb'): crop(src('i_'+n)).save(S+f'items/find_{n}.png')
 for n in('road','wide_road'):      # 길: 3x3칸으로 뽑은 바닥을 아홉 칸으로 잘라, 칸 자리(3으로 나눈 나머지)대로 쓰면 무늬가 이어짐
-    a=src(n+'3');k=a.width/G;b=(6*k,(C[1]-189)*k,762*k,(C[1]+189)*k);a=a.resize((768,384),0,b);q=np.array(a);bad=q[...,3]<200
+    a=src(n+'3');k=a.width/G;e=16 if n=='road' else 0;b=((6+2*e)*k,(C[1]-189+e)*k,(762-2*e)*k,(C[1]+189-e)*k);a=a.resize((768,384),0,b);q=np.array(a);bad=q[...,3]<200
     from scipy import ndimage as nd;j=nd.distance_transform_edt(bad,return_distances=False,return_indices=True);q=q[j[0],j[1]];q=np.pad(q,((4,4),(4,4),(0,0)),'edge')
     Y,X=np.mgrid[:132,:260];m=np.abs(X-129.5)/131+np.abs(Y-65.5)/66<=1
     for y in(0,1,2):

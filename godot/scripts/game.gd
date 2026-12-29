@@ -402,11 +402,22 @@ func _add_scenery(old_boxes: Array = []) -> void:
 
 ## 이야기에 꼭 필요한 구조물 (uid 3100000번대): 예전 저장에서 이미 연 땅이라 빠졌으면 놓음. 자리에 건물이 있으면 가까운 빈자리로
 func _place_story() -> void:
+	# 이야기는 끝났는데 모습이 옛날 그대로면 맞춰 줌 (예전 판에서 앞질러 끝난 것)
+	for o in obstacles.values():
+		while o["state"] == "idle":
+			var od: Dictionary = Data.obstacle_defs[o["type"]]
+			if od["becomes"] == "" or od["needQuest"] == "" or not od["needQuest"] in done_quests: break
+			o["type"] = od["becomes"]; o.erase("done1")
+	if "m_seal" in done_quests:
+		for u in obstacles.keys():
+			if obstacles[u]["type"] == "mist_vent": obstacles.erase(u)
 	for o in Data.objects.get("obstacles", []):
 		var uid := int(o[3])
 		if uid < 3100000 or obstacles.has(uid) or not is_unlocked(int(o[1]), int(o[2])):
 			continue
 		var t := str(o[0])
+		var nq := str(Data.obstacle_defs[t]["needQuest"])
+		if nq != "" and nq in done_quests: continue      # 이미 끝내서 사라진 것
 		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4", "star_ship", "mist_vent", "merchant_tent", "merchant_ruin", "guardian_1"]):
 			continue
 		_rebuild_grid()
@@ -1406,6 +1417,7 @@ func tick(game_seconds: float) -> void:
 			obstacle_added.emit(int(so["uid"]))
 		if d["becomes"] != "":
 			o["type"] = d["becomes"]; o["state"] = "idle"; o["jobWorkers"] = 0; o.erase("done1")
+			_ocount_key = -1      # 수는 그대로여도 종류가 바뀌었으니 다시 셈
 			obstacle_changed.emit(int(o["uid"]))
 			_event("clear", d["id"])
 			continue

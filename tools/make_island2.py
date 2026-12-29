@@ -26,7 +26,7 @@ TERR = [
     (7, "얼음에 갇힌 배", [54, 92, 100, 140], 120000, 5, "8:00:00"),
     (8, "하얀 돌산", [-26, 40, 14, 66], 150000, 5, "10:00:00"),
     (9, "바람 고개", [14, 40, 100, 66], 300000, 5, "12:00:00"),
-    (10, "잠든 우상", [-100, 40, -26, 66], 400000, 5, "14:00:00"),
+    (10, "잠든 우상의 땅", [-100, 40, -26, 66], 250000, 5, "14:00:00"),
     (11, "물개 바닷가", [-6, 140, 100, 200], 250000, 5, "10:00:00"),
     (12, "조개 바닷가", [-100, 92, -56, 140], 160000, 5, "8:00:00"),
     (13, "고요한 물굽이", [-100, 140, -6, 200], 280000, 5, "12:00:00"),
@@ -81,6 +81,7 @@ for X, Y in MR:
     for b in range(Y - 1, Y + 3):
         for a in range(X - 1, X + 3):
             if land[b, a]: G[b, a] = ','
+IDOL = (9, 44); TENT = (11, 40); RS = [(15, 44), (14, 47), (11, 50)]      # 잠든 우상의 땅: 우상 5x5, 선장의 천막 3x3, 길을 막은 바위 3x3 (지형은 안 바꿈: 바꾸면 숲 배치가 통째로 달라져 예전 저장이 흔들림)
 mx, my = at(2, 114)                       # 본관 왼쪽 위 칸
 road([(mx - 7, my + 5), (mx + 9, my + 5)]); road([(mx + 1, my + 5), (mx + 1, my + 13)])
 open(f'{D}/map_snow.txt', 'w').write('\n'.join(''.join(q) for q in G) + '\n')
@@ -109,7 +110,7 @@ hu, hv = 12, 130      # 뗏목: 물굽이 안쪽 물 위
 cand.sort(key=lambda q: abs(q[0] - q[1] - hu) + abs(q[0] + q[1] - hv)); _sh = rnd.shuffle; rnd.shuffle = lambda q: None; put('raft', 1); rnd.shuffle = _sh
 put('huge_stone', 1, far, 1); put('big_tree', 1, far, 1); put('big_snowdrift', 6, lambda X, Y: True, 1); put('snowdrift', 16, lambda X, Y: True, 1)
 put('big_stone', 3, far); put('stone', 7); put('tree', 26, far); put('apple_tree', 3, far); put('berry_bush', 4); put('bush', 6); put('stump', 4); put('chest', 1, far)
-json.dump({'_note': 'make_island2.py', 'extra': [*[['marble_rock', X, Y, 5100031 + i] for i, (X, Y) in enumerate(MR)], ['ice_ship', SX, SY, 5100021], ['cave', CX, CY, 5100022], ['igloo', *IG[0], 5100011], ['igloo', *IG[1], 5100012], ['music_ruin', HX, HY, 5100001], ['big_snowdrift', HX + 4, HY + 1, 5100002], ['snowdrift', HX - 2, HY + 4, 5100003], ['snowdrift', HX + 1, HY + 5, 5100004], ['snowdrift', HX - 2, HY - 1, 5100005], ['stump', HX + 4, HY - 2, 5100006]], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_snow.json', 'w'), ensure_ascii=False, indent=0)
+json.dump({'_note': 'make_island2.py', 'extra': [['idol_broken', *IDOL, 5100041], ['captain_tent', *TENT, 5100042], *[['rockslide', X, Y, 5100043 + i] for i, (X, Y) in enumerate(RS)], *[['marble_rock', X, Y, 5100031 + i] for i, (X, Y) in enumerate(MR)], ['ice_ship', SX, SY, 5100021], ['cave', CX, CY, 5100022], ['igloo', *IG[0], 5100011], ['igloo', *IG[1], 5100012], ['music_ruin', HX, HY, 5100001], ['big_snowdrift', HX + 4, HY + 1, 5100002], ['snowdrift', HX - 2, HY + 4, 5100003], ['snowdrift', HX + 1, HY + 5, 5100004], ['snowdrift', HX - 2, HY - 1, 5100005], ['stump', HX + 4, HY - 2, 5100006]], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_snow.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'_note': '눈꽃 섬 영토 (새로 설계)', 'startArea': [sx, sy, sx + 28, sy + 31], 'startFrame': START, 'territories': [
     {'id': f's{i}', 'no': i, 'name': n, 'size': f'{(a[2]-a[0])//2}x{(a[3]-a[1])//2}', 'gold': g, 'workers': w, 'time': t, 'area': a, 'est': i not in (3, 6, 7)} for i, n, a, g, w, t in TERR]},
     open(f'{D}/territories_snow.json', 'w'), ensure_ascii=False, indent=1)

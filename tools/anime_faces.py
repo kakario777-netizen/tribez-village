@@ -1,19 +1,28 @@
-# 일본 애니풍 얼굴 후보: 마을 캐릭터(정면)의 머리를 키워 밑그림으로 쓰고 PixelLab 으로 새로 그림
-import json,base64,io,sys
-from PIL import Image
-VER=sys.argv[1];T=[]
-A="japanese anime style, JRPG visual novel character portrait, bishoujo bishounen beauty, adult about twenty years old, delicate slim face with small pointed chin, very large beautiful shiny anime eyes with layered irises and highlights, long eyelashes, tiny simple nose, tiny mouth with gentle smile, glossy flowing hair with highlights, slender neck, head and shoulders, front view, soft cel shading, dark brown outline, warm colors, pixel art, plain flat light blue background, no text, no frame"
-N="western cartoon, american cartoon, realistic nose, thick lips, big nose, square jaw, heavy makeup, wrinkles, old, child, baby, ugly, angry, text, frame, border"
-D={'girl':('aurora',"beautiful gentle young woman, long orange hair in two loose braids, side swept bangs, green leaf headband with leaves on one side, white shell necklace, brown leather tribal dress"),
- 'explorer':('professor',"handsome gentle young man, soft messy blond hair, round brass aviator goggles worn up on his hair, beige scarf, brown leather jacket")}
-for w,(c,d) in D.items():
-    a=Image.open(f'pixellab/out/y6_c_{c}b/c_rotation_urls_south.png').convert('RGBA');a=a.crop(a.getbbox());h=round(a.height*.60);a=a.crop((0,0,a.width,h))
-    for S in(64,128):
-        k=S/h*1.0;b=a.resize((round(a.width*k),S),0 if S==64 else 1);o=Image.new('RGBA',(S,S),(110,176,208,255));o.alpha_composite(b,((S-b.width)//2,0)) if b.width<=S else o.alpha_composite(b.crop(((b.width-S)//2,0,(b.width-S)//2+S,S)))
-        f=io.BytesIO();o.convert('RGB').save(f,'PNG');i=base64.b64encode(f.getvalue()).decode();o.save(f'/tmp/init_{w}_{S}.png')
-        for st in(130,300,None):
-            for sd in(7,77):
-                body={'description':d+', '+A,'negative_description':N,'image_size':{'width':S,'height':S},'outline':'selective outline','shading':'detailed shading','detail':'highly detailed','no_background':False,'seed':sd}
-                if st: body.update(init_image={'type':'base64','base64':i},init_image_strength=st)
-                T.append({'name':f'{VER}{w}_{S}_{st or 0}_{sd}','path':'/create-image-pixflux','body':body})
+# 일본 애니풍 인물 얼굴 (128px, 밑그림 없이 글 설명만) + 주민 4번 다시 (머리 비율을 1~3번에 맞춤)
+import json,sys
+VER=sys.argv[1];ONLY=sys.argv[2:];T=[]
+A=", japanese anime style, JRPG visual novel character portrait, large beautiful shiny anime eyes with layered irises and highlights, tiny simple nose, small mouth, glossy hair with highlights, close-up of head and shoulders, big head filling the picture, front view facing the viewer, soft cel shading, thin dark brown outline, warm colors, pixel art, plain flat sky blue background, no text, no frame"
+Y="adult about twenty years old, delicate slim face with small pointed chin, long eyelashes, slender neck, gentle smile, "
+NEG="western cartoon, american cartoon, realistic nose, thick lips, big nose, square jaw, heavy makeup, ugly, angry, side view, looking away, text, frame, border, white outline, sticker"
+D={'girl':Y+"beautiful gentle young woman, long orange hair in two loose braids over the shoulders, side swept bangs, green leaf headband with two big green leaves on one side, white shell necklace, brown leather tribal dress",
+'explorer':Y+"handsome gentle young man, soft messy blond hair, round brass aviator goggles worn up on his hair, beige scarf, brown leather jacket",
+'jamboa':"jolly friendly plump grandfather, tanned skin, fluffy grey beard and mustache, happy closed smiling eyes, straw hat with a red band and a flower, white bead necklace, red floral vest",
+'shaman':"kind mysterious grandmother, elegant soft face with a few gentle wrinkles, white hair in a high bun with red and yellow feathers and flowers, turquoise earrings and bead necklace, purple shawl",
+'hermit':"wise calm grandfather, long white beard and white eyebrows, gentle tired eyes, dark green hooded cloak, a small cute brown owl sitting on his shoulder",
+'singer':"adorable teenage girl singer, short navy blue bob hair with straight bangs, white snowflake hair pin, turquoise earrings, light blue winter coat with white fur collar, sweet smile",
+'child':"adorable cheerful little child, light brown hair, red knitted beanie with a white pompom, red scarf, brown winter coat, big curious eyes, happy open smile",
+'father':"handsome kind man in his thirties, short brown hair, very short neat brown beard, dark blue ship captain hat with a green leaf badge, dark blue coat with golden buttons, warm confident smile",
+'mother':"beautiful gentle woman in her early thirties, long wavy orange hair, small green leaf hair clip, cream knitted scarf, teal green winter coat, warm motherly smile",
+'merchant':"charming sly handsome desert merchant man in his forties, tan skin, slim curled black mustache, orange and cream striped turban with a teal gem, golden earring, purple scarf, winking playful smile",
+'danbi':"beautiful bold confident desert woman in her thirties, tan skin, long dark braid over one shoulder, teal head scarf with small golden coins, golden round earrings, orange vest, bright cheerful smile",
+'robot':"cute small round robot mascot, not human, turquoise metal round head with golden rivets, black glass face screen with two round glowing cyan eyes and a tiny glowing smile, small antenna with a red ball, golden bolt ears, turquoise metal body",
+'guardian':"adorable gentle elephant mascot, not human, carved warm sandstone skin, very big round ears with turquoise inside, short curled trunk, tiny cream tusks, golden forehead ornament with a glowing cyan round gem, kind big shiny eyes, rosy cheeks"}
+for n,d in D.items():
+    if ONLY and n not in ONLY: continue
+    for sd in((7,77,500,21,1500,31) if n in('girl','explorer') else (7,77,500)):
+        T.append({'name':f'{VER}{n}_{sd}','path':'/create-image-pixflux','body':{'description':d+A,'negative_description':NEG,'image_size':{'width':128,'height':128},'outline':'selective outline','shading':'detailed shading','detail':'highly detailed','no_background':False,'seed':sd}})
+if not ONLY or 'f2' in ONLY:
+    CS='beautiful cute anime chibi pixel art character, cozy stone age village game, about 3 heads tall, slim graceful body, very big round head, pretty delicate face with big sparkling eyes and long lashes and a gentle smile, neat shiny layered hair, detailed nice clothes, warm saturated colors, soft clean shading, clean dark brown outline, no background. '
+    for i,h in enumerate(('long voluminous wavy black hair down to the chest, a pink flower at the side of the head','thick fluffy shoulder length black hair with bangs, two small low side buns, a pink flower','big voluminous black hair with bangs tied in a long side ponytail over the shoulder with a pink flower')):
+        T.append({'name':f'{VER}c_f2{"abc"[i]}','path':'/create-character-v3','body':{'description':CS+'pretty cheerful young cavewoman villager, warm brown skin, '+h+', orange and cream striped fur dress with a belt, wooden bracelets, leather sandals','n_directions':8,'image_size':{'width':96,'height':96},'view':'low top-down'}})
 json.dump({'tasks':T},open('pixellab/job.json','w'));print(len(T))

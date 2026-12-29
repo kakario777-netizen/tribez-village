@@ -66,23 +66,57 @@ WORK = {  # 게임 동작 이름: 픽셀랩 동작 설명에 들어 있는 낱�
     'feed': 'feeding chickens', 'dig': 'digging', 'shoo': 'shooing',
 }
 
+# 동작마다 쓸 장면 순서 8칸 (게임에서 5번째 칸 = 내려치는 순간에 소리). 연장이 안 보이거나 흰 줄이 생긴 장면은 빼고 다시 엮음.
+# 없는 동작은 뽑힌 그대로 0~7. 뒤에 _b = 뒷모습
+SEQ = {
+    'm1': {'chop': '34536776', 'chop_b': '23457771', 'pick': '12216776', 'pick_b': '12327771', 'hammer': '11143341', 'hammer_b': '33332223',
+           'hoe': '23321112', 'hoe_b': '33335674', 'water': '23456765', 'water_b': '12345676', 'pour': '12345676', 'pour_b': '12345675',
+           'feed': '23456763', 'feed_b': '12345676', 'dig': '00223320', 'dig_b': '11223451', 'shoo': '03456543', 'shoo_b': '01103446',
+           'drink': '12345676', 'haul': '34567654'},
+    'm2': {'chop': '46667714', 'chop_b': '12347761', 'pick': '23347771', 'pick_b': '11114676', 'hammer': '46465756', 'hammer_b': '36367713',
+           'hoe': '23324567', 'hoe_b': '33334774', 'water_b': '12345673', 'pour': '12345675', 'pour_b': '12345676', 'feed': '34567654',
+           'feed_b': '12345672', 'dig_b': '11234561', 'shoo': '12671672'},
+    'f1': {'chop': '45657712', 'chop_b': '12346775', 'pick_b': '22224574', 'hammer': '44443737', 'hammer_b': '77763456', 'hoe': '12314567',
+           'hoe_b': '32337743', 'water': '23456754', 'water_b': '12345672', 'pour': '23456765', 'pour_b': '23456763', 'feed_b': '12345671',
+           'dig': '12345672', 'dig_b': '01234560'},
+    'f2': {'chop': '44441122', 'chop_b': '12347771', 'pick': '01237760', 'pick_b': '00003567', 'hammer': '04542321', 'hammer_b': '46462334',
+           'hoe': '33334567', 'hoe_b': '22324567', 'water': '12345672', 'water_b': '12345677', 'pour': '12345675', 'pour_b': '12345675',
+           'feed': '12345671', 'feed_b': '22345673', 'dig': '11234431', 'dig_b': '11234542', 'shoo_b': '01234560'},
+}
+
+def tidy(im):
+    # 몸에서 떨어진 작은 점·밝은 줄 지우기 (땅에 놓인 풀·물·흙은 색이 있어 남음)
+    import numpy as np
+    from scipy import ndimage as nd
+    im = clean(im.copy()); a = np.array(im); lb, n = nd.label(a[..., 3] > 0, np.ones((3, 3)))
+    if n > 1:
+        sz = nd.sum(a[..., 3] > 0, lb, range(1, n + 1)); big = int(np.argmax(sz)) + 1
+        for k in range(1, n + 1):
+            c = a[lb == k][:, :3].astype(int)
+            pale = c.mean() > 185 and (c.max(1) - c.min(1)).mean() < 60
+            left = lb[:, :40].max() and np.where(lb == k)[1].max() < 30 and (c[:, 1] > c[:, 0]).mean() > 0.6     # 등 뒤에 뜬 풀잎
+            if k != big and (sz[k - 1] < 5 or pale or left):
+                a[lb == k] = 0
+    return Image.fromarray(a)
+
 def villagers():
     for idx, who in enumerate(['m1', 'm2', 'f1', 'f2']):
         a = load_anims(last_folder(who, 'b'))
         fm = Framer(find(a, 'standing still', 'south-east')[0], 0.825)
+        def put(name, fr, suf):
+            seq = SEQ[who].get(name + suf, '01234567')
+            for n, c in enumerate(seq):
+                save(fm.cut(tidy(fr[min(int(c), len(fr) - 1)])), f'people/villager_{idx}_{name}{n}{suf}')
         for dn, suf in (('south-east', ''), ('north-east', '_b')):
             for n, im in enumerate(find(a, 'standing still', dn)):
                 save(fm.cut(im), f'people/villager_{idx}_idle{n}{suf}')
             for n, im in enumerate(find(a, 'v3:walking', dn)):
                 save(fm.cut(im), f'people/villager_{idx}_walk{n}{suf}')
             for name, word in WORK.items():
-                fr = find(a, word, dn)[1:]   # 첫 장은 연장 없는 기본 자세라 뺌
-                for n, im in enumerate(fr):
-                    save(fm.cut(clean(im.copy())), f'people/villager_{idx}_{name}{n}{suf}')
-            # 한 방향만 있는 동작 (haul 은 3~7번만 쓰고, 떠 있는 점은 손으로 지움. m2 는 바구니가 안 그려져 haul 없음): 박수(정면), 마시기·돌 바구니 나르기(앞쪽 대각선)
-        for name, word, dn in (('clap', 'clapping', 'south'), ('drink', 'drinking from', 'south-east'), ('haul', 'while carrying', 'south-east')):
-            for n, im in enumerate(find(a, word, dn)[1 if name != 'clap' else 0:][:8]):
-                save(fm.cut(clean(im.copy())), f'people/villager_{idx}_{name}{n}')
+                put(name, find(a, word, dn)[1:], suf)   # 첫 장은 연장 없는 기본 자세라 뺌
+        put('clap', find(a, 'clapping', 'south'), '')
+        put('drink', find(a, 'drinking from', 'south-east')[1:], '')
+        put('haul', find(a, 'while carrying', 'south-east')[1:], '')
         print('villager', idx, who)
 
 def rooster():

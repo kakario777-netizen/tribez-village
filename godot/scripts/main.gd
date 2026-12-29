@@ -2027,8 +2027,6 @@ func _update_walkers(dt: float) -> void:
 			for w in walkers:
 				if int(w["job"]) < 0:
 					var dd: float = abs(float(w["x"]) - j["x"]) + abs(float(w["y"]) - j["y"])
-					if j.get("haul", false) and int(w["seed"]) % 4 == 1:      # 바구니 든 그림이 없는 주민은 뒤로
-						dd += 500.0
 					if dd < bd:
 						bd = dd; best = w
 			if best.is_empty():
@@ -2240,7 +2238,7 @@ func _haul_frame(w: Dictionary, s: Sprite2D, now: float) -> String:
 		s.modulate.a = 0.0 if ph == "hid" else clampf((float(w["y"]) - float(w["field"]["y"]) - 2.32) / 0.22, 0.0, 1.0)
 	if ph in ["out", "hid"]:
 		w["back"] = false
-		return ("haul%d" % (3 + f % 5)) if int(w["seed"]) % 4 != 1 else "walk%d" % f
+		return "haul%d" % f
 	if ph == "dump":
 		w["back"] = false; w["left"] = true
 		return "weed%d" % clampi(int((1.2 - float(w["haul"]["t"])) / 1.2 * 8.0), 0, 7)

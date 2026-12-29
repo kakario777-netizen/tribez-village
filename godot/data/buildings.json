@@ -89,6 +89,54 @@
      "level": 4
     },
     "speedUp": 20
+   },
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 850,
+     "lumber": 200,
+     "gold": 5000
+    },
+    "workers": 4,
+    "reward": {},
+    "reqHouse": {
+     "type": "cozy_house",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 20
+   },
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 1000,
+     "lumber": 500,
+     "gold": 10000
+    },
+    "workers": 4,
+    "reward": {},
+    "reqHouse": {
+     "type": "cottage",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 20
+   },
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 1200,
+     "cut_stone": 500,
+     "gold": 20000
+    },
+    "workers": 5,
+    "reward": {},
+    "reqHouse": {
+     "type": "mansion",
+     "count": 3,
+     "level": 4
+    },
+    "speedUp": 20
    }
   ]
  },
@@ -313,7 +361,7 @@
    2,
    2
   ],
-  "max": null,
+  "max": 6,
   "reqLevel": 2,
   "reqMain": 1,
   "implemented": true,
@@ -2695,6 +2743,110 @@
   ]
  },
  {
+  "id": "mansion",
+  "name": "큰 저택",
+  "nameEn": "Mansion",
+  "emoji": "",
+  "category": "house",
+  "size": [
+   3,
+   3
+  ],
+  "max": 3,
+  "reqLevel": 23,
+  "reqMain": 7,
+  "reqQuest": "m_tower",
+  "implemented": true,
+  "buildable": true,
+  "color": "#E88070",
+  "note": "주민 2명. 다락방까지 있는 큰 집 (원작 수치)",
+  "levels": [
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 500,
+     "cut_stone": 300,
+     "gold": 1000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 100,
+     "xp": 150
+    },
+    "villagers": 2
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 400,
+     "cut_stone": 200,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 40,
+     "xp": 150
+    }
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 500,
+     "cut_stone": 300,
+     "gold": 800
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 60,
+     "xp": 150
+    }
+   },
+   {
+    "time": "2:40:00",
+    "cost": {
+     "food": 500,
+     "cut_stone": 300,
+     "gold": 1000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 100,
+     "xp": 300
+    }
+   }
+  ],
+  "tax": [
+   {
+    "time": "4:00:00",
+    "reward": {
+     "gold": 100,
+     "xp": 60
+    }
+   },
+   {
+    "time": "4:00:00",
+    "reward": {
+     "gold": 200,
+     "xp": 90
+    }
+   },
+   {
+    "time": "4:00:00",
+    "reward": {
+     "gold": 300,
+     "xp": 120
+    }
+   },
+   {
+    "time": "4:00:00",
+    "reward": {
+     "gold": 400,
+     "xp": 150
+    }
+   }
+  ]
+ },
+ {
   "id": "school",
   "name": "학교",
   "nameEn": "School",
@@ -2726,6 +2878,40 @@
     },
     "happiness": 400,
     "speedUp": 4
+   }
+  ]
+ },
+ {
+  "id": "post_office",
+  "name": "우체국",
+  "nameEn": "Post Office",
+  "emoji": "",
+  "category": "social",
+  "size": [
+   3,
+   3
+  ],
+  "max": 3,
+  "reqLevel": 33,
+  "reqMain": 8,
+  "reqQuest": "m_parcels",
+  "implemented": true,
+  "buildable": true,
+  "color": "#6A80D0",
+  "note": "행복도 +1,600 (원작 수치)",
+  "levels": [
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 800,
+     "marble": 300,
+     "gold": 5000
+    },
+    "workers": 4,
+    "reward": {
+     "xp": 2000
+    },
+    "happiness": 1600
    }
   ]
  },
@@ -2913,6 +3099,199 @@
      "gold": 12000,
      "xp": 1300
     }
+   }
+  ]
+ },
+ {
+  "id": "hotel",
+  "name": "호텔",
+  "nameEn": "Hotel",
+  "emoji": "",
+  "category": "trade",
+  "size": [
+   4,
+   4
+  ],
+  "max": null,
+  "reqLevel": 34,
+  "reqMain": 8,
+  "reqQuest": "m_fivestar",
+  "implemented": true,
+  "buildable": true,
+  "color": "#F0C890",
+  "note": "손님을 받아 큰 금화를 (원작 수치. 크기만 4x4, 원작은 4x3)",
+  "levels": [
+   {
+    "time": "12:00:00",
+    "cost": {
+     "food": 1500,
+     "cut_marble": 200,
+     "gold": 7000
+    },
+    "workers": 5,
+    "reward": {
+     "xp": 250
+    },
+    "happiness": 200
+   },
+   {
+    "time": "1:00:00",
+    "cost": {
+     "food": 750,
+     "cut_marble": 150,
+     "gold": 3000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    }
+   },
+   {
+    "time": "2:00:00",
+    "cost": {
+     "food": 1000,
+     "cut_marble": 200,
+     "gold": 5000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    }
+   },
+   {
+    "time": "8:00:00",
+    "cost": {
+     "food": 1500,
+     "cut_marble": 350,
+     "gold": 8000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 20,
+     "xp": 20
+    }
+   }
+  ],
+  "deals": [
+   {
+    "id": "quick",
+    "name": "하룻밤",
+    "minLevel": 1,
+    "time": "2:00:00",
+    "cost": {
+     "gold": 3000
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 7000,
+     "xp": 500
+    }
+   },
+   {
+    "id": "standard",
+    "name": "이틀 밤",
+    "minLevel": 2,
+    "time": "4:00:00",
+    "cost": {
+     "gold": 4500
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 9500,
+     "xp": 700
+    }
+   },
+   {
+    "id": "lengthy",
+    "name": "사흘 밤",
+    "minLevel": 3,
+    "time": "6:00:00",
+    "cost": {
+     "gold": 7000
+    },
+    "workers": 4,
+    "reward": {
+     "gold": 14000,
+     "xp": 900
+    }
+   },
+   {
+    "id": "longterm",
+    "name": "긴 여행",
+    "minLevel": 4,
+    "time": "12:00:00",
+    "cost": {
+     "gold": 9000
+    },
+    "workers": 5,
+    "reward": {
+     "gold": 18000,
+     "xp": 1300
+    }
+   }
+  ]
+ },
+ {
+  "id": "road",
+  "name": "길",
+  "nameEn": "Road",
+  "emoji": "",
+  "category": "decor",
+  "road": true,
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 1,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#C8A878",
+  "note": "주민이 걸어 다닐 수 있음 (원작 수치)",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 5
+    },
+    "workers": 0,
+    "reward": {},
+    "happiness": 0
+   }
+  ]
+ },
+ {
+  "id": "wide_road",
+  "name": "넓은 길",
+  "nameEn": "Wide Road",
+  "emoji": "",
+  "category": "decor",
+  "road": true,
+  "size": [
+   1,
+   1
+  ],
+  "max": null,
+  "reqLevel": 10,
+  "reqMain": 1,
+  "implemented": true,
+  "buildable": true,
+  "color": "#C8A878",
+  "note": "주민이 걸어 다닐 수 있음 (원작 수치)",
+  "levels": [
+   {
+    "time": "0:00",
+    "cost": {
+     "gold": 25
+    },
+    "workers": 0,
+    "reward": {
+     "xp": 1
+    },
+    "happiness": 4
    }
   ]
  },

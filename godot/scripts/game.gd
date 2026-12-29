@@ -195,6 +195,7 @@ func go_island(id: String) -> bool:
 
 ## 처음 밟는 섬: 처음 놓인 건물·나무와 배에 실어 온 자원으로 시작
 func _fresh_island() -> void:
+	stored = []
 	buildings.clear(); obstacles.clear(); areas.clear(); _b_by_uid.clear(); explore = {}
 	active_quests.clear(); quest_order.clear()
 	var r: Dictionary = Data.start_res if Data.island == Data.HOME else Data.res(Data.island_info(Data.island).get("startRes", {}))
@@ -339,6 +340,11 @@ func count(type: String) -> int:
 	return c
 
 
+## 보관함에 넣어 둔 것까지 센 수 (개수 제한은 이걸로 봄)
+func owned(type: String) -> int:
+	return count(type) + stored.filter(func(b): return b["type"] == type).size()
+
+
 func max_count(def: Dictionary) -> int:
 	var bm: Array = def["maxByMain"]
 	if bm.size() > 0:
@@ -401,7 +407,7 @@ func _place_story() -> void:
 		if uid < 3100000 or obstacles.has(uid) or not is_unlocked(int(o[1]), int(o[2])):
 			continue
 		var t := str(o[0])
-		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4", "star_ship", "mist_vent", "merchant_tent", "merchant_ruin"]):
+		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4", "star_ship", "mist_vent", "merchant_tent", "merchant_ruin", "guardian_1"]):
 			continue
 		_rebuild_grid()
 		var d: Dictionary = Data.obstacle_defs[t]
@@ -716,7 +722,7 @@ func build_block(def: Dictionary) -> String:
 		var rq: Dictionary = Data.quest_by_id.get(def["reqQuest"], {})
 		return "퀘스트 '%s' 완료 필요" % rq.get("title", def["reqQuest"])
 	var mc := max_count(def)
-	if mc >= 0 and count(def["id"]) >= mc: return "최대 %d개" % mc
+	if mc >= 0 and owned(def["id"]) >= mc: return "최대 %d개" % mc
 	var l: Dictionary = def["levels"][0]
 	var hn := happy_need(def)
 	if hn > 0: return "행복 레벨 %d 필요 (지금 %d). 장식이나 식당을 지어 보세요" % [hn, happy_level()]
@@ -789,6 +795,130 @@ func build(def: Dictionary, x: int, y: int) -> bool:
 	Snd.play("drop")
 	building_added.emit(int(b["uid"]))
 	_event("build", def["id"])
+	return true
+
+
+# ---------------------------------------------------------------- 마을 편집 (옮기기·보관·철거)
+var stored: Array = []      # 보관함 (섬마다 따로): {uid, type, level, tax, wish}
+var editing := false
+
+
+## 여기 서 있는 걸 막는 건물 (길은 밟고 다님)
+func solid_at(x: int, y: int) -> Dictionary:
+	var b := building_at(x, y)
+	return {} if b.is_empty() or bdef(b)["road"] else b
+
+
+## 보관·철거를 막는 까닭 (없으면 빈 글자)
+func lift_block(list: Array) -> String:
+	var ppl := 0; var room := 0
+	for b in list:
+		var d := bdef(b)
+		if b["type"] == "main": return "본관은 옮기기만 할 수 있어요"
+		if b["state"] != "idle": return "%s: 일이 끝난 뒤에 할 수 있어요" % d["name"]
+		if b["type"] == "zeppelin_harbor" and free_ships(b) < int(b["level"]): return "비행선이 돌아온 뒤에 할 수 있어요"
+		if int(b["level"]) >= 1:
+			ppl += int(d["levels"][0]["villagers"])
+			if b["type"] == "warehouse": room += int(d["levels"][int(b["level"]) - 1]["capacity"])
+	if ppl > 0 and free_workers() < ppl: return "주민들이 일을 마친 뒤에 할 수 있어요"
+	if room > 0:
+		for k in ["food", "wood", "stone", "lumber", "cut_stone", "marble", "sand", "cut_marble"]:
+			if amount(k) > capacity() - room: return "%s 둘 자리가 모자라요" % str(Data.res_by_id[k]["name"])
+	return ""
+
+
+func _take_off(b: Dictionary) -> void:
+	_grid_b(b, 0)
+	buildings.erase(b)
+	_b_by_uid.erase(int(b["uid"]))
+	building_removed.emit(int(b["uid"]))
+
+
+func store_buildings(list: Array) -> bool:
+	var why := lift_block(list)
+	if why != "":
+		Snd.play("error", -4.0); message.emit(why); return false
+	for b in list:
+		stored.append({"uid": int(b["uid"]), "type": b["type"], "level": int(b["level"]), "tax": maxf(0.0, float(b["taxAt"]) - clock), "wish": maxf(0.0, float(b.get("wishAt", 0.0)) - clock)})
+		_take_off(b)
+	Snd.play("pop")
+	return true
+
+
+## 보관함에서 꺼내 놓음 (레벨은 그대로)
+func unstore(uid: int, x: int, y: int) -> bool:
+	for s in stored:
+		if int(s["uid"]) != uid: continue
+		if not can_place(Data.building_defs[s["type"]], x, y): return false
+		stored.erase(s)
+		var b := {"uid": uid, "type": s["type"], "x": x, "y": y, "level": int(s["level"]), "state": "idle", "jobStart": 0.0, "jobEnd": 0.0, "jobWorkers": 0, "dealId": "",
+			"taxAt": clock + float(s["tax"]), "wishAt": clock + float(s["wish"])}
+		buildings.append(b)
+		_b_by_uid[uid] = b
+		_grid_b(b, uid)
+		building_added.emit(uid)
+		return true
+	return false
+
+
+## 돌려받는 값: 짓고 올리는 데 든 금화와 자원의 절반
+func refund_of(list: Array) -> Dictionary:
+	var r := {}
+	for b in list:
+		for i in int(b["level"]):
+			var c: Dictionary = bdef(b)["levels"][i]["cost"]
+			for k in c.keys(): r[k] = int(r.get(k, 0)) + int(c[k])
+	for k in r.keys(): r[k] = int(r[k]) / 2
+	return r
+
+
+func demolish(list: Array) -> bool:
+	var why := lift_block(list)
+	if why != "":
+		Snd.play("error", -4.0); message.emit(why); return false
+	var r := refund_of(list)
+	for b in list: _take_off(b)
+	give(r)
+	Snd.play("drop")
+	return true
+
+
+## 편집을 시작할 때의 모습 / 취소하면 그대로 되돌림 (철거한 것은 못 되돌림)
+func layout_snapshot() -> Dictionary:
+	var at := {}
+	for b in buildings: at[int(b["uid"])] = Vector2i(int(b["x"]), int(b["y"]))
+	return at
+
+
+func layout_restore(at: Dictionary) -> void:
+	for b in buildings.duplicate():
+		if not at.has(int(b["uid"])): store_quiet(b)
+	var moved: Array = []
+	for b in buildings:
+		var p: Vector2i = at[int(b["uid"])]
+		if p != Vector2i(int(b["x"]), int(b["y"])):
+			_grid_b(b, 0); moved.append(b)
+	for b in moved:
+		var p: Vector2i = at[int(b["uid"])]
+		b["x"] = p.x; b["y"] = p.y
+		_grid_b(b, int(b["uid"]))
+		building_moved.emit(int(b["uid"]))
+	for s in stored.duplicate():
+		if at.has(int(s["uid"])): unstore(int(s["uid"]), at[int(s["uid"])].x, at[int(s["uid"])].y)
+
+
+func store_quiet(b: Dictionary) -> void:
+	stored.append({"uid": int(b["uid"]), "type": b["type"], "level": int(b["level"]), "tax": maxf(0.0, float(b["taxAt"]) - clock), "wish": maxf(0.0, float(b.get("wishAt", 0.0)) - clock)})
+	_take_off(b)
+
+
+## 편집 중 자리 옮기기 (저장은 나중에 한 번)
+func shift_building(b: Dictionary, x: int, y: int) -> bool:
+	if not can_move(b, x, y): return false
+	_grid_b(b, 0)
+	b["x"] = x; b["y"] = y
+	_grid_b(b, int(b["uid"]))
+	building_moved.emit(int(b["uid"]))
 	return true
 
 
@@ -892,7 +1022,7 @@ func _finish_construct(b: Dictionary) -> void:
 	give(def["levels"][0]["reward"])
 	reward_fx.emit(float(b["x"]) + int(def["w"]) / 2.0, float(b["y"]) + int(def["h"]) / 2.0, def["levels"][0]["reward"])
 	Snd.play("built")
-	message.emit("%s 완성!" % def["name"])
+	if not def["road"]: message.emit("%s 완성!" % def["name"])
 
 
 # ================================================================ 딜(생산·거래)
@@ -926,7 +1056,7 @@ func current_deal(b: Dictionary) -> Dictionary:
 
 
 ## 다 치웠을 때 나는 소리
-const DONE_SND := {"tree": "tree_fall", "apple_tree": "tree_fall", "big_tree": "tree_fall", "stone": "rock_break", "big_stone": "rock_break", "huge_stone": "rock_break",
+const DONE_SND := {"guardian_3": "guardian", "guardian_4": "guardian", "tree": "tree_fall", "apple_tree": "tree_fall", "big_tree": "tree_fall", "stone": "rock_break", "big_stone": "rock_break", "huge_stone": "rock_break",
 	"gold_vein": "rock_break", "marble_rock": "rock_break", "rockslide": "rock_break", "murlod_hut": "rock_break", "chest": "chest_open", "chest_jamboa": "chest_open", "murlod": "murlod_run", "yeti": "yeti_run", "tiger": "tiger_run"}
 
 
@@ -1334,7 +1464,7 @@ const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_ston
 func _done_before(s: Dictionary) -> int:
 	var t := str(s["target"])
 	if s["type"] == "build" and Data.building_defs.has(t):
-		var have := count(t)
+		var have := owned(t)
 		var mc := max_count(Data.building_defs[t])
 		if mc >= 0 and have >= mc:           # 더 지을 수 없는 건물이면 다 한 것
 			return int(s["count"])
@@ -1458,7 +1588,7 @@ func _find_source_possible(src: String) -> bool:
 				return false
 			var def: Dictionary = Data.building_defs[p[1]]
 			var mc := max_count(def)
-			if mc < 0 or count(p[1]) < mc:
+			if mc < 0 or owned(p[1]) < mc:
 				return true
 			for b in buildings:
 				if b["type"] == p[1] and int(b["level"]) < def["levels"].size():
@@ -1536,10 +1666,11 @@ func _island_state() -> Dictionary:
 			aq[qid] = active_quests[qid]
 	return {"food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone, "marble": marble, "sand": sand, "cutMarble": cut_marble,
 		"areas": ar, "buildings": buildings.duplicate(), "obstacles": ol, "active": aq, "order": quest_order,
-		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true}
+		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true, "stored": stored.duplicate(true)}
 
 
 func save_game() -> void:
+	if editing: return      # 편집 중엔 "저장"을 눌러야 저장
 	var o := _island_state()
 	saved_at = Time.get_unix_time_from_system()
 	o.merge({"v": SAVE_VERSION, "at": saved_at, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "daily": daily, "drum": drum_until, "stats": stats, "claimed": claimed,
@@ -1596,6 +1727,10 @@ func _apply_island(d: Dictionary) -> void:
 			var o: Array = tt["old"]
 			if o.size() == 4 and int(o[0]) == int(a[0]) and int(o[1]) == int(a[1]):
 				areas.append(tt["area"])
+	stored = []
+	for b in d.get("stored", []):
+		if Data.building_defs.has(str(b["type"])):
+			stored.append({"uid": int(b["uid"]), "type": str(b["type"]), "level": int(b["level"]), "tax": float(b.get("tax", 0.0)), "wish": float(b.get("wish", 0.0))})
 	buildings.clear()
 	for b in d["buildings"]:
 		if not Data.building_defs.has(str(b["type"])):

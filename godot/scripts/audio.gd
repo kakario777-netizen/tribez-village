@@ -121,7 +121,7 @@ func _apply() -> void:
 
 
 ## 긴 소리·자주 겹치는 소리는 이만큼(ms) 지나야 다시 남
-const GAP := {"show": 4200, "potion": 2600, "bath": 2600, "trade": 2600, "pour": 1600, "feed": 1400, "ready": 6000, "murlod": 5000, "yeti": 6000, "tiger": 6000, "chicken": 5000, "cheer": 5000, "saw": 900, "work": 400}
+const GAP := {"hotel": 7000, "show": 4200, "potion": 2600, "bath": 2600, "trade": 2600, "pour": 1600, "feed": 1400, "ready": 6000, "murlod": 5000, "yeti": 6000, "tiger": 6000, "chicken": 5000, "cheer": 5000, "saw": 900, "work": 400}
 
 ## 효과음: name = assets/audio/sfx/<name>.ogg. 여러 장(이름2)이 있으면 섞어 씀. 파일이 없으면 alt 를 대신 냄
 func play(id: String, vol_db: float = 0.0, pitch_jitter: float = 0.06, alt: String = "") -> void:

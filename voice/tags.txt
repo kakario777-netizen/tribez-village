@@ -229,3 +229,25 @@ m_sand: hearty, energetic | confident, proud | excited, flat
 n_white2: grumbling, amused | deadpan, a little fond
 m_polish: hearty, confident | proud, showing off | greedy, sly | flat, instant
 m_seal: flat, brave | hushed, then joyful | calm, puzzled | flat, gentle | astonished, curious
+# 16장 손님이 오는 마을
+m_roof: determined, warm | proud, satisfied | excited, then deflated
+m_letters: energetic, amused | reading, cheerful | surprised, then embarrassed | teasing, laughing
+m_parcels: gentle, curious | hushed, excited | flat, deadpan
+m_post: hearty, determined | proud, excited | shy, flustered | puzzled, amused
+h_firstguest: booming, delighted | cheerful, confident | sheepish, chuckling
+m_feast: delighted, scheming | teasing, scolding | sly, smooth
+m_tower: steady, practical | proud, thoughtful | excited, shouting
+m_kettle: warm, cheerful | playful, cozy | amazed, giggling
+m_pearl: grumbling, hoarse | dry, amused | thrilled, eager
+m_fivestar: bright, eager | playful, happy | laughing, impressed
+m_hotel: proud showman | teasing, suspicious | reluctant, shy | surprised, delighted
+m_snore: booming, cheerful | puzzled, grumbling | playful, teasing | insistent, loud | flat, quietly happy
+# 17장 오아시스의 돌지기
+m_oasis: flat, a little excited | amazed, joyful | curious, puzzled | astonished, hushed
+m_dig: careful, hushed | reading slowly, awed | thrilled, breathless | worried, low
+m_patch: confident, caring | tender, playful | thoughtful, concerned | flat, slowly guilty
+m_orb: flat, sad, slow | surprised, then guilty | gentle, comforting | warm, kind
+m_garden: gentle, hopeful | proud, soft | tender, quiet
+m_wake: flat, nervous, brave | sleepy, slow, waking up | excited, cheerful | small, apologetic | gentle, warm chuckle
+m_melon: warm, slow, hungry | pleased, savoring | hearty laugh
+m_clear: calm, powerful | overjoyed, shouting | amazed, pointing | thrilled, laughing | wistful, concerned | brave, bright

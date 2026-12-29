@@ -496,7 +496,7 @@ func _economy() -> void:
 			if Game.deal_block(b, d) == "":
 				jobs.append([_score(d["reward"], want) / max(60.0, float(d["time"])) * 600.0, "deal", b, d])
 	for o in Game.obstacles.values():
-		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "stonehenge_up", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "rockslide", "star_ship", "merchant_tent", "merchant_ruin", "mist_vent"]: continue
+		if o["type"] in ["hermit_hut", "raft", "raft_ruin", "stonehenge_ruin", "stonehenge_up", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "rockslide", "star_ship", "merchant_tent", "merchant_ruin", "mist_vent", "guardian_1", "guardian_2", "guardian_3", "guardian_4"]: continue
 		var od := Game.odef(o)
 		if od["persistent"] or o["type"] in ["airplane", "cave", "jamboa_ruin", "murlod_hut", "huge_stone", "gold_vein"]:
 			if not od["persistent"]:

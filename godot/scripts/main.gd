@@ -743,15 +743,19 @@ func _place_footprint(s: Sprite2D, t: Texture2D, x: float, y: float, w: float, h
 var floor_layer: Node2D
 
 
+func _need_floor() -> void:
+	if floor_layer == null or not is_instance_valid(floor_layer):
+		floor_layer = Node2D.new()
+		objects_layer.add_child(floor_layer)
+		floor_layer.position = Vector2(0, -90000)   # y 정렬에서 맨 먼저 그려지게
+
+
 func _set_floor(s: Sprite2D, t: Texture2D, front: Vector2, width: float) -> void:
 	var f: Sprite2D = s.get_meta("floor") if s.has_meta("floor") else null
 	if t == null:
 		if f != null and is_instance_valid(f): f.visible = false
 		return
-	if floor_layer == null or not is_instance_valid(floor_layer):
-		floor_layer = Node2D.new()
-		objects_layer.add_child(floor_layer)
-		floor_layer.position = Vector2(0, -90000)   # y 정렬에서 맨 먼저 그려지게
+	_need_floor()
 	if f == null or not is_instance_valid(f):
 		f = Sprite2D.new()
 		floor_layer.add_child(f)
@@ -928,6 +932,8 @@ func building_tex(b: Dictionary) -> Texture2D:
 		var stage := 1 if p < 0.34 else (2 if p < 0.67 else 3)
 		var pt := Spr.tex("buildings/patch_%s_%d" % [crop, stage])
 		return pt if pt != null else Spr.tex("buildings/patch_empty")
+	if Game.bdef(b)["road"]:
+		return Spr.tex("buildings/%s_%d" % [id, 1 + int(_hash01(int(b["x"]), int(b["y"]), 77) * 2.0) % 2])
 	return Spr.building(id, max(1, int(b["level"])))
 
 
@@ -944,6 +950,14 @@ func _make_building(b: Dictionary) -> void:
 	var x := int(b["x"]); var y := int(b["y"])
 	var w := int(d["w"]); var h := int(d["h"])
 	var s := Sprite2D.new()
+	if d["road"]:      # 길: 모든 물체 아래에 깔림
+		_need_floor()
+		floor_layer.add_child(s)
+		floor_layer.move_child(s, 0)
+		_place_sprite(s, t, Vector2(Data.bx(x + 1, y + 1), Data.by(x + 1, y + 1)) - floor_layer.position, 65.0)
+		s.set_meta("tex", t)
+		b_sprites[int(b["uid"])] = s
+		return
 	_place_footprint(s, t, x, y, w, h, _art_w(b["type"], w, h))
 	s.set_meta("tex", t)
 	_chunk_for(x, y).add_child(s)
@@ -1034,7 +1048,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake", "star_ship"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake", "star_ship", "guardian_1", "guardian_2", "guardian_3", "guardian_4"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
@@ -1363,7 +1377,33 @@ func _build_fog() -> void:
 	_fog_rects()
 	fog.z_index = 15
 	add_child(fog)
+	if Data.island == "mystery_shore" and not "m_clear" in Game.done_quests:
+		_build_mist()
 	_list_signs()
+
+
+## 안개 해안의 바다 안개: 안개 구멍을 막으면(m_seal) 절반으로, 돌지기가 들이마시면(m_clear) 다 걷힘
+func _build_mist() -> void:
+	var mist := Polygon2D.new()
+	mist.polygon = fog.polygon
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/mist.gdshader")
+	m.set_shader_parameter("land", fog_mat.get_shader_parameter("land"))
+	m.set_shader_parameter("noise", load(_bake("noise")))
+	for k in ["map_n", "ox", "oy"]:
+		m.set_shader_parameter(k, fog_mat.get_shader_parameter(k))
+	m.set_shader_parameter("power", 0.55 if "m_seal" in Game.done_quests else 1.0)
+	mist.material = m
+	mist.z_index = 16
+	add_child(mist)
+	Game.quest_done.connect(func(qid):
+		if not qid in ["m_seal", "m_clear"] or not is_instance_valid(mist): return
+		var to := 0.55 if qid == "m_seal" else 0.0
+		var tw := mist.create_tween()
+		tw.tween_method(func(v): m.set_shader_parameter("power", v), float(m.get_shader_parameter("power")), to, 5.0)
+		if qid == "m_clear":
+			Snd.play("mist_clear", 0.0, 0.0, "whoosh")
+			tw.tween_callback(mist.queue_free))
 
 
 func _locked_land(x: int, y: int) -> bool:
@@ -1803,7 +1843,7 @@ func _new_walker(x: float, y: float, seed: int) -> Dictionary:
 
 
 func _blocked(x: int, y: int, except: int) -> bool:
-	var b := Game.building_at(x, y)
+	var b := Game.solid_at(x, y)
 	if not b.is_empty() and int(b["uid"]) != except:
 		return true
 	var o := Game.obstacle_at(x, y)
@@ -1896,6 +1936,7 @@ const STATIONS := {
 	"marble_pit": [[0.62, 1.9, false, "obstacles/stone", 22.0], [1.95, 0.62, true, "obstacles/stone", 22.0]],
 	"sand_pit": [[0.75, 1.95, false, "", 0.0], [2.0, 0.62, true, "", 0.0]],
 	"marble_shop": [[0.62, 1.7, false, "", 0.0], [1.7, 0.5, true, "", 0.0]],
+	"hotel": [[0.3, 1.85, false, "", 0.0], [2.15, 0.3, true, "", 0.0]],
 	"theater": [[1.35, 2.2, false, "", 0.0], [2.0, 1.75, true, "", 0.0]],
 	"ancient_bar": [[1.12, 1.86, false, "", 0.0], [1.88, 1.2, true, "", 0.0]],
 	"trading_post": [[1.1, 1.8, false, "", 0.0], [1.85, 1.3, true, "", 0.0]],
@@ -2057,7 +2098,7 @@ func _update_walkers(dt: float) -> void:
 			var ty := gv.y
 			if not Data.walkable(Data.tile(tx, ty)):
 				continue
-			if not Game.building_at(tx, ty).is_empty() or not Game.obstacle_at(tx, ty).is_empty():
+			if not Game.solid_at(tx, ty).is_empty() or not Game.obstacle_at(tx, ty).is_empty():
 				continue
 			var p := _find_path(int(w["x"]), int(w["y"]), func(gx, gy): return gx == tx and gy == ty, -1)
 			if not p.is_empty() and p.size() <= 9:
@@ -2201,7 +2242,7 @@ func _haul_frame(w: Dictionary, s: Sprite2D, now: float) -> String:
 func _in_sight(x: int, y: int) -> bool:
 	for k in range(1, 4):
 		for d in [Vector2i(k, k), Vector2i(k, k - 1), Vector2i(k - 1, k)]:
-			if not Game.building_at(x + d.x, y + d.y).is_empty():
+			if not Game.solid_at(x + d.x, y + d.y).is_empty():
 				return false
 	return true
 
@@ -2249,13 +2290,13 @@ func _work_anim(uid: int) -> String:
 			"trading_post": return "feed"
 			"pig_farm": return "feed"
 			"shaman_shop", "bathhouse": return "pour"
-			"theater": return "clap"
+			"theater", "hotel": return "clap"
 		return "hammer"
 	var j := Game.job_by_uid(uid)
 	var t: String = j.get("type", "")
 	if t in ["tree", "apple_tree", "big_tree", "stump"]:
 		return "chop"
-	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "airplane"]:
+	if t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "airplane", "guardian_2"]:
 		return "pick"
 	if t in ["bush", "grass", "berry_bush"]:
 		return "weed"
@@ -2267,7 +2308,7 @@ func _work_anim(uid: int) -> String:
 
 
 const WORK_SND := {"forester": "chop", "lumber_mill": "saw", "quarry": "mine", "marble_pit": "mine", "stone_mill": "mine", "sand_pit": "shovel", "marble_shop": "mine", "patch": "hoe", "pig_farm": "feed", "chicken_lair": "feed",
-	"ancient_bar": "pour", "bathhouse": "bath", "shaman_shop": "potion", "trading_post": "trade", "theater": "show", "altar": "show"}
+	"ancient_bar": "pour", "bathhouse": "bath", "shaman_shop": "potion", "trading_post": "trade", "theater": "show", "altar": "show", "hotel": "hotel"}
 const WORK_ALT := {"pour": "rustle", "trade": "rustle", "shovel": "rustle"}      # 아직 없는 소리 대신
 
 
@@ -2296,9 +2337,9 @@ func _work_sfx(w: Dictionary) -> void:
 		var t: String = j["type"]
 		if t in ["tree", "apple_tree", "big_tree", "stump"]:
 			snd = "chop"
-		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "marble_rock", "airplane", "rockslide", "idol_broken", "idol_mended"]:
+		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "marble_rock", "airplane", "rockslide", "idol_broken", "idol_mended", "guardian_2"]:
 			snd = "mine"
-		elif t in ["chest", "chest_jamboa"]:
+		elif t in ["chest", "chest_jamboa", "guardian_1"]:
 			snd = "shovel"
 		elif t in Game.WALKERS:
 			snd = t
@@ -2424,6 +2465,16 @@ func draw_overlay(c: CanvasItem) -> void:
 		for o in Game.obstacles.values():
 			var od: Dictionary = Data.obstacle_defs.get(o["type"], {})
 			_draw_foot(c, int(o["x"]), int(o["y"]), int(od.get("w", 1)), int(od.get("h", 1)), Color(1, 0.9, 0, 0.9))
+	if edit:      # 편집 중에는 말풍선·팻말 대신 고른 것만
+		mark_taps.clear()
+		for u in edit_sel.keys():
+			var sb := Game.building_by_uid(u)
+			if sb.is_empty(): continue
+			for j in int(Game.bdef(sb)["h"]):
+				for i in int(Game.bdef(sb)["w"]):
+					_draw_tile(c, int(sb["x"]) + i, int(sb["y"]) + j, Color(1.0, 0.86, 0.2, 0.55), 0.04)
+		if not ghost.is_empty(): _draw_ghost(c)
+		return
 	var view := _view_rect().grow(120)
 	var now := Time.get_ticks_msec() / 1000.0
 	var marks: Array = []
@@ -2753,6 +2804,9 @@ func _ghost_why() -> String:
 
 ## 자리 고르는 동안 다른 건물은 비쳐 보이게 (칸 표시가 가려지지 않게). 건물 숨기기를 켜면 더 옅게
 func _fade_others() -> void:
+	if edit:
+		_edit_tint()
+		return
 	var a := 1.0
 	if hide_buildings: a = 0.16
 	elif not ghost.is_empty(): a = 0.62
@@ -2892,6 +2946,158 @@ func cancel_ghost() -> void:
 	ghost = {}
 	dragging_ghost = false
 	_fade_others()
+
+
+# ================================================================ 마을 편집: 골라서 옮기고 또 골라서 옮긴 뒤 한 번에 저장
+var edit := false
+var edit_multi := false
+var edit_sel := {}            # 여러 개 고르기로 고른 것들 (uid → true)
+var edit_from := {}           # 시작할 때의 자리
+var edit_paint := false       # 장식·길 위를 쓸어 여러 개 고르는 중
+var edit_paint_on := true
+
+
+func start_edit() -> void:
+	cancel_ghost()
+	edit = true; edit_multi = false; edit_sel = {}
+	edit_from = Game.layout_snapshot()
+	Game.save_game()
+	Game.editing = true
+	Snd.play("open", -5.0)
+	_edit_tint()
+	hud.edit_changed()
+
+
+func end_edit(keep: bool) -> void:
+	_edit_drop()
+	if keep:
+		var n := 0
+		for b in Game.buildings:
+			if edit_from.has(int(b["uid"])) and edit_from[int(b["uid"])] != Vector2i(int(b["x"]), int(b["y"])): n += 1
+		if n > 0: Game._stat("move", n)
+	else:
+		Game.layout_restore(edit_from)
+	edit = false; edit_multi = false; edit_sel = {}
+	Game.editing = false
+	Game.save_game()
+	Snd.play("confirm" if keep else "close")
+	cancel_ghost()
+	hud.edit_changed()
+
+
+func set_edit_multi(on: bool) -> void:
+	_edit_drop()
+	edit_multi = on; edit_sel = {}
+	_edit_tint()
+	hud.edit_changed()
+
+
+## 지금 고른 것들
+func edit_list() -> Array:
+	var out: Array = []
+	if edit_multi:
+		for u in edit_sel.keys():
+			var b := Game.building_by_uid(u)
+			if not b.is_empty(): out.append(b)
+	elif moving_uid >= 0:
+		var b := Game.building_by_uid(moving_uid)
+		if not b.is_empty(): out.append(b)
+	return out
+
+
+## 들고 있던 건물을 내려놓음 (못 놓는 자리면 원래 자리 그대로)
+func _edit_drop() -> void:
+	moving_uid = -1; ghost = {}; dragging_ghost = false
+
+
+func _edit_tint() -> void:
+	for uid in b_sprites.keys():
+		if not is_instance_valid(b_sprites[uid]): continue
+		var c := Color(1, 1, 1, 0.55)
+		if uid == moving_uid: c = Color(1, 1, 1, 0.0)      # 들고 있는 그림이 대신 보임
+		elif edit_sel.has(uid): c = Color(1.0, 0.95, 0.6, 1.0)
+		_tint(b_sprites[uid], c)
+
+
+func _edit_pick(b: Dictionary) -> void:
+	var d := Game.bdef(b)
+	ghost = d.duplicate()
+	ghost["id"] = b["type"]
+	ghost_pos = Vector2i(int(b["x"]), int(b["y"]))
+	moving_uid = int(b["uid"])
+	Snd.play("pop", -4.0)
+	_edit_tint()
+	hud.edit_changed()
+
+
+func _edit_put() -> void:
+	var b := Game.building_by_uid(moving_uid)
+	if b.is_empty() or (int(b["x"]) == ghost_pos.x and int(b["y"]) == ghost_pos.y): return
+	if Game.shift_building(b, ghost_pos.x, ghost_pos.y):
+		Snd.play("drop", -4.0)
+	_edit_tint()
+
+
+func _edit_at(p: Vector2) -> Dictionary:
+	var t := tile_at_screen(p)
+	var on := Game.building_at(t.x, t.y)
+	if not on.is_empty() and Game.bdef(on)["category"] == "decor": return on
+	return _building_under(p)
+
+
+func _edit_toggle(b: Dictionary, on: bool) -> void:
+	var u := int(b["uid"])
+	if edit_sel.has(u) == on: return
+	if on: edit_sel[u] = true
+	else: edit_sel.erase(u)
+	Snd.play("click", -8.0)
+	_edit_tint()
+	hud.edit_changed()
+
+
+func _edit_tap(p: Vector2) -> void:
+	var b := _edit_at(p)
+	if edit_multi:
+		if not b.is_empty() and b["type"] != "main": _edit_toggle(b, not edit_sel.has(int(b["uid"])))
+		return
+	if not b.is_empty() and int(b["uid"]) != moving_uid:
+		_edit_pick(b)
+	elif b.is_empty() and moving_uid >= 0:      # 빈 땅을 누르면 고른 건물이 그리로
+		var t := tile_at_screen(p)
+		ghost_pos = Vector2i(t.x - int(ghost["w"]) / 2, t.y - int(ghost["h"]) / 2)
+		_edit_put()
+
+
+func edit_store() -> void:
+	var l := edit_list()
+	if l.is_empty() or not Game.store_buildings(l): return
+	_edit_drop(); edit_sel = {}
+	_edit_tint(); hud.edit_changed()
+
+
+func edit_demolish() -> void:
+	var l := edit_list()
+	if l.is_empty() or not Game.demolish(l): return
+	_edit_drop(); edit_sel = {}
+	_edit_tint(); hud.edit_changed()
+
+
+## 보관함에서 꺼냄: 화면 가운데에서 가장 가까운 빈자리에 놓고 바로 고른 상태로
+func edit_take(uid: int) -> bool:
+	for s in Game.stored:
+		if int(s["uid"]) != uid: continue
+		var d: Dictionary = Data.building_defs[s["type"]]
+		var c := tile_at_screen(get_viewport().get_visible_rect().size / 2.0)
+		for r in 30:
+			for dy in range(-r, r + 1):
+				for dx in range(-r, r + 1):
+					if maxi(absi(dx), absi(dy)) == r and Game.can_place(d, c.x + dx, c.y + dy) and Game.unstore(uid, c.x + dx, c.y + dy):
+						edit_multi = false; edit_sel = {}
+						_edit_pick(Game.building_by_uid(uid))
+						return true
+		Game.message.emit("둘 만한 빈자리가 없어요")
+		return false
+	return false
 
 
 # ================================================================ 카메라
@@ -3062,6 +3268,20 @@ func _press(p: Vector2) -> void:
 	dragging_ghost = false
 	hold_uid = -1
 	hold_t = 0.0
+	edit_paint = false
+	if edit:
+		hold_person = {}
+		if edit_multi and not multi:
+			var eb := _edit_at(p)
+			if not eb.is_empty() and Game.bdef(eb)["category"] == "decor":      # 장식·길에서 시작해 쓸면 지나간 것들이 골라짐
+				edit_paint = true; edit_paint_on = not edit_sel.has(int(eb["uid"]))
+		elif not ghost.is_empty():
+			var et := tile_at_screen(p)
+			var tb := _edit_at(p)
+			if (et.x >= ghost_pos.x and et.x < ghost_pos.x + int(ghost["w"]) and et.y >= ghost_pos.y and et.y < ghost_pos.y + int(ghost["h"])) or (not tb.is_empty() and int(tb["uid"]) == moving_uid):
+				dragging_ghost = true
+				grab = et - ghost_pos
+		return
 	hold_person = _person_under(p) if ghost.is_empty() and not hud.input_blocked() and not multi else {}
 	if hold_person.is_empty() and ghost.is_empty() and not hud.input_blocked():
 		var hb := _building_under(p)
@@ -3155,8 +3375,16 @@ func _drag(p: Vector2, rel: Vector2) -> void:
 		press_moved = true
 		if not dragging_ghost:
 			rel = p - press_pos          # 그동안 참았던 만큼 한 번에 따라감
+	if edit_paint:
+		if press_moved:
+			var pb := _edit_at(p)
+			if not pb.is_empty() and Game.bdef(pb)["category"] == "decor": _edit_toggle(pb, edit_paint_on)
+		return
 	if dragging_ghost:
 		ghost_pos = tile_at_screen(p) - grab
+		if moving_uid < 0 and moving_obs < 0 and ghost.get("road", false) and press_moved and _ghost_ok() and Game.build_block(ghost) == "":      # 길: 손가락으로 그은 대로 깔림
+			Game.build(ghost, ghost_pos.x, ghost_pos.y)
+			_fade_others()
 	elif press_moved:
 		cam.position -= rel / cam.zoom.x
 		_clamp_camera()
@@ -3172,7 +3400,7 @@ func _building_under(p: Vector2) -> Dictionary:
 			best_y = s.position.y; best = b
 	if best.is_empty():
 		var t := tile_at_screen(p)
-		best = Game.building_at(t.x, t.y)
+		best = Game.building_at(t.x, t.y) if edit else Game.solid_at(t.x, t.y)
 	return best
 
 
@@ -3243,6 +3471,12 @@ func _release(p: Vector2) -> void:
 		_put_down()
 		return
 	# 너무 오래 누른 건 탭이 아님, 창을 막 닫은 직후의 손가락은 무시 (다른 창이 바로 열리는 것 방지)
+	if edit:
+		if hud.input_blocked(): pass
+		elif dragging_ghost and press_moved: _edit_put()
+		elif not press_moved and not multi: _edit_tap(p)
+		dragging_ghost = false; edit_paint = false
+		return
 	if not press_moved and not multi and Time.get_ticks_msec() - press_ms < 600 and not hud.input_blocked():
 		_tap(p)
 	dragging_ghost = false
@@ -3307,7 +3541,7 @@ func _tap(p: Vector2) -> void:
 		hud.on_building_tap(best_b); return
 	if not best_o.is_empty():
 		hud.on_obstacle_tap(best_o); return
-	var b2 := Game.building_at(t.x, t.y)
+	var b2 := Game.solid_at(t.x, t.y)
 	if not b2.is_empty():
 		hud.on_building_tap(b2); return
 	var o2 := Game.obstacle_at(t.x, t.y)

@@ -62,7 +62,12 @@
     "stone_mill": 3,
     "sand_pit": 5,
     "marble_shop": 5,
-    "cafeteria": 1
+    "cafeteria": 1,
+    "mansion": 7,
+    "hotel": 7,
+    "post_office": 6,
+    "shaman_shop": 5,
+    "trading_post": 5
    }
   },
   {

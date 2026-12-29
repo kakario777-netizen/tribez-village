@@ -50,5 +50,10 @@
   "voice": "ZZ4xhVcc83kZBfNIlIIz",
   "name": "Man Bo",
   "base": "cute tiny robot voice"
+ },
+ "guardian": {
+  "voice": "5ON5Fnz24cnOozEQfGAm",
+  "name": "Namchun",
+  "base": "huge gentle giant, deep slow voice"
  }
 }

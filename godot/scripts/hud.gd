@@ -561,6 +561,7 @@ func _build_quest_column() -> void:
 	quest_col = K.vbox(8)
 	sc.add_child(quest_col)
 	root.add_child(sc)
+	_normal_ui.append(sc)
 	sc.anchor_left = 0; sc.anchor_right = 0; sc.anchor_top = 0; sc.anchor_bottom = 1
 	sc.offset_left = 10; sc.offset_right = 86; sc.offset_top = 130; sc.offset_bottom = -108
 
@@ -586,6 +587,7 @@ func _build_bottom_left() -> void:
 	tr.add_child(trophy_badge)
 	trophy_badge.position = Vector2(56, -4); trophy_badge.size = Vector2(32, 32)
 	row.add_child(tr)
+	_normal_ui.append(row)
 	_corner(row, Control.PRESET_BOTTOM_LEFT, 10, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_BEGIN)
 
 
@@ -599,10 +601,12 @@ func _build_bottom_right() -> void:
 	small.add_child(zoom_btn)
 	small.add_child(speed_btn)
 	small.add_child(K.square("ic:gear", 72, settings_dialog))
+	small.add_child(K.square("ic:edit", 72, func(): island.start_edit()))
 	row.add_child(small)
 	var hammer := K.square("ic:hammer", 112, func(): open_store("house"))
 	_tag(hammer, ["store"], false)
 	row.add_child(hammer)
+	_normal_ui.append(row)
 	_corner(row, Control.PRESET_BOTTOM_RIGHT, 10, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_BEGIN)
 
 
@@ -628,6 +632,120 @@ func _build_build_bar() -> void:
 	build_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	build_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	build_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 110)
+
+
+# ---------------------------------------------------------------- 마을 편집 막대
+var _normal_ui: Array = []      # 편집하는 동안 숨기는 버튼들
+var edit_bar: PanelContainer
+
+
+func edit_changed() -> void:
+	for c in _normal_ui: c.visible = not island.edit
+	if edit_bar != null: edit_bar.queue_free(); edit_bar = null
+	if not island.edit: return
+	advisor.visible = false
+	var list: Array = island.edit_list()
+	var decor := list.all(func(b): return Game.bdef(b)["category"] == "decor")
+	edit_bar = PanelContainer.new()
+	edit_bar.add_theme_stylebox_override("panel", K.parchment(16))
+	var v := K.vbox(8)
+	var name_ := "고른 것 없음"
+	if list.size() == 1: name_ = str(Game.bdef(list[0])["name"]) + ("  레벨 %d" % int(list[0]["level"]) if Game.bdef(list[0])["levels"].size() > 1 else "")
+	elif list.size() > 1: name_ = "%d개 고름" % list.size()
+	var nl := K.label(name_, 22, K.INK_DARK if list.size() > 0 else K.SUB)
+	nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(nl)
+	var h := K.hbox(10)
+	var can: bool = list.size() > 0 and list.all(func(b): return b["type"] != "main")
+	h.add_child(_edit_btn("하나씩", "gray" if island.edit_multi else "teal", func(): if island.edit_multi: island.set_edit_multi(false)))
+	h.add_child(_edit_btn("여러 개", "teal" if island.edit_multi else "gray", func(): if not island.edit_multi: island.set_edit_multi(true)))
+	h.add_child(_edit_gap())
+	h.add_child(_edit_btn("보관", "teal" if can else "gray", func(): if can: island.edit_store()))
+	var brk: bool = can and (decor or list.size() == 1)
+	h.add_child(_edit_btn("철거", "orange" if brk else "gray", func():
+		if brk: _confirm_demolish()
+		elif list.size() > 1: show_msg("건물은 한 번에 하나만 철거할 수 있어요")))
+	h.add_child(_edit_btn("보관함 %d" % Game.stored.size(), "teal" if Game.stored.size() > 0 else "gray", func(): if Game.stored.size() > 0: storage_dialog()))
+	h.add_child(_edit_gap())
+	h.add_child(_edit_btn("취소", "gray", func(): island.end_edit(false)))
+	h.add_child(_edit_btn("저장", "green", func(): island.end_edit(true)))
+	v.add_child(h)
+	edit_bar.add_child(v)
+	root.add_child(edit_bar)
+	edit_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	edit_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	edit_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 12)
+
+
+func _edit_btn(t: String, col: String, cb: Callable) -> Button:
+	var b := K.button(t, col, 20, cb)
+	b.custom_minimum_size = Vector2(116, 52)
+	return b
+
+
+func _edit_gap() -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(12, 0)
+	return c
+
+
+## 철거 전에 한 번 더 묻기 + 돌려받는 것
+func _confirm_demolish() -> void:
+	var list: Array = island.edit_list()
+	var why := Game.lift_block(list)
+	if why != "":
+		Snd.play("error", -4.0); show_msg(why); return
+	var what := str(Game.bdef(list[0])["name"]) if list.size() == 1 else "장식 %d개" % list.size()
+	var body := open_dialog("%s 철거" % what, 0.44)
+	var q := K.label("정말 철거할까요? 되돌릴 수 없어요", 22, K.INK, true)
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(q)
+	var r := Game.refund_of(list)
+	var rr := K.hbox(18)
+	rr.alignment = BoxContainer.ALIGNMENT_CENTER
+	rr.add_child(K.label("돌려받음", 21, K.SUB))
+	for k in r.keys():
+		if int(r[k]) > 0: rr.add_child(_item(str(k), int(r[k]), 22, K.INK))
+	if rr.get_child_count() > 1: body.add_child(rr)
+	var row := K.hbox(14)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(K.button("철거", "orange", 22, _seq(close_dialog, func(): island.edit_demolish())))
+	row.add_child(K.button("그만두기", "teal", 22, close_dialog))
+	body.add_child(row)
+
+
+## 보관함: 같은 종류·레벨끼리 묶어 보여 주고, 누르면 하나 꺼냄
+func storage_dialog() -> void:
+	var vs := root.get_viewport().get_visible_rect().size
+	var body := open_dialog("보관함", 928.0 / vs.x)
+	var g := GridContainer.new()
+	g.columns = 6
+	g.custom_minimum_size.x = 6 * 142 - 10
+	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	g.add_theme_constant_override("h_separation", 10)
+	g.add_theme_constant_override("v_separation", 10)
+	var seen := {}
+	for s in Game.stored:
+		var key := "%s:%d" % [s["type"], int(s["level"])]
+		if not seen.has(key): seen[key] = []
+		seen[key].append(int(s["uid"]))
+	for key in seen.keys():
+		var id: String = key.get_slice(":", 0)
+		var lv := int(key.get_slice(":", 1))
+		var d: Dictionary = Data.building_defs[id]
+		var uid: int = seen[key][-1]
+		var c := Panel.new()
+		c.custom_minimum_size = Vector2(132, 142)
+		c.mouse_filter = Control.MOUSE_FILTER_PASS
+		c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220), Color8(201, 162, 74), 14, 3, 0))
+		_mid(c, K.tex_rect(Spr.building(id, maxi(1, lv)), 112, 72), Rect2(0, 8, 132, 74))
+		_mid(c, K.label(d["name"], 17, K.INK_DARK), Rect2(0, 84, 132, 24))
+		var sub := "레벨 %d" % lv if d["levels"].size() > 1 else ""
+		if seen[key].size() > 1 or sub == "": sub += ("  " if sub != "" else "") + "×%d" % seen[key].size()
+		_mid(c, K.label(sub, 17, K.SUB), Rect2(0, 108, 132, 24))
+		c.gui_input.connect(func(e): _click(e, _seq(close_dialog, func(): island.edit_take(uid))))
+		g.add_child(c)
+	body.add_child(g)
 
 
 ## 원작 왼쪽 아래 오로라 안내 말풍선
@@ -690,7 +808,8 @@ func _process(delta: float) -> void:
 	if hud_timer > 0.1:
 		hud_timer = 0.0
 		update_hud()
-	build_bar.visible = not island.ghost.is_empty()
+		if island.edit: island._edit_tint()
+	build_bar.visible = not island.ghost.is_empty() and not island.edit
 
 
 var other_bg: Control
@@ -871,7 +990,7 @@ func _star_burst(center: Vector2) -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant", "robot": "robot", "danbi": "danbi"}
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant", "robot": "robot", "danbi": "danbi", "guardian": "guardian"}
 var adv_portrait: TextureRect
 
 
@@ -1762,7 +1881,7 @@ func _store_card(d: Dictionary) -> Control:
 	_tag(p, ["build:" + str(d["id"])], false)
 	_mid(p, K.label(d["name"], 22, K.INK_DARK), Rect2(0, 8, CW, 32))
 	var mc := Game.max_count(d)
-	var full: bool = mc >= 0 and Game.count(d["id"]) >= mc
+	var full: bool = mc >= 0 and Game.owned(d["id"]) >= mc
 	var pt := Spr.building(d["id"], 1)
 	if pt != null:
 		var pic := _pic(pt)
@@ -1772,7 +1891,7 @@ func _store_card(d: Dictionary) -> Control:
 	# 그림 아래 한 줄: 왼쪽 지은 수, 오른쪽 효과 (주민·행복). 하나뿐이면 가운데
 	var line := K.hbox(20)
 	if mc >= 0 and not full and d["implemented"]:
-		var cl := K.label("%d/%d" % [Game.count(d["id"]), mc], 22, K.SUB)
+		var cl := K.label("%d/%d" % [Game.owned(d["id"]), mc], 22, K.SUB)
 		cl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(cl)
 	if int(l["villagers"]) > 0:
@@ -1788,7 +1907,7 @@ func _store_card(d: Dictionary) -> Control:
 	elif Game.level < int(d["reqLevel"]):
 		pr.add_child(K.chip("star", str(int(d["reqLevel"])), 24, K.INK_DARK))
 	elif full:
-		pr.add_child(K.label("%d/%d" % [Game.count(d["id"]), mc], 26, K.INK_DARK))
+		pr.add_child(K.label("%d/%d" % [Game.owned(d["id"]), mc], 26, K.INK_DARK))
 	elif Game.happy_need(d) > 0:      # 행복 레벨이 모자라면 필요한 레벨을 붉게
 		pr.add_child(K.chip("smile", "레벨 %d" % Game.happy_need(d), 24, K.RED_TXT))
 	else:   # 값은 그림으로만, 모자란 것은 붉은 숫자

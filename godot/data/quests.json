@@ -7458,6 +7458,737 @@
      "친구? 오아시스에 누가 있는데?"
     ]
    ]
+  },
+  {
+   "id": "m_roof",
+   "title": "멀리서도 보이는 지붕",
+   "after": [
+    "m_seal"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "바다가 반쯤 열렸으니 곧 배가 들어올 게다. 본관부터 높이 올리자.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관을 6레벨로",
+     "level": 6
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 22000
+   },
+   "talkDone": [
+    [
+     "father",
+     "이제 먼바다에서도 우리 지붕이 보이겠어."
+    ],
+    [
+     "child",
+     "저기 배다! …아, 갈매기네."
+    ]
+   ],
+   "chapter": "16장 · 손님이 오는 마을"
+  },
+  {
+   "id": "m_letters",
+   "title": "안개에 갇힌 편지",
+   "after": [
+    "m_roof"
+   ],
+   "island": "mystery_shore",
+   "giver": "danbi",
+   "desc": "안개 때문에 못 간 편지가 산더미야. 교역소 짐 속에 섞여 있을걸?",
+   "steps": [
+    {
+     "type": "build",
+     "target": "trading_post",
+     "count": 1,
+     "text": "교역소 짓기"
+    },
+    {
+     "type": "find",
+     "target": "envelope",
+     "count": 7,
+     "text": "교역소 거래를 끝내며 묵은 편지 7통 찾기",
+     "from": "dealdone:trading_post",
+     "chance": 0.9
+    }
+   ],
+   "reward": {
+    "gold": 35000,
+    "xp": 18000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "어디 보자… 이건 눈꽃 섬, 이건 옛사람의 섬."
+    ],
+    [
+     "professor",
+     "어, 내 이름도 있네! 도서관이야. 책 반납하라고…"
+    ],
+    [
+     "danbi",
+     "삼 년 늦었네. 연체료 꽤 나오겠어."
+    ]
+   ]
+  },
+  {
+   "id": "m_parcels",
+   "title": "집집마다 맡아 둔 소포",
+   "after": [
+    "m_letters"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "소포도 있대. 집집마다 하나씩 맡아 두고 있었나 봐.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "parcel",
+     "count": 5,
+     "text": "집에서 세금을 걷으며 소포 5개 찾기",
+     "from": "tax:house|tax:cozy_house|tax:cottage|tax:hut|tax:nice_hut",
+     "chance": 0.4
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 18000
+   },
+   "talkDone": [
+    [
+     "child",
+     "이 상자에서 째깍째깍 소리가 나요!"
+    ],
+    [
+     "robot",
+     "또또 아님. 그거, 시계."
+    ]
+   ]
+  },
+  {
+   "id": "m_post",
+   "title": "늦어도 배달",
+   "after": [
+    "m_parcels"
+   ],
+   "island": "mystery_shore",
+   "giver": "danbi",
+   "desc": "늦은 편지도 편지야. 우체국을 짓고 전부 배달하자!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "post_office",
+     "count": 1,
+     "text": "우체국 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 24000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "하얀 새들이 길을 다 외웠어. 안개만 걷히면 어디든 간다!"
+    ],
+    [
+     "aurora",
+     "저도 한 통 썼어요. 교수님은 절대 보면 안 돼요!"
+    ],
+    [
+     "professor",
+     "겉에 내 이름이 적혀 있는데?"
+    ]
+   ]
+  },
+  {
+   "id": "h_firstguest",
+   "title": "나를 부르는 편지",
+   "after": [
+    "m_post"
+   ],
+   "giver": "jamboa",
+   "desc": "편지 받았다네! 호텔을 짓는다고? 첫 손님은 당연히 나지!",
+   "steps": [
+    {
+     "type": "send",
+     "target": "food",
+     "count": 300,
+     "text": "안개 해안에 음식 300개 보내기",
+     "to": "mystery_shore"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 14000
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "먹을 건 먼저 보냈으니, 나는 천천히 짐을 싸지."
+    ],
+    [
+     "jamboa",
+     "음… 짐도 다 먹을 거로군."
+    ]
+   ]
+  },
+  {
+   "id": "m_feast",
+   "title": "짐보다 먼저 온 짐",
+   "after": [
+    "h_firstguest"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "먹을 게 이만큼이나 왔소! 호텔이라… 하룻밤에 얼마를 받을까?",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "food",
+     "count": 300,
+     "text": "옛사람의 섬에서 온 음식 300개 받기",
+     "fromIsland": "ancients"
+    }
+   ],
+   "reward": {
+    "gold": 20000,
+    "xp": 12000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "고비, 손님 주머니부터 세지 마."
+    ],
+    [
+     "merchant",
+     "어허, 나는 손님 마음을 세는 거요."
+    ]
+   ]
+  },
+  {
+   "id": "m_tower",
+   "title": "탑이 두 개",
+   "after": [
+    "m_feast"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "호텔은 큰 건물이다. 그걸 지으려면 본관도 한 번 더 키워야겠다.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관을 7레벨로",
+     "level": 7
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 26000
+   },
+   "talkDone": [
+    [
+     "father",
+     "탑이 두 개다. 하나는 망보는 탑, 하나는…"
+    ],
+    [
+     "child",
+     "제 방이요!"
+    ]
+   ]
+  },
+  {
+   "id": "m_kettle",
+   "title": "찻주전자 집",
+   "after": [
+    "m_tower"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "식구가 늘었으니 큰 집이 필요해. 다락방까지 있는 집은 어때?",
+   "steps": [
+    {
+     "type": "build",
+     "target": "mansion",
+     "count": 1,
+     "text": "큰 저택 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 24000
+   },
+   "talkDone": [
+    [
+     "mother",
+     "뚜껑을 열면 다락방이야. 비 오는 날엔 닫아야 해."
+    ],
+    [
+     "singer",
+     "굴뚝에서 김이 나요! 집이 물을 끓이나 봐요."
+    ]
+   ]
+  },
+  {
+   "id": "m_pearl",
+   "title": "국물 속의 진주",
+   "after": [
+    "m_feast"
+   ],
+   "island": "mystery_shore",
+   "giver": "shaman",
+   "desc": "내 냄비에서 자꾸 딱딱한 게 씹히는구나. 와서 좀 건져 보거라.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "shaman_shop",
+     "count": 1,
+     "text": "주술사 상점 짓기"
+    },
+    {
+     "type": "find",
+     "target": "pearl",
+     "count": 3,
+     "text": "주술사 상점 일을 끝내며 진주 3개 찾기",
+     "from": "dealdone:shaman_shop",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 35000,
+    "xp": 20000
+   },
+   "talkDone": [
+    [
+     "shaman",
+     "진주였어? 어쩐지 국물이 고급스럽더라니."
+    ],
+    [
+     "merchant",
+     "호텔 문손잡이로 딱이오! 내가 깨끗이 씻겠소."
+    ]
+   ]
+  },
+  {
+   "id": "m_fivestar",
+   "title": "별 다섯 개",
+   "after": [
+    "m_pearl"
+   ],
+   "island": "mystery_shore",
+   "giver": "singer",
+   "desc": "좋은 호텔은 별이 다섯 개래요. 별이라면 목욕탕에 있어요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "bathhouse",
+     "count": 1,
+     "text": "목욕탕 짓기"
+    },
+    {
+     "type": "find",
+     "target": "starfish",
+     "count": 5,
+     "text": "목욕탕 일을 끝내며 불가사리 5마리 찾기",
+     "from": "dealdone:bathhouse",
+     "chance": 0.7
+    }
+   ],
+   "reward": {
+    "gold": 35000,
+    "xp": 20000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "간판에 앉아 달라고 부탁했더니, 다섯 마리 다 좋대요!"
+    ],
+    [
+     "danbi",
+     "진짜 별 다섯 개짜리 호텔이네."
+    ]
+   ]
+  },
+  {
+   "id": "m_hotel",
+   "title": "첫날은 공짜",
+   "after": [
+    "m_tower",
+    "m_fivestar"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "진주 손잡이에 불가사리 간판! 자, 이제 호텔을 올립시다.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "hotel",
+     "count": 1,
+     "text": "호텔 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 60000,
+    "xp": 34000
+   },
+   "talkDone": [
+    [
+     "danbi",
+     "그래서, 하룻밤에 얼마 받을 건데?"
+    ],
+    [
+     "merchant",
+     "…첫날은 공짜요. 딱 첫날만."
+    ],
+    [
+     "danbi",
+     "어머, 이 양반이 웬일이래?"
+    ]
+   ]
+  },
+  {
+   "id": "m_snore",
+   "title": "코 고는 땅",
+   "after": [
+    "m_hotel"
+   ],
+   "island": "mystery_shore",
+   "giver": "jamboa",
+   "desc": "잠보아가 왔다네! 제일 푹신한 방으로 부탁하네.",
+   "steps": [
+    {
+     "type": "dealdone",
+     "target": "hotel",
+     "count": 2,
+     "text": "호텔 손님 2번 맞이하기"
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 28000
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "침대는 좋았네. 그런데 밤새 누가 코를 골더군."
+    ],
+    [
+     "aurora",
+     "아저씨 혼자 주무셨잖아요?"
+    ],
+    [
+     "jamboa",
+     "그러니까! 땅 밑에서 드르렁드르렁했단 말일세."
+    ],
+    [
+     "robot",
+     "삐. 그거, 친구임."
+    ]
+   ]
+  },
+  {
+   "id": "m_oasis",
+   "title": "오아시스 가는 길",
+   "after": [
+    "m_snore"
+   ],
+   "island": "mystery_shore",
+   "giver": "robot",
+   "desc": "친구, 서쪽에 있음. 물 있는 곳. 같이 감.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "m6",
+     "count": 1,
+     "text": "오아시스 열기"
+    }
+   ],
+   "reward": {
+    "gold": 80000,
+    "xp": 30000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "물이에요! 꽃도 있어요! 사막 한가운데인데!"
+    ],
+    [
+     "child",
+     "저 바위 이상해요. 코가 길어요!"
+    ],
+    [
+     "professor",
+     "바위가 아니야. 저건… 코끼리야!"
+    ]
+   ],
+   "chapter": "17장 · 오아시스의 돌지기"
+  },
+  {
+   "id": "m_dig",
+   "title": "모래 이불",
+   "after": [
+    "m_oasis"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "온몸이 모래에 묻혔어. 귀 다치지 않게 살살 파 보자.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "guardian_1",
+     "count": 1,
+     "text": "잠든 돌지기의 모래 걷어 내기"
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 30000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "등에 글이 있어. \"안개를 마시고 비를 내리는 이.\""
+    ],
+    [
+     "danbi",
+     "할머니가 들려준 돌지기 이야기야! 진짜 있었구나."
+    ],
+    [
+     "father",
+     "그런데 온몸에 금이 갔구나. 크게 부딪친 자국이야."
+    ]
+   ]
+  },
+  {
+   "id": "m_patch",
+   "title": "하얀 반창고",
+   "after": [
+    "m_dig"
+   ],
+   "island": "mystery_shore",
+   "giver": "danbi",
+   "desc": "이럴 때 쓰라고 있는 돌이지. 빛나는 대리석으로 메워 주자!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "guardian_2",
+     "count": 1,
+     "text": "빛나는 대리석으로 돌지기의 금 메우기"
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 34000
+   },
+   "talkDone": [
+    [
+     "child",
+     "반창고 다 붙였어요! 호, 해 줄게요."
+    ],
+    [
+     "father",
+     "이제 단단한데 눈을 안 뜨는구나."
+    ],
+    [
+     "robot",
+     "이마, 비었음. 물구슬 없음. …또또 배가 떨어질 때, 부딪쳤음."
+    ]
+   ]
+  },
+  {
+   "id": "m_orb",
+   "title": "또또의 비밀",
+   "after": [
+    "m_patch"
+   ],
+   "island": "mystery_shore",
+   "giver": "robot",
+   "desc": "미안함. 친구 다친 거, 또또 때문임. 물구슬, 꼭 찾아야 함.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "water_orb",
+     "count": 1,
+     "text": "별배와 모래마을에서 물구슬 찾기",
+     "from": "gather:star_ship|gather:sand_house_3|gather:sand_house_1",
+     "chance": 0.35
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 28000
+   },
+   "talkDone": [
+    [
+     "robot",
+     "찾았음! 의자 밑에 있었음. 계속, 여기 있었음."
+    ],
+    [
+     "aurora",
+     "또또야, 일부러 그런 거 아니잖아."
+    ],
+    [
+     "child",
+     "같이 사과하러 가자. 내가 손잡아 줄게."
+    ]
+   ]
+  },
+  {
+   "id": "m_garden",
+   "title": "깨어나서 볼 꽃",
+   "after": [
+    "m_orb"
+   ],
+   "island": "mystery_shore",
+   "giver": "singer",
+   "desc": "눈 떴을 때 꽃이 보이면 좋겠어요. 꽃나무를 심어요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "bloom_tree",
+     "count": 4,
+     "text": "꽃나무 4그루 심기"
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 24000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "자장가 말고, 일어나는 노래를 만들었어요."
+    ],
+    [
+     "mother",
+     "발밑에도 꽃씨를 뿌려 뒀어. 이제 깨우러 가자."
+    ]
+   ]
+  },
+  {
+   "id": "m_wake",
+   "title": "오래 잔 친구",
+   "after": [
+    "m_garden"
+   ],
+   "island": "mystery_shore",
+   "giver": "robot",
+   "desc": "이마에 물구슬 넣음. 그리고, 말할 거임. 미안하다고.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "guardian_3",
+     "count": 1,
+     "text": "이마에 물구슬 끼우기"
+    }
+   ],
+   "reward": {
+    "gold": 60000,
+    "xp": 40000
+   },
+   "talkDone": [
+    [
+     "guardian",
+     "음… 누가 내 발밑에 꽃을 심었느냐."
+    ],
+    [
+     "child",
+     "저희요! 잘 주무셨어요?"
+    ],
+    [
+     "robot",
+     "또또가 부딪쳤음. 미안함."
+    ],
+    [
+     "guardian",
+     "괜찮다, 꼬마 별아. 덕분에 푹 잤구나."
+    ]
+   ]
+  },
+  {
+   "id": "m_melon",
+   "title": "수박 여섯 통",
+   "after": [
+    "m_wake"
+   ],
+   "island": "mystery_shore",
+   "giver": "guardian",
+   "desc": "안개를 마시려면 힘이 나야 한단다. 달고 시원한 게 먹고 싶구나.",
+   "steps": [
+    {
+     "type": "dealdone",
+     "target": "patch",
+     "count": 6,
+     "text": "텃밭에서 수박 6번 수확하기",
+     "deal": "watermelon"
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 28000
+   },
+   "talkDone": [
+    [
+     "guardian",
+     "아삭. 음, 여섯 통이 한입이로구나."
+    ],
+    [
+     "father",
+     "허허, 내일은 밭을 더 갈아야겠어."
+    ]
+   ]
+  },
+  {
+   "id": "m_clear",
+   "title": "안개를 마시는 코",
+   "after": [
+    "m_melon"
+   ],
+   "island": "mystery_shore",
+   "giver": "guardian",
+   "desc": "자, 다들 내 귀 뒤로 물러서거라. 크게 들이마실 테니.",
+   "steps": [
+    {
+     "type": "gather",
+     "target": "guardian_4",
+     "count": 1,
+     "text": "돌지기와 함께 안개 걷기"
+    }
+   ],
+   "reward": {
+    "gold": 100000,
+    "xp": 60000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "바다예요! 끝까지 다 보여요!"
+    ],
+    [
+     "father",
+     "저기 봐라. 반지처럼 둥근 섬이 있구나."
+    ],
+    [
+     "professor",
+     "지도에 없는 섬이야. 또!"
+    ],
+    [
+     "guardian",
+     "저 섬엔 내 누이가 산단다. 그런데 노랫소리가 끊겼구나."
+    ],
+    [
+     "aurora",
+     "그럼 가 봐야죠. 우리, 그런 거 잘하잖아요!"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -7507,6 +8238,10 @@
   },
   "danbi": {
    "name": "단비",
+   "emoji": ""
+  },
+  "guardian": {
+   "name": "돌지기",
    "emoji": ""
   }
  },
@@ -7794,6 +8529,18 @@
   },
   "half_plan": {
    "name": "찢어진 도면"
+  },
+  "envelope": {
+   "name": "묵은 편지"
+  },
+  "parcel": {
+   "name": "꽁꽁 묶은 소포"
+  },
+  "pearl": {
+   "name": "진주"
+  },
+  "water_orb": {
+   "name": "물구슬"
   }
  }
 }

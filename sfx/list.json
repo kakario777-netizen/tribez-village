@@ -216,5 +216,20 @@
   "prompt": "Explorer sets off, quick cloth backpack swish and light rustling steps through grass, short adventurous game sound effect, no music",
   "db": -15,
   "take": "n_whoosh"
+ },
+ "guardian": {
+  "prompt": "Giant friendly stone elephant waking up, low stone rumble and sand falling, then a warm soft trumpet call, cozy fantasy game sound effect, no music",
+  "db": -10,
+  "take": "n_guardian"
+ },
+ "hotel": {
+  "prompt": "Cheerful small hotel reception desk bell ding followed by light coins, short cozy game sound effect, no music",
+  "db": -15,
+  "take": "n_hotel"
+ },
+ "mist_clear": {
+  "prompt": "Huge gentle deep inhale sucking away all the fog, long airy whoosh rising, ending with a sparkling magical chime and open sea breeze, cozy game sound effect, no music",
+  "db": -9,
+  "take": "n_mist_clear"
  }
 }

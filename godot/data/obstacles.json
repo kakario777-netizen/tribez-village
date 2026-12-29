@@ -1274,6 +1274,115 @@
    "emoji": "",
    "anchor": "bottom",
    "implemented": true
+  },
+  {
+   "id": "guardian_1",
+   "name": "모래에 묻힌 돌지기",
+   "size": [
+    5,
+    5
+   ],
+   "action": "모래 걷기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 1000,
+    "gold": 20000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 6000
+   },
+   "becomes": "guardian_2",
+   "needQuest": "m_dig",
+   "note": "드르렁… 땅이 조금씩 들썩여요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "guardian_2",
+   "name": "금이 간 돌지기",
+   "size": [
+    5,
+    5
+   ],
+   "action": "금 메우기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 1000,
+    "cut_marble": 150,
+    "gold": 25000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 8000
+   },
+   "becomes": "guardian_3",
+   "needQuest": "m_patch",
+   "note": "온몸에 금이 가 있어요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "guardian_3",
+   "name": "잠든 돌지기",
+   "size": [
+    5,
+    5
+   ],
+   "action": "물구슬 끼우기",
+   "time": "4:00:00",
+   "cost": {
+    "food": 1200,
+    "gold": 30000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 10000
+   },
+   "becomes": "guardian_4",
+   "needQuest": "m_wake",
+   "note": "이마에 동그란 자리가 비어 있어요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
+  },
+  {
+   "id": "guardian_4",
+   "name": "돌지기",
+   "size": [
+    5,
+    5
+   ],
+   "action": "함께 비 내리기",
+   "firstTime": "2:00:00",
+   "firstCost": {
+    "food": 1500
+   },
+   "firstReward": {
+    "xp": 12000
+   },
+   "time": "6:00:00",
+   "cost": {
+    "gold": 8000
+   },
+   "workers": 4,
+   "reward": {
+    "gold": 16500,
+    "xp": 1500
+   },
+   "persistent": true,
+   "regrow": "0:30",
+   "needQuest": "m_clear",
+   "note": "안개를 마시고 비를 내려 줘요",
+   "est": true,
+   "emoji": "",
+   "anchor": "bottom",
+   "implemented": true
   }
  ]
 }

@@ -91,6 +91,7 @@ func _ready() -> void:
 		elif a == "--grid":   # 화면 확인용: 다른 --ui 와 함께 자리 테두리·격자
 			debug_grid = true
 	font = load("res://assets/fonts/Jua-Regular.ttf")
+	Snd.place(Data.snowy)
 	_build_terrain()
 	_build_decals()
 	if Data.snowy:
@@ -157,6 +158,7 @@ func sail(id: String) -> void:
 	cl.add_child(c); add_child(cl)
 	var tw := create_tween()
 	tw.tween_property(c, "color:a", 1.0, 0.45)
+	Snd.play("sail", 0.0, 0.0, "whoosh")
 	await tw.finished
 	if Game.go_island(id):
 		get_tree().reload_current_scene()
@@ -1438,6 +1440,7 @@ func _update_murlods(dt: float) -> void:
 					Game.murlod_step(o, nx)
 					m["steps"] = int(m["steps"]) - 1
 					m["wait"] = randf_range(2.0, 4.5) if int(m["steps"]) <= 0 else 0.0
+					if int(m["steps"]) <= 0 and randf() < 0.5: _critter_sfx(str(o["type"]), m["x"], m["y"])
 		var t := Spr.tex(fr)
 		if t != null:
 			s.texture = t
@@ -1499,6 +1502,7 @@ func _update_pet(dt: float) -> void:
 					break
 			pet["wait"] = randf_range(2.0, 5.0)
 			pet["peck"] = randf_range(0.0, 1.6) if randf() < 0.5 else 0.0
+			if randf() < 0.3: _critter_sfx("chicken", float(pet["x"]), float(pet["y"]))
 	if bool(pet["back"]):
 		fr += "_b"
 	var t := Spr.tex("pets/rooster_" + fr)
@@ -1777,6 +1781,7 @@ func _face(w: Dictionary, at: Vector2) -> void:
 var cheer_until := 0.0
 func cheer(sec: float = 3.0) -> void:
 	cheer_until = Time.get_ticks_msec() / 1000.0 + sec
+	Snd.play("cheer", -3.0)
 
 
 # ================================================================ 주민 (한가하면 산책, 일이 생기면 그 자리로 가서 일함)
@@ -2079,7 +2084,7 @@ func _update_walkers(dt: float) -> void:
 			w["left"] = w["stand"][2]; w["back"] = false
 			var sf := int(now * 7.0 + float(w["seed"]) * 0.37) % 8
 			fr = "%s%d" % [_work_anim(int(w["job"])), sf]
-			if sf == 0 and int(w.get("lastf", 0)) == 7:
+			if sf < int(w.get("lastf", 0)):      # 한 바퀴 돌 때마다 (느린 화면에서도 안 놓치게)
 				_work_sfx(w)
 			w["lastf"] = sf
 			_hold_tool(w)
@@ -2087,7 +2092,11 @@ func _update_walkers(dt: float) -> void:
 			if w.get("fgo", false):
 				fr = "walk%d" % (int(now * 7.0) % 8)
 			else:
-				fr = "hoe%d" % (int(now * 8.0 + float(w["seed"]) * 0.37) % 8)
+				var hf := int(now * 8.0 + float(w["seed"]) * 0.37) % 8
+				fr = "hoe%d" % hf
+				if hf < int(w.get("lastf", 0)):      # 한 바퀴 돌 때마다 (느린 화면에서도 안 놓치게)
+					_work_sfx(w)
+				w["lastf"] = hf
 		elif w["at_job"]:
 			# 일터 쪽을 바라보고 일함 (4장)
 			var jj := Game.job_by_uid(int(w["job"]))
@@ -2246,6 +2255,17 @@ func _work_anim(uid: int) -> String:
 	return "hammer"
 
 
+const WORK_SND := {"forester": "chop", "lumber_mill": "saw", "quarry": "mine", "marble_pit": "mine", "stone_mill": "mine", "patch": "hoe", "pig_farm": "feed", "chicken_lair": "feed",
+	"ancient_bar": "pour", "bathhouse": "bath", "shaman_shop": "potion", "trading_post": "trade", "theater": "show", "altar": "show"}
+const WORK_ALT := {"pour": "rustle", "trade": "rustle", "shovel": "rustle"}      # 아직 없는 소리 대신
+
+
+## 돌아다니는 것들 울음: 가까이 보일 때만
+func _critter_sfx(id: String, x: float, y: float) -> void:
+	if cam.zoom.x >= 0.45 and _view_rect().grow(-40.0).has_point(Vector2(Data.bx(x, y), Data.by(x, y))):
+		Snd.play(id, -9.0 if cam.zoom.x < 0.7 else -6.0, 0.1)
+
+
 ## 일하는 소리: 화면 안에 보이고 너무 멀리 축소하지 않았을 때만 (나무 찍기·돌 깨기·망치질·풀 헤치기)
 func _work_sfx(w: Dictionary) -> void:
 	if cam.zoom.x < 0.45:
@@ -2258,16 +2278,20 @@ func _work_sfx(w: Dictionary) -> void:
 		return
 	var snd := "rustle"
 	if j.has("state") and Game.building_by_uid(int(w["job"])).size() > 0:
-		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else {"forester": "chop", "lumber_mill": "chop", "quarry": "mine", "stone_mill": "mine"}.get(j["type"], "rustle")
+		snd = "build" if (j["state"] == "construct" or j["state"] == "upgrade") else WORK_SND.get(j["type"], "rustle")
 	elif int(w["job"]) == Game.EXPLORE_UID:
 		snd = "step"
 	elif j.has("type"):
 		var t: String = j["type"]
 		if t in ["tree", "apple_tree", "big_tree", "stump"]:
 			snd = "chop"
-		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut"]:
+		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "marble_rock", "airplane"]:
 			snd = "mine"
-	Snd.play(snd, -7.0 if cam.zoom.x < 0.7 else -4.0, 0.1)
+		elif t in ["chest", "chest_jamboa"]:
+			snd = "shovel"
+		elif t in Game.WALKERS:
+			snd = t
+	Snd.play(snd, -7.0 if cam.zoom.x < 0.7 else -4.0, 0.1, WORK_ALT.get(snd, ""))
 
 
 # ================================================================ 진행바·말풍선·미리보기 (매 프레임 다시 그림)
@@ -3069,7 +3093,7 @@ func _lift(who: Dictionary) -> void:
 	carry_from = Vector2(who["x"], who["y"])
 	who["carried"] = true
 	pointers.clear()
-	Snd.play("pop")
+	Snd.play("lift", -2.0, 0.08, "pop")
 
 
 func _carry_to(p: Vector2) -> void:

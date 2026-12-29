@@ -17,6 +17,8 @@ var voice_on := true
 var _voice: AudioStreamPlayer      # 인물 목소리: 한 번에 한 사람만
 var _music: AudioStreamPlayer
 var _amb: AudioStreamPlayer
+var _sea: AudioStreamPlayer        # 섬마다 깔리는 소리: 파도(고향 섬) / 바람(눈 섬)
+var _snow := false
 var _pool: Array[AudioStreamPlayer] = []
 var _cache := {}
 var _last := {}            # 같은 소리 너무 촘촘히 안 나게
@@ -34,6 +36,8 @@ func _ready() -> void:
 	_amb = AudioStreamPlayer.new()
 	_amb.volume_db = AMB_DB
 	add_child(_amb)
+	_sea = AudioStreamPlayer.new()
+	add_child(_sea)
 	_voice = AudioStreamPlayer.new()
 	_voice.volume_db = VOICE_DB
 	_voice.finished.connect(_duck.bind(false))
@@ -76,11 +80,29 @@ func _next_track() -> void:
 ## 새소리는 가끔만: 한 번 울리고 2~5분 쉼
 func _amb_rest() -> void:
 	get_tree().create_timer(randf_range(120.0, 300.0)).timeout.connect(func():
-		if music_on and not _amb.playing and _amb.stream != null:
+		if music_on and not _snow and not _amb.playing and _amb.stream != null:
 			_amb.play())
 
 
+## 섬에 들어올 때: 고향 섬은 파도와 가끔 새소리, 눈 섬은 바람
+func place(snowy: bool) -> void:
+	_snow = snowy
+	if snowy: _amb.stop()
+	if DisplayServer.get_name() != "headless": _apply()
+
+
+func _apply_sea() -> void:
+	var s := _stream("res://assets/audio/music/%s.ogg" % ("amb_wind" if _snow else "amb_waves"))
+	if not music_on or s == null:
+		_sea.stop()
+	elif _sea.stream != s or not _sea.playing:
+		if s is AudioStreamOggVorbis: (s as AudioStreamOggVorbis).loop = true
+		_sea.stream = s
+		_sea.play()
+
+
 func _apply() -> void:
+	_apply_sea()
 	if music_on:
 		if not _music.playing:
 			_next_track()
@@ -98,12 +120,17 @@ func _apply() -> void:
 		_amb.stop()
 
 
-## 효과음: name = assets/audio/sfx/<name>.ogg. 여러 장(이름2)이 있으면 섞어 씀
-func play(id: String, vol_db: float = 0.0, pitch_jitter: float = 0.06) -> void:
+## 긴 소리·자주 겹치는 소리는 이만큼(ms) 지나야 다시 남
+const GAP := {"show": 4200, "potion": 2600, "bath": 2600, "trade": 2600, "pour": 1600, "feed": 1400, "ready": 6000, "murlod": 5000, "yeti": 6000, "chicken": 5000, "cheer": 5000, "saw": 900, "work": 400}
+
+## 효과음: name = assets/audio/sfx/<name>.ogg. 여러 장(이름2)이 있으면 섞어 씀. 파일이 없으면 alt 를 대신 냄
+func play(id: String, vol_db: float = 0.0, pitch_jitter: float = 0.06, alt: String = "") -> void:
+	if alt != "" and not ResourceLoader.exists("res://assets/audio/sfx/%s.ogg" % id):
+		id = alt
 	if not sfx_on or _pool.is_empty():
 		return
 	var now := Time.get_ticks_msec()
-	if _last.has(id) and now - int(_last[id]) < 70:
+	if _last.has(id) and now - int(_last[id]) < int(GAP.get(id, 70)):
 		return
 	_last[id] = now
 	var nm := id

@@ -130,7 +130,7 @@ func send_ship(b: Dictionary, to: String, res: String, n: int) -> bool:
 	pay({res: n})
 	shipments.append({"from": Data.island, "to": to, "res": res, "n": n, "start": clock, "at": clock + n * float(SHIP_TIME[res]), "b": int(b["uid"])})
 	_stat("send_" + res, n)
-	Snd.play("reward")
+	Snd.play("ship_go")
 	ship_sent.emit(int(b["uid"]))
 	check_quests()
 	save_game()
@@ -158,6 +158,7 @@ func _land_ships() -> void:
 		_stat("recv_%s_%s" % [Data.island, r], n)
 		message.emit("비행선이 도착했어요! %s" % Data.fmt_res({r: n}))
 		ship_landed.emit(r, n)
+		Snd.play("ship_land")
 		check_quests()
 
 
@@ -805,9 +806,11 @@ func upgrade(b: Dictionary) -> bool:
 	if float(l["time"]) <= 0.0:
 		b["level"] = int(b["level"]) + 1
 		give(l["reward"])
+		Snd.play("upgraded")
 		_event("upgrade", b["type"])
 	else:
 		b["state"] = "upgrade"
+		Snd.play("work")
 		_begin_job(b, float(l["time"]), int(l["workers"]))
 	return true
 
@@ -821,7 +824,7 @@ func _finish_construct(b: Dictionary) -> void:
 		b["taxAt"] = clock + float(def["tax"][0]["time"])
 	give(def["levels"][0]["reward"])
 	reward_fx.emit(float(b["x"]) + int(def["w"]) / 2.0, float(b["y"]) + int(def["h"]) / 2.0, def["levels"][0]["reward"])
-	Snd.play("reward")
+	Snd.play("built")
 	message.emit("%s 완성!" % def["name"])
 
 
@@ -841,6 +844,7 @@ func start_deal(b: Dictionary, d: Dictionary) -> bool:
 		Snd.play("error", -4.0); message.emit(block); return false
 	pay(d["cost"])
 	b["state"] = "deal"
+	Snd.play("work")
 	b["dealId"] = d["id"]
 	_begin_job(b, float(d["time"]), int(d["workers"]))
 	_event("deal", b["type"], d["id"])
@@ -854,6 +858,18 @@ func current_deal(b: Dictionary) -> Dictionary:
 	return {}
 
 
+## 다 치웠을 때 나는 소리
+const DONE_SND := {"tree": "tree_fall", "apple_tree": "tree_fall", "big_tree": "tree_fall", "stone": "rock_break", "big_stone": "rock_break", "huge_stone": "rock_break",
+	"gold_vein": "rock_break", "marble_rock": "rock_break", "murlod_hut": "rock_break", "chest": "chest_open", "chest_jamboa": "chest_open", "murlod": "murlod_run", "yeti": "yeti_run"}
+
+
+## 거둘 때: 받은 것에 맞는 소리 (금화가 섞이면 금화 소리)
+func _got_snd(r: Dictionary) -> String:
+	for k in [["gold", "coins"], ["food", "got_food"], ["wood", "got_wood"], ["lumber", "got_wood"], ["stone", "got_stone"], ["cut_stone", "got_stone"], ["marble", "got_stone"]]:
+		if int(r.get(k[0], 0)) > 0: return k[1]
+	return "reward"
+
+
 func collect(b: Dictionary) -> void:
 	if b["state"] == "ready":
 		var d := current_deal(b)
@@ -863,7 +879,7 @@ func collect(b: Dictionary) -> void:
 				if d["reward"].has(rk): _stat("res_" + rk, int(d["reward"][rk]))
 			var bd := bdef(b)
 			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, d["reward"])
-			Snd.play("reward")
+			Snd.play(_got_snd(d["reward"]), 0.0, 0.06, "reward")
 			pass   # 받은 것은 그 자리에서 아이콘으로 튀어오름
 		var did: String = b["dealId"]
 		b["state"] = "idle"; b["dealId"] = ""
@@ -913,10 +929,12 @@ func work_obstacle(o: Dictionary) -> bool:
 		o["state"] = "work"; o["chicken"] = true
 		_begin_job(o, 40.0, 0)
 		message.emit("자이언트 닭이 머로드를 쫓아가요!")
+		Snd.play("chicken2")
 		return true
 	pay(_first_cost(o, d))
 	o["state"] = "work"
 	obstacle_changed.emit(int(o["uid"]))
+	Snd.play("work", -3.0)
 	_begin_job(o, float(_first_time(o, d)), int(d["workers"]))
 	return true
 
@@ -1045,7 +1063,7 @@ func _spawn_murlods() -> void:
 			_grid_o(o, int(o["uid"]))
 			obstacle_added.emit(int(o["uid"]))
 			message.emit("%s 나타났어요! 눌러서 쫓아내세요" % ("털북숭이가" if o["type"] == "yeti" else "머로드가"))
-			Snd.play("whoosh", -4.0)
+			Snd.play(str(o["type"]), -2.0)
 			return
 
 
@@ -1126,11 +1144,12 @@ func tick(game_seconds: float) -> void:
 					give(l["reward"])
 					if def["tax"].size() > 0:
 						b["taxAt"] = min(float(b["taxAt"]), clock + float(def["tax"][int(b["level"]) - 1]["time"]))
-					Snd.play("reward")
+					Snd.play("upgraded")
 					message.emit("%s %d레벨!" % [def["name"], int(b["level"])])
 					_event("upgrade", b["type"])
 				"deal":
 					b["state"] = "ready"; b["jobWorkers"] = 0
+					Snd.play("ready", -3.0)
 	if not explore.is_empty() and not is_waiting(explore) and clock >= float(explore["jobEnd"]):
 		_finish_explore()
 	_land_ships()
@@ -1154,7 +1173,7 @@ func tick(game_seconds: float) -> void:
 		o["done1"] = true
 		give(rw)
 		reward_fx.emit(float(o["x"]) + int(d["w"]) / 2.0, float(o["y"]) + int(d["h"]) / 2.0, rw)
-		Snd.play("rustle" if d["persistent"] else "pop", -2.0)
+		Snd.play(DONE_SND.get(o["type"], "rustle" if d["persistent"] else "pop"), -2.0)
 		message.emit("%s 받았어요" % [Data.fmt_res(rw)])
 		if bool(o.get("chicken", false)):
 			_event("chicken", "murlod")

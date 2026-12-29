@@ -1,0 +1,182 @@
+{
+ "saw": {
+  "prompt": "Hand saw cutting through a wooden log, two quick strokes, close, dry, cozy village game sound effect",
+  "db": -15,
+  "take": "lMrvZyVazxZggPwRt8rw"
+ },
+ "saw2": {
+  "prompt": "Old hand saw sawing a thick plank, back and forth strokes, close, dry, no music",
+  "db": -15,
+  "take": "ZJqM47qd8nuCB9RhdkO5"
+ },
+ "hoe": {
+  "prompt": "Garden hoe digging into soft soil once, earthy thud with crumbling dirt, close, dry",
+  "db": -13,
+  "take": "elfYLBXw05KaXUxIibMt"
+ },
+ "feed": {
+  "prompt": "Handful of grain seeds scattered on the ground to feed farm animals, short, close, dry",
+  "db": -18,
+  "take": "BUw0ex6yGkdSX8KjgRYI"
+ },
+ "got_food": {
+  "prompt": "Harvesting ripe vegetables, crisp pluck and leafy crunch into a basket, cute game pickup sound",
+  "db": -13,
+  "take": "nCpUCyxfyButNAApwCik"
+ },
+ "got_stone": {
+  "prompt": "Small stones dropped onto a pile, two solid rock clacks, cute game pickup sound",
+  "db": -13,
+  "take": "5YJqOaY6xm6ORDPvP9XL"
+ },
+ "ready": {
+  "prompt": "Soft marimba double note, gentle notification that something is ready, cozy game interface sound",
+  "db": -18,
+  "take": "fHRaQMdw0wELo90zn7Nk"
+ },
+ "work": {
+  "prompt": "Work begins, tool belt rattle and a quick wooden tap, light and friendly game sound",
+  "db": -17,
+  "take": "GJGlXQft58LYYaOrdcyW"
+ },
+ "murlod": {
+  "prompt": "Small mischievous cartoon creature giggling, high pitched gibberish chatter, cute not scary",
+  "db": -13,
+  "take": "gbwyP3m4vG6eQFSZLsOy"
+ },
+ "murlod2": {
+  "prompt": "Little goblin like cartoon creature babbling curiously, short cute grunts, not scary",
+  "db": -13,
+  "take": "fVK0Jk8SNXJAlimWXRbQ"
+ },
+ "murlod_run": {
+  "prompt": "Small cartoon creature yelping in surprise and scampering away with quick little footsteps",
+  "db": -16,
+  "take": "ug4RjPTXQjCRnkBbyA8V"
+ },
+ "yeti": {
+  "prompt": "Big fluffy friendly yeti grumbling softly, deep warm hum, cute not scary",
+  "db": -15,
+  "take": "WMld4ka3yNZTwpEEAxjc"
+ },
+ "yeti2": {
+  "prompt": "Large furry cartoon beast making a curious low moan, gentle, cute not scary",
+  "db": -15,
+  "take": "75eW7DFGitsbARDXWFUc"
+ },
+ "yeti_run": {
+  "prompt": "Big fluffy cartoon beast startled, funny deep yelp, then heavy footsteps running away in snow",
+  "db": -13,
+  "take": "GEIdTLxC7hTfoc94hAPz"
+ },
+ "chicken": {
+  "prompt": "Giant chicken clucking, low pitched bok bok, comical, close, dry",
+  "db": -15,
+  "take": "5lXwavU0h2mj75qiiQuy"
+ },
+ "chicken2": {
+  "prompt": "Giant chicken angry squawk with loud wing flapping, comical, close, dry",
+  "db": -13,
+  "take": "hU9vXWO9lwcw0OfjyFpa"
+ },
+ "tree_fall": {
+  "prompt": "Tree creaking and falling to the ground, branches crackling, short thud, no music",
+  "db": -13,
+  "take": "0f8KoNonCfiG9MQNWmVD"
+ },
+ "rock_break": {
+  "prompt": "Boulder cracking apart and crumbling into rubble, short, dry, no music",
+  "db": -13,
+  "take": "Yu7be9qdS3yZqPBOeMIe"
+ },
+ "chest_open": {
+  "prompt": "Old wooden treasure chest creaking open with a small magical sparkle, game sound",
+  "db": -13,
+  "take": "gfmMo4V6TRt53fMq6D8o"
+ },
+ "built": {
+  "prompt": "Building completed, short happy tribal fanfare with hand drums and marimba, cheerful game jingle",
+  "db": -13,
+  "take": "Ct46CHPqMBhWn5NAa9bw"
+ },
+ "upgraded": {
+  "prompt": "Upgrade success, rising marimba and shaker flourish, bright cheerful short game jingle",
+  "db": -13,
+  "take": "ozSLkQBy5qEhxzZt7b3y"
+ },
+ "potion": {
+  "prompt": "Magic potion bubbling in a cauldron, thick bubbles, mystical, short, close",
+  "db": -17,
+  "take": "9HzBLcrbUFiPmxVDRS9I"
+ },
+ "bath": {
+  "prompt": "Person splashing gently in a warm bath, water splash, short, close",
+  "db": -18,
+  "take": "hfC13jZlxTzcPjyvIr3s"
+ },
+ "ship_go": {
+  "prompt": "Small wooden airship taking off, propeller spinning up and soft whoosh rising away, whimsical",
+  "db": -15,
+  "take": "7IwKELw57agskLIyTCIz"
+ },
+ "ship_land": {
+  "prompt": "Small wooden airship arriving, propeller slowing down, gentle whoosh and soft wooden thump landing, whimsical",
+  "db": -16,
+  "take": "rmZYkSsjvzPYFrc3vxjs"
+ },
+ "show": {
+  "prompt": "Tribal hand drums and shakers playing a short lively rhythm for a village dance show",
+  "db": -16,
+  "take": "s36LZDd6887ud45pg26d"
+ },
+ "cheer": {
+  "prompt": "Small village crowd cheering happily and clapping, warm and joyful, outdoors, no music",
+  "db": -14,
+  "take": "1T1b9Vkfkrt5Ah7uGXA1"
+ },
+ "pour": {
+  "prompt": "Pouring water from a jug into a cup, clear liquid pouring and gurgling sound",
+  "db": -15,
+  "sec": 1.5
+ },
+ "shovel": {
+  "prompt": "Shovel stabbing into gravel and dirt, one loud crunchy scoop",
+  "db": -15,
+  "sec": 1
+ },
+ "hoe2": {
+  "prompt": "Digging in dirt with a garden tool, single dull soil thud",
+  "db": -15,
+  "sec": 1
+ },
+ "got_wood": {
+  "prompt": "Two wooden blocks knocking together, hollow wood knock",
+  "db": -15,
+  "sec": 1
+ },
+ "trade": {
+  "prompt": "Handful of gold coins jingling and dropped into a leather pouch",
+  "db": -15,
+  "sec": 2
+ },
+ "sail": {
+  "prompt": "Ocean waves splashing against a wooden boat, sail flapping in wind",
+  "db": -15,
+  "sec": 4
+ },
+ "lift": {
+  "prompt": "Cute slide whistle going up quickly, cartoon",
+  "db": -15,
+  "sec": 0.6
+ },
+ "amb_waves": {
+  "prompt": "Calm tropical island shore, small gentle waves lapping on sand, soft and distant, no birds, no music, seamless loop",
+  "db": -28,
+  "sec": 22
+ },
+ "amb_wind": {
+  "prompt": "Soft cold winter wind blowing over a quiet snowy field, gentle, low, no whistling, no music, seamless loop",
+  "db": -28,
+  "sec": 22
+ }
+}

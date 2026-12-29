@@ -2220,7 +2220,7 @@ func ending_dialog(which: String = "q_depart") -> void:
 	for b in Game.buildings:
 		if Game.bdef(b)["category"] != "decor" and int(b["level"]) >= 1: homes += 1
 	for t in [["함께한 주민 %d명 · 세운 건물 %d채 · 이룬 이야기 %d개" % [Game.population(), homes, Game.done_quests.size()], 22, K.INK_DARK],
-			["우상의 눈빛이 안개 해안을 가리켜요. 다음 이야기로 이어져요" if last else "뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
+			["지도 버튼을 누르면 안개 해안으로 떠나요" if last else "뗏목이나 지도 버튼을 누르면 눈꽃 섬으로 떠나요", 20, K.INK]]:
 		var l := K.label(t[0], t[1], t[2], true)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(l)

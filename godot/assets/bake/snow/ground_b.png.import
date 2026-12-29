@@ -2,16 +2,10 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://bvda5dcnhhkfy"
-path="res://.godot/imported/ground_b.png-0b22f11004711b80dc185a6d77c8aed4.ctexarray"
-metadata={
-"vram_texture": false
-}
 
 [deps]
 
 source_file="res://assets/bake/snow/ground_b.png"
-dest_files=["res://.godot/imported/ground_b.png-0b22f11004711b80dc185a6d77c8aed4.ctexarray"]
 
 [params]
 

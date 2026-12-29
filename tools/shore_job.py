@@ -30,6 +30,6 @@ for n in('stone','big_stone','huge_stone'):
     T.append({'name':V+n,'path':'/map-objects','body':{'description':'pile of chunky red orange desert sandstone boulders with flat faces and light sandy tops, a tiny dry grass tuft'+TAIL,'image_size':{'width':w,'height':h},'view':'high top-down','outline':'selective outline','shading':'detailed shading','detail':'high detail','init_image':b64(o),'init_image_strength':260}})
 for f in [f'boulder_{i}' for i in range(1,7)]+[f'crag_{i}' for i in range(1,5)]:      # 바위산을 이루는 바위들
     if ONLY and f not in ONLY: continue
-    a=Image.open(S+f'deco/{f}.png').convert('RGBA');w,h=[max(192,(q+7)//8*8+16) for q in a.size]      # 작은 판이면 동그랗게 잘려 나옴;o=Image.new('RGBA',(w,h));t=tint(a,(206,128,80),1.3);o.paste(t,((w-t.width)//2,(h-t.height)//2),t)
+    a=Image.open(S+f'deco/{f}.png').convert('RGBA');w,h=[max(192,(q+7)//8*8+16) for q in a.size];o=Image.new('RGBA',(w,h));t=tint(a,(206,128,80),1.3);o.paste(t,((w-t.width)//2,(h-t.height)//2),t)
     T.append({'name':V+f,'path':'/map-objects','body':{'description':'chunky red orange desert sandstone boulder with flat faces and light sandy top'+TAIL,'image_size':{'width':w,'height':h},'view':'high top-down','outline':'selective outline','shading':'detailed shading','detail':'high detail','init_image':b64(o),'init_image_strength':300}})
 json.dump({'tasks':T},open('pixellab/job.json','w'));print(len(T),'장')

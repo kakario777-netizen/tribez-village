@@ -210,7 +210,7 @@ func _fresh_island() -> void:
 		if str(o[0]) in REMOVED_OBSTACLES:
 			continue
 		obstacles[int(o[3])] = _new_obstacle(int(o[3]), str(o[0]), int(o[1]), int(o[2]))
-	npc_home = Vector2(-1, -1); _cleared_key = -1
+	npc_home = Vector2(-1, -1); prof_home = Vector2(-1, -1); _cleared_key = -1
 	_rebuild_grid()
 	_starter_decor()
 
@@ -529,6 +529,7 @@ func building_by_uid(uid: int) -> Dictionary:
 
 
 ## NPC 집 구역 (건축 불가): 오로라 = 시작 땅 남서쪽 해안 끝 5×5
+var prof_home := Vector2(-1, -1)     # 교수를 들어 옮긴 자리
 var npc_home := Vector2(-1, -1)      # 오로라를 들어 옮긴 자리 (옮기기 전엔 -1)
 
 
@@ -1678,7 +1679,7 @@ func _island_state() -> Dictionary:
 			aq[qid] = active_quests[qid]
 	return {"food": food, "wood": wood, "stone": stone, "lumber": lumber, "cutStone": cut_stone, "marble": marble, "sand": sand, "cutMarble": cut_marble,
 		"areas": ar, "buildings": buildings.duplicate(), "obstacles": ol, "active": aq, "order": quest_order,
-		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "decor2": true, "stored": stored.duplicate(true)}
+		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "profHome": [prof_home.x, prof_home.y], "decor2": true, "stored": stored.duplicate(true)}
 
 
 func save_game() -> void:
@@ -1765,6 +1766,8 @@ func _apply_island(d: Dictionary) -> void:
 	_place_story()
 	var nh: Array = d.get("npcHome", [-1, -1])
 	npc_home = Vector2(float(nh[0]), float(nh[1]))
+	var ph: Array = d.get("profHome", [-1, -1])
+	prof_home = Vector2(float(ph[0]), float(ph[1]))
 	explore = d.get("explore", {}) if d.get("explore", {}) is Dictionary else {}
 	# 저장 당시 걸어가던 일은 다시 걸어가게
 	for j in buildings + obstacles.values() + ([explore] if not explore.is_empty() else []):

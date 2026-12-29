@@ -1566,21 +1566,31 @@ func _update_pet(dt: float) -> void:
 
 
 # ================================================================ NPC (자기 집 구역 안에서만 지냄)
-var npc: Dictionary = {}
+var npc: Dictionary = {}       # 오로라
+var npc2: Dictionary = {}      # 교수
 
 
 func _update_npc(dt: float) -> void:
-	var z := Rect2i(int(Game.npc_home.x) - 1, int(Game.npc_home.y) - 1, 3, 3)      # 옮겨 둔 자리 둘레
-	if Game.npc_home.x < 0.0:
-		z = Game.npc_zones()[0]
+	_npc_step(dt, npc, "aurora", Game.npc_home)
+	_npc_step(dt, npc2, "professor", Game.prof_home)
+
+
+func _npc_step(dt: float, npc: Dictionary, who: String, home: Vector2) -> void:
+	var z := Rect2i(int(home.x) - 1, int(home.y) - 1, 3, 3)      # 옮겨 둔 자리 둘레
+	if home.x < 0.0:
+		if who == "aurora":
+			z = Game.npc_zones()[0]
+		else:      # 교수는 따로 옮기기 전엔 오로라 가까이에서 지냄
+			var ah: Vector2 = Game.npc_home if Game.npc_home.x >= 0.0 else Vector2(Game.npc_zones()[0].position) + Vector2(2.5, 2.5)
+			z = Rect2i(int(ah.x) + 1, int(ah.y) - 2, 4, 4)
 	if npc.is_empty():
 		var s := Sprite2D.new()
 		s.centered = false
 		objects_layer.add_child(s)
-		npc = {"x": z.position.x + 2.5, "y": z.position.y + 2.5, "tx": -1.0, "ty": -1.0, "wait": 1.0, "left": false,
-			"back": false, "phase": 0.0, "mode": "idle", "sprite": s}
-		if Game.npc_home.x >= 0.0:
-			npc["x"] = Game.npc_home.x; npc["y"] = Game.npc_home.y
+		npc.merge({"x": z.position.x + z.size.x * 0.5, "y": z.position.y + z.size.y * 0.5, "tx": -1.0, "ty": -1.0, "wait": 1.0, "left": false,
+			"back": false, "phase": 0.0, "mode": "idle", "sprite": s})
+		if home.x >= 0.0:
+			npc["x"] = home.x; npc["y"] = home.y
 	var lifted: bool = npc.get("carried", false)
 	if not lifted and _blocked(int(npc["x"]), int(npc["y"]), -1):      # 서 있던 자리에 건물이 생기면 비켜섬
 		var fp := _free_near(int(npc["x"]), int(npc["y"]))
@@ -1621,23 +1631,23 @@ func _update_npc(dt: float) -> void:
 			dir = "back"
 		elif abs(npc["ty"] - npc["y"]) > abs(npc["tx"] - npc["x"]):
 			dir = "front"
-		fr = "npc/aurora_walk_%s_%d" % [dir, int(npc["phase"]) % 8]
+		fr = "npc/%s_walk_%s_%d" % [who, dir, int(npc["phase"]) % 8]
 		flip = npc["left"]   # 픽셀랩 대각선 그림: 왼쪽은 뒤집기
 	else:
 		match npc["mode"]:
 			"work":
-				fr = "npc/aurora_work_%d" % (int(now * 8.0) % 8)
+				fr = "npc/%s_work_%d" % [who, int(now * 8.0) % 8]
 			"wave":
-				fr = "npc/aurora_wave_%d" % (int(now * 8.0) % 8)
+				fr = "npc/%s_wave_%d" % [who, int(now * 8.0) % 8]
 			_:
-				fr = "npc/aurora_idle_%d" % (int(now * 6.0) % 9)
+				fr = "npc/%s_idle_%d" % [who, int(now * 6.0) % 9]
 	var t := Spr.tex(fr)
 	var s: Sprite2D = npc["sprite"]
 	if t == null:
 		return
 	s.texture = t
 	s.flip_h = flip
-	var k := 41.0 / 232.0      # 그림 속 몸 높이(232점)가 주민 키(41)와 같게
+	var k := 41.0 / (t.get_height() * 0.95)      # 그림 속 몸 높이(그림의 95%)가 주민 키(41)와 같게
 	s.scale = Vector2(k, k)
 	s.offset = Vector2(-t.get_width() / 2.0, -t.get_height())
 	s.position = Vector2(Data.bx(float(npc["x"]), float(npc["y"])), Data.by(float(npc["x"]), float(npc["y"])))
@@ -3311,7 +3321,7 @@ func _person_under(p: Vector2) -> Dictionary:
 	var wp := screen_to_world(p)
 	var best: Dictionary = {}
 	var by := -1e9
-	for w in walkers + ([npc] if not npc.is_empty() else []):
+	for w in walkers + ([npc] if not npc.is_empty() else []) + ([npc2] if not npc2.is_empty() else []):
 		var s: Sprite2D = w["sprite"]
 		if is_instance_valid(s) and Rect2(s.position.x - 14, s.position.y - 42, 28, 46).has_point(wp) and s.position.y > by:
 			by = s.position.y; best = w
@@ -3347,8 +3357,9 @@ func _put_down() -> void:
 		w["x"] = f.x; w["y"] = f.y
 	Snd.play("drop")
 	var now := Time.get_ticks_msec() / 1000.0
-	if is_same(w, npc):
-		Game.npc_home = Vector2(w["x"], w["y"])
+	if is_same(w, npc) or is_same(w, npc2):
+		if is_same(w, npc): Game.npc_home = Vector2(w["x"], w["y"])
+		else: Game.prof_home = Vector2(w["x"], w["y"])
 		w["tx"] = -1.0; w["wait"] = 4.0; w["mode"] = "wave"
 		return
 	w["path"] = []
@@ -3510,9 +3521,10 @@ func _tap(p: Vector2) -> void:
 			if not mb.is_empty():
 				hud.on_building_tap(mb)
 				return
-	# 오로라를 누르면 퀘스트 목록
-	if not npc.is_empty():
-		var np_: Vector2 = npc["sprite"].position
+	# 오로라·교수를 누르면 퀘스트 목록
+	for nn in [npc, npc2]:
+		if nn.is_empty(): continue
+		var np_: Vector2 = nn["sprite"].position
 		if Rect2(np_.x - 16, np_.y - 42, 32, 44).has_point(wp):
 			Snd.play("click", -6.0)
 			hud.quest_book()

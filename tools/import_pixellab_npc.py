@@ -54,9 +54,9 @@ def save(im, rel):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     im.save(p)
 
-def last_folder(who):
+def last_folder(who, pre='a'):
     j = json.load(open(os.path.join(ROOT, 'pixellab', 'job.json')))
-    names = sorted(n for n in os.listdir(OUT) if n.startswith(f'a_{who}_'))
+    names = sorted(n for n in os.listdir(OUT) if n.startswith(f'{pre}_{who}_'))
     # 동작은 캐릭터에 쌓이므로 동작이 가장 많이 든 폴더가 전부 가짐
     return max(names, key=lambda n: len(json.load(open(os.path.join(OUT, n, 'info.json')))['animations']))
 
@@ -68,7 +68,7 @@ WORK = {  # 게임 동작 이름: 픽셀랩 동작 설명에 들어 있는 낱�
 
 def villagers():
     for idx, who in enumerate(['m1', 'm2', 'f1', 'f2']):
-        a = load_anims(last_folder(who))
+        a = load_anims(last_folder(who, 'b'))
         fm = Framer(find(a, 'standing still', 'south-east')[0], 0.825)
         for dn, suf in (('south-east', ''), ('north-east', '_b')):
             for n, im in enumerate(find(a, 'standing still', dn)):
@@ -97,23 +97,25 @@ def rooster():
                 save(fm.cut(im), f'pets/rooster_{key}{n}{suf}')
     print('rooster')
 
-def aurora():
-    a = load_anims(last_folder('aurora'))
-    fm = Framer(find(a, 'standing still', 'south-east')[0], 0.95)
-    se = lambda w: find(a, w, 'south-east')
-    for n, im in enumerate(se('standing still')):
-        save(fm.cut(im), f'npc/aurora_idle_{n}')
-    for n, im in enumerate(se('walking')):
-        save(fm.cut(im), f'npc/aurora_walk_side_{n}')
-        save(fm.cut(im), f'npc/aurora_walk_front_{n}')
-    for n, im in enumerate(find(a, 'walking', 'north-east')):
-        save(fm.cut(im), f'npc/aurora_walk_back_{n}')
-    for n, im in enumerate(se('waving')[1:]):
-        save(fm.cut(im), f'npc/aurora_wave_{n}')
-    for n, im in enumerate(se('talking')[1:]):
-        save(fm.cut(im), f'npc/aurora_work_{n}')
-    save(fm.cut(se('standing still')[0]), 'npc/aurora_front_0')
-    print('aurora')
+def people2():
+    # 오로라·교수: 서기·걷기·손 흔들기(wave)·이야기(work)
+    for who in ('aurora', 'professor'):
+        a = load_anims(last_folder(who, 'b'))
+        fm = Framer(find(a, 'standing still', 'south-east')[0], 0.95)
+        se = lambda w: find(a, w, 'south-east')
+        for n, im in enumerate(se('standing still')):
+            save(fm.cut(im), f'npc/{who}_idle_{n}')
+        for n, im in enumerate(se('walking')):
+            save(fm.cut(im), f'npc/{who}_walk_side_{n}')
+            save(fm.cut(im), f'npc/{who}_walk_front_{n}')
+        for n, im in enumerate(find(a, 'walking', 'north-east')):
+            save(fm.cut(im), f'npc/{who}_walk_back_{n}')
+        for n, im in enumerate(se('waving hello|talking')[1:]):
+            save(fm.cut(im), f'npc/{who}_wave_{n}')
+        for n, im in enumerate(se('talking')[1:]):
+            save(fm.cut(im), f'npc/{who}_work_{n}')
+        save(fm.cut(se('standing still')[0]), f'npc/{who}_front_0')
+        print(who)
 
 def murlod():
     a = load_anims(last_folder('murlod'))
@@ -127,4 +129,4 @@ def murlod():
     print('murlod')
 
 if __name__ == '__main__':
-    villagers(); rooster(); aurora(); murlod()
+    villagers(); people2()      # 닭·머로드는 그대로: rooster(); murlod()

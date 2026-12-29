@@ -46,3 +46,4 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 [7장] 비행선 선착장(buildings/zeppelin_harbor_1·2, snow 포함), 비행선(deco/airship), 머로드 얼음집(obstacles/igloo), 송이 얼굴(faces/child), 물건(items/find_sled·pot): PixelLab. 밑그림 tools/iso_guide/story.py, 넣기 tools/import_ch7.py → import_snow.py
 [8장] 얼음에 갇힌 배(obstacles/ice_ship), 털북숭이(obstacles/yeti_*), 물건(receiver·newspaper·cabin_key·warm_stone·logbook·note): PixelLab. 넣기 tools/import_ch8.py
 [9장] 대리석 채굴장 1~4, 극장 2~4, 선착장 3(모두 눈 버전 포함), 하얀 돌더미(obstacles/marble_rock_1·2), 하얀 스톤헨지(obstacles/stonehenge2), 대리석 아이콘(ui/icon_marble), 물건(pickaxe·little_idol): PixelLab. 밑그림 tools/iso_guide/story.py, 넣기 tools/import_ch9.py → import_snow.py
+[10·11장] 우상(idol_broken·mended·awake), 천막, 무너진 바위, 잎새호, 우상의 눈·푸른 결정, 아빠·엄마 얼굴: PixelLab. 밑그림 tools/iso_guide/story.py, 주문 tools/story_job.py, 넣기 tools/import_ch10.py·import_faces.py

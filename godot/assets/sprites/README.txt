@@ -48,3 +48,4 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 [9장] 대리석 채굴장 1~4, 극장 2~4, 선착장 3(모두 눈 버전 포함), 하얀 돌더미(obstacles/marble_rock_1·2), 하얀 스톤헨지(obstacles/stonehenge2), 대리석 아이콘(ui/icon_marble), 물건(pickaxe·little_idol): PixelLab. 밑그림 tools/iso_guide/story.py, 넣기 tools/import_ch9.py → import_snow.py
 [10·11장] 우상(idol_broken·mended·awake), 천막, 무너진 바위, 잎새호, 우상의 눈·푸른 결정, 아빠·엄마 얼굴: PixelLab. 밑그림 tools/iso_guide/story.py, 주문 tools/story_job.py, 넣기 tools/import_ch10.py·import_faces.py
 [소비 아이템] items/hourglass·food_pack·wood_pack·stone_pack·feast_drum·gift: PixelLab. 주문 tools/story_job.py, 넣기 tools/import_items.py
+[안개 해안] sprites2d/shore 땅·야자나무·붉은 바위: PixelLab. 주문 tools/shore_job.py, 넣기 tools/import_shore.py → pack_ground.py, 지도 tools/make_island3.py → godot_bake.py shore

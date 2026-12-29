@@ -10,4 +10,8 @@ for n in('sand','grass','flower','forest','rock','path'):      # 이어 붙일 �
     z=nd.gaussian_filter(np.random.default_rng(1).normal(size=(k,k)),3,mode='wrap');m=e<9+z/z.std()*3;a[m]=b[m];Image.fromarray(np.clip(a,0,255).astype('uint8')).save(D+n+'.png')
 Image.open('godot/assets/sprites2d/terrain/water.png').convert('RGB').crop((0,0,400,400)).save(D+'water.png')
 def crop(a): a=a.convert('RGBA');return a.crop(a.getchannel('A').point(lambda v:255*(v>30)).getbbox())
-for n in [f'tree_{i}' for i in range(1,8)]+['big_tree','apple_tree','bush','stump','stone','big_stone','huge_stone']+[f'boulder_{i}' for i in range(1,7)]+[f'crag_{i}' for i in range(1,5)]: crop(src(n)).save(D+n+'.png')
+for n in [f'tree_{i}' for i in range(1,8)]+['big_tree','apple_tree','bush','stump','stone','big_stone','huge_stone']+[f'boulder_{i}' for i in range(1,7)]+[f'crag_{i}' for i in range(1,5)]:
+    a=src(n)
+    if n=='tree_5':      # 발밑 풀밭 동그라미만 지움
+        q=np.array(a.convert('RGBA'));h=q.shape[0];R,Gc=q[...,0].astype(int),q[...,1].astype(int);y=np.mgrid[:h,:q.shape[1]][0];q[(y>h*.72)&(Gc>R+6)]=0;a=Image.fromarray(q)
+    crop(a).save(D+n+'.png')

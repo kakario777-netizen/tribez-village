@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 S='godot/assets/sprites2d/';C=(384,570);G=768
 def src(n):      # 새로 다시 뽑은 것(y6_)이 있으면 그것
-    PICK={'hotel_4':'y8b_','guardian_4':'y8_'}
+    PICK={'road3':'y9_','hotel_4':'y8b_','guardian_4':'y8_'}
     for v in([PICK[n]] if n in PICK else['y7_','y6_','y5_']):
         f=sorted(glob.glob(f'pixellab/out/{v}{n}/*.png'))
         if f: return Image.open(f[-1]).convert('RGBA')

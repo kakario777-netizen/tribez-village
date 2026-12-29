@@ -1389,7 +1389,6 @@ func _build_mist() -> void:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/mist.gdshader")
 	m.set_shader_parameter("land", fog_mat.get_shader_parameter("land"))
-	m.set_shader_parameter("noise", load(_bake("noise")))
 	for k in ["map_n", "ox", "oy"]:
 		m.set_shader_parameter(k, fog_mat.get_shader_parameter(k))
 	m.set_shader_parameter("power", 0.55 if "m_seal" in Game.done_quests else 1.0)

@@ -81,7 +81,7 @@ open(f'{D}/map_shore.txt', 'w').write('\n'.join(''.join(q) for q in G) + '\n')
 sx, sy = mx - 14, my - 14
 used = set(); OB = []
 def block(X, Y, w, hh): used.update((X + i, Y + j) for i in range(w) for j in range(hh))
-B = [['main', mx, my, 1], ['warehouse', mx - 6, my + 1, 1], ['hut', mx + 6, my + 1, 1]]
+B = [['main', mx, my, 4], ['warehouse', mx - 6, my + 1, 3], ['hut', mx + 6, my + 1, 1]]
 for (_, X, Y, _l), s in zip(B, (4, 3, 2)): block(X - 1, Y - 1, s + 2, s + 2)
 SZ = {o['id']: o.get('size', [1, 1]) for o in json.load(open(f'{D}/obstacles.json'))['list']}
 block(sx, sy + 25, 5, 5)
@@ -101,7 +101,7 @@ far = lambda X, Y: max(abs(X - mx - 1), abs(Y - my - 3)) > 8
 cand.sort(key=lambda q: abs(q[0] - q[1] - 17) + abs(q[0] + q[1] - 129)); put('leaf_ship', 1, on='~')
 for t, c, f, g in (('huge_stone', 1, far, 1), ('big_tree', 1, far, 1), ('big_stone', 3, far, 0), ('stone', 8, None, 0), ('tree', 20, far, 0), ('apple_tree', 4, far, 0), ('berry_bush', 4, None, 0), ('bush', 9, None, 0), ('stump', 3, None, 0), ('chest', 1, far, 0)):
     rnd.shuffle(cand); put(t, c, f or (lambda X, Y: True), g)
-json.dump({'_note': 'make_island3.py', 'spots': SPOT, 'extra': [], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_shore.json', 'w'), ensure_ascii=False, indent=0)
+json.dump({'_note': 'make_island3.py', 'spots': SPOT, 'extra': [[f'sand_ruin_{i}', *SPOT[k][:2], 6100000 + i] for i, k in ((1, 'ruin_house1'), (2, 'ruin_house2'), (3, 'ruin_school'), (4, 'ruin_pig'))], 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_shore.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'_note': '안개 해안 영토 (새로 설계)', 'startArea': [sx, sy, sx + 28, sy + 31], 'startFrame': START, 'territories': [
     {'id': f'm{i}', 'no': i, 'name': n, 'size': f'{(a[2]-a[0])//2}x{(a[3]-a[1])//2}', 'gold': g, 'workers': w, 'time': t, 'area': a, 'est': True} for i, n, a, g, w, t in TERR]},
     open(f'{D}/territories_shore.json', 'w'), ensure_ascii=False, indent=1)

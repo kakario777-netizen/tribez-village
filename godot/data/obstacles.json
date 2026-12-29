@@ -924,6 +924,216 @@
    "persistent": true,
    "regrow": "0:30",
    "implemented": true
+  },
+  {
+   "id": "sand_ruin_1",
+   "name": "묻힌 둥근 지붕",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "파내기",
+   "time": "4:00:00",
+   "cost": {
+    "food": 300,
+    "wood": 300,
+    "gold": 8000
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 1500
+   },
+   "anchor": "bottom",
+   "needQuest": "m_dome",
+   "becomes": "sand_house_1",
+   "note": "모래에 묻혀 지붕만 보여요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_house_1",
+   "name": "둥근 지붕 집",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "인사하기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "gold": 300,
+    "xp": 60
+   },
+   "persistent": true,
+   "regrow": "1:00:00",
+   "anchor": "bottom",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_ruin_2",
+   "name": "묻힌 계단 지붕",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "파내기",
+   "time": "6:00:00",
+   "cost": {
+    "food": 400,
+    "wood": 400,
+    "gold": 12000
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 2000
+   },
+   "anchor": "bottom",
+   "needQuest": "m_steps",
+   "becomes": "sand_house_2",
+   "note": "모래에 묻혀 지붕만 보여요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_house_2",
+   "name": "계단 지붕 집",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "인사하기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "gold": 400,
+    "xp": 80
+   },
+   "persistent": true,
+   "regrow": "1:00:00",
+   "anchor": "bottom",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_ruin_3",
+   "name": "묻힌 종탑",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "파내기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 500,
+    "wood": 500,
+    "gold": 18000
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 2500
+   },
+   "anchor": "bottom",
+   "needQuest": "m_class",
+   "becomes": "sand_house_3",
+   "note": "모래 위로 종탑 끝이 보여요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_house_3",
+   "name": "모래마을 학교",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "수업 듣기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "xp": 250
+   },
+   "persistent": true,
+   "regrow": "1:00:00",
+   "anchor": "bottom",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_ruin_4",
+   "name": "묻힌 외양간",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "파내기",
+   "time": "6:00:00",
+   "cost": {
+    "food": 400,
+    "wood": 600,
+    "gold": 10000
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 2000
+   },
+   "anchor": "bottom",
+   "needQuest": "m_barn",
+   "becomes": "sand_house_4",
+   "note": "모래에 묻혀 지붕만 보여요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sand_house_4",
+   "name": "호랑이 외양간",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "쓰다듬기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "food": 60,
+    "xp": 80
+   },
+   "persistent": true,
+   "regrow": "1:00:00",
+   "anchor": "bottom",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "tiger",
+   "name": "줄무늬 도둑",
+   "emoji": "",
+   "size": [
+    1,
+    1
+   ],
+   "action": "쫓아내기",
+   "time": "0:40",
+   "cost": {},
+   "workers": 2,
+   "reward": {
+    "gold": 200,
+    "xp": 100
+   },
+   "est": true,
+   "implemented": true
   }
  ]
 }

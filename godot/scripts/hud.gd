@@ -1487,6 +1487,7 @@ func building_dialog(b: Dictionary) -> void:
 
 ## 비행선 선착장: 자원과 양을 고르고 보냄. 떠 있는 비행선은 남은 시간 표시
 var _ship_res := "food"
+var _ship_to := ""
 var _ship_n := 200
 
 
@@ -1498,6 +1499,16 @@ func _harbor_panel(body: VBoxContainer, b: Dictionary) -> void:
 		body.add_child(nl)
 		return
 	var to: Dictionary = dest[0]
+	for e in dest:
+		if str(e["id"]) == _ship_to: to = e
+	if dest.size() > 1:      # 섬이 셋부터는 어디로 보낼지 고름
+		var dr := K.hbox(12)
+		dr.alignment = BoxContainer.ALIGNMENT_CENTER
+		for e in dest:
+			var db := K.button(str(e["name"]), "teal" if e == to else "gray", 21, func(): _ship_to = str(e["id"]); building_dialog(b))
+			db.custom_minimum_size = Vector2(200, 48)
+			dr.add_child(db)
+		body.add_child(dr)
 	var ships := K.hbox(30)
 	ships.alignment = BoxContainer.ALIGNMENT_CENTER
 	for i in Game.free_ships(b):
@@ -1884,9 +1895,12 @@ func _find(s: Dictionary) -> void:
 				if str(sh["to"]) == Data.island:
 					show_msg("비행선이 오는 중이에요 (%s)" % Data.fmt_time(maxf(1.0, float(sh["at"]) - Game.clock)))
 					return
-			show_msg("%s 선착장에서 보내야 해요" % str(Data.island_info("marble_fjord" if Data.island == Data.HOME else Data.HOME)["name"]))
+			var fr: String = str(s.get("fromIsland", "marble_fjord" if Data.island == Data.HOME else Data.HOME))
+			show_msg("%s 선착장에서 보내야 해요" % str(Data.island_info(fr)["name"]))
 			return
 		"send":
+			if s.has("to"): _ship_to = str(s["to"])
+			if Data.island != Data.HOME or s.has("to"): _ship_res = str(s["target"])
 			tgt = "zeppelin_harbor"
 			list = _find_b(tgt, func(_b): return true)
 		"build":

@@ -52,6 +52,14 @@
     "wood": 300,
     "stone": 300,
     "lumber": 300
+   },
+   "reqMain": {
+    "pig_farm": 1,
+    "cozy_house": 2,
+    "bathhouse": 2,
+    "lumber_mill": 2,
+    "zeppelin_harbor": 3,
+    "stone_mill": 3
    }
   },
   {

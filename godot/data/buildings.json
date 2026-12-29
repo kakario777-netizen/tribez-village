@@ -2314,6 +2314,115 @@
   ]
  },
  {
+  "id": "cottage",
+  "name": "시골집",
+  "nameEn": "Cottage",
+  "emoji": "",
+  "category": "house",
+  "size": [
+   3,
+   3
+  ],
+  "max": 3,
+  "reqLevel": 18,
+  "reqMain": 5,
+  "reqQuest": "m_guest",
+  "implemented": true,
+  "buildable": true,
+  "color": "#E8C040",
+  "note": "주민 2명. 1레벨 비용·시간과 세금은 원작 수치, 2~4레벨 비용은 추정",
+  "est": true,
+  "levels": [
+   {
+    "time": "6:00:00",
+    "cost": {
+     "food": 300,
+     "cut_stone": 100,
+     "gold": 600
+    },
+    "workers": 3,
+    "reward": {
+     "gold": 120,
+     "xp": 400
+    },
+    "speedUp": 8,
+    "villagers": 2
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 250,
+     "lumber": 60,
+     "gold": 500
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 80,
+     "xp": 300
+    },
+    "speedUp": 8
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 300,
+     "lumber": 80,
+     "gold": 800
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 80,
+     "xp": 300
+    },
+    "speedUp": 8
+   },
+   {
+    "time": "4:00:00",
+    "cost": {
+     "food": 350,
+     "lumber": 100,
+     "gold": 1200
+    },
+    "workers": 2,
+    "reward": {
+     "gold": 80,
+     "xp": 300
+    },
+    "speedUp": 8
+   }
+  ],
+  "tax": [
+   {
+    "time": "2:00:00",
+    "reward": {
+     "gold": 70,
+     "xp": 40
+    }
+   },
+   {
+    "time": "2:00:00",
+    "reward": {
+     "gold": 120,
+     "xp": 60
+    }
+   },
+   {
+    "time": "2:00:00",
+    "reward": {
+     "gold": 200,
+     "xp": 80
+    }
+   },
+   {
+    "time": "2:00:00",
+    "reward": {
+     "gold": 300,
+     "xp": 100
+    }
+   }
+  ]
+ },
+ {
   "id": "school",
   "name": "학교",
   "nameEn": "School",

@@ -5850,6 +5850,801 @@
      "가 봐요. 이번엔 다 같이요!"
     ]
    ]
+  },
+  {
+   "id": "m_fog",
+   "chapter": "12장 · 안개 속으로",
+   "title": "안개 너머",
+   "after": [
+    "s_home"
+   ],
+   "island": "mystery_shore",
+   "giver": "aurora",
+   "desc": "발밑이 뜨거워요! 짐부터 내리게 자리를 치워 볼까요?",
+   "talk": [
+    [
+     "father",
+     "앞이 하나도 안 보이는구나. 다들 꼭 붙잡아라!"
+    ],
+    [
+     "aurora",
+     "저기요! 안개 사이로 모래밭이 보여요!"
+    ],
+    [
+     "professor",
+     "지도에 없는 섬이야. 심장이 막 뛰는데?"
+    ]
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "bush",
+     "count": 2,
+     "text": "선인장 2개 치우기"
+    },
+    {
+     "type": "clear",
+     "target": "stone",
+     "count": 2,
+     "text": "작은 돌 2개 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 2000
+   },
+   "talkDone": [
+    [
+     "child",
+     "우아, 모래가 끝도 없어요. 눈보다 따끈따끈해!"
+    ],
+    [
+     "father",
+     "뱃길이 이상하구나. 우리가 들어온 자리가 안개로 막혔어."
+    ]
+   ]
+  },
+  {
+   "id": "m_shade",
+   "title": "그늘이 필요해",
+   "after": [
+    "m_fog"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "햇볕이 너무 세구나. 다 같이 쉴 그늘부터 만들자.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "hut",
+     "count": 2,
+     "text": "오두막 2채 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 2500
+   },
+   "talkDone": [
+    [
+     "mother",
+     "이제 좀 살겠네. 다들 물부터 마시렴."
+    ],
+    [
+     "child",
+     "안이 시원해요! 밖에 나가기 싫다."
+    ]
+   ]
+  },
+  {
+   "id": "m_wood",
+   "title": "야자나무 장작",
+   "after": [
+    "m_fog"
+   ],
+   "island": "mystery_shore",
+   "giver": "jamboa",
+   "desc": "낮엔 찜통인데 밤엔 덜덜 떨린다며? 장작이나 넉넉히 해 두게!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "tree",
+     "count": 5,
+     "text": "나무 5그루 베기"
+    }
+   ],
+   "reward": {
+    "gold": 1500,
+    "xp": 2500
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "야자열매도 주웠다고? 그건 나 좀 보내 주게!"
+    ],
+    [
+     "aurora",
+     "잠보아 아저씨는 멀리 있어도 배가 고픈가 봐요."
+    ]
+   ]
+  },
+  {
+   "id": "m_field",
+   "title": "모래에서 자라는 것",
+   "after": [
+    "m_shade"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "모래 밑에 축축한 흙이 있어. 여기라면 싹이 날 거야.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "patch",
+     "count": 1,
+     "text": "텃밭 1개 만들기"
+    },
+    {
+     "type": "dealdone",
+     "target": "patch",
+     "count": 2,
+     "text": "작물 2번 거두기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "정말 자랐어요! 엄마 말이 맞았네요."
+    ],
+    [
+     "professor",
+     "신기한걸. 비도 안 오는데 흙이 젖어 있어. 안개를 마시나?"
+    ]
+   ]
+  },
+  {
+   "id": "m_tracks",
+   "title": "모래 위의 발자국",
+   "after": [
+    "m_shade"
+   ],
+   "island": "mystery_shore",
+   "giver": "child",
+   "desc": "자고 일어났더니 집 앞에 이만한 발자국이 있어요!",
+   "steps": [
+    {
+     "type": "find",
+     "target": "paw_print",
+     "count": 3,
+     "text": "발자국 3개 찾기",
+     "from": "clear:bush|clear:stone|clear:tree",
+     "chance": 0.5
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "발가락이 넷에 이 크기면… 고양이네. 아주 큰 고양이."
+    ],
+    [
+     "child",
+     "얼마나 큰데요? 저만큼요?"
+    ],
+    [
+     "professor",
+     "너를 태우고 다닐 만큼."
+    ]
+   ]
+  },
+  {
+   "id": "m_torch",
+   "title": "밤을 지키는 불",
+   "after": [
+    "m_tracks"
+   ],
+   "island": "mystery_shore",
+   "giver": "singer",
+   "desc": "불을 켜 두면 가까이 안 온대요. 노래도 크게 부를게요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "torch",
+     "count": 3,
+     "text": "횃불 3개 세우기"
+    }
+   ],
+   "reward": {
+    "gold": 2000,
+    "xp": 3000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "어젯밤엔 안 왔어요. 그런데 멀리서 딸랑딸랑 소리가 났어요."
+    ],
+    [
+     "aurora",
+     "딸랑딸랑? 그건 짐승 소리가 아닌데…"
+    ]
+   ]
+  },
+  {
+   "id": "m_pig",
+   "title": "돼지가 줄었어요",
+   "after": [
+    "m_field"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "돼지 우리를 지어야겠다. 울타리는 높게 치고.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "pig_farm",
+     "count": 1,
+     "text": "돼지 농장 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 3000,
+    "xp": 3500
+   },
+   "talkDone": [
+    [
+     "child",
+     "큰일 났어요! 여물통이 싹 비었어요. 돼지는 다 있는데!"
+    ],
+    [
+     "professor",
+     "돼지는 두고 여물만 먹었다고? 별난 호랑이네."
+    ]
+   ]
+  },
+  {
+   "id": "m_grove",
+   "title": "풀숲의 줄무늬",
+   "after": [
+    "m_torch",
+    "m_pig"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "발자국이 동쪽 풀숲으로 이어져. 물웅덩이도 있나 봐.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "m1",
+     "count": 1,
+     "text": "호랑이 풀숲 열기"
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 4000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "방금 풀이 움직였어요. 줄무늬가 지나갔어요!"
+    ],
+    [
+     "professor",
+     "쉿. 뛰지 말고 천천히 물러나."
+    ]
+   ]
+  },
+  {
+   "id": "m_tiger",
+   "title": "줄무늬 도둑",
+   "after": [
+    "m_grove"
+   ],
+   "island": "mystery_shore",
+   "giver": "child",
+   "desc": "또 왔어요! 여물 도둑이에요. 얼른 쫓아 주세요!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "tiger",
+     "count": 3,
+     "text": "줄무늬 도둑 3번 쫓아내기"
+    },
+    {
+     "type": "find",
+     "target": "old_bell",
+     "count": 1,
+     "text": "도둑이 떨어뜨린 것 찾기",
+     "from": "clear:tiger",
+     "chance": 0.6
+    }
+   ],
+   "reward": {
+    "gold": 6000,
+    "xp": 6000
+   },
+   "talkDone": [
+    [
+     "child",
+     "목걸이예요! 방울이 달렸어요."
+    ],
+    [
+     "aurora",
+     "누가 키우던 아이였나 봐요. 딸랑딸랑이 이 소리였어요."
+    ]
+   ]
+  },
+  {
+   "id": "m_name",
+   "title": "방울에 새긴 글자",
+   "after": [
+    "m_tiger"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "글자가 모래에 닳았어. 조용한 데서 천천히 읽어 볼게.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "house",
+     "count": 1,
+     "text": "집 1채 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 6000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "읽었다! \"모래마을 학교\"… 이 섬에 마을이 있었어."
+    ],
+    [
+     "mother",
+     "그럼 그 사람들은 다 어디로 갔을까?"
+    ],
+    [
+     "aurora",
+     "서쪽 모래언덕에 뾰족한 게 보여요. 지붕 같아요!"
+    ]
+   ]
+  },
+  {
+   "id": "m_buried",
+   "chapter": "13장 · 모래에 묻힌 마을",
+   "title": "모래에 묻힌 지붕",
+   "after": [
+    "m_name"
+   ],
+   "island": "mystery_shore",
+   "giver": "aurora",
+   "desc": "저건 바위가 아니에요. 지붕이에요! 가 봐요.",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "m2",
+     "count": 1,
+     "text": "모래에 묻힌 마을 열기"
+    }
+   ],
+   "reward": {
+    "gold": 6000,
+    "xp": 5000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "집이 넷이나 돼. 마을이 통째로 묻혔어."
+    ],
+    [
+     "father",
+     "이만한 모래가 하룻밤에 쌓이진 않았을 게다."
+    ]
+   ]
+  },
+  {
+   "id": "m_shovel",
+   "title": "모래에는 삽",
+   "after": [
+    "m_buried"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "맨손으로는 어림없다. 마을 사람들이 쓰던 삽이 있을 거야.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "shovel",
+     "count": 3,
+     "text": "돌 밑에서 모래 삽 3개 찾기",
+     "from": "clear:stone|clear:big_stone|clear:stump",
+     "chance": 0.7
+    }
+   ],
+   "reward": {
+    "gold": 5000,
+    "xp": 5000
+   },
+   "talkDone": [
+    [
+     "father",
+     "자루가 아직 튼튼하구나. 자, 하나씩 들어라!"
+    ],
+    [
+     "child",
+     "저는 두 개 들래요!"
+    ]
+   ]
+  },
+  {
+   "id": "m_dome",
+   "title": "파란 지붕 집",
+   "after": [
+    "m_shovel"
+   ],
+   "island": "mystery_shore",
+   "giver": "aurora",
+   "desc": "제일 반짝이는 파란 지붕부터 파 봐요.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "sand_ruin_1",
+     "count": 1,
+     "text": "묻힌 둥근 지붕 파내기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 6000
+   },
+   "talkDone": [
+    [
+     "mother",
+     "그릇이 상 위에 그대로 있어. 급히 떠난 거야."
+    ],
+    [
+     "professor",
+     "문은 안에서 잠겨 있지 않았어. 무서워서 도망친 건 아니네."
+    ]
+   ]
+  },
+  {
+   "id": "m_steps",
+   "title": "계단 지붕 집",
+   "after": [
+    "m_dome"
+   ],
+   "island": "mystery_shore",
+   "giver": "singer",
+   "desc": "옆집도 파요! 지붕에 말리던 과일이 아직 있어요.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "sand_ruin_2",
+     "count": 1,
+     "text": "묻힌 계단 지붕 파내기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 6000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "벽에 악보가 있어요. 방울 소리에 맞춰 부르는 노래예요."
+    ],
+    [
+     "aurora",
+     "호랑이를 부르는 노래였나 봐요."
+    ]
+   ]
+  },
+  {
+   "id": "m_class",
+   "title": "종탑 아래 학교",
+   "after": [
+    "m_dome"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "종탑이라면 학교야. 방울에 적힌 바로 그 학교.",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "sand_ruin_3",
+     "count": 1,
+     "text": "묻힌 종탑 파내기"
+    }
+   ],
+   "reward": {
+    "gold": 12000,
+    "xp": 9000
+   },
+   "talkDone": [
+    [
+     "child",
+     "진짜 종이에요! 쳐 봐도 돼요?"
+    ],
+    [
+     "aurora",
+     "뎅… 소리가 온 섬에 퍼져요."
+    ],
+    [
+     "professor",
+     "교실이 그대로 남아 있어. 칠판에 뭔가 적혀 있는데?"
+    ]
+   ]
+  },
+  {
+   "id": "m_chalk",
+   "title": "칠판에 남은 그림",
+   "after": [
+    "m_class"
+   ],
+   "island": "mystery_shore",
+   "giver": "professor",
+   "desc": "칠판이 조각났어. 학교를 둘러보며 조각을 모아 줄래?",
+   "steps": [
+    {
+     "type": "find",
+     "target": "slate",
+     "count": 3,
+     "text": "학교에서 칠판 조각 3개 찾기",
+     "from": "gather:sand_house_3",
+     "chance": 0.9
+    }
+   ],
+   "reward": {
+    "gold": 6000,
+    "xp": 6000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "구름이 바닷물을 마시는 그림이야. 밑에 글도 있어."
+    ],
+    [
+     "aurora",
+     "\"안개가 물을 다 마시면, 우리는 물을 찾아 떠난다.\""
+    ],
+    [
+     "mother",
+     "그래서 마을이 비었구나…"
+    ]
+   ]
+  },
+  {
+   "id": "h_desk",
+   "title": "책상 배달",
+   "after": [
+    "m_chalk"
+   ],
+   "island": "ancients",
+   "giver": "jamboa",
+   "desc": "학교를 다시 연다고? 책상 나무는 우리 섬 게 최고지!",
+   "steps": [
+    {
+     "type": "send",
+     "target": "lumber",
+     "count": 200,
+     "text": "안개 해안에 목재 200개 보내기",
+     "to": "mystery_shore"
+    }
+   ],
+   "reward": {
+    "gold": 6000,
+    "xp": 5000
+   },
+   "talkDone": [
+    [
+     "jamboa",
+     "내가 다니던 학교에도 이런 책상이 있었지. 낙서는 안 했네!"
+    ],
+    [
+     "shaman",
+     "자네 이름이 새겨진 책상을 내가 봤는데 말이야."
+    ]
+   ]
+  },
+  {
+   "id": "m_desk",
+   "title": "다시 여는 학교",
+   "after": [
+    "h_desk"
+   ],
+   "island": "mystery_shore",
+   "giver": "child",
+   "desc": "책상이 왔어요? 저 맨 앞에 앉을래요!",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "lumber",
+     "count": 200,
+     "text": "1섬에서 온 목재 200개 받기"
+    },
+    {
+     "type": "gather",
+     "target": "sand_house_3",
+     "count": 1,
+     "text": "첫 수업 듣기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 8000
+   },
+   "talkDone": [
+    [
+     "professor",
+     "자, 첫 수업은 안개야. 왜 안 걷히는지 다 같이 알아보자."
+    ],
+    [
+     "child",
+     "선생님, 창밖에 줄무늬 학생이 와 있어요."
+    ]
+   ]
+  },
+  {
+   "id": "m_barn",
+   "title": "줄무늬 학생의 집",
+   "after": [
+    "m_desk",
+    "m_steps"
+   ],
+   "island": "mystery_shore",
+   "giver": "child",
+   "desc": "학교 옆 둥근 집, 저 애 집 아닐까요? 파 줘요, 네?",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "sand_ruin_4",
+     "count": 1,
+     "text": "묻힌 외양간 파내기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 8000
+   },
+   "talkDone": [
+    [
+     "child",
+     "벽에 할퀸 자국이랑 이름이 있어요. \"콩이\"래요!"
+    ],
+    [
+     "mother",
+     "이름까지 있었구나. 여태 혼자 집을 지킨 거야."
+    ]
+   ]
+  },
+  {
+   "id": "m_cat",
+   "title": "콩이야, 밥 먹자",
+   "after": [
+    "m_barn"
+   ],
+   "island": "mystery_shore",
+   "giver": "mother",
+   "desc": "배가 고파서 여물이라도 먹은 거야. 따뜻하게 차려 주자.",
+   "steps": [
+    {
+     "type": "dealdone",
+     "target": "pig_farm",
+     "count": 3,
+     "text": "돼지 농장에서 3번 받기"
+    },
+    {
+     "type": "gather",
+     "target": "sand_house_4",
+     "count": 1,
+     "text": "외양간에 밥 갖다 놓기"
+    }
+   ],
+   "reward": {
+    "gold": 8000,
+    "xp": 9000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "방울 노래를 부를게요. 콩이야, 콩이야…"
+    ],
+    [
+     "child",
+     "왔어요! 제 손을 핥아요. 까끌까끌해!"
+    ],
+    [
+     "aurora",
+     "목걸이도 다시 걸어 줬어요. 이제 혼자가 아니야."
+    ]
+   ]
+  },
+  {
+   "id": "m_hall",
+   "title": "마을이 살아나요",
+   "after": [
+    "m_barn"
+   ],
+   "island": "mystery_shore",
+   "giver": "father",
+   "desc": "사람 사는 냄새가 나는구나. 본관도 번듯하게 키우자.",
+   "steps": [
+    {
+     "type": "upgrade",
+     "target": "main",
+     "count": 1,
+     "text": "본관을 5레벨로 올리기",
+     "level": 5
+    }
+   ],
+   "reward": {
+    "gold": 10000,
+    "xp": 10000
+   },
+   "talkDone": [
+    [
+     "father",
+     "이만하면 어디서든 보이겠어."
+    ],
+    [
+     "professor",
+     "그러게요. 누가 벌써 보고 온 것 같은데요?"
+    ]
+   ]
+  },
+  {
+   "id": "m_guest",
+   "title": "조롱박 집의 손님",
+   "after": [
+    "m_cat",
+    "m_hall"
+   ],
+   "island": "mystery_shore",
+   "giver": "aurora",
+   "desc": "안개 속에 누가 서 있어요. 쉬어 갈 집을 지어 줘요!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "cottage",
+     "count": 1,
+     "text": "시골집 1채 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 12000,
+    "xp": 12000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "허허, 이거 참! 망한 마을에 불이 켜졌길래 귀신인 줄 알았지."
+    ],
+    [
+     "aurora",
+     "이 마을에 살던 분이세요?"
+    ],
+    [
+     "merchant",
+     "마지막까지 남은 장사꾼, 고비라고 하오. 물 빼고 다 팔지."
+    ],
+    [
+     "professor",
+     "그럼 안개가 어디서 오는지도 아세요?"
+    ],
+    [
+     "merchant",
+     "알다마다. 하지만 그건… 공짜가 아니지!"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -5888,14 +6683,38 @@
   "mother": {
    "name": "엄마",
    "emoji": "🍃"
+  },
+  "merchant": {
+   "name": "고비",
+   "emoji": "🐪"
   }
  },
  "items": {
-  "hourglass": {"name": "모래시계", "use": true, "desc": "이 섬에서 하고 있는 일을 모두 1시간 앞당겨요"},
-  "food_pack": {"name": "음식 바구니", "use": true, "desc": "음식을 창고의 4분의 1만큼 채워요"},
-  "wood_pack": {"name": "나무 꾸러미", "use": true, "desc": "나무를 창고의 4분의 1만큼 채워요"},
-  "stone_pack": {"name": "돌 상자", "use": true, "desc": "돌을 창고의 4분의 1만큼 채워요"},
-  "feast_drum": {"name": "잔치 북", "use": true, "desc": "4시간 동안 세금과 거래에서 금화를 절반 더 받아요"},
+  "hourglass": {
+   "name": "모래시계",
+   "use": true,
+   "desc": "이 섬에서 하고 있는 일을 모두 1시간 앞당겨요"
+  },
+  "food_pack": {
+   "name": "음식 바구니",
+   "use": true,
+   "desc": "음식을 창고의 4분의 1만큼 채워요"
+  },
+  "wood_pack": {
+   "name": "나무 꾸러미",
+   "use": true,
+   "desc": "나무를 창고의 4분의 1만큼 채워요"
+  },
+  "stone_pack": {
+   "name": "돌 상자",
+   "use": true,
+   "desc": "돌을 창고의 4분의 1만큼 채워요"
+  },
+  "feast_drum": {
+   "name": "잔치 북",
+   "use": true,
+   "desc": "4시간 동안 세금과 거래에서 금화를 절반 더 받아요"
+  },
   "stone_tablet": {
    "name": "돌판",
    "emoji": "🪨"
@@ -6127,6 +6946,18 @@
   "blue_shard": {
    "name": "푸른 결정",
    "emoji": "💎"
+  },
+  "paw_print": {
+   "name": "커다란 발자국"
+  },
+  "old_bell": {
+   "name": "낡은 방울 목걸이"
+  },
+  "shovel": {
+   "name": "모래 삽"
+  },
+  "slate": {
+   "name": "깨진 칠판"
   }
  }
 }

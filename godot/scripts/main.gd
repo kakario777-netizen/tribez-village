@@ -955,7 +955,7 @@ func _make_building(b: Dictionary) -> void:
 ## 장애물 보이는 크기 (칸 폭 대비). 나무·덤불은 원작처럼 칸을 넘어 크게, 작은 돌·그루터기·상자는 작게
 ## 바닥을 덮는 물체: 그림의 실제(불투명) 폭 ÷ 바닥 마름모 폭
 const OBST_COVER := {"stone": 0.7, "stump": 0.72, "grass": 0.7, "snowdrift": 0.75, "big_snowdrift": 0.8, "igloo": 0.95, "chest": 0.63, "chest_jamboa": 0.63, "bush": 0.88,
-	"berry_bush": 0.84, "big_stone": 0.95, "marble_rock": 0.95, "rockslide": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8}
+	"berry_bush": 0.84, "big_stone": 0.95, "marble_rock": 0.95, "rockslide": 0.95, "huge_stone": 0.95, "gold_vein": 0.85, "murlod": 0.6, "yeti": 0.8, "tiger": 0.95}
 
 var _used_cache := {}
 

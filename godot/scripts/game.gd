@@ -132,6 +132,7 @@ func send_ship(b: Dictionary, to: String, res: String, n: int) -> bool:
 	pay({res: n})
 	shipments.append({"from": Data.island, "to": to, "res": res, "n": n, "start": clock, "at": clock + n * float(SHIP_TIME[res]), "b": int(b["uid"])})
 	_stat("send_" + res, n)
+	_stat("send_%s>%s" % [res, to], n)      # 어느 섬으로 보냈는지도 셈
 	Snd.play("ship_go")
 	ship_sent.emit(int(b["uid"]))
 	check_quests()
@@ -371,7 +372,7 @@ func _place_story() -> void:
 		if uid < 3100000 or obstacles.has(uid) or not is_unlocked(int(o[1]), int(o[2])):
 			continue
 		var t := str(o[0])
-		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent"]):
+		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4"]):
 			continue
 		_rebuild_grid()
 		var d: Dictionary = Data.obstacle_defs[t]
@@ -1004,11 +1005,12 @@ func grant_wish(b: Dictionary) -> void:
 
 # ---------------------------------------------------------------- 머로드 (큰 나무를 벤 뒤부터 마을에 나타남)
 ## 지금 하는 퀘스트에 머로드가 필요한지
-const WALKERS := ["murlod", "yeti"]      # 마을을 돌아다니는 장난꾸러기들
+const WALKERS := ["murlod", "yeti", "tiger"]      # 마을을 돌아다니는 장난꾸러기들
 
 
 ## 지금 이 섬에 나타날 녀석: 눈꽃 섬에서는 '털북숭이' 퀘스트부터 친해질 때까지 털북숭이
 func walker_kind() -> String:
+	if Data.island == "mystery_shore" and quest_seen("m_tiger") and not "m_cat" in done_quests: return "tiger"      # 안개 해안: 밥을 차려 주기 전까지 호랑이
 	return "yeti" if quest_seen("s_yeti") and Data.snowy and not "s_dinner" in done_quests else "murlod"
 
 
@@ -1081,7 +1083,7 @@ func _spawn_murlods() -> void:
 			obstacles[int(o["uid"])] = o
 			_grid_o(o, int(o["uid"]))
 			obstacle_added.emit(int(o["uid"]))
-			message.emit("%s 나타났어요! 눌러서 쫓아내세요" % ("털북숭이가" if o["type"] == "yeti" else "머로드가"))
+			message.emit("%s 나타났어요! 눌러서 쫓아내세요" % {"yeti": "털북숭이가", "tiger": "줄무늬 도둑이"}.get(o["type"], "머로드가"))
 			Snd.play(str(o["type"]), -2.0)
 			return
 
@@ -1277,7 +1279,7 @@ func _event(type: String, target: String, deal: String = "") -> void:
 
 ## 퀘스트가 나오기 전에 미리 해 둔 몫. 미리 지은 건물, 다시 안 생기는 나무·돌만 셈
 ## (전에 끝낸 퀘스트가 이미 세어 간 만큼은 뺌. 흔하고 계속 자라는 나무·덤불은 해당 없음)
-const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo", "marble_rock", "rockslide"]
+const UNIQUE_OBSTACLES := ["big_tree", "apple_tree", "stump", "stone", "big_stone", "huge_stone", "gold_vein", "chest", "jamboa_ruin", "murlod_hut", "snowdrift", "big_snowdrift", "music_ruin", "igloo", "marble_rock", "rockslide", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4"]
 
 
 func _done_before(s: Dictionary) -> int:
@@ -1340,6 +1342,8 @@ func step_progress(q: Dictionary, i: int) -> int:
 		return min(c, int(s["count"]))
 	if s["type"] == "have":          # 창고에 모아 두기
 		return mini(amount(s["target"]), int(s["count"]))
+	if s["type"] == "send" and s.has("to"):
+		return clampi(int(stats.get("send_%s>%s" % [s["target"], s["to"]], 0)), 0, int(s["count"]))
 	if s["type"] == "send":
 		return clampi(int(stats.get("send_" + str(s["target"]), 0)) - _counted("send", str(s["target"])), 0, int(s["count"]))
 	if s["type"] == "receive":

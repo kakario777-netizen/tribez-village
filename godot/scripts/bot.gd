@@ -262,14 +262,15 @@ func _do_step(s: Dictionary) -> String:
 		"send":
 			for b in Game.buildings:
 				if b["type"] == "zeppelin_harbor" and int(b["level"]) >= 1:
-					return "" if Game.send_ship(b, _other(), tgt, 100) else "비행선: " + Game.ship_block(b, _other(), tgt, 100)
+					var dst := str(s.get("to", _other()))
+					return "" if Game.send_ship(b, dst, tgt, 100) else "비행선: " + Game.ship_block(b, dst, tgt, 100)
 			return _build("zeppelin_harbor")
 		"receive":
 			return "비행선 기다리는 중"
 		"chicken":
 			if not Game.has_chicken():
 				return _build("chicken_lair")
-			return _work_obstacle(["murlod"])
+			return _work_obstacle(Game.WALKERS)
 		"find":
 			var last := ""
 			for src in str(s["from"]).split("|"):
@@ -302,7 +303,7 @@ func _find_from(src: String) -> String:
 							return ""
 					return "업그레이드할 %s 없음" % p[1]
 				"chicken":
-					return _work_obstacle(["murlod"])
+					return _work_obstacle(Game.WALKERS)
 				"expand":
 					return "탐험 중 찾기"
 	return "모르는 find 출처: " + src

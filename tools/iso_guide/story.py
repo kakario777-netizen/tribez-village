@@ -880,7 +880,7 @@ def elephant(st):   # 오아시스의 돌지기 (4x4칸): 0=모래에 묻혀 머
         _blob('ele',(cx,cy,cz),(.62*k,.70*k,.68*k),10,.8);_blob('ele3',(cx-.18*k,cy,cz+.42*k),(.46*k,.52*k,.26*k),8,.8)
         for q in(-1,1):
             ell('ele2',(cx+.22*k,cy+q*.98*k,cz-.02*k),(.10*k,q*.06,0),(0,.58*k,.10*k),(0,0,.66*k),9);ell('aqua3',(cx+.14*k,cy+q*.99*k,cz-.05*k),(.10*k,q*.06,0),(0,.40*k,.08*k),(0,0,.46*k),8)
-            if eye: ball('hole',(cx-.515*k,cy+q*.38*k,cz+.04*k),.105*k,1.15,10);ball('eye',(cx-.55*k,cy+q*.38*k,cz+.045*k),.085*k,1.15,10);ball('snw',(cx-.625*k,cy+q*.38*k+.03,cz+.08*k),.028*k,1,6)
+            if eye: ball('hole',(cx-.50*k,cy+q*.37*k,cz+.05*k),.135*k,1.2,12);ball('snw',(cx-.615*k,cy+q*.37*k+.035,cz+.115*k),.045*k,1,8);ball('eye',(cx-.60*k,cy+q*.37*k-.035,cz-.01*k),.035*k,1,8)
             else: _blob('hole',(cx-.56*k,cy+q*.36*k,cz+.06*k),(.05*k,.15*k,.03*k),5,.8)
             cyl('tusk',(cx-.42*k,cy+q*.34*k,cz-.34*k),(cx-.92*k,cy+q*.40*k,cz-.26*k),.085*k,.03*k,9)
         z0=cz-.10*k;P=[(cx-.52*k,cz-.14*k),(cx-.80*k,cz-.42*k),(cx-1.02*k,cz-.58*k),(cx-1.26*k,cz-.42*k),(cx-1.34*k,cz-.05*k),(cx-1.26*k,cz+.36*k),(cx-1.36*k,cz+.62*k)] if up else [(cx-.52*k,cz-.14*k),(cx-.74*k,cz-.42*k),(cx-.86*k,cz-.62*k),(cx-1.10*k,cz-.70*k),(cx-1.36*k,cz-.68*k),(cx-1.52*k,cz-.50*k)]

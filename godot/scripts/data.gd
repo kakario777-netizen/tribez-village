@@ -25,6 +25,8 @@ var daily: Dictionary = {}        # 오늘의 부탁 (data/daily.json)
 var features: Array = []
 var achievements: Array = []       # [{id,icon,text,tiers:[{name,count,gold,xp}]}]
 var xp_start: Array = []
+var happy_from := 4
+var happy_start: Array = [0]
 var start_res: Dictionary = {}
 var islands: Array = []
 var territories: Array = []        # [{id,name,size,gold,workers,time,area:Rect2i(x-y, x+y 좌표),old,est}]
@@ -181,6 +183,7 @@ func load_all() -> void:
 	var ld: Variant = read_json("res://data/levels.json")
 	if ld is Dictionary:
 		xp_start = ld.get("xpStart", [])
+		happy_from = int(ld.get("happyFrom", 4)); happy_start = ld.get("happyStart", [0])
 	var isl: Variant = read_json("res://data/islands.json")
 	if isl is Dictionary:
 		start_res = res(isl.get("start", {}))

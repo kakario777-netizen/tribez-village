@@ -102,7 +102,7 @@
    2,
    2
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 1,
   "reqMain": 1,
   "implemented": true,
@@ -206,7 +206,7 @@
    2,
    2
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 5,
   "reqMain": 1,
   "implemented": true,
@@ -854,21 +854,12 @@
    1
   ],
   "max": null,
-  "maxByMain": [
-   3,
-   6,
-   9,
-   12,
-   15,
-   18,
-   21
-  ],
   "reqLevel": 5,
   "reqMain": 1,
   "implemented": true,
   "buildable": true,
   "color": "#6B6B6B",
-  "note": "행복도 +30. 본관 레벨에 따라 최대 개수 증가.",
+  "note": "행복도 +30. 개수 제한 없음.",
   "levels": [
    {
     "time": "0:00",
@@ -895,7 +886,7 @@
    2,
    2
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 7,
   "reqMain": 2,
   "implemented": true,
@@ -1197,7 +1188,7 @@
    2,
    2
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 7,
   "reqMain": 2,
   "implemented": true,
@@ -2215,7 +2206,7 @@
    2,
    2
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 12,
   "reqMain": 3,
   "reqQuest": "q_bathhouse",
@@ -2323,7 +2314,7 @@
    3,
    3
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 18,
   "reqMain": 5,
   "reqQuest": "m_hall",
@@ -2432,7 +2423,7 @@
    3,
    3
   ],
-  "max": 3,
+  "max": null,
   "reqLevel": 12,
   "reqMain": 2,
   "reqQuest": "q_clay",

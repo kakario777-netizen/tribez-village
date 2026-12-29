@@ -6665,6 +6665,12 @@
    "steps": [
     {
      "type": "build",
+     "target": "stone_mill",
+     "count": 1,
+     "text": "석재 작업장 짓기"
+    },
+    {
+     "type": "build",
      "target": "cottage",
      "count": 1,
      "text": "시골집 1채 짓기"

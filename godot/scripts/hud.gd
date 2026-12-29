@@ -390,7 +390,7 @@ func _build_top_left() -> void:
 	happy_bar.icon_tex = Spr.tex("ui/icon_smile")
 	happy_bar.col = Color8(250, 196, 64)
 	happy_bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	happy_bar.gui_input.connect(func(e): _click(e, func(): show_msg("행복도 %d" % Game.happiness())))
+	happy_bar.gui_input.connect(func(e): _click(e, func(): _happy_msg()))
 	bars.add_child(happy_bar)
 	var wp := CountPill.new()
 	wp.custom_minimum_size = Vector2(132, 36)
@@ -692,6 +692,15 @@ func _process(delta: float) -> void:
 	build_bar.visible = not island.ghost.is_empty()
 
 
+var _happy_lv := 0
+var _happy_isl := ""
+
+
+func _happy_msg() -> void:
+	var hl := Game.happy_level()
+	show_msg("행복 레벨 %d · 주민 %d명 · 다음 레벨까지 행복 %d" % [hl, Game.population(), Game.happy_at(hl + 1) - Game.happiness()])
+
+
 func update_hud() -> void:
 	star.level = Game.level
 	star.queue_redraw()
@@ -704,10 +713,15 @@ func update_hud() -> void:
 		xp_bar.fraction = 1.0
 		xp_bar.text = str(Game.xp)
 	xp_bar.queue_redraw()
-	var need := Game.population() + 1
-	happy_bar.fraction = float(Game.happiness()) / max(1, need)
-	happy_bar.text = str(Game.happiness())
+	var hl := Game.happy_level()
+	var h0 := Game.happy_at(hl)
+	happy_bar.fraction = float(Game.happiness() - h0) / max(1, Game.happy_at(hl + 1) - h0)
+	happy_bar.text = "레벨 %d" % hl
 	happy_bar.queue_redraw()
+	if _happy_isl == Data.island and hl > _happy_lv and _happy_lv > 0:
+		Snd.play("levelup", -8.0)
+		show_msg("행복 레벨 %d! 주민을 %d명까지 부를 수 있어요" % [hl, maxi(hl, Game.population())])
+	_happy_isl = Data.island; _happy_lv = hl
 	workers_lbl.text = "%d / %d" % [Game.free_workers(), Game.population()]
 	pills["gold"].text = "%s" % Data.fmt_num(_shown("gold", Game.gold))
 	pills["food"].text = "%d/%d" % [_shown("food", Game.food), Game.capacity()]
@@ -1754,6 +1768,8 @@ func _store_card(d: Dictionary) -> Control:
 		pr.add_child(K.chip("star", str(int(d["reqLevel"])), 24, K.INK_DARK))
 	elif full:
 		pr.add_child(K.label("%d/%d" % [Game.count(d["id"]), mc], 26, K.INK_DARK))
+	elif Game.happy_need(d) > 0:      # 행복 레벨이 모자라면 필요한 레벨을 붉게
+		pr.add_child(K.chip("smile", "레벨 %d" % Game.happy_need(d), 24, K.RED_TXT))
 	else:   # 값은 그림으로만, 모자란 것은 붉은 숫자
 		var n: int = l["cost"].size()
 		var cs := 26 if n < 3 else 21
@@ -1772,6 +1788,7 @@ func _store_card(d: Dictionary) -> Control:
 	p.gui_input.connect(func(e):
 		_click(e, func():
 			if block != "":
+				if Game.happy_need(d) > 0 and Game.level >= int(d["reqLevel"]) and not full: open_store("decor")      # 행복을 올리는 장식으로 안내
 				show_msg(block)
 			else:
 				close_dialog()

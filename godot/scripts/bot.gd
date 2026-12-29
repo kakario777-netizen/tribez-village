@@ -241,6 +241,9 @@ func _do_step(s: Dictionary) -> String:
 					if why == "":
 						Game.upgrade(b); actions += 1
 						return ""
+					var hr = Game.bdef(b)["levels"][int(b["level"])]["reqHouse"]
+					if hr is Dictionary and why.find("채를") >= 0 and _count_type(str(hr["type"])) < int(hr["count"]):
+						return _build(str(hr["type"]))
 					return "업그레이드 막힘: " + why
 			if _count_type(tgt) < int(s["count"]):
 				return _build(tgt)
@@ -329,6 +332,9 @@ func _build(id: String) -> String:
 	var why := Game.build_block(def)
 	if why != "":
 		# 집이 부족해 행복도가 모자라면 행복 건물부터
+		if Game.happy_need(def) > 0 and not Game.buildings.any(func(b): return b["state"] == "construct" and int(Game.bdef(b)["levels"][0]["happiness"]) > 0):
+			for hid in ["cafeteria", "school", "altar", "cauldron", "idol", "pretty_bush", "bench", "flowerbed"]:
+				if Data.building_defs.has(hid) and _build(hid) == "": break
 		return "건설 막힘(%s): %s" % [id, why]
 	var spot := _find_spot(def)
 	if spot.x < 0:
@@ -429,7 +435,7 @@ func _economy() -> void:
 			Game.upgrade(b); actions += 1
 			_log("업그레이드 %s → %d" % [b["type"], int(b["level"]) + 1])
 	# 2) 일꾼이 모자라면 집 늘리기
-	if Game.free_workers() <= 2:
+	if Game.free_workers() <= 2 and Game.population() < 14:      # 집 수 상한이 없으니 스스로 멈춤
 		for hid in ["house", "nice_hut", "hut"]:
 			if Data.building_defs.has(hid) and Game.build_block(Data.building_defs[hid]) == "":
 				_build(hid)

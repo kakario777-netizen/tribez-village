@@ -263,6 +263,31 @@ func happiness() -> int:
 	return s
 
 
+## 행복 레벨(원작 표): 행복 점수가 쌓이면 오르고, 이 수만큼만 주민을 들일 수 있음. 표가 끝나면 마지막 간격으로 이어짐
+func happy_at(lv: int) -> int:
+	var i := lv - Data.happy_from
+	var n: int = Data.happy_start.size()
+	if i <= 0: return 0
+	if i < n: return int(Data.happy_start[i])
+	return int(Data.happy_start[n - 1]) + (int(Data.happy_start[n - 1]) - int(Data.happy_start[maxi(n - 2, 0)])) * (i - n + 1)
+
+
+func happy_level() -> int:
+	var h := happiness()
+	var lv: int = Data.happy_from
+	while h >= happy_at(lv + 1) and lv < 9999: lv += 1
+	return lv
+
+
+## 이 집을 지으려면 있어야 하는 행복 레벨 (충분하면 0). 집 수에는 상한이 없고 행복 레벨만큼 끝없이 늘릴 수 있음
+## 행복 점수는 늘 건물 합계로 새로 셈: 묶이는 최대치가 없어서 하나 치우면 딱 그만큼만 줄고, 이미 있는 주민은 떠나지 않음
+func happy_need(def: Dictionary) -> int:
+	if def["category"] != "house": return 0
+	if def["happinessExempt"] and count(str(def["id"])) < 3: return 0      # 처음 오두막 3채는 행복과 상관없이
+	var need := population() + int(def["levels"][0]["villagers"])
+	return need if happy_level() < need else 0
+
+
 func capacity() -> int:
 	var s := 0
 	for b in buildings:
@@ -678,9 +703,8 @@ func build_block(def: Dictionary) -> String:
 	var mc := max_count(def)
 	if mc >= 0 and count(def["id"]) >= mc: return "최대 %d개" % mc
 	var l: Dictionary = def["levels"][0]
-	if def["category"] == "house" and not def["happinessExempt"]:
-		var need := population() + int(l["villagers"])
-		if happiness() < need: return "행복도 %d 필요" % need
+	var hn := happy_need(def)
+	if hn > 0: return "행복 레벨 %d 필요 (지금 %d). 장식이나 식당을 지어 보세요" % [hn, happy_level()]
 	if free_workers() < int(l["workers"]): return "쉬는 일꾼 %d명 필요" % int(l["workers"])
 	if not can_afford(l["cost"]): return "부족: " + Data.fmt_res(missing(l["cost"]))
 	return ""

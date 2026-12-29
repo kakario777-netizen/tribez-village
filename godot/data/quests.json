@@ -5891,6 +5891,11 @@
   }
  },
  "items": {
+  "hourglass": {"name": "모래시계", "use": true, "desc": "이 섬에서 하고 있는 일을 모두 1시간 앞당겨요"},
+  "food_pack": {"name": "음식 바구니", "use": true, "desc": "음식을 창고의 4분의 1만큼 채워요"},
+  "wood_pack": {"name": "나무 꾸러미", "use": true, "desc": "나무를 창고의 4분의 1만큼 채워요"},
+  "stone_pack": {"name": "돌 상자", "use": true, "desc": "돌을 창고의 4분의 1만큼 채워요"},
+  "feast_drum": {"name": "잔치 북", "use": true, "desc": "4시간 동안 세금과 거래에서 금화를 절반 더 받아요"},
   "stone_tablet": {
    "name": "돌판",
    "emoji": "🪨"

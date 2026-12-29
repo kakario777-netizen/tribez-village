@@ -16,6 +16,7 @@ var pills: Dictionary = {}
 var pill_row: HBoxContainer
 var pill_col: VBoxContainer
 var trophy_badge: Control
+var daily_badge: Control
 var map_badge: Control      # 다른 섬에 할 일이 있을 때
 var pill_icons: Dictionary = {}     # 자원 → 위쪽 칸 아이콘 (날아가는 아이콘의 도착점)
 var shown: Dictionary = {}          # 화면에 보이는 숫자 (실제 값으로 차르르 올라감)
@@ -559,7 +560,12 @@ func _build_quest_column() -> void:
 
 func _build_bottom_left() -> void:
 	var row := K.hbox(6)
-	row.add_child(K.square("ic:scroll", 84, quest_book))
+	var qr := K.square("ic:scroll", 84, quest_book)
+	daily_badge = CountBadge.new()
+	daily_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	qr.add_child(daily_badge)
+	daily_badge.position = Vector2(56, -4); daily_badge.size = Vector2(32, 32)
+	row.add_child(qr)
 	var mr := K.square("ic:map", 84, island_dialog)
 	map_badge = CountBadge.new()
 	map_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -703,6 +709,7 @@ func update_hud() -> void:
 		other_rows[k].text = "%d/%d" % [_shown(k, Game.amount(k)), Game.capacity()]
 	other_pill.text = other_rows[other_sel].text
 	trophy_badge.n = Game.ach_ready_count()
+	daily_badge.n = Game.daily_ready_count()
 	K.set_caption(speed_btn, "x%d" % Game.speed)
 	K.set_caption(zoom_btn, "%d%%" % int(round(island.cam.zoom.x * 100)))
 	var sig := ",".join(PackedStringArray(Game.quest_order))
@@ -2015,8 +2022,29 @@ func _find_obs(types: Array) -> Array:
 	return l.slice(0, 3).map(func(o): return ["o", int(o["uid"])])
 
 
-func quest_book() -> void:
-	var body := open_dialog("퀘스트", 0.6, true)
+var book_tab := "story"
+
+func quest_book(tab: String = "") -> void:
+	if tab == "" and Game.daily_ready_count() > 0: tab = "daily"      # 받을 보상이 있으면 그쪽부터
+	book_tab = tab if tab != "" else "story"
+	var vs := root.get_viewport().get_visible_rect().size
+	var w := maxf(vs.x * 0.6, 760.0)
+	var body := open_dialog("퀘스트", w / vs.x, true)
+	if not Game.daily.get("list", []).is_empty():
+		var sc: ScrollContainer = body.get_parent()
+		var tabs := K.hbox(12)
+		tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+		for t in [["이야기", "story"], ["오늘의 부탁", "daily"]]:
+			var tb := K.button(t[0], "teal" if t[1] == book_tab else "gray", 21, func(): if t[1] != book_tab: quest_book(t[1]))
+			tb.custom_minimum_size = Vector2(200, 48)
+			tabs.add_child(tb)
+		sc.get_parent().add_child(tabs)
+		sc.get_parent().move_child(tabs, sc.get_index())
+		if book_tab == "daily":
+			for i in Game.daily["list"].size():
+				body.add_child(_daily_card(i, w - 52.0))
+			body.add_child(_daily_card(-1, w - 52.0))
+			return
 	if Game.quest_order.is_empty():
 		var pc := CenterContainer.new()
 		pc.add_child(_ring_portrait(120, "aurora"))
@@ -2038,6 +2066,82 @@ func quest_book() -> void:
 		row.add_child(h)
 		row.gui_input.connect(func(e): _click(e, func(): quest_dialog(q)))
 		body.add_child(row)
+
+
+## 오늘의 부탁 한 칸. i가 -1이면 셋을 모두 했을 때 받는 선물
+func _daily_card(i: int, w: float) -> Control:
+	var bonus := i < 0
+	var t: Dictionary = {} if bonus else Game.daily["list"][i]
+	var e: Dictionary = {} if bonus else Game.daily_def(str(t["id"]))
+	var need: int = Game.daily["list"].size() if bonus else int(e.get("count", 1))
+	var have: int = Game.daily_done_count() if bonus else mini(int(t["have"]), need)
+	var got: bool = bool(Game.daily["bonus"]) if bonus else bool(t["got"])
+	var ready: bool = Game.daily_bonus_ready() if bonus else Game.daily_ready(i)
+	var c := Panel.new()
+	c.custom_minimum_size = Vector2(w, 100)
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	c.add_theme_stylebox_override("panel", K.box(Color8(226, 212, 180) if got else Color8(255, 246, 220), Color8(201, 162, 74), 14, 3, 0))
+	_mid(c, K.tex_rect(Spr.tex("items/gift") if bonus else _ach_tex(str(e["icon"])), 78, 78), Rect2(10, 0, 84, 100))
+	var bw := 118.0; var rw := 236.0   # 오른쪽부터 버튼, 보상
+	var tw := w - 104.0 - rw - bw - 26.0
+	var nm := K.label("세 가지 모두" if bonus else str(e["title"]), 21, K.INK_DARK)
+	_place(c, nm, Vector2(104, 8), Vector2(tw, 28))
+	nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var ds := K.label("부탁을 다 들어주면 받는 선물" if bonus else str(e["text"]) % need, 17, K.INK)
+	_place(c, ds, Vector2(104, 35), Vector2(tw, 24))
+	ds.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var br := Bar.new()
+	br.fraction = float(have) / float(need)
+	br.text = "%d / %d" % [have, need]
+	br.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(c, br, Vector2(104, 63), Vector2(tw, 28))
+	var pay := K.hbox(12)
+	pay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pay.alignment = BoxContainer.ALIGNMENT_CENTER
+	var it := str(Data.daily["bonusItem"]) if bonus else str(t["item"])
+	var ip := K.tex_rect(Spr.tex("items/" + it), 58, 58)
+	ip.mouse_filter = Control.MOUSE_FILTER_STOP
+	ip.gui_input.connect(func(ev): _click(ev, func(): show_msg("%s: %s" % [Data.items[it]["name"], Data.items[it]["desc"]])))
+	pay.add_child(ip)
+	var nums := K.vbox(0)
+	nums.alignment = BoxContainer.ALIGNMENT_CENTER
+	nums.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var r := Game.daily_reward(bonus)
+	for k in r: nums.add_child(_item(k, int(r[k]), 19, K.INK_DARK))
+	pay.add_child(nums)
+	_mid(c, pay, Rect2(w - bw - rw - 14.0, 0, rw, 100))
+	if got:
+		var ok := K.label("받았어요", 19, K.INK)
+		_mid(c, ok, Rect2(w - bw - 10.0, 0, bw, 100))
+	elif ready:
+		var b := K.button("받기", "green", 20, func():
+			if Game.claim_daily_bonus() if bonus else Game.claim_daily(i): quest_book("daily"))
+		b.custom_minimum_size = Vector2(108, 50)
+		_mid(c, b, Rect2(w - bw - 10.0, 0, bw, 100))
+	return c
+
+
+## 소비 아이템 쓰기
+func item_dialog(id: String) -> void:
+	var body := open_dialog(str(Data.items[id]["name"]), 0.42)
+	var pc := CenterContainer.new()
+	pc.add_child(K.tex_rect(Spr.tex("items/" + id), 112, 112))
+	body.add_child(pc)
+	for l in ["가진 수 %d" % int(Game.bag.get(id, 0)), str(Data.items[id]["desc"])]:
+		var lb := K.label(l, 21, K.INK_DARK, true)
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(lb)
+	if id == "feast_drum" and Game.drum_on():
+		var lt := K.label("%s 남음" % Data.fmt_time(Game.drum_until - Game.clock), 21, Color8(66, 130, 40))
+		lt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(lt)
+	var cr := K.hbox(16)
+	cr.alignment = BoxContainer.ALIGNMENT_CENTER
+	for b in [K.button("가방으로", "teal", 21, func(): bag_dialog("use")), _action("쓰기", Game.item_block(id), "green", func():
+		if Game.use_item(id): close_dialog(), 21)]:
+		b.custom_minimum_size = Vector2(150, 52)
+		cr.add_child(b)
+	body.add_child(cr)
 
 
 func quest_done_dialog(q: Dictionary) -> void:
@@ -2245,7 +2349,7 @@ func _bag_cell(id: String, have: int, need: int, quest: Dictionary) -> Control:
 	_mid(c, pic, Rect2(0, 8, 112, 66 if known else 96))
 	if known:
 		_mid(c, K.label("×%d" % have if need == 0 else "%d/%d" % [have, need], 20, K.INK_DARK if have < need or need == 0 else Color8(66, 130, 40)), Rect2(0, 76, 112, 30))
-		c.gui_input.connect(func(e): _click(e, (func(): quest_dialog(quest)) if not quest.is_empty() else (func(): show_msg(str(Data.items[id]["name"])))))
+		c.gui_input.connect(func(e): _click(e, (func(): quest_dialog(quest)) if not quest.is_empty() else (func(): item_dialog(id) if Data.items[id].get("use", false) else show_msg(str(Data.items[id]["name"])))))
 	return c
 
 

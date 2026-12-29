@@ -1,0 +1,22 @@
+{
+ "_source": "원작의 단순 반복 퀘스트를 스토리에서 빼고 매일 보상으로 옮긴 것. 보상 수치는 임시",
+ "minLevel": 6,
+ "count": 3,
+ "gold": 60, "xp": 20, "bonusGold": 150,
+ "slots": [["hourglass"], ["food_pack", "wood_pack", "stone_pack"], ["feast_drum"]],
+ "bonusItem": "hourglass",
+ "list": [
+  {"id": "tax", "title": "집집마다 똑똑", "text": "세금 %d번 걷기", "type": "tax", "target": "*", "count": 12, "icon": "b:hut"},
+  {"id": "wish", "title": "무엇이 필요해요?", "text": "주민 소원 %d번 들어주기", "type": "wish", "target": "*", "count": 5, "need": "ancient_bar|cafeteria|bathhouse", "icon": "b:cafeteria"},
+  {"id": "patch", "title": "싱싱한 바구니", "text": "텃밭 작물 %d번 거두기", "type": "dealdone", "target": "patch", "count": 5, "need": "patch", "icon": "items/crop_watermelon"},
+  {"id": "forester", "title": "땔감이 부족해요", "text": "나무꾼의 오두막에서 %d번 받기", "type": "dealdone", "target": "forester", "count": 4, "need": "forester", "icon": "b:forester"},
+  {"id": "bar", "title": "주점의 단골손님", "text": "고대 주점에서 %d번 받기", "type": "dealdone", "target": "ancient_bar", "count": 5, "need": "ancient_bar", "icon": "b:ancient_bar"},
+  {"id": "quarry", "title": "쿵쿵 돌 깨는 날", "text": "채석장에서 %d번 받기", "type": "dealdone", "target": "quarry", "count": 3, "need": "quarry", "icon": "b:quarry"},
+  {"id": "pig", "title": "꿀꿀이 돌보기", "text": "돼지 농장에서 %d번 받기", "type": "dealdone", "target": "pig_farm", "count": 3, "need": "pig_farm", "icon": "b:pig_farm"},
+  {"id": "trade", "title": "멀리서 온 상인", "text": "교역소에서 %d번 받기", "type": "dealdone", "target": "trading_post", "count": 3, "need": "trading_post", "icon": "b:trading_post"},
+  {"id": "bath", "title": "뜨끈한 하루", "text": "목욕탕에서 %d번 받기", "type": "dealdone", "target": "bathhouse", "count": 3, "need": "bathhouse", "icon": "b:bathhouse"},
+  {"id": "any", "title": "바쁘다 바빠", "text": "건물 일 %d번 끝내기", "type": "dealdone", "target": "*", "count": 12, "icon": "b:warehouse"},
+  {"id": "berry", "title": "새콤달콤 산딸기", "text": "산딸기 %d번 따기", "type": "gather", "target": "berry_bush", "count": 5, "needObs": "berry_bush", "icon": "o:berry_bush"},
+  {"id": "cave", "title": "동굴 속으로", "text": "신비한 동굴 %d번 살펴보기", "type": "gather", "target": "cave", "count": 2, "needObs": "cave", "icon": "o:cave"}
+ ]
+}

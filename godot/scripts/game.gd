@@ -30,6 +30,8 @@ var lumber := 0
 var cut_stone := 0
 var marble := 0
 var bag := {}   # 소비 아이템 {id: 개수}
+var drum_until := 0.0   # 잔치 북 효과가 끝나는 시각
+var daily := {}   # 오늘의 부탁 {day, list: [{id, have, item, got}], bonus}
 var stats: Dictionary = {}          # 업적용 누적 횟수 {키: 수}
 var claimed: Dictionary = {}        # 업적 id → 받은 단계 수
 var murlod_at := 0.0
@@ -312,7 +314,7 @@ func new_game() -> void:
 	done_quests.clear(); seen_quests.clear()
 	clock = 0.0
 	gold = int(Data.start_res.get("gold", 800))
-	murlod_at = 0.0; stats = {}; claimed = {}; bag = {}
+	murlod_at = 0.0; stats = {}; claimed = {}; bag = {}; daily = {}; drum_until = 0.0
 	xp = 0; level = 1
 	next_uid = 1000
 	_fresh_island()
@@ -879,11 +881,12 @@ func collect(b: Dictionary) -> void:
 	if b["state"] == "ready":
 		var d := current_deal(b)
 		if not d.is_empty():
-			give(d["reward"])
+			var got := drum_bonus(d["reward"])
+			give(got)
 			for rk in ["wood", "stone", "lumber", "cut_stone", "marble"]:
 				if d["reward"].has(rk): _stat("res_" + rk, int(d["reward"][rk]))
 			var bd := bdef(b)
-			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, d["reward"])
+			reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, got)
 			Snd.play(_got_snd(d["reward"]), 0.0, 0.06, "reward")
 			pass   # 받은 것은 그 자리에서 아이콘으로 튀어오름
 		var did: String = b["dealId"]
@@ -900,9 +903,10 @@ func collect_tax(b: Dictionary) -> void:
 	if not tax_ready(b):
 		return
 	var t: Dictionary = bdef(b)["tax"][int(b["level"]) - 1]
-	give(t["reward"])
+	var got := drum_bonus(t["reward"])
+	give(got)
 	var bd := bdef(b)
-	reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, t["reward"])
+	reward_fx.emit(float(b["x"]) + int(bd["w"]) / 2.0, float(b["y"]) + int(bd["h"]) / 2.0, got)
 	Snd.play("coins")
 	b["taxAt"] = clock + float(t["time"])
 	pass
@@ -1131,6 +1135,7 @@ func _unlock(t: Dictionary) -> void:
 
 # ================================================================ 시간 진행
 func advance(real_seconds: float) -> void:
+	daily_check()
 	tick(real_seconds * speed)
 
 
@@ -1209,6 +1214,7 @@ func tick(game_seconds: float) -> void:
 # ================================================================ 퀘스트
 func _event(type: String, target: String, deal: String = "") -> void:
 	_count_event(type, target)
+	_daily_event(type, target)
 	var keys := [type + ":" + target, type + ":*"]
 	if deal != "":
 		keys.append(type + ":" + target + ":" + deal)
@@ -1449,7 +1455,7 @@ func _island_state() -> Dictionary:
 
 func save_game() -> void:
 	var o := _island_state()
-	o.merge({"v": SAVE_VERSION, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "stats": stats, "claimed": claimed,
+	o.merge({"v": SAVE_VERSION, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "daily": daily, "drum": drum_until, "stats": stats, "claimed": claimed,
 		"murlodAt": murlod_at, "xp": xp, "level": level, "clock": clock, "speed": speed, "nextUid": next_uid,
 		"done": done_quests, "seen": seen_quests, "maxZoom": allow_max_zoom})
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -1470,7 +1476,7 @@ func load_game() -> bool:
 		Data.load_island(isl)
 	shipments = d.get("ships", []) if d.get("ships", []) is Array else []
 	other_islands = d.get("others", {}) if d.get("others", {}) is Dictionary else {}
-	gold = int(d["gold"]); bag = d.get("bag", {}); murlod_at = float(d.get("murlodAt", 0.0))
+	gold = int(d["gold"]); bag = d.get("bag", {}); daily = d.get("daily", {}); drum_until = float(d.get("drum", 0.0)); murlod_at = float(d.get("murlodAt", 0.0))
 	xp = int(d["xp"]); level = int(d["level"]); clock = float(d["clock"]); speed = int(d.get("speed", 10))
 	next_uid = int(d["nextUid"]); allow_max_zoom = bool(d.get("maxZoom", false))
 	done_quests = []
@@ -1635,6 +1641,174 @@ func claim_ach(a: Dictionary) -> bool:
 	var t: Dictionary = a["tiers"][i]
 	give({"gold": int(t["gold"]), "xp": int(t["xp"])})
 	Snd.play("quest")
+	save_game()
+	return true
+
+
+# ================================================================ 오늘의 부탁 (날마다 셋, 하고 싶을 때만)
+var _daily_ms := -100000
+
+func daily_open() -> bool:
+	return level >= int(Data.daily.get("minLevel", 6))
+
+
+func daily_def(id: String) -> Dictionary:
+	for e in Data.daily.get("list", []):
+		if str(e["id"]) == id: return e
+	return {}
+
+
+## 날짜가 바뀌었으면 새 부탁 셋. 다 해 놓고 안 받은 것은 저절로 받음
+func daily_check(day: String = "") -> void:
+	if day == "":
+		if Time.get_ticks_msec() - _daily_ms < 5000: return
+		_daily_ms = Time.get_ticks_msec()
+		day = Time.get_date_string_from_system()
+	if not daily_open() or str(daily.get("day", "")) == day: return
+	var old: Array = []
+	for i in daily.get("list", []).size():
+		old.append(str(daily["list"][i]["id"]))
+		claim_daily(i)
+	claim_daily_bonus()
+	var pool: Array = []; var again: Array = []   # 어제 것은 모자랄 때만 다시
+	for e in Data.daily["list"]:
+		if _daily_can(e): (again if str(e["id"]) in old else pool).append(str(e["id"]))
+	pool.shuffle(); again.shuffle()
+	pool += again
+	var list: Array = []
+	var slots: Array = Data.daily["slots"]
+	for i in mini(int(Data.daily["count"]), pool.size()):
+		var sl: Array = slots[i % slots.size()]
+		list.append({"id": pool[i], "have": 0, "item": str(sl[randi() % sl.size()]), "got": false})
+	daily = {"day": day, "list": list, "bonus": false}
+
+
+## 지금 할 수 있는 부탁인지: 필요한 건물이나 물체가 어느 섬에든 있어야 함
+func _daily_can(e: Dictionary) -> bool:
+	var need := str(e.get("need", ""))
+	if need != "":
+		var blds: Array = buildings.duplicate()
+		for k in other_islands: blds += other_islands[k].get("buildings", [])
+		return blds.any(func(b): return str(b["type"]) in need.split("|") and int(b["level"]) >= 1)
+	if e.has("needObs"):
+		return obstacles.values().any(func(o): return o["type"] == e["needObs"] and is_unlocked(int(o["x"]), int(o["y"])) and str(odef(o)["needQuest"]) in ["", "null"])
+	return true
+
+
+func _daily_event(type: String, target: String) -> void:
+	for t in daily.get("list", []):
+		var e := daily_def(str(t["id"]))
+		if e.is_empty() or str(e["type"]) != type or not (str(e["target"]) in ["*", target]): continue
+		if int(t["have"]) >= int(e["count"]): continue
+		t["have"] = int(t["have"]) + 1
+		if int(t["have"]) >= int(e["count"]):
+			message.emit("오늘의 부탁 '%s' 끝! 퀘스트 창에서 보상을 받으세요" % str(e["title"]))
+			Snd.play("quest", -4.0)
+
+
+func daily_ready(i: int) -> bool:
+	var t: Dictionary = daily["list"][i]
+	var e := daily_def(str(t["id"]))
+	return not e.is_empty() and not bool(t["got"]) and int(t["have"]) >= int(e["count"])
+
+
+func daily_done_count() -> int:
+	return daily.get("list", []).filter(func(t): return bool(t["got"])).size()
+
+
+func daily_bonus_ready() -> bool:
+	var n: int = daily.get("list", []).size()
+	return n > 0 and not bool(daily.get("bonus", false)) and daily_done_count() >= n
+
+
+func daily_ready_count() -> int:
+	var c := 1 if daily_bonus_ready() else 0
+	for i in daily.get("list", []).size():
+		if daily_ready(i): c += 1
+	return c
+
+
+func daily_reward(bonus: bool = false) -> Dictionary:
+	return {"gold": int(Data.daily["bonusGold"]) * level} if bonus else {"gold": int(Data.daily["gold"]) * level, "xp": int(Data.daily["xp"]) * level}
+
+
+func claim_daily(i: int) -> bool:
+	if not daily_ready(i): return false
+	var t: Dictionary = daily["list"][i]
+	t["got"] = true
+	add_item(str(t["item"]))
+	give(daily_reward())
+	Snd.play("quest")
+	save_game()
+	return true
+
+
+func claim_daily_bonus() -> bool:
+	if not daily_bonus_ready(): return false
+	daily["bonus"] = true
+	add_item(str(Data.daily["bonusItem"]))
+	give(daily_reward(true))
+	Snd.play("quest")
+	save_game()
+	return true
+
+
+# ================================================================ 소비 아이템
+const PACKS := {"food_pack": "food", "wood_pack": "wood", "stone_pack": "stone"}
+const HOURGLASS := 3600.0
+const DRUM_TIME := 4.0 * 3600.0
+
+func add_item(id: String, n: int = 1) -> void:
+	bag[id] = int(bag.get(id, 0)) + n
+
+
+func drum_on() -> bool:
+	return clock < drum_until
+
+
+func drum_bonus(r: Dictionary) -> Dictionary:
+	if not drum_on() or not r.has("gold"): return r
+	var o := r.duplicate()
+	o["gold"] = int(ceil(int(r["gold"]) * 1.5))
+	return o
+
+
+## 모래시계로 앞당길 수 있는 일 (주민이 아직 걸어가는 중인 것은 뺌)
+func _running_jobs() -> Array:
+	var js: Array = buildings.filter(func(b): return b["state"] in ["construct", "upgrade", "deal"])
+	js += obstacles.values().filter(func(o): return o["state"] == "work")
+	if not explore.is_empty(): js.append(explore)
+	return js.filter(func(j): return not is_waiting(j) and float(j["jobEnd"]) > clock)
+
+
+func item_block(id: String) -> String:
+	if int(bag.get(id, 0)) <= 0: return "가방에 없어요"
+	if PACKS.has(id) and amount(PACKS[id]) >= capacity(): return "창고가 가득 찼어요"
+	if id == "hourglass" and _running_jobs().is_empty(): return "지금 하고 있는 일이 없어요"
+	if id == "feast_drum" and drum_on(): return "아직 북소리가 울리고 있어요"
+	return ""
+
+
+func use_item(id: String) -> bool:
+	if item_block(id) != "": return false
+	bag[id] = int(bag[id]) - 1
+	if int(bag[id]) <= 0: bag.erase(id)
+	if PACKS.has(id):
+		var r := {PACKS[id]: maxi(100, int(capacity() * 0.25))}
+		r[PACKS[id]] = mini(r[PACKS[id]], capacity() - amount(PACKS[id]))
+		give(r)
+		message.emit("%s 받았어요" % Data.fmt_res(r))
+		Snd.play(_got_snd(r))
+	elif id == "hourglass":
+		for j in _running_jobs():
+			j["jobStart"] = maxf(0.0, float(j["jobStart"]) - HOURGLASS)
+			j["jobEnd"] = float(j["jobEnd"]) - HOURGLASS
+		message.emit("시간이 1시간 훌쩍 지나갔어요")
+		Snd.play("ready")
+	elif id == "feast_drum":
+		drum_until = clock + DRUM_TIME
+		message.emit("둥둥둥! 4시간 동안 금화를 더 받아요")
+		Snd.play("quest")
 	save_game()
 	return true
 

@@ -21,6 +21,7 @@ var quests: Array = []
 var quest_by_id: Dictionary = {}
 var givers: Dictionary = {}
 var items: Dictionary = {}
+var daily: Dictionary = {}        # 오늘의 부탁 (data/daily.json)
 var features: Array = []
 var achievements: Array = []       # [{id,icon,text,tiers:[{name,count,gold,xp}]}]
 var xp_start: Array = []
@@ -170,6 +171,9 @@ func load_all() -> void:
 	var fd: Variant = read_json("res://data/features.json")
 	if fd is Array:
 		features = fd
+	var dd: Variant = read_json("res://data/daily.json")
+	if dd is Dictionary:
+		daily = dd
 	var ad: Variant = read_json("res://data/achievements.json")
 	if ad is Dictionary:
 		achievements = ad.get("list", [])

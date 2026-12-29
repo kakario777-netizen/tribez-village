@@ -1098,7 +1098,7 @@ func _scale_keep_front(k: Vector2, s: Node2D) -> void:
 
 ## 튀는 중이면 멈추고 원래 크기로
 func _stop_bounce(s: Node2D) -> void:
-	var old: Variant = s.get_meta("bt", null)
+	var old: Variant = s.get_meta("bt") if s.has_meta("bt") else null
 	if old is Tween and (old as Tween).is_valid() and (old as Tween).is_running():
 		(old as Tween).kill()
 		_scale_keep_front(s.get_meta("base_scale", s.scale), s)

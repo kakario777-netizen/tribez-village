@@ -177,9 +177,9 @@
   "take": "8ys0oyRwMQ1ECq3dWFFI"
  },
  "amb_waves": {
-  "prompt": "sfx/waves.py 로 만듦 (뽑은 것은 동물 소리가 섞여서 안 씀)",
+  "prompt": "Gentle small ocean waves, only water, no birds (둘 중 새소리 없는 것: L7ZG9OlnZJRLNEG8J36S)",
   "db": -30,
-  "take": "waves_made"
+  "take": "n_waves"
  },
  "amb_wind": {
   "prompt": "Soft cold winter wind blowing over a quiet snowy field, gentle, low, no whistling, no music, seamless loop",
@@ -188,13 +188,33 @@
   "take": "Q5cs5r9od1NqgM03qOBi"
  },
  "tiger": {
-  "prompt": "Cute cartoon tiger cub short playful growl, small and friendly, with a tiny jingling collar bell, clean game sound effect, no music",
+  "prompt": "Cute baby tiger cub growl, small raspy rawr, playful friendly low purring roar, short, no bell, no music",
   "db": -15,
-  "take": "tg_tiger"
+  "take": "n_tiger"
  },
  "tiger_run": {
   "prompt": "Cute cartoon tiger cub startled yelp then quick scampering paws on sand running away with a jingling bell, game sound effect, no music",
   "db": -13,
   "take": "tg_tiger_run"
+ },
+ "mine": {
+  "prompt": "One pickaxe hit on solid rock, crisp stone chink with small pebbles crumbling, short and light, cozy village game sound effect, no music",
+  "db": -15,
+  "take": "n_mine"
+ },
+ "mine2": {
+  "prompt": "Stone hammer tapping a rock block once, dry stone clack with tiny gravel, short, cozy game sound effect, no music",
+  "db": -15,
+  "take": "n_mine2"
+ },
+ "coins": {
+  "prompt": "Two or three heavy gold coins clinking softly in a wooden bowl, warm mellow tone, very short, cozy game sound effect, no music",
+  "db": -17,
+  "take": "n_coins"
+ },
+ "whoosh": {
+  "prompt": "Explorer sets off, quick cloth backpack swish and light rustling steps through grass, short adventurous game sound effect, no music",
+  "db": -15,
+  "take": "n_whoosh"
  }
 }

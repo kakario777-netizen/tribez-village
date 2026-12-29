@@ -42,6 +42,7 @@ func _ready() -> void:
 		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 250000
 		for a in OS.get_cmdline_user_args():      # --bot-upto=s_wake: 눈꽃 섬 이야기를 그 퀘스트까지 깬 것으로 치고 뒷부분만 빨리 확인
 			if a.begins_with("--bot-upto="):
+				skipped = true
 				for q in Data.quests:
 					if not (q["id"] in Game.done_quests): Game.done_quests.append(q["id"])
 					if q["id"] == a.split("=")[1]: break
@@ -98,7 +99,17 @@ func _run() -> void:
 		if Game.quest_order.is_empty():      # 이 섬 할 일이 끝났으면 할 일이 있는 섬으로
 			for e in Data.islands:
 				if str(e["id"]) != Data.island and Game.quests_on(str(e["id"])) > 0:
-					_log("섬 이동 → %s" % e["name"]); Game.go_island(str(e["id"])); break
+					_log("섬 이동 → %s" % e["name"]); Game.go_island(str(e["id"]))
+					if skipped and Data.island == "marble_fjord" and Game.main_level() < 3:      # 건너뛰고 시작해 빈 섬이면 원래 있을 건물을 채움
+						for b in Game.buildings:
+							if b["type"] == "main": b["level"] = 5
+							if b["type"] == "warehouse": b["level"] = 7
+						for r in [["zeppelin_harbor", 2], ["marble_pit", 4], ["marble_pit", 3], ["house", 4], ["house", 4], ["nice_hut", 4], ["nice_hut", 4], ["patch", 4]]:
+							var at := _find_spot(Data.building_defs[r[0]])
+							if at.x < 0: continue
+							var nb: Dictionary = Game._new_building(r[0], at.x, at.y); nb["level"] = r[1]; Game.buildings.append(nb); Game._rebuild_grid()
+						Game.food = 1000
+					break
 		if Game.clock - last_done_at > stuck_hours * 3600.0:
 			_log("막힘: %.0f시간 동안 퀘스트 진전 없음" % stuck_hours)
 			break
@@ -185,6 +196,7 @@ func _next_dt() -> float:
 
 
 # ---------------------------------------------------------------- 퀘스트 따라가기
+var skipped := false
 var need_workers := 0   # 퀘스트가 일꾼이 모자라 막혔을 때 비워 둘 일꾼 수
 
 

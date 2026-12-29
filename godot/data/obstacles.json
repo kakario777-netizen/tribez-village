@@ -893,8 +893,7 @@
    "time": "8:00:00",
    "cost": {
     "food": 500,
-    "lumber": 400,
-    "cut_stone": 50,
+    "wood": 800,
     "gold": 8000
    },
    "workers": 5,

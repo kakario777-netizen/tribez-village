@@ -40,6 +40,23 @@ func _ready() -> void:
 			Game.buildings.append(nb); Game._rebuild_grid()
 		Game.active_quests.clear(); Game.quest_order.clear()
 		Game.level = 26; Game.xp = int(Data.xp_start[25]); Game.gold = 250000
+		for a in OS.get_cmdline_user_args():      # --bot-upto=s_wake: 눈꽃 섬 이야기를 그 퀘스트까지 깬 것으로 치고 뒷부분만 빨리 확인
+			if a.begins_with("--bot-upto="):
+				for q in Data.quests:
+					if not (q["id"] in Game.done_quests): Game.done_quests.append(q["id"])
+					if q["id"] == a.split("=")[1]: break
+				Game.go_island(_other())
+				for t in Data.territories:
+					if not Game.territory_open(t): Game.areas.append(t["area"])
+				for o in Game.obstacles.values():      # 건너뛴 퀘스트에서 다 지은 것
+					if o["type"] == "music_ruin": o["type"] = "music_house"
+				for i in 4:
+					var at := _find_spot(Data.building_defs["house"])
+					var nb: Dictionary = Game._new_building("house", at.x, at.y)
+					nb["level"] = 3
+					Game.buildings.append(nb); Game._rebuild_grid()
+				Game.active_quests.clear(); Game.quest_order.clear(); Game.refresh_quests()
+				Game.level = 30; Game.xp = int(Data.xp_start[29])
 	Game.quest_done.connect(func(q): quest_time[q] = Game.clock / 3600.0; _log("퀘스트 완료 %s (%s)" % [q, Data.quest_by_id[q]["title"]]))
 	Game.level_up.connect(func(lv): level_time[lv] = Game.clock / 3600.0; _log("레벨 %d" % lv))
 	_run.call_deferred()

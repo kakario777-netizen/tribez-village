@@ -1005,7 +1005,7 @@ func on_building_tap(b: Dictionary) -> void:
 
 func on_obstacle_tap(o: Dictionary) -> void:
 	var d := Game.odef(o)
-	if o["type"] == "raft" and Game.island_open("marble_fjord"):
+	if (o["type"] == "raft" and Game.island_open("marble_fjord")) or (o["type"] == "leaf_ship" and Data.island != "marble_fjord"):      # 타고 온 배: 다른 섬으로
 		island_dialog()
 		return
 	if not Game.is_unlocked(int(o["x"]), int(o["y"])):

@@ -189,6 +189,7 @@ func load_all() -> void:
 
 const HOME := "ancients"
 var island := HOME                 # 지금 보고 있는 섬
+var skin := ""                    # 섬마다 다른 그림 묶음 (sprites2d/<skin>, bake/<skin>). 1섬은 빈칸
 var snowy := false                 # 눈 덮인 섬 (그림을 sprites2d/snow 에서 먼저 찾음)
 
 
@@ -204,6 +205,7 @@ func load_island(id: String) -> void:
 	var info := island_info(id)
 	island = id
 	snowy = bool(info.get("snow", false))
+	skin = str(info.get("skin", "snow" if snowy else ""))
 	var f0 := str(info.get("file", HOME))
 	map_rows = FileAccess.get_file_as_string("res://data/map_%s.txt" % f0).strip_edges().split("\n")
 	n = map_rows.size()

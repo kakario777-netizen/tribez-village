@@ -151,7 +151,7 @@ func _notification(what: int) -> void:
 
 # ================================================================ 바닥
 func _bake(k: String) -> String:       # 섬마다 미리 구운 바닥 자료
-	return "res://assets/bake/%s%s.png" % ["snow/" if Data.snowy else "", k]
+	return "res://assets/bake/%s%s.png" % ["" if Data.skin == "" else Data.skin + "/", k]
 
 
 ## 배를 타고 다른 섬으로: 화면을 덮고 섬을 바꾼 뒤 화면 전체를 새로 만듦
@@ -182,9 +182,12 @@ func _build_terrain() -> void:
 		terrain_mat.set_shader_parameter(pname, load(_bake(k)))
 	for k in ["ground_a", "ground_b"]:
 		terrain_mat.set_shader_parameter(k, load(_bake(k)))
-	if Data.snowy:
+	if Data.skin != "":
 		terrain_mat.set_shader_parameter("b_px", 400.0)
+	if Data.snowy:
 		terrain_mat.set_shader_parameter("lake_layer", 3.0)
+	if Data.skin == "shore":
+		terrain_mat.set_shader_parameter("forest_mix", 1.0)
 	terrain_mat.set_shader_parameter("map_n", float(Data.n))
 	terrain_mat.set_shader_parameter("ox", Data.ox)
 	terrain_mat.set_shader_parameter("oy", Data.oy)
@@ -311,7 +314,7 @@ func _build_decals() -> void:
 
 ## 빈 땅 꾸미기: 들꽃·버섯을 3칸(숲은 4칸)에 하나꼴로 띄엄띄엄 (뭉쳐 피면 어수선함)
 func _scatter_flora(quad: Mesh) -> void:
-	if Data.snowy:
+	if Data.skin != "":
 		return
 	var kinds := [["deco/flowers_1", 0.44], ["deco/flowers_2", 0.44], ["deco/flowers_3", 0.44], ["deco/mushrooms", 0.46]]
 	var pts: Array = [[], [], [], []]

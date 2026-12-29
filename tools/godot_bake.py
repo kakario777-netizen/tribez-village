@@ -13,11 +13,11 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-SUF = sys.argv[1] if len(sys.argv) > 1 else 'ancients'      # 섬 (ancients | snow)
+SUF = sys.argv[1] if len(sys.argv) > 1 else 'ancients'      # 섬 (ancients | snow | shore)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 G = os.path.join(ROOT, 'godot')
 SPR = os.path.join(G, 'assets/sprites')
-SPR2 = os.path.join(G, 'assets/sprites2d/snow')
+SPR2 = os.path.join(G, 'assets/sprites2d', SUF)
 BAKE = os.path.join(G, 'assets/bake' + ('' if SUF == 'ancients' else '/' + SUF)); os.makedirs(BAKE, exist_ok=True)
 DATA = os.path.join(G, 'data')
 
@@ -92,7 +92,7 @@ def try_place(t, x, y, inside):
     if x < 0 or y < 0 or x + w > N or y + h > N: return False
     for j in range(y, y + h):
         for i in range(x, x + w):
-            if used[j, i] or not (buildable(T[j, i]) or t in ('raft', 'ice_ship', 'idol_broken', 'captain_tent', 'rockslide')) or in_start(i, j) != inside: return False
+            if used[j, i] or not (buildable(T[j, i]) or t in ('raft', 'leaf_ship', 'ice_ship', 'idol_broken', 'captain_tent', 'rockslide')) or in_start(i, j) != inside: return False
     used[y:y + h, x:x + w] = True
     return True
 
@@ -128,6 +128,7 @@ else:
             if try_place(t, x, y, True):
                 obstacles.append([t, x, y, uid]); uid += 1; placed += 1
 
+for X, Y, w_ in (json.load(open(LAYOUT, encoding='utf-8')).get('spots', {}) if os.path.exists(LAYOUT) else {}).values(): used[Y - 1:Y + w_ + 1, X - 1:X + w_ + 1] = True      # 나중에 이야기 물건이 설 자리
 r = random.Random(777)
 k = 0
 for y in range(N):
@@ -256,7 +257,7 @@ W, H = int(N * TW * OVS), int((N * TH + OY + 30) * OVS)
 ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 def _op(n):
     p = os.path.join(SPR2, n + '.png')
-    if SUF == 'snow':
+    if SUF != 'ancients':
         if os.path.exists(p): return p
         p = os.path.join(G, 'assets/sprites2d/obstacles', n + '.png')
         if os.path.exists(p): return p

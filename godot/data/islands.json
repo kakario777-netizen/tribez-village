@@ -43,7 +43,16 @@
    "id": "mystery_shore",
    "name": "안개 해안",
    "nameEn": "Mystery Shore",
-   "implemented": false
+   "implemented": true,
+   "file": "shore",
+   "skin": "shore",
+   "after": "s_home",
+   "startRes": {
+    "food": 800,
+    "wood": 300,
+    "stone": 300,
+    "lumber": 300
+   }
   },
   {
    "id": "ancestors_atoll",

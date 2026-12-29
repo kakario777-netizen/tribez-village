@@ -27,8 +27,8 @@ const SNOW_DIRS := ["buildings", "obstacles", "deco", "terrain"]
 
 
 func tex(path: String) -> Texture2D:
-	if Data.snowy and path.get_slice("/", 0) in SNOW_DIRS:
-		var sp := "snow/" + path.get_file()
+	if Data.skin != "" and path.get_slice("/", 0) in SNOW_DIRS:
+		var sp := Data.skin + "/" + path.get_file()
 		if not _cache.has(sp):
 			var sf := "res://assets/sprites2d/%s.png" % sp
 			_cache[sp] = load(sf) if ResourceLoader.exists(sf) else null
@@ -77,9 +77,9 @@ func split(t: Texture2D) -> Array:
 	var k := t.resource_path
 	if not _split.has(k):
 		var n := k.get_file()
-		var root := "res://assets/sprites2d/" + ("snow/" if k.contains("/snow/") else "")
+		var root := "res://assets/sprites2d/" + ("snow/" if k.contains("/snow/") else "shore/" if k.contains("/shore/") else "")
 		var b := root + "body/" + n
-		var ok := (k.contains("/buildings/") or k.contains("/obstacles/") or k.contains("/snow/")) and ResourceLoader.exists(b)
+		var ok := (k.contains("/buildings/") or k.contains("/obstacles/") or k.contains("/snow/") or k.contains("/shore/")) and ResourceLoader.exists(b)
 		_split[k] = [load(b), load(root + "floor/" + n)] if ok else [t, null]
 	return _split[k]
 
@@ -91,13 +91,14 @@ func obstacle(id: String, uid: int, regrow: bool = false) -> Texture2D:
 		var e := tex("obstacles/%s_empty" % id)
 		if e != null:
 			return e
-	if not _variants.has(id):
+	var vk := Data.skin + ":" + id      # 섬마다 그림 수가 다를 수 있음
+	if not _variants.has(vk):
 		var vs: Array = []
 		for i in range(1, 21):
-			if ResourceLoader.exists("res://assets/sprites2d/obstacles/%s_%d.png" % [id, i]) or ResourceLoader.exists("res://assets/sprites2d/snow/%s_%d.png" % [id, i]):
+			if ResourceLoader.exists("res://assets/sprites2d/obstacles/%s_%d.png" % [id, i]) or ResourceLoader.exists("res://assets/sprites2d/%s/%s_%d.png" % [Data.skin if Data.skin != "" else "obstacles", id, i]):
 				vs.append(i)
-		_variants[id] = vs
-	var v: Array = _variants[id]
+		_variants[vk] = vs
+	var v: Array = _variants[vk]
 	if v.size() > 0:
-		return tex("obstacles/%s_%d" % [id, v[posmod(uid * 7 + 3, v.size())]])
+		return tex("obstacles/%s_%d" % [id, v[posmod(uid * (11 if v.size() % 7 == 0 else 7) + 3, v.size())]])
 	return tex("obstacles/" + id)

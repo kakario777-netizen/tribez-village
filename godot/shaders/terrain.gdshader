@@ -11,6 +11,7 @@ uniform sampler2DArray ground_b : repeat_enable, filter_linear_mipmap;   // 0 �
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
 uniform float b_px = 512.0;      // ground_b 한 장의 크기 (눈 섬은 400)
 uniform float lake_layer = 1.0;  // 호수 그림 (눈 섬은 3 = 얼음)
+uniform float forest_mix = 0.2;  // 숲 바닥 진하기 (안개 해안은 1 = 오아시스 풀밭)
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
 uniform float oy = 70.0;
@@ -53,7 +54,7 @@ void fragment() {
 	vec2 guv = p / 400.0;
 	vec3 col = texture(ground_a, vec3(guv, 0.0)).rgb;
 	col = mix(col, texture(ground_a, vec3(guv, 1.0)).rgb, edge(b.r, nz, 0.3));
-	col = mix(col, texture(ground_a, vec3(guv, 2.0)).rgb, 0.2 * edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
+	col = mix(col, texture(ground_a, vec3(guv, 2.0)).rgb, forest_mix * edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
 	col = mix(col, texture(ground_a, vec3(guv, 3.0)).rgb, edge(b.g, nz, 0.07));
 	col = mix(col, texture(ground_b, vec3(tuv * 0.8, 2.0)).rgb, edge(b.b, nz, 0.12));   // 바위 땅 바닥 (자갈·이끼)
 

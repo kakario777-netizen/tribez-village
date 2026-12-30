@@ -86,5 +86,17 @@ void fragment() {
 	float lfoam = 1.0 - smoothstep(0.0, 0.05, abs(lshore - 0.5));
 	col = mix(col, vec3(0.92, 0.98, 1.0), lfoam * 0.35 * (1.0 - smoothstep(0.1, 0.4, a.g)));
 
+	// 물 반짝임: 물결 위 작은 점들이 제각각 켜졌다 꺼짐 (2px 칸, 얼음에는 없음)
+	float wet = max(wsea, lake_layer < 1.5 ? wl * 0.8 : 0.0);
+	if (wet > 0.5) {
+		vec2 g = floor(p / vec2(26.0, 15.0));
+		float h = fract(sin(dot(g, vec2(127.1, 311.7))) * 43758.5453);
+		float h2 = fract(h * 91.7);
+		vec2 f = floor((p - g * vec2(26.0, 15.0) - vec2(6.0 + 12.0 * h2, 5.0 + 4.0 * fract(h * 37.3))) / 1.5);
+		float tw = smoothstep(0.55, 1.0, sin(TIME * (0.9 + h2) + h * 40.0)) * step(0.62, h + n1 * 0.35);
+		float star = step(abs(f.x) + abs(f.y) * 2.0, 3.0);
+		col += vec3(1.0, 0.98, 0.88) * star * tw * 0.55 * wet;
+	}
+
 	COLOR = vec4(col, 1.0);
 }

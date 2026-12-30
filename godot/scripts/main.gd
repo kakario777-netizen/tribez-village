@@ -105,7 +105,9 @@ func _ready() -> void:
 	overlay.z_index = 18
 	life = load("res://scripts/village_life.gd").new()
 	add_child(life)
-	add_child(overlay)
+	# 말풍선·시간판·자리 표시는 빛(그늘)을 받지 않게 그 위층에. 카메라는 똑같이 따라감
+	var ol := CanvasLayer.new(); ol.layer = 3; ol.follow_viewport_enabled = true
+	add_child(ol); ol.add_child(overlay)
 	_build_fog()
 	_build_camera()
 	_rebuild_objects()
@@ -430,6 +432,7 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 			var south := not _is_rock(x, y + 1) or not _is_rock(x + 1, y)
 			var v := (0.94 if south else 1.0) * (0.95 + 0.08 * _h01(x, y, 33))
 			s.modulate = Color(v, v, v)
+			_solid(s, 0.2)
 			_chunk_for(x, y).add_child(s)
 	_build_forest_decor()
 
@@ -824,33 +827,29 @@ func _set_shadow(s: Sprite2D, foot_w: float, iso_floor := false) -> void:
 
 ## 원작 광원 느낌: 밝은 곳은 따뜻하게(노랑), 어두운 곳은 차갑게(청록), 채도·대비 조금 올림
 ## 섬 화면에만 (HUD는 그 위 층이라 영향 없음)
+var light_mat: ShaderMaterial
+func _step_light() -> void:       # 구름 그늘이 화면이 아니라 땅에 붙어 있게 지금 보는 자리를 알려 줌
+	if light_mat == null: return
+	var inv := get_viewport().get_canvas_transform().affine_inverse()
+	light_mat.set_shader_parameter("org", inv.origin)
+	light_mat.set_shader_parameter("span", inv.get_scale() * get_viewport().get_visible_rect().size)
+
+
 func _add_grade() -> void:
 	var cl := CanvasLayer.new()
 	cl.layer = 2
 	var r := ColorRect.new()
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sh := Shader.new()
-	sh.code = """shader_type canvas_item;
-uniform sampler2D scr : hint_screen_texture, filter_linear;
-uniform float sat = 1.03;
-uniform float con = 1.04;
-uniform vec3 cool = vec3(-0.02, 0.0, 0.03);
-uniform vec3 warm = vec3(0.035, 0.02, -0.015);
-void fragment(){
-	vec3 c = texture(scr, SCREEN_UV).rgb;
-	float l = dot(c, vec3(0.299, 0.587, 0.114));
-	c = mix(vec3(l), c, sat);
-	c = (c - 0.5) * con + 0.5;
-	float sh = 1.0 - smoothstep(0.1, 0.55, l);
-	float hi = smoothstep(0.45, 0.95, l);
-	c += cool * sh + warm * hi;
-	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
-}"""
-	var m := ShaderMaterial.new()
-	m.shader = sh
+	light_mat = ShaderMaterial.new()
+	var m := light_mat
+	m.shader = load("res://shaders/light.gdshader")
+	var nz := FastNoiseLite.new()
+	nz.seed = 7; nz.frequency = 0.028; nz.fractal_octaves = 2; nz.fractal_gain = 0.35
+	m.set_shader_parameter("cloud", ImageTexture.create_from_image(nz.get_seamless_image(128, 128)))
 	if Data.snowy:                   # 눈밭이 누렇게 뜨지 않게 차가운 빛
 		m.set_shader_parameter("warm", Vector3(-0.022, -0.008, 0.012))
+		m.set_shader_parameter("sun", Vector3(1.03, 1.02, 1.0)); m.set_shader_parameter("shade", Vector3(0.85, 0.9, 0.97)); m.set_shader_parameter("rays", 0.05)
 	r.material = m
 	cl.add_child(r)
 	add_child(cl)
@@ -960,6 +959,7 @@ func _make_building(b: Dictionary) -> void:
 		return
 	_place_footprint(s, t, x, y, w, h, _art_w(b["type"], w, h))
 	s.set_meta("tex", t)
+	_solid(s, 0.13)
 	_chunk_for(x, y).add_child(s)
 	if b["type"] == "tribe_banner" and life != null:   # 깃발은 바람에 살랑살랑
 		s.material = life.flutter
@@ -1064,6 +1064,7 @@ func _make_obstacle(o: Dictionary) -> void:
 		s.offset.y += dh * (0.5 - lift) / s.scale.y   # 앞뒤 순서는 바닥 한가운데 기준
 		s.position = c
 	s.set_meta("otype", o["type"])
+	if not otype in Game.WALKERS: _solid(s, 0.14)
 	_maybe_sway(s, str(o["type"]))
 	if o["type"] == "berry_bush":
 		_add_glow(s, t)
@@ -1088,6 +1089,17 @@ func _maybe_sway(s: Sprite2D, otype: String) -> void:
 		_sway_mat = ShaderMaterial.new()
 		_sway_mat.shader = load("res://shaders/sway.gdshader")
 	s.material = _sway_mat
+
+
+var _solid_mats := {}
+## 건물·바위의 입체감 (흔들리지 않음). v: 세기
+func _solid(s: Sprite2D, v: float) -> void:
+	if not _solid_mats.has(v):
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/sway.gdshader")
+		m.set_shader_parameter("amount", 0.0); m.set_shader_parameter("volume", v)
+		_solid_mats[v] = m
+	s.material = _solid_mats[v]
 
 
 ## 건물이 통 튀듯 눌렸다 늘어남 (아래 가운데 기준)
@@ -3569,6 +3581,7 @@ func _sprite_rect(s: Sprite2D) -> Rect2:
 
 # ================================================================ 매 프레임
 func _process(delta: float) -> void:
+	_step_light()
 	_update_hold(delta)
 	frame += 1
 	Game.advance(delta)

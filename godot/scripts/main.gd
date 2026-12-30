@@ -186,8 +186,7 @@ func _build_terrain() -> void:
 		terrain_mat.set_shader_parameter(k, load(_bake(k)))
 	if Data.skin != "":
 		terrain_mat.set_shader_parameter("b_px", 400.0)
-	else:
-		terrain_mat.set_shader_parameter("rich", 1.0)
+	terrain_mat.set_shader_parameter("rich", {"snow": 0.8, "shore": 0.5}.get(Data.skin, 1.0))
 	if Data.snowy:
 		terrain_mat.set_shader_parameter("lake_layer", 3.0)
 	if Data.skin == "shore":
@@ -319,10 +318,19 @@ func _build_decals() -> void:
 
 ## 바닥을 채우는 풀 더미·클로버·잔돌·데이지: 두 칸에 하나꼴, 넓은 얼룩을 따라 많고 적음이 다름 (한 그림씩 한 번에 그림)
 func _scatter_ground(quad: Mesh) -> void:
-	if Data.skin != "":
-		return
-	var sets := {",": ["tuft_1", "tuft_2", "wide_1", "wide_2", "tuft_3", "wide_3", "tuft_4", "clover_1", "clover_2", "weed_2", "stones_1", "stones_2", "daisy_1", "daisy_2"],
+	# 앞에 적은 것일수록 흔함
+	var beach := ["sa_shell_1", "sa_stone_1", "sa_shell_2", "sa_star_1", "sa_wood_1", "sa_shell_4", "sa_star_2"]
+	var sets := {".": beach, ",": ["tuft_1", "tuft_2", "wide_1", "wide_2", "tuft_3", "wide_3", "tuft_4", "clover_1", "clover_2", "weed_2", "stones_1", "stones_2", "daisy_1", "daisy_2"],
 		"f": ["wide_2", "clover_2", "weed_1", "weed_2", "tuft_4", "clover_1", "stones_2"]}
+	if Data.snowy:
+		var sn := ["sn_drift_1", "sn_drift_4", "sn_drift_3", "sn_lump_1", "sn_grass_2", "sn_lump_4", "sn_grass_4", "sn_stone_1", "sn_lump_3", "sn_grass_1", "sn_stone_2", "sn_twig_1", "sn_ice_1", "sn_twig_2", "sn_ice_3"]
+		sets = {",": sn, "f": sn}
+	elif Data.skin == "shore":
+		sets = {",": ["sa_ripple_1", "sa_ripple_4", "sa_grass_1", "sa_dune_1", "sa_grass_3", "sa_stone_1", "sa_grass_2", "sa_dune_3", "sa_stone_3", "sa_grass_4", "sa_stone_2", "sa_wood_1", "sa_cact_2", "sa_shell_1"],
+			"f": ["tuft_1", "wide_1", "wide_2", "tuft_2", "clover_1", "tuft_4", "weed_2", "daisy_1"],
+			".": beach}
+		sets["*"] = sets[","]
+	var thin := 0.55 if Data.skin != "" else 1.0      # 눈·모래는 풀보다 듬성듬성
 	var pts := {}
 	for y in Data.n:
 		for x in Data.n:
@@ -332,10 +340,10 @@ func _scatter_ground(quad: Mesh) -> void:
 			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 				if not sets.has(Data.tile(x + d.x, y + d.y)): ok = false
 			var lush := _h01(x / 5, y / 5, 71) * 0.6 + _h01(x / 2, y / 2, 72) * 0.4
-			if not ok or _h01(x, y, 73) > 0.2 + 0.5 * lush: continue
+			if not ok or _h01(x, y, 73) > (0.2 + 0.5 * lush) * (thin if c != "f" or Data.snowy else 1.0) * (0.5 if c == "." else 1.0): continue
 			var L: Array = sets[c]
 			var r := _h01(x, y, 74)
-			var k: String = L[int(r * r * L.size()) % L.size()] if c == "," else L[int(r * L.size()) % L.size()]      # 풀이 흔하고 돌·꽃은 드묾
+			var k: String = L[int(r * r * L.size()) % L.size()] if c in ",*" or Data.snowy else L[int(r * L.size()) % L.size()]      # 풀이 흔하고 돌·꽃은 드묾
 			if not pts.has(k): pts[k] = []
 			pts[k].append(Vector3(Data.bx(x + 0.5, y + 0.5) + (_h01(x, y, 75) - 0.5) * 40.0, Data.by(x + 0.5, y + 0.5) + 8.0 + (_h01(x, y, 76) - 0.5) * 20.0, -1.0 if _h01(x, y, 77) < 0.5 else 1.0))
 	for k in pts:
@@ -890,6 +898,8 @@ func _add_grade() -> void:
 	if Data.snowy:                   # 눈밭이 누렇게 뜨지 않게 차가운 빛
 		m.set_shader_parameter("warm", Vector3(-0.022, -0.008, 0.012))
 		m.set_shader_parameter("sun", Vector3(1.03, 1.02, 1.0)); m.set_shader_parameter("shade", Vector3(0.85, 0.9, 0.97)); m.set_shader_parameter("rays", 0.05)
+	elif Data.skin == "shore":       # 모래밭 그늘은 칙칙하지 않게 따뜻하고 옅게
+		m.set_shader_parameter("shade", Vector3(0.90, 0.885, 0.88)); m.set_shader_parameter("sun", Vector3(1.05, 1.03, 0.98))
 	r.material = m
 	cl.add_child(r)
 	add_child(cl)

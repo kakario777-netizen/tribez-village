@@ -186,6 +186,8 @@ func _build_terrain() -> void:
 		terrain_mat.set_shader_parameter(k, load(_bake(k)))
 	if Data.skin != "":
 		terrain_mat.set_shader_parameter("b_px", 400.0)
+	else:
+		terrain_mat.set_shader_parameter("rich", 1.0)
 	if Data.snowy:
 		terrain_mat.set_shader_parameter("lake_layer", 3.0)
 	if Data.skin == "shore":
@@ -311,7 +313,45 @@ func _build_decals() -> void:
 		mmi.multimesh = mm
 		mmi.texture = t
 		decal_layer.add_child(mmi)
+	_scatter_ground(quad)
 	_scatter_flora(quad)
+
+
+## 바닥을 채우는 풀 더미·클로버·잔돌·데이지: 두 칸에 하나꼴, 넓은 얼룩을 따라 많고 적음이 다름 (한 그림씩 한 번에 그림)
+func _scatter_ground(quad: Mesh) -> void:
+	if Data.skin != "":
+		return
+	var sets := {",": ["tuft_1", "tuft_2", "wide_1", "wide_2", "tuft_3", "wide_3", "tuft_4", "clover_1", "clover_2", "weed_2", "stones_1", "stones_2", "daisy_1", "daisy_2"],
+		"f": ["wide_2", "clover_2", "weed_1", "weed_2", "tuft_4", "clover_1", "stones_2"]}
+	var pts := {}
+	for y in Data.n:
+		for x in Data.n:
+			var c := Data.tile(x, y)
+			if not sets.has(c): continue
+			var ok := true      # 길·물가에 걸치지 않게
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				if not sets.has(Data.tile(x + d.x, y + d.y)): ok = false
+			var lush := _h01(x / 5, y / 5, 71) * 0.6 + _h01(x / 2, y / 2, 72) * 0.4
+			if not ok or _h01(x, y, 73) > 0.2 + 0.5 * lush: continue
+			var L: Array = sets[c]
+			var r := _h01(x, y, 74)
+			var k: String = L[int(r * r * L.size()) % L.size()] if c == "," else L[int(r * L.size()) % L.size()]      # 풀이 흔하고 돌·꽃은 드묾
+			if not pts.has(k): pts[k] = []
+			pts[k].append(Vector3(Data.bx(x + 0.5, y + 0.5) + (_h01(x, y, 75) - 0.5) * 40.0, Data.by(x + 0.5, y + 0.5) + 8.0 + (_h01(x, y, 76) - 0.5) * 20.0, -1.0 if _h01(x, y, 77) < 0.5 else 1.0))
+	for k in pts:
+		var t: Texture2D = Spr.tex("ground/" + str(k))
+		if t == null: continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_2D
+		mm.mesh = quad
+		mm.instance_count = pts[k].size()
+		for i in pts[k].size():
+			var v: Vector3 = pts[k][i]
+			mm.set_instance_transform_2d(i, Transform2D(Vector2(t.get_width() * 0.5 * v.z, 0), Vector2(0, t.get_height() * 0.5), Vector2(v.x, v.y)))      # 다른 그림들과 점 크기가 같음
+		var mmi := MultiMeshInstance2D.new()
+		mmi.multimesh = mm
+		mmi.texture = t
+		decal_layer.add_child(mmi)
 
 
 ## 빈 땅 꾸미기: 들꽃·버섯을 3칸(숲은 4칸)에 하나꼴로 띄엄띄엄 (뭉쳐 피면 어수선함)

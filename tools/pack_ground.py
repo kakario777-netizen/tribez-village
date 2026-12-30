@@ -8,7 +8,7 @@ def pack(out,names,s,D=D):
         a=Image.open(D+n+'.png').convert('RGB');a=a if a.size==(s,s) else a.crop((0,0,s,s));assert a.size==(s,s);im.paste(a,(i*s,0))
     im.save(out+'.png')
     open(out+'.png.import','w').write('[remap]\n\nimporter="2d_array_texture"\ntype="CompressedTexture2DArray"\n\n[deps]\n\nsource_file="res://%s.png"\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\ncompress/hdr_compression=1\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nslices/horizontal=%d\nslices/vertical=1\n'%(out[6:],len(names)))
-pack('godot/assets/bake/ground_a',['grass','flower','forest','path'],400)
+pack('godot/assets/bake/ground_a',['grass','flower','forest','path','dry'],800)      # 첫 섬: 800px = 세계 400 (그림들과 점 크기가 같음), 5번째는 마른 풀
 pack('godot/assets/bake/ground_b',['sand','water','rock'],512)
 
 import os

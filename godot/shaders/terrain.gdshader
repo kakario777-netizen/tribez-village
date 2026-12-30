@@ -11,6 +11,8 @@ uniform sampler2DArray ground_b : repeat_enable, filter_linear_mipmap;   // 0 �
 uniform sampler2D tex_noise : repeat_enable, filter_linear_mipmap;
 uniform float b_px = 512.0;      // ground_b 한 장의 크기 (눈 섬은 400)
 uniform float lake_layer = 1.0;  // 호수 그림 (눈 섬은 3 = 얼음)
+uniform float relief = 0.14;       // 땅의 높낮이 느낌 세기
+uniform float rich = 0.0;         // 1 = 풀밭을 짙은 풀·마른 풀로 얼룩얼룩 섞음 (첫 섬, ground_a 5장)
 uniform float forest_mix = 0.2;  // 숲 바닥 진하기 (안개 해안은 1 = 오아시스 풀밭)
 uniform float map_n = 384.0;
 uniform float ox = 12288.0;
@@ -53,10 +55,24 @@ void fragment() {
 	// 픽셀 바닥 그림 4장 (400점짜리). 색은 그림 그대로
 	vec2 guv = p / 400.0;
 	vec3 col = texture(ground_a, vec3(guv, 0.0)).rgb;
+	vec2 gd = dFdx(guv); vec2 ge = dFdy(guv);
+	if (rich > 0.5) {      // 같은 풀밭이라도 군데군데 마른 풀, 짙은 풀
+		vec2 pp = floor(p * 2.0) / 2.0;
+		float m1 = texture(tex_noise, pp / 2300.0 + vec2(0.13, 0.52)).r * 0.75 + n2 * 0.25;
+		float m2 = texture(tex_noise, pp / 2900.0 + vec2(0.61, 0.08)).r * 0.72 + n2 * 0.28;
+		col = mix(col, textureGrad(ground_a, vec3(guv, 4.0), gd, ge).rgb, 0.75 * smoothstep(0.53, 0.60, m1));
+		col = mix(col, textureGrad(ground_a, vec3(guv, 1.0), gd, ge).rgb, 0.85 * smoothstep(0.53, 0.59, m2));
+	}
 	col = mix(col, texture(ground_a, vec3(guv, 1.0)).rgb, edge(b.r, nz, 0.3));
 	col = mix(col, texture(ground_a, vec3(guv, 2.0)).rgb, forest_mix * edge(a.a, nz, 0.3));   // 숲 바닥은 은은하게 (진하면 그림자 얼룩처럼 보임)
 	col = mix(col, texture(ground_a, vec3(guv, 3.0)).rgb, edge(b.g, nz, 0.07));
 	col = mix(col, texture(ground_b, vec3(tuv * 0.8, 2.0)).rgb, edge(b.b, nz, 0.12));   // 바위 땅 바닥 (자갈·이끼)
+
+	// 땅의 높낮이: 완만한 언덕처럼 왼쪽 위 비탈은 밝고 오른쪽 아래 비탈은 어두움
+	vec2 hd = vec2(70.0, 90.0);
+	float h0 = textureLod(tex_noise, (p - hd) / 2600.0, 3.0).r - textureLod(tex_noise, (p + hd) / 2600.0, 3.0).r;
+	float slope = clamp(h0 * 2.2, -1.0, 1.0) * relief;
+	col *= 1.0 - slope * vec3(1.0, 0.9, 0.75);
 
 	// 모래 (해변)
 	// 바다와 맞닿는 곳은 늘 모래 (풀이 바다 끝에 묻어 나오지 않게 바다 쪽으로 모래를 넓혀 깖)

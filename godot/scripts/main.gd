@@ -92,6 +92,8 @@ func _ready() -> void:
 			debug_grid = true
 	font = load("res://assets/fonts/Jua-Regular.ttf")
 	Snd.place(Data.snowy)
+	var cf := ConfigFile.new()
+	if cf.load("user://settings.cfg") == OK: light_on = bool(cf.get_value("display", "light", true))
 	_build_terrain()
 	_build_decals()
 	if Data.snowy:
@@ -482,6 +484,7 @@ func _build_boulders(rs: Texture2D, rm: Texture2D) -> void:
 			s.modulate = Color(v, v, v)
 			_solid(s, 0.2)
 			_chunk_for(x, y).add_child(s)
+			if south: _shade(s, t.get_height() * s.scale.y * 0.3, 0.4, -0.2)
 	_build_forest_decor()
 
 
@@ -517,6 +520,7 @@ func _build_forest_decor() -> void:
 			s.modulate = Color(v, v, v)
 			_maybe_sway(s, "tree")
 			_chunk_for(x, y).add_child(s)
+			_shade(s, 5.0, 0.38, -0.18)
 			forest_decor[Vector2i(x, y)] = s
 
 
@@ -797,8 +801,8 @@ var floor_layer: Node2D
 func _need_floor() -> void:
 	if floor_layer == null or not is_instance_valid(floor_layer):
 		floor_layer = Node2D.new()
-		objects_layer.add_child(floor_layer)
-		floor_layer.position = Vector2(0, -90000)   # y 정렬에서 맨 먼저 그려지게
+		add_child(floor_layer)
+		move_child(floor_layer, (shade_layer if shade_layer != null and is_instance_valid(shade_layer) else objects_layer).get_index())      # 땅 → 건물 바닥 → 그림자 → 물체
 
 
 func _set_floor(s: Sprite2D, t: Texture2D, front: Vector2, width: float) -> void:
@@ -817,60 +821,90 @@ func _set_floor(s: Sprite2D, t: Texture2D, front: Vector2, width: float) -> void
 	_place_sprite(f, t, front - floor_layer.position, width)
 
 
-## 원작처럼 물체 아래 부드러운 그림자 (그림 한 장을 칸 폭에 맞춰 깔기, 비율 유지)
-## 물체들 바로 아래 층에 따로 깔고, 물체가 사라지면 같이 사라짐
-var _shadow_tex: Texture2D
-var shadow_layer: Node2D
-func _set_shadow(s: Sprite2D, foot_w: float, iso_floor := false) -> void:
-	if _shadow_tex == null:
-		_shadow_tex = Spr.tex("deco/shadow_blob")
-		if _shadow_tex == null:
-			return
-	if shadow_layer == null or not is_instance_valid(shadow_layer):
-		shadow_layer = Node2D.new()
-		objects_layer.add_child(shadow_layer)
-		objects_layer.move_child(shadow_layer, 0)   # 물체 층 맨 앞(=맨 아래): 바닥 위, 모든 물체 아래
-		shadow_layer.position = Vector2(0, -100000)   # y 정렬에서 늘 가장 먼저 그려지게
-		shadow_layer.y_sort_enabled = false
-	var sh: Sprite2D = s.get_meta("shadow") if s.has_meta("shadow") else null
-	if sh == null or not is_instance_valid(sh):
-		sh = Sprite2D.new()
-		sh.texture = _shadow_tex
-		shadow_layer.add_child(sh)
-		s.set_meta("shadow", sh)
+## 땅에 눕는 그림자: 물체마다 자기 그림의 윤곽을 그대로 눕혀 씀 (키 큰 나무는 길게, 덤불·돌은 짧게).
+## 해가 왼쪽 위에 있어 오른쪽 앞으로 눕고, 한 묶음으로 모아 그려서 겹쳐도 더 진해지지 않음
+var shade_layer: CanvasGroup
+var _shade_mat: ShaderMaterial
+
+
+func _need_shade() -> void:
+	if shade_layer != null and is_instance_valid(shade_layer): return
+	shade_layer = CanvasGroup.new()
+	shade_layer.fit_margin = 2.0; shade_layer.clear_margin = 2.0
+	shade_layer.self_modulate = {"snow": Color(0.16, 0.26, 0.5, 0.22), "shore": Color(0.36, 0.2, 0.1, 0.26)}.get(Data.skin, Color(0.03, 0.14, 0.1, 0.27))
+	shade_layer.visible = light_on
+	add_child(shade_layer)
+	move_child(shade_layer, objects_layer.get_index())      # 바닥 위, 물체 아래
+	_shade_mat = ShaderMaterial.new()
+	_shade_mat.shader = Shader.new()
+	_shade_mat.shader.code = "shader_type canvas_item;\nvoid fragment(){ COLOR = vec4(1.0, 1.0, 1.0, step(0.4, texture(TEXTURE, UV).a)); }"
+
+
+## s의 그림자를 만들거나 새로 맞춤. lift: 그림 맨 아래에서 땅에 닿는 줄까지(세계 단위), lean: 옆으로 눕는 정도, len: 길이
+func _shade(s: Sprite2D, lift: float, lean: float, len: float) -> void:
+	_need_shade()
+	var h: Sprite2D = s.get_meta("shade") if s.has_meta("shade") else null
+	if h == null or not is_instance_valid(h):
+		h = Sprite2D.new()
+		h.material = _shade_mat
+		h.centered = false
+		shade_layer.add_child(h)
+		s.set_meta("shade", h)
 		s.tree_exiting.connect(func():
-			if is_instance_valid(sh): sh.queue_free())
+			if is_instance_valid(h): h.queue_free())
 		s.visibility_changed.connect(func():
-			if is_instance_valid(sh): sh.visible = s.visible)
-	# 접지 그늘: 물체가 땅에 닿는 곳만 작고 진하게 (원작: 진한 청록, 회색 아님)
-	var sw := foot_w * 1.05
-	sh.scale = Vector2(sw / _shadow_tex.get_width(), sw * 0.42 / _shadow_tex.get_height())
-	sh.position = s.global_position - shadow_layer.global_position + Vector2(foot_w * 0.08, -foot_w * 0.02)
-	sh.modulate = SHADOW_TINT
-	# 던진 그림자: 물체 윤곽을 바닥선에서 뒤집어 짧게 눕히고 오른쪽으로 기울임 (빛은 왼쪽 위)
-	var cs: Sprite2D = s.get_meta("cast") if s.has_meta("cast") else null
-	if cs == null or not is_instance_valid(cs):
-		cs = Sprite2D.new()
-		cs.material = _cast_mat()
-		shadow_layer.add_child(cs)
-		s.set_meta("cast", cs)
-		s.tree_exiting.connect(func():
-			if is_instance_valid(cs): cs.queue_free())
-		s.visibility_changed.connect(func():
-			if is_instance_valid(cs): cs.visible = s.visible)
-	cs.texture = s.texture
-	cs.centered = s.centered
-	cs.offset = s.offset
-	cs.flip_h = s.flip_h
-	cs.scale = Vector2(s.scale.x, -s.scale.y * CAST_LEN)
-	cs.skew = CAST_SKEW
-	cs.position = s.global_position - shadow_layer.global_position
-	if iso_floor:
-		# 정마름모 건물: 바닥 가운데 줄에서 뒤집어 오른쪽(빛 반대편)으로 눕힘 — 앞쪽 길 위로 안 떨어지게
-		cs.skew = -CAST_SKEW
-		cs.position += Vector2(0, -foot_w * 0.5)
-		sh.position = s.global_position - shadow_layer.global_position + Vector2(0, -foot_w * 0.5)
-		sh.scale = Vector2(foot_w * 2.0 / _shadow_tex.get_width(), foot_w * 1.0 / _shadow_tex.get_height())
+			if is_instance_valid(h): h.visible = s.visible)
+	s.set_meta("shade_v", [lift, lean, len])
+	_shade_sync(s)
+
+
+func _shade_sync(s: Sprite2D) -> void:
+	var h: Sprite2D = s.get_meta("shade")
+	if not is_instance_valid(h) or s.texture == null: return
+	var v: Array = s.get_meta("shade_v")
+	if h.texture != s.texture: h.texture = s.texture
+	h.offset = s.offset; h.flip_h = s.flip_h
+	var u := _used_rect(s.texture)
+	var by: float = s.position.y + (s.offset.y + u.end.y) * s.scale.y - float(v[0])      # 땅에 닿는 줄
+	var ln := float(v[1]); var k := float(v[2])
+	# 땅 줄보다 높이 z만큼 위의 점 → 오른쪽으로 ln*z, 아래로 -k*z
+	h.transform = Transform2D(Vector2(s.scale.x, 0), Vector2(-ln * s.scale.y, k * s.scale.y), Vector2(s.position.x + ln * (by - s.position.y), by + k * (s.position.y - by)))
+
+
+## 움직이거나 그림이 바뀌는 것들의 그림자 따라가기
+var _shade_t := 0.0
+func _step_shade(dt: float) -> void:
+	if not light_on or shade_layer == null or not is_instance_valid(shade_layer): return
+	var live: Array = walkers.map(func(w): return w["sprite"])
+	for q in [npc, npc2, pet]:
+		if not q.is_empty(): live.append(q["sprite"])
+	for uid in murlods:
+		if o_sprites.has(uid): live.append(o_sprites[uid])
+	for s in live:
+		if not is_instance_valid(s) or s.texture == null: continue
+		if not s.has_meta("shade"): _shade(s, 3.0, 0.5, -0.24)
+		else: _shade_sync(s)
+	_shade_t += dt
+	if _shade_t < 0.15: return
+	_shade_t = 0.0
+	for d in [b_sprites, o_sprites]:      # 건물·물체: 자리나 그림이 바뀐 것만
+		for s in d.values():
+			if not is_instance_valid(s) or not s.has_meta("shade"): continue
+			var key := [s.position, s.texture, s.scale]
+			if s.get_meta("shade_k", []) != key:
+				s.set_meta("shade_k", key)
+				_shade_sync(s)
+			var h: Sprite2D = s.get_meta("shade")
+			if is_instance_valid(h): h.modulate.a = 1.0 if s.modulate.a > 0.9 else 0.0      # 옮기느라 비치는 건물은 그림자 없이
+
+
+## 설정의 "빛과 그림자" 켜고 끄기 (느린 기기용)
+var light_on := true
+var _light_layer: CanvasLayer
+func set_light(on: bool) -> void:
+	light_on = on
+	if shade_layer != null and is_instance_valid(shade_layer): shade_layer.visible = on
+	if _light_layer != null: _light_layer.visible = on
 
 
 ## 원작 광원 느낌: 밝은 곳은 따뜻하게(노랑), 어두운 곳은 차갑게(청록), 채도·대비 조금 올림
@@ -903,6 +937,8 @@ func _add_grade() -> void:
 	r.material = m
 	cl.add_child(r)
 	add_child(cl)
+	_light_layer = cl
+	cl.visible = light_on
 	if Data.snowy and not "s_wake" in Game.done_quests:      # 우상이 깨어나면 눈이 그침
 		_add_snowfall()
 
@@ -937,19 +973,6 @@ func _add_snowfall() -> void:
 		p.initial_velocity_min = spec[2]; p.initial_velocity_max = spec[2] * 1.5
 		p.scale_amount_min = spec[1] * 0.7; p.scale_amount_max = spec[1]
 		cl.add_child(p)
-
-
-const SHADOW_TINT := Color(0.06, 0.22, 0.2, 0.55)
-const CAST_LEN := 0.3
-const CAST_SKEW := 0.9
-var _cast_material: ShaderMaterial
-func _cast_mat() -> ShaderMaterial:
-	if _cast_material == null:
-		var sh := Shader.new()
-		sh.code = "shader_type canvas_item;\nuniform vec4 tint : source_color = vec4(0.04, 0.2, 0.18, 0.42);\nvoid fragment(){ float a = texture(TEXTURE, UV).a; COLOR = vec4(tint.rgb, step(0.3, a) * tint.a); }"
-		_cast_material = ShaderMaterial.new()
-		_cast_material.shader = sh
-	return _cast_material
 
 
 func _place_sprite(s: Sprite2D, t: Texture2D, anchor: Vector2, width: float) -> void:
@@ -1011,6 +1034,8 @@ func _make_building(b: Dictionary) -> void:
 	s.set_meta("tex", t)
 	_solid(s, 0.13)
 	_chunk_for(x, y).add_child(s)
+	if b["type"] != "patch":      # 땅에 파인 밭은 높이가 없음. 건물은 바닥 마름모 가운데 줄에서 눕힘
+		_shade(s, (w + h) * 8.0 if d["category"] != "decor" else (w + h) * 5.0, 0.42, -0.2)
 	if b["type"] == "tribe_banner" and life != null:   # 깃발은 바람에 살랑살랑
 		s.material = life.flutter
 	b_sprites[int(b["uid"])] = s
@@ -1125,6 +1150,10 @@ func _make_obstacle(o: Dictionary) -> void:
 	else:
 		_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
+	if not otype in Game.WALKERS and not otype in ["grass", "ice_ship", "ice_ship_up", "leaf_ship", "raft", "raft_ruin"]:      # 풀은 땅에 붙어 있고 배는 물 위
+		if "tree" in otype or "palm" in otype: _shade(s, 5.0, 0.38, -0.18)
+		elif w * h >= 4: _shade(s, (w + h) * 7.0, 0.42, -0.2)
+		else: _shade(s, _used_rect(t).size.y * s.scale.y * 0.32, 0.42, -0.26)
 	_update_glow(o)
 
 
@@ -1384,6 +1413,7 @@ func _stake(p: Vector2, out: Vector2, tex: Array, k: int) -> void:
 	var sp := Sprite2D.new()
 	_place_sprite(sp, t, p + Vector2(0, 3.0), t.get_width() / SPR_PX)
 	_chunk_for(tx, ty).add_child(sp)
+	_shade(sp, 3.0, 0.5, -0.22)
 	border_sprites.append(sp)
 
 
@@ -2428,7 +2458,7 @@ func _sprite_top(s: Sprite2D, fallback: Vector2) -> Vector2:
 
 
 ## 퀘스트 찾기: 대상마다 위에 천천히 오르내리는 화살표
-const POINT_SEC := 20.0
+const POINT_SEC := 600.0      # 길잡이(hud)가 할 일이 끝나면 지움
 var pointers: Array = []        # [{"kind": b|o|w|s, "uid", "until"}]
 
 
@@ -2437,7 +2467,7 @@ func point_at(kind: String, uid: int) -> void:
 
 
 ## 대상들에 화살표를 띄우고, 다 보이면 한가운데로·아니면 가장 가까운 것으로 화면을 옮김. list: [[종류, 번호], …]
-func show_targets(list: Array) -> void:
+func show_targets(list: Array, go: bool = true) -> void:
 	pointers.clear()
 	var until := Time.get_ticks_msec() / 1000.0 + POINT_SEC
 	var box := Rect2(); var near := Vector2.ZERO; var nd := 1e12
@@ -2450,7 +2480,7 @@ func show_targets(list: Array) -> void:
 		var d := p.distance_squared_to(cam.position)
 		if d < nd:
 			nd = d; near = p
-	if nd > 1e11:
+	if nd > 1e11 or not go:
 		return
 	var v := _view_rect().size
 	cam.position = box.get_center() if box.size.x < v.x * 0.6 and box.size.y < v.y * 0.5 else near
@@ -2475,21 +2505,38 @@ func _target_pos(kind: String, uid: Variant) -> Vector2:
 
 func _draw_pointer(c: CanvasItem, now: float) -> void:
 	var t := Spr.tex("ui/s_down")
+	var view := _view_rect()
+	var bounce := (0.5 - 0.5 * cos(now * 3.2)) * 13.0      # 2초에 한 번쯤 부드럽게
+	var seen := false; var near := Vector2.INF; var nd := 1e12
 	for i in range(pointers.size() - 1, -1, -1):
 		var p: Dictionary = pointers[i]
-		var left := float(p["until"]) - now
 		var at := _target_pos(p["kind"], p["uid"])
-		if left <= 0.0 or at == Vector2.INF:
+		if float(p["until"]) < now or at == Vector2.INF:
 			pointers.remove_at(i)
 			continue
+		if not view.has_point(at):
+			var d := at.distance_squared_to(view.get_center())
+			if d < nd: nd = d; near = at
+			continue
+		seen = true
 		for mt in mark_taps:            # 말풍선이 떠 있으면 가리지 않게 그 위로
 			if p["kind"] in ["b", "w"] and int(mt[1]) == int(p["uid"]) and mt[2] == (p["kind"] == "w"):
 				at = Vector2((mt[0] as Rect2).get_center().x, (mt[0] as Rect2).position.y)
 		_scl(c, at)
-		var bounce := (0.5 - 0.5 * cos(now * 3.2)) * 13.0      # 2초에 한 번쯤 부드럽게
-		var sz := 44.0
-		c.draw_texture_rect(t, Rect2(at.x - sz / 2, at.y - sz - 4 - bounce, sz, sz), false, Color(1, 1, 1, minf(1.0, left)))
+		var sz := 48.0
+		c.draw_texture_rect(t, Rect2(at.x - sz / 2, at.y - sz - 4 - bounce, sz, sz), false)
 		_unscl(c)
+	if seen or near == Vector2.INF: return
+	# 가리킬 것이 모두 화면 밖이면 화면 가장자리에서 그쪽을 가리킴
+	var z := cam.zoom.x
+	var m := view.grow_individual(-150.0 / z, -140.0 / z, -80.0 / z, -140.0 / z)
+	var ctr := m.get_center()
+	var dir := (near - ctr).normalized()
+	var k := minf(m.size.x * 0.5 / maxf(absf(dir.x), 0.001), m.size.y * 0.5 / maxf(absf(dir.y), 0.001))
+	var sz2 := 58.0
+	c.draw_set_transform(ctr + dir * (k + bounce / z), dir.angle() - PI / 2.0, Vector2(1, 1) / z)
+	c.draw_texture_rect(t, Rect2(-sz2 / 2, -sz2 / 2, sz2, sz2), false)
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 ## 소원 있는 손님: 그 건물에서 가까운 한가한 주민이 맡음 (소원을 들어줄 때까지 같은 사람)
@@ -2633,6 +2680,7 @@ func _sync_signs() -> void:
 		var s := Sprite2D.new()
 		_place_sprite(s, tex, Vector2(Data.bx(at.x + 0.5, at.y + 0.5), Data.by(at.x + 0.5, at.y + 0.5) + 8.0), 40.0)
 		_chunk_for(at.x, at.y).add_child(s)
+		_shade(s, 4.0, 0.5, -0.22)
 		sign_sprites[t["id"]] = s
 		for dy in range(-1, 3):   # 팻말을 가리는 장식 나무는 비켜 줌
 			for dx in range(-1, 3):
@@ -3632,6 +3680,7 @@ func _sprite_rect(s: Sprite2D) -> Rect2:
 # ================================================================ 매 프레임
 func _process(delta: float) -> void:
 	_step_light()
+	_step_shade(delta)
 	_update_hold(delta)
 	frame += 1
 	Game.advance(delta)
@@ -3648,6 +3697,8 @@ func _process(delta: float) -> void:
 	var far := z < OVERVIEW_ZOOM
 	overview.visible = false   # 멀리 보기 그림은 옛 비스듬한 판 기준이라 2D 개편 동안 끔
 	objects_layer.visible = not far
+	if shade_layer != null: shade_layer.visible = not far and light_on
+	if floor_layer != null and is_instance_valid(floor_layer): floor_layer.visible = not far
 	decal_layer.visible = not far
 	if not far:
 		_update_walkers(min(delta, 0.2))

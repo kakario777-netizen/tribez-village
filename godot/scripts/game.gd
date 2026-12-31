@@ -1347,10 +1347,9 @@ func catch_up() -> void:
 	for j in buildings + obstacles.values() + ([explore] if not explore.is_empty() else []):      # 걸어가던 주민은 벌써 도착
 		if (j == explore or j["state"] in ["construct", "upgrade", "deal", "work"]) and is_waiting(j): _start_timer(j)
 	var n := _running_jobs().size()
-	var snd := Snd.sfx_on
-	Snd.sfx_on = false
+	Snd.quiet = true
 	tick(real * mini(speed, 10))
-	Snd.sfx_on = snd
+	Snd.quiet = false
 	n -= _running_jobs().size()
 	if real >= 60.0: message.emit("자리를 비운 동안 %s 지났어요%s" % [("%d일 %d시간" % [int(real / 86400.0), int(fmod(real, 86400.0) / 3600.0)]) if real >= 86400.0 else ("%d시간" % int(real / 3600.0)) if real >= 3600.0 else ("%d분" % int(real / 60.0)), ". 일 %d가지가 끝났어요!" % n if n > 0 else ""])
 	save_game()
@@ -1869,6 +1868,29 @@ func ach_ready_count() -> int:
 	for a in Data.achievements:
 		if ach_ready(a): c += 1
 	return c
+
+
+## 지금 받을 수 있는 단계 전부 (여러 단계를 한꺼번에 넘었을 수도 있음)
+func ach_all(a: Dictionary) -> Array:
+	var out: Array = []
+	for i in range(int(claimed.get(a["id"], 0)), a["tiers"].size()):
+		if ach_value(a["id"]) < int(a["tiers"][i]["count"]): break
+		out.append(a["tiers"][i])
+	return out
+
+
+func claim_all_ach() -> void:
+	var gold := 0; var x := 0
+	for a in Data.achievements:
+		var l := ach_all(a)
+		if l.is_empty(): continue
+		claimed[a["id"]] = int(claimed.get(a["id"], 0)) + l.size()
+		for t in l:
+			gold += int(t["gold"]); x += int(t["xp"])
+	if gold + x == 0: return
+	give({"gold": gold, "xp": x})
+	Snd.play("quest")
+	save_game()
 
 
 func claim_ach(a: Dictionary) -> bool:

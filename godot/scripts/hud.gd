@@ -11,7 +11,7 @@ var theme_: Theme
 var star: StarBadge
 var xp_bar: Bar
 var happy_bar: Bar
-var workers_lbl: CountPill
+var workers_lbl: Bar
 var pills: Dictionary = {}
 var pill_row: HBoxContainer
 var pill_col: VBoxContainer
@@ -106,7 +106,12 @@ class Bar extends Control:
 	var icon_tex: Texture2D = null
 	var col := Color8(150, 226, 70)
 	var col2 := Color8(60, 150, 30)
+	var groove := false      # 상태판 안의 홈 (테두리 없이 파인 자리)
+	var cap := ""            # 왼쪽에 작게 붙는 이름
 	func _draw() -> void:
+		if groove:
+			_draw_groove()
+			return
 		K.draw_wood(self, Rect2(Vector2.ZERO, size), int(size.y * 0.42))
 		var f := clampf(fraction, 0.0, 1.0)
 		var inr := Rect2(Vector2(6, 6), size - Vector2(12, 12))
@@ -131,6 +136,26 @@ class Bar extends Control:
 			K.draw_num(self, text, Vector2(x0 + isz + 4, size.y / 2.0), fs, Color8(255, 244, 214), true)
 			return
 		K.draw_num(self, text, size / 2.0, fs, Color8(255, 244, 214))
+
+
+	func _draw_groove() -> void:
+		var x0 := size.y + 4.0 if icon_tex != null else 0.0
+		var r := Rect2(x0, 0, size.x - x0, size.y)
+		K.draw_groove(self, r)
+		var f := clampf(fraction, 0.0, 1.0)
+		var inr := r.grow(-3.0)
+		if f > 0.02:
+			var fg := StyleBoxFlat.new()
+			fg.bg_color = col; fg.border_color = col.darkened(0.25); fg.border_width_bottom = 3
+			fg.set_corner_radius_all(int(inr.size.y * 0.4))
+			draw_style_box(fg, Rect2(inr.position, Vector2(maxf(inr.size.y, inr.size.x * f), inr.size.y)))
+		if icon_tex != null:      # 그림은 비율 그대로 홈 왼쪽에
+			var k := (size.y + 4.0) / maxf(icon_tex.get_width(), icon_tex.get_height())
+			var isz := icon_tex.get_size() * k
+			draw_texture_rect(icon_tex, Rect2(Vector2(size.y * 0.5 - isz.x * 0.5, (size.y - isz.y) * 0.5), isz), false)
+		var fs := int(size.y * 0.66)
+		while fs > 12 and K.bold_raw().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 8.0: fs -= 1
+		K.draw_num(self, text, r.get_center(), fs, Color8(255, 246, 222))
 
 
 ## 위쪽 자원 칸: 원본 그림을 늘리지 않고 그대로, 아이콘은 동그란 홈에, 숫자는 짙은 속판 한가운데
@@ -210,9 +235,55 @@ class CountPill extends Control:
 		K.draw_num(self, text, Vector2((size.x + size.y) / 2.0, size.y / 2.0), int(size.y * 0.56))
 
 
+## 소리 크기 막대: 끌거나 눌러서 맞춤. 맨 왼쪽은 꺼짐. 손을 떼면 그 크기로 한 번 들려줌
+class VolSlider extends Control:
+	var kind := "music"
+	var sample := ""
+	var held := false
+	func _ready() -> void: mouse_filter = Control.MOUSE_FILTER_STOP
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			held = e.pressed
+			if held: _to(e.position.x)
+			else:
+				Snd.save_vol()
+				if kind == "sfx": Snd.play(sample)
+				elif kind == "voice": Snd.say(sample)
+			accept_event()
+		elif e is InputEventMouseMotion and held:
+			_to(e.position.x); accept_event()
+	func _track() -> Rect2: return Rect2(14, size.y / 2.0 - 10, size.x - 88, 20)
+	func _to(x: float) -> void:
+		var r := _track()
+		Snd.set_vol(kind, snappedf(clampf((x - r.position.x) / r.size.x, 0.0, 1.0), 0.05))
+		queue_redraw()
+	func _draw() -> void:
+		var r := _track(); var v := float(Snd.vol[kind])
+		K.draw_groove(self, r)
+		if v > 0.0:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color8(122, 186, 62); sb.border_color = Color8(82, 140, 36); sb.border_width_bottom = 3
+			sb.set_corner_radius_all(8)
+			draw_style_box(sb, Rect2(r.position + Vector2(3, 3), Vector2(maxf(14.0, (r.size.x - 6) * v), 14)))
+		var c := Vector2(r.position.x + r.size.x * v, size.y / 2.0)
+		for q in [[17.0, Color8(62, 30, 14)], [15.0, Color8(214, 124, 56)], [11.0, Color8(255, 214, 140)]]: draw_circle(c, q[0], q[1], true, -1.0, true)
+		K.draw_num(self, "%d" % int(round(v * 100)) if v > 0.0 else "끔", Vector2(size.x - 30, size.y / 2.0), 22)
+
+
 # ---------------------------------------------------------------- 만들기
+## 폰의 뒤로 가기: 창이 떠 있으면 창만 닫고, 없으면 저장하고 나감
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST: return
+	if dialog_layer != null and dialog_layer.get_child_count() > 0: close_dialog()
+	elif advisor != null and advisor.visible: next_advisor()
+	else:
+		Game.save_game()
+		get_tree().quit()
+
+
 func _ready() -> void:
 	layer = 5
+	get_tree().quit_on_go_back = false
 	theme_ = Theme.new()
 	theme_.default_font = load("res://assets/fonts/Jua-Regular.ttf")
 	theme_.default_font_size = 20
@@ -374,34 +445,37 @@ func _corner(c: Control, preset: int, margin: int, grow_h: int, grow_v: int) -> 
 
 
 func _build_top_left() -> void:
-	var box := K.hbox(0)
-	star = StarBadge.new()
-	star.custom_minimum_size = Vector2(100, 100)
-	star.mouse_filter = Control.MOUSE_FILTER_STOP
-	star.gui_input.connect(func(e): _click(e, func(): show_msg("레벨 %d · 경험치 %d" % [Game.level, Game.xp])))
-	box.add_child(star)
-	var bars := K.vbox(3)
-	xp_bar = Bar.new()
-	xp_bar.custom_minimum_size = Vector2(230, 38)
-	xp_bar.col = Color8(84, 182, 246)
-	bars.add_child(xp_bar)
-	happy_bar = Bar.new()
-	happy_bar.custom_minimum_size = Vector2(230, 38)
+	# 나무판 한 장 안에: 위 = 레벨 별과 경험치, 아래 = 행복과 주민
+	var box := Control.new()
+	box.custom_minimum_size = Vector2(372, 114)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fr := TextureRect.new()
+	fr.texture = Spr.tex("ui2/status_frame")
+	fr.mouse_filter = Control.MOUSE_FILTER_STOP      # 판을 눌러도 뒤의 섬이 눌리지 않게
+	box.add_child(fr)
+	fr.position = Vector2(50, 2)
+	xp_bar = Bar.new(); xp_bar.groove = true
+	xp_bar.col = Color8(70, 160, 236)
+	_stat(box, xp_bar, Rect2(118, 19, 230, 32), func(): show_msg("레벨 %d · 다음 레벨까지 경험치 %s" % [Game.level, Data.fmt_num(maxi(0, Game.xp_for_next() - Game.xp))]))
+	happy_bar = Bar.new(); happy_bar.groove = true
 	happy_bar.icon_tex = Spr.tex("ui/icon_smile")
-	happy_bar.col = Color8(250, 196, 64)
-	happy_bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	happy_bar.gui_input.connect(func(e): _click(e, func(): _happy_msg()))
-	bars.add_child(happy_bar)
-	var wp := CountPill.new()
-	wp.custom_minimum_size = Vector2(132, 36)
-	wp.icon_tex = K.icon("worker", 30).texture
-	workers_lbl = wp
-	wp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	wp.mouse_filter = Control.MOUSE_FILTER_STOP
-	wp.gui_input.connect(func(e): _click(e, func(): show_msg("주민 %d명 중 %d명 작업 중" % [Game.population(), Game.busy_workers()])))
-	bars.add_child(wp)
-	box.add_child(bars)
+	happy_bar.col = Color8(226, 150, 40)
+	_stat(box, happy_bar, Rect2(118, 60, 116, 32), func(): _happy_msg())
+	workers_lbl = Bar.new(); workers_lbl.groove = true
+	workers_lbl.icon_tex = K.icon("worker", 30).texture
+	workers_lbl.col = Color8(96, 160, 62)
+	_stat(box, workers_lbl, Rect2(242, 60, 106, 32), func(): show_msg("주민 %d명 중 %d명이 쉬고 있어요 (%d명 일하는 중)" % [Game.population(), Game.free_workers(), Game.busy_workers()]))
+	star = StarBadge.new()
+	star.custom_minimum_size = Vector2(112, 112)
+	_stat(box, star, Rect2(0, 0, 112, 112), func(): show_msg("레벨 %d · 경험치 %d" % [Game.level, Game.xp]))
 	_corner(box, Control.PRESET_TOP_LEFT, 8, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_END)
+
+
+func _stat(box: Control, c: Control, r: Rect2, cb: Callable) -> void:
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.gui_input.connect(func(e): _click(e, cb))
+	box.add_child(c)
+	c.position = r.position; c.size = r.size
 
 
 func _click(e: InputEvent, cb: Callable) -> void:
@@ -558,12 +632,14 @@ func _build_quest_column() -> void:
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	sc.scroll_deadzone = 14
-	quest_col = K.vbox(8)
+	quest_col = K.vbox(6)
+	quest_col.mouse_filter = Control.MOUSE_FILTER_PASS
 	sc.add_child(quest_col)
 	root.add_child(sc)
 	_normal_ui.append(sc)
 	sc.anchor_left = 0; sc.anchor_right = 0; sc.anchor_top = 0; sc.anchor_bottom = 1
-	sc.offset_left = 10; sc.offset_right = 86; sc.offset_top = 130; sc.offset_bottom = -108
+	sc.offset_left = 10; sc.offset_right = 122; sc.offset_top = 126; sc.offset_bottom = -104
+	sc.gui_input.connect(func(e): _quest_drag(sc, e))
 
 
 func _build_bottom_left() -> void:
@@ -575,6 +651,7 @@ func _build_bottom_left() -> void:
 	daily_badge.position = Vector2(56, -4); daily_badge.size = Vector2(32, 32)
 	row.add_child(qr)
 	var mr := K.square("ic:map", 84, island_dialog)
+	_tag(mr, ["map"], false)
 	map_badge = CountBadge.new()
 	map_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mr.add_child(map_badge)
@@ -804,6 +881,8 @@ func _build_toast() -> void:
 func _process(delta: float) -> void:
 	if toast.visible and Time.get_ticks_msec() / 1000.0 > toast_until:
 		toast.visible = false
+	_quest_scroll(delta)
+	_guide_step(delta)
 	hud_timer += delta
 	if hud_timer > 0.1:
 		hud_timer = 0.0
@@ -854,13 +933,15 @@ func update_hud() -> void:
 	var hl := Game.happy_level()
 	var h0 := Game.happy_at(hl)
 	happy_bar.fraction = float(Game.happiness() - h0) / max(1, Game.happy_at(hl + 1) - h0)
-	happy_bar.text = "레벨 %d" % hl
+	happy_bar.text = "행복 %d" % hl
 	happy_bar.queue_redraw()
 	if _happy_isl == Data.island and hl > _happy_lv and _happy_lv > 0:
 		Snd.play("levelup", -8.0)
 		show_msg("행복 레벨 %d! 주민을 %d명까지 부를 수 있어요" % [hl, maxi(hl, Game.population())])
 	_happy_isl = Data.island; _happy_lv = hl
-	workers_lbl.text = "%d / %d" % [Game.free_workers(), Game.population()]
+	workers_lbl.text = "%d/%d" % [Game.free_workers(), Game.population()]
+	workers_lbl.fraction = float(Game.free_workers()) / maxf(1.0, Game.population())
+	workers_lbl.queue_redraw()
 	pills["gold"].text = "%s" % Data.fmt_num(_shown("gold", Game.gold))
 	pills["food"].text = "%d/%d" % [_shown("food", Game.food), Game.capacity()]
 	_layout_other()
@@ -1032,6 +1113,10 @@ func _step_tex(s: Dictionary) -> Texture2D:
 			if ResourceLoader.exists("res://assets/sprites2d/%s.png" % mn):
 				return Spr.tex(mn)
 	var t: String = str(s["target"]).split("|")[0]
+	var qi := Spr.tex("qicon/" + str({"guardian_2": "guardian_1", "guardian_3": "guardian_1", "guardian_4": "guardian_1", "huge_stone": "big_stone", "big_snowdrift": "snowdrift", "chest_jamboa": "chest", "ice_ship_up": "ice_ship",
+		"idol_mended": "idol_broken", "idol_awake": "idol_broken", "merchant_ruin": "merchant_tent", "music_ruin": "music_house", "raft_ruin": "raft", "sand_house_4": "sand_house_3", "sand_ruin_1": "sand_house_3", "sand_ruin_2": "sand_house_3",
+		"sand_ruin_3": "sand_house_3", "sand_ruin_4": "sand_house_3", "stonehenge2": "stonehenge", "stonehenge_ruin": "stonehenge", "stonehenge_up": "stonehenge"}.get(t, t)))      # 아이콘용으로 따로 그린 그림
+	if qi != null: return qi
 	if Data.building_defs.has(t):
 		var bt := Spr.building(t, 1)
 		if bt != null:
@@ -1055,12 +1140,73 @@ func _quest_icon(q: Dictionary) -> String:
 	return "📜" if q["implemented"] else "🚧"
 
 
+## 왼쪽 퀘스트 단추: 틀(slot) 비율 그대로 크게, 그림은 투명 여백을 떼고 틀 안쪽에 꽉 차게
+const QB_W := 108.0
+func _quest_btn(q: Dictionary) -> Control:
+	var ft: Texture2D = load("res://assets/sprites/ui/slot.png")
+	var k := QB_W / ft.get_width()
+	var b := Button.new()
+	b.flat = true; b.focus_mode = Control.FOCUS_NONE
+	b.mouse_filter = Control.MOUSE_FILTER_PASS      # 단추 위에서 끌어도 목록이 움직이게
+	b.custom_minimum_size = Vector2(QB_W, ft.get_height() * k)
+	for st in ["normal", "hover", "pressed", "focus"]: b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	var f := K.tex_rect(ft, QB_W, ft.get_height() * k)
+	b.add_child(f)
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var t := _quest_tex(q)
+	if t != null:
+		var at := AtlasTexture.new()
+		at.atlas = t; at.region = island._used_rect(t)
+		var pic := K.tex_rect(at, 10, 10)
+		b.add_child(pic)
+		pic.position = Vector2(19, 25) * k; pic.size = Vector2(88, 80) * k
+	b.pressed.connect(K._click_sfx)
+	K.press_fx(b)
+	b.pressed.connect(func(): if not _qdragged: quest_dialog(q))
+	return b
+
+
+## 손가락·마우스로 끌기: 조금만 움직여도 바로 따라오고, 놓으면 미끄러지다 멈춤
+var _qdrag := false
+var _qdragged := false
+var _qy := 0.0
+var _qv := 0.0
+func _quest_drag(sc: ScrollContainer, e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
+		_qdrag = true; _qdragged = false; _qy = e.global_position.y; _qv = 0.0
+
+
+func _input(e: InputEvent) -> void:
+	if not _qdrag: return
+	var sc: ScrollContainer = quest_col.get_parent()
+	if e is InputEventMouseMotion:
+		var dy: float = e.global_position.y - _qy
+		if not _qdragged and absf(dy) < 9.0: return
+		_qdragged = true
+		_qacc += -dy / ui_scale; _qy = e.global_position.y
+		_qv = lerpf(_qv, -dy / ui_scale / maxf(get_process_delta_time(), 0.008), 0.4)
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
+		_qdrag = false
+		if sc.scroll_vertical < 0: _qv = 0.0
+
+
+var _qacc := 0.0
+func _quest_scroll(d: float) -> void:
+	if not _qdrag and absf(_qv) > 20.0:
+		_qacc += _qv * d
+		_qv *= pow(0.02, d)
+	if absf(_qacc) >= 1.0:
+		var n := int(_qacc)
+		_qacc -= n
+		(quest_col.get_parent() as ScrollContainer).scroll_vertical += n
+
+
 func _rebuild_quest_column() -> void:
 	for c in quest_col.get_children():
 		c.queue_free()
 	for qid in Game.quest_order:
 		var q: Dictionary = Data.quest_by_id[qid]
-		var b := K.square(_quest_tex(q), 68, func(): quest_dialog(q))
+		var b := _quest_btn(q)
 		if not q["implemented"]:
 			b.modulate = Color(0.8, 0.8, 0.8)
 		quest_col.add_child(b)
@@ -1224,7 +1370,8 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false, ma
 	var bn := K.banner(title, 26)
 	bn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	trow.add_child(bn)
-	trow.add_child(K.close_button(close_dialog, 54))
+	var rsp0 := Control.new(); rsp0.custom_minimum_size = Vector2(54, 54)
+	trow.add_child(rsp0)
 	v.add_child(trow)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1264,7 +1411,11 @@ func _fit(sc: ScrollContainer, body: Control, max_h: float) -> void:
 		sc.custom_minimum_size.y = min(body.get_combined_minimum_size().y + 2, max_h)
 
 
+var _talk_dialog := false      # 퀘스트 창이 말하는 중 (창이 사라지면 바로 멈춤)
 func _clear_dialog() -> void:
+	if _talk_dialog:
+		_talk_dialog = false
+		Snd.hush()
 	for c in dialog_layer.get_children():
 		c.queue_free()
 		dialog_layer.remove_child(c)
@@ -1392,7 +1543,6 @@ func _window(title: String, w: float, move_cb: Callable = Callable()) -> VBoxCon
 	tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	trow.add_child(tl)
 	var rsp := Control.new(); rsp.custom_minimum_size = Vector2(SIDE, 52)
-	_place(rsp, K.close_button(close_dialog, 52), Vector2(SIDE - 52, 0), Vector2(52, 52))
 	trow.add_child(rsp)
 	v.add_child(trow)
 	var body := K.vbox(10)
@@ -1673,6 +1823,7 @@ func _harbor_panel(body: VBoxContainer, b: Dictionary) -> void:
 		for e in dest:
 			var db := K.button(str(e["name"]), "teal" if e == to else "gray", 21, func(): _ship_to = str(e["id"]); building_dialog(b))
 			db.custom_minimum_size = Vector2(200, 48)
+			if e != to: _tag(db, ["shipto:" + str(e["id"])], false)
 			dr.add_child(db)
 		body.add_child(dr)
 	var ships := K.hbox(30)
@@ -1692,6 +1843,7 @@ func _harbor_panel(body: VBoxContainer, b: Dictionary) -> void:
 	for r in Game.SHIP_TIME.keys():
 		if not Game.res_open(r): continue
 		var rb := K.square(Spr.tex("ui/icon_" + K.icon_for(r)), 78, func(): _ship_res = r; again.call())
+		if r != _ship_res: _tag(rb, ["shipres:" + str(r)], false)
 		var v := K.vbox(2)
 		var cc := CenterContainer.new()
 		cc.add_child(rb)
@@ -1714,6 +1866,7 @@ func _harbor_panel(body: VBoxContainer, b: Dictionary) -> void:
 	gr.add_child(K.chip("hourglass", Data.fmt_time(_ship_n * float(Game.SHIP_TIME[_ship_res])), 24, K.INK))
 	var sb := _btn("%s으로 보내기" % to["name"], Game.ship_block(b, str(to["id"]), _ship_res, _ship_n), "green", _seq(func(): Game.send_ship(b, str(to["id"]), _ship_res, _ship_n), close_dialog), 22)
 	sb.custom_minimum_size = Vector2(270, 56)
+	_tag(sb, ["shipgo"], false)
 	gr.add_child(sb)
 	body.add_child(gr)
 
@@ -1831,7 +1984,6 @@ func open_store(tab: String) -> void:
 		tabs.add_child(tb)
 	tsc.add_child(tabs)
 	top.add_child(tsc)
-	top.add_child(K.close_button(close_dialog, 50))
 	v.add_child(top)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1938,6 +2090,9 @@ func _store_card(d: Dictionary) -> Control:
 # ---------------------------------------------------------------- 퀘스트 (원작의 파란 창)
 func quest_dialog(q: Dictionary) -> void:
 	_clear_dialog()
+	var quit_ := func():      # 그냥 닫아도 할 곳에 화살표는 띄워 둠 (화면은 옮기지 않음)
+		close_dialog()
+		_guide_quest(q, false)
 	Snd.play("open", -5.0)
 	var vs := root.size
 	var dim := ColorRect.new()
@@ -1952,11 +2107,14 @@ func quest_dialog(q: Dictionary) -> void:
 	var w: float = min(vs.x - 60.0, 1020.0)
 	var col := K.vbox(14)
 	col.custom_minimum_size = Vector2(w, 0)
-	col.mouse_filter = Control.MOUSE_FILTER_STOP
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE      # 말풍선·할 일 줄 사이 빈 곳을 눌러도 닫힘
 	# 위: 초상 + 이름표 / 말풍선(제목 + 설명)
 	var head := K.hbox(10)
 	var fc := K.vbox(-16)
-	fc.add_child(_ring_portrait(150, str(q["giver"])))
+	var face := _ring_portrait(150, str(q["giver"]))
+	face.mouse_filter = Control.MOUSE_FILTER_STOP      # 얼굴을 누르면 다시 말함
+	face.gui_input.connect(func(e): _click(e, func(): Snd.say(str(q["id"]) + "_d")))
+	fc.add_child(face)
 	var g: Dictionary = Data.givers.get(q["giver"], {})
 	var np := PanelContainer.new()
 	np.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 14, 2, 14, 4))
@@ -2010,21 +2168,23 @@ func quest_dialog(q: Dictionary) -> void:
 		tm.add_child(tl)
 		h.add_child(tm)
 		if not ok and q["implemented"]:
-			var fb := K.tex_button2("btn_find", func(): _find(s), 84, 64)
+			var fb := K.tex_button2("btn_find", func(): _find(s, q, i), 84, 64)
 			fb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(fb)
 		row.add_child(h)
+		if not ok and q["implemented"]:      # 줄 아무 데나 눌러도 찾아감
+			row.mouse_filter = Control.MOUSE_FILTER_STOP
+			row.gui_input.connect(func(e): _click(e, func(): _find(s, q, i)))
 		col.add_child(row)
 	if not q["implemented"]:
 		var cr := CenterContainer.new()
 		cr.add_child(K.button("건너뛰기 (보상 없음)", "orange", 20, _seq(func(): Game.complete_quest(q, false), close_dialog)))
 		col.add_child(cr)
 	cc.add_child(col)
-	var close := K.close_button(close_dialog, 56)
-	close.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	head.add_child(close)
-	dim.gui_input.connect(func(e): _click(e, close_dialog))
+	dim.gui_input.connect(func(e): _click(e, quit_))
 	K.pop_in(col)
+	Snd.say(str(q["id"]) + "_d")
+	_talk_dialog = true
 
 
 ## 금테 원 안에 초상
@@ -2049,94 +2209,176 @@ const MAKES := {"lumber": "lumber_mill", "stone": "quarry", "cut_stone": "stone_
 
 
 ## 돋보기: 지금 손대야 하는 바로 그것들을 화살표로 (예: 2레벨로 올릴 퀘스트면 아직 2레벨이 아닌 건물 전부)
-func _find(s: Dictionary) -> void:
+func _find(s: Dictionary, q: Dictionary = {}, i: int = -1) -> void:
 	close_dialog()
-	if s["type"] == "have":          # 모아 두기: 그 자원을 만드는 건물의 거래로 안내
-		s = {"type": "deal", "target": MAKES.get(str(s["target"]), "patch"), "deal": "", "count": 1, "level": 1, "from": "", "text": ""}
-	var tgt := str(s["target"])
-	_guide_start(s)
-	var list: Array = []
-	match s["type"]:
-		"visit":
-			island_dialog()
+	_g_quest = q; _g_i = i
+	_g_until = Time.get_ticks_msec() / 1000.0 + 600.0
+	_point(s, true)
+
+
+## 길잡이가 따라가는 퀘스트: 그 할 일이 끝날 때까지 화살표를 새로 고치고, 끝나면 다음 할 일로 넘어감
+var _g_quest: Dictionary = {}
+var _g_i := -1
+var _g_until := 0.0
+var _g_t := 0.0
+
+
+func _guide_quest(q: Dictionary, go: bool) -> void:
+	for i in q["steps"].size():
+		if Game.step_progress(q, i) < int(q["steps"][i]["count"]):
+			_g_quest = q; _g_i = i
+			_g_until = Time.get_ticks_msec() / 1000.0 + 600.0
+			_point(q["steps"][i], go)
 			return
+	_guide_stop()
+
+
+func _guide_stop() -> void:
+	_g_quest = {}; guide = []
+	island.pointers.clear()
+
+
+func _guide_step(d: float) -> void:
+	if _g_quest.is_empty(): return
+	_g_t += d
+	if _g_t < 0.5: return
+	_g_t = 0.0
+	if not Game.active_quests.has(_g_quest["id"]) or not Game.quest_here(_g_quest) or Time.get_ticks_msec() / 1000.0 > _g_until:
+		_guide_stop(); return
+	if dialog_layer.get_child_count() > 0 or not island.ghost.is_empty() or island.edit: return
+	if _g_i < 0 or Game.step_progress(_g_quest, _g_i) >= int(_g_quest["steps"][_g_i]["count"]):
+		_guide_quest(_g_quest, false)
+	else:
+		_point(_g_quest["steps"][_g_i], false)
+
+
+## 할 일 하나를 가리킴. go: 화면을 옮기고 필요한 창·안내말까지 띄움 / 아니면 화살표만 조용히
+func _point(s: Dictionary, go: bool) -> void:
+	var r := _targets(s)
+	_guide_start(r.get("step", s), r)
+	var list: Array = r.get("list", [])
+	if go and r.has("ship"): _ship_to = str(r["ship"][0]); _ship_res = str(r["ship"][1]); _ship_n = int(r["ship"][2])
+	if list.is_empty(): island.pointers.clear()
+	else: island.show_targets(list, go)
+	if not go: return
+	if str(r.get("msg", "")) != "": show_msg(str(r["msg"]))
+	if r.has("store"): open_store(str(r["store"]))
+	elif r.has("map"): island_dialog()
+
+
+## 할 일 → 어디를 가리킬지. list: 섬 위 대상, store: 열 상점 탭, map: 섬 지도, msg: 안내말
+func _targets(s: Dictionary) -> Dictionary:
+	var kind := str(s["type"])
+	if kind == "have":          # 모아 두기: 그 자원을 만드는 건물의 거래로 안내
+		var res_ := str(s["target"]); var mk: String = MAKES.get(res_, "patch")
+		if Game.count(mk) == 0:      # 이 섬에 없으면 그 자원이 나오는 다른 건물로 (눈 섬의 음식 = 식당·돼지 농장)
+			for b in Game.buildings:
+				if Game.bdef(b)["deals"].any(func(d): return d["reward"].has(res_)): mk = str(b["type"]); break
+		var r0 := _targets({"type": "deal", "target": mk, "deal": "", "count": 1, "level": 1, "from": "", "text": ""})
+		r0["step"] = {"type": "deal", "target": mk, "deal": ""}
+		return r0
+	var tgt := str(s["target"])
+	var list: Array = []
+	match kind:
+		"visit":
+			return {"map": tgt}
 		"receive":
 			for sh in Game.shipments:
 				if str(sh["to"]) == Data.island:
-					show_msg("비행선이 오는 중이에요 (%s)" % Data.fmt_time(maxf(1.0, float(sh["at"]) - Game.clock)))
-					return
+					return {"msg": "비행선이 오는 중이에요 (%s)" % Data.fmt_time(maxf(1.0, float(sh["at"]) - Game.clock)), "list": _find_b("zeppelin_harbor", func(_b): return true)}
 			var fr: String = str(s.get("fromIsland", "marble_fjord" if Data.island == Data.HOME else Data.HOME))
-			show_msg("%s 선착장에서 보내야 해요" % str(Data.island_info(fr)["name"]))
-			return
+			return {"map": fr, "msg": "%s 선착장에서 보내야 해요" % str(Data.island_info(fr)["name"])}
 		"send":
-			if s.has("to"): _ship_to = str(s["to"])
-			if Data.island != Data.HOME or s.has("to"): _ship_res = str(s["target"])
-			tgt = "zeppelin_harbor"
-			list = _find_b(tgt, func(_b): return true)
+			var h := _find_pref("zeppelin_harbor", func(b): return b["state"] == "idle" and int(b["level"]) >= 1)
+			if h.is_empty(): return _need("zeppelin_harbor", s)
+			return {"list": h, "ship": [str(s.get("to", "marble_fjord" if Data.island == Data.HOME else Data.HOME)), tgt, _ship_n]}
 		"build":
-			if Data.building_defs.has(tgt):
-				open_store(Data.building_defs[tgt]["category"])
-			return
+			return _need(tgt, s)
 		"clear", "gather":
 			list = _find_obs(tgt.split("|"))
 		"chicken":
 			list = _find_obs(["murlod"])
+			if list.is_empty() and Game.count("chicken_lair") == 0: return _need("chicken_lair", s)
 		"expand":
-			list = [["s", tgt]]
+			return _to_land(tgt)
 		"upgrade":
-			list = _find_b(tgt, func(b): return int(b["level"]) < int(s["level"]) and b["state"] != "upgrade")
-			if list.is_empty():
-				list = _find_b(tgt, func(b): return int(b["level"]) < int(s["level"]))
-			if list.is_empty() and Data.building_defs.has(tgt):      # 올릴 게 없으면 더 지어야 함
-				open_store(Data.building_defs[tgt]["category"])
-				return
+			list = _find_b(tgt, func(b): return int(b["level"]) < int(s["level"]) and b["state"] == "idle")
+			if list.is_empty(): list = _find_b(tgt, func(b): return int(b["level"]) < int(s["level"]))
+			if list.is_empty(): return _need(tgt, s)      # 올릴 게 없으면 더 지어야 함
 		"find":
+			var spare: Array = []      # 지금 당장은 안 되지만 기다리면 되는 곳
 			for src in str(s["from"]).split("|"):
 				var p := src.split(":")
-				if p.size() < 2 or not list.is_empty():
-					continue
+				if p.size() < 2: continue
 				match p[0]:
-					"tax": list = _find_pref(p[1], func(b): return Game.tax_ready(b))
-					"dealdone", "deal": list = _find_pref(p[1], func(b): return b["state"] == "idle")
-					"upgrade": list = _find_b(p[1], func(b): return int(b["level"]) < Game.bdef(b)["levels"].size())
-					"clear", "gather": list = _find_obs([p[1]])
+					"tax":
+						list += _find_b(p[1], func(b): return Game.tax_ready(b)); spare += _find_b(p[1], func(_b): return true)
+					"dealdone", "deal":
+						list += _find_b(p[1], func(b): return b["state"] in ["idle", "ready"]); spare += _find_b(p[1], func(_b): return true)
+					"upgrade": list += _find_b(p[1], func(b): return int(b["level"]) < Game.bdef(b)["levels"].size())
+					"clear", "gather": list += _find_obs([p[1]])
+			if list.is_empty(): list = spare
 		"wish":
-			for w in _find_b(tgt, func(b): return Game.wish_ready(b)):
-				list.append(["w", w[1]])
-			if list.is_empty():
-				list = _find_b(tgt, func(_b): return true)
+			for w in _find_b(tgt, func(b): return Game.wish_ready(b)): list.append(["w", w[1]])
+			if list.is_empty(): list = _find_b(tgt, func(_b): return true)
 		"tax":
 			list = _find_pref(tgt, func(b): return Game.tax_ready(b))
 		"deal":
 			list = _find_pref(tgt, func(b): return b["state"] == "idle")
-	if list.is_empty() and Data.building_defs.has(tgt):
-		open_store(Data.building_defs[tgt]["category"])
-	elif list.is_empty() and _find_locked(s):
-		pass
-	elif list.is_empty():
-		show_msg("곧 나타날 거예요. 조금만 기다려요" if tgt in Game.WALKERS or "clear:" + Game.walker_kind() in str(s["from"]) else "근처에 대상이 없어요")
-	else:
-		island.show_targets(list)
+		"dealdone":      # 다 된 것부터 거두고, 없으면 새로 시킬 곳
+			list = _find_b(tgt, func(b): return b["state"] == "ready")
+			if list.is_empty(): list = _find_pref(tgt, func(b): return b["state"] == "idle")
+	if not list.is_empty(): return {"list": list.slice(0, 12)}
+	if Data.building_defs.has(tgt): return _need(tgt, s)
+	return _find_locked(s)
+
+
+## 건물이 있어야 할 때: 짓는 중이면 그 건물을, 아니면 상점에서 그 카드를
+func _need(id: String, s: Dictionary) -> Dictionary:
+	if not Data.building_defs.has(id): return {}
+	var making := _find_b(id, func(b): return b["state"] == "construct")
+	if not making.is_empty() and Game.count(id) >= int(s["count"]) and s["type"] == "build": return {"list": making}
+	return {"store": Data.building_defs[id]["category"], "build": id}
+
+
+## 땅 열기: 바로 열 수 있으면 그 팻말, 아니면 그쪽으로 가는 길에 있는 팻말
+func _to_land(id: String) -> Dictionary:
+	var t := Game.territory_by_id(id)
+	if t.is_empty(): return {}
+	if island.sign_sprites.has(id): return {"list": [["s", id]]}
+	var c := Vector2(t["area"][0], t["area"][1]) if t["area"] is Array and t["area"].size() >= 2 and not t["area"][0] is Array else Vector2(island._sign_tile(t))
+	var best := ""; var bd := 1e12
+	for k in island.sign_sprites.keys():
+		var tt := Game.territory_by_id(str(k))
+		var d := Vector2(island._sign_tile(tt)).distance_squared_to(c)
+		if d < bd: bd = d; best = str(k)
+	return {"list": [["s", best]], "msg": "먼저 옆 땅을 열어야 해요", "land": best} if best != "" else {"msg": "아직 갈 수 없는 땅이에요"}
 
 
 ## 찾을 것이 이 섬에 없을 때: 아직 안 연 땅에 있으면 그 땅의 팻말을, 거기서만 나오는 건물이 없으면 상점을 보여 줌
-func _find_locked(s: Dictionary) -> bool:
+func _find_locked(s: Dictionary) -> Dictionary:
 	var types: Array = str(s["target"]).split("|")
+	var need := ""
 	for src in str(s["from"]).split("|"):
 		var p := src.split(":")
 		if p.size() < 2: continue
 		types.append(p[1])
-		if p[0] in ["tax", "deal", "dealdone", "upgrade"] and Data.building_defs.has(p[1]) and Game.count(p[1]) == 0:
-			open_store(Data.building_defs[p[1]]["category"])
-			return true
+		if need == "" and p[0] in ["tax", "deal", "dealdone", "upgrade"] and Data.building_defs.has(p[1]) and Game.count(p[1]) == 0: need = p[1]
+	if need != "": return _need(need, s)
+	var busy: Array = []; var land: Dictionary = {}
 	for o in Game.obstacles.values():
-		if not (o["type"] in types) or Game.is_unlocked(int(o["x"]), int(o["y"])): continue
-		var t := Game.territory_at(int(o["x"]), int(o["y"]))
-		if t.is_empty(): continue
-		if Game.territory_adjacent(t): island.show_targets([["s", t["id"]]])
-		show_msg("%s 땅을 열면 있어요" % str(t["name"]))
-		return true
-	return false
+		if not (o["type"] in types): continue
+		if Game.is_unlocked(int(o["x"]), int(o["y"])): busy.append(["o", int(o["uid"])]); continue
+		if land.is_empty() or not Game.territory_adjacent(land):
+			var t := Game.territory_at(int(o["x"]), int(o["y"]))
+			if not t.is_empty() and not Game.territory_open(t): land = t
+	if not busy.is_empty(): return {"list": busy.slice(0, 3), "msg": "준비되면 다시 할 수 있어요"}      # 일하는 중이거나 다시 자라는 중
+	if not land.is_empty():
+		var r := _to_land(str(land["id"]))
+		r["msg"] = "%s 땅을 열면 있어요" % str(land["name"])
+		if not r.has("land"): r["land"] = str(land["id"])
+		return r
+	return {"msg": "곧 나타날 거예요. 조금만 기다려요" if str(s["target"]) in Game.WALKERS or "clear:" + Game.walker_kind() in str(s["from"]) or s["type"] == "chicken" else "근처에 대상이 없어요"}
 
 
 ## 돋보기 길잡이: 건물을 누른 뒤에도 마지막으로 눌러야 하는 버튼까지 화살표가 따라감
@@ -2144,16 +2386,19 @@ var guide: Array = []        # 지금 가리킬 버튼 이름표들 (앞의 것�
 var guide_until := 0.0
 
 
-func _guide_start(s: Dictionary) -> void:
+func _guide_start(s: Dictionary, r: Dictionary = {}) -> void:
 	var tgt := str(s["target"])
 	guide = []
 	match s["type"]:
-		"deal": guide = ["deal:" + tgt + (":" + str(s["deal"]) if str(s.get("deal", "")) != "" else "")]
+		"deal", "dealdone": guide = ["deal:" + tgt + (":" + str(s["deal"]) if str(s.get("deal", "")) != "" else "")]
 		"upgrade":
 			for l in range(2, int(s["level"]) + 1): guide.append("upgrade:%s:%d" % [tgt, l])
 		"clear", "gather":
 			for t in tgt.split("|"): guide.append("clear:" + t)
 		"expand": guide = ["expand:" + tgt]
+		"visit", "receive": pass
+		"send":
+			if r.has("ship"): guide = ["shipto:" + str(r["ship"][0]), "shipres:" + str(r["ship"][1]), "shipgo"]
 		"find":
 			for src in str(s["from"]).split("|"):
 				var p := src.split(":")
@@ -2162,6 +2407,10 @@ func _guide_start(s: Dictionary) -> void:
 					"upgrade":
 						for l in range(2, 9): guide.append("upgrade:%s:%d" % [p[1], l])
 					"clear", "gather": guide.append("clear:" + p[1])
+	if r.has("map"): guide.append_array(["sail:" + str(r["map"]), "map"])
+	if r.has("land"): guide.append("expand:" + str(r["land"]))
+	if r.has("build") and str(r["build"]) != tgt:
+		guide.append_array(["build:" + str(r["build"]), "tab:" + str(Data.building_defs[r["build"]]["category"]), "store", "place"])
 	if Data.building_defs.has(tgt):      # 아직 없으면 짓는 데까지: 상점 → 탭 → 카드 → 놓기
 		guide.append_array(["build:" + tgt, "tab:" + str(Data.building_defs[tgt]["category"])])
 		if s["type"] == "build" or _find_b(tgt, func(_b): return true).is_empty():
@@ -2186,7 +2435,7 @@ func guide_target() -> Control:
 	var placing: bool = not island.ghost.is_empty()
 	var nodes := get_tree().get_nodes_in_group("guide")
 	for g in guide:
-		if (g == "place") != placing or (g == "store" and open):
+		if (g == "place") != placing or (g in ["store", "map"] and open):
 			continue
 		for c in nodes:
 			if g in c.get_meta("guide") and c.is_visible_in_tree() and not c.is_queued_for_deletion():
@@ -2596,6 +2845,22 @@ func achievements_dialog() -> void:
 	list.sort_custom(func(x, y): return x[0] > y[0])
 	for e in list:
 		g.add_child(_ach_card(e[1], e[2], e[3], cw))
+	if Game.ach_ready_count() > 0:
+		var n := 0; var gold := 0; var xp := 0
+		for a in Data.achievements:
+			for t in Game.ach_all(a):
+				n += 1; gold += int(t["gold"]); xp += int(t["xp"])
+		var row := K.hbox(18)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_child(_item("gold", gold, 24, K.INK_DARK))
+		row.add_child(_item("xp", xp, 24, K.INK_DARK))
+		var ab := K.button("%d개 모두 받기" % n, "orange", 23, func():
+			Game.claim_all_ach()
+			achievements_dialog())
+		ab.custom_minimum_size = Vector2(230, 54)
+		row.add_child(ab)
+		body.get_parent().get_parent().add_child(row)      # 목록을 내려도 늘 보이게 목록 밖 위쪽에
+		body.get_parent().get_parent().move_child(row, body.get_parent().get_index())
 	body.add_child(g)
 
 
@@ -2652,23 +2917,79 @@ func _ach_card(a: Dictionary, i: int, all_done: bool, w: float) -> Control:
 	return c
 
 
+## 섬 지도: 바다 위에 섬 그림이 떠 있음. 갈 수 있는 섬은 누르면 바로 가고, 못 가는 섬은 안개에 싸여 있음
+const MAP_AT := {"ancients": Vector2(0.0, 0.34), "marble_fjord": Vector2(0.27, 0.12), "mystery_shore": Vector2(0.36, 0.72), "ancestors_atoll": Vector2(0.56, 0.36), "murlod_island": Vector2(0.72, 0.92),
+	"alien_shore": Vector2(1.0, 0.60), "piedmont_lands": Vector2(0.72, 0.0), "farmers_bay": Vector2(1.0, 0.10), "fishermans_cove": Vector2(0.12, 1.0)}
+
+
 func island_dialog() -> void:
-	var body := open_dialog("섬 지도", 0.62)
-	var g := GridContainer.new()
-	g.columns = 3
-	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	g.add_theme_constant_override("h_separation", 14)
-	g.add_theme_constant_override("v_separation", 12)
+	var vs := root.size
+	var w := minf(vs.x * 0.86, 1120.0)
+	var body := open_dialog("섬 지도", w / vs.x * root.scale.x, false, 0.8)
+	var sea := Control.new()
+	var sz := Vector2(w - 52.0, minf(vs.y * 0.74, 520.0))
+	sea.custom_minimum_size = sz
+	sea.clip_contents = true
+	body.add_child(sea)
+	var bg := ColorRect.new()
+	bg.material = ShaderMaterial.new()
+	bg.material.shader = load("res://shaders/mapsea.gdshader")
+	bg.material.set_shader_parameter("size", sz)
+	bg.material.set_shader_parameter("tex_sea", load("res://assets/bake/ground_b.png"))
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sea.add_child(bg)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for isl in Data.islands:
-		var id := str(isl.get("id", ""))
+		var id := str(isl["id"])
 		var here: bool = id == Data.island
-		var why := "" if here or Game.island_open(id) else ("뗏목을 띄우면 갈 수 있어요" if isl.get("implemented", false) else "준비 중")
-		var todo := 0 if here else Game.quests_on(id)
-		var b := _action(str(isl.get("name", "")) + (" · 할 일 %d" % todo if todo > 0 else ""), why, "teal" if here else "green", close_dialog if here else _seq(close_dialog, func(): island.sail(id)))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 54)
-		g.add_child(b)
-	body.add_child(g)
+		var open := here or Game.island_open(id)
+		var t: Texture2D = Spr.tex("islands/" + id)
+		if t == null: continue
+		var b := TextureButton.new()
+		b.texture_normal = t
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		var iw := 190.0 if open else 156.0
+		var ih := iw * t.get_height() / t.get_width()
+		b.size = Vector2(iw, ih)
+		var at := Vector2(MAP_AT.get(id, Vector2(0.5, 0.5))) * (sz - Vector2(230, 214)) + Vector2(115, 96)
+		b.position = at - b.size / 2.0
+		sea.add_child(b)
+		if not open: b.self_modulate = Color(0.55, 0.66, 0.78, 0.8)
+		else:      # 물에 떠서 아주 천천히 오르내림
+			var tw := b.create_tween().set_loops()
+			tw.tween_property(b, "position:y", b.position.y - 4.0, 1.9 + 0.3 * sz.x / 1000.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(b, "position:y", b.position.y, 1.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		var why := "" if open else ("이야기를 더 진행하면 갈 수 있어요" if isl.get("implemented", false) else "아직 안개에 싸여 있어요")
+		b.pressed.connect(func():
+			K._click_sfx()
+			if here: close_dialog()
+			elif open:
+				close_dialog(); island.sail(id)
+			else: show_msg(why))
+		if open and not here: _tag(b, ["sail:" + id], true)
+		if not open:
+			var lk := K.tex_rect(Spr.tex("ui/s_lock"), 46, 46)
+			b.add_child(lk); lk.position = b.size / 2.0 - Vector2(23, 26)
+		var np := PanelContainer.new()
+		np.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 14, 2, 14, 4))
+		np.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var nl := K.label(str(isl["name"]), 19, Color8(255, 226, 120) if here else Color.WHITE if open else Color8(190, 200, 214))
+		np.add_child(nl)
+		b.add_child(np)
+		np.reset_size()
+		np.position = Vector2((b.size.x - np.get_combined_minimum_size().x) / 2.0, b.size.y - 16.0)
+		if here:
+			var pin := K.tex_rect(Spr.tex("ui/s_down"), 46, 46)
+			b.add_child(pin)
+			pin.position = Vector2(b.size.x / 2.0 - 23.0, -34.0)
+		elif open and Game.quests_on(id) > 0:
+			var cb := CountBadge.new()
+			cb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cb.size = Vector2(32, 32)
+			b.add_child(cb)
+			cb.position = Vector2(b.size.x - 40.0, 8.0)
+			cb.n = Game.quests_on(id)
 
 
 func expansion_dialog(t: Dictionary) -> void:
@@ -2698,11 +3019,14 @@ func settings_dialog() -> void:
 	var rc := K.vbox(12); rc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; rc.size_flags_stretch_ratio = 1.0
 	cols.add_child(lc); cols.add_child(rc)
 	body.add_child(cols)
-	lc.add_child(K.switch_row("배경음악", Snd.music_on, Snd.set_music))
-	lc.add_child(K.switch_row("효과음", Snd.sfx_on, Snd.set_sfx))
-	lc.add_child(K.switch_row("인물 목소리", Snd.voice_on, Snd.set_voice))
-	lc.add_child(K.switch_row("전체 화면", _cfg_get("display", "fullscreen", true), _set_fullscreen))
-	lc.add_child(K.switch_row("더 멀리 보기", Game.allow_max_zoom, _set_max_zoom))
+	for v in [["배경음악", "music", ""], ["목소리", "voice", "q_hut1_d"], ["효과음", "sfx", "coins"], ["파도·바람", "amb", ""]]:
+		var sr := VolSlider.new()
+		sr.kind = v[1]; sr.sample = v[2]
+		sr.custom_minimum_size = Vector2(250, 46)
+		lc.add_child(_set_row(v[0], sr))
+	rc.add_child(K.switch_row("빛과 그림자", _cfg_get("display", "light", true), func(on): _cfg_set("display", "light", on); island.set_light(on)))
+	rc.add_child(K.switch_row("전체 화면", _cfg_get("display", "fullscreen", true), _set_fullscreen))
+	rc.add_child(K.switch_row("더 멀리 보기", Game.allow_max_zoom, _set_max_zoom))
 	var st := K.hbox(6)
 	var sl := K.label("%d%%" % int(round(ui_scale * 100)), 22)
 	sl.custom_minimum_size = Vector2(76, 0)
@@ -2725,7 +3049,7 @@ func settings_dialog() -> void:
 		b.custom_minimum_size = Vector2(76, 50)
 		sp.add_child(b)
 	rc.add_child(_set_row("시간", sp))
-	rc.add_child(_set_row("버전 " + Updater.version_text(), _small("확인", "teal", func():
+	lc.add_child(_set_row("버전 " + Updater.version_text(), _small("확인", "teal", func():
 		_update_manual = true
 		Updater.check())))
 	rc.add_child(_set_row("금화·음식·나무", _small("받기", "teal", _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog))))

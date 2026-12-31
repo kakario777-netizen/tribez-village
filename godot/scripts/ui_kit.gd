@@ -140,6 +140,15 @@ static func draw_wood(c: CanvasItem, r: Rect2, rad: int) -> void:
 	c.draw_style_box(hi, Rect2(r.position + Vector2(rad, 2.0), Vector2(r.size.x - rad * 2.0, 1.5)))
 
 
+## 나무판에 파인 홈: 위쪽이 어둡고 아래쪽 가장자리가 살짝 밝음
+static func draw_groove(c: CanvasItem, r: Rect2) -> void:
+	for st in [[0.0, 1.5, Color8(132, 82, 56)], [0.0, 0.0, Color8(44, 20, 12)], [2.0, 1.0, Color8(62, 32, 22)]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = st[2]
+		sb.set_corner_radius_all(int(r.size.y * 0.42))
+		c.draw_style_box(sb, Rect2(r.position + Vector2(st[0], st[0] + st[1]), r.size - Vector2(st[0], st[0]) * 2.0))
+
+
 ## 칸 한가운데에 숫자: 글자 높이 기준으로 진짜 가운데 (글꼴 여백 때문에 위로 뜨지 않게) + 아래 그림자로 나무에 새긴 느낌
 static func draw_num(c: CanvasItem, t: String, mid: Vector2, size: int, col: Color = Color8(255, 240, 205), left := false) -> void:
 	var f: Font = (face(t) as FontVariation).base_font   # 아래에서 직접 가운데를 맞추므로 원래 글꼴

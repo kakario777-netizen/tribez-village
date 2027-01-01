@@ -27,7 +27,7 @@ const SNOW_DIRS := ["buildings", "obstacles", "deco", "terrain"]
 
 
 ## 두 배 크기로 넣어 둔 UI 그림: 게임에서는 절반 크기로 보이게 (폰의 큰 화면에서도 또렷)
-const HD := ["btn_green", "btn_orange", "btn_teal", "btn_gray", "groove", "knob", "badge", "tog_on", "tog_off", "plate", "plate_dark", "win_info", "card_cream", "card_wood", "card_deal", "card_info", "store_card"]
+const HD := ["btn_green", "btn_orange", "btn_teal", "btn_gray", "groove", "knob", "badge", "tog_on", "tog_off", "plate", "plate_dark", "win_info", "card_cream", "card_wood", "card_cream_s", "card_wood_s", "card_deal", "card_info", "store_card"]
 func _hd(path: String) -> Texture2D:
 	var full := "res://assets/sprites2d/%s.png" % path
 	if not ResourceLoader.exists(full): return null

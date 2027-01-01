@@ -660,6 +660,16 @@ func give(r: Dictionary) -> void:
 		message.emit("창고가 가득 차서 일부 자원을 받지 못했어요")
 
 
+## 치트: 고른 만큼 그대로 넣고 뺌 (창고 크기와 상관없음, 업적 기록에는 안 들어감)
+func cheat_add(k: String, n: int) -> void:
+	if k == "level":
+		for i in maxi(0, n):
+			if xp_for_next() < 0: break
+			_add_xp(maxi(0, xp_for_next() - xp))
+	elif k == "xp": _add_xp(maxi(0, n))
+	else: set(k, maxi(0, amount(k) + n))
+
+
 func _add_xp(v: int) -> void:
 	xp += v
 	while true:
@@ -1681,16 +1691,17 @@ func _island_state() -> Dictionary:
 		"explore": explore, "npcHome": [npc_home.x, npc_home.y], "profHome": [prof_home.x, prof_home.y], "decor2": true, "stored": stored.duplicate(true)}
 
 
-func save_game() -> void:
-	if editing: return      # 편집 중엔 "저장"을 눌러야 저장
+func save_game() -> bool:
+	if editing: return false      # 편집 중엔 "저장"을 눌러야 저장
 	var o := _island_state()
 	saved_at = Time.get_unix_time_from_system()
 	o.merge({"v": SAVE_VERSION, "at": saved_at, "island": Data.island, "others": other_islands, "ships": shipments, "gold": gold, "bag": bag, "daily": daily, "drum": drum_until, "stats": stats, "claimed": claimed,
 		"murlodAt": murlod_at, "xp": xp, "level": level, "clock": clock, "speed": speed, "nextUid": next_uid,
 		"done": done_quests, "seen": seen_quests, "maxZoom": allow_max_zoom})
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(o))
+	if f == null: return false
+	f.store_string(JSON.stringify(o))
+	return true
 
 
 func load_game() -> bool:

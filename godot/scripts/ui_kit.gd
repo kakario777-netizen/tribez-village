@@ -80,8 +80,8 @@ static func _win() -> StyleBox:
 
 
 ## 종이 칸 (목록 한 줄·작은 카드). dim: 아직이거나 끝난 것
-static func card_box(dim := false) -> StyleBox:
-	var sb := box2("card_cream", 22, 22, 22, 22, 0, 0, 0, 0)
+static func card_box(dim := false, low := false) -> StyleBox:
+	var sb := box2("card_cream_s" if low else "card_cream", 22, 22, 22, 22, 0, 0, 0, 0)
 	if dim and sb is StyleBoxTexture: (sb as StyleBoxTexture).modulate_color = Color(0.86, 0.82, 0.75)
 	return sb
 
@@ -404,7 +404,7 @@ static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	var w := 110.0 if on else 100.0
 	var h := 58.0 if on else 52.0
 	b.custom_minimum_size = Vector2(w, h)
-	var sb := box2("card_cream" if on else "card_wood", 22, 22, 22, 22, 0, 0, 0, 0)
+	var sb := box2("card_cream_s" if on else "card_wood_s", 22, 22, 22, 22, 0, 0, 0, 0)
 	for st in ["normal", "hover", "focus", "pressed"]:
 		b.add_theme_stylebox_override(st, sb)
 	var ic := tex_rect(load("res://assets/sprites2d/ui2/tab_%s.png" % icon_id) if ResourceLoader.exists("res://assets/sprites2d/ui2/tab_%s.png" % icon_id) else null, h * 0.8, h * 0.8)

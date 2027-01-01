@@ -42,3 +42,9 @@ def relay(name,base,m,out=None):
 relay('card_deal',wood,(48,48,48,48));relay('card_info',wood,(48,48,48,48))
 relay('store_card',cream,(48,48,48,48))
 for n in('tab_on','tab_off'): pass
+# 낮은 칸(탭·설정 줄)용: 가운데를 잘라 낸 작은 판. 큰 판을 눌러 쓰면 테두리에 얼룩이 생김
+for n in('cream','wood'):
+    a=Image.open(f'{O}card_{n}.png');c=44;W,H=160,120;o=Image.new('RGBA',(W,H))
+    for sx,dx,w in((0,0,W//2),(a.width-W//2,W//2,W//2)):
+        for sy,dy,h in((0,0,H//2),(a.height-H//2,H//2,H//2)): o.paste(a.crop((sx,sy,sx+w,sy+h)),(dx,dy))
+    o.save(f'{O}card_{n}_s.png')

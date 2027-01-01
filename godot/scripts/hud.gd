@@ -1084,12 +1084,13 @@ func _step_tex(s: Dictionary) -> Texture2D:
 		if it != null:
 			return it
 	if kind == "expand":
-		return Spr.tex("ui/sign_explore")
+		return Spr.tex("qicon/ic_sign")
 	if kind == "visit":
-		return load("res://assets/sprites/ui/ic_map.png")
+		return Spr.tex("qicon/ic_map")
 	if kind in ["have", "send", "receive"]:
 		return load("res://assets/sprites/ui/icon_%s.png" % str(s["target"]))
 	if str(s["target"]) == "murlod":
+		if Spr.tex("qicon/murlod") != null: return Spr.tex("qicon/murlod")
 		for mn in ["npc/murlod_s0", "npc/murlod_idle0", "people/murlod", "obstacles/murlod"]:
 			if ResourceLoader.exists("res://assets/sprites2d/%s.png" % mn):
 				return Spr.tex(mn)
@@ -1869,8 +1870,27 @@ func _deal_card(b: Dictionary, deal: Dictionary) -> Control:
 	var tags := ["deal:%s:%s" % [b["type"], deal["id"]]]
 	if block == "": tags.append("deal:%s" % b["type"])
 	_tag(btn, tags, block == "")
-	v.add_child(_card(CARD_W, float(deal["time"]), _pic(tex) if tex != null else null, cost, _pairs(deal["reward"]), btn))
+	var card := _card(CARD_W, float(deal["time"]), _pic(tex) if tex != null else null, cost, _pairs(deal["reward"]), btn)
+	_whole(card, btn)
+	v.add_child(card)
 	return v
+
+
+## 카드 어디를 눌러도 안의 버튼을 누른 것과 같게. 눌린 느낌도 카드 전체로
+func _whole(card: Control, btn: Button) -> void:
+	var o := Button.new()
+	o.flat = true
+	o.focus_mode = Control.FOCUS_NONE
+	o.mouse_filter = btn.mouse_filter
+	for st in ["normal", "hover", "pressed", "focus"]: o.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	card.add_child(o)
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var sc := func(v: float) -> void:
+		card.pivot_offset = card.size / 2.0
+		card.create_tween().tween_property(card, "scale", Vector2(v, v), 0.08)
+	o.button_down.connect(func(): sc.call(0.96))
+	o.button_up.connect(func(): sc.call(1.0))
+	o.pressed.connect(func(): btn.pressed.emit())
 
 
 func _upgrade_card(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
@@ -2251,6 +2271,9 @@ func _targets(s: Dictionary) -> Dictionary:
 		if Game.count(mk) == 0:      # 이 섬에 없으면 그 자원이 나오는 다른 건물로 (눈 섬의 음식 = 식당·돼지 농장)
 			for b in Game.buildings:
 				if Game.bdef(b)["deals"].any(func(d): return d["reward"].has(res_)): mk = str(b["type"]); break
+		if Game.count(mk) == 0 and not Game.island_has(Data.building_defs[mk]):      # 아직 하나도 없으면 이 섬 상점에서 살 수 있는 것
+			for d in Data.buildings:
+				if d["buildable"] and Game.island_has(d) and d["deals"].any(func(x): return x["reward"].has(res_)): mk = str(d["id"]); break
 		var r0 := _targets({"type": "deal", "target": mk, "deal": "", "count": 1, "level": 1, "from": "", "text": ""})
 		r0["step"] = {"type": "deal", "target": mk, "deal": ""}
 		return r0
@@ -2843,6 +2866,8 @@ func achievements_dialog() -> void:
 
 func _ach_tex(ic: String) -> Texture2D:
 	if ic == "murlod": return _step_tex({"type": "clear", "target": "murlod", "text": ""})
+	var own := Spr.tex("qicon/" + str({"ui/ic_hammer": "ic_hammer", "ui/ic_gear": "ic_gear", "ui/sign_explore": "ic_sign"}.get(ic, ic.substr(2) if ic.substr(1, 1) == ":" else "")))
+	if own != null: return own
 	if ic.begins_with("b:"): return Spr.building(ic.substr(2), 1)
 	if ic.begins_with("o:"): return Spr.obstacle(ic.substr(2), 1)
 	var t := Spr.tex(ic)
@@ -2995,7 +3020,7 @@ func settings_dialog() -> void:
 	var row := K.hbox(10)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for m in [["소리", "set_sound", sound_dialog], ["화면", "set_screen", screen_dialog], ["치트", "set_cheat", cheat_dialog],
-			["업데이트", "set_update", func(): _update_manual = true; Updater.check()], ["새 게임", "set_new", _confirm_new_game]]:
+			["업데이트", "set_update", func(): _update_manual = true; Updater.check()], ["저장하기", "set_save", _save_now]]:
 		row.add_child(_menu_tile(m[0], m[1], m[2]))
 	body.add_child(row)
 	var ver := K.label("버전 " + Updater.version_text(), 17, K.INK)
@@ -3020,7 +3045,7 @@ func _menu_tile(t: String, ic: String, cb: Callable) -> Button:
 
 
 ## 설정에서 들어간 창: 제목 줄 왼쪽에 설정으로 돌아가는 화살표
-func _sub_dialog(t: String, w: float) -> VBoxContainer:
+func _sub_dialog(t: String, w: float, back: Callable = settings_dialog) -> VBoxContainer:
 	var body := open_dialog(t, w)
 	var col := K.vbox(10)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3033,7 +3058,7 @@ func _sub_dialog(t: String, w: float) -> VBoxContainer:
 	bk.size = Vector2(54, 54)
 	bk.pressed.connect(K._click_sfx)
 	K.press_fx(bk)
-	bk.pressed.connect(settings_dialog)
+	bk.pressed.connect(back)
 	return col
 
 
@@ -3077,16 +3102,105 @@ func cheat_dialog() -> void:
 		b.custom_minimum_size = Vector2(82, 48)
 		sp.add_child(b)
 	col.add_child(_set_row("시간 빠르게", sp, "set_time"))
-	col.add_child(_set_row("금화 500 · 음식 100 · 나무 100", _small("받기", "green", func(): Game.give({"gold": 500, "food": 100, "wood": 100})), "set_gift"))
-	col.add_child(_set_row("레벨 하나 올리기", _small("올리기", "green", func():
-		var nx := Game.xp_for_next()
-		if nx > 0: Game.give({"xp": nx - Game.xp})), "set_level"))
+	col.add_child(_set_row("자원·레벨 넣기", _small("고르기", "green", cheat_pick_dialog), "set_pick"))
+	col.add_child(_set_row("처음부터 다시 하기", _small("새 게임", "orange", _confirm_new_game), "set_new"))
+
+
+func _commas(n: int) -> String:
+	var t := str(n)
+	for i in range(t.length() - 3, 0, -3): t = t.insert(i, ",")
+	return t
+
+
+func _save_now() -> void:
+	show_msg("저장했어요" if Game.save_game() else "저장하지 못했어요")
+
+
+## 치트: 왼쪽에서 무엇을, 오른쪽에서 얼마나 넣을지 고름
+const CHEAT_RES := ["gold", "food", "wood", "stone", "lumber", "cut_stone", "marble", "sand", "cut_marble", "xp", "level"]
+var _cheat_res := "gold"
+var _cheat_n := 0
+
+func cheat_pick_dialog() -> void:
+	var col := _sub_dialog("자원·레벨 넣기", 0.74, cheat_dialog)
+	var h := K.hbox(16)
+	col.add_child(h)
+	var g := GridContainer.new()
+	g.columns = 4
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	h.add_child(g)
+	var side := K.vbox(10)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(side)
+	var tiles := {}
+	var nums := {}
+	var name_l := K.label("", 24, K.INK_DARK)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var num_p := PanelContainer.new()
+	num_p.add_theme_stylebox_override("panel", K.box2("plate_dark", 20, 14, 20, 14, 16, 6, 16, 6))
+	var num_l := K.label("0", 34, Color.WHITE)
+	num_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num_p.custom_minimum_size = Vector2(250, 0)
+	num_p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	num_p.add_child(num_l)
+	var unit := HBoxContainer.new()
+	unit.alignment = BoxContainer.ALIGNMENT_CENTER
+	unit.add_theme_constant_override("separation", 6)
+	var minus := _small("빼기", "orange", func(): pass)
+	var have := func(k: String) -> int: return Game.level if k == "level" else Game.amount(k)
+	var nm := func(k: String) -> String: return "레벨" if k == "level" else str(Data.res_by_id[k]["name"])
+	var show := func() -> void:
+		name_l.text = nm.call(_cheat_res)
+		num_l.text = _commas(_cheat_n)
+		minus.visible = not _cheat_res in ["xp", "level"]
+		for k in tiles:
+			tiles[k].modulate = Color.WHITE if k == _cheat_res else Color(1, 1, 1, 0.86)
+			for st in ["normal", "hover", "pressed", "focus"]: tiles[k].add_theme_stylebox_override(st, K.card_box(k != _cheat_res))
+			nums[k].text = Data.fmt_num(have.call(k))
+	var fill := func() -> void:      # 레벨은 한 자리씩, 자원은 크게
+		for c in unit.get_children(): unit.remove_child(c); c.queue_free()
+		for v in ([1, 5, 10] if _cheat_res == "level" else [10, 100, 1000, 10000]):
+			var n: int = v
+			var b := K.button("+" + _commas(n), "teal", 20, func():
+				_cheat_n = mini(_cheat_n + n, 100 if _cheat_res == "level" else 9999999); show.call())
+			b.custom_minimum_size = Vector2(92, 50)
+			unit.add_child(b)
+	for k in CHEAT_RES:
+		var key: String = k
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(106, 98)
+		var pic := K.tex_rect(Spr.tex("qicon/set_level") if key == "level" else Spr.tex("ui/icon_" + K.icon_for(key)), 54, 54)
+		b.add_child(pic); pic.position = Vector2(26, 8); pic.size = Vector2(54, 54)
+		var l := K.label("", 19, K.INK_DARK)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.add_child(l); l.position = Vector2(4, 65); l.size = Vector2(98, 26)
+		b.pressed.connect(K._click_sfx)
+		K.press_fx(b)
+		b.pressed.connect(func():
+			if (key == "level") != (_cheat_res == "level"): _cheat_n = 0
+			_cheat_res = key; fill.call(); show.call())
+		tiles[key] = b; nums[key] = l
+		g.add_child(b)
+	minus.pressed.connect(func(): Game.cheat_add(_cheat_res, -_cheat_n); show.call())
+	var acts := K.hbox(10)
+	acts.alignment = BoxContainer.ALIGNMENT_CENTER
+	acts.add_child(_small("지우기", "gray", func(): _cheat_n = 0; show.call()))
+	acts.add_child(minus)
+	acts.add_child(_small("넣기", "green", func():
+		if _cheat_res in ["level", "xp"]:      # 레벨업 축하 창이 뜰 수 있어 먼저 닫음
+			close_dialog(); Game.cheat_add(_cheat_res, _cheat_n)
+		else: Game.cheat_add(_cheat_res, _cheat_n); show.call()))
+	for c in [name_l, num_p, unit, acts]: side.add_child(c)
+	fill.call(); show.call()
 
 
 ## 설정 한 줄: 왼쪽 이름, 오른쪽 끝을 맞춘 버튼
 func _set_row(t: String, c: Control, ic: String = "") -> Control:
 	var p := PanelContainer.new()
-	var bx := K.card_box()
+	var bx := K.card_box(false, true)
 	bx.content_margin_left = 12; bx.content_margin_right = 14; bx.content_margin_top = 5; bx.content_margin_bottom = 5
 	p.add_theme_stylebox_override("panel", bx)
 	p.mouse_filter = Control.MOUSE_FILTER_PASS

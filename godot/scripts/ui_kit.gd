@@ -185,6 +185,7 @@ static func pill_box() -> StyleBox:
 
 
 static func icon(name: String, size: int = 32) -> TextureRect:
+	if name == "hourglass": return tex_rect(Spr.tex("items/hourglass"), size, size)
 	var r := TextureRect.new()
 	var path := "res://assets/sprites/ui/icon_%s.png" % name
 	if not ResourceLoader.exists(path):
@@ -316,8 +317,8 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
 	var col: String = {"teal": "teal", "orange": "orange", "green": "green", "gray": "gray", "brown": "gray", "red": "orange"}.get(kind, "teal")
-	var n := box2("btn_" + col, 32, 24, 32, 24, 20, 2, 20, 4)
-	var p := box2("btn_" + col, 32, 24, 32, 24, 20, 4, 20, 2)
+	var n := box2("btn_" + col, 32, 19, 32, 19, 20, 2, 20, 4)
+	var p := box2("btn_" + col, 32, 19, 32, 19, 20, 4, 20, 2)
 	if p is StyleBoxTexture:
 		(p as StyleBoxTexture).modulate_color = Color(0.82, 0.82, 0.82)
 	b.add_theme_stylebox_override("normal", n)

@@ -1508,7 +1508,7 @@ func _window(title: String, w: float, move_cb: Callable = Callable()) -> VBoxCon
 	dim.add_child(cc)
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", K.box2("win_info", 24, 24, 24, 24, 20, 16, 20, 20))
+	panel.add_theme_stylebox_override("panel", K.parchment())
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.custom_minimum_size = Vector2(w, 0)
 	var v := K.vbox(10)
@@ -1611,8 +1611,8 @@ func _card(w: float, time_s: float, pic: Control, cost: Array, gain: Array, btn:
 		cover.stretch_mode = TextureRect.STRETCH_SCALE
 		cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_place(bg, cover, Vector2(0, h * 67.0 / 214.0), Vector2(w, h * 38.0 / 214.0))
-	for hd in [["비용", 0.0, 24.0], ["수입" if extra == null else "효과", 79.0, 22.0]]:
-		if hd[1] > 0.0 and no_gain:
+	for hd in [["비용", 4.0, 20.0], ["수입" if extra == null else "효과", 79.0, 22.0]]:
+		if hd[1] > 10.0 and no_gain:
 			continue
 		_mid(c, _t(hd[0], fs - 3, GOLD_HEAD), Rect2(rx, float(hd[1]) * px + 1.5, rw, float(hd[2]) * px))
 	var cells: Array = [[cost, 25.0, 128.0 if no_gain else 54.0]]
@@ -1907,7 +1907,7 @@ func _upgrade_band(b: Dictionary, d: Dictionary, lv: int, w: float) -> Control:
 	var band := Control.new()
 	band.custom_minimum_size = Vector2(bw, bh)
 	var bg := Panel.new()
-	bg.add_theme_stylebox_override("panel", K.box2("band_upgrade", 18, 18, 18, 18, 0, 0, 0, 0))
+	bg.add_theme_stylebox_override("panel", K.box2("card_wood", 22, 22, 22, 22, 0, 0, 0, 0))
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place(band, bg, Vector2.ZERO, Vector2(bw, bh))
 	var bt: Texture2D = Spr.building(d["id"], lv + 1)
@@ -1978,7 +1978,7 @@ func open_store(tab: String) -> void:
 		if d["category"] == tab and d["buildable"] and Game.island_has(d):
 			list.append(d)
 	if list.size() > 1:   # 몇 픽셀 차이로 끝 카드가 잘리면 사이를 좁혀 다 보이게
-		var room := (root.get_viewport().get_visible_rect().size.x - 52.0 - 238.0 * list.size()) / (list.size() - 1)
+		var room := (root.get_viewport().get_visible_rect().size.x - 72.0 - 238.0 * list.size()) / (list.size() - 1)
 		if room >= 4.0:
 			cards.add_theme_constant_override("separation", int(minf(14.0, room)))
 	for d in list:
@@ -2048,7 +2048,7 @@ func _store_card(d: Dictionary) -> Control:
 				var probe := _item(str(k), int(l["cost"][k]), cs)
 				tot += probe.get_combined_minimum_size().x + 12.0
 				probe.free()
-			if tot <= 208.0: break
+			if tot <= 200.0: break
 			cs -= 1
 		for k in l["cost"].keys():
 			pr.add_child(_item(str(k), int(l["cost"][k]), cs, K.RED_TXT if _short(str(k), int(l["cost"][k])) else K.INK_DARK))
@@ -2126,17 +2126,17 @@ func quest_dialog(q: Dictionary) -> void:
 		var pr := Game.step_progress(q, i)
 		var ok := pr >= int(s["count"])
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", K.box2("card_wood", 22, 22, 22, 22, 12, 8, 18, 8))
+		row.add_theme_stylebox_override("panel", K.box2("card_cream", 22, 22, 22, 22, 12, 7, 16, 7))
 		var h := K.hbox(22)
 		var slot := K.vbox(0)
 		slot.custom_minimum_size = Vector2(98, 82)
 		slot.alignment = BoxContainer.ALIGNMENT_CENTER
-		slot.add_child(K.tex_rect(_step_tex(s), 84, 48))
-		var cnt := K.label("%d/%d" % [min(pr, int(s["count"])), int(s["count"])], 18, K.GREEN_TXT if ok else K.INK_DARK)
+		slot.add_child(K.tex_rect(_step_tex(s), 92, 60))
+		var cnt := K.label("%d/%d" % [min(pr, int(s["count"])), int(s["count"])], 19, Color8(66, 130, 40) if ok else K.INK_DARK)
 		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		slot.add_child(cnt)
 		h.add_child(slot)
-		var tl := K.label(s["text"], 22, Color8(170, 240, 120) if ok else Color.WHITE, true)
+		var tl := K.label(s["text"], 22, Color8(66, 130, 40) if ok else K.INK_DARK, true)
 		tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		var tm := MarginContainer.new()   # 왼쪽 그림 칸과 글자 사이 숨 쉴 틈
 		tm.add_theme_constant_override("margin_left", 14)
@@ -2144,7 +2144,8 @@ func quest_dialog(q: Dictionary) -> void:
 		tm.add_child(tl)
 		h.add_child(tm)
 		if not ok and q["implemented"]:
-			var fb := K.tex_button2("btn_find", func(): _find(s, q, i), 84, 64)
+			var fb := K.button("찾기", "green", 20, func(): _find(s, q, i))
+			fb.custom_minimum_size = Vector2(104, 52)
 			fb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(fb)
 		row.add_child(h)
@@ -2503,12 +2504,12 @@ func quest_book(tab: String = "") -> void:
 	for qid in Game.quest_order:
 		var q: Dictionary = Data.quest_by_id[qid]
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", K.box2("card_wood", 22, 22, 22, 22, 12, 8, 18, 8))
+		row.add_theme_stylebox_override("panel", K.box2("card_cream", 22, 22, 22, 22, 12, 7, 16, 7))
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		var h := K.hbox(22)
-		h.add_child(K.tex_rect(_quest_tex(q), 98, 62))
+		h.add_child(K.tex_rect(_quest_tex(q), 98, 66))
 		var sp := Control.new(); sp.custom_minimum_size = Vector2(1, 0); h.add_child(sp)   # 그림 칸과 글자 사이 틈
-		var tl := K.label(q["title"], 22, Color.WHITE if q["implemented"] else Color8(190, 200, 210), true)
+		var tl := K.label(q["title"], 22, K.INK_DARK if q["implemented"] else K.SUB, true)
 		tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		h.add_child(tl)
 		row.add_child(h)

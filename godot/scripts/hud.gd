@@ -114,19 +114,8 @@ class Bar extends Control:
 			return
 		K.draw_wood(self, Rect2(Vector2.ZERO, size), int(size.y * 0.42))
 		var f := clampf(fraction, 0.0, 1.0)
-		var inr := Rect2(Vector2(6, 6), size - Vector2(12, 12))
-		if f > 0.03:
-			var fg := StyleBoxFlat.new()
-			fg.bg_color = col
-			fg.border_color = col.darkened(0.28)
-			fg.border_width_bottom = 4
-			fg.set_corner_radius_all(int(inr.size.y * 0.42))
-			var rr := Rect2(inr.position, Vector2(maxf(inr.size.y, inr.size.x * f), inr.size.y))
-			draw_style_box(fg, rr)
-			var hi := StyleBoxFlat.new()
-			hi.bg_color = Color(1, 1, 1, 0.35)
-			hi.set_corner_radius_all(3)
-			draw_style_box(hi, Rect2(rr.position + Vector2(6, 3), Vector2(maxf(0.0, rr.size.x - 12), 3)))
+		var inr := Rect2(Vector2(5, 5), size - Vector2(10, 10))
+		if f > 0.03: K.draw_fill(self, Rect2(inr.position, Vector2(maxf(inr.size.y, inr.size.x * f), inr.size.y)), col)
 		var fs := int(size.y * 0.56)
 		if icon_tex != null:
 			var isz := size.y * 0.86
@@ -145,10 +134,7 @@ class Bar extends Control:
 		var f := clampf(fraction, 0.0, 1.0)
 		var inr := r.grow(-3.0)
 		if f > 0.02:
-			var fg := StyleBoxFlat.new()
-			fg.bg_color = col; fg.border_color = col.darkened(0.25); fg.border_width_bottom = 3
-			fg.set_corner_radius_all(int(inr.size.y * 0.4))
-			draw_style_box(fg, Rect2(inr.position, Vector2(maxf(inr.size.y, inr.size.x * f), inr.size.y)))
+			K.draw_fill(self, Rect2(inr.position, Vector2(maxf(inr.size.y, inr.size.x * f), inr.size.y)), col)
 		if icon_tex != null:      # 그림은 비율 그대로 홈 왼쪽에
 			var k := (size.y + 4.0) / maxf(icon_tex.get_width(), icon_tex.get_height())
 			var isz := icon_tex.get_size() * k
@@ -215,8 +201,7 @@ class CountBadge extends Control:
 			n = v; visible = v > 0; queue_redraw()
 	func _draw() -> void:
 		var c := size / 2.0
-		draw_circle(c, 16.0, Color8(255, 244, 214))
-		draw_circle(c, 13.5, Color8(206, 52, 38))
+		draw_texture_rect(Spr.tex("ui2/badge"), Rect2(c - Vector2(17, 17), Vector2(34, 34)), false)
 		K.draw_num(self, str(n), c, 18 if n < 10 else 15)
 
 
@@ -252,22 +237,18 @@ class VolSlider extends Control:
 			accept_event()
 		elif e is InputEventMouseMotion and held:
 			_to(e.position.x); accept_event()
-	func _track() -> Rect2: return Rect2(14, size.y / 2.0 - 10, size.x - 88, 20)
+	func _track() -> Rect2: return Rect2(24, size.y / 2.0 - 10, size.x - 106, 20)
 	func _to(x: float) -> void:
 		var r := _track()
 		Snd.set_vol(kind, snappedf(clampf((x - r.position.x) / r.size.x, 0.0, 1.0), 0.05))
 		queue_redraw()
 	func _draw() -> void:
 		var r := _track(); var v := float(Snd.vol[kind])
-		K.draw_groove(self, r)
-		if v > 0.0:
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = Color8(122, 186, 62); sb.border_color = Color8(82, 140, 36); sb.border_width_bottom = 3
-			sb.set_corner_radius_all(8)
-			draw_style_box(sb, Rect2(r.position + Vector2(3, 3), Vector2(maxf(14.0, (r.size.x - 6) * v), 14)))
+		K.draw_wood(self, r.grow_individual(10, 3, 10, 3), 0)
+		if v > 0.0: K.draw_fill(self, Rect2(r.position + Vector2(-5, 2), Vector2(r.size.x * v + 10, r.size.y - 4)), Color8(134, 190, 40))
 		var c := Vector2(r.position.x + r.size.x * v, size.y / 2.0)
-		for q in [[17.0, Color8(62, 30, 14)], [15.0, Color8(214, 124, 56)], [11.0, Color8(255, 214, 140)]]: draw_circle(c, q[0], q[1], true, -1.0, true)
-		K.draw_num(self, "%d" % int(round(v * 100)) if v > 0.0 else "끔", Vector2(size.x - 30, size.y / 2.0), 22)
+		draw_texture_rect(Spr.tex("ui2/knob"), Rect2(c - Vector2(22, 21), Vector2(44, 42)), false)
+		K.draw_num(self, "%d" % int(round(v * 100)) if v > 0.0 else "끔", Vector2(size.x - 28, size.y / 2.0), 22)
 
 
 # ---------------------------------------------------------------- 만들기
@@ -502,7 +483,7 @@ func _cycle_zoom() -> void:
 
 func _set_speed(sp: int) -> void:
 	Game.speed = sp
-	settings_dialog()
+	cheat_dialog()
 
 
 func _on_world_reset() -> void:
@@ -674,7 +655,7 @@ func _build_bottom_right() -> void:
 	var small := K.hbox(6)
 	small.size_flags_vertical = Control.SIZE_SHRINK_END
 	zoom_btn = K.square("ic:magnifier", 72, _cycle_zoom, 0, "100%")
-	speed_btn = K.square("ic:hourglass", 72, settings_dialog, 0, "x10")
+	speed_btn = K.square("ic:hourglass", 72, cheat_dialog, 0, "x10")
 	small.add_child(zoom_btn)
 	small.add_child(speed_btn)
 	small.add_child(K.square("ic:gear", 72, settings_dialog))
@@ -814,7 +795,7 @@ func storage_dialog() -> void:
 		var c := Panel.new()
 		c.custom_minimum_size = Vector2(132, 142)
 		c.mouse_filter = Control.MOUSE_FILTER_PASS
-		c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220), Color8(201, 162, 74), 14, 3, 0))
+		c.add_theme_stylebox_override("panel", K.card_box())
 		_mid(c, K.tex_rect(Spr.building(id, maxi(1, lv)), 112, 72), Rect2(0, 8, 132, 74))
 		_mid(c, K.label(d["name"], 17, K.INK_DARK), Rect2(0, 84, 132, 24))
 		var sub := "레벨 %d" % lv if d["levels"].size() > 1 else ""
@@ -834,7 +815,7 @@ func _build_advisor() -> void:
 	adv_face = Label.new()
 	face_col.add_child(face)
 	var np := PanelContainer.new()
-	np.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 14, 2, 14, 4))
+	np.add_theme_stylebox_override("panel", K.box2("plate_dark", 20, 14, 20, 14, 14, 2, 14, 4))
 	np.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	adv_name = K.label("오로라", 17, Color.WHITE)
 	np.add_child(adv_name)
@@ -1240,7 +1221,7 @@ func _chapter_card(title: String) -> void:
 	var cc := CenterContainer.new()
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 56, 18, 56, 22))
+	p.add_theme_stylebox_override("panel", K.box2("plate_dark", 20, 14, 20, 14, 56, 18, 56, 22))
 	p.add_child(K.label(title, 46, Color.WHITE))
 	cc.add_child(p)
 	fx_layer.add_child(cc)
@@ -1342,6 +1323,7 @@ func on_obstacle_tap(o: Dictionary) -> void:
 
 # ---------------------------------------------------------------- 창 공통
 ## 가운데 창을 열고 내용 상자(VBox)를 돌려줌
+var _title_lsp: Control      # 제목 왼쪽 빈자리 (뒤로 가는 화살표가 들어감)
 func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false, max_h: float = 0.66) -> VBoxContainer:
 	_clear_dialog()
 	Snd.play("open", -5.0)
@@ -1373,6 +1355,7 @@ func open_dialog(title: String, width_frac: float = 0.56, blue: bool = false, ma
 	var rsp0 := Control.new(); rsp0.custom_minimum_size = Vector2(54, 54)
 	trow.add_child(rsp0)
 	v.add_child(trow)
+	_title_lsp = lsp
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
@@ -1595,7 +1578,7 @@ func _card(w: float, time_s: float, pic: Control, cost: Array, gain: Array, btn:
 	c.custom_minimum_size = Vector2(w, h)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
 	var bg := TextureRect.new()
-	bg.texture = load("res://assets/sprites2d/ui2/card_deal.png")
+	bg.texture = Spr.tex("ui2/card_deal")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_SCALE   # 카드 크기를 그림 비율 그대로 잡았으므로 찌그러지지 않음
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1708,7 +1691,7 @@ func _progress_dialog(b: Dictionary) -> void:
 	var row := K.hbox(22)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	var pc := Panel.new()
-	pc.add_theme_stylebox_override("panel", K.box(Color8(92, 60, 42), Color8(222, 196, 150), 14, 2, 0))
+	pc.add_theme_stylebox_override("panel", K.box2("card_wood", 22, 22, 22, 22, 0, 0, 0, 0))
 	pc.custom_minimum_size = Vector2(132, 132)
 	if tex != null:
 		_place(pc, _pic(tex), Vector2(14, 14), Vector2(104, 104))
@@ -1731,10 +1714,7 @@ func _progress_dialog(b: Dictionary) -> void:
 		var wait: bool = Game.is_waiting(b)
 		var p := 0.0 if wait else clampf((Game.clock - float(b["jobStart"])) / maxf(0.001, float(b["jobEnd"]) - float(b["jobStart"])), 0.0, 1.0)
 		if p > 0.0:
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = Color8(122, 186, 62); sb.border_color = Color8(180, 226, 110); sb.border_width_top = 3
-			sb.set_corner_radius_all(8)
-			bar.draw_style_box(sb, Rect2(r.position + Vector2(6, 6), Vector2(maxf(16.0, (r.size.x - 12) * p), r.size.y - 12)))
+			K.draw_fill(bar, Rect2(r.position + Vector2(6, 6), Vector2(maxf(r.size.y - 12, (r.size.x - 12) * p), r.size.y - 12)), Color8(122, 186, 62))
 		K.draw_num(bar, "일꾼이 가는 중" if wait else "%s 남음" % Data.fmt_time(float(b["jobEnd"]) - Game.clock), bar.size / 2.0, 22))
 	body.add_child(bar)
 	var tm := Timer.new()
@@ -1968,7 +1948,7 @@ func open_store(tab: String) -> void:
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.gui_input.connect(func(e): _click(e, close_dialog))
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", K.box2("store_panel", 24, 40, 24, 20, 16, 4, 16, 10))
+	panel.add_theme_stylebox_override("panel", K.parchment())
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var v := K.vbox(8)
 	var top := K.hbox(6)
@@ -2007,10 +1987,6 @@ func open_store(tab: String) -> void:
 	v.add_child(sc)
 	panel.add_child(v)
 	dim.add_child(panel)
-	var rs := StyleBoxFlat.new()   # 다른 창과 같은 놋쇠 테두리 (창 가장자리에)
-	rs.draw_center = false; rs.set_border_width_all(5); rs.border_color = Color8(216, 171, 74); rs.set_corner_radius_all(26)
-	rs.shadow_color = Color8(100, 63, 4, 200); rs.shadow_size = 2
-	panel.draw.connect(func(): panel.draw_style_box(rs, Rect2(Vector2.ZERO, panel.size)))
 	panel.anchor_left = 0; panel.anchor_right = 1; panel.anchor_top = 1; panel.anchor_bottom = 1
 	panel.offset_left = 10; panel.offset_right = -10; panel.offset_bottom = -8
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -2027,7 +2003,7 @@ func _store_card(d: Dictionary) -> Control:
 	const CH := 304.0
 	const LOW := 73.0   # 그림의 아래 회색 칸 높이
 	var p := Panel.new()
-	p.add_theme_stylebox_override("panel", K.box2("store_card", 18, 18, 18, 84, 0, 0, 0, 0))
+	p.add_theme_stylebox_override("panel", K.box2("store_card", 24, 24, 24, 84, 0, 0, 0, 0))
 	p.custom_minimum_size = Vector2(CW, CH)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	_tag(p, ["build:" + str(d["id"])], false)
@@ -2117,7 +2093,7 @@ func quest_dialog(q: Dictionary) -> void:
 	fc.add_child(face)
 	var g: Dictionary = Data.givers.get(q["giver"], {})
 	var np := PanelContainer.new()
-	np.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 14, 2, 14, 4))
+	np.add_theme_stylebox_override("panel", K.box2("plate_dark", 20, 14, 20, 14, 14, 2, 14, 4))
 	np.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var nl := K.label(str(g.get("name", "오로라")), 20, Color.WHITE)
 	nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2150,7 +2126,7 @@ func quest_dialog(q: Dictionary) -> void:
 		var pr := Game.step_progress(q, i)
 		var ok := pr >= int(s["count"])
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", K.box2("quest_bar", 118, 18, 18, 18, 8, 6, 16, 6))
+		row.add_theme_stylebox_override("panel", K.box2("card_wood", 22, 22, 22, 22, 12, 8, 18, 8))
 		var h := K.hbox(22)
 		var slot := K.vbox(0)
 		slot.custom_minimum_size = Vector2(98, 82)
@@ -2527,7 +2503,7 @@ func quest_book(tab: String = "") -> void:
 	for qid in Game.quest_order:
 		var q: Dictionary = Data.quest_by_id[qid]
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", K.box2("quest_bar", 118, 18, 18, 18, 8, 6, 16, 6))
+		row.add_theme_stylebox_override("panel", K.box2("card_wood", 22, 22, 22, 22, 12, 8, 18, 8))
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		var h := K.hbox(22)
 		h.add_child(K.tex_rect(_quest_tex(q), 98, 62))
@@ -2552,7 +2528,7 @@ func _daily_card(i: int, w: float) -> Control:
 	var c := Panel.new()
 	c.custom_minimum_size = Vector2(w, 100)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
-	c.add_theme_stylebox_override("panel", K.box(Color8(226, 212, 180) if got else Color8(255, 246, 220), Color8(201, 162, 74), 14, 3, 0))
+	c.add_theme_stylebox_override("panel", K.card_box(got))
 	_mid(c, K.tex_rect(Spr.tex("items/gift") if bonus else _ach_tex(str(e["icon"])), 78, 78), Rect2(10, 0, 84, 100))
 	var bw := 118.0; var rw := 236.0   # 오른쪽부터 버튼, 보상
 	var tw := w - 104.0 - rw - bw - 26.0
@@ -2816,7 +2792,7 @@ func _bag_cell(id: String, have: int, need: int, quest: Dictionary) -> Control:
 	var c := Panel.new()
 	c.custom_minimum_size = Vector2(112, 112)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS   # 칸 위에서도 스크롤이 밀리게
-	c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220) if known else Color8(219, 204, 172), Color8(201, 162, 74), 14, 3, 0))
+	c.add_theme_stylebox_override("panel", K.card_box(not known))
 	var pic := K.tex_rect(_step_tex({"type": "find", "target": id, "text": ""}), 72, 66)
 	if not known: pic.modulate = Color(0.25, 0.17, 0.12, 0.35)
 	_mid(c, pic, Rect2(0, 8, 112, 66 if known else 96))
@@ -2879,7 +2855,7 @@ func _ach_card(a: Dictionary, i: int, all_done: bool, w: float) -> Control:
 	var c := Panel.new()
 	c.custom_minimum_size = Vector2(w, 100)
 	c.mouse_filter = Control.MOUSE_FILTER_PASS
-	c.add_theme_stylebox_override("panel", K.box(Color8(255, 246, 220) if not all_done else Color8(226, 212, 180), Color8(201, 162, 74), 14, 3, 0))
+	c.add_theme_stylebox_override("panel", K.card_box(all_done))
 	_mid(c, K.tex_rect(_ach_tex(str(a["icon"])), 72, 72), Rect2(10, 0, 84, 100))
 	var rw := 146.0
 	var tw := w - 104.0 - rw - 14.0
@@ -2972,7 +2948,7 @@ func island_dialog() -> void:
 			var lk := K.tex_rect(Spr.tex("ui/s_lock"), 46, 46)
 			b.add_child(lk); lk.position = b.size / 2.0 - Vector2(23, 26)
 		var np := PanelContainer.new()
-		np.add_theme_stylebox_override("panel", K.box2("nameplate", 14, 12, 14, 12, 14, 2, 14, 4))
+		np.add_theme_stylebox_override("panel", K.box2("plate_dark", 20, 14, 20, 14, 14, 2, 14, 4))
 		np.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var nl := K.label(str(isl["name"]), 19, Color8(255, 226, 120) if here else Color.WHITE if open else Color8(190, 200, 214))
 		np.add_child(nl)
@@ -3012,21 +2988,68 @@ func expansion_dialog(t: Dictionary) -> void:
 	body.add_child(_card(CARD_W * 1.25, float(t["time"]), _pic(Spr.tex("ui/sign_explore")), [["gold", int(t["gold"])], ["workers", int(t["workers"])]], [], btns))
 
 
+## 설정: 큰 아이콘 메뉴 → 소리·화면·치트가 각자 자기 창으로 열림
 func settings_dialog() -> void:
-	var body := open_dialog("설정", 0.78)
-	var cols := K.hbox(56)
-	var lc := K.vbox(12); lc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; lc.size_flags_stretch_ratio = 1.0
-	var rc := K.vbox(12); rc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; rc.size_flags_stretch_ratio = 1.0
-	cols.add_child(lc); cols.add_child(rc)
-	body.add_child(cols)
-	for v in [["배경음악", "music", ""], ["목소리", "voice", "q_hut1_d"], ["효과음", "sfx", "coins"], ["파도·바람", "amb", ""]]:
+	var body := open_dialog("설정", 0.62)
+	var row := K.hbox(10)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	for m in [["소리", "set_sound", sound_dialog], ["화면", "set_screen", screen_dialog], ["치트", "set_cheat", cheat_dialog],
+			["업데이트", "set_update", func(): _update_manual = true; Updater.check()], ["새 게임", "set_new", _confirm_new_game]]:
+		row.add_child(_menu_tile(m[0], m[1], m[2]))
+	body.add_child(row)
+	var ver := K.label("버전 " + Updater.version_text(), 17, K.INK)
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(ver)
+
+
+func _menu_tile(t: String, ic: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(132, 142)
+	for st in ["normal", "hover", "pressed", "focus"]: b.add_theme_stylebox_override(st, K.card_box())
+	var pic := K.tex_rect(Spr.tex("qicon/" + ic), 84, 84)
+	b.add_child(pic); pic.position = Vector2(24, 14); pic.size = Vector2(84, 84)
+	var l := K.label(t, 21, K.INK_DARK)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_child(l); l.position = Vector2(0, 102); l.size = Vector2(132, 30)
+	b.pressed.connect(K._click_sfx)
+	K.press_fx(b)
+	b.pressed.connect(cb)
+	return b
+
+
+## 설정에서 들어간 창: 제목 줄 왼쪽에 설정으로 돌아가는 화살표
+func _sub_dialog(t: String, w: float) -> VBoxContainer:
+	var body := open_dialog(t, w)
+	var col := K.vbox(10)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(col)
+	var bk := TextureButton.new()
+	bk.texture_normal = Spr.tex("qicon/set_back")
+	bk.ignore_texture_size = true; bk.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	bk.focus_mode = Control.FOCUS_NONE
+	_title_lsp.add_child(bk)
+	bk.size = Vector2(54, 54)
+	bk.pressed.connect(K._click_sfx)
+	K.press_fx(bk)
+	bk.pressed.connect(settings_dialog)
+	return col
+
+
+func sound_dialog() -> void:
+	var col := _sub_dialog("소리", 0.56)
+	for v in [["배경음악", "music", "", "set_music"], ["목소리", "voice", "q_hut1_d", "set_voice"], ["효과음", "sfx", "coins", "set_sfx"], ["파도·바람", "amb", "", "set_wave"]]:
 		var sr := VolSlider.new()
 		sr.kind = v[1]; sr.sample = v[2]
-		sr.custom_minimum_size = Vector2(250, 46)
-		lc.add_child(_set_row(v[0], sr))
-	rc.add_child(K.switch_row("빛과 그림자", _cfg_get("display", "light", true), func(on): _cfg_set("display", "light", on); island.set_light(on)))
-	rc.add_child(K.switch_row("전체 화면", _cfg_get("display", "fullscreen", true), _set_fullscreen))
-	rc.add_child(K.switch_row("더 멀리 보기", Game.allow_max_zoom, _set_max_zoom))
+		sr.custom_minimum_size = Vector2(390, 54)
+		col.add_child(_set_row(v[0], sr, v[3]))
+
+
+func screen_dialog() -> void:
+	var col := _sub_dialog("화면", 0.5)
+	col.add_child(_set_row("빛과 그림자", K.toggle(_cfg_get("display", "light", true), func(on): _cfg_set("display", "light", on); island.set_light(on)), "set_light"))
+	col.add_child(_set_row("전체 화면", K.toggle(_cfg_get("display", "fullscreen", true), _set_fullscreen), "set_screen"))
+	col.add_child(_set_row("더 멀리 보기", K.toggle(Game.allow_max_zoom, _set_max_zoom), "set_far"))
 	var st := K.hbox(6)
 	var sl := K.label("%d%%" % int(round(ui_scale * 100)), 22)
 	sl.custom_minimum_size = Vector2(76, 0)
@@ -3037,41 +3060,48 @@ func settings_dialog() -> void:
 		sl.text = "%d%%" % int(round(ui_scale * 100))
 	for q in [["-", -0.1], ["+", 0.1]]:
 		var sb := K.button(q[0], "teal", 24, func(): step.call(q[1]))
-		sb.custom_minimum_size = Vector2(60, 50)
+		sb.custom_minimum_size = Vector2(66, 48)
 		st.add_child(sb)
 		if q[0] == "-":
 			st.add_child(sl)
-	lc.add_child(_set_row("화면 글자 크기", st))
+	col.add_child(_set_row("글자 크기", st, "set_text"))
+
+
+func cheat_dialog() -> void:
+	var col := _sub_dialog("치트", 0.58)
 	var sp := K.hbox(6)
 	for v in Game.SPEEDS:
 		var n: int = v
 		var b := K.button("x%d" % n, "orange" if Game.speed == n else "gray", 18, func(): _set_speed(n))
-		b.custom_minimum_size = Vector2(76, 50)
+		b.custom_minimum_size = Vector2(82, 48)
 		sp.add_child(b)
-	rc.add_child(_set_row("시간", sp))
-	lc.add_child(_set_row("버전 " + Updater.version_text(), _small("확인", "teal", func():
-		_update_manual = true
-		Updater.check())))
-	rc.add_child(_set_row("금화·음식·나무", _small("받기", "teal", _seq(func(): Game.give({"gold": 500, "food": 100, "wood": 100}), close_dialog))))
-	var two := K.hbox(6)
-	two.add_child(_small("레벨", "teal", func():
+	col.add_child(_set_row("시간 빠르게", sp, "set_time"))
+	col.add_child(_set_row("금화 500 · 음식 100 · 나무 100", _small("받기", "green", func(): Game.give({"gold": 500, "food": 100, "wood": 100})), "set_gift"))
+	col.add_child(_set_row("레벨 하나 올리기", _small("올리기", "green", func():
 		var nx := Game.xp_for_next()
-		if nx > 0:
-			Game.give({"xp": nx - Game.xp})
-		close_dialog()))
-	rc.add_child(_set_row("더 받기", two))
-	rc.add_child(_set_row("새 게임", _small("시작", "orange", _confirm_new_game)))
+		if nx > 0: Game.give({"xp": nx - Game.xp})), "set_level"))
 
 
 ## 설정 한 줄: 왼쪽 이름, 오른쪽 끝을 맞춘 버튼
-func _set_row(t: String, c: Control) -> HBoxContainer:
+func _set_row(t: String, c: Control, ic: String = "") -> Control:
+	var p := PanelContainer.new()
+	var bx := K.card_box()
+	bx.content_margin_left = 12; bx.content_margin_right = 14; bx.content_margin_top = 5; bx.content_margin_bottom = 5
+	p.add_theme_stylebox_override("panel", bx)
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	var h := K.hbox(12)
-	var l := K.label(t, 20, K.INK)
+	p.add_child(h)
+	if ic != "":
+		var tr := K.tex_rect(Spr.tex("qicon/" + ic), 46, 46)
+		tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(tr)
+	var l := K.label(t, 21, K.INK_DARK)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(l)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(c)
-	return h
+	return p
 
 
 func _small(t: String, kind: String, cb: Callable) -> Button:

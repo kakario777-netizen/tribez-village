@@ -64,7 +64,7 @@ static func box2(name: String, ml: int, mt: int, mr: int, mb: int, pl: int, pt: 
 	if not ResourceLoader.exists(path):
 		return box(Color8(233, 220, 184), Color8(201, 162, 74), 16, 3, 12)
 	var sb := StyleBoxTexture.new()
-	sb.texture = load(path)
+	sb.texture = Spr.tex("ui2/" + name)
 	sb.texture_margin_left = ml; sb.texture_margin_top = mt
 	sb.texture_margin_right = mr; sb.texture_margin_bottom = mb
 	sb.content_margin_left = pl; sb.content_margin_top = pt
@@ -72,14 +72,28 @@ static func box2(name: String, ml: int, mt: int, mr: int, mb: int, pl: int, pt: 
 	return sb
 
 
+## 새 창: 얇은 나무 테두리에 모서리만 잎과 끈. 잎은 창 밖으로 조금 나옴
+static func _win() -> StyleBox:
+	var sb := box2("win_info", 42, 42, 42, 42, 24, 14, 24, 20)
+	if sb is StyleBoxTexture: sb.set_expand_margin_all(9.0)
+	return sb
+
+
+## 종이 칸 (목록 한 줄·작은 카드). dim: 아직이거나 끝난 것
+static func card_box(dim := false) -> StyleBox:
+	var sb := box2("card_cream", 22, 22, 22, 22, 0, 0, 0, 0)
+	if dim and sb is StyleBoxTexture: (sb as StyleBoxTexture).modulate_color = Color(0.86, 0.82, 0.75)
+	return sb
+
+
 ## 큰 창: 놋쇠 테두리 + 어두운 반투명 안쪽
 static func parchment(_radius: int = 18) -> StyleBox:
-	return box2("win_info", 24, 24, 24, 24, 26, 18, 26, 20)
+	return _win()
 
 
 ## 퀘스트 창 바탕 (테두리 없이 옅게)
 static func blue_panel(_radius: int = 18) -> StyleBox:
-	return box2("win_info", 24, 24, 24, 24, 26, 18, 26, 20)
+	return _win()
 
 
 ## 베이지 말풍선 (글씨는 INK_DARK)
@@ -128,16 +142,23 @@ static func res_box() -> StyleBox:
 
 
 ## 나무 테두리 칸: 어두운 테 + 주황 나무 테 + 짙은 속 (위쪽 자원 칸 그림과 같은 색). 글자 뒤에는 늘 이걸 깖
-static func draw_wood(c: CanvasItem, r: Rect2, rad: int) -> void:
-	for st in [[0.0, Color8(62, 30, 14)], [1.5, Color8(214, 124, 56)], [4.5, Color8(150, 74, 32)], [5.5, Color8(88, 48, 34)]]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = st[1]
-		sb.set_corner_radius_all(maxi(2, rad - int(st[0])))
-		c.draw_style_box(sb, r.grow(-float(st[0])))
-	var hi := StyleBoxFlat.new()   # 위쪽 테 하이라이트
-	hi.bg_color = Color8(246, 178, 98)
-	hi.set_corner_radius_all(1)
-	c.draw_style_box(hi, Rect2(r.position + Vector2(rad, 2.0), Vector2(r.size.x - rad * 2.0, 1.5)))
+static var _wood_sb: Dictionary = {}
+static func draw_wood(c: CanvasItem, r: Rect2, _rad: int) -> void:
+	var k := "plate_dark" if r.size.y >= 36.0 and r.size.x >= 60.0 else "groove"
+	if not _wood_sb.has(k): _wood_sb[k] = box2(k, 20, 14, 20, 14, 0, 0, 0, 0) if k == "plate_dark" else box2(k, 12, 11, 12, 11, 0, 0, 0, 0)
+	c.draw_style_box(_wood_sb[k], r)
+
+
+## 막대 속을 채우는 색: 위는 밝고 아래는 어두운 둥근 띠
+static func draw_fill(c: CanvasItem, r: Rect2, col: Color) -> void:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col; sb.border_color = col.darkened(0.22); sb.border_width_bottom = maxi(2, int(r.size.y * 0.2))
+	sb.set_corner_radius_all(int(r.size.y * 0.5)); sb.anti_aliasing = true
+	c.draw_style_box(sb, r)
+	if r.size.x > r.size.y * 1.3:
+		var hi := StyleBoxFlat.new()
+		hi.bg_color = Color(1, 1, 1, 0.3); hi.set_corner_radius_all(3)
+		c.draw_style_box(hi, Rect2(r.position + Vector2(r.size.y * 0.35, r.size.y * 0.16), Vector2(r.size.x - r.size.y * 0.7, maxf(2.0, r.size.y * 0.14))))
 
 
 ## 나무판에 파인 홈: 위쪽이 어둡고 아래쪽 가장자리가 살짝 밝음
@@ -160,7 +181,7 @@ static func draw_num(c: CanvasItem, t: String, mid: Vector2, size: int, col: Col
 
 
 static func pill_box() -> StyleBox:
-	return box2("nameplate", 14, 12, 14, 12, 14, 3, 14, 3)
+	return box2("plate_dark", 20, 14, 20, 14, 16, 3, 16, 3)
 
 
 static func icon(name: String, size: int = 32) -> TextureRect:
@@ -295,8 +316,8 @@ static func button(t: String, kind: String = "teal", size: int = 20, cb: Callabl
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	b.add_theme_constant_override("outline_size", 6)
 	var col: String = {"teal": "teal", "orange": "orange", "green": "green", "gray": "gray", "brown": "gray", "red": "orange"}.get(kind, "teal")
-	var n := box2("btn_" + col, 23, 22, 23, 22, 20, 2, 20, 4)
-	var p := box2("btn_" + col, 23, 22, 23, 22, 20, 4, 20, 2)
+	var n := box2("btn_" + col, 32, 24, 32, 24, 20, 2, 20, 4)
+	var p := box2("btn_" + col, 32, 24, 32, 24, 20, 4, 20, 2)
 	if p is StyleBoxTexture:
 		(p as StyleBoxTexture).modulate_color = Color(0.82, 0.82, 0.82)
 	b.add_theme_stylebox_override("normal", n)
@@ -382,7 +403,7 @@ static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	var w := 110.0 if on else 100.0
 	var h := 58.0 if on else 52.0
 	b.custom_minimum_size = Vector2(w, h)
-	var sb := box2("store_tab_on" if on else "store_tab_off", 14, 14, 14, 2, 0, 0, 0, 0)
+	var sb := box2("card_cream" if on else "card_wood", 22, 22, 22, 22, 0, 0, 0, 0)
 	for st in ["normal", "hover", "focus", "pressed"]:
 		b.add_theme_stylebox_override(st, sb)
 	var ic := tex_rect(load("res://assets/sprites2d/ui2/tab_%s.png" % icon_id) if ResourceLoader.exists("res://assets/sprites2d/ui2/tab_%s.png" % icon_id) else null, h * 0.8, h * 0.8)
@@ -397,28 +418,22 @@ static func tab(icon_id: String, on: bool, cb: Callable) -> Button:
 	return b
 
 
-## 켜고 끄기: 왼쪽 이름, 오른쪽 켜짐(초록)/꺼짐(회색) 버튼
-static func switch_row(t: String, on: bool, cb: Callable, size: int = 20) -> HBoxContainer:
-	var h := hbox(12)
-	var l := label(t, size, INK, true)
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(l)
+## 나무 스위치: 누르면 손잡이가 반대쪽으로
+static func toggle(on: bool, cb: Callable) -> TextureButton:
+	var b := TextureButton.new()
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	b.custom_minimum_size = Vector2(104, 42)
+	b.focus_mode = Control.FOCUS_NONE
 	var st := {"on": on}
-	var paint := func(b: Button) -> void:
-		b.text = "켜짐" if st["on"] else "꺼짐"
-		var g := button("", "green" if st["on"] else "gray", size)
-		for k in ["normal", "hover", "focus", "pressed"]:
-			b.add_theme_stylebox_override(k, g.get_theme_stylebox(k))
-		g.free()
-	var b := button("꺼짐", "gray", size)
-	paint.call(b)
+	b.texture_normal = Spr.tex("ui2/tog_on" if on else "ui2/tog_off")
+	b.pressed.connect(_click_sfx)
 	b.pressed.connect(func():
 		st["on"] = not st["on"]
-		paint.call(b)
+		b.texture_normal = Spr.tex("ui2/tog_on" if st["on"] else "ui2/tog_off")
 		cb.call(st["on"]))
-	b.custom_minimum_size = Vector2(112, 50)
-	h.add_child(b)
-	return h
+	press_fx(b)
+	return b
 
 
 ## 누르면 살짝 눌렸다가 손을 떼면 통 튀어 오름 (원작 버튼 느낌)

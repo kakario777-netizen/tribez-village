@@ -26,7 +26,24 @@ func _ready() -> void:
 const SNOW_DIRS := ["buildings", "obstacles", "deco", "terrain"]
 
 
+## 두 배 크기로 넣어 둔 UI 그림: 게임에서는 절반 크기로 보이게 (폰의 큰 화면에서도 또렷)
+const HD := ["btn_green", "btn_orange", "btn_teal", "btn_gray", "groove", "knob", "badge", "tog_on", "tog_off", "plate", "plate_dark", "win_info", "card_cream", "card_wood", "card_deal", "card_info", "store_card"]
+func _hd(path: String) -> Texture2D:
+	var full := "res://assets/sprites2d/%s.png" % path
+	if not ResourceLoader.exists(full): return null
+	var im := (load(full) as Texture2D).get_image()
+	if im.is_compressed(): im.decompress()
+	im.clear_mipmaps()
+	im.generate_mipmaps()
+	var t := ImageTexture.create_from_image(im)
+	t.set_size_override(Vector2i(im.get_width() / 2, im.get_height() / 2))
+	return t
+
+
 func tex(path: String) -> Texture2D:
+	if path.begins_with("ui2/") and path.get_file() in HD:
+		if not _cache.has(path): _cache[path] = _hd(path)
+		return _cache[path]
 	if Data.skin != "" and path.get_slice("/", 0) in SNOW_DIRS:
 		var sp := Data.skin + "/" + path.get_file()
 		if not _cache.has(sp):

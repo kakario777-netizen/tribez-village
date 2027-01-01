@@ -52,3 +52,6 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 [12·13장] 시골집 1~4(buildings/cottage), 모래 유적·모래집 1~4(obstacles/sand_ruin·sand_house), 호랑이(obstacles/tiger_*), 상인 얼굴, 물건(paw_print·old_bell·shovel·slate): PixelLab. 밑그림 tools/iso_guide/story.py, 주문 tools/story_job.py, 넣기 tools/import_ch12.py·import_faces.py
 [14·15장] 별배(obstacles/star_ship), 안개 구멍(mist_vent), 상인 천막·무너진 집·보라 지붕 집(merchant_*), 모래 채취장·대리석 다듬는 집 1~4(buildings/sand_pit·marble_shop), 또또·단비 얼굴, 아이콘(sand·cut_marble), 물건(star_button·star_cell·bead·rag_doll·half_plan): PixelLab. 밑그림 tools/iso_guide/story.py, 주문 tools/story_job.py, 넣기 tools/import_ch14.py·import_faces.py
 [16·17장] 돌지기 1~4(obstacles/guardian_*)와 얼굴, 큰 저택·호텔 1~4, 우체국, 본관 6~8, 물건(envelope·parcel·pearl·water_orb), 길·넓은 길(buildings/road_*·wide_road_*), 편집 단추 그림, 오로라·교수 얼굴(스무 살): PixelLab. 밑그림 tools/iso_guide/story.py, 주문 tools/story_job.py, 넣기 tools/import_ch16.py·import_faces.py
+
+- UI 부품(단추·창·칸·막대·스위치, ui2/)과 아이콘(qicon/, items/): GPT 이미지로 만든 판을 잘라 씀 (tools/import_uikit.py, tools/cut_icons.py)
+- 섬 지도의 섬(islands/): 같은 섬 틀 밑그림(tools/island_frame.py)을 주고 픽셀랩으로 뽑음

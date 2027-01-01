@@ -2926,13 +2926,13 @@ func island_dialog() -> void:
 		b.texture_normal = t
 		b.ignore_texture_size = true
 		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		var iw := 190.0 if open else 156.0
+		var iw := t.get_width() * 0.8      # 모두 같은 비율: 섬마다 크기가 조금씩 다름
 		var ih := iw * t.get_height() / t.get_width()
 		b.size = Vector2(iw, ih)
 		var at := Vector2(MAP_AT.get(id, Vector2(0.5, 0.5))) * (sz - Vector2(230, 214)) + Vector2(115, 96)
 		b.position = at - b.size / 2.0
 		sea.add_child(b)
-		if not open: b.self_modulate = Color(0.55, 0.66, 0.78, 0.8)
+		if not open: b.self_modulate = Color(0.74, 0.8, 0.88, 0.92)
 		else:      # 물에 떠서 아주 천천히 오르내림
 			var tw := b.create_tween().set_loops()
 			tw.tween_property(b, "position:y", b.position.y - 4.0, 1.9 + 0.3 * sz.x / 1000.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -2946,8 +2946,8 @@ func island_dialog() -> void:
 			else: show_msg(why))
 		if open and not here: _tag(b, ["sail:" + id], true)
 		if not open:
-			var lk := K.tex_rect(Spr.tex("ui/s_lock"), 46, 46)
-			b.add_child(lk); lk.position = b.size / 2.0 - Vector2(23, 26)
+			var lk := K.tex_rect(Spr.tex("ui/s_lock"), 36, 36)
+			b.add_child(lk); lk.position = Vector2(b.size.x / 2.0 - 18.0, b.size.y - 48.0)
 		var np := PanelContainer.new()
 		np.add_theme_stylebox_override("panel", K.box2("plate_dark", 20, 14, 20, 14, 14, 2, 14, 4))
 		np.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -144,7 +144,7 @@ func load_all() -> void:
 				"needQuest": str(o.get("needQuest", "")), "becomes": str(o.get("becomes", "")),
 				"spawn": o.get("spawn", null), "firstCost": res(o.get("firstCost", {})),
 				"firstTime": parse_time(o.get("firstTime", "0")) if o.has("firstTime") else 0.0,
-				"firstReward": res(o.get("firstReward", {})),
+				"firstReward": res(o.get("firstReward", {})), "walk": bool(o.get("walk", false)),      # walk: 고친 다리처럼 위로 걸어 다님
 			}
 			obstacles.append(e)
 			obstacle_defs[e["id"]] = e

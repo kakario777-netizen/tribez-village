@@ -94,9 +94,9 @@ func split(t: Texture2D) -> Array:
 	var k := t.resource_path
 	if not _split.has(k):
 		var n := k.get_file()
-		var root := "res://assets/sprites2d/" + ("snow/" if k.contains("/snow/") else "shore/" if k.contains("/shore/") else "")
+		var root := "res://assets/sprites2d/" + ("snow/" if k.contains("/snow/") else "shore/" if k.contains("/shore/") else "atoll/" if k.contains("/atoll/") else "")
 		var b := root + "body/" + n
-		var ok := (k.contains("/buildings/") or k.contains("/obstacles/") or k.contains("/snow/") or k.contains("/shore/")) and ResourceLoader.exists(b)
+		var ok := (k.contains("/buildings/") or k.contains("/obstacles/") or k.contains("/snow/") or k.contains("/shore/") or k.contains("/atoll/")) and ResourceLoader.exists(b)
 		_split[k] = [load(b), load(root + "floor/" + n)] if ok else [t, null]
 	return _split[k]
 

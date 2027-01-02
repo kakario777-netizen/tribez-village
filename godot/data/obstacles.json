@@ -1383,6 +1383,92 @@
    "emoji": "",
    "anchor": "bottom",
    "implemented": true
+  },
+  {
+   "id": "reef_bridge_x",
+   "name": "끊어진 조개다리",
+   "emoji": "",
+   "size": [
+    6,
+    2
+   ],
+   "action": "다리 잇기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 100,
+    "wood": 200,
+    "sand": 250
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 4000
+   },
+   "becomes": "reef_bridge_ok_x",
+   "anchor": "center",
+   "note": "가운데 널빤지가 떠내려갔어요",
+   "implemented": true
+  },
+  {
+   "id": "reef_bridge_ok_x",
+   "name": "조개다리",
+   "emoji": "",
+   "size": [
+    6,
+    2
+   ],
+   "action": "건너기",
+   "time": "0:05",
+   "cost": {},
+   "workers": 0,
+   "reward": {},
+   "anchor": "center",
+   "persistent": true,
+   "regrow": "0:05",
+   "walk": true,
+   "implemented": true
+  },
+  {
+   "id": "reef_bridge_y",
+   "name": "끊어진 조개다리",
+   "emoji": "",
+   "size": [
+    2,
+    6
+   ],
+   "action": "다리 잇기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 100,
+    "wood": 200,
+    "sand": 250
+   },
+   "workers": 3,
+   "reward": {
+    "xp": 4000
+   },
+   "becomes": "reef_bridge_ok_y",
+   "anchor": "center",
+   "note": "가운데 널빤지가 떠내려갔어요",
+   "implemented": true
+  },
+  {
+   "id": "reef_bridge_ok_y",
+   "name": "조개다리",
+   "emoji": "",
+   "size": [
+    2,
+    6
+   ],
+   "action": "건너기",
+   "time": "0:05",
+   "cost": {},
+   "workers": 0,
+   "reward": {},
+   "anchor": "center",
+   "persistent": true,
+   "regrow": "0:05",
+   "walk": true,
+   "implemented": true
   }
  ]
 }

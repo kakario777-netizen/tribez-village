@@ -1305,6 +1305,7 @@ func on_obstacle_tap(o: Dictionary) -> void:
 	if not Game.is_unlocked(int(o["x"]), int(o["y"])):
 		expansion_dialog(Game.territory_at(int(o["x"]), int(o["y"])))
 		return
+	if d["walk"]: return
 	if not d["implemented"]:
 		not_impl("%s 치우기" % d["name"])
 		return

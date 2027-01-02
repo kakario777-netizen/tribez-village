@@ -74,7 +74,32 @@
    "id": "ancestors_atoll",
    "name": "산호고리 섬",
    "nameEn": "Ancestors' Atoll",
-   "implemented": false
+   "implemented": true,
+   "file": "atoll",
+   "skin": "atoll",
+   "after": "m_clear",
+   "startRes": {
+    "food": 1000,
+    "wood": 400,
+    "stone": 400,
+    "lumber": 400
+   },
+   "reqMain": {
+    "pig_farm": 1,
+    "cozy_house": 2,
+    "bathhouse": 2,
+    "lumber_mill": 2,
+    "zeppelin_harbor": 3,
+    "stone_mill": 3,
+    "sand_pit": 5,
+    "marble_shop": 5,
+    "cafeteria": 1,
+    "mansion": 7,
+    "hotel": 7,
+    "post_office": 6,
+    "shaman_shop": 5,
+    "trading_post": 5
+   }
   },
   {
    "id": "murlod_island",

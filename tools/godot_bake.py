@@ -92,7 +92,7 @@ def try_place(t, x, y, inside):
     if x < 0 or y < 0 or x + w > N or y + h > N: return False
     for j in range(y, y + h):
         for i in range(x, x + w):
-            if used[j, i] or not (buildable(T[j, i]) or t in ('raft', 'leaf_ship', 'ice_ship', 'idol_broken', 'captain_tent', 'rockslide')) or in_start(i, j) != inside: return False
+            if used[j, i] or not (buildable(T[j, i]) or t in ('raft', 'leaf_ship', 'ice_ship', 'idol_broken', 'captain_tent', 'rockslide', 'reef_bridge_x', 'reef_bridge_y')) or in_start(i, j) != inside: return False
     used[y:y + h, x:x + w] = True
     return True
 

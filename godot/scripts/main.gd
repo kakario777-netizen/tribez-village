@@ -188,10 +188,10 @@ func _build_terrain() -> void:
 		terrain_mat.set_shader_parameter(k, load(_bake(k)))
 	if Data.skin != "":
 		terrain_mat.set_shader_parameter("b_px", 400.0)
-	terrain_mat.set_shader_parameter("rich", {"snow": 0.8, "shore": 0.5}.get(Data.skin, 1.0))
+	terrain_mat.set_shader_parameter("rich", {"snow": 0.8, "shore": 0.5, "atoll": 0.8}.get(Data.skin, 1.0))
 	if Data.snowy:
 		terrain_mat.set_shader_parameter("lake_layer", 3.0)
-	if Data.skin == "shore":
+	if Data.skin in ["shore", "atoll"]:
 		terrain_mat.set_shader_parameter("forest_mix", 1.0)
 	terrain_mat.set_shader_parameter("map_n", float(Data.n))
 	terrain_mat.set_shader_parameter("ox", Data.ox)
@@ -332,7 +332,11 @@ func _scatter_ground(quad: Mesh) -> void:
 			"f": ["tuft_1", "wide_1", "wide_2", "tuft_2", "clover_1", "tuft_4", "weed_2", "daisy_1"],
 			".": beach}
 		sets["*"] = sets[","]
-	var thin := 0.55 if Data.skin != "" else 1.0      # 눈·모래는 풀보다 듬성듬성
+	elif Data.skin == "atoll":
+		sets[","] = ["tuft_1", "wide_1", "tuft_2", "clover_1", "wide_2", "co_6", "tuft_3", "daisy_1", "clover_2", "co_4", "daisy_2", "stones_1", "co_2"]
+		sets["*"] = sets[","]
+		sets["."] = ["co_1", "sa_shell_1", "co_6", "sa_shell_2", "co_5", "sa_star_1", "co_3", "co_2", "sa_shell_4", "co_4", "sa_star_2"]
+	var thin := 0.55 if Data.skin in ["snow", "shore"] else 1.0      # 눈·모래는 풀보다 듬성듬성
 	var pts := {}
 	for y in Data.n:
 		for x in Data.n:
@@ -831,7 +835,7 @@ func _need_shade() -> void:
 	if shade_layer != null and is_instance_valid(shade_layer): return
 	shade_layer = CanvasGroup.new()
 	shade_layer.fit_margin = 2.0; shade_layer.clear_margin = 2.0
-	shade_layer.self_modulate = {"snow": Color(0.16, 0.26, 0.5, 0.22), "shore": Color(0.36, 0.2, 0.1, 0.26)}.get(Data.skin, Color(0.03, 0.14, 0.1, 0.27))
+	shade_layer.self_modulate = {"snow": Color(0.16, 0.26, 0.5, 0.22), "shore": Color(0.36, 0.2, 0.1, 0.26), "atoll": Color(0.06, 0.2, 0.26, 0.25)}.get(Data.skin, Color(0.03, 0.14, 0.1, 0.27))
 	shade_layer.visible = light_on
 	add_child(shade_layer)
 	move_child(shade_layer, objects_layer.get_index())      # 바닥 위, 물체 아래
@@ -1125,6 +1129,10 @@ func _make_obstacle(o: Dictionary) -> void:
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
 	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake", "star_ship", "guardian_1", "guardian_2", "guardian_3", "guardian_4"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
+	elif otype.begins_with("reef_bridge"):      # 다리: 그림 한가운데 = 다리 한가운데 (그림 400px = 칸 8개 폭)
+		s.texture = t
+		s.scale = Vector2.ONE * dw / t.get_width()
+		s.position = c
 	elif "tree" in otype or "palm" in otype:
 		# 나무: 줄기 밑동(그림의 불투명한 맨 아래 가운데)을 칸 가운데에. 크기는 칸보다 크게
 		_place_on_ground(s, t, c, t.get_width() * 0.5, false)
@@ -1147,10 +1155,11 @@ func _make_obstacle(o: Dictionary) -> void:
 		objects_layer.add_child(s)
 		if not murlods.has(int(o["uid"])):
 			murlods[int(o["uid"])] = {"x": x + 0.5, "y": y + 0.5, "wait": 1.5, "steps": 0, "dir": Vector2i.ZERO, "left": false, "back": false, "phase": 0.0}
+	elif otype.begins_with("reef_bridge"): floor_layer.add_child(s)      # 주민이 위로 지나감
 	else:
 		_chunk_for(x, y).add_child(s)
 	o_sprites[int(o["uid"])] = s
-	if not otype in Game.WALKERS and not otype in ["grass", "ice_ship", "ice_ship_up", "leaf_ship", "raft", "raft_ruin"]:      # 풀은 땅에 붙어 있고 배는 물 위
+	if not otype in Game.WALKERS and not otype in ["grass", "ice_ship", "ice_ship_up", "leaf_ship", "raft", "raft_ruin"] and not otype.begins_with("reef_bridge"):      # 풀은 땅에 붙어 있고 배는 물 위
 		if "tree" in otype or "palm" in otype: _shade(s, 5.0, 0.38, -0.18)
 		elif w * h >= 4: _shade(s, (w + h) * 7.0, 0.42, -0.2)
 		else: _shade(s, _used_rect(t).size.y * s.scale.y * 0.32, 0.42, -0.26)
@@ -1814,7 +1823,7 @@ func _spot_beside(x: int, y: int, w: int, h: int, who: Dictionary) -> Vector2:
 		var bd := 1e9
 		for p in group:
 			var tx := int(floor(p.x)); var ty := int(floor(p.y))
-			if not Data.walkable(Data.tile(tx, ty)) or _blocked(tx, ty, -1):
+			if not _walk(tx, ty) or _blocked(tx, ty, -1):
 				continue
 			var taken := false
 			for o in walkers:
@@ -1849,7 +1858,7 @@ func _free_near(x: int, y: int) -> Vector2:
 	for r in range(1, 7):
 		for dy in range(r, -r - 1, -1):
 			for dx in range(r, -r - 1, -1):
-				if maxi(absi(dx), absi(dy)) == r and Data.walkable(Data.tile(x + dx, y + dy)) and not _blocked(x + dx, y + dy, -1):
+				if maxi(absi(dx), absi(dy)) == r and _walk(x + dx, y + dy) and not _blocked(x + dx, y + dy, -1):
 					return Vector2(x + dx + 0.5, y + dy + 0.5)
 	return Vector2(-1, -1)
 
@@ -1885,7 +1894,7 @@ func _plan_leisure(w: Dictionary) -> bool:
 				continue
 			for off in [Vector2(0.7, -0.7), Vector2(-0.7, 0.7)]:   # 화면에서 바로 왼쪽·오른쪽 옆
 				var sp: Vector2 = od + off
-				if not Data.walkable(Data.tile(int(sp.x), int(sp.y))) or _blocked(int(sp.x), int(sp.y), -1):
+				if not _walk(int(sp.x), int(sp.y)) or _blocked(int(sp.x), int(sp.y), -1):
 					continue
 				var p := _path_to_spot(w, sp)
 				if p.is_empty() or p.size() > 14:
@@ -1948,7 +1957,14 @@ func _blocked(x: int, y: int, except: int) -> bool:
 	if not b.is_empty() and int(b["uid"]) != except:
 		return true
 	var o := Game.obstacle_at(x, y)
-	return not o.is_empty() and int(o["uid"]) != except
+	return not o.is_empty() and int(o["uid"]) != except and not Game.odef(o)["walk"]
+
+
+## 걸을 수 있는 칸: 땅이거나 고친 다리 위
+func _walk(x: int, y: int) -> bool:
+	if Data.walkable(Data.tile(x, y)): return true
+	var o := Game.obstacle_at(x, y)
+	return not o.is_empty() and Game.odef(o)["walk"]
 
 
 ## 너비 우선 길찾기: goal(x,y) 를 만족하는 가장 가까운 칸까지
@@ -1978,7 +1994,7 @@ func _find_path(sx: int, sy: int, goal: Callable, except: int) -> Array:
 			var id := ny * nn + nx
 			if prev.has(id):
 				continue
-			if not Data.walkable(Data.tile(nx, ny)):
+			if not _walk(nx, ny):
 				continue
 			if not goal.call(nx, ny) and _blocked(nx, ny, except):
 				continue
@@ -2195,7 +2211,7 @@ func _update_walkers(dt: float) -> void:
 			var gv: Vector2i = ground[randi() % ground.size()]
 			var tx := gv.x
 			var ty := gv.y
-			if not Data.walkable(Data.tile(tx, ty)):
+			if not _walk(tx, ty):
 				continue
 			if not Game.solid_at(tx, ty).is_empty() or not Game.obstacle_at(tx, ty).is_empty():
 				continue

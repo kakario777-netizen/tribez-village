@@ -20,3 +20,8 @@ if os.path.exists('godot/assets/sprites2d/shore/grass.png'):
     os.makedirs('godot/assets/bake/shore',exist_ok=True);S='godot/assets/sprites2d/shore/'
     pack('godot/assets/bake/shore/ground_a',['grass','flower','forest','path','dry'],800,S)
     pack('godot/assets/bake/shore/ground_b',['sand','water','rock'],400,S)
+
+if os.path.exists('godot/assets/sprites2d/atoll/rock.png'):
+    os.makedirs('godot/assets/bake/atoll',exist_ok=True);S='godot/assets/sprites2d/atoll/'
+    pack('godot/assets/bake/atoll/ground_a',['grass','flower','forest','path','dry'],800,S)
+    pack('godot/assets/bake/atoll/ground_b',['sand','water','rock'],400,S)

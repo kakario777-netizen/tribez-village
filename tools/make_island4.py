@@ -23,7 +23,7 @@ TERR = [
     (6, "산호 정원", [-104, 116, -28, 176], 1200000, 6, "12:00:00"),
     (7, "머로드 늪가", [-104, 84, -30, 116], 1500000, 6, "12:00:00"),
     (8, "돌문 언덕", [-104, 36, -44, 84], 2000000, 7, "14:00:00"),
-    (9, "노래하는 석호", [-30, 84, 30, 128], 1000000, 6, "12:00:00"),
+    (9, "노래하는 석호", [-30, 84, 30, 128], 150000, 5, "3:00:00"),
 ]
 CV = 101
 R = np.hypot(u / 77., (v - CV) / 72.) + (n1 - .5) * .22 + (n2 - .5) * .05      # 바깥 둘레
@@ -35,12 +35,14 @@ isle = np.hypot(u / 9.5, (v - CV) / 8.5) + (n2 - .5) * .35 < 1      # 석호 가
 land |= isle; land &= ~cove
 land &= ~((v >= START[3] - 2 + (n2 - .5) * 5) & (np.abs(u) < 40))
 # 물길: 칸 축을 따라 반듯하게 나야 다리가 딱 맞음 (폭 4칸). 바깥으로 갈수록 조금 넓어짐
-w = np.round((n1 - .5) * 3).astype(int)
 ring = Q > .6
-CH = [('e', (y >= 46) & (y < 50) & (x > 62)), ('w', (x >= 46) & (x < 50) & (y > 62)), ('ne', (x >= 54) & (x < 58) & (y < 44)), ('nw', (y >= 54) & (y < 58) & (x < 44))]
+wob = np.round((n1 - .5) * 7 + (n2 - .5) * 4).astype(int)
+def band(a_, t, lo, hi, at_):      # a_: 물길을 가로지르는 축, t: 물길을 따라가는 축. 다리(at_) 둘레만 반듯하고 멀수록 구불구불
+    k = np.clip((np.abs(t - at_) - 3) / 6., 0, 1); return (a_ >= lo + np.round(wob * k)) & (a_ < hi + np.round(np.roll(wob, 9, (0, 1)) * k))
+CH = [('e', band(y, x, 46, 50, 85) & (x > 62)), ('w', band(x, y, 46, 50, 85) & (y > 62)), ('ne', band(x, y, 54, 58, 14) & (y < 44)), ('nw', band(y, x, 54, 58, 14) & (x < 44))]
 for _, c in CH: land &= ~(c & ring)
-e_, w_, n_ = (y < 46) & (x >= 58), (x < 46) & (y >= 58), (x < 54) & (y < 54)
-s_ = (x >= 50) & (y >= 50)
+e_, w_, n_ = (y < 48) & (x >= 56), (x < 48) & (y >= 56), (x < 56) & (y < 56)
+s_ = (x >= 48) & (y >= 48)
 land &= e_ | w_ | n_ | s_ | isle
 # 영토 밖으로 삐져나온 조각은 바다로
 land &= ~(n_ & ~isle & ((u >= 44) | (u < -44))); land &= ~(s_ & ~isle & ((u >= 46) | (u < -46) | ((np.abs(u) >= 28) & (v > 152))))
@@ -73,8 +75,8 @@ def clear(X, Y, ww, hh, m=1):
         for a in range(X - m, X + ww + m):
             if land[b, a]: G[b, a] = ','
 # 이야기 자리 (이름, 칸, 크기)
-SPOT = {'cave': (*at(56, 126), 3), 'shaman_hut': (*at(64, 104), 3), 'bathyscaphe': (*at(54, 72), 4), 'lighthouse': (*at(22, 54), 3), 'big_bath': (*at(-22, 54), 4),
-        'dzu_hut': (*at(-50, 118), 3), 'coral_bed': (*at(-62, 130), 3), 'murlod_camp': (*at(-68, 94), 3), 'portal': (*at(-54, 72), 4), 'sister': (*at(0, 95), 5)}
+SPOT = {'cave': (*at(60, 130), 3), 'shaman_hut': (*at(64, 104), 3), 'bathyscaphe': (*at(54, 72), 4), 'lighthouse': (*at(22, 54), 3), 'big_bath': (*at(-22, 54), 4),
+        'dzu_hut': (*at(50, 118), 3), 'coral_bed': (*at(-62, 130), 3), 'murlod_camp': (*at(-68, 94), 3), 'portal': (*at(-54, 72), 4), 'sister': (*at(0, 95), 5)}
 for k_, (X, Y, ww) in SPOT.items():
     bad = sum(not land[b, a] for b in range(Y, Y + ww) for a in range(X, X + ww))
     if bad: print('이야기 자리가 물에 걸림', k_, bad)

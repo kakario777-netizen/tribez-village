@@ -333,9 +333,9 @@ func _scatter_ground(quad: Mesh) -> void:
 			".": beach}
 		sets["*"] = sets[","]
 	elif Data.skin == "atoll":
-		sets[","] = ["tuft_1", "wide_1", "tuft_2", "clover_1", "wide_2", "co_6", "tuft_3", "daisy_1", "clover_2", "co_4", "daisy_2", "stones_1", "co_2"]
+		sets[","] = ["tuft_1", "wide_1", "tuft_2", "clover_1", "wide_2", "tuft_3", "clover_2", "wide_3", "daisy_1", "tuft_4", "daisy_2", "sa_shell_1"]
 		sets["*"] = sets[","]
-		sets["."] = ["co_1", "sa_shell_1", "co_6", "sa_shell_2", "co_5", "sa_star_1", "co_3", "co_2", "sa_shell_4", "co_4", "sa_star_2"]
+		sets["."] = ["sa_shell_1", "co_1", "sa_shell_2", "co_5", "sa_star_1", "co_3", "co_2", "co_6", "co_4", "sa_star_2"]
 	var thin := 0.55 if Data.skin in ["snow", "shore"] else 1.0      # 눈·모래는 풀보다 듬성듬성
 	var pts := {}
 	for y in Data.n:
@@ -936,6 +936,8 @@ func _add_grade() -> void:
 	if Data.snowy:                   # 눈밭이 누렇게 뜨지 않게 차가운 빛
 		m.set_shader_parameter("warm", Vector3(-0.022, -0.008, 0.012))
 		m.set_shader_parameter("sun", Vector3(1.03, 1.02, 1.0)); m.set_shader_parameter("shade", Vector3(0.85, 0.9, 0.97)); m.set_shader_parameter("rays", 0.05)
+	elif Data.skin == "atoll":       # 산호 모래가 그늘에서 잿빛이 되지 않게
+		m.set_shader_parameter("shade", Vector3(0.95, 0.925, 0.91)); m.set_shader_parameter("sun", Vector3(1.03, 1.01, 0.99))
 	elif Data.skin == "shore":       # 모래밭 그늘은 칙칙하지 않게 따뜻하고 옅게
 		m.set_shader_parameter("shade", Vector3(0.90, 0.885, 0.88)); m.set_shader_parameter("sun", Vector3(1.05, 1.03, 0.98))
 	r.material = m

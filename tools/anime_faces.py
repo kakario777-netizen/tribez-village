@@ -16,6 +16,7 @@ D={'girl':Y+"beautiful gentle young woman, long orange hair in two loose braids 
 'merchant':"cheerful friendly charming desert merchant young man, tan skin, round gentle smiling eyes, soft eyebrows, small thin curled black mustache, orange and cream striped turban with a teal gem, golden earring, purple scarf, warm open smile, front view",
 'danbi':"beautiful bold confident desert woman in her thirties, tan skin, long dark braid over one shoulder, teal head scarf with small golden coins, golden round earrings, orange vest, bright cheerful smile",
 'robot':"cute small round robot mascot, not human, turquoise metal round head with golden rivets, black glass face screen with two round glowing cyan eyes and a tiny glowing smile, small antenna with a red ball, golden bolt ears, turquoise metal body",
+'duri':"gentle giant shy young caveman, broad round shoulders, round soft chubby cheeks, warm tan skin, big kind shy puppy eyes, messy fluffy dark brown hair covering his eyebrows, a small white shell hair clip, brown fur tunic with a rope, bashful small smile, blushing cheeks",
 'guardian':"adorable gentle elephant mascot, not human, carved warm sandstone skin, very big round ears with turquoise inside, short curled trunk, tiny cream tusks, golden forehead ornament with a glowing cyan round gem, kind big shiny eyes, rosy cheeks"}
 for n,d in D.items():
     if ONLY and n not in ONLY: continue

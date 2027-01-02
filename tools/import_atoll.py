@@ -2,7 +2,7 @@
 import glob,os,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-D='godot/assets/sprites2d/atoll/';os.makedirs(D,exist_ok=True);PICK={}
+D='godot/assets/sprites2d/atoll/';os.makedirs(D,exist_ok=True);PICK={'apple_tree':2,'tree_1':2,'tree_3':2,'tree_4':2,'tree_6':2,'tree_7':2,'bridge_ok':1,'bridge_ruin':1}
 def src(n): return Image.open(sorted(glob.glob(f'pixellab/out/at[0-9]_{n}_s{PICK.get(n,1)}/*.png'))[-1]).convert('RGBA')
 a=np.asarray(Image.open(sorted(glob.glob('pixellab/out/at[0-9]_g_rock/*.png'))[-1]).convert('RGB')).astype(float);k=a.shape[0]      # 이어 붙일 때 줄 안 보이게
 low=np.stack([nd.gaussian_filter(a[...,i],40,mode='reflect') for i in range(3)],-1);a=a-low+a.mean((0,1));b=np.roll(a,(k//2,k//2),(0,1));y,x=np.mgrid[:k,:k];e=np.minimum(np.minimum(x,k-1-x),np.minimum(y,k-1-y))

@@ -1095,7 +1095,7 @@ func _step_tex(s: Dictionary) -> Texture2D:
 			if ResourceLoader.exists("res://assets/sprites2d/%s.png" % mn):
 				return Spr.tex(mn)
 	var t: String = str(s["target"]).split("|")[0]
-	var qi := Spr.tex("qicon/" + str({"guardian_2": "guardian_1", "guardian_3": "guardian_1", "guardian_4": "guardian_1", "huge_stone": "big_stone", "big_snowdrift": "snowdrift", "chest_jamboa": "chest", "ice_ship_up": "ice_ship",
+	var qi := Spr.tex("qicon/" + str({"guardian_2": "guardian_1", "guardian_3": "guardian_1", "guardian_4": "guardian_1", "sister_2": "sister_1", "sister_3": "sister_1", "duri_ruin": "duri_house", "reef_bridge_x": "reef_bridge", "reef_bridge_y": "reef_bridge", "huge_stone": "big_stone", "big_snowdrift": "snowdrift", "chest_jamboa": "chest", "ice_ship_up": "ice_ship",
 		"idol_mended": "idol_broken", "idol_awake": "idol_broken", "merchant_ruin": "merchant_tent", "music_ruin": "music_house", "raft_ruin": "raft", "sand_house_4": "sand_house_3", "sand_ruin_1": "sand_house_3", "sand_ruin_2": "sand_house_3",
 		"sand_ruin_3": "sand_house_3", "sand_ruin_4": "sand_house_3", "stonehenge2": "stonehenge", "stonehenge_ruin": "stonehenge", "stonehenge_up": "stonehenge"}.get(t, t)))      # 아이콘용으로 따로 그린 그림
 	if qi != null: return qi

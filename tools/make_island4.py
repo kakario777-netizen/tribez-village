@@ -114,7 +114,7 @@ far = lambda X, Y: max(abs(X - mx - 1), abs(Y - my - 3)) > 8
 cand.sort(key=lambda q: abs(q[0] - q[1] - 16) + abs(q[0] + q[1] - 160)); put('leaf_ship', 1, on='~')
 for t, c, f, g in (('huge_stone', 1, far, 1), ('big_tree', 1, far, 1), ('big_stone', 3, far, 0), ('stone', 8, None, 0), ('tree', 20, far, 0), ('apple_tree', 5, far, 0), ('berry_bush', 4, None, 0), ('bush', 9, None, 0), ('stump', 3, None, 0), ('chest', 1, far, 0)):
     rnd.shuffle(cand); put(t, c, f or (lambda X, Y: True), g)
-EX = [[('reef_bridge_x' if ww > 2 else 'reef_bridge_y'), X, Y, 7100001 + i] for i, (X, Y, ww, hh) in enumerate(BR.values())]
+EX = [[('reef_bridge_x' if ww > 2 else 'reef_bridge_y'), X, Y, 7100001 + i] for i, (X, Y, ww, hh) in enumerate(BR.values())] + [['sister_1', *SPOT['sister'][:2], 7100011], ['duri_ruin', *SPOT['dzu_hut'][:2], 7100012]]
 json.dump({'_note': 'make_island4.py', 'spots': SPOT, 'extra': EX, 'buildings': B, 'obstacles': OB}, open(f'{D}/start_layout_atoll.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'_note': '산호고리 섬 영토 (새로 설계)', 'startArea': [sx, sy, sx + 28, sy + 31], 'startFrame': START, 'territories': [
     {'id': f'a{i}', 'no': i, 'name': n, 'size': f'{(a[2]-a[0])//2}x{(a[3]-a[1])//2}', 'gold': g, 'workers': ww, 'time': t, 'area': a, 'est': True} for i, n, a, g, ww, t in TERR]},

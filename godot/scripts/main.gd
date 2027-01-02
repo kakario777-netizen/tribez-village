@@ -1129,7 +1129,7 @@ func _make_obstacle(o: Dictionary) -> void:
 	var dw := (w + h) * 32.0          # 바닥 마름모 가로 폭
 	var dh := dw * 0.5                # 바닥 마름모 세로 높이
 	var c := Vector2(Data.bx(cx, cy), Data.by(cx, cy))   # 바닥 마름모 가운데
-	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake", "star_ship", "guardian_1", "guardian_2", "guardian_3", "guardian_4"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
+	if otype in ["cave", "jamboa_house", "jamboa_ruin", "airplane", "murlod_hut", "hermit_hut", "stonehenge_ruin", "stonehenge", "stonehenge_up", "stonehenge2", "raft_ruin", "raft", "music_ruin", "music_house", "ice_ship", "ice_ship_up", "leaf_ship", "captain_tent", "idol_broken", "idol_mended", "idol_awake", "star_ship", "guardian_1", "guardian_2", "guardian_3", "guardian_4", "sister_1", "sister_2", "sister_3"]:   # 마름모 바닥까지 그려진 그림: 건물처럼 칸에 딱 맞춤
 		_place_footprint(s, t, x, y, w, h, dw)
 	elif otype.begins_with("reef_bridge"):      # 다리: 그림 한가운데 = 다리 한가운데 (그림 400px = 칸 8개 폭)
 		s.texture = t
@@ -2456,7 +2456,7 @@ func _work_sfx(w: Dictionary) -> void:
 			snd = "chop"
 		elif t in ["stone", "big_stone", "huge_stone", "gold_vein", "murlod_hut", "marble_rock", "airplane", "rockslide", "idol_broken", "idol_mended", "guardian_2"]:
 			snd = "mine"
-		elif t in ["chest", "chest_jamboa", "guardian_1"]:
+		elif t in ["chest", "chest_jamboa", "guardian_1", "sister_1"]:
 			snd = "shovel"
 		elif t in Game.WALKERS:
 			snd = t

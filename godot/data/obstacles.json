@@ -1406,7 +1406,8 @@
    "becomes": "reef_bridge_ok_x",
    "anchor": "center",
    "note": "가운데 널빤지가 떠내려갔어요",
-   "implemented": true
+   "implemented": true,
+   "needQuest": "c_bridge"
   },
   {
    "id": "reef_bridge_ok_x",
@@ -1449,7 +1450,8 @@
    "becomes": "reef_bridge_ok_y",
    "anchor": "center",
    "note": "가운데 널빤지가 떠내려갔어요",
-   "implemented": true
+   "implemented": true,
+   "needQuest": "c_bridge"
   },
   {
    "id": "reef_bridge_ok_y",
@@ -1468,6 +1470,126 @@
    "persistent": true,
    "regrow": "0:05",
    "walk": true,
+   "implemented": true
+  },
+  {
+   "id": "sister_1",
+   "name": "이끼에 덮인 석상",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "이끼 닦기",
+   "time": "6:00:00",
+   "cost": {
+    "food": 1000,
+    "gold": 20000
+   },
+   "workers": 4,
+   "reward": {
+    "xp": 8000
+   },
+   "anchor": "bottom",
+   "becomes": "sister_2",
+   "needQuest": "c_moss",
+   "note": "초록 이불을 덮고 쿨쿨 자요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sister_2",
+   "name": "잠든 돌고래",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "깨우기",
+   "time": "8:00:00",
+   "cost": {
+    "food": 1000,
+    "gold": 50000
+   },
+   "workers": 5,
+   "reward": {
+    "xp": 12000
+   },
+   "anchor": "bottom",
+   "becomes": "sister_3",
+   "needQuest": "c_sing",
+   "note": "웃으면서 자고 있어요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "sister_3",
+   "name": "물결이",
+   "emoji": "",
+   "size": [
+    5,
+    5
+   ],
+   "action": "노래 듣기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "gold": 1000,
+    "xp": 300
+   },
+   "persistent": true,
+   "regrow": "2:00:00",
+   "anchor": "bottom",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "duri_ruin",
+   "name": "무너진 배 지붕 집",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "다시 세우기",
+   "time": "6:00:00",
+   "cost": {
+    "food": 200,
+    "cut_stone": 50,
+    "gold": 25000
+   },
+   "workers": 2,
+   "reward": {
+    "xp": 6000
+   },
+   "anchor": "bottom",
+   "becomes": "duri_house",
+   "needQuest": "c_home",
+   "note": "배를 뒤집어 얹은 지붕이 내려앉았어요",
+   "est": true,
+   "implemented": true
+  },
+  {
+   "id": "duri_house",
+   "name": "두리의 집",
+   "emoji": "",
+   "size": [
+    3,
+    3
+   ],
+   "action": "인사하기",
+   "time": "1:00",
+   "cost": {},
+   "workers": 0,
+   "reward": {
+    "gold": 800,
+    "xp": 200
+   },
+   "persistent": true,
+   "regrow": "1:00:00",
+   "anchor": "bottom",
+   "est": true,
    "implemented": true
   }
  ]

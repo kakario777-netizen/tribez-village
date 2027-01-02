@@ -418,7 +418,7 @@ func _place_story() -> void:
 		var t := str(o[0])
 		var nq := str(Data.obstacle_defs[t]["needQuest"])
 		if nq != "" and nq in done_quests: continue      # 이미 끝내서 사라진 것
-		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4", "star_ship", "mist_vent", "merchant_tent", "merchant_ruin", "guardian_1"]):
+		if not (t in ["hermit_hut", "stonehenge_ruin", "raft_ruin", "idol_broken", "captain_tent", "sand_ruin_1", "sand_ruin_2", "sand_ruin_3", "sand_ruin_4", "star_ship", "mist_vent", "merchant_tent", "merchant_ruin", "guardian_1", "sister_1", "duri_ruin", "reef_bridge_x", "reef_bridge_y"]):
 			continue
 		_rebuild_grid()
 		var d: Dictionary = Data.obstacle_defs[t]

@@ -8269,6 +8269,470 @@
      "그럼 가 봐야죠. 우리, 그런 거 잘하잖아요!"
     ]
    ]
+  },
+  {
+   "id": "c_land",
+   "chapter": "18장 · 노래가 멈춘 섬",
+   "title": "반지 모양 섬",
+   "after": [
+    "m_clear"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "father",
+   "desc": "배는 잘 묶어 뒀다. 짐 내릴 자리부터 만들자꾸나.",
+   "talk": [
+    [
+     "aurora",
+     "진짜 동그래요! 반지가 바다에 떨어진 것 같아요!"
+    ],
+    [
+     "professor",
+     "가운데가 바다야! 바다 속에 또 바다가 있는 섬이라니!"
+    ],
+    [
+     "father",
+     "쉿. 다들 들어 봐라. …너무 조용하구나."
+    ]
+   ],
+   "steps": [
+    {
+     "type": "clear",
+     "target": "bush",
+     "count": 3,
+     "text": "꽃덤불 3개 치우기"
+    },
+    {
+     "type": "clear",
+     "target": "stone",
+     "count": 2,
+     "text": "작은 돌 2개 치우기"
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 24000
+   },
+   "talkDone": [
+    [
+     "child",
+     "모래가 분홍색이에요! 솜사탕 같아!"
+    ],
+    [
+     "singer",
+     "그런데 이상해요. 새소리가 하나도 안 들려요."
+    ]
+   ]
+  },
+  {
+   "id": "c_hut",
+   "title": "파도 소리 나는 방",
+   "after": [
+    "c_land"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "mother",
+   "desc": "오늘 밤은 배 말고 땅에서 자자. 집 두 채면 충분해.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "hut",
+     "count": 2,
+     "text": "오두막 2채 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 26000
+   },
+   "talkDone": [
+    [
+     "child",
+     "벽에 조개를 붙였어요! 귀 대면 파도 소리가… 어, 안 나요."
+    ],
+    [
+     "mother",
+     "안 난다고? 이상하네. 조개는 늘 노래하는데."
+    ]
+   ]
+  },
+  {
+   "id": "c_patch",
+   "title": "분홍 모래 텃밭",
+   "after": [
+    "c_hut"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "mother",
+   "desc": "모래 밑에 까만 흙이 있어. 뭐든 쑥쑥 자라겠는걸!",
+   "steps": [
+    {
+     "type": "build",
+     "target": "patch",
+     "count": 1,
+     "text": "텃밭 짓기"
+    },
+    {
+     "type": "dealdone",
+     "target": "patch",
+     "count": 2,
+     "text": "텃밭에서 2번 수확하기"
+    }
+   ],
+   "reward": {
+    "gold": 30000,
+    "xp": 26000
+   },
+   "talkDone": [
+    [
+     "mother",
+     "첫 수확이 벌써 이만큼이야!"
+    ],
+    [
+     "child",
+     "제일 큰 거 하나만 남겨요. 만나는 친구 줄래요."
+    ]
+   ]
+  },
+  {
+   "id": "c_mill",
+   "title": "다리도 집도 나무부터",
+   "after": [
+    "c_hut"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "father",
+   "desc": "섬이 네 조각으로 끊겨 있더구나. 나무가 아주 많이 필요하겠어.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "forester",
+     "count": 1,
+     "text": "나무꾼의 오두막 짓기"
+    },
+    {
+     "type": "build",
+     "target": "lumber_mill",
+     "count": 1,
+     "text": "제재소 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 35000,
+    "xp": 28000
+   },
+   "talkDone": [
+    [
+     "father",
+     "옛날엔 다리가 네 개 있었구나. 기둥만 남았어."
+    ],
+    [
+     "professor",
+     "누가 부순 게 아니야. 오래 아무도 안 돌봐서 떠내려간 거야."
+    ]
+   ]
+  },
+  {
+   "id": "c_conch",
+   "title": "조용한 소라",
+   "after": [
+    "c_patch"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "singer",
+   "desc": "소라도 조개도 다 조용해요. 소리 나는 소라가 하나쯤 있을 거예요.",
+   "steps": [
+    {
+     "type": "find",
+     "target": "conch",
+     "count": 3,
+     "text": "소리 나는 소라 찾기",
+     "from": "clear:bush|clear:stone|clear:tree|gather:berry_bush|dealdone:patch"
+    }
+   ],
+   "reward": {
+    "gold": 35000,
+    "xp": 28000
+   },
+   "talkDone": [
+    [
+     "singer",
+     "셋 다 조용해요. 꼭 숨을 참고 있는 것 같아요."
+    ],
+    [
+     "robot",
+     "삐. 소리, 잠들었음. 저기 물 가운데서부터."
+    ],
+    [
+     "aurora",
+     "물 가운데? 석호에 뭐가 있나 봐요!"
+    ]
+   ]
+  },
+  {
+   "id": "c_lagoon",
+   "title": "석호 한가운데",
+   "after": [
+    "c_conch",
+    "c_mill"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "aurora",
+   "desc": "돌지기 할아버지가 그랬죠? 누이가 여기 산다고. 가 봐요!",
+   "steps": [
+    {
+     "type": "expand",
+     "target": "a9",
+     "count": 1,
+     "text": "노래하는 석호 열기"
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 32000
+   },
+   "talkDone": [
+    [
+     "aurora",
+     "저기 작은 섬에 누가 누워 있어요!"
+    ],
+    [
+     "child",
+     "초록색 이불을 덮었어요."
+    ],
+    [
+     "professor",
+     "이불이 아니라 이끼야. 아주 오래 누워 있었나 봐."
+    ]
+   ]
+  },
+  {
+   "id": "c_moss",
+   "title": "이끼 이불",
+   "after": [
+    "c_lagoon"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "professor",
+   "desc": "부드러운 솔로 살살 닦자. 간지럼 타면 깰지도 몰라!",
+   "steps": [
+    {
+     "type": "clear",
+     "target": "sister_1",
+     "count": 1,
+     "text": "석상의 이끼 닦아 내기"
+    }
+   ],
+   "reward": {
+    "gold": 50000,
+    "xp": 36000
+   },
+   "talkDone": [
+    [
+     "child",
+     "돌고래다! 웃으면서 자고 있어요!"
+    ],
+    [
+     "professor",
+     "받침돌에 글이 있어. \"바다가 웃으면 나도 노래하리.\""
+    ],
+    [
+     "mother",
+     "옆에 있는 산호 좀 봐. 새하얗게 질렸어."
+    ],
+    [
+     "aurora",
+     "바다가 안 웃어서 노래를 안 하는 거예요? 왜요?"
+    ]
+   ]
+  },
+  {
+   "id": "c_foot",
+   "title": "커다란 맨발",
+   "after": [
+    "c_moss"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "child",
+   "desc": "저기요, 이거 제 발 세 개만 해요! 누구 발이에요?",
+   "steps": [
+    {
+     "type": "find",
+     "target": "big_foot",
+     "count": 3,
+     "text": "커다란 발자국 찾기",
+     "from": "clear:bush|clear:tree|clear:stone|clear:stump|gather:berry_bush"
+    },
+    {
+     "type": "build",
+     "target": "torch",
+     "count": 2,
+     "text": "횃불 2개 세우기"
+    }
+   ],
+   "reward": {
+    "gold": 45000,
+    "xp": 32000
+   },
+   "talkDone": [
+    [
+     "father",
+     "발자국이 물길 앞에서 끊겼구나. 동쪽 땅에서 건너온 게야."
+    ],
+    [
+     "aurora",
+     "그럼 우리가 건너가 보면 되죠!"
+    ]
+   ]
+  },
+  {
+   "id": "c_harbor",
+   "title": "하늘길부터",
+   "after": [
+    "c_foot"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "father",
+   "desc": "다리 기둥을 세우려면 모래가 잔뜩 있어야 해. 안개 해안에서 받아 오자.",
+   "steps": [
+    {
+     "type": "build",
+     "target": "zeppelin_harbor",
+     "count": 1,
+     "text": "비행선 선착장 짓기"
+    }
+   ],
+   "reward": {
+    "gold": 45000,
+    "xp": 34000
+   },
+   "talkDone": [
+    [
+     "father",
+     "됐다. 이제 고비에게 부탁해 보자꾸나."
+    ],
+    [
+     "robot",
+     "고비 아저씨, 모래 부자임."
+    ]
+   ]
+  },
+  {
+   "id": "o_sand",
+   "title": "모래 사려!",
+   "after": [
+    "c_harbor"
+   ],
+   "island": "mystery_shore",
+   "giver": "merchant",
+   "desc": "모래? 우리 동네에서 제일 흔한 걸 달라고? 이거 영 장사가 안 되네!",
+   "steps": [
+    {
+     "type": "send",
+     "target": "sand",
+     "count": 300,
+     "text": "산호고리 섬에 모래 300개 보내기",
+     "to": "ancestors_atoll"
+    }
+   ],
+   "reward": {
+    "gold": 40000,
+    "xp": 30000
+   },
+   "talkDone": [
+    [
+     "merchant",
+     "돈은 됐어. 대신 분홍 모래 한 병만 보내 줘. 단비가 좋아할 거야."
+    ],
+    [
+     "danbi",
+     "어머, 다 들었어!"
+    ]
+   ]
+  },
+  {
+   "id": "c_bridge",
+   "title": "조개다리 잇기",
+   "after": [
+    "o_sand"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "father",
+   "desc": "모래가 오면 기둥을 단단히 박고, 그 위에 널빤지를 얹을 거다.",
+   "steps": [
+    {
+     "type": "receive",
+     "target": "sand",
+     "count": 300,
+     "text": "안개 해안에서 온 모래 300개 받기",
+     "fromIsland": "mystery_shore"
+    },
+    {
+     "type": "expand",
+     "target": "a1",
+     "count": 1,
+     "text": "조개다리 건너 땅 열기"
+    },
+    {
+     "type": "clear",
+     "target": "reef_bridge_y",
+     "count": 1,
+     "text": "동쪽 조개다리 잇기"
+    }
+   ],
+   "reward": {
+    "gold": 80000,
+    "xp": 45000
+   },
+   "talkDone": [
+    [
+     "father",
+     "자, 한 사람씩 건너자. 삐걱거려도 튼튼하단다."
+    ],
+    [
+     "child",
+     "건너편 나무 뒤에 누가 있어요! 엄청 커요!"
+    ]
+   ]
+  },
+  {
+   "id": "c_duri",
+   "title": "나무 뒤의 덩치",
+   "after": [
+    "c_bridge"
+   ],
+   "island": "ancestors_atoll",
+   "giver": "child",
+   "desc": "안 숨어도 돼요! 아, 배고픈가 봐요. 배에서 천둥소리가 났어요.",
+   "steps": [
+    {
+     "type": "have",
+     "target": "food",
+     "count": 400,
+     "text": "나눠 먹을 음식 400개 모아 두기"
+    }
+   ],
+   "reward": {
+    "gold": 60000,
+    "xp": 40000
+   },
+   "talkDone": [
+    [
+     "duri",
+     "…저, 저기. 이거 진짜 먹어도 돼?"
+    ],
+    [
+     "child",
+     "그럼요! 제일 큰 것도 남겨 놨어요."
+    ],
+    [
+     "duri",
+     "나는 두리. 집이… 무너졌어. 모아 둔 것도 머로드가 다 가져갔고."
+    ],
+    [
+     "aurora",
+     "집이라면 걱정 마요. 우리 그거 진짜 잘 지어요!"
+    ]
+   ]
   }
  ],
  "givers": {
@@ -8322,6 +8786,10 @@
   },
   "guardian": {
    "name": "돌지기",
+   "emoji": ""
+  },
+  "duri": {
+   "name": "두리",
    "emoji": ""
   }
  },
@@ -8621,6 +9089,12 @@
   },
   "water_orb": {
    "name": "물구슬"
+  },
+  "conch": {
+   "name": "조용한 소라"
+  },
+  "big_foot": {
+   "name": "커다란 맨발 자국"
   }
  }
 }

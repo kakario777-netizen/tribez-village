@@ -8395,13 +8395,13 @@
   },
   {
    "id": "c_mill",
-   "title": "다리도 집도 나무부터",
+   "title": "나무와 돌부터",
    "after": [
     "c_hut"
    ],
    "island": "ancestors_atoll",
    "giver": "father",
-   "desc": "섬이 네 조각으로 끊겨 있더구나. 나무가 아주 많이 필요하겠어.",
+   "desc": "섬이 네 조각으로 끊겨 있더구나. 나무도 돌도 아주 많이 필요하겠어.",
    "steps": [
     {
      "type": "build",
@@ -8414,6 +8414,12 @@
      "target": "lumber_mill",
      "count": 1,
      "text": "제재소 짓기"
+    },
+    {
+     "type": "build",
+     "target": "quarry",
+     "count": 1,
+     "text": "채석장 짓기"
     }
    ],
    "reward": {
@@ -8594,6 +8600,12 @@
    "giver": "father",
    "desc": "다리 기둥을 세우려면 모래가 잔뜩 있어야 해. 안개 해안에서 받아 오자.",
    "steps": [
+    {
+     "type": "build",
+     "target": "stone_mill",
+     "count": 1,
+     "text": "석재 작업장 짓기"
+    },
     {
      "type": "build",
      "target": "zeppelin_harbor",

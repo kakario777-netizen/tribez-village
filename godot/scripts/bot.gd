@@ -48,8 +48,9 @@ func _ready() -> void:
 					if q["id"] == a.split("=")[1]: break
 				var nxt: Array = Data.quests.filter(func(q): return not (q["id"] in Game.done_quests))
 				Game.go_island(str(nxt[0].get("island", _other())) if not nxt.is_empty() else _other())
-				if Data.island == "mystery_shore":      # 3섬은 처음부터 직접
-					Game.level = 33; Game.xp = Game.xp_at(33); Game.gold = 200000
+				if Data.island in ["mystery_shore", "ancestors_atoll"]:      # 3·4섬은 처음부터 직접
+					var lv0 := 33 if Data.island == "mystery_shore" else 42
+					Game.level = lv0; Game.xp = Game.xp_at(lv0); Game.gold = 200000 if lv0 == 33 else 500000
 					Game.active_quests.clear(); Game.quest_order.clear(); Game.refresh_quests()
 					break
 				for t in Data.territories:
@@ -100,6 +101,15 @@ func _run() -> void:
 			for e in Data.islands:
 				if str(e["id"]) != Data.island and Game.quests_on(str(e["id"])) > 0:
 					_log("섬 이동 → %s" % e["name"]); Game.go_island(str(e["id"]))
+					if skipped and Data.island == "mystery_shore" and Game.main_level() < 5:      # 4섬부터 시작했으면 모래를 보낼 안개 해안에 있어야 할 것
+						for b in Game.buildings:
+							if b["type"] == "main": b["level"] = 8
+							if b["type"] == "warehouse": b["level"] = 7
+						for r in [["zeppelin_harbor", 2], ["sand_pit", 2], ["house", 4], ["house", 4], ["patch", 4]]:
+							var at := _find_spot(Data.building_defs[r[0]])
+							if at.x < 0: continue
+							var nb: Dictionary = Game._new_building(r[0], at.x, at.y); nb["level"] = r[1]; Game.buildings.append(nb); Game._rebuild_grid()
+						Game.food = 1500
 					if skipped and Data.island == "marble_fjord" and Game.main_level() < 3:      # 건너뛰고 시작해 빈 섬이면 원래 있을 건물을 채움
 						for b in Game.buildings:
 							if b["type"] == "main": b["level"] = 5

@@ -55,3 +55,4 @@ deco 의 banner·lamp·seat·garden·butterfly·bird 는 직접 만든 입체 �
 
 - UI 부품(단추·창·칸·막대·스위치, ui2/)과 아이콘(qicon/, items/): GPT 이미지로 만든 판을 잘라 씀 (tools/import_uikit.py, tools/cut_icons.py)
 - 섬 지도의 섬(islands/): 같은 섬 틀 밑그림(tools/island_frame.py)을 주고 픽셀랩으로 뽑음
+- 산호고리 섬(atoll/, 다리·돌고래 석상·두리의 집): 픽셀랩 (tools/atoll_job.py, tools/story_job.py → import_atoll.py, import_ch18.py)

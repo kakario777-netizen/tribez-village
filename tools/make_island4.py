@@ -76,7 +76,7 @@ def clear(X, Y, ww, hh, m=1):
             if land[b, a]: G[b, a] = ','
 # 이야기 자리 (이름, 칸, 크기)
 SPOT = {'cave': (*at(60, 130), 3), 'shaman_hut': (*at(64, 104), 3), 'bathyscaphe': (*at(54, 72), 4), 'lighthouse': (*at(22, 54), 3), 'big_bath': (*at(-22, 54), 4),
-        'dzu_hut': (*at(50, 118), 3), 'coral_bed': (*at(-62, 130), 3), 'murlod_camp': (*at(-68, 94), 3), 'portal': (*at(-54, 72), 4), 'sister': (*at(0, 95), 5)}
+        'dzu_hut': (*at(46, 126), 3), 'coral_bed': (*at(-62, 130), 3), 'murlod_camp': (*at(-68, 94), 3), 'portal': (*at(-54, 72), 4), 'sister': (*at(0, 95), 5)}
 for k_, (X, Y, ww) in SPOT.items():
     bad = sum(not land[b, a] for b in range(Y, Y + ww) for a in range(X, X + ww))
     if bad: print('이야기 자리가 물에 걸림', k_, bad)
@@ -95,7 +95,7 @@ open(f'{D}/map_atoll.txt', 'w').write('\n'.join(''.join(q) for q in G) + '\n')
 sx, sy = mx - 14, my - 14
 used = set(); OB = []
 def block(X, Y, ww, hh): used.update((X + i, Y + j) for i in range(ww) for j in range(hh))
-B = [['main', mx, my, 4], ['warehouse', mx - 6, my + 1, 3], ['hut', mx + 6, my + 1, 1]]
+B = [['main', mx, my, 4], ['warehouse', mx - 6, my + 1, 6], ['hut', mx + 6, my + 1, 1]]
 for (_, X, Y, _l), s in zip(B, (4, 3, 2)): block(X - 1, Y - 1, s + 2, s + 2)
 SZ = {o['id']: o.get('size', [1, 1]) for o in json.load(open(f'{D}/obstacles.json'))['list']}
 rnd = random.Random(21); uid = 7_000_001

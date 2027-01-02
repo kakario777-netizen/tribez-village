@@ -1052,7 +1052,7 @@ func _star_burst(center: Vector2) -> void:
 
 
 ## 원작풍 금테 둥근 초상화 (주민 그림을 크게)
-const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant", "robot": "robot", "danbi": "danbi", "guardian": "guardian"}
+const PORTRAITS := {"aurora": "girl", "professor": "explorer", "shaman": "shaman", "jamboa": "jamboa", "hermit": "hermit", "singer": "singer", "child": "child", "father": "father", "mother": "mother", "merchant": "merchant", "robot": "robot", "danbi": "danbi", "guardian": "guardian", "duri": "duri"}
 var adv_portrait: TextureRect
 
 
